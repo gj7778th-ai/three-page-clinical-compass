@@ -26,6 +26,10 @@ export interface Presentation {
   takeHome: string[];
   safetyNet: string[];
   references: string[];
+  /** Initial discriminating questions: patient's words -> what to ask -> what a yes points to. */
+  openingQuestions?: { patientSays: string; ask: string; pointsTo: string }[];
+  /** High-yield closing questions (biggest change, worry, why today...). */
+  closingQuestions?: string[];
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {

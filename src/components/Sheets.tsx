@@ -66,6 +66,12 @@ export function SheetOne({ p }: { p: Presentation }) {
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
+          {p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
+            <table className="grid-t"><tbody>
+              {p.openingQuestions.map((q, i) => <tr key={i}><td className="lbl">“{q.patientSays}”</td><td>{q.ask}</td><td className="text-sec-red">{q.pointsTo}</td></tr>)}
+            </tbody></table>
+            {p.closingQuestions?.length ? <p className="mt-[0.6mm]"><b className="text-navy">Closing questions:</b> {p.closingQuestions.join(" · ")}</p> : null}
+          </Sec> : null}
           <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
             <table className="grid-t"><tbody>
               {p.history?.items?.map((h, i) => (
