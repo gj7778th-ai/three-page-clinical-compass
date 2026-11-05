@@ -40,7 +40,23 @@ export interface Presentation {
   homeCare?: string[];
   procedures?: { procedure: string; indication: string }[];
   /** Australian GP domains: MBS health checks, care plans, immunisation, screening, GP aids. */
-  gpDomains?: { healthChecks: string[]; carePlan: string[]; immunisations: string[]; screening: string[]; gpAids: string[] };
+  gpDomains?: {
+    healthChecks: string[];
+    carePlan: string[];
+    immunisations: string[];
+    screening: string[];
+    gpAids: string[];
+    /** Recall/registries, program cohorts, equity groups, occupational and environmental exposure. */
+    populationHealth?: string[];
+    /** Who to screen with which tool, and what a positive triggers. */
+    depressionScreening?: string[];
+  };
+  /** Murtagh's masquerades – common conditions that hide behind this complaint. */
+  masquerades?: { masquerade: string; clue: string }[];
+  /** Serious diagnoses that must be actively excluded, and how. */
+  notToBeMissed?: { condition: string; why: string; ruleOut: string }[];
+  /** Sensitive-history prompts (drugs, sexual activity) for presentations where they matter. */
+  drugSexHistory?: { topic: string; ask: string }[];
 }
 
 /** Sheets are loaded on demand (one JSON per presentation) so the book stays fast with 1,800+ sheets. */

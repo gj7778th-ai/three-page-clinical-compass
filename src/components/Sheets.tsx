@@ -26,6 +26,7 @@ import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { EcgStrip } from "@/components/Ecg";
+import { findSignImagesFor, SIGN_IMAGES, type SignImage } from "@/lib/signs";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -62,10 +63,10 @@ export function SheetOne({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
-      <div className="grid flex-1 min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
+      <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
-          <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green" className="flex-1">
+          <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
             <table className="grid-t"><tbody>
               {p.history?.items?.map((h, i) => (
                 <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td></tr>
@@ -87,7 +88,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               </div>
             </div>
           </Sec>
-          <Sec n="5" title="Focused Examination" color="teal" className="flex-1">
+          <Sec n="5" title="Focused Examination" color="teal">
             <table className="grid-t"><tbody>
               {p.examination?.map((e, i) => <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td></tr>)}
             </tbody></table>
@@ -97,7 +98,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           <Sec n="4" title="Risk Factors (Ask Specifically)" color="purple">
             {p.riskFactors?.map((r, i) => <p key={i} className="mb-[0.6mm]"><b className="text-navy">{r.group}:</b> {r.detail}</p>)}
           </Sec>
-          <Sec n="6" title="Initial Investigations (GP / Same Day)" color="green" className="flex-1">
+          <Sec n="6" title="Initial Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><tbody>
               {p.investigations?.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td></tr>)}
             </tbody></table>
@@ -144,7 +145,17 @@ export function SheetTwo({ p }: { p: Presentation }) {
           ))}
         </div>
       </Sec>
-      <Sec title="B. Condition-Specific Management – Key Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue" className="flex-1">
+      {(p.masquerades?.length || p.notToBeMissed?.length) ? (
+        <div className="grid grid-cols-2 gap-[2mm]">
+          <Sec title="Masquerades to Rule Out (Murtagh)" color="orange">
+            <table className="grid-t"><tbody>{p.masquerades?.map((m, i) => <tr key={i}><td className="lbl">{m.masquerade}</td><td>{m.clue}</td></tr>)}</tbody></table>
+          </Sec>
+          <Sec title="Not To Be Missed – Actively Exclude" color="red">
+            <table className="grid-t"><tbody>{p.notToBeMissed?.map((m, i) => <tr key={i}><td className="lbl">{m.condition}</td><td><b>{m.why}</b> · exclude with {m.ruleOut}</td></tr>)}</tbody></table>
+          </Sec>
+        </div>
+      ) : null}
+      <Sec title="B. Condition-Specific Management – Key Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
@@ -171,12 +182,13 @@ export function SheetFour({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
   if (!p.discriminators && !f) return null;
   const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
+  const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
     <FitSheet>
       <Header p={p} page={4} sub="Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care" />
-      <div className="grid flex-1 min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
+      <div className="grid min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green" className="flex-1">
+          <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green">
             <table className="grid-t"><thead><tr><th>Possible cause</th><th>Ask</th><th>Positive answer</th><th>➜ Then probe / do</th></tr></thead>
               <tbody>{p.discriminators?.map((x, i) => <tr key={i}><td className="lbl">{x.cause}</td><td>{x.question}</td><td className="text-sec-red">{x.positive}</td><td>{x.followUp}</td></tr>)}</tbody></table>
           </Sec>
@@ -197,18 +209,43 @@ export function SheetFour({ p }: { p: Presentation }) {
           {f?.imaging && <Sec title="Imaging Signs" color="blue">
             <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td></tr>)}</tbody></table>
           </Sec>}
-          <Sec title="Home Remedies · Home Care · Procedures" color="orange" className="flex-1">
+          <Sec title="Home Remedies · Home Care · Procedures" color="orange">
             <p className="font-bold text-navy">Home remedies / self-care</p><Ticks items={p.homeRemedies ?? []} />
             <p className="font-bold text-navy">Home care & monitoring</p><Ticks items={p.homeCare ?? []} />
             <table className="grid-t mt-[0.5mm]"><tbody>{p.procedures?.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td>{x.indication}</td></tr>)}</tbody></table>
           </Sec>
         </div>
       </div>
+      {signPics.length > 0 && (
+        <Sec title="Physical Signs – What You Are Looking For (illustrative)" color="teal">
+          <div className="flex flex-wrap gap-[1.5mm]">
+            {signPics.map((s) => (
+              <figure key={s.src} className="w-[46mm]">
+                <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-[20mm] w-full rounded-[1.5mm] border object-cover" />
+                <figcaption className="text-[5.5pt] leading-[1.15]">{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Sec>
+      )}
+      {p.drugSexHistory?.length ? (
+        <Sec title="Sensitive History – Ask Where Relevant (drugs &amp; sexual activity)" color="purple">
+          <table className="grid-t"><tbody>{p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
+        </Sec>
+      ) : null}
       {p.gpDomains && (
-        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · GP Aids" color="blue">
-          <div className="grid grid-cols-5 gap-[1.5mm]">
-            {([["Health checks / assessments", p.gpDomains.healthChecks], ["Care plan advice", p.gpDomains.carePlan], ["Immunisations", p.gpDomains.immunisations], ["Age-appropriate screening", p.gpDomains.screening], ["Calculators, questionnaires & scores", p.gpDomains.gpAids]] as const).map(([t, l]) => (
-              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l ?? []} /></div>
+        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · Population Health · Depression Screening · GP Aids" color="blue">
+          <div className="grid grid-cols-4 gap-[1.5mm]">
+            {([
+              ["Health checks / assessments", p.gpDomains.healthChecks ?? []],
+              ["Care plan advice", p.gpDomains.carePlan ?? []],
+              ["Immunisations", p.gpDomains.immunisations ?? []],
+              ["Age-appropriate screening", p.gpDomains.screening ?? []],
+              ["Population health & recall", p.gpDomains.populationHealth ?? []],
+              ["Depression screening", p.gpDomains.depressionScreening ?? []],
+              ["Calculators, questionnaires & scores", p.gpDomains.gpAids ?? []],
+            ] as const).map(([t, l]) => (
+              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l} /></div>
             ))}
           </div>
         </Sec>
@@ -221,7 +258,7 @@ export function SheetThree({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
-      <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple" className="flex-1">
+      <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (

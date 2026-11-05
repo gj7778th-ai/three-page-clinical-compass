@@ -1,9 +1,22 @@
-/** Condition write-up: a short card (quick reference) + long detailed section, modelled on the user's uploaded guides. */
+/** Condition write-up in the MEDCOMPEND sheet layout: Short Notes / Detailed Notes / Questions. */
 export type Drug = { drug: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string };
+/** MEDCOMPEND "Short Notes" labelled bullets. */
+export type McBlock = {
+  definition: string;
+  incidence?: string;
+  prevalence?: string;
+  age?: string;
+  sex?: string;
+  riskFactors?: string[];
+  classification?: { name: string; items: string[] }[];
+};
+export type Mcq = { q: string; options: string[]; answer: string; explanation: string };
 export type ConditionSheet = {
   n: number;
   title: string;
   system: string;
+  mc?: McBlock;
+  questions?: Mcq[];
   short: {
     summary: string;
     keyFeatures: string[];
@@ -26,10 +39,20 @@ export type ConditionSheet = {
     complications: string[];
     referral: string[];
     followUp: string[];
-    gpDomains: { screening: string[]; carePlan: string[]; immunisation: string[] };
+    gpDomains: {
+      screening: string[];
+      carePlan: string[];
+      immunisation: string[];
+      /** Recall/registries, program cohorts, equity groups, occupational and environmental exposure. */
+      populationHealth?: string[];
+      /** Who to screen with which tool, and what a positive triggers. */
+      depressionScreening?: string[];
+    };
     patientEducation: string[];
     consultScript: string;
     references: string[];
+    /** Sensitive-history prompts (drugs, sexual activity) where they matter for this condition. */
+    drugSexHistory?: { topic: string; ask: string }[];
   };
 };
 

@@ -116,9 +116,16 @@ export const PROCEDURES: { name: string; topics: string[] }[] = [
   { name: "Reductions & Relocations", topics: ["Pulled (nursemaid's) elbow reduction", "Anterior shoulder dislocation reduction", "Hip dislocation: assessment and referral", "Patellar dislocation reduction", "Knee dislocation: vascular check and referral", "Ankle fracture-dislocation: realignment", "Finger and toe dislocation reduction", "Reducing phimosis (stretching, topical steroid)", "Reducing paraphimosis"] },
   { name: "Women's Health Procedures", topics: ["Cervical screening test (clinician- and self-collected)", "Speculum examination and swabs", "Pessary fitting", "Breast examination technique"] },
   { name: "Child Health Procedures", topics: ["Assessing developmental milestones (0–5 years)", "Plotting paediatric growth charts (WHO/CDC)", "Head circumference and percentile tracking", "Healthy Kids Check (4-year-old)", "Hearing and vision screening in children"] },
+];
+/** Part 5: standalone specialty domains (user: adolescent health and gender dysphoria are separate specialties). */
+export const SPECIALTIES: { name: string; topics: string[] }[] = [
   { name: "Adolescent Health", topics: ["HEEADSSS psychosocial assessment", "Confidentiality and mature minor (Gillick) consent", "Adolescent mental health and self-harm", "Puberty: normal, early and delayed", "Contraception and sexual health in teens", "Eating disorders in adolescents", "Substance use in young people", "School refusal and bullying", "Transition to adult care"] },
   { name: "Gender Dysphoria & Gender-Affirming Care", topics: ["Gender identity terms and inclusive practice", "Assessing gender dysphoria / incongruence", "Children and adolescents: referral pathways", "Informed-consent model of hormone therapy", "Feminising hormone therapy: dosing and monitoring", "Masculinising hormone therapy: dosing and monitoring", "Mental health support and minority stress", "Fertility preservation and surgery referral", "Screening and preventive care for trans and gender-diverse people"] },
 ];
+export const specialties = (() => {
+  let seq = 0;
+  return SPECIALTIES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
+})();
 export const procedures = (() => {
   let seq = 0;
   return PROCEDURES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));

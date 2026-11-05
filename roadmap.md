@@ -23,3 +23,14 @@
 - [x] Telehealth chapter in Part 1; Paediatrics in Part 2 conditions + paediatric presentations
 - [x] Chapters: Sports Medicine & Injuries, Cannabis Medicine, Functional Medicine (SIBO, brain fog, CFS, fibromyalgia, sugar intolerance); guides: radiology overview, cannabis, spinal injections
 - [x] Addiction Medicine chapter (presentations + conditions)
+- [x] Part 5: Adolescent Health & Gender Dysphoria as separate specialty (moved out of Part 4)
+- [ ] Show the user a real MEDCOMPEND sheet (from MedCompend notes uploads) and rebuild Part 2 condition pages to match its exact layout/wording
+- [ ] Write remaining conditions in MEDCOMPEND layout (Short Notes/Detailed Notes/Questions) and link every card to its write-up
+- [ ] Do not stretch sheets: let short content sit on a shorter page with blank space; no forced full-page fill
+- [ ] Sign picture library: illustrative images of physical signs (splinter haemorrhages, Osler nodes…) shown beside matching exam findings
+- GP domains: add "Population health" where required (recall/registries, immunisation cohorts, screening programs, Aboriginal & Torres Strait Islander health checks, rural/remote, CALD, occupational exposures).
+- Depression screening wherever required (PHQ-9/PHQ-2, GPMS, adolescent and perinatal screening) in every relevant presentation sheet.
+- Presentation sheets must carry a "Masquerades to rule out" block (Murtagh's masquerades) and a "Not to be missed" block.
+- Population health + depression screening: ONLY on relevant presentations (chronic disease, drug/alcohol use, older people, domestic/family violence, mental health, sexual health, pregnancy, childhood immunisation cohorts, occupational exposure, Aboriginal & Torres Strait Islander patients). Masquerades + not-to-be-missed stay on every presentation.
+- Add a "drugs & sexual activity" sensitive-history block (what to ask, how to phrase) to presentations where it is clinically relevant.
+- Men's Health: add fatigue, low testosterone, anabolic steroid use, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, bent penis (Peyronie's), hypospadias.

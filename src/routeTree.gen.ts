@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LibraryRouteImport } from './routes/library'
+import { Route as SignsRouteImport } from './routes/signs'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as PNumRouteImport } from './routes/p.$num'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const LibraryRoute = LibraryRouteImport.update({
   id: '/library',
   path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignsRoute = SignsRouteImport.update({
+  id: '/signs',
+  path: '/signs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CNumRoute = CNumRouteImport.update({
@@ -44,6 +50,7 @@ const RefSlugRoute = RefSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/library': typeof LibraryRoute
+  '/signs': typeof SignsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/library': typeof LibraryRoute
+  '/signs': typeof SignsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
@@ -59,21 +67,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/library': typeof LibraryRoute
+  '/signs': typeof SignsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/library' | '/c/$num' | '/p/$num' | '/ref/$slug'
+  fullPaths: '/' | '/library' | '/signs' | '/c/$num' | '/p/$num' | '/ref/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/library' | '/c/$num' | '/p/$num' | '/ref/$slug'
-  id: '__root__' | '/' | '/library' | '/c/$num' | '/p/$num' | '/ref/$slug'
+  to: '/' | '/library' | '/signs' | '/c/$num' | '/p/$num' | '/ref/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/library'
+    | '/signs'
+    | '/c/$num'
+    | '/p/$num'
+    | '/ref/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LibraryRoute: typeof LibraryRoute
+  SignsRoute: typeof SignsRoute
   CNumRoute: typeof CNumRoute
   PNumRoute: typeof PNumRoute
   RefSlugRoute: typeof RefSlugRoute
@@ -93,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/library'
       fullPath: '/library'
       preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signs': {
+      id: '/signs'
+      path: '/signs'
+      fullPath: '/signs'
+      preLoaderRoute: typeof SignsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/c/$num': {
@@ -122,6 +146,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LibraryRoute: LibraryRoute,
+  SignsRoute: SignsRoute,
   CNumRoute: CNumRoute,
   PNumRoute: PNumRoute,
   RefSlugRoute: RefSlugRoute,
