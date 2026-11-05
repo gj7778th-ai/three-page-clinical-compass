@@ -27,3 +27,4 @@
 - [ ] Show the user a real MEDCOMPEND sheet (from MedCompend notes uploads) and rebuild Part 2 condition pages to match its exact layout/wording
 - [ ] Write remaining conditions in MEDCOMPEND layout (Short Notes/Detailed Notes/Questions) and link every card to its write-up
 - [ ] Do not stretch sheets: let short content sit on a shorter page with blank space; no forced full-page fill
+- [ ] Sign picture library: illustrative images of physical signs (splinter haemorrhages, Osler nodes…) shown beside matching exam findings
