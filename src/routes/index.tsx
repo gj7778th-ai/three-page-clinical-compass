@@ -46,6 +46,9 @@ function Index() {
           <p className="font-display text-lg">
             Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Skills, Investigations & Tools · Part 4 Procedures
           </p>
+          <p className="text-sm text-muted-foreground">
+            Written so far: {builtNumbers.size} of {catalogueItems.length} presentations · {builtConditions.size} of {conditions.length} conditions
+          </p>
         </div>
       </header>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
