@@ -1,4 +1,27 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+
+/** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
+function FitSheet({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      let size = 7.4;
+      el.style.fontSize = size + "pt";
+      const over = () =>
+        el.scrollHeight > el.clientHeight + 1 ||
+        [...el.querySelectorAll<HTMLElement>(".sec-b")].some((b) => b.scrollHeight > b.clientHeight + 1);
+      while (over() && size > 5.2) {
+        size -= 0.15;
+        el.style.fontSize = size.toFixed(2) + "pt";
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+  }, [children]);
+  return <div ref={ref} className="sheet">{children}</div>;
+}
 import type { Presentation } from "@/lib/presentations";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
@@ -34,7 +57,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
 
 export function SheetOne({ p }: { p: Presentation }) {
   return (
-    <div className="sheet">
+    <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid flex-1 min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
@@ -99,14 +122,14 @@ export function SheetOne({ p }: { p: Presentation }) {
           ))}
         </div>
       </Sec>
-    </div>
+    </FitSheet>
   );
 }
 
 export function SheetTwo({ p }: { p: Presentation }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   return (
-    <div className="sheet">
+    <FitSheet>
       <Header p={p} page={2} sub="Differential diagnosis, condition-specific treatment, doses, side effects, contraindications & monitoring" />
       <Sec title="A. Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid grid-cols-3 gap-[1.5mm]">
@@ -137,16 +160,16 @@ export function SheetTwo({ p }: { p: Presentation }) {
           <Sec title="Key Safety-Netting (All Patients)" color="red"><Ticks items={p.safetyNet} /></Sec>
         </div>
       </div>
-    </div>
+    </FitSheet>
   );
 }
 
 export function SheetThree({ p }: { p: Presentation }) {
   return (
-    <div className="sheet">
+    <FitSheet>
       <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
       <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple" className="flex-1">
-        <table className="grid-t text-[6.4pt] leading-[1.15]">
+        <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
             <tr key={i}><td className="lbl">{x.drug}<div className="font-normal text-muted-foreground">{x.class}</div></td><td>{x.indication}</td><td>{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
@@ -162,6 +185,6 @@ export function SheetThree({ p }: { p: Presentation }) {
       </div>
       <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
-    </div>
+    </FitSheet>
   );
 }
