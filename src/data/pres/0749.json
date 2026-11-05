@@ -445,15 +445,24 @@
   "exam": [
    {
     "sign": "Waist >94cm (M) or >80cm (F)",
-    "suggests": "Central obesity/Metabolic risk"
+    "suggests": "Central obesity/Metabolic risk",
+    "sn": "Sn 60-85%",
+    "sp": "Sp 60-90%",
+    "lr": "LR+ 2.5-4.0"
    },
    {
     "sign": "Irregularly irregular pulse",
-    "suggests": "Atrial Fibrillation"
+    "suggests": "Atrial Fibrillation",
+    "sn": "Sn 92-95%",
+    "sp": "Sp 70-90%",
+    "lr": "LR+ 3.1"
    },
    {
     "sign": "Xanthelasma",
-    "suggests": "Severe dyslipidaemia"
+    "suggests": "Severe dyslipidaemia",
+    "sn": "Sn 4-13%",
+    "sp": "Sp 95-99%",
+    "lr": "LR+ 2.1"
    }
   ],
   "ecg": [
@@ -486,12 +495,18 @@
    {
     "modality": "Carotid Ultrasound",
     "finding": "Plaque/Stenosis",
-    "suggests": "Subclinical atherosclerosis"
+    "suggests": "Subclinical atherosclerosis",
+    "sn": "Sn 85-95%",
+    "sp": "Sp 85-90%",
+    "lr": "LR+ 6.3"
    },
    {
     "modality": "Coronary Artery Calcium Score",
     "finding": "Score >0",
-    "suggests": "Presence of coronary artery disease; up-titrate risk category"
+    "suggests": "Presence of coronary artery disease; up-titrate risk category",
+    "sn": "Sn 95-99%",
+    "sp": "Sp 40-60%",
+    "lr": "LR- 0.1"
    }
   ]
  },
@@ -542,6 +557,83 @@
    "Australian CVD Risk Calculator (cvdcheck.org.au).",
    "AUSDRISK Tool for diabetes risk assessment.",
    "SNAP Guide (Smoking, Nutrition, Alcohol, Physical Activity)."
+  ],
+  "populationHealth": [
+   "Absolute CVD risk assessment using Australian CVD Risk Calculator every 5 years for those aged 45–79 (30–79 for First Nations people).",
+   "MBS Item 715: Annual health check for Aboriginal and Torres Strait Islander people to address the health gap.",
+   "MBS Item 701-707: Health assessment for people aged 45-49 years at risk of developing a chronic disease.",
+   "National Bowel Cancer Screening Program: Ensure participation for patients aged 50–74 every 2 years.",
+   "Heart Health Check (MBS Item 699/177) for comprehensive cardiovascular assessment."
+  ],
+  "depressionScreening": [
+   "Screen all patients with chronic metabolic conditions (T2DM, obesity, CVD) using PHQ-2 initially.",
+   "A positive PHQ-2 (score ≥3) triggers a full PHQ-9 and assessment for a GP Mental Health Treatment Plan (MBS Item 2715/2717)."
   ]
- }
+ },
+ "masquerades": [
+  {
+   "masquerade": "Hypothyroidism",
+   "clue": "Presence of goitre, delayed relaxation phase of reflexes, or cold intolerance."
+  },
+  {
+   "masquerade": "Depression",
+   "clue": "Low mood and anhedonia; often presents with fatigue and weight change mimicking metabolic disorder."
+  },
+  {
+   "masquerade": "Anaemia (Iron Deficiency)",
+   "clue": "Fatigue and exertional dyspnoea; confirmed by low ferritin and FBC indices."
+  },
+  {
+   "masquerade": "Alcohol Use Disorder",
+   "clue": "Unexplained hypertension, GGT elevation, and macrocytosis despite normal B12/Folate."
+  },
+  {
+   "masquerade": "Sleep Apnoea (OSA)",
+   "clue": "Daytime somnolence and snoring; a common driver of resistant hypertension."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Phaeochromocytoma",
+   "why": "Life-threatening hypertensive crisis; can be triggered by surgery or certain drugs.",
+   "ruleOut": "Normal plasma or 24hr urinary fractionated metanephrines."
+  },
+  {
+   "condition": "Cushing's Syndrome",
+   "why": "Causes central obesity, insulin resistance, and fragile skin/bones.",
+   "ruleOut": "Normal 24-hour urinary free cortisol or overnight dexamethasone suppression test."
+  },
+  {
+   "condition": "Familial Hypercholesterolaemia",
+   "why": "Extreme premature CAD risk (often <55yo) not captured by standard risk calculators.",
+   "ruleOut": "Dutch Lipid Clinic Network score <3 (clinical) or negative genetic testing."
+  },
+  {
+   "condition": "Secondary Hypertension (Renal Artery Stenosis)",
+   "why": "Leading cause of renovascular hypertension and progressive renal failure.",
+   "ruleOut": "Normal Renal Artery Doppler ultrasound or MRA."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Smoking and Vaping",
+   "ask": "Do you currently smoke or vape? How many per day? This is the most significant modifiable factor for your stroke risk.",
+   "why": "Directly impacts absolute CVD risk score and determines eligibility for pharmacotherapy."
+  },
+  {
+   "topic": "Alcohol Intake",
+   "ask": "On average, how many standard drinks do you have in a week? Alcohol can raise your blood pressure and contribute to weight gain.",
+   "why": "Excess intake increases blood pressure, triglycerides, and caloric load."
+  },
+  {
+   "topic": "Sexual Function",
+   "ask": "Have you noticed any changes in sexual function, such as difficulty with erections? This can sometimes be an early sign of blood vessel health.",
+   "why": "Erectile dysfunction is a potent independent predictor of future cardiovascular events."
+  },
+  {
+   "topic": "Recreational Stimulants",
+   "ask": "Do you use any other substances like cocaine or ice? These can cause sudden spikes in blood pressure and heart strain.",
+   "why": "Stimulant use is a major cause of premature MI and hypertensive emergencies."
+  }
+ ]
 }

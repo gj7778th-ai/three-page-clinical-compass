@@ -484,19 +484,31 @@
   "exam": [
    {
     "sign": "GPCOG score <5 or SMMSE <24",
-    "suggests": "Cognitive impairment"
+    "suggests": "Cognitive impairment",
+    "sn": "Sn 85%",
+    "sp": "Sp 86%",
+    "lr": "LR+ 6.1"
    },
    {
     "sign": "Shuffling gait, mask-like facies",
-    "suggests": "Parkinsonism / DLB"
+    "suggests": "Parkinsonism / DLB",
+    "sn": "Sn 30%",
+    "sp": "Sp 98%",
+    "lr": "LR+ 15.0"
    },
    {
     "sign": "Focal neurological deficit (e.g. pronator drift)",
-    "suggests": "Vascular dementia / Stroke"
+    "suggests": "Vascular dementia / Stroke",
+    "sn": "Sn 20%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 4.0"
    },
    {
     "sign": "Inattention on cognitive testing",
-    "suggests": "Delirium"
+    "suggests": "Delirium",
+    "sn": "Sn 68%",
+    "sp": "Sp 91%",
+    "lr": "LR+ 7.6"
    }
   ],
   "ecg": [
@@ -530,17 +542,26 @@
    {
     "modality": "CT/MRI Brain",
     "finding": "Medial temporal / Hippocampal atrophy",
-    "suggests": "Alzheimer's Disease"
+    "suggests": "Alzheimer's Disease",
+    "sn": "Sn 77%",
+    "sp": "Sp 80%",
+    "lr": "LR+ 3.9"
    },
    {
     "modality": "MRI Brain",
     "finding": "Extensive periventricular white matter disease",
-    "suggests": "Small vessel vascular dementia"
+    "suggests": "Small vessel vascular dementia",
+    "sn": "Sn 71%",
+    "sp": "Sp 63%",
+    "lr": "LR+ 1.9"
    },
    {
     "modality": "CT Brain",
     "finding": "Ventricular enlargement out of proportion to atrophy",
-    "suggests": "Normal Pressure Hydrocephalus"
+    "suggests": "Normal Pressure Hydrocephalus",
+    "sn": "Sn 70%",
+    "sp": "Sp 90%",
+    "lr": "LR+ 7.0"
    }
   ]
  },
@@ -599,6 +620,75 @@
    "GPCOG Tool: 4-minute cognitive screen for primary care.",
    "KICA-Cog: For Aboriginal and Torres Strait Islander patients.",
    "Austroads: Medical examination for fitness to drive forms."
+  ],
+  "populationHealth": [
+   "MBS Item 715: Annual health check for Aboriginal and Torres Strait Islander people.",
+   "MBS Item 705/707: Annual health assessment for people aged 75 years and over.",
+   "Advance Care Planning: Facilitate discussion of ACD/Enduring Power of Attorney post-diagnosis.",
+   "National Dementia Support Program: Referral to Dementia Australia for education and support."
+  ],
+  "depressionScreening": [
+   "Screen all patients with cognitive concerns using the Geriatric Depression Scale (GDS-15).",
+   "Screening in Residential Aged Care Facilities using the Cornell Scale for Depression in Dementia.",
+   "Positive score triggers diagnostic interview and assessment for 'pseudodementia'."
   ]
- }
+ },
+ "masquerades": [
+  {
+   "masquerade": "Depression",
+   "clue": "Patient distressed by memory loss ('I don't know'); poor concentration; improves with antidepressant trial."
+  },
+  {
+   "masquerade": "Hypothyroidism",
+   "clue": "Bradyphrenia, lethargy, cold intolerance, and elevated TSH."
+  },
+  {
+   "masquerade": "Alcohol Use Disorder",
+   "clue": "Fluctuating attention, self-neglect, elevated GGT/MCV, and history of heavy intake."
+  },
+  {
+   "masquerade": "Anaemia",
+   "clue": "Fatigue and 'brain fog' rather than specific episodic memory deficits; confirmed by FBC/Ferritin."
+  },
+  {
+   "masquerade": "Urinary Tract Infection",
+   "clue": "Acute onset confusion or 'delirium' in the elderly; resolves with antibiotics and hydration."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Chronic Subdural Haematoma",
+   "why": "Treatable cause of cognitive decline following minor trauma or falls.",
+   "ruleOut": "CT Brain (non-contrast)"
+  },
+  {
+   "condition": "Creutzfeldt-Jakob Disease",
+   "why": "Rapidly progressive fatal neurodegeneration often involving myoclonus.",
+   "ruleOut": "Urgent Neurology referral for MRI (DWI) and CSF 14-3-3 protein"
+  },
+  {
+   "condition": "Intracranial Space-Occupying Lesion",
+   "why": "Brain tumours can present with personality changes or executive dysfunction.",
+   "ruleOut": "MRI Brain with contrast"
+  },
+  {
+   "condition": "Vitamin B12 Deficiency",
+   "why": "Reversible cause of cognitive impairment and subacute combined degeneration of the cord.",
+   "ruleOut": "Serum B12 and Holotranscobalamin"
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Alcohol use",
+   "ask": "How much alcohol do you drink in a typical week? (Assesses for Wernicke-Korsakoff or alcohol-related brain injury)."
+  },
+  {
+   "topic": "Benzodiazepines/Sedatives",
+   "ask": "Are you taking any tablets to help you sleep or for your nerves? (Sedating meds significantly worsen cognitive performance)."
+  },
+  {
+   "topic": "Sexual Activity / HIV Risk",
+   "ask": "Is it possible you have been exposed to any infections through sex? (HIV-associated neurocognitive disorder is a rare but treatable differential)."
+  }
+ ]
 }

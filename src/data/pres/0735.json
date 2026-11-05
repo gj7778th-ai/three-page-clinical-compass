@@ -468,23 +468,38 @@
   "exam": [
    {
     "sign": "BP drop >20/10 mmHg within 3 mins",
-    "suggests": "Orthostatic Hypotension (Confirmed)"
+    "suggests": "Orthostatic Hypotension (Confirmed)",
+    "sn": "Sn 40%",
+    "sp": "Sp 90%",
+    "lr": "LR+ 4.0"
    },
    {
     "sign": "HR rise <15 bpm with BP drop",
-    "suggests": "Neurogenic Orthostatic Hypotension"
+    "suggests": "Neurogenic Orthostatic Hypotension",
+    "sn": "Sn 30%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 6.0"
    },
    {
     "sign": "Systolic ejection murmur (Right 2nd ICS)",
-    "suggests": "Aortic Stenosis"
+    "suggests": "Aortic Stenosis",
+    "sn": "Sn 76%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 15.2"
    },
    {
     "sign": "Dry mucous membranes / Tachycardia",
-    "suggests": "Dehydration"
+    "suggests": "Dehydration",
+    "sn": "Sn 50%",
+    "sp": "Sp 91%",
+    "lr": "LR+ 5.6"
    },
    {
     "sign": "Resting tremor / Bradykinesia",
-    "suggests": "Parkinson's Disease"
+    "suggests": "Parkinson's Disease",
+    "sn": "Sn 79%",
+    "sp": "Sp 91%",
+    "lr": "LR+ 8.8"
    }
   ],
   "ecg": [
@@ -527,12 +542,18 @@
    {
     "modality": "Echo",
     "finding": "AV area <1.0cm2",
-    "suggests": "Severe Aortic Stenosis"
+    "suggests": "Severe Aortic Stenosis",
+    "sn": "Sn 92%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 18.4"
    },
    {
     "modality": "CXR",
     "finding": "Normal",
-    "suggests": "Usually non-contributory in OH"
+    "suggests": "Usually non-contributory in OH",
+    "sn": "Sn 60%",
+    "sp": "Sp 35%",
+    "lr": "LR+ 0.9"
    }
   ]
  },
@@ -583,6 +604,82 @@
   "gpAids": [
    "Falls Risk Assessment Tool (FRAT).",
    "STOPP/START criteria for medication review in the elderly."
+  ],
+  "populationHealth": [
+   "MBS Item 701-707: Annual 75+ Health Assessment to include formal falls risk and OH screening.",
+   "Falls Prevention: Refer to community strength/balance programs if OH identified (RACGP Red Book).",
+   "Medicine Review: Pharmacist-led HMR (MBS Item 900) for polypharmacy (≥5 meds) contributing to OH.",
+   "Aboriginal and Torres Strait Islander Health Check (MBS Item 715): Screen for early autonomic neuropathy in DM."
+  ],
+  "depressionScreening": [
+   "Screen patients with chronic dizziness or frequent falls using the PHQ-2.",
+   "Positive PHQ-2 (score ≥3) triggers PHQ-9 and assessment for secondary depression due to loss of mobility/independence."
   ]
- }
+ },
+ "masquerades": [
+  {
+   "masquerade": "Anaemia (Iron Deficiency)",
+   "clue": "Pallor and exertional dyspnoea rather than just postural symptoms; confirmed by FBC/Ferritin."
+  },
+  {
+   "masquerade": "Diabetes Mellitus",
+   "clue": "Autonomic neuropathy causing OH; check for peripheral neuropathy and HbA1c."
+  },
+  {
+   "masquerade": "Drug Side Effects",
+   "clue": "Antihypertensives, diuretics, TCAs, and alpha-blockers; symptoms often start shortly after initiation."
+  },
+  {
+   "masquerade": "Anxiety",
+   "clue": "Hyperventilation symptoms (carpopedal spasm, perioral numbness) rather than objective BP drop."
+  },
+  {
+   "masquerade": "Alcohol Use Disorder",
+   "clue": "Toxic autonomic neuropathy or acute dehydration; assess via AUDIT-C."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Cardiac Arrhythmia",
+   "why": "Risk of sudden cardiac death or injury from syncope.",
+   "ruleOut": "Normal 12-lead ECG (or Holter monitor if paroxysmal)."
+  },
+  {
+   "condition": "Aortic Stenosis",
+   "why": "High mortality once symptomatic; requires surgical intervention.",
+   "ruleOut": "Absence of systolic ejection murmur on auscultation."
+  },
+  {
+   "condition": "Addison’s Disease",
+   "why": "Adrenal crisis is life-threatening.",
+   "ruleOut": "Normal morning serum Cortisol and Electrolytes (absence of hyponatraemia/hyperkalaemia)."
+  },
+  {
+   "condition": "Phaeochromocytoma",
+   "why": "Hypertensive crisis risk; often presents with paradoxical orthostatic hypotension.",
+   "ruleOut": "Normal plasma or 24-hour urine fractionated metanephrines."
+  },
+  {
+   "condition": "Gastrointestinal Bleed",
+   "why": "Acute volume depletion and haemorrhagic shock.",
+   "ruleOut": "Negative digital rectal exam/faecal occult blood and stable haemoglobin."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Alcohol Use",
+   "ask": "How many standard drinks would you have in a typical week? I ask because alcohol can dehydrate you and affect the nerves that control your blood pressure.",
+   "why": "Alcohol is a potent vasodilator and diuretic that exacerbates orthostatic hypotension."
+  },
+  {
+   "topic": "Phosphodiesterase-5 (PDE5) Inhibitors",
+   "ask": "Do you use any medications for erections, like Viagra? I need to know as these can cause a significant drop in blood pressure when you stand up.",
+   "why": "Synergistic hypotensive effect with nitrates or alpha-blockers."
+  },
+  {
+   "topic": "Prescription/OTC Meds",
+   "ask": "Are you taking any new supplements or herbal teas? Some can interact with your blood pressure medications.",
+   "why": "Diuretic herbs or interactions with antihypertensives can worsen volume depletion."
+  }
+ ]
 }

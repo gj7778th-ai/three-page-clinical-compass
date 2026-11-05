@@ -32,7 +32,9 @@ export type ConditionSheet = {
     pathophysiology: string;
     history: string[];
     examination: string[];
-    investigations: { test: string; finding: string }[];
+    /** Diagnostic accuracy of the key signs named in `examination`: sensitivity, specificity, likelihood ratio. */
+    examNumbers?: { sign: string; sn?: string; sp?: string; lr?: string }[];
+    investigations: { test: string; finding: string; sn?: string; sp?: string; lr?: string }[];
     differentials: string[];
     management: { immediate: string[]; nonDrug: string[]; homeCare: string[]; procedures: string[] };
     drugs: Drug[];

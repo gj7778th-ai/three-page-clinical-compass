@@ -1,38 +1,38 @@
 # Roadmap
-- [x] Cardiovascular 39–55 data (refs: RACGP, AFP, Australian guidelines)
-- [x] Add page 4 (discriminators, findings, ECG, home care) to 27–55
-- [x] Printable PDFs for every cardiovascular presentation
-- [ ] Remaining systems (56 → 1700+)
-- [x] Chapter structure (user's chapter list) + full catalogue on home page
-- [x] GP domains (health checks, care plans, immunisation, screening, GP aids) on cardio sheets
-- [ ] Write sheets for remaining chapters (respiratory next)
-- [x] Add topics from uploaded textbooks to chapters (762 added)
-- [x] Split book: Part 1 skills (S#), Part 2 presentations (P#), Part 3 conditions by system from MEDCOMPENDS (C#)
-- [ ] Show P-numbers on the sheet pages themselves (sheets still show old catalogue number)
-- [x] Mouth & Throat chapter: mouth ulcers, bleeding gums, halitosis, tongue changes (red/white), oral lumps/ulcers
-- [ ] Skill chapters: history taking, physical exam, choosing pathology/imaging, GP aids, local/general anaesthesia
-- [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)
-- [x] Genetics: skills chapter (genes, chromosomes, inheritance) + Genetic & Metabolic Diseases in Part 3
-- [x] Full pathology guide, radiology findings guide and FPS guide pages with picture examples
+
+## Running
+- [ ] Write remaining Part 1 presentations — 950 of 2021 done, two writers running
+- [ ] Write remaining Part 2 conditions — 437 of 4658 done, writer running
+- [ ] Diagnostic numbers (Sn/Sp/LR) on exam signs and imaging — backfill running on presentation sheets and condition pages; still to do: signs atlas and radiology guide
+
+## Open
+- [x] P-numbers shown on the sheet pages themselves (header badge shows P# plus the Australian guideline sources)
 - [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
-- [x] Reorder book: Part 1 presentations, Part 2 conditions, Part 3 skills/tools/FPS
-- [ ] Write all presentations P1–P1863 in 4-page format with references (batched; many sessions)
-- [~] Conditions: arranged by MEDCOMPENDS systems; short+long write-ups being generated (batches)
-- [x] Uploaded guides in Clinical Guides Library
+- [ ] Show the user a real MEDCOMPEND sheet and rebuild Part 2 condition pages to match its exact layout/wording
+- [ ] Do not stretch sheets: let short content sit on a shorter page with blank space rather than filling the page
+- [ ] Payment towards completion — waiting on the user to say what it is for (top up credits to finish the build, or charge readers to access the app)
+
+## Done
+- [x] Cardiovascular 39–55 data (refs: RACGP, AFP, Australian guidelines)
+- [x] Page 4 (discriminators, findings, ECG, home care) on 27–55
+- [x] Printable PDFs for every cardiovascular presentation
+- [x] Chapter structure (user's chapter list) + full catalogue on home page
+- [x] GP domains (health checks, care plans, immunisation, screening, GP aids) on sheets
+- [x] Topics from uploaded textbooks added to chapters (762 added)
+- [x] Mouth & Throat chapter
+- [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)
+- [x] Genetics: skills chapter + Genetic & Metabolic Diseases system
+- [x] Full pathology guide, radiology findings guide and FPS guide pages with pictures
+- [x] Reorder book: Part 1 presentations, Part 2 conditions, Part 3 skills/tools, Part 4 procedures, Part 5 adolescent health & gender dysphoria
+- [x] Clinical Guides Library from uploaded guides
 - [x] Front page: removed sheets-ready count; separate presentation and condition search
-- [x] Telehealth chapter in Part 1; Paediatrics in Part 2 conditions + paediatric presentations
-- [x] Chapters: Sports Medicine & Injuries, Cannabis Medicine, Functional Medicine (SIBO, brain fog, CFS, fibromyalgia, sugar intolerance); guides: radiology overview, cannabis, spinal injections
+- [x] Telehealth chapter in Part 1; Paediatrics in conditions + paediatric presentations
+- [x] Sports Medicine, Cannabis Medicine, Functional & Integrative Medicine chapters + guides
 - [x] Addiction Medicine chapter (presentations + conditions)
-- [x] Part 5: Adolescent Health & Gender Dysphoria as separate specialty (moved out of Part 4)
-- [ ] Show the user a real MEDCOMPEND sheet (from MedCompend notes uploads) and rebuild Part 2 condition pages to match its exact layout/wording
-- [ ] Write remaining conditions in MEDCOMPEND layout (Short Notes/Detailed Notes/Questions) and link every card to its write-up
-- [ ] Do not stretch sheets: let short content sit on a shorter page with blank space; no forced full-page fill
-- [ ] Sign picture library: illustrative images of physical signs (splinter haemorrhages, Osler nodes…) shown beside matching exam findings
-- GP domains: add "Population health" where required (recall/registries, immunisation cohorts, screening programs, Aboriginal & Torres Strait Islander health checks, rural/remote, CALD, occupational exposures).
-- Depression screening wherever required (PHQ-9/PHQ-2, GPMS, adolescent and perinatal screening) in every relevant presentation sheet.
-- Presentation sheets must carry a "Masquerades to rule out" block (Murtagh's masquerades) and a "Not to be missed" block.
-- Population health + depression screening: ONLY on relevant presentations (chronic disease, drug/alcohol use, older people, domestic/family violence, mental health, sexual health, pregnancy, childhood immunisation cohorts, occupational exposure, Aboriginal & Torres Strait Islander patients). Masquerades + not-to-be-missed stay on every presentation.
-- Add a "drugs & sexual activity" sensitive-history block (what to ask, how to phrase) to presentations where it is clinically relevant.
-- Men's Health: add fatigue, low testosterone, anabolic steroid use, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, bent penis (Peyronie's), hypospadias.
-- [x] Teleconsultation chapter in Part 3 (steps, limitations, privacy/confidentiality, calling the patient, greetings, sign posting, ICE, wrapping up, indicating wind-up and goodbye, suitable vs unsuitable presentations) + full guide page
-- [ ] Give good numbers for clinical signs and imaging findings: sensitivity, specificity and likelihood ratios on exam signs and imaging findings in presentation sheets, condition pages, signs atlas and radiology guide
+- [x] Teleconsultation chapter in Part 3 + full guide page
+- [x] Domains of Australian General Practice chapter in Part 3 + full guide page (RACGP five domains + Aboriginal & Torres Strait Islander Health and Rural Health units)
+- [x] Population health + depression screening on relevant sheets only (chronic disease, drug/alcohol use, older people, domestic violence, mental health, sexual health, pregnancy, immunisation cohorts, occupational exposure, Aboriginal & Torres Strait Islander patients)
+- [x] Masquerades + not-to-be-missed blocks on every presentation
+- [x] Drugs & sexual activity sensitive-history block where clinically relevant
+- [x] Men's Health: fatigue, low testosterone, anabolic steroids, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, Peyronie's, hypospadias
+- [x] Physical Signs Atlas (20 pictures) linked from the front page
