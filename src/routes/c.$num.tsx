@@ -1,6 +1,23 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { loadCondition } from "@/lib/conditionSheets";
+import { findSignImagesFor } from "@/lib/signs";
+
+/** Teaching pictures for any classic physical sign named in these findings. */
+function SignPics({ texts }: { texts: string[] }) {
+  const pics = findSignImagesFor(texts);
+  if (!pics.length) return null;
+  return (
+    <div className="mt-2 flex flex-wrap gap-2">
+      {pics.map((s) => (
+        <figure key={s.src} className="w-44">
+          <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-24 w-full rounded border object-cover" />
+          <figcaption className="text-[10px] leading-tight text-muted-foreground">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/c/$num")({
   loader: async ({ params }) => {
@@ -127,7 +144,7 @@ function Page() {
           <Box title="1. Definition & epidemiology" color="blue"><p>{l.definition}</p><p className="mt-2">{l.epidemiology}</p></Box>
           <Box title="2. Causes & pathophysiology" color="purple"><L items={l.causes} /><p className="mt-2">{l.pathophysiology}</p></Box>
           <Box title="3. History" color="teal"><L items={l.history} /></Box>
-          <Box title="4. Examination" color="teal"><L items={l.examination} /></Box>
+          <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} /></Box>
           <Box title="5. Investigations & expected findings" color="orange">
             <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td></tr>)}</tbody></table>
           </Box>
@@ -158,6 +175,8 @@ function Page() {
             <b>Screening</b><L items={l.gpDomains.screening} />
             <b>Care plan</b><L items={l.gpDomains.carePlan} />
             <b>Immunisation</b><L items={l.gpDomains.immunisation} />
+            {l.gpDomains.populationHealth?.length ? (<><b>Population health</b><L items={l.gpDomains.populationHealth} /></>) : null}
+            {l.gpDomains.depressionScreening?.length ? (<><b>Depression screening</b><L items={l.gpDomains.depressionScreening} /></>) : null}
           </Box>
           <Box title="14. Consultation script" color="blue"><p className="italic">{l.consultScript}</p></Box>
           <Box title="References" color="red"><L items={l.references} /></Box>
