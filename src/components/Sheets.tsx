@@ -126,10 +126,16 @@ export function SheetTwo({ p }: { p: Presentation }) {
           ))}</tbody>
         </table>
       </Sec>
-      <div className="grid grid-cols-3 gap-[2mm]">
+      <div className="grid grid-cols-[1fr_1.25fr_1fr] gap-[2mm]">
         <Sec title="C. Chronic Prevention & Risk-Factor Management" color="green"><Ticks items={p.chronicPrevention} /></Sec>
-        <Sec title="Australian Guideline References" color="blue"><Ticks items={p.references} /></Sec>
-        <Sec title="Key Safety-Netting (All Patients)" color="red"><Ticks items={p.safetyNet} /></Sec>
+        <Sec title="Follow-Up & Referral (Who Sees This?)" color="orange">
+          <Ticks items={p.followUp} />
+          <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
+        </Sec>
+        <div className="flex flex-col gap-[2mm]">
+          <Sec title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
+          <Sec title="Key Safety-Netting (All Patients)" color="red"><Ticks items={p.safetyNet} /></Sec>
+        </div>
       </div>
     </div>
   );
@@ -140,27 +146,21 @@ export function SheetThree({ p }: { p: Presentation }) {
     <div className="sheet">
       <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
       <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple" className="flex-1">
-        <table className="grid-t text-[6.8pt]">
+        <table className="grid-t text-[6.4pt] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
             <tr key={i}><td className="lbl">{x.drug}<div className="font-normal text-muted-foreground">{x.class}</div></td><td>{x.indication}</td><td>{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
-      <div className="grid grid-cols-4 gap-[2mm]">
+      <div className="grid grid-cols-[1fr_1.2fr_1fr] gap-[2mm]">
         <Sec title="⚠ High-Risk Interactions" color="red"><Ticks items={p.interactionAlerts} cross /></Sec>
         <Sec title="Special Populations" color="teal">
           {p.specialPopulations?.map((s, i) => <p key={i} className="mb-[0.5mm]"><b className="text-navy">{s.group}:</b> {s.advice}</p>)}
         </Sec>
-        <Sec title="Follow-Up & Referral" color="orange">
-          <Ticks items={p.followUp} />
-          <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
-        </Sec>
-        <div className="flex flex-col gap-[2mm]">
-          <Sec title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
-          <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
-        </div>
+        <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
       </div>
+      <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
     </div>
   );
