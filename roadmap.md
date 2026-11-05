@@ -6,4 +6,7 @@
 - [x] Chapter structure (user's chapter list) + full catalogue on home page
 - [x] GP domains (health checks, care plans, immunisation, screening, GP aids) on cardio sheets
 - [ ] Write sheets for remaining chapters (respiratory next)
+- [x] Add topics from uploaded textbooks to chapters (762 added)
+- [ ] Second pass: MEDCOMPENDS full list + scanned Anthology (slow to read; only first part used)
+- [x] Mouth & Throat chapter: mouth ulcers, bleeding gums, halitosis, tongue changes (red/white), oral lumps/ulcers
 - [ ] Skill chapters: history taking, physical exam, choosing pathology/imaging, GP aids, local/general anaesthesia

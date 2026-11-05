@@ -1,6 +1,7 @@
 import catalogue from "@/data/catalogue.json";
 
-export type CatItem = { n: number; t: string; s: string };
+/** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
+export type CatItem = { n: number; t: string; s: string; src?: string };
 export const catalogueItems = catalogue as CatItem[];
 
 /** Book chapters (user-defined order). `sections` = catalogue section names; `match` = keyword fallback on titles. */
@@ -16,7 +17,8 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Musculoskeletal System & Spine", sections: ["Musculoskeletal and rheumatological presentations", "Sports and exercise medicine"] },
   { name: "Endocrine & Metabolic", sections: ["Endocrine, diabetes and metabolic presentations"] },
   { name: "Eyes", sections: ["Eye and vision presentations"] },
-  { name: "Ears, Nose, Throat & Face", sections: ["Ear, nose, throat and oral presentations"] },
+  { name: "Ears, Nose, Neck & Face", sections: ["Ear, nose, throat and oral presentations"] },
+  { name: "Mouth & Throat", sections: ["Mouth and throat presentations"] },
   { name: "Skin", sections: ["Dermatology, hair and nail presentations", "Skin diseases and inflammatory dermatoses", "Skin infections, wounds and ulceration", "Skin cancers and suspicious lesions", "Lumps, bumps, cysts and soft-tissue masses"] },
   { name: "STIs & Sexual Health", sections: ["Sexual health medicine and sexually transmitted infections"] },
   { name: "Infections & Immunology", sections: ["Infectious diseases, allergies and immunology"] },
@@ -49,12 +51,18 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
 ];
 
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
-const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s));
+const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s) && !s.startsWith("@"));
 
 export const chapters = [
   ...CHAPTERS.map((c) => ({
     name: c.name,
-    items: catalogueItems.filter((i) => (c.sections ? c.sections.includes(i.s) : c.match!.test(i.t))),
+    items: catalogueItems.filter((i) =>
+      i.s.startsWith("@")
+        ? i.s.slice(1) === c.name
+        : c.sections
+          ? c.sections.includes(i.s)
+          : c.match!.test(i.t),
+    ),
   })),
   ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => i.s === s) })),
 ];
