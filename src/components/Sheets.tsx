@@ -25,6 +25,7 @@ function FitSheet({ children }: { children: ReactNode }) {
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
+import { isNonClinical } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor, SIGN_IMAGES, type SignImage } from "@/lib/signs";
 
@@ -60,13 +61,14 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
 }
 
 export function SheetOne({ p }: { p: Presentation }) {
+  const nc = isNonClinical(p.number, p.presentation);
   return (
     <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
-          {p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
+          {!nc && p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
             <table className="grid-t"><tbody>
               {p.openingQuestions.map((q, i) => <tr key={i}><td className="lbl">“{q.patientSays}”</td><td>{q.ask}</td><td className="text-sec-red">{q.pointsTo}</td></tr>)}
             </tbody></table>
@@ -81,6 +83,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
+          {!nc && (
           <Sec n="2" title="Immediate Triage – Is the Patient Unwell?" color="red">
             <div className="grid grid-cols-[1fr_1fr] gap-[1.5mm]">
               <table className="grid-t"><tbody>
@@ -94,6 +97,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               </div>
             </div>
           </Sec>
+          )}
           <Sec n="5" title="Focused Examination" color="teal">
             <table className="grid-t"><tbody>
               {p.examination?.map((e, i) => <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td></tr>)}
@@ -186,6 +190,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
 
 export function SheetFour({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
+  const nc = isNonClinical(p.number, p.presentation);
   if (!p.discriminators && !f) return null;
   const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
   const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
@@ -194,10 +199,12 @@ export function SheetFour({ p }: { p: Presentation }) {
       <Header p={p} page={4} sub="Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care" />
       <div className="grid min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
+          {!nc && (
           <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green">
             <table className="grid-t"><thead><tr><th>Possible cause</th><th>Ask</th><th>Positive answer</th><th>➜ Then probe / do</th></tr></thead>
               <tbody>{p.discriminators?.map((x, i) => <tr key={i}><td className="lbl">{x.cause}</td><td>{x.question}</td><td className="text-sec-red">{x.positive}</td><td>{x.followUp}</td></tr>)}</tbody></table>
           </Sec>
+          )}
           <div className="grid grid-cols-2 gap-[2mm]">
             <Sec n="10" title="Positive Exam Findings" color="teal">
               <table className="grid-t"><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
