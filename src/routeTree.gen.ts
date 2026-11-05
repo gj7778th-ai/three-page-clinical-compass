@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as SignsRouteImport } from './routes/signs'
@@ -20,6 +21,11 @@ import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentsRoute = ContentsRouteImport.update({
+  id: '/contents',
+  path: '/contents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -55,6 +61,7 @@ const RefSlugRoute = RefSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contents': typeof ContentsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contents': typeof ContentsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contents': typeof ContentsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contents'
     | '/library'
     | '/panels'
     | '/signs'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contents'
     | '/library'
     | '/panels'
     | '/signs'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/contents'
     | '/library'
     | '/panels'
     | '/signs'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContentsRoute: typeof ContentsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
   SignsRoute: typeof SignsRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contents': {
+      id: '/contents'
+      path: '/contents'
+      fullPath: '/contents'
+      preLoaderRoute: typeof ContentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContentsRoute: ContentsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,
   SignsRoute: SignsRoute,
