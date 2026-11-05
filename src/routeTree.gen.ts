@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PNumRouteImport } from './routes/p.$num'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PNumRoute = PNumRouteImport.update({
@@ -31,30 +37,34 @@ const RefSlugRoute = RefSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/library': typeof LibraryRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/library': typeof LibraryRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/library': typeof LibraryRoute
   '/p/$num': typeof PNumRoute
   '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/p/$num' | '/ref/$slug'
+  fullPaths: '/' | '/library' | '/p/$num' | '/ref/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/p/$num' | '/ref/$slug'
-  id: '__root__' | '/' | '/p/$num' | '/ref/$slug'
+  to: '/' | '/library' | '/p/$num' | '/ref/$slug'
+  id: '__root__' | '/' | '/library' | '/p/$num' | '/ref/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LibraryRoute: typeof LibraryRoute
   PNumRoute: typeof PNumRoute
   RefSlugRoute: typeof RefSlugRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/p/$num': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LibraryRoute: LibraryRoute,
   PNumRoute: PNumRoute,
   RefSlugRoute: RefSlugRoute,
 }
