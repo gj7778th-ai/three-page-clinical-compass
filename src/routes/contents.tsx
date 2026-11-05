@@ -1,0 +1,60 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import data from "@/data/refs/contents.json";
+
+type Group = { sys: string; items: { t: string; p: [number, string][] }[] };
+const all = data as Group[];
+const VARIANTS = ["New / acute", "Persistent / chronic", "Recurrent", "Red flags", "Child / adolescent", "Older / frail"];
+
+export const Route = createFileRoute("/contents")({
+  head: () => ({
+    meta: [
+      { title: "Presentations Index by Body System – GP Desktop Reference" },
+      { name: "description", content: "300 core GP presentations in 30 body-system groups, each linked to the matching presentation sheets." },
+      { property: "og:title", content: "Presentations Index by Body System – GP Desktop Reference" },
+      { property: "og:description", content: "Find any presentation fast: 30 systems, 300 symptoms, linked sheets." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Contents,
+});
+
+function Contents() {
+  const [q, setQ] = useState("");
+  const groups = useMemo(() => {
+    const s = q.toLowerCase();
+    return all
+      .map((g) => ({ ...g, items: g.items.filter((i) => !s || (g.sys + " " + i.t + " " + i.p.map((x) => x[1]).join(" ")).toLowerCase().includes(s)) }))
+      .filter((g) => g.items.length);
+  }, [q]);
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8">
+      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <h1 className="mt-2 font-display text-3xl font-bold text-primary">Presentations Index by Body System</h1>
+      <p className="mb-2 text-muted-foreground">300 core presentations in 30 groups. Open a symptom to jump to its sheets.</p>
+      <p className="mb-4 rounded-md border p-2 text-sm">For each symptom, think through these angles: {VARIANTS.join(" · ")}.</p>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 Search a symptom…" className="mb-4 w-full rounded-md border bg-card p-2" />
+      <nav className="mb-6 flex flex-wrap gap-2 text-sm">
+        {groups.map((g, i) => <a key={g.sys} href={`#g${i}`} className="rounded border bg-card px-2 py-1 hover:border-primary">{g.sys}</a>)}
+      </nav>
+      {groups.map((g, gi) => (
+        <section key={g.sys} id={`g${gi}`} className="mb-6">
+          <h2 className="mb-2 font-display text-xl font-bold text-primary">{g.sys} <span className="text-sm text-muted-foreground">({g.items.length})</span></h2>
+          <div className="grid gap-2 md:grid-cols-2">
+            {g.items.map((i) => (
+              <details key={i.t} className="rounded-md border bg-card p-3" open={!!q}>
+                <summary className="cursor-pointer font-medium">{i.t} <span className="text-xs text-muted-foreground">({i.p.length} sheets)</span></summary>
+                {i.p.length ? (
+                  <ul className="mt-2 list-disc pl-5 text-sm">
+                    {i.p.map(([n, t]) => <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary">{t}</Link></li>)}
+                  </ul>
+                ) : <p className="mt-2 text-sm text-muted-foreground">No dedicated sheet yet. Use search on the front page.</p>}
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
