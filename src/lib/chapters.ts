@@ -51,7 +51,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
 ];
 
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
-const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s));
+const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s) && !s.startsWith("@"));
 
 export const chapters = [
   ...CHAPTERS.map((c) => ({
