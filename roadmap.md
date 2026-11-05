@@ -41,3 +41,6 @@
 - [x] Diagnostic Panels by Presentation (386, telehealth companion) page in Part 3
 - [x] No triage/ABCDE/discriminating questions on admin, chat, complaint, ethics, work and insurance topics
 - [x] Presentations index: show positive exam findings + meaning per symptom
+- [ ] Write the remaining ~1,017 presentation sheets (in progress, background)
+- [ ] Write the remaining ~4,220 condition sheets (in progress, background)
+- [ ] Refresh index exam findings once new sheets exist
