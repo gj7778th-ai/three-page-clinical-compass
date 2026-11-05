@@ -36,3 +36,4 @@
 - Men's Health: add fatigue, low testosterone, anabolic steroid use, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, bent penis (Peyronie's), hypospadias.
 - [x] Teleconsultation chapter in Part 3 (steps, limitations, privacy/confidentiality, calling the patient, greetings, sign posting, ICE, wrapping up, indicating wind-up and goodbye, suitable vs unsuitable presentations) + full guide page
 - [ ] Give good numbers for clinical signs and imaging findings: sensitivity, specificity and likelihood ratios on exam signs and imaging findings in presentation sheets, condition pages, signs atlas and radiology guide
+- [ ] Payment towards completion of the app — waiting on the user to say what the payment is for (top up credits to finish the build, or charge readers to access the app).
