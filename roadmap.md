@@ -28,3 +28,6 @@
 - [ ] Write remaining conditions in MEDCOMPEND layout (Short Notes/Detailed Notes/Questions) and link every card to its write-up
 - [ ] Do not stretch sheets: let short content sit on a shorter page with blank space; no forced full-page fill
 - [ ] Sign picture library: illustrative images of physical signs (splinter haemorrhages, Osler nodes…) shown beside matching exam findings
+- GP domains: add "Population health" where required (recall/registries, immunisation cohorts, screening programs, Aboriginal & Torres Strait Islander health checks, rural/remote, CALD, occupational exposures).
+- Depression screening wherever required (PHQ-9/PHQ-2, GPMS, adolescent and perinatal screening) in every relevant presentation sheet.
+- Presentation sheets must carry a "Masquerades to rule out" block (Murtagh's masquerades) and a "Not to be missed" block.
