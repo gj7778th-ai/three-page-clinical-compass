@@ -8,4 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
-- Presentation sheets live as JSON in src/data/<system>/NNN.json; the full catalogue (src/data/catalogue.json) is grouped into book chapters in src/lib/chapters.ts — why: content is generated in batches and the home page shows unbuilt items as placeholders. Textbook-sourced topics use s="@<Chapter name>" plus src=<book> so they join a chapter directly.
+- Presentation sheets are JSON in src/data/cardio/NNN.json and src/data/pres/NNNN.json (catalogue n); condition write-ups are src/data/cond/NNNN.json (conditions.json n); all loaded on demand via import.meta.glob — why: thousands of sheets would bloat the bundle. Catalogue (src/data/catalogue.json) is grouped into chapters in src/lib/chapters.ts; textbook topics use s="@<Chapter name>". Display numbers P#/C#/S# are computed in chapters.ts.
