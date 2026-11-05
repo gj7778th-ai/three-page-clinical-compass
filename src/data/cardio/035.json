@@ -568,12 +568,155 @@
   "Call the clinic if you experience severe swelling in your legs or shortness of breath lying flat."
  ],
  "references": [
-  "RACGP Guidelines for preventive activities in general practice (Red Book) 9th Ed, 2016",
-  "Therapeutic Guidelines: Cardiovascular - Syncope and Orthostatic Hypotension, 2023",
-  "Australian Medicines Handbook (AMH) - Orthostatic Hypotension, 2023",
-  "Austroads Assessing Fitness to Drive (AFTD) - Syncope, 2022",
-  "CSANZ Guidelines for the management of Syncope, 2020",
-  "Heart Foundation - National Heart Failure Guidelines (for diuretic management), 2018"
+  "RACGP (2020) Orthostatic hypotension: A practical approach to investigation and management",
+  "AJGP (2020) Postural orthostatic tachycardia syndrome: A guide for GPs",
+  "Therapeutic Guidelines (e.g. eTG) Cardiovascular: Syncope and orthostatic hypotension",
+  "Heart Foundation: Clinical Information on Arrhythmias and Syncope",
+  "AMH (2024) Drug-induced orthostatic hypotension management",
+  "National Heart, Lung, and Blood Institute: POTS and OH diagnosis criteria"
  ],
- "presentation": "Doctor, I feel dizzy when standing up."
+ "presentation": "Doctor, I feel dizzy when standing up.",
+ "discriminators": [
+  {
+   "cause": "Orthostatic Hypotension (OH)",
+   "question": "Lightheadedness, blurred vision, or 'coat-hanger' pain specifically when standing? Relieved by sitting?",
+   "positive": "Yes – postural drop >20 mmHg systolic or >10 mmHg diastolic within 3 mins",
+   "followUp": "Check medications (antihypertensives, SGLT2i, TCAs); check B12/Folate/Hb"
+  },
+  {
+   "cause": "Vasovagal Syncope (Prodrome)",
+   "question": "Triggered by prolonged standing, heat, or pain? Preceded by nausea, warmth, or pallor?",
+   "positive": "Yes – 'fainting' feeling with triggers",
+   "followUp": "Tilt-table test (rarely needed); teach physical counter-pressure manoeuvres"
+  },
+  {
+   "cause": "Cardiac Arrhythmia",
+   "question": "Sudden onset regardless of posture? Palpitations, chest pain, or family history of sudden death?",
+   "positive": "Yes – blackouts without warning",
+   "followUp": "12-lead ECG, Holter monitor, echo; refer if structural heart disease"
+  },
+  {
+   "cause": "Dehydration / Hypovolaemia",
+   "question": "Recent vomiting, diarrhoea, or low fluid intake? Dark urine?",
+   "positive": "Yes – tachycardic + dry mucus membranes",
+   "followUp": "Fluid bolus/rehydration; check UEC for electrolytes/renal function"
+  },
+  {
+   "cause": "Autonomic Dysfunction (e.g. Parkinson's/Diabetes)",
+   "question": "History of Parkinson's, long-standing DM, or change in bowel/bladder/sweating?",
+   "positive": "Yes – neurogenic OH",
+   "followUp": "Supine/standing BP + HR (fixed HR suggests autonomic failure); screen for peripheral neuropathy"
+  },
+  {
+   "cause": "POTS (Postural Tachycardia Syndrome)",
+   "question": "High heart rate (>30 bpm rise) on standing without a BP drop? Usually younger patients?",
+   "positive": "Yes – palpitations/tremor on standing",
+   "followUp": "NASA lean test (10 min stand test); specialist referral"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Postural BP drop >20/10 mmHg",
+    "suggests": "Confirmed Orthostatic Hypotension"
+   },
+   {
+    "sign": "Heart rate increase >30 bpm (or >120 total)",
+    "suggests": "POTS or severe hypovolaemia"
+   },
+   {
+    "sign": "Fixed heart rate during BP drop",
+    "suggests": "Autonomic neuropathy"
+   },
+   {
+    "sign": "Irregular pulse / Bradycardia",
+    "suggests": "Arrhythmia causing orthostatic intolerance"
+   },
+   {
+    "sign": "Pallor / Slow capillary refill",
+    "suggests": "Anaemia or Shock"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Bradycardia / Heart block",
+    "suggests": "Reduced cardiac output on standing"
+   },
+   {
+    "finding": "Long QTc / Short QTc",
+    "suggests": "Arrhythmia risk"
+   },
+   {
+    "finding": "LVH / Q-waves",
+    "suggests": "Structural heart disease"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "FBC",
+    "result": "Low Hb",
+    "suggests": "Anaemia causing postural symptoms"
+   },
+   {
+    "test": "UEC",
+    "result": "High Urea/Cr ratio",
+    "suggests": "Dehydration"
+   },
+   {
+    "test": "B12 / Folate",
+    "result": "Low",
+    "suggests": "Subacute combined cord degeneration/neuropathy"
+   },
+   {
+    "test": "Morning Cortisol",
+    "result": "Low",
+    "suggests": "Addison's disease"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Echocardiogram",
+    "finding": "AS / HOCM / Reduced EF",
+    "suggests": "Cardiac outflow obstruction"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "brady",
+  "chb",
+  "af",
+  "lvh"
+ ],
+ "homeRemedies": [
+  "Increase fluid intake (2-3L/day) and salt intake (if not hypertensive)",
+  "Physical counter-pressure: leg crossing, thigh tensing, buttock clenching",
+  "Small, frequent meals to reduce postprandial hypotension",
+  "Avoid sudden standing: 'Dangle' legs over bed edge for 1 min before rising",
+  "Compression stockings (waist-high preferred) to reduce venous pooling"
+ ],
+ "homeCare": [
+  "Review and deprescribe: Tamsulosin, diuretics, vasodilators",
+  "Elevate head of bed (10-20 degrees) to reduce nocturnal diuresis",
+  "Home BP/HR diary including symptoms",
+  "Falls safety assessment: remove rugs, ensure adequate lighting"
+ ],
+ "procedures": [
+  {
+   "procedure": "NASA Lean Test / Active Stand Test",
+   "indication": "Standard GP clinic assessment for OH/POTS"
+  },
+  {
+   "procedure": "Tilt Table Testing",
+   "indication": "Unexplained syncope or suspected POTS/Autonomic failure"
+  },
+  {
+   "procedure": "24-hour Holter Monitor",
+   "indication": "Suspected paroxysmal arrhythmia"
+  },
+  {
+   "procedure": "Fludrocortisone / Midodrine trial",
+   "indication": "Refractory neurogenic orthostatic hypotension (PBS restricted)"
+  }
+ ]
 }

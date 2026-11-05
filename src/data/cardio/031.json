@@ -589,12 +589,179 @@
   "Stop taking your heart rate-lowering medication and see a doctor urgently if your resting pulse drops below 50 or you feel severely dizzy."
  ],
  "references": [
-  "RACGP Red Book: Guidelines for preventive activities in general practice (9th Ed, 2018)",
-  "National Heart Foundation of Australia / CSANZ: Clinical Guidelines for the Management of Atrial Fibrillation (2018)",
-  "Therapeutic Guidelines (eTG): Cardiovascular (2022)",
-  "Australian Medicines Handbook (AMH) (2024)",
-  "Austroads: Assessing Fitness to Drive (2022)",
-  "Heart Foundation: Australian Guideline for assessing and managing cardiovascular disease risk (2023)"
+  "RACGP (2020) Atrial fibrillation: Diagnosis and management",
+  "National Heart Foundation of Australia (2018) Clinical Guidelines for Management of AF",
+  "Therapeutic Guidelines (eTG) Cardiovascular: Arrhythmias (Updated 2024)",
+  "AJGP (2021) Palpitations: A practical approach to assessment in general practice",
+  "Australian Medicines Handbook (AMH) 2024: Antiarrhythmic drugs",
+  "CSANZ (2020) Position Statement on the Diagnosis and Management of SVT"
  ],
- "presentation": "Doctor, my heart beats too fast."
+ "presentation": "Doctor, my heart beats too fast.",
+ "discriminators": [
+  {
+   "cause": "Supraventricular Tachycardia (SVT)",
+   "question": "Sudden onset and offset of regular fast pounding? Not associated with exercise?",
+   "positive": "Yes - 'light switch' start/stop",
+   "followUp": "Perform Valsalva; ECG for SVT/WPW; check thyroid, electrolytes"
+  },
+  {
+   "cause": "Atrial Fibrillation (AF)",
+   "question": "Irregularly irregular heartbeat? Any history of stroke, hypertension, or alcohol use?",
+   "positive": "Yes - 'chaotic' fluttering",
+   "followUp": "ECG for AF; calculate CHA2DS2-VA score; TSH/LFTs; echo for valve/size"
+  },
+  {
+   "cause": "Ventricular Tachycardia (VT)",
+   "question": "Fast rhythm with syncope, near-syncope, or known structural heart disease?",
+   "positive": "Yes - 'dropped' to floor, chest pain",
+   "followUp": "Urgent ED transfer; ECG for wide complex tachy; check LVEF and prior MI"
+  },
+  {
+   "cause": "Hyperthyroidism",
+   "question": "Weight loss, heat intolerance, tremor, or anxiety with the fast heart rate?",
+   "positive": "Yes - sweaty, shaky",
+   "followUp": "Check TSH, T4, T3; examine for goitre and eye signs"
+  },
+  {
+   "cause": "Anaemia / Hypovolaemia",
+   "question": "Pale, breathless on exertion, or heavy menstrual/GI bleeding?",
+   "positive": "Yes - tired, dizzy on standing",
+   "followUp": "FBC (Hb), Iron studies; check postural BP and HR"
+  },
+  {
+   "cause": "Anxiety / Panic Disorder",
+   "question": "Associated with fear, tingling, or specific situational triggers?",
+   "positive": "Yes - situational or nocturnal panic",
+   "followUp": "Exclude organic causes first; GAD-7; Holter monitor to correlate symptoms"
+  },
+  {
+   "cause": "Medication / Stimulants",
+   "question": "High caffeine intake? Taking pseudoephedrine, salbutamol, or illicit stimulants?",
+   "positive": "Yes - excessive coffee, energy drinks, or Vicks",
+   "followUp": "Review medication list and substance use; trial of avoidance"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Irregularly irregular pulse",
+    "suggests": "Atrial Fibrillation"
+   },
+   {
+    "sign": "Radio-femoral delay / BP discrepancy",
+    "suggests": "Coarctation / Vascular cause"
+   },
+   {
+    "sign": "Lid lag, exophthalmos, tremor",
+    "suggests": "Thyrotoxicosis"
+   },
+   {
+    "sign": "Displaced apex beat, S3/S4, basal crackles",
+    "suggests": "Heart failure causing sinus tachy"
+   },
+   {
+    "sign": "Conjunctival pallor",
+    "suggests": "Anaemia"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Absent P waves, irregular RR intervals",
+    "suggests": "Atrial Fibrillation"
+   },
+   {
+    "finding": "Sawtooth waves in II, III, aVF",
+    "suggests": "Atrial Flutter"
+   },
+   {
+    "finding": "Narrow complex tachycardia, p-waves hidden",
+    "suggests": "AVNRT / SVT"
+   },
+   {
+    "finding": "Short PR interval, Delta wave",
+    "suggests": "WPW Syndrome"
+   },
+   {
+    "finding": "Broad complex tachycardia (>120ms)",
+    "suggests": "VT until proven otherwise"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "TSH",
+    "result": "Low",
+    "suggests": "Hyperthyroidism"
+   },
+   {
+    "test": "FBC",
+    "result": "Low Hb",
+    "suggests": "Anaemia"
+   },
+   {
+    "test": "Electrolytes (K+, Mg2+)",
+    "result": "Low",
+    "suggests": "Pro-arrhythmic state"
+   },
+   {
+    "test": "Urine Drug Screen",
+    "result": "Positive stimulants",
+    "suggests": "Sympathomimetic effect"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Echocardiogram",
+    "finding": "Dilated LA, valvular disease, or low EF",
+    "suggests": "Structural substrate for AF/VT"
+   },
+   {
+    "modality": "Holter Monitor (24h-7d)",
+    "finding": "Symptom-rhythm correlation",
+    "suggests": "Diagnostic for paroxysmal events"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "af",
+  "flutter",
+  "svt",
+  "vt",
+  "wpw",
+  "pe"
+ ],
+ "homeRemedies": [
+  "Vagal manoeuvres: Modified Valsalva (blow into 10mL syringe, then lay flat with legs raised)",
+  "Cold water immersion: Diving reflex (face in ice-cold water)",
+  "Avoidance: Eliminate caffeine, nicotine, and alcohol triggers",
+  "Stress management: Square breathing, progressive muscle relaxation"
+ ],
+ "homeCare": [
+  "Pulse checking: Teach patient to self-palpate radial pulse for regularity",
+  "Symptom diary: Record date, time, duration, and triggers (e.g., lack of sleep)",
+  "Alcohol moderation: 'Holiday Heart' avoidance (limit to <2 standard drinks/day)",
+  "Medication adherence: Importance of anticoagulation in AF (PBS: Apixaban/Rivaroxaban)"
+ ],
+ "procedures": [
+  {
+   "procedure": "DC Cardioversion",
+   "indication": "Haemodynamically unstable tachyarrhythmia or planned AF rhythm control"
+  },
+  {
+   "procedure": "Catheter Ablation",
+   "indication": "Recurrent SVT, Atrial Flutter, or symptomatic AF"
+  },
+  {
+   "procedure": "Electrophysiology Study (EPS)",
+   "indication": "Inducible arrhythmias, pre-excitation (WPW)"
+  },
+  {
+   "procedure": "ICD Insertion",
+   "indication": "Primary/Secondary prevention of SCD (VT/VF) in low EF"
+  },
+  {
+   "procedure": "Permanent Pacemaker (PPM)",
+   "indication": "Tachy-brady syndrome (Sick Sinus Syndrome)"
+  }
+ ]
 }

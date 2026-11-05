@@ -561,12 +561,161 @@
   "Return for review if palpitations become more frequent, last longer, or interfere with sleep"
  ],
  "references": [
-  "RACGP Guidelines for Preventive Activities in General Practice (Red Book) 9th Ed 2022",
-  "CSANZ / Heart Foundation Australian Guidelines for the Diagnosis and Management of AF 2018 (Update 2020)",
-  "Therapeutic Guidelines: Cardiovascular (Version 9, 2022)",
-  "Australian Medicines Handbook (AMH) 2024",
-  "Austroads Assessing Fitness to Drive (AFTD) 2022",
-  "National Heart Foundation of Australia (NHFA) Arrhythmia algorithms"
+  "National Heart Foundation of Australia & CSANZ: Australian Clinical Guidelines for Management of Atrial Fibrillation (2018/2024)",
+  "Therapeutic Guidelines (eTG): Cardiovascular - Palpitations (Updated 2023)",
+  "RACGP: AFP - Palpitations: A practical approach to assessment and investigation (2011)",
+  "AJGP: Approach to Atrial Fibrillation in General Practice (2020)",
+  "Australian Medicines Handbook (AMH): Antiarrhythmic drug monographs",
+  "RACGP: Red flags for palpitations in the primary care setting"
  ],
- "presentation": "Doctor, my heart sometimes beats irregularly."
+ "presentation": "Doctor, my heart sometimes beats irregularly.",
+ "discriminators": [
+  {
+   "cause": "Atrial Fibrillation (AF)",
+   "question": "Irregularly irregular? Short of breath or dizzy?",
+   "positive": "Yes - 'flip-flopping', erratic pulse",
+   "followUp": "ECG; assess CHA2DS2-VA score; check TFTs/U&Es; Echo for structural heart disease"
+  },
+  {
+   "cause": "Ectopic Beats (PVC/PAC)",
+   "question": "Feels like a 'skipped' beat or a hard 'thump' afterward?",
+   "positive": "Yes - often at rest/night",
+   "followUp": "Reassure if structurally normal heart; 24h Holter if high burden or symptomatic"
+  },
+  {
+   "cause": "SVT",
+   "question": "Sudden onset/offset racing? Rate >150 bpm?",
+   "positive": "Yes - 'flip switched' sensation",
+   "followUp": "Vagal manoeuvres; ECG during episode; consider Holter/Event monitor; refer for ablation"
+  },
+  {
+   "cause": "Ventricular Tachycardia",
+   "question": "Palpitations + syncope/near-syncope or chest pain?",
+   "positive": "Yes - sudden collapse or pre-syncope",
+   "followUp": "Emergency transfer; check electrolytes, QTc; assess for ischaemia or cardiomyopathy"
+  },
+  {
+   "cause": "Hyperthyroidism",
+   "question": "Palpitations + weight loss, heat intolerance, or tremor?",
+   "positive": "Yes - anxious, sweaty, fine tremor",
+   "followUp": "Check TSH, fT4, T3; thyroid exam (goitre/bruit)"
+  },
+  {
+   "cause": "Medication/Substance",
+   "question": "Excessive caffeine, nicotine, alcohol, or ventolin use?",
+   "positive": "Yes - temporal link to intake",
+   "followUp": "Trial of withdrawal/reduction; check for OTC decongestants or herbal stimulants"
+  },
+  {
+   "cause": "Anaemia / Hypovolemia",
+   "question": "Palpitations on exertion? Pale or heavy periods?",
+   "positive": "Yes - lethargy, exertional SOB",
+   "followUp": "FBC, Ferritin; check postural BP"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Irregularly irregular pulse",
+    "suggests": "AF or frequent ectopics"
+   },
+   {
+    "sign": "Radio-femoral delay / Bruit",
+    "suggests": "Vascular disease / Coarctation"
+   },
+   {
+    "sign": "Displaced apex / S3 / Murmurs",
+    "suggests": "Structural heart disease / Failure"
+   },
+   {
+    "sign": "Fine tremor, lid lag, goitre",
+    "suggests": "Thyrotoxicosis"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Absent P waves, irregular baseline",
+    "suggests": "AF"
+   },
+   {
+    "finding": "Sawtooth waves in II, III, aVF",
+    "suggests": "Atrial Flutter"
+   },
+   {
+    "finding": "Short PR interval + Delta wave",
+    "suggests": "WPW Syndrome"
+   },
+   {
+    "finding": "Prolonged QTc (>470ms M, >480ms F)",
+    "suggests": "Risk of Torsades de Pointes"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "TSH",
+    "result": "Suppressed",
+    "suggests": "Hyperthyroidism"
+   },
+   {
+    "test": "Electrolytes (K, Mg, Ca)",
+    "result": "Low",
+    "suggests": "Increased membrane excitability"
+   },
+   {
+    "test": "FBC",
+    "result": "Low Hb",
+    "suggests": "High-output state (Anaemia)"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Transthoracic Echo",
+    "finding": "Dilated LA / Low EF",
+    "suggests": "AF risk / Cardiomyopathy"
+   },
+   {
+    "modality": "Holter Monitor",
+    "finding": "Symptom-rhythm correlation",
+    "suggests": "Diagnostic for intermittent rhythm"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "af",
+  "flutter",
+  "svt",
+  "vt",
+  "brady",
+  "wpw",
+  "firstdeg"
+ ],
+ "homeRemedies": [
+  "Valsalva manoeuvre: Blow into 10mL syringe for 15s then lie flat with legs raised",
+  "Caffeine/Alcohol reduction: Limit coffee to <2/day, avoid energy drinks",
+  "Stress management: Mindfulness, sleep hygiene, yoga"
+ ],
+ "homeCare": [
+  "Pulse checking: Teach patient/carer to palpate radial pulse for 30s",
+  "Symptom diary: Record date, time, duration, and triggers (e.g. caffeine, stress)",
+  "Medication adherence: Importance of anticoagulation in AF (e.g. Apixaban/Rivaroxaban)"
+ ],
+ "procedures": [
+  {
+   "procedure": "DC Cardioversion",
+   "indication": "Haemodynamically unstable AF/SVT or elective AF rhythm control"
+  },
+  {
+   "procedure": "Catheter Ablation",
+   "indication": "Refractory SVT, Atrial Flutter, or symptomatic AF"
+  },
+  {
+   "procedure": "Pacemaker Insertion",
+   "indication": "Symptomatic bradycardia or Mobitz II / 3rd degree heart block"
+  },
+  {
+   "procedure": "ICD Placement",
+   "indication": "Secondary prevention of VT/VF or primary prevention in low EF"
+  }
+ ]
 }

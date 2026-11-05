@@ -570,12 +570,148 @@
   "Stop taking NSAIDs and seek help if you notice black tarry stools or vomit resembling coffee grounds."
  ],
  "references": [
-  "RACGP Silver Book - Management of Chest Pain in General Practice (2020)",
-  "Therapeutic Guidelines (eTG) - Respiratory and Cardiovascular (2023)",
-  "Cardiac Society of Australia and New Zealand (CSANZ) Pericarditis Guidelines (2021)",
-  "Australian Medicines Handbook (AMH) (2023)",
-  "Heart Foundation Australia - Acute Coronary Syndromes (2018)",
-  "Austroads Assessing Fitness to Drive (AFTD) Guidelines (2022)"
+  "RACGP (2022). Chest Pain: Initial assessment and management in general practice.",
+  "AJGP (2020). Pleuritic chest pain: Sorting through the differential diagnoses.",
+  "Therapeutic Guidelines (2023). Cardiovascular: Acute pericarditis management.",
+  "Heart Foundation Australia. Clinical guidance for the management of ACS.",
+  "Life in the Fast Lane (LITFL). ECG Library: Pulmonary Embolism and Pericarditis.",
+  "Agency for Clinical Innovation (NSW). Pulmonary Embolism: Management in the ED."
  ],
- "presentation": "Doctor, I have chest pain when breathing."
+ "presentation": "Doctor, I have chest pain when breathing.",
+ "discriminators": [
+  {
+   "cause": "Pulmonary Embolism",
+   "question": "Sudden onset pain + SOB? Recent flight, surgery, OCP/HRT, or calf swelling?",
+   "positive": "Yes - high risk Wells score",
+   "followUp": "Assess haemodynamic stability; D-dimer if low risk, CTPA/V/Q if high risk"
+  },
+  {
+   "cause": "Pneumothorax",
+   "question": "Sudden sharp pain + SOB? Tall thin male, smoker, or known COPD/Asthma?",
+   "positive": "Yes - reduced breath sounds one side",
+   "followUp": "Examine for tracheal shift (tension); urgent CXR or ED transfer"
+  },
+  {
+   "cause": "Pericarditis",
+   "question": "Sharp pain worse lying flat/breathing in, better sitting forward? Recent viral symptoms?",
+   "positive": "Yes - positional relief",
+   "followUp": "Listen for friction rub; ECG for widespread ST elevation; Ibuprofen + Colchicine"
+  },
+  {
+   "cause": "Pleurisy / Pneumonia",
+   "question": "Pain with deep breath + cough, fever, or sputum?",
+   "positive": "Yes - localized sharp pain",
+   "followUp": "Auscultate for crackles/bronchial breathing; CXR, FBC, CRP"
+  },
+  {
+   "cause": "Costochondritis / MSK",
+   "question": "Pain strictly localized? Reproducible by palpating chest wall or moving arm?",
+   "positive": "Yes - point tenderness",
+   "followUp": "Reassure; simple analgesia; exclude serious pathology first"
+  },
+  {
+   "cause": "ACS (Atypical)",
+   "question": "Pleuritic-type pain but with sweatiness, nausea, or radiation to jaw?",
+   "positive": "Yes - requires exclusion",
+   "followUp": "ECG within 10 mins; serial troponins; treat as ACS until proven otherwise"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Unilateral absent breath sounds + hyper-resonance",
+    "suggests": "Pneumothorax"
+   },
+   {
+    "sign": "Pleural friction rub (creaking leather sound)",
+    "suggests": "Pleuritis / PE / Pneumonia"
+   },
+   {
+    "sign": "Fever + bronchial breathing + dullness to percussion",
+    "suggests": "Pneumonia"
+   },
+   {
+    "sign": "Tachycardia + Tachypnoea + Calf swelling",
+    "suggests": "PE / DVT"
+   },
+   {
+    "sign": "Pericardial rub (scratching sound)",
+    "suggests": "Pericarditis"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "S1Q3T3 pattern / RBBB / Sinus Tachycardia",
+    "suggests": "Pulmonary Embolism (RV strain)"
+   },
+   {
+    "finding": "Widespread concave ST elevation + PR depression",
+    "suggests": "Pericarditis"
+   },
+   {
+    "finding": "New LBBB or ST elevation",
+    "suggests": "STEMI (atypical presentation)"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "D-dimer",
+    "result": "Elevated",
+    "suggests": "VTE (needs imaging if high clinical suspicion)"
+   },
+   {
+    "test": "hs-Troponin",
+    "result": "Elevated",
+    "suggests": "MI, Myocarditis, or large PE"
+   },
+   {
+    "test": "FBC / CRP",
+    "result": "Leucocytosis / High CRP",
+    "suggests": "Infection or inflammatory pleurisy"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "CXR",
+    "finding": "Pleural line / consolidation / effusion",
+    "suggests": "Pneumothorax / Pneumonia / Pleurisy"
+   },
+   {
+    "modality": "CTPA",
+    "finding": "Intraluminal filling defect",
+    "suggests": "Pulmonary Embolism"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "pe",
+  "pericarditis",
+  "stemi",
+  "af"
+ ],
+ "homeRemedies": [
+  "MSK: NSAID gel, warm compress, avoid heavy lifting",
+  "Pericarditis: Strict rest from strenuous exercise until markers normalise",
+  "Infection: Adequate hydration, paracetamol for fever, rest"
+ ],
+ "homeCare": [
+  "Red flag education: Seek ED if sudden SOB, coughing blood, or fainting",
+  "Smoking cessation advice to reduce recurrence of pneumothorax/PE",
+  "VTE prophylaxis awareness for future travel or surgery"
+ ],
+ "procedures": [
+  {
+   "procedure": "Pleural aspiration / Chest drain",
+   "indication": "Large or symptomatic pneumothorax"
+  },
+  {
+   "procedure": "Anticoagulation (NOAC/Warfarin)",
+   "indication": "Confirmed Pulmonary Embolism"
+  },
+  {
+   "procedure": "Thoracocentesis",
+   "indication": "Large pleural effusion for diagnostic/therapeutic relief"
+  }
+ ]
 }
