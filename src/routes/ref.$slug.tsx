@@ -1,0 +1,87 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import pathology from "@/data/refs/pathology.html?raw";
+import radiology from "@/data/refs/radiology.html?raw";
+import fps from "@/data/refs/fps.html?raw";
+import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
+import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
+import ctRing from "@/assets/img-ct-ring-lesion.jpg";
+import usStones from "@/assets/img-us-gallstones.jpg";
+import gram from "@/assets/img-micro-gram-cocci.jpg";
+import bcc from "@/assets/img-biopsy-bcc.jpg";
+import malaria from "@/assets/img-film-malaria.jpg";
+
+type Pic = { src: string; title: string; findings: string };
+const REFS: Record<string, { title: string; intro: string; html: string; pics: Pic[] }> = {
+  pathology: {
+    title: "Choosing & Interpreting Pathology",
+    intro: "Combined Pathology Test Selection Guide (Australian Clinical Labs + Dorevitch), with microscopy and biopsy examples.",
+    html: pathology,
+    pics: [
+      { src: gram, title: "Gram stain – gram-positive cocci in clusters", findings: "Purple cocci in grape-like clusters among neutrophils → Staphylococcus (e.g. S. aureus in abscess/cellulitis pus)." },
+      { src: malaria, title: "Thin blood film – P. falciparum", findings: "Multiple delicate ring forms inside normal-sized red cells, some double chromatin dots → falciparum malaria: same-day referral." },
+      { src: bcc, title: "Skin biopsy (H&E) – basal cell carcinoma", findings: "Nests of basaloid cells with peripheral palisading and retraction clefts from stroma → BCC." },
+    ],
+  },
+  radiology: {
+    title: "Choosing & Interpreting Imaging",
+    intro: "Radiology findings by organ and modality, imaging indications by system, antenatal schedule and TNM examples.",
+    html: radiology,
+    pics: [
+      { src: cxrPneumonia, title: "CXR – right lower lobe pneumonia", findings: "Dense consolidation at right base with air bronchograms; right hemidiaphragm silhouette lost." },
+      { src: cxrPtx, title: "CXR – left tension pneumothorax", findings: "Absent lung markings on the left, collapsed lung, mediastinum shifted to the right → immediate decompression." },
+      { src: ctRing, title: "CT brain (contrast) – ring-enhancing lesion", findings: "Ring enhancement with central necrosis and surrounding vasogenic oedema → abscess, glioblastoma or metastasis." },
+      { src: usStones, title: "Ultrasound – gallstones", findings: "Echogenic foci in the gallbladder with posterior acoustic shadowing → cholelithiasis." },
+    ],
+  },
+  fps: {
+    title: "Focused Psychological Strategies – Process",
+    intro: "Steps for providing Medicare Focused Psychological Strategies in general practice.",
+    html: fps,
+    pics: [],
+  },
+};
+
+export const Route = createFileRoute("/ref/$slug")({
+  loader: ({ params }) => {
+    const r = REFS[params.slug];
+    if (!r) throw notFound();
+    return { title: r.title, intro: r.intro };
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title ?? "Reference"} – GP Desktop Reference` },
+      { name: "description", content: loaderData?.intro ?? "" },
+      { property: "og:title", content: `${loaderData?.title ?? "Reference"} – GP Desktop Reference` },
+      { property: "og:description", content: loaderData?.intro ?? "" },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: RefPage,
+});
+
+function RefPage() {
+  const { slug } = Route.useParams();
+  const r = REFS[slug]!;
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8">
+      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <h1 className="sheet-title mt-2 text-3xl">{r.title}</h1>
+      <p className="mb-6 text-muted-foreground">{r.intro}</p>
+      {r.pics.length > 0 && (
+        <section className="sec blue mb-6">
+          <div className="sec-h">Picture examples (illustrative teaching images, AI-generated – not real patient images)</div>
+          <div className="grid gap-4 p-3 sm:grid-cols-2 lg:grid-cols-4">
+            {r.pics.map((p) => (
+              <figure key={p.title} className="rounded-md border bg-card p-2">
+                <img src={p.src} alt={p.title} loading="lazy" width={816} height={816} className="aspect-square w-full rounded object-cover" />
+                <figcaption className="mt-2 text-sm"><b>{p.title}</b><br />{p.findings}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      <article className="ref-doc" dangerouslySetInnerHTML={{ __html: r.html }} />
+    </main>
+  );
+}

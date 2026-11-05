@@ -60,11 +60,15 @@ function Index() {
               <span className="flex-1">{ci + 1}. {c.name}</span>
               <span className="text-sm font-normal">S{c.topics[0]!.seq}–S{c.topics.at(-1)!.seq}</span>
             </button>
+            {isOpen && c.ref && (
+              <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
+            )}
             {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}><Placeholder label={`S${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
         );
       })}
 
+      <Link to="/ref/$slug" params={{ slug: "fps" }} className="mb-3 block text-sm underline">Psychiatry: Focused Psychological Strategies – process guide</Link>
       <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 2 – Patient Presentations</h2>
       {presentationChapters.map((c, ci) => {
         const items = c.items.filter((p) => match(p.t));
