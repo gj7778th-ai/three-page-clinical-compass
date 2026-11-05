@@ -17,6 +17,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Endocrine & Metabolic", sections: ["Endocrine, diabetes and metabolic presentations"] },
   { name: "Eyes", sections: ["Eye and vision presentations"] },
   { name: "Ears, Nose, Throat & Face", sections: ["Ear, nose, throat and oral presentations"] },
+  { name: "Mouth & Throat", sections: ["Mouth and throat presentations"] },
   { name: "Skin", sections: ["Dermatology, hair and nail presentations", "Skin diseases and inflammatory dermatoses", "Skin infections, wounds and ulceration", "Skin cancers and suspicious lesions", "Lumps, bumps, cysts and soft-tissue masses"] },
   { name: "STIs & Sexual Health", sections: ["Sexual health medicine and sexually transmitted infections"] },
   { name: "Infections & Immunology", sections: ["Infectious diseases, allergies and immunology"] },
