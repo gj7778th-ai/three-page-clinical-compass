@@ -564,12 +564,153 @@
   "If pregnant and BP spikes or you get severe headaches/visual changes, seek urgent obstetric care"
  ],
  "references": [
-  "National Heart Foundation of Australia: Guideline for the diagnosis and management of hypertension (2016)",
-  "Australian CVD Risk Calculator / Guidelines (2023 Update)",
-  "RACGP Red Book: Guidelines for preventive activities in general practice (9th Ed, 2016)",
-  "Therapeutic Guidelines: Cardiovascular (Version 7, 2018)",
-  "Australian Medicines Handbook (AMH) 2023",
-  "Austroads: Assessing Fitness to Drive (2022)"
+  "Guideline for the diagnosis and management of hypertension in adults (Heart Foundation 2016/updated 2024)",
+  "RACGP: Hypertension - Prevention and management in general practice",
+  "Therapeutic Guidelines (eTG): Hypertension management (2023)",
+  "AJGP: Identifying and managing secondary hypertension (2020)",
+  "NHFA/CSANZ: Position statement on ambulatory blood pressure monitoring",
+  "PBS: Criteria for subsidised 24-hour ambulatory blood pressure monitoring (Item 11607)"
  ],
- "presentation": "Doctor, I have high blood pressure."
+ "presentation": "Doctor, I have high blood pressure.",
+ "discriminators": [
+  {
+   "cause": "Hypertensive Emergency",
+   "question": "Sudden headache, blurred vision, chest pain, or confusion?",
+   "positive": "Yes - symptoms of end-organ damage",
+   "followUp": "BP >180/120 + symptoms = urgent ED transfer; do not lower BP rapidly in primary care."
+  },
+  {
+   "cause": "White Coat Hypertension",
+   "question": "Is your BP only high at the clinic but normal at home?",
+   "positive": "Yes - 'I feel stressed at the doctors'",
+   "followUp": "Arrange Ambulatory BP Monitoring (ABPM) or Home BP Monitoring (HBPM) to confirm."
+  },
+  {
+   "cause": "Secondary Hypertension (Renal)",
+   "question": "History of kidney disease or sudden onset <30 years old?",
+   "positive": "Yes - known CKD or family history",
+   "followUp": "Check UEC, ACR, and Renal Artery Ultrasound (bruits)."
+  },
+  {
+   "cause": "Secondary Hypertension (Endocrine)",
+   "question": "Frequent sweating, palpitations, or unexplained low potassium?",
+   "positive": "Yes - episodic 'attacks'",
+   "followUp": "Screen for Conn's (Aldo/Renin ratio) or Phaeochromocytoma (metanephrines)."
+  },
+  {
+   "cause": "Obstructive Sleep Apnoea",
+   "question": "Do you snore loudly, wake gasping, or feel tired all day?",
+   "positive": "Yes - STOP-BANG score high",
+   "followUp": "Refer for sleep study; OSA is a common driver of resistant hypertension."
+  },
+  {
+   "cause": "Medication Induced",
+   "question": "Are you taking NSAIDs, OCP, steroids, or decongestants?",
+   "positive": "Yes - regular Ibuprofen or Prednisolone",
+   "followUp": "Deprescribe if possible or switch to safer alternatives (e.g., paracetamol)."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "S4 gallop, displaced apex beat",
+    "suggests": "LV Hypertrophy / Heart failure"
+   },
+   {
+    "sign": "Abdominal bruits",
+    "suggests": "Renal artery stenosis"
+   },
+   {
+    "sign": "Radio-femoral delay",
+    "suggests": "Coarctation of the aorta"
+   },
+   {
+    "sign": "Fundoscopy: Haemorrhages, exudates, papilloedema",
+    "suggests": "Grade 3-4 Hypertensive Retinopathy"
+   },
+   {
+    "sign": "BMI >30, increased neck circumference",
+    "suggests": "Metabolic syndrome / OSA"
+   }
+  ],
+  "ecg": [
+   {
+    "sign": "Sokolow-Lyon criteria (S V1 + R V5/V6 >35mm)",
+    "suggests": "LVH from chronic pressure overload"
+   },
+   {
+    "sign": "T-wave inversion in lateral leads",
+    "suggests": "LVH with 'strain' pattern"
+   },
+   {
+    "sign": "Prominent P-waves",
+    "suggests": "Left atrial enlargement"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "eGFR / Creatinine",
+    "result": "Decreased / Elevated",
+    "suggests": "Hypertensive nephropathy or primary renal cause"
+   },
+   {
+    "test": "Urine ACR",
+    "result": ">2.5 mg/mmol (M) / >3.5 mg/mmol (F)",
+    "suggests": "End-organ damage (Microalbuminuria)"
+   },
+   {
+    "test": "Potassium",
+    "result": "Low (<3.5 mmol/L)",
+    "suggests": "Primary Aldosteronism"
+   },
+   {
+    "test": "Fasting Lipids / HbA1c",
+    "result": "Elevated",
+    "suggests": "High total cardiovascular risk"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Echocardiogram",
+    "finding": "Increased wall thickness / LA enlargement",
+    "suggests": "Structural heart disease"
+   },
+   {
+    "modality": "Renal Ultrasound",
+    "finding": "Asymmetric kidney size",
+    "suggests": "Renovascular disease"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "lvh",
+  "af"
+ ],
+ "homeRemedies": [
+  "Reduce salt intake: <5g salt (2000mg sodium) per day",
+  "Limit alcohol: Max 2 standard drinks/day with 2 alcohol-free days",
+  "Dietary changes: Increase fruit/veg (DASH diet) and potassium intake",
+  "Stress management: Mindfulness and regular sleep hygiene"
+ ],
+ "homeCare": [
+  "Home BP Monitoring (HBPM): Twice daily (morning and evening) for 7 days before review",
+  "Smoking cessation: Referral to Quitline 13 7848",
+  "Physical activity: 30 mins moderate intensity most days",
+  "Weight loss: Target BMI 18.5-24.9 and waist <94cm (M) / <80cm (F)"
+ ],
+ "procedures": [
+  {
+   "procedure": "Ambulatory BP Monitoring (ABPM)",
+   "indication": "Gold standard for diagnosing hypertension (PBS-subsidised if clinic BP 140/90 to 180/110)"
+  },
+  {
+   "procedure": "Starting Pharmacotherapy",
+   "indication": "Grade 2 (>160/100) OR Grade 1 (>140/90) with high CV risk/end-organ damage"
+  },
+  {
+   "procedure": "Renal Artery Stenting",
+   "indication": "Refractory hypertension with significant renal artery stenosis"
+  }
+ ]
 }

@@ -586,12 +586,175 @@
   "Withhold your fluid tablets (diuretics) and seek review if experiencing severe dizziness on standing, vomiting, or diarrhoea."
  ],
  "references": [
-  "Therapeutic Guidelines: Cardiovascular (2023)",
-  "RACGP Guidelines for Preventive Activities in General Practice 9th Ed (2022)",
-  "National Heart Foundation of Australia Heart Failure Guidelines (2018 / 2022 update)",
-  "Australian Medicines Handbook (AMH) (2024)",
-  "Austroads Assessing Fitness to Drive (2022)",
-  "CSANZ Venous Thromboembolism Guidelines (2019)"
+  "Therapeutic Guidelines (e.g. Cardiovascular, Renal). eTG complete.",
+  "RACGP. (2022). Heart failure: Management in general practice.",
+  "AJGP. (2018). Peripheral oedema: A clinical approach to diagnosis and management.",
+  "National Heart Foundation of Australia. (2018). Heart Failure Guidelines.",
+  "Gorman, W. P., et al. (2000/Updated). Swollen lower limb. Australian Family Physician.",
+  "Australasian College of Phlebology. Clinical Practice Guidelines for Venous Disease.",
+  "AMH. (2024). Diuretics and CCB prescribing notes."
  ],
- "presentation": "Doctor, my feet and legs are swollen."
+ "presentation": "Doctor, my feet and legs are swollen.",
+ "discriminators": [
+  {
+   "cause": "Congestive Heart Failure",
+   "question": "Short of breath lying flat (orthopnoea) or waking up gasping (PND)? History of IHD/HTN?",
+   "positive": "Yes – bilateral pitting oedema, SOB",
+   "followUp": "Check JVP, S3, lung crackles; order BNP, ECG, Echo. Start Frusemide 20–40mg (PBS)."
+  },
+  {
+   "cause": "Deep Vein Thrombosis",
+   "question": "Is the swelling one-sided? Recent surgery, long flight, or cancer history?",
+   "positive": "Yes – unilateral, painful, red, warm",
+   "followUp": "Wells Score; D-dimer if low risk, Doppler Ultrasound if high risk. Anticoagulation if confirmed."
+  },
+  {
+   "cause": "Chronic Venous Insufficiency",
+   "question": "Aching/heaviness worse at end of day? Skin changes like staining or ulcers?",
+   "positive": "Yes – haemosiderin staining, varicose veins",
+   "followUp": "Exclude DVT; trial compression stockings (Class 2), skin care, leg elevation."
+  },
+  {
+   "cause": "Lymphoedema",
+   "question": "History of lymph node removal, radiation, or pelvic surgery? Skin feels thick/woody?",
+   "positive": "Yes – non-pitting, involves dorsum of foot/toes",
+   "followUp": "Stemmer sign positive; refer to lymphoedema specialist/physio for complex decongestive therapy."
+  },
+  {
+   "cause": "Drug-induced",
+   "question": "Started new BP meds (CCBs), NSAIDs, or steroids recently?",
+   "positive": "Yes – started Amlodipine or Prednisolone recently",
+   "followUp": "Review medication; swap Amlodipine to ACEi/ARB or add ACEi to mitigate CCB-induced oedema."
+  },
+  {
+   "cause": "Renal Failure / Nephrotic Syndrome",
+   "question": "Puffy eyes in morning? Frothy urine? Known CKD or Diabetes?",
+   "positive": "Yes – generalized oedema (anasarca)",
+   "followUp": "Urine ACR/PCR for proteinuria, UEC for eGFR, LFTs for Albumin."
+  },
+  {
+   "cause": "Liver Cirrhosis",
+   "question": "History of alcohol excess or Hepatitis? Abdominal swelling (ascites)?",
+   "positive": "Yes – swelling + jaundice/spider naevi",
+   "followUp": "LFTs, Coags (INR), Liver Ultrasound; check for low Albumin."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Bilateral pitting oedema + raised JVP",
+    "suggests": "Right-sided heart failure / Fluid overload"
+   },
+   {
+    "sign": "Unilateral calf swelling >3cm vs other side",
+    "suggests": "DVT"
+   },
+   {
+    "sign": "Haemosiderin staining / Lipodermatosclerosis",
+    "suggests": "Chronic Venous Insufficiency"
+   },
+   {
+    "sign": "Stemmer sign (cannot pinch skin on 2nd toe)",
+    "suggests": "Lymphoedema"
+   },
+   {
+    "sign": "Periorbital oedema + shifting dullness",
+    "suggests": "Nephrotic syndrome / Cirrhosis"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Q waves, ST changes, T-wave inversion",
+    "suggests": "Ischaemic heart disease / Prior MI"
+   },
+   {
+    "finding": "LVH (S in V1 + R in V5/6 >35mm)",
+    "suggests": "Hypertensive heart disease"
+   },
+   {
+    "finding": "Atrial Fibrillation",
+    "suggests": "Risk factor for HF and DVT/PE"
+   },
+   {
+    "finding": "Right axis deviation / RBBB",
+    "suggests": "Cor Pulmonale / RV strain"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "NT-proBNP",
+    "result": "Elevated (>125 pg/mL non-acute)",
+    "suggests": "Heart Failure"
+   },
+   {
+    "test": "Albumin",
+    "result": "Low (<35 g/L)",
+    "suggests": "Nephrotic syndrome, Cirrhosis, Malnutrition"
+   },
+   {
+    "test": "Creatinine / eGFR",
+    "result": "Abnormal",
+    "suggests": "Renal impairment"
+   },
+   {
+    "test": "TSH",
+    "result": "High",
+    "suggests": "Hypothyroidism (Myxoedema)"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Duplex Ultrasound",
+    "finding": "Non-compressible vein",
+    "suggests": "DVT"
+   },
+   {
+    "modality": "Echocardiogram",
+    "finding": "Reduced LVEF or diastolic dysfunction",
+    "suggests": "Heart Failure (HFrEF or HFpEF)"
+   },
+   {
+    "modality": "CXR",
+    "finding": "Cardiomegaly, Kerley B lines, effusions",
+    "suggests": "Congestive Heart Failure"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "lvh",
+  "af",
+  "pe",
+  "stemi",
+  "firstdeg"
+ ],
+ "homeRemedies": [
+  "Leg elevation: Raise legs above heart level for 30 mins 3-4 times daily",
+  "Exercise: Regular walking to improve calf muscle pump",
+  "Salt reduction: <2g sodium per day to reduce fluid retention",
+  "Skin care: Daily moisturiser to prevent stasis dermatitis and cellulitis"
+ ],
+ "homeCare": [
+  "Compression stockings: Grade 1 or 2 if no arterial disease (ABI >0.8)",
+  "Weight monitoring: Daily weights for HF patients; notify GP if >2kg gain in 2 days",
+  "Fluid restriction: As advised by GP/Cardiologist (e.g., 1.5L/day)",
+  "Medication adherence: Don't skip diuretics; avoid OTC NSAIDs (Nurofen/Voltaren)"
+ ],
+ "procedures": [
+  {
+   "procedure": "Compression Bandaging",
+   "indication": "Venous ulceration / Severe CVI"
+  },
+  {
+   "procedure": "Endovenous Ablation / Sclerotherapy",
+   "indication": "Symptomatic Varicose Veins"
+  },
+  {
+   "procedure": "Paracentesis",
+   "indication": "Tense Ascites secondary to Cirrhosis"
+  },
+  {
+   "procedure": "Manual Lymphatic Drainage",
+   "indication": "Lymphoedema"
+  }
+ ]
 }

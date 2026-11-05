@@ -585,12 +585,185 @@
   "Do not stop your blood thinners (DOAC) without consulting a doctor, as this rapidly increases stroke risk."
  ],
  "references": [
-  "CSANZ / NHFA: Australian Clinical Guidelines for the Diagnosis and Management of Atrial Fibrillation (2018)",
-  "Therapeutic Guidelines (eTG): Cardiovascular - Arrhythmias (2022)",
-  "Australian Medicines Handbook (AMH) 2023",
-  "RACGP Red Book (Guidelines for preventive activities in general practice) 9th Ed",
-  "National Heart Foundation of Australia: Guidelines for the prevention, detection, and management of heart failure (2018)",
-  "Austroads: Assessing Fitness to Drive (AFTD) - Cardiovascular conditions (2022)"
+  "RACGP (2020) 'Palpitations: A practical approach to assessment'",
+  "AJGP (2018) 'Assessment of palpitations in general practice'",
+  "Therapeutic Guidelines (eTG) Cardiovascular: 'Arrhythmias'",
+  "Heart Foundation (2024) 'Atrial Fibrillation: Clinical guidelines'",
+  "AMH (2024) 'Antiarrhythmic drugs and anticoagulation'",
+  "NHFA/CSANZ (2018) 'Clinical Guidelines for the Diagnosis and Management of Atrial Fibrillation'"
  ],
- "presentation": "Doctor, I have palpitations."
+ "presentation": "Doctor, I have palpitations.",
+ "discriminators": [
+  {
+   "cause": "Cardiac Arrhythmia",
+   "question": "Sudden onset/offset? Rapid, regular or irregular? Syncope or pre-syncope?",
+   "positive": "Yes – 'flip-flopping', racing, or skipped beats",
+   "followUp": "12-lead ECG; assess haemodynamic stability; check for heart failure signs"
+  },
+  {
+   "cause": "Thyrotoxicosis",
+   "question": "Weight loss, heat intolerance, tremor, or loose stools?",
+   "positive": "Yes – hypermetabolic symptoms",
+   "followUp": "Check for goitre, lid lag, tachycardia; order TFTs (TSH, T3, T4)"
+  },
+  {
+   "cause": "Anaemia",
+   "question": "Exertional palpitations? Shortness of breath or lethargy?",
+   "positive": "Yes – pale conjunctiva, tachycardia",
+   "followUp": "Check FBC, Ferritin; investigate source of blood loss"
+  },
+  {
+   "cause": "Electrolyte Imbalance",
+   "question": "On diuretics? Persistent vomiting or diarrhoea?",
+   "positive": "Yes – weakness, cramps",
+   "followUp": "Check UEC, Magnesium, Calcium, Phosphate"
+  },
+  {
+   "cause": "Sympathomimetic / Drug Induced",
+   "question": "High caffeine, nicotine, alcohol, or illicit drug use (e.g., ice)?",
+   "positive": "Yes – temporal link to substance",
+   "followUp": "Urine drug screen; review medications (e.g., salbutamol, decongestants)"
+  },
+  {
+   "cause": "Anxiety / Panic Disorder",
+   "question": "Associated with fear, sweating, or situational triggers?",
+   "positive": "Yes – sense of impending doom",
+   "followUp": "Diagnosis of exclusion; screen with K10 or GAD-7"
+  },
+  {
+   "cause": "Valvular Heart Disease",
+   "question": "History of rheumatic fever? Known murmur?",
+   "positive": "Yes – exertional dyspnoea",
+   "followUp": "Auscultate for murmurs (e.g., MR, AS); refer for Echocardiogram"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Irregularly irregular pulse",
+    "suggests": "Atrial Fibrillation"
+   },
+   {
+    "sign": "Displaced apex beat / S3 gallop",
+    "suggests": "Structural heart disease / Heart failure"
+   },
+   {
+    "sign": "Mid-systolic click / late murmur",
+    "suggests": "Mitral valve prolapse"
+   },
+   {
+    "sign": "Fine tremor, warm moist skin",
+    "suggests": "Hyperthyroidism"
+   },
+   {
+    "sign": "Orthostatic BP drop",
+    "suggests": "Dehydration or autonomic dysfunction"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Absent P waves, irregular R-R intervals",
+    "suggests": "Atrial Fibrillation"
+   },
+   {
+    "finding": "Delta wave, short PR interval",
+    "suggests": "Wolff-Parkinson-White (WPW)"
+   },
+   {
+    "finding": "Prolonged QT interval (>440ms m, >460ms f)",
+    "suggests": "Risk of Torsades de Pointes"
+   },
+   {
+    "finding": "Frequent PVCs / PACs",
+    "suggests": "Ectopic beats (usually benign)"
+   },
+   {
+    "finding": "Sawtooth P waves",
+    "suggests": "Atrial Flutter"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "TSH",
+    "result": "Suppressed",
+    "suggests": "Hyperthyroidism"
+   },
+   {
+    "test": "Potassium / Magnesium",
+    "result": "Low",
+    "suggests": "Increased myocardial excitability"
+   },
+   {
+    "test": "FBC",
+    "result": "Low Hb",
+    "suggests": "High-output state due to anaemia"
+   },
+   {
+    "test": "BNP / NT-proBNP",
+    "result": "Elevated",
+    "suggests": "Heart failure"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Echocardiogram",
+    "finding": "Dilated left atrium / low EF",
+    "suggests": "AF substrate / Cardiomyopathy"
+   },
+   {
+    "modality": "Holter Monitor (24h-7d)",
+    "finding": "Symptom-rhythm correlation",
+    "suggests": "Diagnostic for intermittent arrhythmia"
+   },
+   {
+    "modality": "Event Monitor / Patch",
+    "finding": "Infrequent episodes captured",
+    "suggests": "Paroxysmal arrhythmia"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "af",
+  "flutter",
+  "svt",
+  "vt",
+  "brady",
+  "wpw",
+  "hyperk"
+ ],
+ "homeRemedies": [
+  "Vagal manoeuvres: Valsalva (blow into syringe) or carotid sinus massage (if no bruits)",
+  "Avoid triggers: Limit caffeine, alcohol, and nicotine",
+  "Hydration: Maintain adequate fluid intake and electrolyte balance",
+  "Stress reduction: Mindfulness, yoga, or CBT for anxiety-related cases"
+ ],
+ "homeCare": [
+  "Symptom diary: Record date, time, duration, and triggers",
+  "Pulse self-check: Teach patient to feel for regularity",
+  "Red flag education: Seek urgent care if associated with chest pain, syncope, or severe SOB",
+  "Medication adherence: Beta-blockers or anticoagulants (PBS-listed for AF)"
+ ],
+ "procedures": [
+  {
+   "procedure": "DC Cardioversion",
+   "indication": "Haemodynamically unstable AF/Flutter/SVT"
+  },
+  {
+   "procedure": "Catheter Ablation",
+   "indication": "Refractory SVT, AF, or WPW"
+  },
+  {
+   "procedure": "Pacemaker Insertion",
+   "indication": "Symptomatic bradycardia or CHB"
+  },
+  {
+   "procedure": "ICD Placement",
+   "indication": "Secondary prevention of VT/VF or low EF <35%"
+  },
+  {
+   "procedure": "Implantable Loop Recorder",
+   "indication": "Unexplained syncope with suspected arrhythmia"
+  }
+ ]
 }

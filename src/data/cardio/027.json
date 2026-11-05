@@ -564,11 +564,152 @@
   "Explain that while some non-cardiac pains (e.g., GORD, MSK) can mimic heart attacks, they must never assume—always get checked."
  ],
  "references": [
-  "RACGP Red Book: Guidelines for preventive activities in general practice (9th Ed)",
-  "Therapeutic Guidelines (eTG): Cardiovascular (2023)",
-  "Australian Medicines Handbook (AMH 2024)",
-  "CSANZ / National Heart Foundation: Acute Coronary Syndromes Clinical Guidelines",
-  "Austroads Assessing Fitness to Drive (2022)"
+  "Heart Foundation: Clinical guideline for the diagnosis and management of atrial fibrillation (2018/2020 addendum)",
+  "RACGP: Red Book - Cardiovascular disease prevention",
+  "Therapeutic Guidelines: Cardiovascular - Chest pain triage and management",
+  "AJGP: Evaluating stable chest pain in general practice (2020)",
+  "Australian Medicines Handbook (AMH): Management of Acute Coronary Syndromes",
+  "National Heart Foundation of Australia: ACS Clinical Guidelines (2016)",
+  "NHFA/CSANZ: Position statement on the diagnosis and management of stable angina"
  ],
- "presentation": "Doctor, I have chest tightness."
+ "presentation": "Doctor, I have chest tightness.",
+ "discriminators": [
+  {
+   "cause": "Acute Coronary Syndrome (ACS)",
+   "question": "Does it feel like a heavy weight/pressure, radiating to jaw/arm, lasting >20 min?",
+   "positive": "Yes – crushing, diaphoresis, nausea",
+   "followUp": "ECG within 10 min; Aspirin 300mg; Nitrate; Call 000 if suspected MI"
+  },
+  {
+   "cause": "Stable Angina",
+   "question": "Short-lived (2-10 min) tightness brought on by exertion, relieved by rest/GTN?",
+   "positive": "Yes – predictable pattern",
+   "followUp": "Assess CV risk; Lipid/HbA1c; Referral for Stress Echo/CTCA; PBS GTN spray"
+  },
+  {
+   "cause": "Aortic Dissection",
+   "question": "Sudden onset 'tearing' or 'ripping' pain radiating to the back?",
+   "positive": "Yes – maximal intensity at start",
+   "followUp": "Check BP in both arms (asymmetry); urgent ED transfer for CT Aortogram"
+  },
+  {
+   "cause": "Pulmonary Embolism",
+   "question": "Tightness with pleuritic pain + SOB? Hx of immobility or DVT?",
+   "positive": "Yes – tachycardia, hypoxia",
+   "followUp": "Apply Wells Score; D-dimer (PERC negative) or urgent CTPA"
+  },
+  {
+   "cause": "Microvascular / Vasospastic Angina",
+   "question": "Tightness at rest (often night/early morning) or with emotional stress?",
+   "positive": "Yes – female predominant or smoking history",
+   "followUp": "Specialist referral; Calcium channel blockers; Nitrate trial"
+  },
+  {
+   "cause": "Pericarditis",
+   "question": "Sharp/tight pain worse when lying flat, better leaning forward?",
+   "positive": "Yes – pleuritic, positional",
+   "followUp": "ECG for concave ST elevation; Ibuprofen 400-600mg TDS + Colchicine 500mcg daily"
+  },
+  {
+   "cause": "Oesophageal Spasm / GORD",
+   "question": "Tightness associated with reflux, acid taste, or relieved by antacids?",
+   "positive": "Yes – 'heartburn' mimicry",
+   "followUp": "Exclude cardiac first; PBS PPI trial; avoid NSAIDs if suspected GORD"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Fourth heart sound (S4)",
+    "suggests": "Myocardial ischaemia / reduced compliance"
+   },
+   {
+    "sign": "Unequal radial pulses / BP disparity",
+    "suggests": "Aortic dissection"
+   },
+   {
+    "sign": "Tachycardia + tachypnoea + clear lungs",
+    "suggests": "Pulmonary Embolism"
+   },
+   {
+    "sign": "Mid-systolic click / Murmur",
+    "suggests": "Mitral Valve Prolapse / Aortic Stenosis"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Horizontal/downsloping ST depression",
+    "suggests": "Myocardial ischaemia"
+   },
+   {
+    "finding": "S1Q3T3 pattern / T-wave inversion V1-V4",
+    "suggests": "Right heart strain (PE)"
+   },
+   {
+    "finding": "PR segment depression",
+    "suggests": "Acute Pericarditis"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "hs-Troponin T/I",
+    "result": "Rising/Falling values",
+    "suggests": "Acute Myocardial Infarction"
+   },
+   {
+    "test": "BNP / NT-proBNP",
+    "result": "Elevated",
+    "suggests": "Heart Failure / Wall Stress"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "CTCA",
+    "finding": "Stenosis or soft plaque",
+    "suggests": "Coronary Artery Disease"
+   },
+   {
+    "modality": "Echocardiogram",
+    "finding": "Regional wall motion abnormality",
+    "suggests": "Prior/current ischaemia"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "stemi",
+  "stdep",
+  "pericarditis",
+  "pe",
+  "lvh"
+ ],
+ "homeRemedies": [
+  "Stable Angina: Stop exertion immediately, sit down, use GTN spray",
+  "GORD: Small frequent meals, avoid caffeine/alcohol, elevate head of bed 15cm",
+  "Stress/Anxiety: Box breathing (4 sec inhale, hold, exhale, hold)"
+ ],
+ "homeCare": [
+  "Chest Pain Action Plan: Use GTN; if pain persists >5 min, repeat; if persists >10 min, call 000",
+  "Smoking cessation (PBS varenicline or NRT)",
+  "Medication adherence: Aspirin, Statin, Beta-blocker as prescribed",
+  "Annual flu and pneumococcal vaccination"
+ ],
+ "procedures": [
+  {
+   "procedure": "Exercise Stress Test / Stress Echo",
+   "indication": "Evaluation of stable chest pain (Intermediate risk)"
+  },
+  {
+   "procedure": "CT Coronary Angiogram (CTCA)",
+   "indication": "Exclude CAD in low-to-intermediate risk symptomatic patients"
+  },
+  {
+   "procedure": "Coronary Angiography (Invasive)",
+   "indication": "High-risk features, unstable symptoms, or positive stress test"
+  },
+  {
+   "procedure": "Endoscopy",
+   "indication": "Atypical pain with red flags (dysphagia, weight loss)"
+  }
+ ]
 }
