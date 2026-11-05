@@ -196,7 +196,7 @@ export function SheetFour({ p }: { p: Presentation }) {
   const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
     <FitSheet>
-      <Header p={p} page={4} sub="Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care" />
+      <Header p={p} page={4} sub={nc ? "Positive findings, home care and GP domains" : "Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care"} />
       <div className="grid min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && (
