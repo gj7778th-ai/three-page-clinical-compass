@@ -29,10 +29,11 @@ export interface Presentation {
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {
-    exam: { sign: string; suggests: string }[];
+    /** sn/sp/lr = diagnostic accuracy of that sign: sensitivity, specificity, likelihood ratio. */
+    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
     ecg: { finding: string; suggests: string }[];
     bloods: { test: string; result: string; suggests: string }[];
-    imaging?: { modality: string; finding: string; suggests: string }[];
+    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
   };
   /** Keys from ECG_PATTERNS; "normal" is always shown first. */
   ecgPatterns?: string[];
