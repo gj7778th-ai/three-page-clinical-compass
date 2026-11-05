@@ -26,6 +26,7 @@ import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { EcgStrip } from "@/components/Ecg";
+import { findSignImagesFor, SIGN_IMAGES, type SignImage } from "@/lib/signs";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -144,6 +145,16 @@ export function SheetTwo({ p }: { p: Presentation }) {
           ))}
         </div>
       </Sec>
+      {(p.masquerades?.length || p.notToBeMissed?.length) ? (
+        <div className="grid grid-cols-2 gap-[2mm]">
+          <Sec title="Masquerades to Rule Out (Murtagh)" color="orange">
+            <table className="grid-t"><tbody>{p.masquerades?.map((m, i) => <tr key={i}><td className="lbl">{m.masquerade}</td><td>{m.clue}</td></tr>)}</tbody></table>
+          </Sec>
+          <Sec title="Not To Be Missed – Actively Exclude" color="red">
+            <table className="grid-t"><tbody>{p.notToBeMissed?.map((m, i) => <tr key={i}><td className="lbl">{m.condition}</td><td><b>{m.why}</b> · exclude with {m.ruleOut}</td></tr>)}</tbody></table>
+          </Sec>
+        </div>
+      ) : null}
       <Sec title="B. Condition-Specific Management – Key Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
@@ -171,6 +182,7 @@ export function SheetFour({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
   if (!p.discriminators && !f) return null;
   const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
+  const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
     <FitSheet>
       <Header p={p} page={4} sub="Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care" />
@@ -204,11 +216,31 @@ export function SheetFour({ p }: { p: Presentation }) {
           </Sec>
         </div>
       </div>
+      {signPics.length > 0 && (
+        <Sec title="Physical Signs – What You Are Looking For (illustrative)" color="teal">
+          <div className="flex flex-wrap gap-[1.5mm]">
+            {signPics.map((s) => (
+              <figure key={s.src} className="w-[46mm]">
+                <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-[20mm] w-full rounded-[1.5mm] border object-cover" />
+                <figcaption className="text-[5.5pt] leading-[1.15]">{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Sec>
+      )}
       {p.gpDomains && (
-        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · GP Aids" color="blue">
-          <div className="grid grid-cols-5 gap-[1.5mm]">
-            {([["Health checks / assessments", p.gpDomains.healthChecks], ["Care plan advice", p.gpDomains.carePlan], ["Immunisations", p.gpDomains.immunisations], ["Age-appropriate screening", p.gpDomains.screening], ["Calculators, questionnaires & scores", p.gpDomains.gpAids]] as const).map(([t, l]) => (
-              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l ?? []} /></div>
+        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · Population Health · Depression Screening · GP Aids" color="blue">
+          <div className="grid grid-cols-4 gap-[1.5mm]">
+            {([
+              ["Health checks / assessments", p.gpDomains.healthChecks ?? []],
+              ["Care plan advice", p.gpDomains.carePlan ?? []],
+              ["Immunisations", p.gpDomains.immunisations ?? []],
+              ["Age-appropriate screening", p.gpDomains.screening ?? []],
+              ["Population health & recall", p.gpDomains.populationHealth ?? []],
+              ["Depression screening", p.gpDomains.depressionScreening ?? []],
+              ["Calculators, questionnaires & scores", p.gpDomains.gpAids ?? []],
+            ] as const).map(([t, l]) => (
+              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l} /></div>
             ))}
           </div>
         </Sec>
