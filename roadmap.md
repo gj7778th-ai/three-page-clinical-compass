@@ -7,7 +7,8 @@
 - [x] GP domains (health checks, care plans, immunisation, screening, GP aids) on cardio sheets
 - [ ] Write sheets for remaining chapters (respiratory next)
 - [x] Add topics from uploaded textbooks to chapters (762 added)
-- [ ] Second pass: MEDCOMPENDS full list + scanned Anthology (slow to read; only first part used)
+- [x] Split book: Part 1 skills (S#), Part 2 presentations (P#), Part 3 conditions by system from MEDCOMPENDS (C#)
+- [ ] Show P-numbers on the sheet pages themselves (sheets still show old catalogue number)
 - [x] Mouth & Throat chapter: mouth ulcers, bleeding gums, halitosis, tongue changes (red/white), oral lumps/ulcers
 - [ ] Skill chapters: history taking, physical exam, choosing pathology/imaging, GP aids, local/general anaesthesia
 - [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)

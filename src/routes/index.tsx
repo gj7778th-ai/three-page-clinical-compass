@@ -58,7 +58,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">S{c.topics[0].seq}–S{c.topics.at(-1)!.seq}</span>
+              <span className="text-sm font-normal">S{c.topics[0]!.seq}–S{c.topics.at(-1)!.seq}</span>
             </button>
             {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}><Placeholder label={`S${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
@@ -76,7 +76,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">P{c.items[0].seq}–P{c.items.at(-1)!.seq} · {ready}/{c.items.length} ready</span>
+              <span className="text-sm font-normal">P{c.items[0]!.seq}–P{c.items.at(-1)!.seq} · {ready}/{c.items.length} ready</span>
             </button>
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">
@@ -105,7 +105,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[si % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{si + 1}. {sys.name}</span>
-              <span className="text-sm font-normal">C{all[0].n}–C{all.at(-1)!.n} · {all.length}</span>
+              <span className="text-sm font-normal">C{all[0]!.n}–C{all.at(-1)!.n} · {all.length}</span>
             </button>
             {isOpen && (
               <div className="p-3">
