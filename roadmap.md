@@ -39,3 +39,4 @@
 - [x] Initial discriminating questions (GP Atlas style: sick/not-sick first 60-120 s, patient words -> clinical questions, closing questions) on every presentation
 - [ ] Complete unwritten presentations, then remaining conditions
 - [x] Diagnostic Panels by Presentation (386, telehealth companion) page in Part 3
+- [x] No triage/ABCDE/discriminating questions on admin, chat, complaint, ethics, work and insurance topics
