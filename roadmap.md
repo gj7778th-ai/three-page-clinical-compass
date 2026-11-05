@@ -6,7 +6,7 @@
 - [ ] Diagnostic numbers (Sn/Sp/LR) on exam signs and imaging — backfill running on presentation sheets and condition pages; still to do: signs atlas and radiology guide
 
 ## Open
-- [ ] Show P-numbers on the sheet pages themselves (sheets still show the old catalogue number)
+- [x] P-numbers shown on the sheet pages themselves (header badge shows P# plus the Australian guideline sources)
 - [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
 - [ ] Show the user a real MEDCOMPEND sheet and rebuild Part 2 condition pages to match its exact layout/wording
 - [ ] Do not stretch sheets: let short content sit on a shorter page with blank space rather than filling the page
