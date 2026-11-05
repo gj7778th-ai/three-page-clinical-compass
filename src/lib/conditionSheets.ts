@@ -1,9 +1,22 @@
-/** Condition write-up: a short card (quick reference) + long detailed section, modelled on the user's uploaded guides. */
+/** Condition write-up in the MEDCOMPEND sheet layout: Short Notes / Detailed Notes / Questions. */
 export type Drug = { drug: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string };
+/** MEDCOMPEND "Short Notes" labelled bullets. */
+export type McBlock = {
+  definition: string;
+  incidence?: string;
+  prevalence?: string;
+  age?: string;
+  sex?: string;
+  riskFactors?: string[];
+  classification?: { name: string; items: string[] }[];
+};
+export type Mcq = { q: string; options: string[]; answer: string; explanation: string };
 export type ConditionSheet = {
   n: number;
   title: string;
   system: string;
+  mc?: McBlock;
+  questions?: Mcq[];
   short: {
     summary: string;
     keyFeatures: string[];
