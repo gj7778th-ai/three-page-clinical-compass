@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import pathology from "@/data/refs/pathology.html?raw";
 import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
+import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
 import ctRing from "@/assets/img-ct-ring-lesion.jpg";
@@ -37,6 +38,12 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
     title: "Focused Psychological Strategies – Process",
     intro: "Steps for providing Medicare Focused Psychological Strategies in general practice.",
     html: fps,
+    pics: [],
+  },
+  teleconsultation: {
+    title: "Teleconsultation in General Practice",
+    intro: "Steps in a teleconsultation, calling the patient, greetings, sign posting, ICE, privacy and confidentiality, limitations, wrapping up and goodbye, and which presentations are suitable or not.",
+    html: teleconsultation,
     pics: [],
   },
 };
