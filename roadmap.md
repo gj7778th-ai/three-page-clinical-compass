@@ -21,3 +21,4 @@
 - [ ] Add uploaded guides (wilderness, snake bite, travel, family violence, sports injuries, stings, decision-support, diving) as reference pages
 - [x] Front page: removed sheets-ready count; separate presentation and condition search
 - [x] Telehealth chapter in Part 1; Paediatrics in Part 2 conditions + paediatric presentations
+- [x] Chapters: Sports Medicine & Injuries, Cannabis Medicine, Functional Medicine (SIBO, brain fog, CFS, fibromyalgia, sugar intolerance); guides: radiology overview, cannabis, spinal injections
