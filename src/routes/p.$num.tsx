@@ -1,5 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { loadPresentation } from "@/lib/presentations";
+import { loadPresentation, builtNumbers } from "@/lib/presentations";
+import { presentationChapters } from "@/lib/chapters";
+
+const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
+const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { SheetOne, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 
 export const Route = createFileRoute("/p/$num")({
@@ -24,13 +28,15 @@ export const Route = createFileRoute("/p/$num")({
 
 function Page() {
   const { p } = Route.useLoaderData();
+  const idx = order.findIndex((i) => i.n === p.number);
+  const prev = order[idx - 1], next = order[idx + 1];
   return (
     <div>
       <nav className="no-print sticky top-0 z-10 flex items-center gap-3 bg-navy px-4 py-2 text-primary-foreground">
         <Link to="/" className="font-display text-lg font-bold">← All presentations</Link>
-        <span className="flex-1 truncate">#{p.number} {p.presentation}</span>
-        <Link to="/p/$num" params={{ num: String(p.number - 1) }} className="px-2">‹ Prev</Link>
-        <Link to="/p/$num" params={{ num: String(p.number + 1) }} className="px-2">Next ›</Link>
+        <span className="flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
+        {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
+        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="px-2">Next ›</Link>}
         <button onClick={() => window.print()} className="rounded bg-sec-red px-3 py-1 font-semibold">Print / Save PDF</button>
       </nav>
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
