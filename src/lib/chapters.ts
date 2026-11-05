@@ -46,6 +46,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Sports Medicine & Injuries", match: /^$/ },
   { name: "Cannabis Medicine", match: /^$/ },
   { name: "Functional & Integrative Medicine", match: /^$/ },
+  { name: "Addiction Medicine", match: /^$/ },
   { name: "Telehealth Consultations", match: /^$/ },
   { name: "Dilemmas in General Practice", match: /^$/ },
   { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
