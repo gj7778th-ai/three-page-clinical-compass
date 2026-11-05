@@ -1,0 +1,190 @@
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+
+/** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
+function FitSheet({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      let size = 7.4;
+      el.style.fontSize = size + "pt";
+      const over = () =>
+        el.scrollHeight > el.clientHeight + 1 ||
+        [...el.querySelectorAll<HTMLElement>(".sec-b")].some((b) => b.scrollHeight > b.clientHeight + 1);
+      while (over() && size > 5.2) {
+        size -= 0.15;
+        el.style.fontSize = size.toFixed(2) + "pt";
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+  }, [children]);
+  return <div ref={ref} className="sheet">{children}</div>;
+}
+import type { Presentation } from "@/lib/presentations";
+
+type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
+
+function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
+  return (
+    <section className={`sec ${color} ${className}`}>
+      <h3 className="sec-h">{n && <span>{n}.</span>}{title}</h3>
+      <div className="sec-b">{children}</div>
+    </section>
+  );
+}
+
+const Ticks = ({ items, cross }: { items: string[]; cross?: boolean }) => (
+  <ul className={cross ? "crosses" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
+);
+
+function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }) {
+  return (
+    <header className="sheet-header">
+      <span className="text-[22pt]">❤</span>
+      <div>
+        <div className="sheet-title">“{p.presentation.replace(/\.$/, "")}” – GP Approach</div>
+        <div className="font-display text-[10pt] font-semibold">{sub}</div>
+      </div>
+      <div className="sheet-badge">
+        <div className="text-[12pt] font-bold">Page {page} of 3</div>
+        <div className="text-[7pt]">#{p.number} · Australian Guidelines · RACGP · CSANZ · NHFA · TG · AMH</div>
+      </div>
+    </header>
+  );
+}
+
+export function SheetOne({ p }: { p: Presentation }) {
+  return (
+    <FitSheet>
+      <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
+      <div className="grid flex-1 min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
+        <div className="flex flex-col gap-[2mm] min-h-0">
+          <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
+          <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green" className="flex-1">
+            <table className="grid-t"><tbody>
+              {p.history?.items?.map((h, i) => (
+                <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td></tr>
+              ))}
+            </tbody></table>
+          </Sec>
+        </div>
+        <div className="flex flex-col gap-[2mm] min-h-0">
+          <Sec n="2" title="Immediate Triage – Is the Patient Unwell?" color="red">
+            <div className="grid grid-cols-[1fr_1fr] gap-[1.5mm]">
+              <table className="grid-t"><tbody>
+                {p.triage?.abcde?.map((t, i) => (
+                  <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>
+                ))}
+              </tbody></table>
+              <div className="rounded-[2mm] border border-destructive p-[1mm]">
+                <div className="pill mb-[0.5mm] bg-destructive text-destructive-foreground">Call 000 / Urgent ED if ANY of:</div>
+                <Ticks items={p.triage?.call000} cross />
+              </div>
+            </div>
+          </Sec>
+          <Sec n="5" title="Focused Examination" color="teal" className="flex-1">
+            <table className="grid-t"><tbody>
+              {p.examination?.map((e, i) => <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td></tr>)}
+            </tbody></table>
+          </Sec>
+        </div>
+        <div className="flex flex-col gap-[2mm] min-h-0">
+          <Sec n="4" title="Risk Factors (Ask Specifically)" color="purple">
+            {p.riskFactors?.map((r, i) => <p key={i} className="mb-[0.6mm]"><b className="text-navy">{r.group}:</b> {r.detail}</p>)}
+          </Sec>
+          <Sec n="6" title="Initial Investigations (GP / Same Day)" color="green" className="flex-1">
+            <table className="grid-t"><tbody>
+              {p.investigations?.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td></tr>)}
+            </tbody></table>
+          </Sec>
+        </div>
+      </div>
+      <div className="grid grid-cols-[2.1fr_1fr] gap-[2mm]">
+        <Sec n="7" title={`Risk Stratification – ${p.riskTool?.name}`} color="purple">
+          <table className="grid-t">
+            <thead><tr>{p.riskTool?.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+            <tbody>{p.riskTool?.rows?.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </Sec>
+        <Sec title="Score & Action" color="orange">
+          {p.riskTool?.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
+        </Sec>
+      </div>
+      <Sec n="8" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
+        <div className="flex items-stretch gap-[1mm]">
+          {p.pathway?.map((s, i) => (
+            <div key={i} className="flex flex-1 items-center gap-[1mm]">
+              <div className="flex-1 rounded-[2mm] border-2 border-sec-orange bg-accent p-[1mm] text-center font-semibold">{s}</div>
+              {i < p.pathway.length - 1 && <span className="font-bold text-sec-red">➜</span>}
+            </div>
+          ))}
+        </div>
+      </Sec>
+    </FitSheet>
+  );
+}
+
+export function SheetTwo({ p }: { p: Presentation }) {
+  const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
+  return (
+    <FitSheet>
+      <Header p={p} page={2} sub="Differential diagnosis, condition-specific treatment, doses, side effects, contraindications & monitoring" />
+      <Sec title="A. Differential Diagnosis (with Likelihood)" color="blue">
+        <div className="grid grid-cols-3 gap-[1.5mm]">
+          {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
+            <div key={t as string} className="rounded-[2mm] border">
+              <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
+              <ul className="crosses p-[1mm]">{(list as string[])?.map((x, i) => <li key={i}><span>{x}</span></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </Sec>
+      <Sec title="B. Condition-Specific Management – Key Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue" className="flex-1">
+        <table className="grid-t">
+          <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
+          <tbody>{p.conditionMgmt?.map((c, i) => (
+            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td></tr>
+          ))}</tbody>
+        </table>
+      </Sec>
+      <div className="grid grid-cols-[1fr_1.25fr_1fr] gap-[2mm]">
+        <Sec title="C. Chronic Prevention & Risk-Factor Management" color="green"><Ticks items={p.chronicPrevention} /></Sec>
+        <Sec title="Follow-Up & Referral (Who Sees This?)" color="orange">
+          <Ticks items={p.followUp} />
+          <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
+        </Sec>
+        <div className="flex flex-col gap-[2mm]">
+          <Sec title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
+          <Sec title="Key Safety-Netting (All Patients)" color="red"><Ticks items={p.safetyNet} /></Sec>
+        </div>
+      </div>
+    </FitSheet>
+  );
+}
+
+export function SheetThree({ p }: { p: Presentation }) {
+  return (
+    <FitSheet>
+      <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
+      <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple" className="flex-1">
+        <table className="grid-t text-[0.88em] leading-[1.15]">
+          <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
+          <tbody>{p.drugs?.map((x, i) => (
+            <tr key={i}><td className="lbl">{x.drug}<div className="font-normal text-muted-foreground">{x.class}</div></td><td>{x.indication}</td><td>{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
+          ))}</tbody>
+        </table>
+      </Sec>
+      <div className="grid grid-cols-[1fr_1.2fr_1fr] gap-[2mm]">
+        <Sec title="⚠ High-Risk Interactions" color="red"><Ticks items={p.interactionAlerts} cross /></Sec>
+        <Sec title="Special Populations" color="teal">
+          {p.specialPopulations?.map((s, i) => <p key={i} className="mb-[0.5mm]"><b className="text-navy">{s.group}:</b> {s.advice}</p>)}
+        </Sec>
+        <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
+      </div>
+      <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
+      <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
+    </FitSheet>
+  );
+}
