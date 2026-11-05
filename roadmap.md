@@ -32,3 +32,4 @@
 - Depression screening wherever required (PHQ-9/PHQ-2, GPMS, adolescent and perinatal screening) in every relevant presentation sheet.
 - Presentation sheets must carry a "Masquerades to rule out" block (Murtagh's masquerades) and a "Not to be missed" block.
 - Population health + depression screening: ONLY on relevant presentations (chronic disease, drug/alcohol use, older people, domestic/family violence, mental health, sexual health, pregnancy, childhood immunisation cohorts, occupational exposure, Aboriginal & Torres Strait Islander patients). Masquerades + not-to-be-missed stay on every presentation.
+- Add a "drugs & sexual activity" sensitive-history block (what to ask, how to phrase) to presentations where it is clinically relevant.
