@@ -39,7 +39,15 @@ export type ConditionSheet = {
     complications: string[];
     referral: string[];
     followUp: string[];
-    gpDomains: { screening: string[]; carePlan: string[]; immunisation: string[] };
+    gpDomains: {
+      screening: string[];
+      carePlan: string[];
+      immunisation: string[];
+      /** Recall/registries, program cohorts, equity groups, occupational and environmental exposure. */
+      populationHealth?: string[];
+      /** Who to screen with which tool, and what a positive triggers. */
+      depressionScreening?: string[];
+    };
     patientEducation: string[];
     consultScript: string;
     references: string[];
