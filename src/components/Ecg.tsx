@@ -81,7 +81,7 @@ function strip(kind: string): string {
 }
 
 export function EcgStrip({ kind }: { kind: string }) {
-  const info = ECG_PATTERNS[kind] ?? ECG_PATTERNS.normal;
+  const info = ECG_PATTERNS[kind] ?? ECG_PATTERNS.normal!;
   const abnormal = kind !== "normal";
   return (
     <figure className="rounded-[1.5mm] border p-[0.6mm]">
