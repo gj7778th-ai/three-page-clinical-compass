@@ -26,6 +26,19 @@ export interface Presentation {
   takeHome: string[];
   safetyNet: string[];
   references: string[];
+  /** Cascading discriminating history: cause → key question → positive answer → next probe. */
+  discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
+  positiveFindings?: {
+    exam: { sign: string; suggests: string }[];
+    ecg: { finding: string; suggests: string }[];
+    bloods: { test: string; result: string; suggests: string }[];
+    imaging?: { modality: string; finding: string; suggests: string }[];
+  };
+  /** Keys from ECG_PATTERNS; "normal" is always shown first. */
+  ecgPatterns?: string[];
+  homeRemedies?: string[];
+  homeCare?: string[];
+  procedures?: { procedure: string; indication: string }[];
 }
 
 const mods = import.meta.glob<{ default: Presentation }>("../data/cardio/*.json", { eager: true });

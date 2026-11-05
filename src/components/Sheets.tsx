@@ -23,6 +23,7 @@ function FitSheet({ children }: { children: ReactNode }) {
   return <div ref={ref} className="sheet">{children}</div>;
 }
 import type { Presentation } from "@/lib/presentations";
+import { EcgStrip } from "@/components/Ecg";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -48,7 +49,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
       </div>
       <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of 3</div>
+        <div className="text-[12pt] font-bold">Page {page} of {p.discriminators ? 4 : 3}</div>
         <div className="text-[7pt]">#{p.number} · Australian Guidelines · RACGP · CSANZ · NHFA · TG · AMH</div>
       </div>
     </header>
@@ -158,6 +159,47 @@ export function SheetTwo({ p }: { p: Presentation }) {
         <div className="flex flex-col gap-[2mm]">
           <Sec title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
           <Sec title="Key Safety-Netting (All Patients)" color="red"><Ticks items={p.safetyNet} /></Sec>
+        </div>
+      </div>
+    </FitSheet>
+  );
+}
+
+export function SheetFour({ p }: { p: Presentation }) {
+  const f = p.positiveFindings;
+  if (!p.discriminators && !f) return null;
+  const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
+  return (
+    <FitSheet>
+      <Header p={p} page={4} sub="Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care" />
+      <div className="grid flex-1 min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
+        <div className="flex flex-col gap-[2mm] min-h-0">
+          <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green" className="flex-1">
+            <table className="grid-t"><thead><tr><th>Possible cause</th><th>Ask</th><th>Positive answer</th><th>➜ Then probe / do</th></tr></thead>
+              <tbody>{p.discriminators?.map((x, i) => <tr key={i}><td className="lbl">{x.cause}</td><td>{x.question}</td><td className="text-sec-red">{x.positive}</td><td>{x.followUp}</td></tr>)}</tbody></table>
+          </Sec>
+          <div className="grid grid-cols-2 gap-[2mm]">
+            <Sec n="10" title="Positive Exam Findings" color="teal">
+              <table className="grid-t"><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td></tr>)}</tbody></table>
+            </Sec>
+            <Sec n="11" title="Positive Bloods / Pathology" color="purple">
+              <table className="grid-t"><tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
+            </Sec>
+          </div>
+        </div>
+        <div className="flex flex-col gap-[2mm] min-h-0">
+          <Sec n="12" title="ECG – Normal vs Abnormal" color="red">
+            <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
+            <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
+          </Sec>
+          {f?.imaging && <Sec title="Imaging Signs" color="blue">
+            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td></tr>)}</tbody></table>
+          </Sec>}
+          <Sec title="Home Remedies · Home Care · Procedures" color="orange" className="flex-1">
+            <p className="font-bold text-navy">Home remedies / self-care</p><Ticks items={p.homeRemedies ?? []} />
+            <p className="font-bold text-navy">Home care & monitoring</p><Ticks items={p.homeCare ?? []} />
+            <table className="grid-t mt-[0.5mm]"><tbody>{p.procedures?.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td>{x.indication}</td></tr>)}</tbody></table>
+          </Sec>
         </div>
       </div>
     </FitSheet>
