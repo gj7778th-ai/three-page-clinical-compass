@@ -50,18 +50,20 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
 const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s) && !s.startsWith("@"));
 
+/** Each presentation is placed in exactly one chapter so numbering is unique:
+ *  textbook "@Chapter" tags first, then keyword chapters, then catalogue sections. */
+const chapterNames = new Set(CHAPTERS.map((c) => c.name));
+const home = new Map<number, string>();
+for (const i of catalogueItems) {
+  if (i.s.startsWith("@")) home.set(i.n, chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated");
+}
+for (const c of CHAPTERS) if (c.match) for (const i of catalogueItems) if (!home.has(i.n) && c.match.test(i.t)) home.set(i.n, c.name);
+for (const c of CHAPTERS) if (c.sections) for (const i of catalogueItems) if (!home.has(i.n) && c.sections.includes(i.s)) home.set(i.n, c.name);
+for (const i of catalogueItems) if (!home.has(i.n)) home.set(i.n, i.s);
+
 export const chapters = [
-  ...CHAPTERS.map((c) => ({
-    name: c.name,
-    items: catalogueItems.filter((i) =>
-      i.s.startsWith("@")
-        ? i.s.slice(1) === c.name
-        : c.sections
-          ? c.sections.includes(i.s)
-          : c.match!.test(i.t),
-    ),
-  })),
-  ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => i.s === s) })),
+  ...CHAPTERS.map((c) => ({ name: c.name, items: catalogueItems.filter((i) => home.get(i.n) === c.name) })),
+  ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => home.get(i.n) === s) })),
 ];
 
 /** Part 2 numbering: presentations numbered P1… continuously across chapters (book order). */
