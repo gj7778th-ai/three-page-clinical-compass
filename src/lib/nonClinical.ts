@@ -1,0 +1,17 @@
+import catalogue from "@/data/catalogue.json";
+
+type Item = { n: number; t: string; s?: string };
+const items: Item[] = (Array.isArray(catalogue) ? catalogue : (catalogue as { items: Item[] }).items) as Item[];
+const chapterOf = new Map(items.map((i) => [i.n, i.s ?? ""]));
+
+const CHAPTER = /dilemma|ethic|certificat|work capacity|insurance|forensic|medicolegal/i;
+const TITLE = /\b(form|forms|certificate|cert|report|letter|paperwork|insurance|insurer|centrelink|workcover|work ?cover|compensation|complain|complaint|chat|ethic|ethical|employ|employer|employment|pre-employment|job|workplace|fitness for work|fit for work|return to work|licen[cs]e|medicolegal|medico-legal|court|coroner|subpoena|medicare investigation|professional review|confidentiality|advance directive|advance care|dnr|power of attorney|guardianship|disability support|ndis|malinger|impaired colleague|abusive patient|threatening)\b/i;
+
+/**
+ * Administrative, paperwork, general-chat, complaint, ethical, employment/work
+ * and insurance consultations: no ABCDE triage, emergency alarms or
+ * discriminating-question boxes.
+ */
+export function isNonClinical(n: number, title: string): boolean {
+  return CHAPTER.test(chapterOf.get(n) ?? "") || TITLE.test(title);
+}
