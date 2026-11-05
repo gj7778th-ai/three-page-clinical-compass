@@ -1,0 +1,559 @@
+{
+ "id": "p-1100",
+ "number": 1100,
+ "title": "I need advice about anticoagulant treatment and bleeding risks.",
+ "shortTitle": "Anticoagulation & Bleeding Risk",
+ "subtitle": "Balancing stroke/thromboembolism prevention against major haemorrhage risk",
+ "objectives": [
+  "Assess stroke risk in AF using CHA2DS2-VA and bleeding risk using HAS-BLED",
+  "Select appropriate anticoagulant based on indication, renal function, and patient factors",
+  "Advise on management of minor bleeding and perioperative interruption",
+  "Identify red flags for major haemorrhage (ICH, GI bleed)",
+  "Implement monitoring for long-term safety and adherence"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Patency if ICH suspected (GCS < 8)."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Assess for tachypnoea/hypoxia suggesting occult blood loss."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "BP, HR, and orthostatics to assess for hypovolaemia."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "GCS and focal neurology (intracranial haemorrhage)."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Examine for bruising, petechiae, or melena."
+   }
+  ],
+  "call000": [
+   "Any sudden focal neurological deficit or severe headache while on anticoagulants",
+   "Haemodynamic instability (SBP < 90, tachycardia) or orthostatic syncope",
+   "Active major haemorrhage (haematemesis, melaena, gross haematuria)",
+   "Uncontrolled epistaxis or large traumatic haematoma",
+   "Profound pallor, cold extremities, and altered mentation"
+  ]
+ },
+ "history": {
+  "mnemonic": "BLEEDING",
+  "items": [
+   {
+    "letter": "B",
+    "label": "Bleeding sites",
+    "question": "Have you noticed nosebleeds, bleeding gums, or blood in your urine/stools?"
+   },
+   {
+    "letter": "L",
+    "label": "Level of risk",
+    "question": "Do you have a history of stroke, heart disease, or blood clots?"
+   },
+   {
+    "letter": "E",
+    "label": "Ethanol/Alcohol",
+    "question": "How many standard drinks do you consume per week?"
+   },
+   {
+    "letter": "E",
+    "label": "Elimination",
+    "question": "Any change in your bowel habits or dark, tarry stools?"
+   },
+   {
+    "letter": "D",
+    "label": "Drugs",
+    "question": "Are you taking Aspirin, Ibuprofen, or any herbal supplements like Fish Oil?"
+   },
+   {
+    "letter": "I",
+    "label": "Injuries",
+    "question": "Have you had any recent falls, head injuries, or planned surgeries?"
+   },
+   {
+    "letter": "N",
+    "label": "Neurology",
+    "question": "Any new headaches, dizziness, or weakness in your arms or legs?"
+   },
+   {
+    "letter": "G",
+    "label": "General health",
+    "question": "Do you have any kidney or liver problems?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Stroke Risk (CHA2DS2-VA)",
+   "detail": "Heart failure, HTN, Age >=75 (2pts), Diabetes, Stroke/TIA (2pts), Vascular disease, Age 65-74 (1pt)."
+  },
+  {
+   "group": "Bleeding Risk (HAS-BLED)",
+   "detail": "HTN, Abnormal Renal/Liver function, Stroke history, Bleeding Hx, Labile INR, Elderly (>65), Drugs/Alcohol."
+  },
+  {
+   "group": "Renal Impairment",
+   "detail": "CrCl < 30 mL/min increases DOAC levels; Warfarin preferred in severe CKD/Dialysis."
+  },
+  {
+   "group": "Fall Risk",
+   "detail": "Frailty, gait instability, and cognitive impairment increase risk of traumatic ICH."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Vitals",
+   "detail": "BP (target <130/80 to reduce ICH risk), HR/Rhythm (AF detection)."
+  },
+  {
+   "area": "Neurological",
+   "detail": "Focal deficits, cranial nerve exam, gait assessment, GCS."
+  },
+  {
+   "area": "Skin",
+   "detail": "Identify purpura, petechiae, ecchymoses, and active bleeding sites."
+  },
+  {
+   "area": "Abdomen",
+   "detail": "Tenderness, masses (AAA), or organomegaly (liver disease/splenomegaly)."
+  },
+  {
+   "area": "Rectal (if indicated)",
+   "detail": "Check for melaena or fresh blood if GI bleed suspected."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "FBC",
+   "detail": "Baseline Haemoglobin and Platelets (thrombocytopenia increases bleed risk)."
+  },
+  {
+   "test": "Renal Function (UEC)",
+   "detail": "Calculate CrCl (Cockcroft-Gault) for DOAC dosing. Do not use eGFR."
+  },
+  {
+   "test": "Coagulation Profile",
+   "detail": "INR (baseline/Warfarin monitoring), APTT. Note: DOACs don't require routine monitoring."
+  },
+  {
+   "test": "Liver Function Tests",
+   "detail": "Child-Pugh assessment; anticoagulants contraindicated in severe hepatic coagulopathy."
+  }
+ ],
+ "riskTool": {
+  "name": "CHA2DS2-VA Stroke Risk Score (AF)",
+  "columns": [
+   "Risk Factor",
+   "Score",
+   "Recommendation"
+  ],
+  "rows": [
+   [
+    "Score 0 (Male/Female)",
+    "0",
+    "Low risk; no anticoagulation needed."
+   ],
+   [
+    "Score 1 (Male/Female)",
+    "1",
+    "Moderate risk; anticoagulation should be considered."
+   ],
+   [
+    "Score >= 2",
+    "2+",
+    "High risk; anticoagulation strongly recommended unless CI."
+   ]
+  ],
+  "actions": [
+   {
+    "band": "HAS-BLED >= 3",
+    "action": "High bleeding risk. Review reversible factors (BP control, NSAID avoidance, alcohol) rather than stopping AC."
+   }
+  ]
+ },
+ "pathway": [
+  "Confirm indication for anticoagulation (AF, VTE, Mechanical Valve).",
+  "Calculate stroke risk (CHA2DS2-VA) and bleeding risk (HAS-BLED).",
+  "Check renal function (CrCl) and LFTs.",
+  "Select agent: DOAC (Apixaban/Rivaroxaban) preferred for non-valvular AF/VTE. Warfarin for valves/CKD5.",
+  "Educate on minor bleeding management and 'red flag' symptoms.",
+  "Schedule 3-6 monthly follow-up for renal function and safety check."
+ ],
+ "differentials": {
+  "common": [
+   "Minor mucosal bleeding (epistaxis, gum bleeding common on AC)",
+   "Simple ecchymosis (bruising with minor trauma)",
+   "Haemorrhoids (exacerbated by anticoagulation)",
+   "NSAID-induced gastritis (synergistic risk with AC)"
+  ],
+  "lessCommon": [
+   "Occult GI malignancy (AC may 'unmask' bleeding)",
+   "Chronic subdural haematoma (elderly fallers)",
+   "Haematuria (secondary to UTI or renal calculi)",
+   "Thrombocytopenia (drug-induced or ITP)"
+  ],
+  "rare": [
+   "Intracerebral haemorrhage (most feared complication)",
+   "Retroperitoneal haemorrhage (spontaneous or post-trauma)",
+   "Warfarin-induced skin necrosis",
+   "Major haemarthrosis"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Non-valvular Atrial Fibrillation",
+   "medicines": "Apixaban 5mg BD (Standard) or Rivaroxaban 20mg daily (with food).",
+   "sideEffects": "Bleeding, anaemia, nausea.",
+   "contraindications": "Mechanical valves, CrCl <15-25, active major bleed.",
+   "monitoring": "Annual UEC/FBC (more frequent if CrCl <60)."
+  },
+  {
+   "condition": "Mechanical Heart Valve",
+   "medicines": "Warfarin. Target INR 2.5 (Aortic) or 3.5 (Mitral).",
+   "sideEffects": "Bleeding, purple toe syndrome, skin necrosis.",
+   "contraindications": "Pregnancy (1st trimester), severe non-compliance.",
+   "monitoring": "Frequent INR monitoring (point-of-care or lab)."
+  }
+ ],
+ "chronicPrevention": [
+  "BP Target: <130/80 mmHg to minimize intracranial haemorrhage risk.",
+  "Alcohol: Limit to <2 standard drinks/day to reduce fall and GI bleed risk.",
+  "Falls Prevention: Home safety assessment and physiotherapy for elderly patients.",
+  "Gastroprotection: Consider PPI if high GI bleed risk (prior ulcer, DAPT)."
+ ],
+ "drugs": [
+  {
+   "drug": "Apixaban (Eliquis)",
+   "class": "DOAC (Factor Xa inhibitor)",
+   "indication": "AF, VTE",
+   "dose": "5mg BD. Reduce to 2.5mg BD if 2 of: Age >80, Wt <60kg, Cr >133.",
+   "sideEffects": "Epistaxis, bruising, GI bleed.",
+   "contraindications": "CrCl <25, mechanical valve.",
+   "interactions": "Strong CYP3A4/P-gp inhibitors (e.g. Ketoconazole).",
+   "monitoring": "Renal function baseline and annually.",
+   "pbs": "PBS Authority (Streamlined)"
+  },
+  {
+   "drug": "Rivaroxaban (Xarelto)",
+   "class": "DOAC (Factor Xa inhibitor)",
+   "indication": "AF, VTE",
+   "dose": "20mg daily (15mg if CrCl 30-49). Must take with food.",
+   "sideEffects": "Bleeding, GI upset.",
+   "contraindications": "CrCl <15, pregnancy, active bleed.",
+   "interactions": "Clarithromycin, Anticonvulsants.",
+   "monitoring": "Renal function annually.",
+   "pbs": "PBS Authority (Streamlined)"
+  },
+  {
+   "drug": "Dabigatran (Pradaxa)",
+   "class": "DOAC (Direct Thrombin Inhibitor)",
+   "indication": "AF, VTE",
+   "dose": "150mg BD (110mg if age >75 or CrCl 30-50).",
+   "sideEffects": "Dyspepsia, GI bleeding.",
+   "contraindications": "CrCl <30, mechanical valves.",
+   "interactions": "Verapamil, Amiodarone.",
+   "monitoring": "Renal function baseline and annually.",
+   "pbs": "PBS Authority (Streamlined)"
+  },
+  {
+   "drug": "Warfarin (Coumadin/Marevan)",
+   "class": "Vitamin K Antagonist",
+   "indication": "Mechanical valves, Valvular AF, CrCl <15.",
+   "dose": "Variable; titrate to INR target.",
+   "sideEffects": "Bleeding, alopecia, skin necrosis.",
+   "contraindications": "Pregnancy, high fall risk.",
+   "interactions": "Extensive (Amiodarone, Antibiotics, Green leafy veg).",
+   "monitoring": "INR regularly (daily initially, then 1-4 weekly).",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Enoxaparin (Clexane)",
+   "class": "LMWH",
+   "indication": "VTE prophylaxis, bridging therapy.",
+   "dose": "1.5mg/kg daily or 1mg/kg BD (Treatment). 40mg daily (Prophylaxis).",
+   "sideEffects": "Injection site haematoma, HIT (rare).",
+   "contraindications": "Severe thrombocytopenia.",
+   "interactions": "Antiplatelets.",
+   "monitoring": "FBC (platelets), CrCl.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Aspirin (Cartia)",
+   "class": "Antiplatelet",
+   "indication": "Vascular disease (Avoid combining with AC unless clear indication).",
+   "dose": "100mg daily.",
+   "sideEffects": "GI ulceration, tinnitus.",
+   "contraindications": "NSAID-induced asthma.",
+   "interactions": "DOACs (doubles bleed risk).",
+   "monitoring": "Hb.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Pantoprazole (Somac)",
+   "class": "PPI",
+   "indication": "Gastroprotection in high-risk patients.",
+   "dose": "20-40mg daily.",
+   "sideEffects": "Headache, interstitial nephritis.",
+   "contraindications": "Hypersensitivity.",
+   "interactions": "Minor.",
+   "monitoring": "Symptom review.",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "AC + NSAIDs: Massive increase in GI bleed risk.",
+  "Warfarin + Amiodarone: Often requires 25-50% dose reduction of Warfarin.",
+  "DOAC + St John's Wort: Reduces DOAC efficacy (P-gp induction).",
+  "Warfarin + Clarithromycin: Rapid INR elevation."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "High risk of subdural haematoma from falls; prioritize BP control and gait aids."
+  },
+  {
+   "group": "Pregnancy",
+   "advice": "DOACs/Warfarin contraindicated (Warfarin teratogenic in weeks 6-12). Use LMWH."
+  },
+  {
+   "group": "CKD",
+   "advice": "DOACs accumulate. Avoid Dabigatran if CrCl <30. Warfarin safer for CrCl <15."
+  }
+ ],
+ "patientEducation": [
+  "Carry a medical alert card or wear a bracelet stating you are on anticoagulants.",
+  "For minor nosebleeds, apply firm pressure for 15 minutes; if >20 mins, seek ED.",
+  "Inform your dentist or surgeon about your medication before any procedure.",
+  "Avoid starting new herbal medicines without checking (e.g., Garlic, Ginger, Ginkgo).",
+  "Consistency is key: take DOACs at the same time every day; take Rivaroxaban with food."
+ ],
+ "followUp": [
+  "Review 1 month after initiation to assess for bruising/side effects.",
+  "3-6 monthly UEC/CrCl checks for all patients on DOACs.",
+  "Annual review of the necessity of anticoagulation and stroke/bleed risk balance.",
+  "INR checks as per pathology schedule for Warfarin patients."
+ ],
+ "referral": [
+  {
+   "specialist": "Emergency Department",
+   "when": "Suspected intracranial bleed, unstable GI bleed, or major trauma."
+  },
+  {
+   "specialist": "Haematologist",
+   "when": "Complex cases (e.g. antiphospholipid syndrome), recurrent VTE on AC."
+  },
+  {
+   "specialist": "Gastroenterologist",
+   "when": "Positive FOBT or overt GI bleed while on AC (to exclude malignancy)."
+  }
+ ],
+ "takeHome": [
+  "DOACs are non-inferior to Warfarin with lower rates of intracranial bleed.",
+  "Renal function must be calculated by Cockcroft-Gault for accurate DOAC dosing.",
+  "Bleeding risk (HAS-BLED) is not a reason to withhold AC, but a prompt to fix reversible risks.",
+  "Bridge Warfarin with LMWH only in high-thromboembolic-risk patients (e.g., mechanical valves)."
+ ],
+ "safetyNet": [
+  "Patient must seek urgent care for 'thunderclap' headache or sudden limb weakness.",
+  "Advise to present if stools are black or urine is red.",
+  "Warn about the synergistic risk of adding OTC NSAIDs (Ibuprofen/Naproxen)."
+ ],
+ "references": [
+  "RACGP Red Book: Cardiovascular disease prevention, 2016",
+  "Therapeutic Guidelines: Oral anticoagulants in non-valvular AF, 2023",
+  "AMH: Anticoagulants and Antiplatelets, 2024",
+  "AJGP: DOACs – A practical guide to management, 2020",
+  "Australian Immunisation Handbook: AC and injections, 2024",
+  "CSANZ Guidelines for the Management of Atrial Fibrillation, 2018"
+ ],
+ "presentation": "I need advice about anticoagulant treatment and bleeding risks.",
+ "discriminators": [
+  {
+   "cause": "Stroke prevention (AF)",
+   "question": "Do you have a history of irregular heartbeat or 'palpitations'?",
+   "positive": "Yes",
+   "followUp": "Perform ECG; calculate CHA2DS2-VA score."
+  },
+  {
+   "cause": "VTE treatment",
+   "question": "Have you ever had a deep vein clot in your leg or a clot in your lung?",
+   "positive": "Yes",
+   "followUp": "Check duration of therapy required (3 months vs long-term)."
+  },
+  {
+   "cause": "Major Haemorrhage",
+   "question": "Are you feeling faint, passing black stools, or have a severe headache?",
+   "positive": "Yes",
+   "followUp": "Immediate triage to ED; Vitals + Hb + Coags."
+  },
+  {
+   "cause": "DDI / Bleeding Risk",
+   "question": "Do you take any anti-inflammatory meds or fish oil regularly?",
+   "positive": "Yes",
+   "followUp": "HAS-BLED score; advise NSAID avoidance."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Irregularly irregular pulse",
+    "suggests": "Atrial Fibrillation",
+    "sn": "Sn 95%",
+    "sp": "Sp 70%",
+    "lr": "LR+ 3.2"
+   },
+   {
+    "sign": "Gait instability (Timed Up and Go >12s)",
+    "suggests": "High fall risk",
+    "sn": "Sn 70%",
+    "sp": "Sp 60%",
+    "lr": "LR+ 1.7"
+   },
+   {
+    "sign": "Ecchymosis/Petechiae",
+    "suggests": "Coagulopathy/AC effect",
+    "sn": "-",
+    "sp": "-",
+    "lr": "-"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Absent P waves, irregular R-R intervals",
+    "suggests": "AF"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "INR > 4.0",
+    "result": "Supratherapeutic",
+    "suggests": "High risk of spontaneous bleed"
+   },
+   {
+    "test": "CrCl < 30 mL/min",
+    "result": "Low",
+    "suggests": "DOAC dose reduction or switch required"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "CT Brain (Non-contrast)",
+    "finding": "Hyperdense area",
+    "suggests": "Intracranial haemorrhage",
+    "sn": "Sn 98%",
+    "sp": "Sp 100%",
+    "lr": "LR+ inf"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "af",
+  "normal"
+ ],
+ "homeRemedies": [
+  "Apply firm local pressure for 15-20 mins for minor cuts/nosebleeds",
+  "Avoid hard toothbrushes (use soft) and electric razors to minimize minor bleeding",
+  "Limit alcohol to minimize falls and liver-related coagulopathy"
+ ],
+ "homeCare": [
+  "Keep a list of medications in your wallet for emergency services",
+  "Monitor for 'coca-cola' colored urine or melaena stools",
+  "Use a pillbox (webster pack) to ensure no double-dosing"
+ ],
+ "procedures": [
+  {
+   "procedure": "AC Interruption (Perioperative)",
+   "indication": "High-bleed-risk surgery (e.g. spinal/neurosurgery)"
+  },
+  {
+   "procedure": "PCC/Idarucizumab administration",
+   "indication": "Major bleed reversal (Hospital only)"
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 699 Heart Health Check: Annual risk assessment for AF and HTN.",
+   "MBS 705: 45-49 year old health check to identify risk factors for VTE/AF."
+  ],
+  "carePlan": [
+   "MBS 721/723: GP Management Plan for chronic AF or VTE history.",
+   "MBS 732: Review of anticoagulation safety every 6 months."
+  ],
+  "immunisations": [
+   "Influenza/Pneumococcal: Ensure up-to-date as infection can destabilize INR.",
+   "Injections: Use a small-gauge needle and apply pressure for 2-5 mins post-vaccine."
+  ],
+  "screening": [
+   "CVD Risk: 5-yearly assessment.",
+   "Opportunistic AF screening: Pulse palpation in all patients >65 years."
+  ],
+  "gpAids": [
+   "CHA2DS2-VA / HAS-BLED Calculators.",
+   "NSW CAG Anticoagulation Bridging Guidelines."
+  ],
+  "populationHealth": [],
+  "depressionScreening": []
+ },
+ "masquerades": [
+  {
+   "masquerade": "Alcohol",
+   "clue": "Fluctuating INR or frequent falls; check GGT and history."
+  },
+  {
+   "masquerade": "Gastro-oesophageal reflux",
+   "clue": "May be confused with AC-induced dyspepsia (especially Dabigatran)."
+  },
+  {
+   "masquerade": "Anaemia (Iron Deficiency)",
+   "clue": "Fatigue and pallor; may be the first sign of occult GI bleeding on AC."
+  },
+  {
+   "masquerade": "Urinary tract infection",
+   "clue": "Haematuria while on AC may be blamed on the drug but is often due to infection."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Intracranial Haemorrhage (ICH)",
+   "why": "High mortality; AC increases haematoma expansion.",
+   "ruleOut": "CT Brain (urgent)."
+  },
+  {
+   "condition": "Major Gastrointestinal Bleed",
+   "why": "Can lead to rapid hypovolaemic shock.",
+   "ruleOut": "Hb level, haemodynamic stability, and rectal exam."
+  },
+  {
+   "condition": "Heparin-Induced Thrombocytopenia (HIT)",
+   "why": "Paradoxical clotting and low platelets on heparin/enoxaparin.",
+   "ruleOut": "FBC (Platelet count drop >50%)."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Alcohol Intake",
+   "ask": "\"How many standard drinks do you have on a usual day?\"",
+   "reason": "Alcohol increases bleed risk and risk of traumatic falls."
+  },
+  {
+   "topic": "OTC / Herbal Use",
+   "ask": "\"Do you take any supplements like Fish Oil, St John's Wort, or Aspirin?\"",
+   "reason": "These can significantly alter AC effect or increase bleeding risk via antiplatelet action."
+  },
+  {
+   "topic": "Menstrual History",
+   "ask": "\"Have your periods become significantly heavier since starting this medication?\"",
+   "reason": "Anticoagulants frequently cause menorrhagia; may require dose timing adjustment or PPI/Tranexamic acid."
+  }
+ ]
+}
