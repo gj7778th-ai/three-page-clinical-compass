@@ -23,3 +23,5 @@
 - [x] Telehealth chapter in Part 1; Paediatrics in Part 2 conditions + paediatric presentations
 - [x] Chapters: Sports Medicine & Injuries, Cannabis Medicine, Functional Medicine (SIBO, brain fog, CFS, fibromyalgia, sugar intolerance); guides: radiology overview, cannabis, spinal injections
 - [x] Addiction Medicine chapter (presentations + conditions)
+- [x] Part 5: Adolescent Health & Gender Dysphoria as separate specialty (moved out of Part 4)
+- [ ] Show the user a real MEDCOMPEND sheet (from MedCompend notes uploads) and rebuild Part 2 condition pages to match its exact layout/wording
