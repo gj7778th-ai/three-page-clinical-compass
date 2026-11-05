@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
-import { presentationChapters, conditionSystems, conditions, skills, procedures, specialties, catalogueItems } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems } from "@/lib/chapters";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -159,19 +159,6 @@ function Index() {
         );
       })}
 
-      <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 5 – Specialty: Adolescent Health &amp; Gender Dysphoria</h2>
-      {specialties.map((c, ci) => {
-        const k = "sp:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[(ci + 4) % 6]} mb-3`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">A{c.topics[0]!.seq}–A{c.topics.at(-1)!.seq}</span>
-            </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`A${t.seq}`} t={t.t} /></li>)}</ul>}
-          </section>
-        );
-      })}
     </main>
   );
 }
