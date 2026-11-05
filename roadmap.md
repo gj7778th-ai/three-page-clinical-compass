@@ -15,3 +15,7 @@
 - [x] Genetics: skills chapter (genes, chromosomes, inheritance) + Genetic & Metabolic Diseases in Part 3
 - [x] Full pathology guide, radiology findings guide and FPS guide pages with picture examples
 - [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
+- [ ] Reorder book: Part 1 presentations, Part 2 conditions, Part 3 skills/tools/FPS
+- [ ] Write all presentations P1–P1863 in 4-page format with references (batched; many sessions)
+- [ ] Conditions: short + long templates from the uploaded HTML guides; write condition pages
+- [ ] Add uploaded guides (wilderness, snake bite, travel, family violence, sports injuries, stings, decision-support, diving) as reference pages
