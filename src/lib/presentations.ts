@@ -43,12 +43,17 @@ export interface Presentation {
   gpDomains?: { healthChecks: string[]; carePlan: string[]; immunisations: string[]; screening: string[]; gpAids: string[] };
 }
 
-const mods = import.meta.glob<{ default: Presentation }>("../data/cardio/*.json", { eager: true });
+/** Sheets are loaded on demand (one JSON per presentation) so the book stays fast with 1,800+ sheets. */
+const loaders = {
+  ...import.meta.glob<{ default: Presentation }>("../data/cardio/*.json"),
+  ...import.meta.glob<{ default: Presentation }>("../data/pres/*.json"),
+};
+const byNumber = new Map<number, () => Promise<{ default: Presentation }>>();
+for (const [path, load] of Object.entries(loaders)) byNumber.set(Number(path.match(/(\d+)\.json$/)![1]), load);
 
-export const presentations: Presentation[] = Object.values(mods)
-  .map((m) => m.default)
-  .sort((a, b) => a.number - b.number);
-
-export const systems = [{ key: "cardiovascular", name: "Cardiovascular", range: "26–55", items: presentations }];
-
-export const getPresentation = (n: number) => presentations.find((p) => p.number === n);
+export const builtNumbers = new Set(byNumber.keys());
+export const sortedBuilt = [...byNumber.keys()].sort((a, b) => a - b);
+export async function loadPresentation(n: number): Promise<Presentation | undefined> {
+  const l = byNumber.get(n);
+  return l ? (await l()).default : undefined;
+}

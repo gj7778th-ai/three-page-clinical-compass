@@ -15,3 +15,11 @@
 - [x] Genetics: skills chapter (genes, chromosomes, inheritance) + Genetic & Metabolic Diseases in Part 3
 - [x] Full pathology guide, radiology findings guide and FPS guide pages with picture examples
 - [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
+- [x] Reorder book: Part 1 presentations, Part 2 conditions, Part 3 skills/tools/FPS
+- [ ] Write all presentations P1–P1863 in 4-page format with references (batched; many sessions)
+- [~] Conditions: arranged by MEDCOMPENDS systems; short+long write-ups being generated (batches)
+- [x] Uploaded guides in Clinical Guides Library
+- [x] Front page: removed sheets-ready count; separate presentation and condition search
+- [x] Telehealth chapter in Part 1; Paediatrics in Part 2 conditions + paediatric presentations
+- [x] Chapters: Sports Medicine & Injuries, Cannabis Medicine, Functional Medicine (SIBO, brain fog, CFS, fibromyalgia, sugar intolerance); guides: radiology overview, cannabis, spinal injections
+- [x] Addiction Medicine chapter (presentations + conditions)

@@ -43,6 +43,11 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Older Persons & Disability", sections: ["Geriatrics, falls, frailty and functional decline", "Disability medicine, functional assessment and support services", "Rehabilitation, complex chronic disease and care coordination", "Elder abuse, neglect and safeguarding older adults"] },
   { name: "Preventive Care: Health Checks, Care Plans, Immunisation & Screening", sections: ["Preventive medicine, screening and health optimisation", "Prevention, environmental health and emerging practice needs", "Aboriginal and Torres Strait Islander health"] },
   { name: "Prescribing & Medication Requests", sections: ["Prescription, medication and treatment requests"] },
+  { name: "Sports Medicine & Injuries", match: /^$/ },
+  { name: "Cannabis Medicine", match: /^$/ },
+  { name: "Functional & Integrative Medicine", match: /^$/ },
+  { name: "Addiction Medicine", match: /^$/ },
+  { name: "Telehealth Consultations", match: /^$/ },
   { name: "Dilemmas in General Practice", match: /^$/ },
   { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
 ];
