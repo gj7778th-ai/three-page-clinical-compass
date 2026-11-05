@@ -105,3 +105,21 @@ export const skills = (() => {
   let seq = 0;
   return SKILLS.map((c) => ({ name: c.name, ref: c.ref, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
+
+/** Part 4: practical procedures and practice-based topics, numbered PR1…. */
+export const PROCEDURES: { name: string; topics: string[] }[] = [
+  { name: "Cardiorespiratory Tests", topics: ["Recording a 12-lead ECG (lead placement, artefact)", "Spirometry with bronchodilator response", "Peak flow measurement and diary", "Ankle-brachial index (ABI) with Doppler", "Pulse oximetry and home oxygen assessment", "Setting up CPAP and troubleshooting", "Ventilator basics: modes, settings and alarms", "Nebuliser and spacer technique"] },
+  { name: "Splints, Casts & Plasters", topics: ["Principles of splinting", "Volar wrist (cock-up) splint", "Scaphoid / thumb spica", "Ulnar gutter and buddy strapping", "Below-knee backslab and walking cast", "Above-elbow backslab", "Collar and cuff, broad arm sling", "Cast checks and complications (compartment syndrome)"] },
+  { name: "Injections, IV & Phlebotomy", topics: ["IM, subcut and intradermal injections", "Joint and soft-tissue injections (shoulder, knee, trigger finger, tennis elbow)", "Vitamin B12 and iron infusion", "IV cannulation", "IV infusion set-up and fluid rates", "Phlebotomy (venepuncture) and tube order", "Paediatric blood collection", "Implanon insertion/removal and Mirena/IUD insertion"] },
+  { name: "Wounds & Minor Surgery", topics: ["Local anaesthesia and digital nerve block", "Wound assessment and cleaning", "Wound suturing: simple, mattress, subcuticular", "Glue and steri-strips", "Foreign body removal: skin, eye, ear, nose", "Lipoma excision", "Sebaceous (epidermoid) cyst excision", "Ingrown toenail wedge resection", "Incision and drainage of abscess", "Cryotherapy", "Skin flaps (advancement, rotation, transposition)", "Skin grafts (split and full thickness)"] },
+  { name: "Skin Diagnostics & Biopsies", topics: ["Dermoscopy: technique and patterns", "Shave biopsy", "Punch biopsy", "Excision biopsy and margins", "KOH test for fungal infection", "Skin scrapings and nail clippings", "Wood's lamp examination"] },
+  { name: "Reductions & Relocations", topics: ["Pulled (nursemaid's) elbow reduction", "Anterior shoulder dislocation reduction", "Hip dislocation: assessment and referral", "Patellar dislocation reduction", "Knee dislocation: vascular check and referral", "Ankle fracture-dislocation: realignment", "Finger and toe dislocation reduction", "Reducing phimosis (stretching, topical steroid)", "Reducing paraphimosis"] },
+  { name: "Women's Health Procedures", topics: ["Cervical screening test (clinician- and self-collected)", "Speculum examination and swabs", "Pessary fitting", "Breast examination technique"] },
+  { name: "Child Health Procedures", topics: ["Assessing developmental milestones (0–5 years)", "Plotting paediatric growth charts (WHO/CDC)", "Head circumference and percentile tracking", "Healthy Kids Check (4-year-old)", "Hearing and vision screening in children"] },
+  { name: "Adolescent Health", topics: ["HEEADSSS psychosocial assessment", "Confidentiality and mature minor (Gillick) consent", "Adolescent mental health and self-harm", "Puberty: normal, early and delayed", "Contraception and sexual health in teens", "Eating disorders in adolescents", "Substance use in young people", "School refusal and bullying", "Transition to adult care"] },
+  { name: "Gender Dysphoria & Gender-Affirming Care", topics: ["Gender identity terms and inclusive practice", "Assessing gender dysphoria / incongruence", "Children and adolescents: referral pathways", "Informed-consent model of hormone therapy", "Feminising hormone therapy: dosing and monitoring", "Masculinising hormone therapy: dosing and monitoring", "Mental health support and minority stress", "Fertility preservation and surgery referral", "Screening and preventive care for trans and gender-diverse people"] },
+];
+export const procedures = (() => {
+  let seq = 0;
+  return PROCEDURES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
+})();

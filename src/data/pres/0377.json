@@ -1,0 +1,498 @@
+{
+ "id": "p-377",
+ "number": 377,
+ "title": "Doctor, i have run out of my regular medication.",
+ "shortTitle": "Medication Renewal",
+ "subtitle": "Clinical assessment, medication reconciliation, and safe prescribing of repeat therapies.",
+ "objectives": [
+  "Perform medication reconciliation to ensure clinical appropriateness and safety",
+  "Identify high-risk medications requiring close monitoring or specialist oversight",
+  "Review indications, side effects, and adherence before issuing repeat scripts",
+  "Utilize 'emergency supply' provisions appropriately for urgent patient needs",
+  "Screen for drug-seeking behavior or misuse of S4D and S8 medications"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Assess for angioedema/anaphylaxis if recent new medication started."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Signs of withdrawal (tachypnoea) or toxicity (respiratory depression)."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Tachycardia or hypertension in withdrawal (e.g. Beta-blockers, Benzos)."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "GCS, confusion, or tremor suggesting abrupt cessation of CNS drugs."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Check for skin rashes or injection marks if relevant to drug history."
+   }
+  ],
+  "call000": [
+   "Acute withdrawal syndrome (seizures from benzos/alcohol, autonomic instability)",
+   "Hypertensive crisis from abrupt clonidine or beta-blocker cessation",
+   "Severe psychiatric decompensation or suicidal ideation",
+   "Adrenal crisis symptoms in patient who ran out of long-term steroids",
+   "Signs of opioid overdose (pinpoint pupils, bradypnoea, coma)"
+  ]
+ },
+ "history": {
+  "mnemonic": "SCRIPTS",
+  "items": [
+   {
+    "letter": "S",
+    "label": "Source",
+    "question": "Who usually prescribes this? Do you have your old boxes or a list?"
+   },
+   {
+    "letter": "C",
+    "label": "Compliance",
+    "question": "How do you take it? Have you missed any doses lately?"
+   },
+   {
+    "letter": "R",
+    "label": "Reason",
+    "question": "What is this medication for? When was it last reviewed?"
+   },
+   {
+    "letter": "I",
+    "label": "Indicators",
+    "question": "Are you experiencing any symptoms the medication usually controls?"
+   },
+   {
+    "letter": "P",
+    "label": "Problems",
+    "question": "Any side effects or concerns with this medication?"
+   },
+   {
+    "letter": "T",
+    "label": "Time",
+    "question": "When did you last have a script and when did you run out?"
+   },
+   {
+    "letter": "S",
+    "label": "Safety",
+    "question": "Do you use any over-the-counter drugs, herbal supplements, or alcohol?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Clinical Risk",
+   "detail": "Long-term steroid use (adrenal suppression), anticoagulation (thrombosis risk), anticonvulsants (seizure risk)."
+  },
+  {
+   "group": "High-Risk Drugs",
+   "detail": "S8 Opioids, S4D Benzodiazepines, Clozapine (requires bloods), Chemotherapy."
+  },
+  {
+   "group": "Patient Factors",
+   "detail": "Cognitive impairment, polypharmacy (>5 drugs), living alone, low health literacy."
+  },
+  {
+   "group": "Prescribing Risk",
+   "detail": "Multiple prescribers ('doctor shopping'), lack of My Health Record data, lost scripts."
+  }
+ ],
+ "examination": [
+  {
+   "area": "General",
+   "detail": "Signs of distress, anxiety, or drug-seeking behavior. Nutritional status."
+  },
+  {
+   "area": "Vitals",
+   "detail": "BP/HR (essential for antihypertensives, stimulants, or withdrawal monitoring)."
+  },
+  {
+   "area": "Mental State",
+   "detail": "Mood, affect, cognition (Mini-mental if appropriate), and evidence of sedation."
+  },
+  {
+   "area": "Target Systems",
+   "detail": "Auscultate lungs if asthma/COPD meds requested; check heart if HF meds."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Medication Reconciliation",
+   "detail": "Check My Health Record (MHR), Prescription Delivery Service (PDS) history, and local clinic notes."
+  },
+  {
+   "test": "Real-Time Prescription Monitoring",
+   "detail": "Mandatory check of QScript/SafeScript/Real-time platforms for S8/S4D meds."
+  },
+  {
+   "test": "Pathology",
+   "detail": "UEC/eGFR (ACEi/Diuretics), HbA1c (Diabetes), INR (Warfarin), Li+/Phenytoin levels if applicable."
+  },
+  {
+   "test": "Urinary Drug Screen (UDS)",
+   "detail": "Consider if suspicious of misuse or for compliance monitoring in chronic pain."
+  }
+ ],
+ "riskTool": {
+  "name": "Decision Matrix for Refilling Medication",
+  "columns": [
+   "Priority",
+   "Scenario",
+   "Action"
+  ],
+  "rows": [
+   [
+    "Critical",
+    "Life-sustaining (Insulin, Anticoagulants, Steroids)",
+    "Provide script or emergency supply immediately."
+   ],
+   [
+    "High",
+    "High-risk CNS/S8/S4D",
+    "Check monitoring systems; provide short supply only (2-3 days) if unconfirmed."
+   ],
+   [
+    "Moderate",
+    "Chronic stable disease (Statins, Vitamins)",
+    "Review clinical need and monitoring before full repeat."
+   ],
+   [
+    "Low",
+    "As-needed (PRN) symptomatic relief",
+    "Assess current symptom control and alternative therapies."
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Confirmed Hx",
+    "action": "Issue standard repeat script after clinical review and vitals."
+   },
+   {
+    "band": "Unconfirmed Hx",
+    "action": "Issue 'bridging' script for 3-7 days; request records from previous GP."
+   },
+   {
+    "band": "Red Flags",
+    "action": "Refuse S8/S4D supply; offer non-pharmacological support or drug/alcohol referral."
+   }
+  ]
+ },
+ "pathway": [
+  "Confirm the exact name, strength, and dose of the requested medication.",
+  "Verify the patient's identity and original prescriber via MHR or phone call to pharmacy.",
+  "Perform clinical review: Is the drug still indicated? Are the monitoring tests up to date?",
+  "Check Real-Time Prescription Monitoring (SafeScript/QScript) for monitored medicines.",
+  "Issue script with appropriate quantity (usually 1 month or full PBS pack if stable).",
+  "Update the patient's medication list and set a review date for ongoing management."
+ ],
+ "differentials": {
+  "common": [
+   "Genuine oversight/loss of script",
+   "Chronic condition requiring ongoing management",
+   "Stable maintenance therapy (e.g. OCP, Antihypertensives)",
+   "Financial barriers to filling previous scripts"
+  ],
+  "lessCommon": [
+   "Drug-seeking behavior for diverted or misused substances",
+   "Poor health literacy leading to incorrect dosing/early depletion",
+   "Pharmacy error in dispensing or repeats"
+  ],
+  "rare": [
+   "Munchausen syndrome / Factitious disorder",
+   "Attempted overdose (hoarding behavior)",
+   "Dementia/Delirium causing confusion about supply"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Stable Hypertension",
+   "medicines": "Check BP. Continue current ACEi/CCB/ARB.",
+   "sideEffects": "Dizziness, hyperkalaemia (ACEi), cough.",
+   "contraindications": "Pregnancy (ACEi/ARB).",
+   "monitoring": "BP, UEC/eGFR annually."
+  },
+  {
+   "condition": "Diabetes Mellitus",
+   "medicines": "Metformin 500mg-1g BD. Insulin (refer to plan).",
+   "sideEffects": "GI upset, B12 deficiency (long-term Metformin).",
+   "contraindications": "eGFR <30 (Metformin).",
+   "monitoring": "HbA1c 3-6 monthly, foot checks."
+  },
+  {
+   "condition": "Chronic Pain (Opioids)",
+   "medicines": "S8 Permit required. Follow management plan.",
+   "sideEffects": "Constipation, sedation, respiratory depression.",
+   "contraindications": "Active substance use disorder, respiratory failure.",
+   "monitoring": "Real-time monitoring, 4 A's (Analgesia, ADLs, Adverse, Aberrant)."
+  },
+  {
+   "condition": "Asthma / COPD",
+   "medicines": "Salbutamol 100mcg PRN. ICS/LABA daily.",
+   "sideEffects": "Tremor, oral thrush (ICS).",
+   "contraindications": "Hypersensitivity.",
+   "monitoring": "Inhaler technique, Peak Flow/Spirometry."
+  }
+ ],
+ "chronicPrevention": [
+  "Deprescribing: Regularly review for 'stale' medications no longer required.",
+  "Adherence Aids: Suggest Webster-paks or Dose Administration Aids (DAA) for polypharmacy.",
+  "Health Literacy: Provide written Action Plans for asthma, COPD, and diabetes.",
+  "Financial: Utilize 'Closing the Gap' (CTG) scripts for eligible ATSI patients."
+ ],
+ "drugs": [
+  {
+   "drug": "Metformin (Diabex)",
+   "class": "Biguanide",
+   "indication": "T2DM",
+   "dose": "500mg - 1000mg PO BD with food.",
+   "sideEffects": "Diarrhoea, nausea, metallic taste.",
+   "contraindications": "Severe renal/hepatic/cardiac failure.",
+   "interactions": "Contrast media (risk of lactic acidosis).",
+   "monitoring": "eGFR, B12 levels.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Perindopril (Coversyl)",
+   "class": "ACE Inhibitor",
+   "indication": "Hypertension / HF",
+   "dose": "2.5mg - 10mg PO daily.",
+   "sideEffects": "Dry cough, hyperkalaemia, hypotension.",
+   "contraindications": "Pregnancy, angioedema hx.",
+   "interactions": "NSAIDs, Potassium supplements.",
+   "monitoring": "UEC 1-2 weeks after change.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Atorvastatin (Lipitor)",
+   "class": "Statin",
+   "indication": "Hyperlipidaemia",
+   "dose": "10mg - 80mg PO daily.",
+   "sideEffects": "Myalgia, dyspepsia, transaminitis.",
+   "contraindications": "Active liver disease, pregnancy.",
+   "interactions": "Macrolides, Grapefruit juice.",
+   "monitoring": "LFTs if symptoms, Lipids 3-6 monthly.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Salbutamol (Ventolin)",
+   "class": "SABA",
+   "indication": "Asthma / COPD relief",
+   "dose": "1-2 puffs PRN (100mcg/puff).",
+   "sideEffects": "Tachycardia, tremor, hypokalaemia (high dose).",
+   "contraindications": "Known hypersensitivity.",
+   "interactions": "Beta-blockers (antagonism).",
+   "monitoring": "Frequency of use (indicator of control).",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone",
+   "class": "Corticosteroid",
+   "indication": "Inflammatory conditions",
+   "dose": "Variable. Taper if used >2 weeks.",
+   "sideEffects": "Weight gain, insomnia, hyperglycemia, osteoporosis.",
+   "contraindications": "Systemic fungal infections.",
+   "interactions": "NSAIDs (GI ulcer risk).",
+   "monitoring": "BP, BSL, Bone density (long-term).",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Warfarin (Coumadin)",
+   "class": "Vitamin K Antagonist",
+   "indication": "Anticoagulation",
+   "dose": "Variable based on INR.",
+   "sideEffects": "Bleeding, bruising.",
+   "contraindications": "Active bleeding, pregnancy.",
+   "interactions": "Broad spectrum antibiotics, Leafy greens (Vit K).",
+   "monitoring": "INR (Target 2.0-3.0).",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Diazepam (Valium)",
+   "class": "Benzodiazepine (S4D)",
+   "indication": "Anxiety (short-term), muscle spasm.",
+   "dose": "2mg - 5mg PO up to TDS.",
+   "sideEffects": "Sedation, respiratory depression, dependence.",
+   "contraindications": "Severe respiratory insufficiency, sleep apnoea.",
+   "interactions": "Alcohol, Opioids.",
+   "monitoring": "Real-time monitoring (SafeScript).",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "NSAID + ACEi + Diuretic: 'Triple Whammy' risk of Acute Kidney Injury.",
+  "Opioids + Benzodiazepines: High risk of fatal respiratory depression.",
+  "Warfarin + Antibiotics: Significantly increased bleeding risk (check INR).",
+  "Statin + Clarithromycin: Increased risk of rhabdomyolysis."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "Review for Beer's Criteria. Use lower doses. Risk of falls with psychotropics."
+  },
+  {
+   "group": "ATSI",
+   "advice": "Check CTG eligibility. Ensure culturally safe medication explanations."
+  },
+  {
+   "group": "Paediatrics",
+   "advice": "Verify doses are weight-based. Check parent's understanding of administration."
+  }
+ ],
+ "patientEducation": [
+  "Book repeat script appointments 1-2 weeks before running out.",
+  "Utilize pharmacy 'App' services to track repeats.",
+  "Maintain a current medication list in your wallet or phone.",
+  "Understand that S8/S4D medications require a permit and cannot be 'refilled' early without a plan."
+ ],
+ "followUp": [
+  "Review in 1-4 weeks for new medications to assess tolerance.",
+  "Schedule annual comprehensive medication review (MBS 750/900).",
+  "Set up recall for blood monitoring (e.g. Lithium, Clozapine, INR)."
+ ],
+ "referral": [
+  {
+   "specialist": "Pharmacist",
+   "when": "For Home Medicines Review (HMR) to improve adherence/safety."
+  },
+  {
+   "specialist": "Pain Specialist",
+   "when": "Escalating opioid requirements or complex chronic pain."
+  },
+  {
+   "specialist": "Drug & Alcohol Service",
+   "when": "Suspected dependency or problematic drug use."
+  }
+ ],
+ "takeHome": [
+  "Prescribing without a clinical review is high risk.",
+  "Always check real-time monitoring for S8/S4D drugs.",
+  "Emergency 3-day supply by pharmacists is an option for many chronic drugs.",
+  "Medication reconciliation is the cornerstone of patient safety during care transitions."
+ ],
+ "safetyNet": [
+  "Advise patient to present to ED if they experience withdrawal or severe symptoms before getting a script.",
+  "Warn about the dangers of 'sharing' medications with friends/family.",
+  "Provide a printed updated medication list today."
+ ],
+ "references": [
+  "RACGP Guiding principles for medication management in the community, 2022",
+  "Therapeutic Guidelines: Principles of Prescribing, 2024",
+  "Australian Medicines Handbook (AMH): Medication Review, 2024",
+  "MPS: High-risk prescribing and doctor shopping, 2021",
+  "NPS Medicinewise: Quality Use of Medicines (QUM) resources",
+  "HealthDirect: Emergency supply of medicines in Australia"
+ ],
+ "presentation": "Doctor, i have run out of my regular medication.",
+ "discriminators": [
+  {
+   "cause": "Critical Shortage",
+   "question": "Is this a life-saving medication (Insulin, Steroids, Anticoagulant)?",
+   "positive": "Yes - ran out of Insulin",
+   "followUp": "Immediate BSL check, issue script/sample, review diabetic control."
+  },
+  {
+   "cause": "Withdrawal Risk",
+   "question": "Are you feeling shaky, sweaty, or confused (Benzos/Alcohol/SSRIs)?",
+   "positive": "Yes - shaky after stopping Valium",
+   "followUp": "Check vitals, SafeScript history; consider supervised taper or ED if severe."
+  },
+  {
+   "cause": "Drug Seeking",
+   "question": "Are you requesting a specific S8 name/brand or higher dose than usual?",
+   "positive": "Yes - 'only the brand name works'",
+   "followUp": "Check SafeScript, validate history with previous GP, limit quantity."
+  },
+  {
+   "cause": "Unstable Disease",
+   "question": "Are your symptoms (Pain/SOB/Chest pain) worse since running out?",
+   "positive": "Yes - using inhaler 10 times a day",
+   "followUp": "Clinical assessment of exacerbation; don't just 'repeat' script."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "High BP / Tachycardia",
+    "suggests": "Poorly controlled HTN or stimulant use/withdrawal."
+   },
+   {
+    "sign": "Wheeze / Reduced AE",
+    "suggests": "Asthma/COPD exacerbation due to non-compliance."
+   },
+   {
+    "sign": "Pinpoint pupils / Somnolence",
+    "suggests": "Opioid toxicity."
+   }
+  ],
+  "ecg": [],
+  "bloods": [
+   {
+    "test": "INR",
+    "result": "Low (<1.5)",
+    "suggests": "Missed Warfarin doses; high stroke risk."
+   },
+   {
+    "test": "HbA1c",
+    "result": "Elevated (>9%)",
+    "suggests": "Chronic non-adherence or inadequate therapy."
+   },
+   {
+    "test": "Therapeutic levels",
+    "result": "Sub-therapeutic",
+    "suggests": "Non-compliance or malabsorption."
+   }
+  ],
+  "imaging": []
+ },
+ "ecgPatterns": [],
+ "homeRemedies": [
+  "Maintain a medication diary.",
+  "Use a pill organizer (pill box).",
+  "Set phone alarms for dose times."
+ ],
+ "homeCare": [
+  "Regular GP review every 6 months for chronic meds.",
+  "Pharmacy-led Dose Administration Aid (DAA).",
+  "Keep a backup script for travel."
+ ],
+ "procedures": [
+  {
+   "procedure": "Home Medicines Review (HMR)",
+   "indication": "Polypharmacy, recent discharge, or confusion."
+  },
+  {
+   "procedure": "Dose Administration Aid (DAA) setup",
+   "indication": "Difficulty managing multiple medications."
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 900: Domiciliary Medication Management Review (HMR).",
+   "MBS 750: Residential Medication Management Review (RMMR)."
+  ],
+  "carePlan": [
+   "MBS 721/723: Include medication management in chronic disease goals.",
+   "MBS 732: Review medications during care plan updates."
+  ],
+  "immunisations": [
+   "Check if medications (e.g. Biologics, Steroids) impact immunisation schedule."
+  ],
+  "screening": [
+   "Screen for cognitive impairment in those failing medication management.",
+   "Annual renal function screening for all on nephrotoxic drugs."
+  ],
+  "gpAids": [
+   "SafeScript / QScript / PMP: Mandatory for monitored medicines.",
+   "CAT4: Identify patients overdue for medication review.",
+   "Beer's Criteria: Potentially inappropriate meds in elderly."
+  ]
+ }
+}
