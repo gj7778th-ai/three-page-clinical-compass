@@ -66,7 +66,7 @@ function RefPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
       <Link to="/" className="text-sm underline">← Back to book</Link>
-      <h1 className="sheet-title mt-2 text-3xl">{r.title}</h1>
+      <h1 className="mt-2 font-display text-3xl font-bold text-primary">{r.title}</h1>
       <p className="mb-6 text-muted-foreground">{r.intro}</p>
       {r.pics.length > 0 && (
         <section className="sec blue mb-6">

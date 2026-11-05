@@ -12,3 +12,6 @@
 - [x] Mouth & Throat chapter: mouth ulcers, bleeding gums, halitosis, tongue changes (red/white), oral lumps/ulcers
 - [ ] Skill chapters: history taking, physical exam, choosing pathology/imaging, GP aids, local/general anaesthesia
 - [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)
+- [x] Genetics: skills chapter (genes, chromosomes, inheritance) + Genetic & Metabolic Diseases in Part 3
+- [x] Full pathology guide, radiology findings guide and FPS guide pages with picture examples
+- [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
