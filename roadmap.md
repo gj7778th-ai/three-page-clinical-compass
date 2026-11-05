@@ -10,3 +10,4 @@
 - [ ] Second pass: MEDCOMPENDS full list + scanned Anthology (slow to read; only first part used)
 - [x] Mouth & Throat chapter: mouth ulcers, bleeding gums, halitosis, tongue changes (red/white), oral lumps/ulcers
 - [ ] Skill chapters: history taking, physical exam, choosing pathology/imaging, GP aids, local/general anaesthesia
+- [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)
