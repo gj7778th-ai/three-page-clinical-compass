@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PNumRouteImport } from './routes/p.$num'
+import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const PNumRoute = PNumRouteImport.update({
   path: '/p/$num',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefSlugRoute = RefSlugRouteImport.update({
+  id: '/ref/$slug',
+  path: '/ref/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/p/$num': typeof PNumRoute
+  '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/p/$num': typeof PNumRoute
+  '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/p/$num': typeof PNumRoute
+  '/ref/$slug': typeof RefSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/p/$num'
+  fullPaths: '/' | '/p/$num' | '/ref/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/p/$num'
-  id: '__root__' | '/' | '/p/$num'
+  to: '/' | '/p/$num' | '/ref/$slug'
+  id: '__root__' | '/' | '/p/$num' | '/ref/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PNumRoute: typeof PNumRoute
+  RefSlugRoute: typeof RefSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PNumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ref/$slug': {
+      id: '/ref/$slug'
+      path: '/ref/$slug'
+      fullPath: '/ref/$slug'
+      preLoaderRoute: typeof RefSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PNumRoute: PNumRoute,
+  RefSlugRoute: RefSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
