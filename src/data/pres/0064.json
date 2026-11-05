@@ -1,0 +1,550 @@
+{
+ "id": "p-64",
+ "number": 64,
+ "title": "Doctor, I have COPD and my breathing is worsening.",
+ "shortTitle": "COPD Exacerbation",
+ "subtitle": "Assessment, severity stratification, and management of acute COPD exacerbation",
+ "objectives": [
+  "Differentiate acute exacerbation of COPD (AECOPD) from heart failure, PE, and pneumonia",
+  "Assess severity using clinical signs and objective measurements (SpO2, PEF)",
+  "Implement evidence-based pharmacological therapy (bronchodilators, steroids, antibiotics)",
+  "Determine the appropriate site of care (home, GP, or hospital/ED)",
+  "Optimise long-term management to prevent future exacerbations and hospitalisations"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Assess for patency, stridor, or inability to clear secretions."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Respiratory rate (>25), accessory muscle use, cyanosis, SpO2 (target 88-92%)."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Heart rate, blood pressure, signs of right heart failure (cor pulmonale)."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "GCS/AVPU; drowsiness may indicate CO2 retention (hypercapnia)."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Temperature (fever suggests infection), chest wall expansion, pedal oedema."
+   }
+  ],
+  "call000": [
+   "Severe dyspnoea at rest or unable to speak in full sentences",
+   "Altered mental state, confusion, or extreme lethargy (hypercapnia sign)",
+   "Failure to respond to initial office-based bronchodilator therapy",
+   "SpO2 < 85% on room air or significant new hypoxia",
+   "New onset peripheral cyanosis or significant peripheral oedema",
+   "Haemodynamic instability or chest pain suggestive of ACS/PE"
+  ]
+ },
+ "history": {
+  "mnemonic": "COPD-SOB",
+  "items": [
+   {
+    "letter": "C",
+    "label": "Cough & Sputum",
+    "detail": "Is there increased volume or change in colour (purulence)?"
+   },
+   {
+    "letter": "O",
+    "label": "Onset",
+    "detail": "Did this worsen over days (AECOPD) or minutes (Pneumothorax/PE)?"
+   },
+   {
+    "letter": "P",
+    "label": "Previous episodes",
+    "detail": "How often do you have flares? Any prior ICU/intubation history?"
+   },
+   {
+    "letter": "D",
+    "label": "Daily baseline",
+    "detail": "What is your usual exercise tolerance? Are you on home oxygen?"
+   },
+   {
+    "letter": "S",
+    "label": "Smoking",
+    "detail": "Current status and pack-year history. Any recent changes?"
+   },
+   {
+    "letter": "O",
+    "label": "Other triggers",
+    "detail": "Recent viral URTI, allergen exposure, or missed medications?"
+   },
+   {
+    "letter": "B",
+    "label": "Beta-blocker/Drugs",
+    "detail": "New medications (NSAIDs, beta-blockers) or inhaler technique issues?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Host Factors",
+   "detail": "Age >65, low BMI, severe airflow limitation (FEV1 <50%), history of frequent exacerbations."
+  },
+  {
+   "group": "Environmental",
+   "detail": "Active smoking, biomass fuel exposure, seasonal viral surges (Influenza, RSV)."
+  },
+  {
+   "group": "Comorbidities",
+   "detail": "Congestive heart failure, ischaemic heart disease, bronchiectasis, GORD, anxiety/depression."
+  },
+  {
+   "group": "Management",
+   "detail": "Poor inhaler technique, non-adherence, lack of COPD Action Plan, no flu/pneumococcal vax."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Vitals",
+   "detail": "RR, SpO2 (target 88-92%), HR (tachycardia common), Temp (fever)."
+  },
+  {
+   "area": "Respiratory",
+   "detail": "Work of breathing, pursed-lip breathing, wheeze, crackles, reduced air entry, hyper-resonance."
+  },
+  {
+   "area": "Cardiac",
+   "detail": "Raised JVP, loud P2, right ventricular heave, peripheral oedema (Cor Pulmonale)."
+  },
+  {
+   "area": "General",
+   "detail": "Cachexia, use of accessory muscles, nicotine staining, tremor (beta-agonist overuse)."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Pulse Oximetry",
+   "detail": "Essential. Maintain 88-92% to prevent CO2 retention in susceptible patients."
+  },
+  {
+   "test": "Spirometry",
+   "detail": "Do NOT perform during acute exacerbation. Review historical FEV1/FVC for baseline."
+  },
+  {
+   "test": "Imaging",
+   "detail": "CXR to exclude pneumonia, pneumothorax, or heart failure if diagnosis is uncertain."
+  },
+  {
+   "test": "Pathology",
+   "detail": "Sputum M/C/S (if purulent), FBC (eosinophilia suggests steroid response), UEC (if on diuretics)."
+  },
+  {
+   "test": "ECG",
+   "detail": "Look for right axis deviation, P-pulmonale, or triggers like AF or ischaemia."
+  }
+ ],
+ "riskTool": {
+  "name": "COPDX Severity Classification (Acute)",
+  "columns": [
+   "Feature",
+   "Mild",
+   "Moderate",
+   "Severe"
+  ],
+  "rows": [
+   [
+    "Breathlessness",
+    "Increase in exertional SOB",
+    "SOB limited on level ground",
+    "SOB at rest / speaking"
+   ],
+   [
+    "Cough/Sputum",
+    "Mild increase",
+    "Increase in volume/purulence",
+    "Significant increase"
+   ],
+   [
+    "Vitals",
+    "Stable",
+    "RR 20-25, HR <110",
+    "RR >25, HR >110, SpO2 <90%"
+   ],
+   [
+    "Treatment",
+    "Self-manage / GP",
+    "Requires systemic steroids/antibiotics",
+    "Requires ED/Hospitalization"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Mild",
+    "action": "Increase SABA/SAMA frequency. Review in 48-72h."
+   },
+   {
+    "band": "Moderate",
+    "action": "Oral Prednisolone + Antibiotics (if purulent). Follow up 2 days."
+   },
+   {
+    "band": "Severe",
+    "action": "Urgent ED transfer for NIV, IV therapy, or close monitoring."
+   }
+  ]
+ },
+ "pathway": [
+  "Assess severity and check SpO2 (aim 88-92%).",
+  "Administer SABA (Salbutamol) via spacer: 4-8 puffs, repeat every 20 min for 1 hour if needed.",
+  "If moderate-severe: Prednisolone 30-50mg PO daily for 5 days.",
+  "If sputum is purulent or signs of infection: Amoxicillin or Doxycycline for 5 days.",
+  "Review inhaler technique and provide/update a written COPD Action Plan.",
+  "Arrange review within 48 hours to ensure clinical improvement."
+ ],
+ "differentials": {
+  "common": [
+   "Infective exacerbation (Viral or Bacterial)",
+   "Congestive Heart Failure / Pulmonary Oedema",
+   "Pneumonia",
+   "Asthma-COPD Overlap (ACO)",
+   "Upper Respiratory Tract Infection"
+  ],
+  "lessCommon": [
+   "Pulmonary Embolism (high prevalence in AECOPD)",
+   "Pneumothorax (spontaneous)",
+   "Cardiac Arrhythmia (e.g., Atrial Fibrillation)",
+   "Pleural Effusion"
+  ],
+  "rare": [
+   "Tracheobronchial Malacia",
+   "Alpha-1 Antitrypsin Deficiency (presentation of early onset)",
+   "Lung Cancer (obstructing bronchus)",
+   "Foreign body aspiration"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Mild AECOPD",
+   "medicines": "Salbutamol 100mcg 2-4 puffs q4h PRN via spacer.",
+   "sideEffects": "Tremor, tachycardia, hypokalaemia.",
+   "contraindications": "Hypersensitivity.",
+   "monitoring": "Symptom diary, SpO2."
+  },
+  {
+   "condition": "Moderate AECOPD",
+   "medicines": "Prednisolone 30-50mg PO daily for 5 days.",
+   "sideEffects": "Insomnia, dyspepsia, hyperglycaemia, mood changes.",
+   "contraindications": "Systemic fungal infections.",
+   "monitoring": "Blood glucose in diabetics."
+  },
+  {
+   "condition": "Infective AECOPD",
+   "medicines": "Amoxicillin 500mg TDS OR Doxycycline 100mg BD for 5 days.",
+   "sideEffects": "Diarrhoea, rash, photosensitivity (doxy).",
+   "contraindications": "Penicillin allergy (for amoxicillin).",
+   "monitoring": "Resolution of sputum purulence."
+  },
+  {
+   "condition": "Maintenance (LAMA/LABA)",
+   "medicines": "Tiotropium/Olodaterol (Spiolto) 2 puffs daily.",
+   "sideEffects": "Dry mouth, urinary retention (LAMA).",
+   "contraindications": "Narrow-angle glaucoma.",
+   "monitoring": "Spirometry annually."
+  },
+  {
+   "condition": "Maintenance (Triple Therapy)",
+   "medicines": "Fluticasone/Umeclidinium/Vilanterol (Trelegy) 1 puff daily.",
+   "sideEffects": "Oral thrush, pneumonia risk (ICS).",
+   "contraindications": "Severe milk protein allergy (some devices).",
+   "monitoring": "Pneumonia signs, mouth rinsing."
+  }
+ ],
+ "chronicPrevention": [
+  "Smoking cessation: Most effective intervention to slow FEV1 decline.",
+  "Pulmonary Rehabilitation: Strongly recommended for all symptomatic patients.",
+  "Vaccination: Annual Influenza, Pneumococcal (13vPCV/23vPPV), and COVID-19.",
+  "Long-term Oxygen Therapy (LTOT): If stable PaO2 <55mmHg or <60mmHg with cor pulmonale.",
+  "Inhaler Technique: Check at every visit; use spacers for pMDIs."
+ ],
+ "drugs": [
+  {
+   "drug": "Salbutamol (Ventolin)",
+   "class": "SABA",
+   "indication": "Relief of bronchospasm",
+   "dose": "4-8 puffs via spacer q20min for 1h (acute), then 2-4 puffs q4h.",
+   "sideEffects": "Tremor, tachycardia, palpitations.",
+   "contraindications": "Tachyarrhythmias.",
+   "interactions": "Beta-blockers (antagonism).",
+   "monitoring": "Heart rate, potassium.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Ipratropium (Atrovent)",
+   "class": "SAMA",
+   "indication": "Acute bronchospasm (added to SABA)",
+   "dose": "4-8 puffs via spacer q20min (acute).",
+   "sideEffects": "Dry mouth, metallic taste.",
+   "contraindications": "Narrow-angle glaucoma.",
+   "interactions": "Other anticholinergics.",
+   "monitoring": "Glaucoma symptoms.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone",
+   "class": "Corticosteroid",
+   "indication": "Moderate to severe AECOPD",
+   "dose": "30-50mg PO daily for 5 days (no taper needed if <14 days).",
+   "sideEffects": "Hyperglycaemia, agitation, fluid retention.",
+   "contraindications": "Active systemic infection.",
+   "interactions": "NSAIDs (GI ulcer risk).",
+   "monitoring": "BGL in diabetics.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Amoxicillin",
+   "class": "Penicillin",
+   "indication": "Purulent sputum in AECOPD",
+   "dose": "500mg PO TDS for 5 days.",
+   "sideEffects": "Diarrhoea, nausea, rash.",
+   "contraindications": "Anaphylaxis to penicillins.",
+   "interactions": "Methotrexate.",
+   "monitoring": "Allergic reactions.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Doxycycline",
+   "class": "Tetracycline",
+   "indication": "Alternative for infective AECOPD",
+   "dose": "200mg day 1, then 100mg daily (or 100mg BD for 5 days).",
+   "sideEffects": "Oesophagitis, photosensitivity.",
+   "contraindications": "Pregnancy, children <8 years.",
+   "interactions": "Antacids, iron (reduced absorption).",
+   "monitoring": "Skin protection.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Tiotropium (Spiriva)",
+   "class": "LAMA",
+   "indication": "Maintenance COPD",
+   "dose": "18mcg (Handihaler) or 5mcg (Respimat) daily.",
+   "sideEffects": "Dry mouth, constipation, urinary retention.",
+   "contraindications": "Severe renal impairment (caution).",
+   "interactions": "Other anticholinergics.",
+   "monitoring": "LUTS, intraocular pressure.",
+   "pbs": "PBS Authority"
+  },
+  {
+   "drug": "Indacaterol/Glycopyrronium (Ultibro)",
+   "class": "LABA/LAMA",
+   "indication": "Maintenance (LAMA/LABA)",
+   "dose": "110/50mcg 1 inhalation daily.",
+   "sideEffects": "Cough (post-inhalation), dry mouth.",
+   "contraindications": "Asthma without ICS.",
+   "interactions": "QT prolonging drugs.",
+   "monitoring": "Spirometry.",
+   "pbs": "PBS Authority"
+  }
+ ],
+ "interactionAlerts": [
+  "Beta-blockers (non-selective) + SABA -> May cause bronchospasm and reduce SABA efficacy.",
+  "LAMA + SAMA (Ipratropium) -> Increased anticholinergic side effects; avoid concurrent use.",
+  "Corticosteroids + Diuretics -> Risk of hypokalaemia.",
+  "Doxycycline + Iron/Calcium -> Reduced antibiotic absorption (space by 2 hours)."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "High risk of delirium with hypoxia/hypercapnia. Check manual dexterity for inhaler use."
+  },
+  {
+   "group": "Palliative Care",
+   "advice": "Low-dose oral morphine (2.5-5mg) may relieve refractory dyspnoea. Fan therapy helpful."
+  },
+  {
+   "group": "Aboriginal & Torres Strait Islander",
+   "advice": "Earlier onset of COPD. High rates of bronchiectasis coexistence; consider prolonged antibiotics."
+  }
+ ],
+ "patientEducation": [
+  "Use your 'Reliever' (Blue) through a spacer for better lung delivery.",
+  "Follow the 'Action Plan': Start steroids/antibiotics early if sputum changes or SOB worsens.",
+  "Quit smoking: It is the only way to stop your lungs from getting worse.",
+  "Get your flu shot every year and stay up to date with pneumonia vaccines.",
+  "Pulmonary rehab is like 'gym for the lungs' and helps you stay out of hospital."
+ ],
+ "followUp": [
+  "Review within 48 hours of starting treatment for an exacerbation.",
+  "Post-exacerbation review at 4 weeks: Check spirometry, inhaler technique, and smoking status.",
+  "Annual COPD cycle of care: Review immunisations, BMI, and CAT/mMRC scores."
+ ],
+ "referral": [
+  {
+   "specialist": "Emergency Department",
+   "when": "Severe SOB, SpO2 <88%, failure of GP treatment, or altered mental state."
+  },
+  {
+   "specialist": "Respiratory Physician",
+   "when": "Diagnostic uncertainty, frequent exacerbations (>2/year), or considering LTOT/Surgery."
+  },
+  {
+   "specialist": "Pulmonary Rehabilitation",
+   "when": "Any patient with mMRC dyspnoea scale >= 2 (SOB when walking on level ground)."
+  }
+ ],
+ "takeHome": [
+  "Target SpO2 is 88-92% for COPD patients to avoid hypercapnic respiratory failure.",
+  "5 days of oral Prednisolone is as effective as longer courses for AECOPD.",
+  "Antibiotics are only indicated if sputum is purulent (green/yellow) or signs of pneumonia.",
+  "Always check inhaler technique; most patients do not use their devices correctly.",
+  "A written COPD Action Plan reduces hospitalisations and improves quality of life."
+ ],
+ "safetyNet": [
+  "Advise patient to call 000 if they are too breathless to speak, feel drowsy, or turn blue.",
+  "Return if no improvement after 48 hours of antibiotics/steroids.",
+  "Ensure they have a 'rescue pack' of medications if they live in remote areas."
+ ],
+ "references": [
+  "The COPD-X Plan: Australian and New Zealand Guidelines for the management of COPD, 2024",
+  "Therapeutic Guidelines: Respiratory - Acute exacerbations of COPD, 2023",
+  "RACGP Red Book: Preventive activities in general practice, 9th Ed",
+  "Australian Medicines Handbook (AMH), 2024",
+  "Lung Foundation Australia: COPD Action Plan and Resources"
+ ],
+ "presentation": "Doctor, I have COPD and my breathing is worsening.",
+ "discriminators": [
+  {
+   "cause": "AECOPD",
+   "question": "Increased cough, sputum volume, or sputum purulence over several days?",
+   "positive": "Yes - yellow/green phlegm",
+   "followUp": "Assess severity; start steroids/antibiotics if moderate."
+  },
+  {
+   "cause": "Pneumothorax",
+   "question": "Sudden onset sharp chest pain and immediate worsening of SOB?",
+   "positive": "Yes - sudden 'pop' feeling",
+   "followUp": "Urgent CXR; look for absent breath sounds/hyper-resonance."
+  },
+  {
+   "cause": "Heart Failure",
+   "question": "Worse lying flat (orthopnoea), waking up gasping (PND), or swollen ankles?",
+   "positive": "Yes - needs 3 pillows",
+   "followUp": "Check JVP, S3, basal crackles; consider BNP/Echo."
+  },
+  {
+   "cause": "Pulmonary Embolism",
+   "question": "Sudden SOB, pleuritic pain, or recent immobility/calf swelling?",
+   "positive": "Yes",
+   "followUp": "Wells Score; CTPA if high suspicion (common in COPD)."
+  },
+  {
+   "cause": "Pneumonia",
+   "question": "High fever, rigors, and focal chest pain?",
+   "positive": "Yes - febrile",
+   "followUp": "CXR for consolidation; assess CRB-65 score."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Pursed-lip breathing / Accessory muscle use",
+    "suggests": "Severe airflow obstruction"
+   },
+   {
+    "sign": "Widespread expiratory wheeze",
+    "suggests": "Bronchospasm"
+   },
+   {
+    "sign": "Coarse crackles that clear with cough",
+    "suggests": "Excessive secretions / Bronchitis"
+   },
+   {
+    "sign": "Flapping tremor (asterixis)",
+    "suggests": "Hypercapnia (CO2 retention) - Emergency"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "P-pulmonale (peaked P waves in II, III, aVF)",
+    "suggests": "Right atrial enlargement"
+   },
+   {
+    "finding": "Right axis deviation / RBBB",
+    "suggests": "Right ventricular strain"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "FBC",
+    "result": "Neutrophilia",
+    "suggests": "Bacterial infection"
+   },
+   {
+    "test": "FBC",
+    "result": "Eosinophilia (>0.3x10^9/L)",
+    "suggests": "Likely steroid-responsive phenotype"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "CXR",
+    "finding": "Hyperinflation, flattened diaphragms",
+    "suggests": "Baseline COPD"
+   },
+   {
+    "modality": "CXR",
+    "finding": "Focal consolidation",
+    "suggests": "Pneumonia"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "af",
+  "pe"
+ ],
+ "homeRemedies": [
+  "Handheld fan: Airflow across the face can reduce the sensation of breathlessness.",
+  "Positioning: Leaning forward with elbows on a table (tripod position).",
+  "Breathing control: Pursed-lip breathing to maintain airway pressure."
+ ],
+ "homeCare": [
+  "Written COPD Action Plan for early self-management.",
+  "Adequate hydration to help thin secretions.",
+  "Avoidance of triggers like smoke, dust, or strong perfumes."
+ ],
+ "procedures": [
+  {
+   "procedure": "Non-invasive Ventilation (NIV/BiPAP)",
+   "indication": "Acute respiratory acidosis (pH <7.35) in hospital."
+  },
+  {
+   "procedure": "Long-term Oxygen Therapy (LTOT)",
+   "indication": "Stable patients with PaO2 <55mmHg."
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 701-707: Annual health assessment for 75+.",
+   "MBS 715: Aboriginal and Torres Strait Islander health check."
+  ],
+  "carePlan": [
+   "MBS 721/723: GP Management Plan and Team Care Arrangements.",
+   "Referral to Pulmonary Rehab via TCA (Exercise Phys/Physio)."
+  ],
+  "immunisations": [
+   "Annual Influenza vaccine.",
+   "Pneumococcal vaccine (13vPCV then 23vPPV 12 months later)."
+  ],
+  "screening": [
+   "Case finding: Spirometry for smokers/ex-smokers >35 with symptoms.",
+   "Osteoporosis screening: For patients on frequent/long-term steroids."
+  ],
+  "gpAids": [
+   "CAT (COPD Assessment Test) score.",
+   "mMRC (Modified Medical Research Council) Dyspnoea Scale.",
+   "COPD-X Concise Guide."
+  ]
+ }
+}

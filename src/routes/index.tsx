@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { builtNumbers } from "@/lib/presentations";
+import { builtConditions } from "@/lib/conditionSheets";
 import { presentationChapters, conditionSystems, conditions, skills, catalogueItems } from "@/lib/chapters";
 
 export const Route = createFileRoute("/")({
@@ -102,8 +103,14 @@ function Index() {
                     <h3 className="font-display mb-2 text-base font-bold">{s.name}</h3>
                     <ul className="grid gap-1 sm:grid-cols-2">
                       {s.items.map((c) => (
-                        <li key={c.n} className="flex gap-2 text-sm text-muted-foreground">
-                          <span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span>
+                        <li key={c.n} className="text-sm">
+                          {builtConditions.has(c.n) ? (
+                            <Link to="/c/$num" params={{ num: String(c.n) }} className="flex gap-2 font-medium hover:underline">
+                              <span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span>
+                            </Link>
+                          ) : (
+                            <span className="flex gap-2 text-muted-foreground"><span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span></span>
+                          )}
                         </li>
                       ))}
                     </ul>
