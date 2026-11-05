@@ -51,6 +51,8 @@ export type ConditionSheet = {
     patientEducation: string[];
     consultScript: string;
     references: string[];
+    /** Sensitive-history prompts (drugs, sexual activity) where they matter for this condition. */
+    drugSexHistory?: { topic: string; ask: string }[];
   };
 };
 

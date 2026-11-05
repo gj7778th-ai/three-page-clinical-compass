@@ -228,6 +228,11 @@ export function SheetFour({ p }: { p: Presentation }) {
           </div>
         </Sec>
       )}
+      {p.drugSexHistory?.length ? (
+        <Sec title="Sensitive History – Ask Where Relevant (drugs &amp; sexual activity)" color="purple">
+          <table className="grid-t"><tbody>{p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
+        </Sec>
+      ) : null}
       {p.gpDomains && (
         <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · Population Health · Depression Screening · GP Aids" color="blue">
           <div className="grid grid-cols-4 gap-[1.5mm]">

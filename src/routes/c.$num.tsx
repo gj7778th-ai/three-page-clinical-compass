@@ -143,7 +143,12 @@ function Page() {
         <div className="grid gap-3 md:grid-cols-2">
           <Box title="1. Definition & epidemiology" color="blue"><p>{l.definition}</p><p className="mt-2">{l.epidemiology}</p></Box>
           <Box title="2. Causes & pathophysiology" color="purple"><L items={l.causes} /><p className="mt-2">{l.pathophysiology}</p></Box>
-          <Box title="3. History" color="teal"><L items={l.history} /></Box>
+          <Box title="3. History" color="teal"><L items={l.history} />
+            {l.drugSexHistory?.length ? (<>
+              <p className="mt-2 font-semibold">Drugs &amp; sexual activity – ask where relevant</p>
+              <table className="grid-t w-full"><tbody>{l.drugSexHistory.map((x, i) => <tr key={i}><td className="font-semibold">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
+            </>) : null}
+          </Box>
           <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} /></Box>
           <Box title="5. Investigations & expected findings" color="orange">
             <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td></tr>)}</tbody></table>

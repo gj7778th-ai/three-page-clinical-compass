@@ -55,6 +55,8 @@ export interface Presentation {
   masquerades?: { masquerade: string; clue: string }[];
   /** Serious diagnoses that must be actively excluded, and how. */
   notToBeMissed?: { condition: string; why: string; ruleOut: string }[];
+  /** Sensitive-history prompts (drugs, sexual activity) for presentations where they matter. */
+  drugSexHistory?: { topic: string; ask: string }[];
 }
 
 /** Sheets are loaded on demand (one JSON per presentation) so the book stays fast with 1,800+ sheets. */
