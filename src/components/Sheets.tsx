@@ -202,6 +202,15 @@ export function SheetFour({ p }: { p: Presentation }) {
           </Sec>
         </div>
       </div>
+      {p.gpDomains && (
+        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · GP Aids" color="blue">
+          <div className="grid grid-cols-5 gap-[1.5mm]">
+            {([["Health checks / assessments", p.gpDomains.healthChecks], ["Care plan advice", p.gpDomains.carePlan], ["Immunisations", p.gpDomains.immunisations], ["Age-appropriate screening", p.gpDomains.screening], ["Calculators, questionnaires & scores", p.gpDomains.gpAids]] as const).map(([t, l]) => (
+              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l ?? []} /></div>
+            ))}
+          </div>
+        </Sec>
+      )}
     </FitSheet>
   );
 }
