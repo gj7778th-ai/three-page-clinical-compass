@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
-import { presentationChapters, conditionSystems, conditions, skills, catalogueItems } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems } from "@/lib/chapters";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,7 +44,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Skills, Investigations & Tools
+            Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Skills, Investigations & Tools · Part 4 Procedures
           </p>
         </div>
       </header>
@@ -141,6 +141,19 @@ function Index() {
 
       <Link to="/ref/$slug" params={{ slug: "fps" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧠 Focused Psychological Strategies – process guide</Link>
       <Link to="/library" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📚 Clinical guides library: bites & stings, snake bite, marine envenomation, travel, diving & hyperbaric, wilderness, sports injuries, splinting, family violence, telehealth</Link>
+      <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Practical Procedures</h2>
+      {procedures.map((c, ci) => {
+        const k = "pr:" + c.name, isOpen = open === k;
+        return (
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
+            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
+              <span className="flex-1">{ci + 1}. {c.name}</span>
+              <span className="text-sm font-normal">PR{c.topics[0]!.seq}–PR{c.topics.at(-1)!.seq}</span>
+            </button>
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
+          </section>
+        );
+      })}
     </main>
   );
 }
