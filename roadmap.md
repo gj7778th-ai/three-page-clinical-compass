@@ -36,3 +36,5 @@
 - [x] Drugs & sexual activity sensitive-history block where clinically relevant
 - [x] Men's Health: fatigue, low testosterone, anabolic steroids, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, Peyronie's, hypospadias
 - [x] Physical Signs Atlas (20 pictures) linked from the front page
+- [ ] Initial discriminating questions (GP Atlas style: sick/not-sick first 60-120 s, patient words -> clinical questions, closing questions) on every presentation
+- [ ] Complete unwritten presentations, then remaining conditions
