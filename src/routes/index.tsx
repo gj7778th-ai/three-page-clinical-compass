@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { presentations } from "@/lib/presentations";
+import { builtNumbers } from "@/lib/presentations";
 import { presentationChapters, conditionSystems, conditions, skills, catalogueItems } from "@/lib/chapters";
 
 export const Route = createFileRoute("/")({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const built = new Set(presentations.map((p) => p.number));
+const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 
 function Placeholder({ label, t }: { label: string; t: string }) {

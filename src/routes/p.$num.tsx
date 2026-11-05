@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getPresentation } from "@/lib/presentations";
+import { loadPresentation } from "@/lib/presentations";
 import { SheetOne, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 
 export const Route = createFileRoute("/p/$num")({
-  loader: ({ params }) => {
-    const p = getPresentation(Number(params.num));
+  loader: async ({ params }) => {
+    const p = await loadPresentation(Number(params.num));
     if (!p) throw notFound();
     return { p };
   },
