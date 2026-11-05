@@ -563,5 +563,211 @@
   "Australian Medicines Handbook (AMH), 2024",
   "Austroads Assessing Fitness to Drive (AFTD), 2022"
  ],
- "presentation": "Doctor, I have chest pain."
+ "presentation": "Doctor, I have chest pain.",
+ "discriminators": [
+  {
+   "cause": "ACS",
+   "question": "Central pressure/heaviness, radiating to arm/jaw? Exertional or at rest >20 min?",
+   "positive": "Yes – crushing, sweaty, nauseated",
+   "followUp": "ECG within 10 min, aspirin 300 mg, call 000; ask prior CAD/stents"
+  },
+  {
+   "cause": "Aortic dissection",
+   "question": "Sudden tearing pain to back, maximal at onset?",
+   "positive": "Yes – 'ripping', interscapular",
+   "followUp": "Check BP both arms, pulse deficits, neuro signs → ED for CT aortogram"
+  },
+  {
+   "cause": "Pulmonary embolism",
+   "question": "Pleuritic pain + breathlessness? Recent surgery, flight, OCP, leg swelling?",
+   "positive": "Yes – sudden SOB, calf pain",
+   "followUp": "Wells score → D-dimer (low) or CTPA (high)"
+  },
+  {
+   "cause": "Pericarditis",
+   "question": "Sharp pain worse lying flat, better sitting forward? Recent viral illness?",
+   "positive": "Yes – positional",
+   "followUp": "Listen for rub; ECG for widespread ST↑ / PR↓; CRP, echo"
+  },
+  {
+   "cause": "Pneumothorax",
+   "question": "Sudden one-sided pain + SOB? Tall thin, smoker, asthma/COPD?",
+   "positive": "Yes",
+   "followUp": "Check ↓ breath sounds, hyper-resonance → CXR"
+  },
+  {
+   "cause": "GORD / oesophageal",
+   "question": "Burning, after meals/lying, acid taste, relieved by antacid?",
+   "positive": "Yes",
+   "followUp": "Still exclude ACS first; trial PPI; red flags dysphagia/weight loss → gastroscopy"
+  },
+  {
+   "cause": "Musculoskeletal",
+   "question": "Pain reproduced on pressing chest wall or moving/twisting?",
+   "positive": "Yes – point tender",
+   "followUp": "Reassure only if ECG/troponin normal and low risk; NSAID, heat"
+  },
+  {
+   "cause": "Anxiety / panic",
+   "question": "Episodes with fear, tingling, hyperventilation, prior similar attacks?",
+   "positive": "Yes",
+   "followUp": "Diagnosis of exclusion; GAD-7, breathing techniques, psychology referral"
+  },
+  {
+   "cause": "Herpes zoster",
+   "question": "Burning band-like pain one side, rash now or a few days later?",
+   "positive": "Yes – dermatomal",
+   "followUp": "Valaciclovir within 72 h of rash"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Diaphoresis, pallor, S3/S4",
+    "suggests": "ACS / LV dysfunction"
+   },
+   {
+    "sign": "BP difference >20 mmHg arms, AR murmur",
+    "suggests": "Aortic dissection"
+   },
+   {
+    "sign": "Pericardial friction rub",
+    "suggests": "Pericarditis"
+   },
+   {
+    "sign": "Tachycardia, ↓SpO2, swollen calf",
+    "suggests": "PE / DVT"
+   },
+   {
+    "sign": "Absent breath sounds, hyper-resonance, tracheal shift",
+    "suggests": "(Tension) pneumothorax"
+   },
+   {
+    "sign": "Raised JVP, muffled heart sounds, hypotension",
+    "suggests": "Tamponade (Beck's triad)"
+   },
+   {
+    "sign": "Reproducible chest wall tenderness",
+    "suggests": "Costochondritis"
+   },
+   {
+    "sign": "Dermatomal vesicles",
+    "suggests": "Shingles"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "ST elevation contiguous leads / new LBBB",
+    "suggests": "STEMI – reperfusion"
+   },
+   {
+    "finding": "ST depression, T inversion",
+    "suggests": "NSTEACS / ischaemia"
+   },
+   {
+    "finding": "Widespread concave ST↑ + PR↓",
+    "suggests": "Pericarditis"
+   },
+   {
+    "finding": "Sinus tachy, S1Q3T3, RBBB, T inv V1–4",
+    "suggests": "PE / RV strain"
+   },
+   {
+    "finding": "Low voltage, electrical alternans",
+    "suggests": "Pericardial effusion"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "hs-Troponin",
+    "result": "Rise/fall above 99th centile",
+    "suggests": "Myocardial injury / MI"
+   },
+   {
+    "test": "D-dimer",
+    "result": "Raised",
+    "suggests": "PE possible (sensitive, not specific)"
+   },
+   {
+    "test": "CRP / ESR",
+    "result": "Raised",
+    "suggests": "Pericarditis, infection"
+   },
+   {
+    "test": "FBC",
+    "result": "Low Hb",
+    "suggests": "Anaemia worsening angina"
+   },
+   {
+    "test": "Lipids / HbA1c",
+    "result": "High",
+    "suggests": "CV risk factor"
+   },
+   {
+    "test": "Lipase",
+    "result": ">3× ULN",
+    "suggests": "Pancreatitis"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "CXR",
+    "finding": "Widened mediastinum",
+    "suggests": "Dissection"
+   },
+   {
+    "modality": "CXR",
+    "finding": "Visible pleural edge, no lung markings",
+    "suggests": "Pneumothorax"
+   },
+   {
+    "modality": "CTPA",
+    "finding": "Filling defect",
+    "suggests": "PE"
+   },
+   {
+    "modality": "Echo",
+    "finding": "Regional wall motion abnormality / effusion",
+    "suggests": "Ischaemia / pericardial effusion"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "stemi",
+  "stdep",
+  "pericarditis",
+  "pe"
+ ],
+ "homeRemedies": [
+  "Musculoskeletal: heat pack, gentle stretching, simple analgesia",
+  "Reflux: small meals, avoid late eating, raise bed head, cut alcohol/caffeine",
+  "Anxiety: slow breathing (4-7-8), regular exercise, limit caffeine"
+ ],
+ "homeCare": [
+  "Written chest-pain action plan: GTN spray ×2 (5 min apart) → call 000 if not settled in 10 min",
+  "Cardiac rehab, graded walking, home BP diary",
+  "Smoking cessation, Mediterranean diet, weight loss"
+ ],
+ "procedures": [
+  {
+   "procedure": "Coronary angiography + PCI/stent",
+   "indication": "STEMI (<90–120 min), high-risk NSTEACS"
+  },
+  {
+   "procedure": "CABG",
+   "indication": "Left main / triple-vessel disease, diabetes"
+  },
+  {
+   "procedure": "Aortic surgery / TEVAR",
+   "indication": "Type A dissection (surgery), complicated type B"
+  },
+  {
+   "procedure": "Pericardiocentesis",
+   "indication": "Tamponade"
+  },
+  {
+   "procedure": "Needle decompression / ICC",
+   "indication": "Tension or large pneumothorax"
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getPresentation } from "@/lib/presentations";
-import { SheetOne, SheetTwo, SheetThree } from "@/components/Sheets";
+import { SheetOne, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 
 export const Route = createFileRoute("/p/$num")({
   loader: ({ params }) => {
@@ -37,6 +37,7 @@ function Page() {
         <SheetOne p={p} />
         <SheetTwo p={p} />
         <SheetThree p={p} />
+        <SheetFour p={p} />
       </div>
     </div>
   );
