@@ -143,6 +143,7 @@ function Index() {
       })}
 
       <Link to="/ref/$slug" params={{ slug: "fps" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧠 Focused Psychological Strategies – process guide</Link>
+      <Link to="/panels" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Diagnostic panels by presentation: 386 investigation pathways (telehealth companion)</Link>
       <Link to="/library" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📚 Clinical guides library: bites & stings, snake bite, marine envenomation, travel, diving & hyperbaric, wilderness, sports injuries, splinting, family violence, telehealth</Link>
       <Link to="/signs" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩺 Physical Signs Atlas – pictures of classic exam signs (splinter haemorrhages, Osler nodes, clubbing, jaundice and more)</Link>
       <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Practical Procedures</h2>
