@@ -194,7 +194,7 @@ export function SheetFour({ p }: { p: Presentation }) {
           </Sec>
           <div className="grid grid-cols-2 gap-[2mm]">
             <Sec n="10" title="Positive Exam Findings" color="teal">
-              <table className="grid-t"><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td></tr>)}</tbody></table>
+              <table className="grid-t"><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
             </Sec>
             <Sec n="11" title="Positive Bloods / Pathology" color="purple">
               <table className="grid-t"><tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
@@ -207,7 +207,7 @@ export function SheetFour({ p }: { p: Presentation }) {
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
           </Sec>
           {f?.imaging && <Sec title="Imaging Signs" color="blue">
-            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td></tr>)}</tbody></table>
+            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
           </Sec>}
           <Sec title="Home Remedies · Home Care · Procedures" color="orange">
             <p className="font-bold text-navy">Home remedies / self-care</p><Ticks items={p.homeRemedies ?? []} />
