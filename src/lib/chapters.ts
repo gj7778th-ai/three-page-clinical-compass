@@ -1,4 +1,5 @@
 import catalogue from "@/data/catalogue.json";
+import conditionsData from "@/data/conditions.json";
 
 /** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
 export type CatItem = { n: number; t: string; s: string; src?: string };
@@ -44,26 +45,57 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Prescribing & Medication Requests", sections: ["Prescription, medication and treatment requests"] },
   { name: "Dilemmas in General Practice", match: /^$/ },
   { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
-  { name: "History Taking", match: /^$/ },
-  { name: "Physical Examination", match: /^$/ },
-  { name: "Choosing Pathology Tests", match: /blood test|test results|pathology/i },
-  { name: "Choosing Imaging", match: /x-?ray|scan|ultrasound|mri|imaging/i },
-  { name: "GP Aids: Calculators, Questionnaires & Scores", match: /^$/ },
 ];
 
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
 const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s) && !s.startsWith("@"));
 
+/** Each presentation is placed in exactly one chapter so numbering is unique:
+ *  textbook "@Chapter" tags first, then keyword chapters, then catalogue sections. */
+const chapterNames = new Set(CHAPTERS.map((c) => c.name));
+const home = new Map<number, string>();
+for (const i of catalogueItems) {
+  if (i.s.startsWith("@")) home.set(i.n, chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated");
+}
+for (const c of CHAPTERS) if (c.match) for (const i of catalogueItems) if (!home.has(i.n) && c.match.test(i.t)) home.set(i.n, c.name);
+for (const c of CHAPTERS) if (c.sections) for (const i of catalogueItems) if (!home.has(i.n) && c.sections.includes(i.s)) home.set(i.n, c.name);
+for (const i of catalogueItems) if (!home.has(i.n)) home.set(i.n, i.s);
+
 export const chapters = [
-  ...CHAPTERS.map((c) => ({
-    name: c.name,
-    items: catalogueItems.filter((i) =>
-      i.s.startsWith("@")
-        ? i.s.slice(1) === c.name
-        : c.sections
-          ? c.sections.includes(i.s)
-          : c.match!.test(i.t),
-    ),
-  })),
-  ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => i.s === s) })),
+  ...CHAPTERS.map((c) => ({ name: c.name, items: catalogueItems.filter((i) => home.get(i.n) === c.name) })),
+  ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => home.get(i.n) === s) })),
 ];
+
+/** Part 2 numbering: presentations numbered P1… continuously across chapters (book order). */
+export const presentationChapters = (() => {
+  let seq = 0;
+  return chapters.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, seq: ++seq })) }));
+})();
+
+/** Part 3: conditions system-wise (MEDCOMPENDS layout), numbered C1… continuously. */
+export type Condition = { n: number; t: string; sys: string; sub: string; src?: string };
+export const conditions = conditionsData as Condition[];
+export const conditionSystems = (() => {
+  const map = new Map<string, Map<string, Condition[]>>();
+  for (const c of conditions) {
+    if (!map.has(c.sys)) map.set(c.sys, new Map());
+    const subs = map.get(c.sys)!;
+    if (!subs.has(c.sub)) subs.set(c.sub, []);
+    subs.get(c.sub)!.push(c);
+  }
+  return [...map].map(([name, subs]) => ({ name, subs: [...subs].map(([name, items]) => ({ name, items })) }));
+})();
+
+/** Part 1: clinical skills (history, exam, pathology, imaging, ECG, GP aids), numbered S1…. */
+export const SKILLS: { name: string; topics: string[] }[] = [
+  { name: "History Taking", topics: ["Structure of a GP consultation", "Presenting complaint (SOCRATES / OLD CARTS)", "Past medical, surgical and medication history", "Allergies and adverse reactions", "Family and genetic history", "Social history: smoking, alcohol, drugs, occupation, housing", "Sexual and reproductive history", "Psychiatric history and risk assessment", "Paediatric history and developmental milestones", "Older person history and collateral history", "Travel and exposure history", "Telehealth history taking", "Culturally safe history (Aboriginal and Torres Strait Islander, interpreters)"] },
+  { name: "Physical Examination", topics: ["General inspection and vital signs", "Cardiovascular examination", "Respiratory examination", "Abdominal examination", "Neurological examination (upper and lower limb, cranial nerves)", "Musculoskeletal: GALS, spine, shoulder, hip, knee, ankle, hand", "Eye examination and fundoscopy", "ENT and oral examination", "Skin examination and dermoscopy", "Breast examination", "Male genital and rectal examination", "Female pelvic and speculum examination", "Thyroid and neck examination", "Paediatric and newborn examination", "Mental state examination and cognitive screening", "Remote (telehealth) examination"] },
+  { name: "Choosing & Interpreting Pathology", topics: ["Full blood count", "Iron studies, B12 and folate", "Electrolytes, urea and creatinine (eGFR)", "Liver function tests", "Thyroid function tests", "Lipids and HbA1c / glucose", "CRP and ESR", "Coagulation and D-dimer", "Troponin and BNP", "Urinalysis, urine MCS and ACR", "Autoimmune serology (ANA, RF, anti-CCP)", "Tumour markers (PSA, CA-125, CEA)", "STI and blood-borne virus testing", "Microbiology swabs and stool tests", "Vitamin D, calcium and bone markers", "Hormone tests (fertility, menopause, testosterone)", "Therapeutic drug monitoring", "MBS rules and avoiding over-investigation"] },
+  { name: "Choosing & Interpreting Imaging", topics: ["Chest X-ray interpretation", "Abdominal X-ray", "Musculoskeletal X-ray and fractures", "Ultrasound: abdomen, pelvis, thyroid, soft tissue", "Obstetric ultrasound", "Doppler and DVT studies", "CT: head, chest (CTPA), abdomen", "MRI: spine, joints, brain", "Mammography and breast ultrasound", "Bone densitometry (DXA)", "Echocardiography and stress testing", "Radiation dose, pregnancy and imaging choice", "Imaging referral rules (Medicare, RANZCR guidance)"] },
+  { name: "ECG Interpretation", topics: ["Normal ECG and systematic reading", "Rate, rhythm and axis", "Sinus rhythms and sinus arrhythmia", "Atrial fibrillation and flutter", "SVT and WPW", "Ventricular tachycardia and fibrillation", "Heart blocks (1st, 2nd, 3rd degree)", "Bundle branch blocks", "STEMI and its territories", "NSTEMI / ischaemia (ST depression, T inversion)", "Pericarditis", "LVH and strain", "Pulmonary embolism patterns", "Electrolytes: hyperkalaemia, hypokalaemia, calcium", "Long QT and drug effects", "Paediatric and athlete ECG variants", "Pacemaker ECGs"] },
+  { name: "GP Aids: Calculators, Questionnaires & Scores", topics: ["Australian CVD risk calculator", "AUSDRISK", "CHA2DS2-VA and HAS-BLED", "Wells (DVT/PE) and PERC", "HEART score", "CURB-65", "eGFR and Cockcroft-Gault", "BMI, waist and growth charts", "K10, PHQ-9 and GAD-7", "EPDS (Edinburgh Postnatal Depression Scale)", "AUDIT-C and alcohol tools", "MMSE, GPCOG and RUDAS", "Ottawa ankle and knee rules", "Canadian C-spine and CT head rules", "FRAX / fracture risk", "Centor / McIsaac", "Asthma control test and COPD CAT", "Paediatric dosing by weight"] },
+];
+export const skills = (() => {
+  let seq = 0;
+  return SKILLS.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
+})();
