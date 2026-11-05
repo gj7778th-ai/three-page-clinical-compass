@@ -23,6 +23,8 @@ function FitSheet({ children }: { children: ReactNode }) {
   return <div ref={ref} className="sheet">{children}</div>;
 }
 import type { Presentation } from "@/lib/presentations";
+import { presentationChapters } from "@/lib/chapters";
+const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { EcgStrip } from "@/components/Ecg";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
@@ -50,7 +52,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
       </div>
       <div className="sheet-badge">
         <div className="text-[12pt] font-bold">Page {page} of {p.discriminators ? 4 : 3}</div>
-        <div className="text-[7pt]">#{p.number} · Australian Guidelines · RACGP · CSANZ · NHFA · TG · AMH</div>
+        <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
       </div>
     </header>
   );
