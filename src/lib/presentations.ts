@@ -39,6 +39,8 @@ export interface Presentation {
   homeRemedies?: string[];
   homeCare?: string[];
   procedures?: { procedure: string; indication: string }[];
+  /** Australian GP domains: MBS health checks, care plans, immunisation, screening, GP aids. */
+  gpDomains?: { healthChecks: string[]; carePlan: string[]; immunisations: string[]; screening: string[]; gpAids: string[] };
 }
 
 const mods = import.meta.glob<{ default: Presentation }>("../data/cardio/*.json", { eager: true });
