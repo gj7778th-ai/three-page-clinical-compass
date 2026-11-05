@@ -19,3 +19,4 @@
 - [ ] Write all presentations P1–P1863 in 4-page format with references (batched; many sessions)
 - [ ] Conditions: short + long templates from the uploaded HTML guides; write condition pages
 - [ ] Add uploaded guides (wilderness, snake bite, travel, family violence, sports injuries, stings, decision-support, diving) as reference pages
+- [x] Front page: removed sheets-ready count; separate presentation and condition search
