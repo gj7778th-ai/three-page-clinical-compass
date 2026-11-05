@@ -40,4 +40,4 @@
 - [ ] Complete unwritten presentations, then remaining conditions
 - [x] Diagnostic Panels by Presentation (386, telehealth companion) page in Part 3
 - [x] No triage/ABCDE/discriminating questions on admin, chat, complaint, ethics, work and insurance topics
-- [ ] Presentations index: show positive exam findings + meaning per symptom
+- [x] Presentations index: show positive exam findings + meaning per symptom

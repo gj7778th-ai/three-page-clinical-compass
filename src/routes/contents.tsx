@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 
-type Group = { sys: string; items: { t: string; p: [number, string][] }[] };
+type Group = { sys: string; items: { t: string; p: [number, string][]; x?: [string, string, string][] }[] };
 const all = data as Group[];
 const VARIANTS = ["New / acute", "Persistent / chronic", "Recurrent", "Red flags", "Child / adolescent", "Older / frail"];
 
@@ -45,6 +45,11 @@ function Contents() {
             {g.items.map((i) => (
               <details key={i.t} className="rounded-md border bg-card p-3" open={!!q}>
                 <summary className="cursor-pointer font-medium">{i.t} <span className="text-xs text-muted-foreground">({i.p.length} sheets)</span></summary>
+                {i.x?.length ? (
+                  <table className="mt-2 w-full text-sm"><thead><tr className="text-left"><th className="pr-2">Positive exam finding</th><th className="pr-2">What it means</th><th>Sn/Sp/LR</th></tr></thead><tbody>
+                    {i.x.map(([s, m, d]) => <tr key={s} className="border-t align-top"><td className="py-1 pr-2 font-medium">{s}</td><td className="py-1 pr-2">{m}</td><td className="py-1 text-xs text-muted-foreground">{d}</td></tr>)}
+                  </tbody></table>
+                ) : null}
                 {i.p.length ? (
                   <ul className="mt-2 list-disc pl-5 text-sm">
                     {i.p.map(([n, t]) => <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary">{t}</Link></li>)}
