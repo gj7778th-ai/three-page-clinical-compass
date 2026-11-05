@@ -1,6 +1,7 @@
 import catalogue from "@/data/catalogue.json";
 
-export type CatItem = { n: number; t: string; s: string };
+/** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
+export type CatItem = { n: number; t: string; s: string; src?: string };
 export const catalogueItems = catalogue as CatItem[];
 
 /** Book chapters (user-defined order). `sections` = catalogue section names; `match` = keyword fallback on titles. */
@@ -55,7 +56,13 @@ const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) =>
 export const chapters = [
   ...CHAPTERS.map((c) => ({
     name: c.name,
-    items: catalogueItems.filter((i) => (c.sections ? c.sections.includes(i.s) : c.match!.test(i.t))),
+    items: catalogueItems.filter((i) =>
+      i.s.startsWith("@")
+        ? i.s.slice(1) === c.name
+        : c.sections
+          ? c.sections.includes(i.s)
+          : c.match!.test(i.t),
+    ),
   })),
   ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => i.s === s) })),
 ];
