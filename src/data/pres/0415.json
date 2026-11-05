@@ -1,0 +1,552 @@
+{
+ "id": "p-415",
+ "number": 415,
+ "title": "Doctor, i want a prescription without an examination or consultation.",
+ "shortTitle": "Script Request Without Consult",
+ "subtitle": "Clinical governance, ethical prescribing, and medico-legal risk management",
+ "objectives": [
+  "Uphold clinical safety by ensuring proper review before prescribing",
+  "Navigate patient requests for convenience vs. professional obligations",
+  "Identify medications requiring mandatory face-to-face review (e.g., S8s, high-risk S4s)",
+  "Communicate the rationale for clinical review to maintain the doctor-patient relationship",
+  "Apply RACGP and Medical Board of Australia guidelines on prescribing practices"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Usually N/A for script requests unless patient is acutely unwell requesting emergency meds."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Assess for acute dyspnoea if requesting asthma/COPD relievers."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Check for signs of withdrawal if requesting benzodiazepines or opioids."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Assess mental state and capacity if patient is demanding or aggressive."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Assess for signs of injecting drug use if requesting S8/S4D medications."
+   }
+  ],
+  "call000": [
+   "Patient in acute physical distress or respiratory failure",
+   "Signs of severe opioid or benzodiazepine withdrawal (seizures, delirium)",
+   "Threatening behaviour or immediate risk of self-harm/violence",
+   "Anaphylaxis symptoms requesting adrenaline/steroids emergently",
+   "Acute chest pain or neurological deficit during the request"
+  ]
+ },
+ "history": {
+  "mnemonic": "SCRIPTS",
+  "items": [
+   {
+    "letter": "S",
+    "label": "Source",
+    "question": "Is this a regular medication prescribed by this clinic or a new one?"
+   },
+   {
+    "letter": "C",
+    "label": "Condition",
+    "question": "What is the underlying condition this medication is for?"
+   },
+   {
+    "letter": "R",
+    "label": "Reason",
+    "question": "Why is a consultation not possible or desired today?"
+   },
+   {
+    "letter": "I",
+    "label": "Indication",
+    "question": "Are you experiencing any side effects or new symptoms since the last script?"
+   },
+   {
+    "letter": "P",
+    "label": "Pharmacy",
+    "question": "When did you last have this dispensed and how many do you have left?"
+   },
+   {
+    "letter": "T",
+    "label": "Timing",
+    "question": "When was your last clinical review for this specific condition?"
+   },
+   {
+    "letter": "S",
+    "label": "Safety",
+    "question": "Are there any 'Red Flags' (e.g. increasing dose, lost scripts, early requests)?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Patient Factors",
+   "detail": "History of substance use disorder, multiple prescribers ('doctor shopping'), recent discharge from hospital."
+  },
+  {
+   "group": "Medication Factors",
+   "detail": "Schedule 8 (S8) drugs, S4 drugs of dependence (benzos), medications with narrow therapeutic index (lithium, warfarin)."
+  },
+  {
+   "group": "Clinical Factors",
+   "detail": "Long interval since last review (>6-12 months), poorly controlled chronic disease, new symptoms."
+  },
+  {
+   "group": "Systems Factors",
+   "detail": "Lack of access to shared records, locum doctor not knowing the patient, administrative pressure."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Mental State",
+   "detail": "Assess for urgency, agitation, or drug-seeking behaviours."
+  },
+  {
+   "area": "Vitals",
+   "detail": "BP/HR mandatory for antihypertensive or stimulant script renewals."
+  },
+  {
+   "area": "Relevant System",
+   "detail": "Targeted exam based on drug (e.g., chest auscultation for asthma meds, skin for topical steroids)."
+  },
+  {
+   "area": "Weight/BMI",
+   "detail": "Required for many paediatric doses and metabolic monitoring (antipsychotics/steroids)."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "SafeScript / Real-time Monitoring",
+   "detail": "Mandatory in most Australian states before prescribing S8/S4D medications."
+  },
+  {
+   "test": "Pathology (Review)",
+   "detail": "Check UEC/LFTs for statins/ACEi, HbA1c for diabetes meds, TSH for thyroxine."
+  },
+  {
+   "test": "Drug Levels",
+   "detail": "Trough levels for Lithium, Digoxin, or Phenytoin if due."
+  },
+  {
+   "test": "MyHealthRecord",
+   "detail": "Review dispensing history and other prescriber activities."
+  }
+ ],
+ "riskTool": {
+  "name": "Clinical Risk Assessment for Script Requests",
+  "columns": [
+   "Risk Level",
+   "Medication Category",
+   "Action Required"
+  ],
+  "rows": [
+   [
+    "Low Risk",
+    "Salbutamol (stable), OCP (regular), Emollients",
+    "May consider brief telehealth or admin script if recent review."
+   ],
+   [
+    "Moderate Risk",
+    "Antihypertensives, Antidepressants, Statins",
+    "Requires BP/Mental state review; script for short duration if urgent."
+   ],
+   [
+    "High Risk",
+    "Opioids, Benzodiazepines, Quetiapine, Methotrexate",
+    "Strictly no script without consultation and monitoring check."
+   ],
+   [
+    "Extreme Risk",
+    "New S8 request, IV medications, Clozapine",
+    "Specialist review or strict protocol-driven consult only."
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Immediate Need (Life-saving)",
+    "action": "Provide smallest pack size to bridge until consult; document emergency rationale."
+   },
+   {
+    "band": "Routine Renewal",
+    "action": "Schedule standard consultation (face-to-face preferred)."
+   },
+   {
+    "band": "Substance of Dependence",
+    "action": "Check monitoring systems, verify identity, refuse if no clinical justification, offer support."
+   }
+  ]
+ },
+ "pathway": [
+  "Verify patient identity and check medical record for last review date.",
+  "Screen for 'Drugs of Dependence' or high-risk medications via Real-Time Prescription Monitoring.",
+  "Determine if a 'bridging' script (small quantity) is clinically safe vs. refusing until consult.",
+  "Explain professional obligations and safety risks of prescribing without assessment to the patient.",
+  "Document all decisions, including reasons for refusal or emergency supply, in clinical notes."
+ ],
+ "differentials": {
+  "common": [
+   "Genuine oversight (ran out of repeats)",
+   "Financial hardship (avoiding consult fee)",
+   "Inconvenience / Time poor (work/travel)",
+   "Misunderstanding of clinic policy",
+   "Stable chronic condition needing maintenance"
+  ],
+  "lessCommon": [
+   "Early signs of medication misuse/dependency",
+   "Caregiver requesting on behalf of patient without consent",
+   "Diversion for sale or to family members",
+   "Anxiety regarding medication cessation"
+  ],
+  "rare": [
+   "Identity fraud to obtain medications",
+   "Forced request (elder abuse or domestic coercion)",
+   "Doctor shopping / System manipulation"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Stable HTN (Script Request)",
+   "medicines": "Perindopril 5mg PO daily (or existing).",
+   "sideEffects": "Cough, hypotension.",
+   "contraindications": "Pregnancy, angioedema history.",
+   "monitoring": "BP, UEC/eGFR at least annually."
+  },
+  {
+   "condition": "Oral Contraceptive Pill",
+   "medicines": "Levonorgestrel/Ethinylestradiol 150/30mcg daily.",
+   "sideEffects": "VTE risk, headache, nausea.",
+   "contraindications": "Migraine with aura, smoking >35yo, VTE history.",
+   "monitoring": "Annual BP, BMI, cervical screening up to date."
+  },
+  {
+   "condition": "Asthma (Reliever)",
+   "medicines": "Salbutamol 100mcg 2 puffs PRN.",
+   "sideEffects": "Tachycardia, tremor.",
+   "contraindications": "Tachyarrhythmias.",
+   "monitoring": "Asthma Control Test (ACT), device technique review."
+  },
+  {
+   "condition": "Chronic Pain (S8)",
+   "medicines": "Targin (Oxycodone/Naloxone) - Refuse without consult.",
+   "sideEffects": "Respiratory depression, constipation.",
+   "contraindications": "Acute respiratory failure, paralytic ileus.",
+   "monitoring": "SafeScript, Pain management plan, 4A's assessment."
+  },
+  {
+   "condition": "Diabetes (Type 2)",
+   "medicines": "Metformin 500mg PO BD.",
+   "sideEffects": "GI upset, B12 deficiency.",
+   "contraindications": "Severe CKD (eGFR <30).",
+   "monitoring": "HbA1c 3-6 monthly, annual foot/eye exam."
+  },
+  {
+   "condition": "Anxiety/Panic (Benzos)",
+   "medicines": "Diazepam 5mg - Refuse without consult/plan.",
+   "sideEffects": "Sedation, dependence, falls risk.",
+   "contraindications": "Sleep apnoea, neuromuscular weakness.",
+   "monitoring": "Tapering plan, avoid long-term use."
+  },
+  {
+   "condition": "Hypercholesterolaemia",
+   "medicines": "Atorvastatin 20mg PO daily.",
+   "sideEffects": "Myalgias, transaminitis.",
+   "contraindications": "Active liver disease.",
+   "monitoring": "Fasting lipids, LFTs if symptomatic."
+  },
+  {
+   "condition": "Hypothyroidism",
+   "medicines": "Levothyroxine 100mcg PO daily (fasting).",
+   "sideEffects": "Hyperthyroid symptoms if over-replaced.",
+   "contraindications": "Uncorrected adrenal insufficiency.",
+   "monitoring": "TSH annually (or 6-8 weeks post-dose change)."
+  }
+ ],
+ "chronicPrevention": [
+  "Medication Reconciliation: Perform at every face-to-face visit to prevent polypharmacy.",
+  "Health Literacy: Educate patient on the 'why' of clinical monitoring (e.g., organ damage prevention).",
+  "Electronic Repeats: Encourage e-Scripts to improve tracking and reduce 'lost script' requests.",
+  "Review Cycles: Set clear expectations for 6-monthly reviews for all chronic medications.",
+  "SafeScript: Check for all patients on high-risk medications at every encounter."
+ ],
+ "drugs": [
+  {
+   "drug": "Amoxicillin",
+   "class": "Penicillin antibiotic",
+   "indication": "Bacterial infection (requires exam)",
+   "dose": "500mg TDS for 5 days.",
+   "sideEffects": "Rash, diarrhoea, anaphylaxis.",
+   "contraindications": "Penicillin allergy.",
+   "interactions": "Methotrexate, warfarin.",
+   "monitoring": "Clinical resolution, allergy signs.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Diazepam",
+   "class": "Benzodiazepine (S4D)",
+   "indication": "Short-term anxiety / muscle spasm",
+   "dose": "2-5mg PRN.",
+   "sideEffects": "Sedation, respiratory depression, ataxia.",
+   "contraindications": "Respiratory failure, myasthenia gravis.",
+   "interactions": "Alcohol, opioids (lethal combo).",
+   "monitoring": "SafeScript, dependence signs.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Oxycodone",
+   "class": "Opioid (S8)",
+   "indication": "Severe pain",
+   "dose": "Individualised titrations.",
+   "sideEffects": "Constipation, sedation, addiction.",
+   "contraindications": "Severe asthma, ileus.",
+   "interactions": "CNS depressants.",
+   "monitoring": "SafeScript, Pain contract.",
+   "pbs": "PBS Authority"
+  },
+  {
+   "drug": "Warfarin",
+   "class": "Anticoagulant (Vitamin K Antagonist)",
+   "indication": "AF, VTE, Prosthetic valves",
+   "dose": "Variable based on INR.",
+   "sideEffects": "Bleeding, bruising.",
+   "contraindications": "High falls risk, pregnancy, active bleed.",
+   "interactions": "Broad spectrum antibiotics, NSAIDs, Cranberry juice.",
+   "monitoring": "Regular INR (Target 2-3).",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Lithium Carbonate",
+   "class": "Mood Stabiliser",
+   "indication": "Bipolar disorder",
+   "dose": "Individualised by levels.",
+   "sideEffects": "Tremor, polyuria, hypothyroidism.",
+   "contraindications": "Severe renal disease, dehydration.",
+   "interactions": "ACEi, NSAIDs, Diuretics (increase toxicity).",
+   "monitoring": "Serum levels, UEC, TSH, Calcium.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone",
+   "class": "Corticosteroid",
+   "indication": "Inflammation / Asthma flare",
+   "dose": "25-50mg daily (short course).",
+   "sideEffects": "Hyperglycaemia, insomnia, psychosis.",
+   "contraindications": "Systemic fungal infections.",
+   "interactions": "NSAIDs (ulcer risk), vaccines.",
+   "monitoring": "BP, Blood glucose.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Sildenafil",
+   "class": "PDE5 Inhibitor",
+   "indication": "Erectile dysfunction",
+   "dose": "25-100mg 1 hour before activity.",
+   "sideEffects": "Headache, flushing, blue-tinted vision.",
+   "contraindications": "Nitrate use, recent MI/Stroke.",
+   "interactions": "Nitrates (fatal hypotension).",
+   "monitoring": "CVD risk assessment before first script.",
+   "pbs": "Private / PBS (Restricted)"
+  }
+ ],
+ "interactionAlerts": [
+  "Opioids + Benzodiazepines: Massive increase in fatal overdose risk.",
+  "Warfarin + Antibiotics: Most antibiotics increase INR/bleeding risk.",
+  "Lithium + NSAIDs: Reduced renal clearance leading to lithium toxicity.",
+  "Sildenafil + Nitrates: Severe, refractory, life-threatening hypotension.",
+  "Statins + Erythromycin: Increased risk of rhabdomyolysis."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "High risk of adverse drug events; scripts should never be issued without checking for cognitive changes and falls."
+  },
+  {
+   "group": "Paediatrics",
+   "advice": "Weight-based dosing must be recalculated at every consult; never renew scripts without seeing the child."
+  },
+  {
+   "group": "Rural/Remote",
+   "advice": "May require larger quantities or telehealth review to ensure continuity of care where access is limited."
+  },
+  {
+   "group": "Cognitive Impairment",
+   "advice": "Requires liaison with nominated next-of-kin or carer to ensure medication safety."
+  }
+ ],
+ "patientEducation": [
+  "Prescribing is a clinical act, not an administrative one; it requires a current assessment of your health.",
+  "It is unsafe to take medications without regular monitoring of side effects and organ function.",
+  "Most medications require a face-to-face check at least every 6-12 months for your safety.",
+  "We cannot legally or ethically prescribe drugs of dependence (like strong painkillers) without a formal review.",
+  "Please plan ahead and book your repeat script appointments 2 weeks before you run out."
+ ],
+ "followUp": [
+  "Book a standard consultation if the request is for routine maintenance medication.",
+  "Book a long consultation for complex S8/S4D reviews or new chronic conditions.",
+  "Review pathology/monitoring results before issuing the next full repeat series.",
+  "Audit patient records for 'lost script' frequency if this is a recurring request."
+ ],
+ "referral": [
+  {
+   "specialist": "Specialist Pain Clinic",
+   "when": "If the patient is requesting escalating doses of S8 opioids for non-cancer pain."
+  },
+  {
+   "specialist": "Drug and Alcohol Services",
+   "when": "If signs of dependency, doctor shopping, or diversion are identified."
+  },
+  {
+   "specialist": "Psychiatrist",
+   "when": "For renewals of restricted psychotropics (e.g., stimulants, clozapine) if specialist review is overdue."
+  },
+  {
+   "specialist": "Pharmacist (HMR)",
+   "when": "Home Medicines Review for patients requesting multiple scripts for complex regimens."
+  }
+ ],
+ "takeHome": [
+  "Prescribing without a consult is high-risk and generally discouraged by the Medical Board.",
+  "A physical exam is often necessary to confirm the ongoing need and safety of a medication.",
+  "Always check Real-Time Prescription Monitoring (e.g., SafeScript) for drugs of dependence.",
+  "You have the right to refuse a script if it is not clinically indicated or safe.",
+  "Good documentation of the refusal and the advice given is the best medico-legal protection."
+ ],
+ "safetyNet": [
+  "If refusing a script, ensure the patient will not go into life-threatening withdrawal (e.g., refer to ED).",
+  "Provide a 2-3 day 'bridge' script only if the risk of cessation exceeds the risk of the drug.",
+  "Advise patient to return immediately if their condition worsens while waiting for a consult.",
+  "Flag the file for other staff to ensure consistency in the 'consult-required' policy."
+ ],
+ "references": [
+  "Medical Board of Australia: Good medical practice: a code of conduct for doctors in Australia, 2020",
+  "RACGP: Prescribing drugs of dependence in general practice, 2023",
+  "RACGP: Standards for general practices (5th edition) - Clinical Governance",
+  "Australian Medicines Handbook (AMH) - Safe Prescribing Guidelines, 2024",
+  "Avant Mutual: Medico-legal pitfalls of 'script-only' consultations, 2022",
+  "Therapeutic Guidelines: Principles of Prescribing, 2023"
+ ],
+ "presentation": "Doctor, i want a prescription without an examination or consultation.",
+ "discriminators": [
+  {
+   "cause": "Drugs of Dependence",
+   "question": "Is the request for opioids, benzodiazepines, or stimulants?",
+   "positive": "Yes - requesting Valium/Endone",
+   "followUp": "Check SafeScript; mandatory consult; review pain/anxiety plan; assess for misuse."
+  },
+  {
+   "cause": "Lack of Monitoring",
+   "question": "Has the patient had the required blood tests or BP checks recently?",
+   "positive": "No - last test >12 months ago",
+   "followUp": "Explain safety risk (e.g. kidney/liver check); provide short script + pathology form."
+  },
+  {
+   "cause": "Acute Illness",
+   "question": "Is the request for a new antibiotic or steroid for a current symptom?",
+   "positive": "Yes - 'bad cough'",
+   "followUp": "Mandatory exam to rule out pneumonia/HF; cannot prescribe blindly."
+  },
+  {
+   "cause": "Administrative/Lost",
+   "question": "Is this a regular, low-risk med that was lost or ran out unexpectedly?",
+   "positive": "Yes - OCP/Statins",
+   "followUp": "Check records; if recent review, may consider admin script or brief telehealth."
+  },
+  {
+   "cause": "Doctor Shopping",
+   "question": "Is the patient new to the clinic or seeing multiple GPs for the same script?",
+   "positive": "Yes - MyHealthRecord shows multiple scripts",
+   "followUp": "Refuse until previous records obtained; verify identity; check SafeScript."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Elevated BP / Tachycardia",
+    "suggests": "Poor control or stimulant side effects"
+   },
+   {
+    "sign": "Pupillary changes / Slurred speech",
+    "suggests": "Acute intoxication / Opioid effect"
+   },
+   {
+    "sign": "Wheeze / Crepitations",
+    "suggests": "Acute exacerbation needing treatment change"
+   },
+   {
+    "sign": "Tremor / Sweating",
+    "suggests": "Withdrawal or toxicity (e.g. Lithium)"
+   }
+  ],
+  "ecg": [],
+  "bloods": [
+   {
+    "test": "Creatinine / eGFR",
+    "result": "Decreased",
+    "suggests": "Need for dose reduction in renal-cleared drugs"
+   },
+   {
+    "test": "INR",
+    "result": ">5.0",
+    "suggests": "Dangerous over-anticoagulation"
+   },
+   {
+    "test": "HbA1c",
+    "result": "Elevated",
+    "suggests": "Ineffective therapy or poor compliance"
+   }
+  ],
+  "imaging": []
+ },
+ "ecgPatterns": [],
+ "homeRemedies": [
+  "Maintain a medication list in phone or wallet",
+  "Use a Webster pack if forgetting doses or repeats",
+  "Request 'Closing the Gap' registration if eligible for PBS support",
+  "Utilize pharmacy 'app' reminders for repeats"
+ ],
+ "homeCare": [
+  "Dispose of expired/unused medications at the pharmacy (RUM project)",
+  "Store S8 medications in a locked cupboard",
+  "Keep a symptom diary for chronic conditions to review at consult"
+ ],
+ "procedures": [
+  {
+   "procedure": "Urine Drug Screen",
+   "indication": "Monitoring compliance/misuse in chronic opioid therapy"
+  },
+  {
+   "procedure": "MBS 732 Review",
+   "indication": "Formalizing the medication review as part of a Care Plan"
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 699: Heart Health Check (check BP/Lipids before renewing scripts).",
+   "MBS 715: ATSI health check to ensure all chronic meds are reviewed."
+  ],
+  "carePlan": [
+   "MBS 721/723: Link script renewals to GP Management Plans for better oversight.",
+   "MBS 732: Document medication review every 3-6 months."
+  ],
+  "immunisations": [
+   "Check flu/pneumococcal status when patient presents for scripts."
+  ],
+  "screening": [
+   "CVD Risk assessment (45+) before renewing statins/antihypertensives.",
+   "Cervical screening check before OCP renewal."
+  ],
+  "gpAids": [
+   "SafeScript (Real-time monitoring tool).",
+   "PRODA / HPOS dispensing history.",
+   "CAT4/Polar tools to identify patients overdue for medication review."
+  ]
+ }
+}
