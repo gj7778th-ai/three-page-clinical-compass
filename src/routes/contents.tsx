@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 
 type Group = { sys: string; items: { t: string; p: [number, string][]; x?: [string, string, string][] }[] };
-const all = data as Group[];
+const all = data as unknown as Group[];
 const VARIANTS = ["New / acute", "Persistent / chronic", "Recurrent", "Red flags", "Child / adolescent", "Older / frail"];
 
 export const Route = createFileRoute("/contents")({
