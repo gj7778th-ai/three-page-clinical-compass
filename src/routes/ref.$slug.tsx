@@ -3,6 +3,7 @@ import pathology from "@/data/refs/pathology.html?raw";
 import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
+import domains from "@/data/refs/domains.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
 import ctRing from "@/assets/img-ct-ring-lesion.jpg";
@@ -44,6 +45,12 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
     title: "Teleconsultation in General Practice",
     intro: "Steps in a teleconsultation, calling the patient, greetings, sign posting, ICE, privacy and confidentiality, limitations, wrapping up and goodbye, and which presentations are suitable or not.",
     html: teleconsultation,
+    pics: [],
+  },
+  domains: {
+    title: "Domains of Australian General Practice",
+    intro: "RACGP curriculum framework: the five domains plus the Aboriginal and Torres Strait Islander Health and Rural Health units, and how each maps to this book.",
+    html: domains,
     pics: [],
   },
 };

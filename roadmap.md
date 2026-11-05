@@ -37,4 +37,4 @@
 - [x] Teleconsultation chapter in Part 3 (steps, limitations, privacy/confidentiality, calling the patient, greetings, sign posting, ICE, wrapping up, indicating wind-up and goodbye, suitable vs unsuitable presentations) + full guide page
 - [ ] Give good numbers for clinical signs and imaging findings: sensitivity, specificity and likelihood ratios on exam signs and imaging findings in presentation sheets, condition pages, signs atlas and radiology guide
 - [ ] Payment towards completion of the app — waiting on the user to say what the payment is for (top up credits to finish the build, or charge readers to access the app).
-- [ ] Domains of Australian general practice (uploaded Google-search PDF): fold the nine domains into the book as a Part 3 chapter + guide page, and align the gpDomains blocks on sheets with them.
+- [x] Domains of Australian general practice (uploaded search PDF): RACGP five domains + Aboriginal & Torres Strait Islander Health and Rural Health units added as a Part 3 chapter with a full guide page
