@@ -17,3 +17,12 @@ export function isNonClinical(n: number, title: string): boolean {
   if (CLINICAL.test(title) && !/report|certificate|claim|form|evidence/i.test(title)) return false;
   return CHAPTER.test(chapterOf.get(n) ?? "") || TITLE.test(title);
 }
+
+const ECG_TITLE = /chest|palpit|heart|dizz|light-?headed|faint|syncop|collapse|blackout|breath|dyspn|wheez|cardi|angina|arrhythm|tachy|brady|pulse|blood pressure|hypertens|hypotens|oedema|swollen (legs|ankles)|fatigue|tired|potassium|electrolyte|overdose|poison|drug toxic|seizure|fit|stroke|hyperkal|hypokal|thyroid|exercise|pre-?op|anaesth|diving|aviation|fly|sudden death|cocaine|amphetamine|eating disorder|anorexia|epigastric|upper abdominal|jaw|arm pain|unwell/i;
+const ECG_CHAPTER = /cardio|cvs|heart|circulat/i;
+
+/** ECG panel only where it matters: cardiac chapters and chest pain, dyspnoea, dizziness, palpitations, syncope etc. */
+export function needsEcg(n: number, title: string): boolean {
+  if (isNonClinical(n, title)) return false;
+  return ECG_CHAPTER.test(chapterOf.get(n) ?? "") || ECG_TITLE.test(title);
+}

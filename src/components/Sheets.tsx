@@ -25,9 +25,8 @@ function FitSheet({ children }: { children: ReactNode }) {
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical } from "@/lib/nonClinical";
+import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
-import { findSignImagesFor, SIGN_IMAGES, type SignImage } from "@/lib/signs";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -67,7 +66,20 @@ export function SheetOne({ p }: { p: Presentation }) {
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
+          {!nc && <Sec title="Step 1 – Immediate Discriminant Decision" color="red">
+            <div className="flex flex-wrap items-center gap-[1mm] font-semibold">
+              <span className="pill bg-secondary text-secondary-foreground">Look at the patient</span><b>→</b>
+              <span className="pill bg-secondary text-secondary-foreground">Unwell or unstable?</span><b>→</b>
+              <span className="pill bg-destructive text-destructive-foreground">YES: ABCDE, call for help / 000, transfer</span>
+            </div>
+            <p className="mt-[0.6mm]"><b className="text-navy">If stable:</b> clarify what the patient means, find the dominant symptom, then history → exam → selective tests. Reassuring first observations do not exclude evolving serious disease.</p>
+          </Sec>}
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
+          {!nc && p.variantDdx?.length ? <Sec title="Differentials by Presentation Variant" color="orange">
+            <table className="grid-t"><tbody>
+              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
+            </tbody></table>
+          </Sec> : null}
           {!nc && p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
             <table className="grid-t"><tbody>
               {p.openingQuestions.map((q, i) => <tr key={i}><td className="lbl">“{q.patientSays}”</td><td>{q.ask}</td><td className="text-sec-red">{q.pointsTo}</td></tr>)}
@@ -215,10 +227,10 @@ export function SheetFour({ p }: { p: Presentation }) {
           </div>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="12" title="ECG – Normal vs Abnormal" color="red">
+          {needsEcg(p.number, p.presentation) && <Sec n="12" title="ECG – Normal vs Abnormal" color="red">
             <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
-          </Sec>
+          </Sec>}
           {f?.imaging && <Sec title="Imaging Signs" color="blue">
             <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
           </Sec>}
