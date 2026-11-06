@@ -140,6 +140,15 @@ function Page() {
 
       {/* ---------- DETAILED NOTES ---------- */}
       <div className={tab === "Detailed Notes" ? "" : "hidden print:block"}>
+        {c.openingQuestions?.length ? (
+          <div className="mb-3"><Box title="First step – Initial discriminating questions" color="red">
+            <table className="grid-t w-full"><thead><tr><th>Patient says</th><th>Ask</th><th>A yes points to</th></tr></thead><tbody>{c.openingQuestions.map((x, i) => <tr key={i}><td>{x.patientSays}</td><td>{x.ask}</td><td>{x.pointsTo}</td></tr>)}</tbody></table>
+            {c.closingQuestions?.length ? <p className="mt-2"><b>Closing:</b> {c.closingQuestions.join(" · ")}</p> : null}
+          </Box></div>) : null}
+        {c.variantDdx?.length ? (
+          <div className="mb-3"><Box title="Differentials by variant" color="purple">
+            <table className="grid-t w-full"><thead><tr><th>Variant</th><th>Differentials</th><th>Clue</th></tr></thead><tbody>{c.variantDdx.map((x, i) => <tr key={i}><td className="font-semibold">{x.variant}</td><td>{x.ddx}</td><td>{x.clue}</td></tr>)}</tbody></table>
+          </Box></div>) : null}
         <div className="grid gap-3 md:grid-cols-2">
           <Box title="1. Definition & epidemiology" color="blue"><p>{l.definition}</p><p className="mt-2">{l.epidemiology}</p></Box>
           <Box title="2. Causes & pathophysiology" color="purple"><L items={l.causes} /><p className="mt-2">{l.pathophysiology}</p></Box>

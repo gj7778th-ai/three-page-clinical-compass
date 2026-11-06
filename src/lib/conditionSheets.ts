@@ -17,6 +17,11 @@ export type ConditionSheet = {
   system: string;
   mc?: McBlock;
   questions?: Mcq[];
+  /** First step: patient's words -> what to ask -> what a yes points to. */
+  openingQuestions?: { patientSays: string; ask: string; pointsTo: string }[];
+  closingQuestions?: string[];
+  /** Differentials by variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
+  variantDdx?: { variant: string; ddx: string; clue: string }[];
   short: {
     summary: string;
     keyFeatures: string[];
