@@ -45,7 +45,7 @@ function Symptoms() {
       <Link to="/" className="text-sm underline">← Back to book</Link>
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">Symptoms Panel</h1>
       <p className="mb-4 text-muted-foreground">{SYMPTOMS.length} symptoms. Type and press Enter to open the best-matching presentation.</p>
-      <form onSubmit={(e) => { e.preventDefault(); if (hits[0]?.n) open(hits[0].n); }}>
+      <form onSubmit={(e) => { e.preventDefault(); const n = hits[0]?.n; if (n != null) open(n); }}>
         <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 e.g. chest pain, cough, rash…" aria-label="Search symptoms"
           className="w-full rounded-md border bg-card p-3 text-lg" />
       </form>
