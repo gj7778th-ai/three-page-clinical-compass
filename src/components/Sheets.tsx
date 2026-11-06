@@ -27,6 +27,7 @@ import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
+import { findSignImagesFor } from "@/lib/signs";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
