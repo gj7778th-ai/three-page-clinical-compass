@@ -4,6 +4,7 @@ import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import domains from "@/data/refs/domains.html?raw";
+import examDomains from "@/data/refs/exam-domains.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
 import ctRing from "@/assets/img-ct-ring-lesion.jpg";
@@ -51,6 +52,12 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
     title: "Domains of Australian General Practice",
     intro: "RACGP curriculum framework: the five domains plus the Aboriginal and Torres Strait Islander Health and Rural Health units, and how each maps to this book.",
     html: domains,
+    pics: [],
+  },
+  "exam-domains": {
+    title: "RACGP & ACRRM Domains in Exams and Consultations",
+    intro: "The five RACGP and eight ACRRM domains, clinical areas tested in both fellowships, how AKT/KFP/CCE and FACRRM assessments examine them, and consultation frameworks for face-to-face, telehealth and examination stations.",
+    html: examDomains,
     pics: [],
   },
 };
