@@ -214,13 +214,13 @@ export function SheetFour({ p }: { p: Presentation }) {
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && (
           <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green">
-            <table className="grid-t"><thead><tr><th>Possible cause</th><th>Ask</th><th>Positive answer</th><th>➜ Then probe / do</th></tr></thead>
+            <table className="grid-t"><thead><tr><th>Possible cause</th><th>Focused history question</th><th>Positive answer ➜ inference</th><th>➜ Then probe / do</th></tr></thead>
               <tbody>{p.discriminators?.map((x, i) => <tr key={i}><td className="lbl">{x.cause}</td><td>{x.question}</td><td className="text-sec-red">{x.positive}</td><td>{x.followUp}</td></tr>)}</tbody></table>
           </Sec>
           )}
           <div className="grid grid-cols-2 gap-[2mm]">
             <Sec n="10" title="Positive Exam Findings" color="teal">
-              <table className="grid-t"><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
+              <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th>{f?.exam?.some((x) => x.sn || x.sp || x.lr) && <th>Sn/Sp/LR</th>}</tr></thead><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
             </Sec>
             <Sec n="11" title="Positive Bloods / Pathology" color="purple">
               <table className="grid-t"><tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
