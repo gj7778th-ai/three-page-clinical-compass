@@ -50,7 +50,7 @@ function Symptoms() {
           className="w-full rounded-md border bg-card p-3 text-lg" />
       </form>
       {q && hits[0] && (
-        <button onClick={() => open(hits[0].n!)} className="mt-2 w-full rounded-md border border-primary bg-secondary p-3 text-left">
+        <button onClick={() => { const n = hits[0]?.n; if (n != null) open(n); }} className="mt-2 w-full rounded-md border border-primary bg-secondary p-3 text-left">
           Open: <b>{hits[0].t}</b> → P{hits[0].seq} · {hits[0].ch}
         </button>
       )}
