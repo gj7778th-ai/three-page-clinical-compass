@@ -53,7 +53,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
       </div>
       <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of {p.discriminators ? 4 : 3}</div>
+        <div className="text-[12pt] font-bold">Page {page} of {p.discriminators && needsEcg(p.number, p.presentation) ? 4 : 3}</div>
         <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
       </div>
     </header>
@@ -201,15 +201,14 @@ export function SheetTwo({ p }: { p: Presentation }) {
   );
 }
 
-export function SheetFour({ p }: { p: Presentation }) {
+function FourBody({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
   const nc = isNonClinical(p.number, p.presentation);
   if (!p.discriminators && !f) return null;
   const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
   const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
-    <FitSheet>
-      <Header p={p} page={4} sub={nc ? "Positive findings, home care and GP domains" : "Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care"} />
+    <>
       <div className="grid min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && (
@@ -276,6 +275,18 @@ export function SheetFour({ p }: { p: Presentation }) {
           </div>
         </Sec>
       )}
+    </>
+  );
+}
+
+export function SheetFour({ p }: { p: Presentation }) {
+  if (!p.discriminators && !p.positiveFindings) return null;
+  if (!needsEcg(p.number, p.presentation)) return null;
+  const nc = isNonClinical(p.number, p.presentation);
+  return (
+    <FitSheet>
+      <Header p={p} page={4} sub={nc ? "Positive findings, home care and GP domains" : "Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care"} />
+      <FourBody p={p} />
     </FitSheet>
   );
 }
@@ -299,6 +310,7 @@ export function SheetThree({ p }: { p: Presentation }) {
         </Sec>
         <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
       </div>
+      {!needsEcg(p.number, p.presentation) && <FourBody p={p} />}
       <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
     </FitSheet>

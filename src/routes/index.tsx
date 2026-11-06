@@ -1,3 +1,4 @@
+import { topicIds } from "@/lib/topics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { builtNumbers } from "@/lib/presentations";
@@ -22,6 +23,11 @@ const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 
 function Placeholder({ label, t }: { label: string; t: string }) {
+  if (topicIds.has(label)) return (
+    <Link to="/t/$id" params={{ id: label }} className="flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">
+      <span className="letter">{label}</span><span>{t}</span>
+    </Link>
+  );
   return (
     <div className="flex gap-3 rounded-md border border-dashed p-3 text-muted-foreground">
       <span className="letter opacity-50">{label}</span><span>{t}</span>
