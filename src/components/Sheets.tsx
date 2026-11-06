@@ -25,9 +25,8 @@ function FitSheet({ children }: { children: ReactNode }) {
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical } from "@/lib/nonClinical";
+import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
-import { findSignImagesFor, SIGN_IMAGES, type SignImage } from "@/lib/signs";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
