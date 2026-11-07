@@ -4,6 +4,7 @@ import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import domains from "@/data/refs/domains.html?raw";
+import pccm from "@/data/refs/pccm.html?raw";
 import examDomains from "@/data/refs/exam-domains.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
@@ -52,6 +53,12 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
     title: "Domains of Australian General Practice",
     intro: "RACGP curriculum framework: the five domains plus the Aboriginal and Torres Strait Islander Health and Rural Health units, and how each maps to this book.",
     html: domains,
+    pics: [],
+  },
+  pccm: {
+    title: "Remote & Rural Emergency Care (PCCM)",
+    intro: "Primary Clinical Care Manual 12th ed 2025: trauma transfer criteria, GCS/AVPU, anaphylaxis first steps, and every manual topic linked to its sheet in this book.",
+    html: pccm,
     pics: [],
   },
   "exam-domains": {
