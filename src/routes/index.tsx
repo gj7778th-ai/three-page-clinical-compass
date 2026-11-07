@@ -149,6 +149,7 @@ function Index() {
       })}
 
       <Link to="/ref/$slug" params={{ slug: "fps" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧠 Focused Psychological Strategies – process guide</Link>
+      <Link to="/ref/$slug" params={{ slug: "pccm" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚑 Remote &amp; Rural Emergency Care (PCCM 2025)</Link>
       <Link to="/symptoms" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🔎 Symptoms panel: search a symptom to open its presentation, A–Z list with chapters</Link>
       <Link to="/contents" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗂️ Presentations index by body system: 300 symptoms in 30 groups</Link>
       <Link to="/panels" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Diagnostic panels by presentation: 386 investigation pathways (telehealth companion)</Link>
