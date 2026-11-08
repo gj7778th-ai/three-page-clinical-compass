@@ -56,7 +56,7 @@ function bestMatch<T>(text: string, list: T[] | undefined, key: (x: T) => string
   return best;
 }
 
-function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }) {
+function Header({ p, page, sub }: { p: Presentation; page: number | string; sub: string }) {
   return (
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
@@ -76,6 +76,7 @@ export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
   const [tab, setTab] = useState<"well" | "unwell">("well");
   return (
+    <>
     <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
@@ -135,7 +136,6 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>
         </div>
       </div>
-      <HistoryFull p={p} nc={nc} />
       <div className="grid grid-cols-[2.1fr_1fr] gap-[2mm]">
         <Sec n="7" title={`Risk Stratification – ${p.riskTool?.name}`} color="purple">
           <table className="grid-t">
@@ -158,6 +158,11 @@ export function SheetOne({ p }: { p: Presentation }) {
         </div>
       </Sec>
     </FitSheet>
+    <FitSheet>
+      <Header p={p} page="1b" sub="Complete history – presenting complaint, discriminating questions, PMH, medicines, family, social, occupational, mental health" />
+      <HistoryFull p={p} nc={nc} />
+    </FitSheet>
+    </>
   );
 }
 
