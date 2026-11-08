@@ -26,3 +26,14 @@ On page 1, the history and examination area gets a "System poster" link. Each sh
 - New route `src/routes/poster.$system.tsx`, plus an A4-landscape `Poster` component that reuses FitSheet and the existing tokens.
 - Sign images go in `src/assets/signs/`, added to `src/lib/signs.ts` so the sheets can pick them up.
 - A new Part 3 chapter, "System History & Examination Posters", in `chapters.ts`.
+
+## Addition: Consultation domains at the end of every presentation sheet
+This section comes from your "General Practice Consultation Domains" document.
+
+- The last page of each presentation gets a **"Complete GP Consultation – Domains Checklist"** block. It is grouped into the six areas A–F (clinical assessment, patient-centred care, prevention, safety and ethics, coordination, closure).
+- Each of the 30 domains shows one line tailored to that presentation where the sheet already has the material: ICE, shared decision-making, psychosocial, cultural safety, screening, immunisation, polypharmacy, safeguarding, driving, referral, results follow-up, **safety-netting**, and closure with teach-back. Domains without material show the generic prompt.
+- The **7-step cascading consultation** strip: Immediate safety → Clinical assessment → Patient perspective (ICE) → Background → Opportunistic prevention → Management and shared decisions → Safety-netting and continuity.
+- The **10-point GP consultation safety check**, as tick boxes for printing.
+- This block is hidden on admin and non-clinical sheets, except closure, documentation and safety-netting.
+- A new Part 3 guide page, "30 Consultation Domains", has the full table with examples and the 58-year-old headache worked example. It links to the RACGP five domains and ACRRM pages.
+- All of this is written by hand, with no AI credits.
