@@ -29,6 +29,7 @@ import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor } from "@/lib/signs";
 import { ConsultDomains } from "@/components/ConsultDomains";
+import { HistoryFull } from "@/components/HistoryFull";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -55,7 +56,7 @@ function bestMatch<T>(text: string, list: T[] | undefined, key: (x: T) => string
   return best;
 }
 
-function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }) {
+function Header({ p, page, sub }: { p: Presentation; page: number | string; sub: string }) {
   return (
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
@@ -75,13 +76,14 @@ export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
   const [tab, setTab] = useState<"well" | "unwell">("well");
   return (
+    <>
     <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && <Sec title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
-              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold ${tab === "unwell" ? "bg-destructive text-destructive-foreground" : "bg-muted text-muted-foreground"}`}>Looks unwell / unstable → Step 2</button>
+              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Looks unwell / unstable → Step 2</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Looks well / stable → Step 3</button>
             </div>
             <div className={tab === "unwell" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
@@ -92,7 +94,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if:</b><Ticks items={p.triage.call000} cross /></> : null}
             </div>
             <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
-              <b className="text-navy">Step 3 – Well / stable:</b> discriminating questions → focused history → examination → selective tests (below).
+              <b className="text-navy">Step 3 – Well / stable:</b> complete history incl. discriminating questions → examination → selective tests (below).
               <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
             </div>
           </Sec>}
@@ -102,18 +104,6 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
-          {!nc && p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
-            <table className="grid-t"><tbody>
-              {p.openingQuestions.map((q, i) => <tr key={i}><td className="lbl">“{q.patientSays}”</td><td>{q.ask}</td><td className="text-sec-red">{q.pointsTo}</td></tr>)}
-            </tbody></table>
-            {p.closingQuestions?.length ? <p className="mt-[0.6mm]"><b className="text-navy">Closing questions:</b> {p.closingQuestions.join(" · ")}</p> : null}
-          </Sec> : null}
-          <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
-            <table className="grid-t"><tbody>
-              {p.history?.items?.map((h, i) => { const d = bestMatch(h.label + " " + h.question, p.discriminators, (x) => x.cause + " " + x.question + " " + x.positive);
-                  return <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td><td className="text-sec-red">{d ? <>If yes: {d.positive} → <b>{d.cause}</b></> : null}</td></tr>; })}
-            </tbody></table>
-          </Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && (
@@ -139,9 +129,6 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="4" title="Risk Factors (Ask Specifically)" color="purple">
-            {p.riskFactors?.map((r, i) => <p key={i} className="mb-[0.6mm]"><b className="text-navy">{r.group}:</b> {r.detail}</p>)}
-          </Sec>
           <Sec n="6" title="Initial Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><tbody>
               {p.investigations?.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td></tr>)}
@@ -171,6 +158,11 @@ export function SheetOne({ p }: { p: Presentation }) {
         </div>
       </Sec>
     </FitSheet>
+    <FitSheet>
+      <Header p={p} page="1b" sub="Complete history – presenting complaint, discriminating questions, PMH, medicines, family, social, occupational, mental health" />
+      <HistoryFull p={p} nc={nc} />
+    </FitSheet>
+    </>
   );
 }
 
@@ -232,12 +224,6 @@ function FourBody({ p }: { p: Presentation }) {
     <>
       <div className="grid min-h-0 grid-cols-[1.35fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
-          {!nc && (
-          <Sec n="9" title="Discriminating Questions – Cascading Scrutiny" color="green">
-            <table className="grid-t"><thead><tr><th>Possible cause</th><th>Focused history question</th><th>Positive answer ➜ inference</th><th>➜ Then probe / do</th></tr></thead>
-              <tbody>{p.discriminators?.map((x, i) => <tr key={i}><td className="lbl">{x.cause}</td><td>{x.question}</td><td className="text-sec-red">{x.positive}</td><td>{x.followUp}</td></tr>)}</tbody></table>
-          </Sec>
-          )}
           <div className="grid grid-cols-2 gap-[2mm]">
             <Sec n="10" title="Positive Exam Findings" color="teal">
               <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th>{f?.exam?.some((x) => x.sn || x.sp || x.lr) && <th>Sn/Sp/LR</th>}</tr></thead><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
