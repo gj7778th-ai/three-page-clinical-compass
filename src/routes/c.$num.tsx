@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { loadCondition } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
+import { findAllDrugs } from "@/lib/standardTx";
 
 /** Teaching pictures for any classic physical sign named in these findings. */
 function SignPics({ texts }: { texts: string[] }) {
@@ -179,6 +180,7 @@ function Page() {
                 <tbody>{l.drugs.map((d, i) => <tr key={i}><td className="font-semibold">{d.drug}</td><td>{d.dose}</td><td>{d.sideEffects}</td><td>{d.contraindications}</td><td>{d.interactions}</td><td>{d.monitoring}</td></tr>)}</tbody>
               </table>
             </div>
+            {findAllDrugs(c.title) ? <p className="mt-2"><b>All drug options:</b> {findAllDrugs(c.title)}</p> : null}
           </Box>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
