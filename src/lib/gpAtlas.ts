@@ -42,17 +42,17 @@ const ADMIN_KEYS: [RegExp, string][] = [
 export function adminWorkbook(title: string, section = ""): { group: string; steps: [string, string, string][] } {
   const s = `${title} ${section}`;
   const group = ADMIN_KEYS.find(([r]) => r.test(s))?.[1] ?? "Medicolegal and ethical";
-  const a = D.admin[group];
+  const a = D.admin[group] ?? ["", "", "", ""];
   return {
     group,
     steps: [
-      ["Purpose / patient agenda", "What outcome or document do you need, for whom and by when?", a[0]],
-      ["Clinical evidence and assessment", "What objective evidence supports this request?", a[1]],
+      ["Purpose / patient agenda", "What outcome or document do you need, for whom and by when?", a[0] ?? ""],
+      ["Clinical evidence and assessment", "What objective evidence supports this request?", a[1] ?? ""],
       ["Consent / confidentiality", "Who may receive the information and what exactly may be shared?", "Seek informed consent and disclose the minimum necessary, unless a lawful exception applies."],
       ["Legal / regulatory checks", "Which jurisdiction, workplace or agency rules apply?", "Check current federal/state/territory law, Medical Board/Ahpra guidance and scheme requirements."],
-      ["What can be done today", "What can be safely and truthfully completed today?", a[2]],
+      ["What can be done today", "What can be safely and truthfully completed today?", a[2] ?? ""],
       ["Safety and follow-up", "Is there an urgent clinical or safeguarding risk? Who owns the next action?", "Escalate urgent concerns; agree timeframe, results ownership and review."],
-      ["Documentation", "What must the consultation record show?", a[3]],
+      ["Documentation", "What must the consultation record show?", a[3] ?? ""],
     ],
   };
 }
