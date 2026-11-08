@@ -6,6 +6,11 @@
 - [ ] Diagnostic numbers (Sn/Sp/LR) on exam signs and imaging — backfill running on presentation sheets and condition pages; still to do: signs atlas and radiology guide
 
 ## Open
+- [ ] System posters for remaining 12 systems (neuro, peripheral nerve, MSK, endocrine, eyes, ENT, skin, urogenital, women's, paediatric, older person, mental state) + new sign pictures (needs image credits OK)
+- [ ] Poster link + sign strip on presentation sheets
+- [ ] Fit CARPA / WBM / Medicines Book / RCH / FPnotebook material into sheets
+- [x] 30 consultation domains checklist at end of every presentation + guide page
+- [x] Driving fitness and Centrelink/NDIS guides
 - [x] Symptoms panel with search + A–Z list with chapters
 - [ ] Conditions writer (first-step + variant ddx) starts automatically after presentations
 - [x] P-numbers shown on the sheet pages themselves (header badge shows P# plus the Australian guideline sources)
