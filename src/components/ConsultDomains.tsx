@@ -27,7 +27,7 @@ export function ConsultDomains({ p }: { p: Presentation }) {
         {!nc && <div className="mb-[0.8mm] flex flex-wrap items-center gap-[0.8mm] font-semibold">
           {CASCADE.map((c, i) => <span key={c} className="pill bg-secondary text-secondary-foreground">{i + 1}. {c}</span>)}
         </div>}
-        <div className="grid grid-cols-3 gap-x-[2mm]">
+        <div className="grid grid-cols-4 gap-x-[2mm]">
           {groups.filter(([, r]) => r.length).map(([g, rows]) => (
             <div key={g} className="mb-[0.6mm]"><b className="text-navy">{g}</b>
               {rows.map(([k, v]) => <div key={k}><b>{k}:</b> {v}</div>)}
