@@ -39,7 +39,7 @@ type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
   return (
     <section className={`sec ${color} ${className}`}>
-      <h3 className="sec-h">{n && <span>{n}.</span>}{title}</h3>
+      <h3 className="sec-h">{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}</h3>
       <div className="sec-b">{children}</div>
     </section>
   );
