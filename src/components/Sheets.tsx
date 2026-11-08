@@ -128,9 +128,6 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="4" title="Risk Factors (Ask Specifically)" color="purple">
-            {p.riskFactors?.map((r, i) => <p key={i} className="mb-[0.6mm]"><b className="text-navy">{r.group}:</b> {r.detail}</p>)}
-          </Sec>
           <Sec n="6" title="Initial Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><tbody>
               {p.investigations?.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td></tr>)}
