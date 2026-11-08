@@ -61,3 +61,4 @@
 - [ ] Treatment row for every differential; all drugs listed together; surgical procedure details
 
 - [ ] Standard treatment rows: list ALL drug options per condition (acute, preventive, second-line), e.g. migraine
+- [ ] Detailed history like the CVS poster (question groups + inferences); pack sections tightly to cut pages per sheet
