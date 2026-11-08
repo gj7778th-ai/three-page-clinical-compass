@@ -79,7 +79,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number | string; sub:
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
       </div>
       <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of 6</div>
+        <div className="text-[12pt] font-bold">Page {page} of 5</div>
         <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
       </div>
     </header>
@@ -92,11 +92,11 @@ export function SheetOne({ p }: { p: Presentation }) {
   return (
     <>
     <FitSheet>
-      <Header p={p} page={1} sub="Step 1 – first look: unwell or well? · objectives · what this presentation can mean" />
+      <Header p={p} page={1} sub="Objectives → first look: unwell (start ABCDE) or well → complete history" />
       <Sec n="1" title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
-      <div className="grid min-h-0 flex-1 grid-cols-[1.2fr_1fr] gap-[1.5mm]">
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_1.7fr] gap-[1.5mm]">
         <div className="flex flex-col gap-[1.5mm] min-h-0">
-          {!nc && <Sec className="flex-1" title="Step 1 – Look at the patient" color="red">
+          {!nc && <Sec title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
               <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Patient looks unwell or unstable → Start ABCDE</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Patient looks well or stable → Go to complete history</button>
@@ -109,7 +109,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if ANY of:</b><Ticks items={p.triage.call000} cross /></> : null}
             </div>
             <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
-              <b className="text-navy">Well / stable – go to complete history:</b> history (page 2) → examination &amp; tests (page 3) → diagnosis &amp; treatment (page 4) → medicines (page 5) → prevention, safety-net &amp; close (page 6).
+              <b className="text-navy">Well / stable – go to complete history:</b> complete history (right) → examination &amp; tests (page 2) → diagnosis &amp; treatment (page 3) → medicines (page 4) → prevention, safety-net &amp; close (page 5).
               <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
             </div>
           </Sec>}
@@ -121,11 +121,10 @@ export function SheetOne({ p }: { p: Presentation }) {
             </tbody></table>
           </Sec> : null}
         </div>
+      <div className="min-h-0">
+          <Sec title="Complete history – go here when the patient looks well" color="blue"><HistoryFull p={p} nc={nc} /></Sec>
+        </div>
       </div>
-    </FitSheet>
-    <FitSheet>
-      <Header p={p} page={2} sub="Step 3 – complete history: presenting complaint, discriminating questions, PMH, medicines, family, social, occupational, mental health, ICE" />
-      <HistoryFull p={p} nc={nc} />
     </FitSheet>
     </>
   );
@@ -138,7 +137,7 @@ export function SheetExam({ p }: { p: Presentation }) {
   const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
     <FitSheet>
-      <Header p={p} page={3} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
+      <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
       <div className="grid min-h-0 grid-cols-[1.2fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           <Sec n="4" title="Focused Examination – step → positive finding" color="teal">
@@ -210,7 +209,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   return (
     <FitSheet>
-      <Header p={p} page={4} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
+      <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
       <Sec n="12" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid grid-cols-3 gap-[1.5mm]">
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
@@ -266,7 +265,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
 export function SheetThree({ p }: { p: Presentation }) {
   return (
     <FitSheet>
-      <Header p={p} page={5} sub="All medicines together – doses, side effects, interactions, monitoring, PBS · special populations" />
+      <Header p={p} page={4} sub="All medicines together – doses, side effects, interactions, monitoring, PBS · special populations" />
       {(() => { const names = [...new Set((p.drugs ?? []).map((x) => x.drug))]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
       <Sec n="15" title="Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
@@ -291,7 +290,7 @@ export function SheetThree({ p }: { p: Presentation }) {
 export function SheetFour({ p }: { p: Presentation }) {
   return (
     <FitSheet>
-      <Header p={p} page={6} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />
+      <Header p={p} page={5} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />
       <div className="grid grid-cols-4 gap-[2mm]">
         <Sec n="16" title="Prevention & Risk Factors" color="green"><Ticks items={p.chronicPrevention} /></Sec>
         <Sec n="17" title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
