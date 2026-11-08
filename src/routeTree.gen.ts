@@ -17,6 +17,7 @@ import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as PNumRouteImport } from './routes/p.$num'
+import { Route as PosterSystemRouteImport } from './routes/poster.$system'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 import { Route as TIdRouteImport } from './routes/t.$id'
 
@@ -60,6 +61,11 @@ const PNumRoute = PNumRouteImport.update({
   path: '/p/$num',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosterSystemRoute = PosterSystemRouteImport.update({
+  id: '/poster/$system',
+  path: '/poster/$system',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefSlugRoute = RefSlugRouteImport.update({
   id: '/ref/$slug',
   path: '/ref/$slug',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
+  '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
+  '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
+  '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
+    | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
+    | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
+    | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
   fileRoutesById: FileRoutesById
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   SymptomsRoute: typeof SymptomsRoute
   CNumRoute: typeof CNumRoute
   PNumRoute: typeof PNumRoute
+  PosterSystemRoute: typeof PosterSystemRoute
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
 }
@@ -218,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PNumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/poster/$system': {
+      id: '/poster/$system'
+      path: '/poster/$system'
+      fullPath: '/poster/$system'
+      preLoaderRoute: typeof PosterSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ref/$slug': {
       id: '/ref/$slug'
       path: '/ref/$slug'
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   SymptomsRoute: SymptomsRoute,
   CNumRoute: CNumRoute,
   PNumRoute: PNumRoute,
+  PosterSystemRoute: PosterSystemRoute,
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
 }

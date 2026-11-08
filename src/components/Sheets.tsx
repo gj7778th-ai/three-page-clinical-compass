@@ -28,6 +28,7 @@ const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.
 import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor } from "@/lib/signs";
+import { ConsultDomains } from "@/components/ConsultDomains";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -310,6 +311,7 @@ export function SheetThree({ p }: { p: Presentation }) {
         <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
       </div>
       {!needsEcg(p.number, p.presentation) && <FourBody p={p} />}
+      <ConsultDomains p={p} />
       <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
     </FitSheet>
