@@ -30,6 +30,7 @@ import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor } from "@/lib/signs";
 import { ConsultDomains } from "@/components/ConsultDomains";
+import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
 import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
 
@@ -77,6 +78,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number | string; sub:
       <div>
         <div className="sheet-title">“{p.presentation.replace(/\.$/, "")}” – GP Approach</div>
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
+        {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
       </div>
       <div className="sheet-badge">
         <div className="text-[12pt] font-bold">Page {page} of 5</div>
@@ -118,6 +120,16 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
+          {!nc && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
+            <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
+            <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
+          </Sec> : null; })()}
+          {nc && (() => { const w = adminWorkbook(p.presentation, p.subtitle ?? ""); return <Sec className="flex-1" title={`Consultation Workbook – ${w.group}`} color="blue">
+            <table className="grid-t"><thead><tr><th>Step</th><th>Ask</th><th>Assess / act</th></tr></thead><tbody>
+              {w.steps.map(([k, q, a], i) => <tr key={k}><td className="lbl">{i + 1}. {k}</td><td>{q}</td><td>{a}</td></tr>)}
+            </tbody></table>
+            <p className="text-[0.8em] text-muted-foreground">Legal and eligibility rules vary by jurisdiction and date – verify before certifying, disclosing or reporting. Escalate clinical emergencies before paperwork.</p>
+          </Sec>; })()}
         </div>
         <div className="min-h-0 flex flex-col">
           <HistoryFull p={p} nc={nc} />
@@ -164,6 +176,7 @@ export function SheetExam({ p }: { p: Presentation }) {
           <Sec n="6" title="Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-sec-red">{pos}</td></tr>; })}</tbody></table>
+            {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
           {f?.bloods?.length ? <Sec n="7" title="Pathology – positive results" color="purple">
             <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
