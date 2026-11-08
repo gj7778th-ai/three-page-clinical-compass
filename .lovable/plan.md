@@ -1,40 +1,15 @@
-# Poster-style history and fewer pages per sheet
+# Next steps: finish skipped chapters + sheet upgrades
 
-## Goal
-Every presentation sheet (all ~1,100 built, and all future ones) gets a detailed, poster-style history like the cardiovascular poster you sent, and shrinks from 6 pages to 4 with no empty space.
+## 1. Sheet upgrades (no AI credits)
+- **ABCDE always visible**: the Airway–Exposure table and the 000 / transfer triggers always show on page 1. The unwell/well tabs only switch the next-step text below them.
+- **Positive findings beside each investigation** (page 3): each test row gets a third column, "Possible positive → meaning". It is filled from the sheet's own pathology and imaging findings, matched to the test.
+- **Evidence base on treatments** (page 4): the treatment table gets an "Evidence" column with the grade and source, for example "TG first-line · Level I (Cochrane)", "Heart Foundation strong", or "consensus". A static library covers common treatments. Where no grade is known, the column shows "Guideline consensus (TG/AMH)" instead.
 
-## New 4-page layout
-
-```text
-PAGE 1  TRIAGE + HISTORY (poster style)
-        Step 1 tabs (unwell/well) | objectives | variant differentials   (top strip)
-        History in 3 poster columns:
-          col 1 Presenting complaint (SOCRATES) + clarify + discriminating questions
-          col 2 Risk factors, PMH, medicines/allergies, family, social, occupational
-          col 3 Mental health, sensitive history, systems review, ICE + closing
-        each row: question -> "if yes" -> what it points to (red)
-PAGE 2  EXAMINATION & TESTS
-        exam steps with positive signs + sign photos | bloods | imaging | ECG (only if relevant) | risk score | pathway
-PAGE 3  DIAGNOSIS & TREATMENT
-        differentials | not-to-be-missed | treatment of each condition (all drug options) | Treatment Extras box
-PAGE 4  MEDICINES + CLOSURE
-        drug reference table | interactions | special populations
-        prevention | education | follow-up/referral | safety-netting | GP domains | take-home | references
-```
-
-## Packing rules (to remove empty space)
-- Sections flow in balanced columns (newspaper style) instead of fixed stacked boxes, so short boxes sit side by side.
-- Empty or very short sections are hidden or merged into a neighbour.
-- Each page auto-shrinks text only as far as needed; if a page is still under-filled, the next section is pulled up onto it.
-- Page header shows the real page count ("of 4").
-
-## Poster-style history content (credit-free)
-- Question groups with icons/colour bands, like the poster: Presenting complaint, Associated symptoms, Risk factors, Past history, Medicines, Family, Social/occupational, Mental health, Systems review, ICE.
-- Each group combines the sheet's own data (discriminators, risk factors, opening questions) with the standard question sets already built in, each with an "if yes" inference.
-- Built in code from data already on every sheet, so it applies to all presentations at once, with no AI credits.
+## 2. Skipped presentations, chapter by chapter (uses AI credits)
+- Respiratory (7), then Digestive (19), then the rest of chapters 1–35 in book order. After that, the unbuilt chapters 36–61.
+- New sheets ask for an evidence grade on each treatment and positive results for each test, so they fill the new columns directly.
+- I'll check a few sheets in the browser after each chapter and update the to-do list.
 
 ## Technical details
-- `HistoryFull.tsx`: rewrite as a 3-column poster grid with group headers; compact row style.
-- `Sheets.tsx`: merge page 1 + 1b into one page; merge medicines (page 5) and closure (page 6) into one page; use CSS columns for masonry-style packing; page count 4.
-- `FitSheet`: add a small check that moves overflow sections onto the next page instead of shrinking below a readable size.
-- Verify on P399 (sleeping tablets) and P26 (chest pain) with screenshots of each page.
+- `Sheets.tsx`: remove the `hidden` class from the ABCDE/call000 block. Add a `bestMatch` of `investigations[].test` against `positiveFindings.bloods/imaging` to fill the new column. Add an evidence cell from an optional `conditionMgmt[].evidence` field, with a fallback to a static `src/lib/evidence.ts` keyword map.
+- The writer reuses the earlier script (gemini-2.5-flash, 10 parallel), with the template extended with `evidence` and `investigations[].positive`.
