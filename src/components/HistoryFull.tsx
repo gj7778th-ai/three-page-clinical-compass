@@ -13,7 +13,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   return (
     <section className="sec green">
       <h3 className="sec-h"><span>3.</span>Complete History – ask in this order (question → if yes means)</h3>
-      <div className="sec-b columns-2 gap-[2mm]">
+      <div className="sec-b grid grid-cols-2 items-start gap-[2mm]"><div>
         <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
           {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question}</td></tr>)}
         </Group>
@@ -27,7 +27,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2}>{r.detail}</td></tr>)}
         </Group> : null}
         {HX.filter((g) => !(nc && g.clinicalOnly)).map((g, gi) => (
-          <Group key={g.key} t={`${gi + 2}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>
+          <>{gi === 1 && "</split>"}<Group key={g.key} t={`${gi + 2}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group></>
         ))}
         {p.drugSexHistory?.length ? <Group t="Sensitive history (drugs, sexual) – where relevant">
           {p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td colSpan={2}>{x.ask}</td></tr>)}
