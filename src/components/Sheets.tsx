@@ -299,7 +299,7 @@ export function SheetThree({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
-      {(() => { const names = [...new Set([...(p.drugs ?? []).map((x) => x.drug), ...(p.conditionMgmt ?? []).flatMap((c) => c.medicines.match(/\b[A-Z][a-z]{3,}\b/g) ?? [])])]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
+      {(() => { const names = [...new Set([...(p.drugs ?? []).map((x) => x.drug)])]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
       <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
