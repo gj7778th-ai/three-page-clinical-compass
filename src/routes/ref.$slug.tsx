@@ -10,6 +10,7 @@ import bariatrics from "@/data/refs/bariatrics.html?raw";
 import centrelink from "@/data/refs/centrelink-ndis.html?raw";
 import consultDomains from "@/data/refs/consult-domains.html?raw";
 import posters from "@/data/refs/posters.html?raw";
+import fitFly from "@/data/refs/fitness-to-fly.html?raw";
 import examDomains from "@/data/refs/exam-domains.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
@@ -70,6 +71,7 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
   driving: { title: "Fitness to Drive – Austroads 2022 Checklist", intro: "Private and commercial standards, GP reporting duties, condition-by-condition non-driving periods and documentation.", html: driving, pics: [] },
   "centrelink-ndis": { title: "Centrelink DSP & NDIS Documentation Guide", intro: "Medical certificates, DSP impairment tables and FDTS, NDIS access evidence and report-writing pitfalls.", html: centrelink, pics: [] },
   "consult-domains": { title: "30 Domains of a GP Consultation", intro: "Ideal consultation: triage, discriminating history, ICE, shared decisions, prevention, safety, safety-netting and closure – with the cascading approach and 10-point safety check.", html: consultDomains, pics: [] },
+  "fitness-to-fly": { title: "Fitness to Fly – Qantas & IATA Guide", intro: "Cabin physiology, Qantas medical clearance, condition-by-condition waiting times, pregnancy, oxygen, VTE prevention and GP documentation.", html: fitFly, pics: [] },
   posters: { title: "System History & Examination Posters", intro: "History, systematic examination with pictures, findings and interpretation for each body system.", html: posters, pics: [] },
   "exam-domains": {
     title: "RACGP & ACRRM Domains in Exams and Consultations",
