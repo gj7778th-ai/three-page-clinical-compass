@@ -30,7 +30,7 @@ import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor } from "@/lib/signs";
 import { ConsultDomains } from "@/components/ConsultDomains";
 import { HistoryFull } from "@/components/HistoryFull";
-import { findStandardTx, specialActionsFor } from "@/lib/standardTx";
+import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -233,10 +233,10 @@ export function SheetTwo({ p }: { p: Presentation }) {
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
-            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 5. </> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}.</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td></tr>
+            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 5. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
