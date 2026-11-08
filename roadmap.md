@@ -7,7 +7,8 @@
 
 ## Open
 - [x] Reorder sheets into logical consultation sequence (triage → history → exam/tests → ddx/treatment → drugs → prevention/close)
-- [ ] Build skipped presentations chapter by chapter, from Cardiovascular (needs AI credits)
+- [ ] Build skipped presentations chapter by chapter — Cardiovascular done (19); next Respiratory (7), Digestive (19)
+- [ ] Evidence-base column on treatments; positive findings beside each investigation; ABCDE always visible on page 1
 - [ ] System posters for remaining 12 systems (neuro, peripheral nerve, MSK, endocrine, eyes, ENT, skin, urogenital, women's, paediatric, older person, mental state) + new sign pictures (needs image credits OK)
 - [ ] Poster link + sign strip on presentation sheets
 - [ ] Fit CARPA / WBM / Medicines Book / RCH / FPnotebook material into sheets
