@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContentsRouteImport } from './routes/contents'
+import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as SignsRouteImport } from './routes/signs'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContentsRoute = ContentsRouteImport.update({
   id: '/contents',
   path: '/contents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GpDomainsRoute = GpDomainsRouteImport.update({
+  id: '/gp-domains',
+  path: '/gp-domains',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -80,6 +86,7 @@ const TIdRoute = TIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contents': typeof ContentsRoute
+  '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contents': typeof ContentsRoute
+  '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contents': typeof ContentsRoute
+  '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/signs': typeof SignsRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contents'
+    | '/gp-domains'
     | '/library'
     | '/panels'
     | '/signs'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contents'
+    | '/gp-domains'
     | '/library'
     | '/panels'
     | '/signs'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contents'
+    | '/gp-domains'
     | '/library'
     | '/panels'
     | '/signs'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContentsRoute: typeof ContentsRoute
+  GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
   SignsRoute: typeof SignsRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/contents'
       fullPath: '/contents'
       preLoaderRoute: typeof ContentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gp-domains': {
+      id: '/gp-domains'
+      path: '/gp-domains'
+      fullPath: '/gp-domains'
+      preLoaderRoute: typeof GpDomainsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContentsRoute: ContentsRoute,
+  GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,
   SignsRoute: SignsRoute,

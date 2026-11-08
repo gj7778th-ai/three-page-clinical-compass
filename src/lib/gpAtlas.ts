@@ -1,0 +1,58 @@
+import data from "@/data/refs/gpatlas.json";
+
+type Row = [string, string, string, string, string];
+type Over = [string, string, string];
+type Spec = { name: string; re: string; branches: string[]; tests: string[]; mgmt: string };
+const D = data as unknown as { domains: Row[]; catOverrides: Record<string, Over[]>; map: Record<string, [string, string, number]>; admin: Record<string, string[]>; specific: Spec[] };
+
+export type DomainRow = { domain: string; ask: string; assess: string; act: string; doc: string; focused: boolean };
+
+/** Curriculum tags for a catalogue presentation (from the GP Atlas 1,800 index). */
+export function atlasTags(n: number): { category: string; context: string } | undefined {
+  const m = D.map[String(n)];
+  return m ? { category: m[0], context: m[1] } : undefined;
+}
+
+/** The 18 GP responsibilities (Ask / Assess / Act / Document) tailored to this presentation. */
+export function gpDomainRows(n: number): DomainRow[] {
+  const m = D.map[String(n)];
+  const ov = new Map((m && m[2] ? D.catOverrides[m[0]] ?? [] : []).map((o) => [o[0], o]));
+  return D.domains.map(([domain, ask, assess, act, doc]) => {
+    const o = ov.get(domain);
+    return { domain, ask: o ? o[1] : ask, assess, act: o ? o[2] : act, doc, focused: !!o };
+  });
+}
+
+/** Presentation-family pattern box: positive answer → diagnosis, test choice, disposition. */
+export function familyPattern(title: string): Spec | undefined {
+  return D.specific.find((s) => new RegExp(s.re, "i").test(title));
+}
+
+const ADMIN_KEYS: [RegExp, string][] = [
+  [/telehealth|video|phone|remote/i, "Telehealth and remote consultation"],
+  [/workcover|work ?injur|workplace|fitness.for.work|occupational|return to work/i, "WorkCover and occupational medicine"],
+  [/prescri|script|repeat|opioid|controlled|medication request|authority/i, "Prescribing and medication governance"],
+  [/notif|public health|outbreak|exclusion|quarantine/i, "Public health and regulatory"],
+  [/ndis|aged care|carer|care plan|community|home care|my aged/i, "Care coordination and community services"],
+  [/court|coroner|legal|ethic|consent|capacity|confidential|complaint|insurance|report|lawyer|police|guardian/i, "Medicolegal and ethical"],
+  [/certificat|centrelink|form|letter|document|licen|clearance/i, "Certificates and documentation"],
+];
+
+/** Seven-step admin/legal consultation workbook for non-clinical presentations. */
+export function adminWorkbook(title: string, section = ""): { group: string; steps: [string, string, string][] } {
+  const s = `${title} ${section}`;
+  const group = ADMIN_KEYS.find(([r]) => r.test(s))?.[1] ?? "Medicolegal and ethical";
+  const a = D.admin[group] ?? ["", "", "", ""];
+  return {
+    group,
+    steps: [
+      ["Purpose / patient agenda", "What outcome or document do you need, for whom and by when?", a[0] ?? ""],
+      ["Clinical evidence and assessment", "What objective evidence supports this request?", a[1] ?? ""],
+      ["Consent / confidentiality", "Who may receive the information and what exactly may be shared?", "Seek informed consent and disclose the minimum necessary, unless a lawful exception applies."],
+      ["Legal / regulatory checks", "Which jurisdiction, workplace or agency rules apply?", "Check current federal/state/territory law, Medical Board/Ahpra guidance and scheme requirements."],
+      ["What can be done today", "What can be safely and truthfully completed today?", a[2] ?? ""],
+      ["Safety and follow-up", "Is there an urgent clinical or safeguarding risk? Who owns the next action?", "Escalate urgent concerns; agree timeframe, results ownership and review."],
+      ["Documentation", "What must the consultation record show?", a[3] ?? ""],
+    ],
+  };
+}

@@ -158,6 +158,7 @@ function Index() {
       <Link to="/symptoms" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🔎 Symptoms panel: search a symptom to open its presentation, A–Z list with chapters</Link>
       <Link to="/contents" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗂️ Presentations index by body system: 300 symptoms in 30 groups</Link>
       <Link to="/panels" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Diagnostic panels by presentation: 386 investigation pathways (telehealth companion)</Link>
+      <Link to="/gp-domains" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧭 GP Domains for 1,800 presentations: ask, assess/act, document</Link>
       <Link to="/library" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📚 Clinical guides library: bites & stings, snake bite, marine envenomation, travel, diving & hyperbaric, wilderness, sports injuries, splinting, family violence, telehealth</Link>
       <Link to="/signs" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩺 Physical Signs Atlas – pictures of classic exam signs (splinter haemorrhages, Osler nodes, clubbing, jaundice and more)</Link>
       <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Practical Procedures</h2>
