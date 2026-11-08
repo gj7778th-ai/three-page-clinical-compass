@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 - Presentation sheets are JSON in src/data/cardio/NNN.json and src/data/pres/NNNN.json (catalogue n); condition write-ups are src/data/cond/NNNN.json (conditions.json n); all loaded on demand via import.meta.glob — why: thousands of sheets would bloat the bundle. Catalogue (src/data/catalogue.json) is grouped into chapters in src/lib/chapters.ts; textbook topics use s="@<Chapter name>". Display numbers P#/C#/S# are computed in chapters.ts.
 - Standard history question sets live in src/lib/historyTemplate.ts and render on a dedicated page 1b via HistoryFull — why: static, credit-free, and page 1 has no room.
+- Treatment evidence grades come from conditionMgmt[].evidence, falling back to the static keyword map in src/lib/evidence.ts — why: credit-free coverage for older sheets.
