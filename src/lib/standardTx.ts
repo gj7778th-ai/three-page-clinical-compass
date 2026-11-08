@@ -234,6 +234,7 @@ const FALLBACK: Entry[] = [
 export function findStandardTx(condition: string): Tx | undefined {
   for (const [re, tx] of T) if (re.test(condition)) return tx;
   for (const [re, tx] of FALLBACK) if (re.test(condition)) return tx;
+  return undefined;
 }
 
 /** Ready-made special-action bundles triggered by words anywhere on the sheet. */
