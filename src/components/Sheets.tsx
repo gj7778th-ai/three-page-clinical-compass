@@ -67,13 +67,12 @@ export function SheetOne({ p }: { p: Presentation }) {
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
-          {!nc && <Sec title="Step 1 – Immediate Discriminant Decision" color="red">
+          {!nc && <Sec title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap items-center gap-[1mm] font-semibold">
-              <span className="pill bg-secondary text-secondary-foreground">Look at the patient</span><b>→</b>
-              <span className="pill bg-secondary text-secondary-foreground">Unwell or unstable?</span><b>→</b>
-              <span className="pill bg-destructive text-destructive-foreground">YES: ABCDE, call for help / 000, transfer</span>
+              <span className="pill bg-destructive text-destructive-foreground">Looks unwell / unstable → Step 2: ABCDE, call for help / 000, transfer</span>
+              <span className="pill bg-secondary text-secondary-foreground">Looks well / stable → Step 3: discriminating questions → history → exam → selective tests</span>
             </div>
-            <p className="mt-[0.6mm]"><b className="text-navy">If stable:</b> clarify what the patient means, find the dominant symptom, then history → exam → selective tests. Reassuring first observations do not exclude evolving serious disease.</p>
+            <p className="mt-[0.6mm]">Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
           </Sec>}
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
           {!nc && p.variantDdx?.length ? <Sec title="Differentials by Presentation Variant" color="orange">

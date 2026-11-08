@@ -5,6 +5,8 @@ import fps from "@/data/refs/fps.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import domains from "@/data/refs/domains.html?raw";
 import pccm from "@/data/refs/pccm.html?raw";
+import driving from "@/data/refs/driving.html?raw";
+import centrelink from "@/data/refs/centrelink-ndis.html?raw";
 import examDomains from "@/data/refs/exam-domains.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
@@ -61,6 +63,8 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
     html: pccm,
     pics: [],
   },
+  driving: { title: "Fitness to Drive – Austroads 2022 Checklist", intro: "Private and commercial standards, GP reporting duties, condition-by-condition non-driving periods and documentation.", html: driving, pics: [] },
+  "centrelink-ndis": { title: "Centrelink DSP & NDIS Documentation Guide", intro: "Medical certificates, DSP impairment tables and FDTS, NDIS access evidence and report-writing pitfalls.", html: centrelink, pics: [] },
   "exam-domains": {
     title: "RACGP & ACRRM Domains in Exams and Consultations",
     intro: "The five RACGP and eight ACRRM domains, clinical areas tested in both fellowships, how AKT/KFP/CCE and FACRRM assessments examine them, and consultation frameworks for face-to-face, telehealth and examination stations.",
