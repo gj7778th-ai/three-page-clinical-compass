@@ -29,6 +29,7 @@ import { isNonClinical, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip } from "@/components/Ecg";
 import { findSignImagesFor } from "@/lib/signs";
 import { ConsultDomains } from "@/components/ConsultDomains";
+import { HistoryFull } from "@/components/HistoryFull";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -92,7 +93,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if:</b><Ticks items={p.triage.call000} cross /></> : null}
             </div>
             <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
-              <b className="text-navy">Step 3 – Well / stable:</b> discriminating questions → focused history → examination → selective tests (below).
+              <b className="text-navy">Step 3 – Well / stable:</b> complete history incl. discriminating questions → examination → selective tests (below).
               <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
             </div>
           </Sec>}
@@ -102,18 +103,6 @@ export function SheetOne({ p }: { p: Presentation }) {
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
-          {!nc && p.openingQuestions?.length ? <Sec title="Initial Discriminating Questions – What Does the Patient Mean?" color="red">
-            <table className="grid-t"><tbody>
-              {p.openingQuestions.map((q, i) => <tr key={i}><td className="lbl">“{q.patientSays}”</td><td>{q.ask}</td><td className="text-sec-red">{q.pointsTo}</td></tr>)}
-            </tbody></table>
-            {p.closingQuestions?.length ? <p className="mt-[0.6mm]"><b className="text-navy">Closing questions:</b> {p.closingQuestions.join(" · ")}</p> : null}
-          </Sec> : null}
-          <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
-            <table className="grid-t"><tbody>
-              {p.history?.items?.map((h, i) => { const d = bestMatch(h.label + " " + h.question, p.discriminators, (x) => x.cause + " " + x.question + " " + x.positive);
-                  return <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td><td className="text-sec-red">{d ? <>If yes: {d.positive} → <b>{d.cause}</b></> : null}</td></tr>; })}
-            </tbody></table>
-          </Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && (
@@ -149,6 +138,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>
         </div>
       </div>
+      <HistoryFull p={p} nc={nc} />
       <div className="grid grid-cols-[2.1fr_1fr] gap-[2mm]">
         <Sec n="7" title={`Risk Stratification – ${p.riskTool?.name}`} color="purple">
           <table className="grid-t">
