@@ -93,29 +93,29 @@ export function SheetOne({ p }: { p: Presentation }) {
     <>
     <FitSheet>
       <Header p={p} page={1} sub="Step 1 – first look: unwell or well? · objectives · what this presentation can mean" />
-      <div className="grid min-h-0 grid-cols-[1.2fr_1fr] gap-[2mm]">
-        <div className="flex flex-col gap-[2mm] min-h-0">
-          {!nc && <Sec title="Step 1 – Look at the patient" color="red">
+      <Sec n="1" title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
+      <div className="grid min-h-0 flex-1 grid-cols-[1.2fr_1fr] gap-[1.5mm]">
+        <div className="flex flex-col gap-[1.5mm] min-h-0">
+          {!nc && <Sec className="flex-1" title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
-              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Looks unwell / unstable → Step 2</button>
-              <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Looks well / stable → Step 3</button>
+              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Patient looks unwell or unstable → Start ABCDE</button>
+              <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Patient looks well or stable → Go to complete history</button>
             </div>
             <div className="mt-[0.6mm]">
-              <b className="text-sec-red">Step 2 – Unwell / unstable:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
+              <b className="text-sec-red">Unwell / unstable – start ABCDE:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
               <table className="grid-t mt-[0.4mm]"><tbody>
                 {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
               </tbody></table>
               {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if ANY of:</b><Ticks items={p.triage.call000} cross /></> : null}
             </div>
             <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
-              <b className="text-navy">Step 3 – Well / stable:</b> history (page 2) → examination &amp; tests (page 3) → diagnosis &amp; treatment (page 4) → medicines (page 5) → prevention, safety-net &amp; close (page 6).
+              <b className="text-navy">Well / stable – go to complete history:</b> history (page 2) → examination &amp; tests (page 3) → diagnosis &amp; treatment (page 4) → medicines (page 5) → prevention, safety-net &amp; close (page 6).
               <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
             </div>
           </Sec>}
-          <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
-          {!nc && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
+          {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
