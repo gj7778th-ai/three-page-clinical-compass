@@ -54,3 +54,4 @@
 - [x] Pair each history question / exam step with its positive finding on sheets
 - [x] Step 1 unwell/well tabs; merged GP domains panel
 - [x] 'Looks unwell' tab always red
+- [x] Complete history page (1b) with discriminating questions inside
