@@ -4,7 +4,7 @@ import { presentationChapters } from "@/lib/chapters";
 
 const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { SheetOne, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
+import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 
 export const Route = createFileRoute("/p/$num")({
   loader: async ({ params }) => {
@@ -41,6 +41,7 @@ function Page() {
       </nav>
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
         <SheetOne p={p} />
+        <SheetExam p={p} />
         <SheetTwo p={p} />
         <SheetThree p={p} />
         <SheetFour p={p} />
