@@ -94,9 +94,9 @@ export function SheetOne({ p }: { p: Presentation }) {
     <FitSheet>
       <Header p={p} page={1} sub="Objectives → first look: unwell (start ABCDE) or well → complete history" />
       <Sec n="1" title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_1.7fr] gap-[1.5mm]">
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_2.6fr] gap-[1.5mm]">
         <div className="flex flex-col gap-[1.5mm] min-h-0">
-          {!nc && <Sec title="Step 1 – Look at the patient" color="red">
+          {!nc && <Sec className="flex-1" title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
               <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Patient looks unwell or unstable → Start ABCDE</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Patient looks well or stable → Go to complete history</button>
@@ -120,7 +120,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec> : null}
         </div>
         <div className="min-h-0 flex flex-col">
-          <Sec className="flex-1" title="Complete history – go here when the patient looks well" color="blue"><HistoryFull p={p} nc={nc} /></Sec>
+          <HistoryFull p={p} nc={nc} />
         </div>
       </div>
     </FitSheet>
