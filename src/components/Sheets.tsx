@@ -56,6 +56,18 @@ function bestMatch<T>(text: string, list: T[] | undefined, key: (x: T) => string
   return best;
 }
 
+/** One management row for every differential not already covered in conditionMgmt, matched to sheet drugs and procedures by shared words. */
+function ddxRows(p: Presentation) {
+  const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
+  const all = [...(d.common ?? []), ...(d.lessCommon ?? []), ...(d.rare ?? [])];
+  const covered = (x: string) => (p.conditionMgmt ?? []).some((c) => { const w = words(c.condition); return [...words(x)].some((k) => w.has(k)); });
+  return all.filter((x) => !covered(x)).map((ddx) => {
+    const w = words(ddx);
+    const hit = (t: string) => [...words(t)].some((k) => w.has(k));
+    return { ddx, drugs: (p.drugs ?? []).filter((x) => hit(x.indication)), proc: (p.procedures ?? []).filter((x) => hit(x.procedure + " " + x.indication)) };
+  });
+}
+
 function Header({ p, page, sub }: { p: Presentation; page: number | string; sub: string }) {
   return (
     <header className="sheet-header">
@@ -65,7 +77,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number | string; sub:
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
       </div>
       <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of {p.discriminators && needsEcg(p.number, p.presentation) ? 4 : 3}</div>
+        <div className="text-[12pt] font-bold">Page {page} of 4</div>
         <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
       </div>
     </header>
@@ -196,6 +208,9 @@ export function SheetTwo({ p }: { p: Presentation }) {
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
             <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td></tr>
+          ))}
+          {ddxRows(p).map((r, i) => (
+            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see drug reference p.3. </> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? "Treat the cause per Therapeutic Guidelines; refer if confirmed." : null}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
@@ -270,13 +285,12 @@ function FourBody({ p }: { p: Presentation }) {
 }
 
 export function SheetFour({ p }: { p: Presentation }) {
-  if (!p.discriminators && !p.positiveFindings) return null;
-  if (!needsEcg(p.number, p.presentation)) return null;
   const nc = isNonClinical(p.number, p.presentation);
   return (
     <FitSheet>
       <Header p={p} page={4} sub={nc ? "Positive findings, home care and GP domains" : "Discriminating history cascade, positive findings (exam · ECG · bloods · imaging), illustrations & home / procedural care"} />
       <FourBody p={p} />
+      <ConsultDomains p={p} />
     </FitSheet>
   );
 }
@@ -285,6 +299,7 @@ export function SheetThree({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Detailed drug reference – doses, side effects, interactions, monitoring, PBS · Follow-up & referral" />
+      {(() => { const names = [...new Set([...(p.drugs ?? []).map((x) => x.drug), ...(p.conditionMgmt ?? []).flatMap((c) => c.medicines.match(/\b[A-Z][a-z]{4,}\b/g) ?? [])])]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
       <Sec title="D. Key Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
@@ -300,8 +315,6 @@ export function SheetThree({ p }: { p: Presentation }) {
         </Sec>
         <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
       </div>
-      {!needsEcg(p.number, p.presentation) && <FourBody p={p} />}
-      <ConsultDomains p={p} />
       <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
     </FitSheet>
