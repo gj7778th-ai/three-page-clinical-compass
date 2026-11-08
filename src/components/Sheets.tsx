@@ -110,10 +110,8 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec> : null}
           <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
             <table className="grid-t"><tbody>
-              {p.history?.items?.map((h, i) => (
-                { const d = bestMatch(h.label + " " + h.question, p.discriminators, (x) => x.cause + " " + x.question + " " + x.positive);
-                  return <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td><td className="text-sec-red">{d ? <>If yes: {d.positive} → <b>{d.cause}</b></> : null}</td></tr>; }
-              ))}
+              {p.history?.items?.map((h, i) => { const d = bestMatch(h.label + " " + h.question, p.discriminators, (x) => x.cause + " " + x.question + " " + x.positive);
+                  return <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td><td className="text-sec-red">{d ? <>If yes: {d.positive} → <b>{d.cause}</b></> : null}</td></tr>; })}
             </tbody></table>
           </Sec>
         </div>
