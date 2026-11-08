@@ -1,3 +1,4 @@
+import { evidenceFor } from "@/lib/evidence";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
@@ -99,7 +100,7 @@ export function SheetOne({ p }: { p: Presentation }) {
               <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Looks unwell / unstable → Step 2</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Looks well / stable → Step 3</button>
             </div>
-            <div className={tab === "unwell" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
+            <div className="mt-[0.6mm]">
               <b className="text-sec-red">Step 2 – Unwell / unstable:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
               <table className="grid-t mt-[0.4mm]"><tbody>
                 {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
@@ -164,7 +165,8 @@ export function SheetExam({ p }: { p: Presentation }) {
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
           <Sec n="6" title="Investigations (GP / Same Day)" color="green">
-            <table className="grid-t"><tbody>{p.investigations?.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td></tr>)}</tbody></table>
+            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
+                return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-sec-red">{pos}</td></tr>; })}</tbody></table>
           </Sec>
           {f?.bloods?.length ? <Sec n="7" title="Pathology – positive results" color="purple">
             <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
@@ -231,12 +233,12 @@ export function SheetTwo({ p }: { p: Presentation }) {
       ) : null}
       <Sec n="13" title="Treatment of Each Condition – Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
         <table className="grid-t">
-          <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th></tr></thead>
+          <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
-            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 5. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td></tr>
+            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 5. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
           ))}</tbody>
         </table>
       </Sec>

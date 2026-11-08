@@ -11,11 +11,11 @@ export interface Presentation {
   history: { mnemonic: string; items: { letter: string; label: string; question: string }[] };
   riskFactors: { group: string; detail: string }[];
   examination: { area: string; detail: string }[];
-  investigations: { test: string; detail: string }[];
+  investigations: { test: string; detail: string; positive?: string }[];
   riskTool: { name: string; columns: string[]; rows: string[][]; actions: { band: string; action: string }[] };
   pathway: string[];
   differentials: { common: string[]; lessCommon: string[]; rare: string[] };
-  conditionMgmt: { condition: string; medicines: string; sideEffects: string; contraindications: string; monitoring: string }[];
+  conditionMgmt: { condition: string; medicines: string; sideEffects: string; contraindications: string; monitoring: string; evidence?: string }[];
   chronicPrevention: string[];
   drugs: { drug: string; class: string; indication: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string; pbs: string }[];
   interactionAlerts: string[];
