@@ -8,7 +8,7 @@ function FitSheet({ children }: { children: ReactNode }) {
     const el = ref.current;
     if (!el) return;
     const fit = () => {
-      let size = 7.4;
+      let size = 9.6;
       el.style.fontSize = size + "pt";
       const over = () =>
         el.scrollHeight > el.clientHeight + 1 ||
