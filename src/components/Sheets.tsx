@@ -95,10 +95,10 @@ export function SheetOne({ p }: { p: Presentation }) {
     <>
     <FitSheet>
       <Header p={p} page={1} sub="Objectives → first look: unwell (start ABCDE) or well → complete history" />
-      <Sec n="1" title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
+      <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="grid min-h-0 flex-1 grid-cols-[1fr_2.6fr] gap-[1.5mm]">
         <div className="flex flex-col gap-[1.5mm] min-h-0">
-          {!nc && <Sec className="flex-1" title="Step 1 – Look at the patient" color="red">
+          {!nc && <Sec className="flex-1" n="Step 1" title="First Look – Well or Unwell?" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
               <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Patient looks unwell or unstable → Start ABCDE</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Patient looks well or stable → Go to complete history</button>
@@ -150,13 +150,13 @@ export function SheetExam({ p }: { p: Presentation }) {
       <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
       <div className="grid min-h-0 grid-cols-[1.2fr_1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="4" title="Focused Examination – step → positive finding" color="teal">
+          <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
             <table className="grid-t"><tbody>
               {p.examination?.map((e, i) => { const m = bestMatch(e.area + " " + e.detail, f?.exam, (x) => x.sign + " " + x.suggests);
                 return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-sec-red">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; })}
             </tbody></table>
           </Sec>
-          {f?.exam?.length ? <Sec n="5" title="Positive Exam Signs – accuracy" color="teal">
+          {f?.exam?.length ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
             <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
           </Sec> : null}
           {signPics.length > 0 && (
@@ -173,25 +173,25 @@ export function SheetExam({ p }: { p: Presentation }) {
           )}
         </div>
         <div className="flex flex-col gap-[2mm] min-h-0">
-          <Sec n="6" title="Investigations (GP / Same Day)" color="green">
+          <Sec n="5" title="Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-sec-red">{pos}</td></tr>; })}</tbody></table>
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
-          {f?.bloods?.length ? <Sec n="7" title="Pathology – positive results" color="purple">
+          {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
             <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
           </Sec> : null}
-          {f?.imaging?.length ? <Sec n="8" title="Imaging – positive signs" color="blue">
+          {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
             <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
           </Sec> : null}
-          {needsEcg(p.number, p.presentation) && <Sec n="9" title="ECG – Normal vs Abnormal" color="red">
+          {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
             <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
           </Sec>}
         </div>
       </div>
       {p.riskTool?.rows?.length ? <div className="grid grid-cols-[2.1fr_1fr] gap-[2mm]">
-        <Sec n="10" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
+        <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
           <table className="grid-t">
             <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
             <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{c}</td>)}</tr>)}</tbody>
@@ -201,7 +201,7 @@ export function SheetExam({ p }: { p: Presentation }) {
           {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
         </Sec>
       </div> : null}
-      {p.pathway?.length ? <Sec n="11" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
+      {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (
             <div key={i} className="flex flex-1 items-center gap-[1mm]">
@@ -221,12 +221,12 @@ export function SheetTwo({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
-      <Sec n="12" title="Differential Diagnosis (with Likelihood)" color="blue">
+      <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid grid-cols-3 gap-[1.5mm]">
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
             <div key={t as string} className="rounded-[2mm] border">
               <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className="crosses p-[1mm]">{(list as string[])?.map((x, i) => <li key={i}><span>{x}</span></li>)}</ul>
+              <ul className="crosses p-[1mm]">{(list as string[])?.map((x, i) => <li key={i}><span className={t === "Common / Likely" ? "font-semibold text-sec-green" : t === "Less Common" ? "font-semibold text-sec-orange" : "font-semibold text-sec-red"}>{x}</span></li>)}</ul>
             </div>
           ))}
         </div>
@@ -241,11 +241,11 @@ export function SheetTwo({ p }: { p: Presentation }) {
           </Sec>
         </div>
       ) : null}
-      <Sec n="13" title="Treatment of Each Condition – Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
+      <Sec n="12" title="Treatment of Each Condition – Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td>{c.medicines}{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td><span className="text-sec-green">{c.medicines}</span>{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
             <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
@@ -261,7 +261,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
         ].filter(Boolean) as [string, ReactNode][];
         return cols.length ? (
-          <Sec n="14" title="Treatment Extras – Procedures, Home Remedies, Home Care & Special Actions" color="purple">
+          <Sec n="13" title="Treatment Extras – Procedures, Home Remedies, Home Care & Special Actions" color="purple">
             <div className="grid gap-[2mm]" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0,1fr))` }}>
               {cols.map(([t, c]) => <div key={t}><div className="font-bold">{t}</div>{c}</div>)}
             </div>
@@ -278,11 +278,11 @@ export function SheetThree({ p }: { p: Presentation }) {
     <FitSheet>
       <Header p={p} page={4} sub="All medicines together – doses, side effects, interactions, monitoring, PBS · special populations" />
       {(() => { const names = [...new Set((p.drugs ?? []).map((x) => x.drug))]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
-      <Sec n="15" title="Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
+      <Sec n="14" title="Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
-            <tr key={i}><td className="lbl">{x.drug}<div className="font-normal text-muted-foreground">{x.class}</div></td><td>{x.indication}</td><td>{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
+            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><div className="font-normal text-sec-blue">{x.class}</div></td><td>{x.indication}</td><td className="font-semibold text-sec-green">{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
@@ -303,13 +303,13 @@ export function SheetFour({ p }: { p: Presentation }) {
     <FitSheet>
       <Header p={p} page={5} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />
       <div className="grid grid-cols-4 gap-[2mm]">
-        <Sec n="16" title="Prevention & Risk Factors" color="green"><Ticks items={p.chronicPrevention} /></Sec>
-        <Sec n="17" title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
-        <Sec n="18" title="Follow-Up & Referral" color="orange">
+        <Sec n="15" title="Prevention & Risk Factors" color="green"><Ticks items={p.chronicPrevention} /></Sec>
+        <Sec n="16" title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
+        <Sec n="17" title="Follow-Up & Referral" color="orange">
           <Ticks items={p.followUp} />
           <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
         </Sec>
-        <Sec n="19" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} /></Sec>
+        <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} /></Sec>
       </div>
       <ConsultDomains p={p} />
       <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
