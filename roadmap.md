@@ -59,3 +59,5 @@
 - [x] Complete history page (1b) with discriminating questions inside
 - [ ] Fix plates too tall/narrow and clipped rows; 10-point safety check on one line
 - [ ] Treatment row for every differential; all drugs listed together; surgical procedure details
+
+- [ ] Standard treatment rows: list ALL drug options per condition (acute, preventive, second-line), e.g. migraine
