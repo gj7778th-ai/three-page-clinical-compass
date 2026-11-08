@@ -51,3 +51,5 @@
 - [ ] Write the remaining ~1,017 presentation sheets (in progress, background)
 - [ ] Write the remaining ~4,220 condition sheets (in progress, background)
 - [ ] Refresh index exam findings once new sheets exist
+- [x] Pair each history question / exam step with its positive finding on sheets
+- [x] Step 1 unwell/well tabs; merged GP domains panel
