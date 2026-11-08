@@ -55,3 +55,5 @@
 - [x] Step 1 unwell/well tabs; merged GP domains panel
 - [x] 'Looks unwell' tab always red
 - [x] Complete history page (1b) with discriminating questions inside
+- [ ] Fix plates too tall/narrow and clipped rows; 10-point safety check on one line
+- [ ] Treatment row for every differential; all drugs listed together; surgical procedure details
