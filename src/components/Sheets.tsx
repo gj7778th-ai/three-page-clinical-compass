@@ -82,7 +82,7 @@ export function SheetOne({ p }: { p: Presentation }) {
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && <Sec title="Step 1 – Look at the patient" color="red">
             <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
-              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold ${tab === "unwell" ? "bg-destructive text-destructive-foreground" : "bg-muted text-muted-foreground"}`}>Looks unwell / unstable → Step 2</button>
+              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Looks unwell / unstable → Step 2</button>
               <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Looks well / stable → Step 3</button>
             </div>
             <div className={tab === "unwell" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
