@@ -113,16 +113,14 @@ export function SheetOne({ p }: { p: Presentation }) {
               <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
             </div>
           </Sec>}
-        </div>
-        <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
         </div>
-      <div className="min-h-0">
-          <Sec title="Complete history – go here when the patient looks well" color="blue"><HistoryFull p={p} nc={nc} /></Sec>
+        <div className="min-h-0 flex flex-col">
+          <Sec className="flex-1" title="Complete history – go here when the patient looks well" color="blue"><HistoryFull p={p} nc={nc} /></Sec>
         </div>
       </div>
     </FitSheet>
