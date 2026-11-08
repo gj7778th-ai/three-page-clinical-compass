@@ -14,7 +14,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (
     <section className="sec green">
-      <h3 className="sec-h"><span>3.</span>Complete History – ask in this order (question → if yes means)</h3>
+      <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
       <div className="sec-b grid grid-cols-2 items-start gap-[2mm]"><div>
         <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
           {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question}</td></tr>)}
