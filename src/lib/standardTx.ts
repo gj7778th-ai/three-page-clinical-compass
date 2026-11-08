@@ -1,5 +1,5 @@
 /** Standard GP treatment library (adult, Australian TG/AMH-style first-line). Static — no AI credits. Always check current TG/AMH. */
-export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all?: string };
+export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all?: string | undefined };
 type Entry = [RegExp, Tx];
 
 const T: Entry[] = [
