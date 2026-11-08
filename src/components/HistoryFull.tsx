@@ -10,6 +10,8 @@ const Group = ({ t, children }: { t: string; children: React.ReactNode }) => (
 
 /** Complete GP history: HPI with discriminating questions, then PMH, meds, FH, social, occupational, mental health, ROS, ICE. */
 export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
+  const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
+  const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (
     <section className="sec green">
       <h3 className="sec-h"><span>3.</span>Complete History – ask in this order (question → if yes means)</h3>
@@ -26,9 +28,9 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {!nc && p.riskFactors?.length ? <Group t="Risk factors to ask specifically">
           {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2}>{r.detail}</td></tr>)}
         </Group> : null}
-        {HX.filter((g) => !(nc && g.clinicalOnly)).map((g, gi) => (
-          <>{gi === 1 && "</split>"}<Group key={g.key} t={`${gi + 2}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group></>
-        ))}
+        {hx.slice(0, 1).map(grp)}
+        </div><div>
+        {hx.slice(1).map(grp)}
         {p.drugSexHistory?.length ? <Group t="Sensitive history (drugs, sexual) – where relevant">
           {p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td colSpan={2}>{x.ask}</td></tr>)}
         </Group> : null}
@@ -36,7 +38,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           {ICE.map(([q, a], i) => <Row key={i} q={q} a={a} />)}
           {p.closingQuestions?.map((q, i) => <tr key={"c" + i}><td colSpan={2}>{q}</td></tr>)}
         </Group>
-      </div>
+      </div></div>
     </section>
   );
 }
