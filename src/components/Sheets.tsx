@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
 function FitSheet({ children }: { children: ReactNode }) {
@@ -45,6 +45,16 @@ const Ticks = ({ items, cross }: { items: string[]; cross?: boolean }) => (
   <ul className={cross ? "crosses" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
 );
 
+const words = (t: string) => new Set((t.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w)));
+const STOP = new Set(["with", "your", "have", "does", "what", "when", "there", "that", "this", "from", "been", "pain", "patient", "check", "look", "signs", "about", "any", "other"]);
+/** Picks the best keyword-overlap match for a history question or exam step. */
+function bestMatch<T>(text: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
+  if (!list?.length) return;
+  const w = words(text); let best: T | undefined; let score = 0;
+  for (const x of list) { let c = 0; for (const k of words(key(x))) if (w.has(k)) c++; if (c > score) { score = c; best = x; } }
+  return best;
+}
+
 function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }) {
   return (
     <header className="sheet-header">
@@ -63,17 +73,28 @@ function Header({ p, page, sub }: { p: Presentation; page: number; sub: string }
 
 export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
+  const [tab, setTab] = useState<"well" | "unwell">("well");
   return (
     <FitSheet>
       <Header p={p} page={1} sub="Assessment, focused history, examination, investigations & lead-up to diagnosis" />
       <div className="grid min-h-0 grid-cols-[1fr_1.15fr_1.1fr] gap-[2mm]">
         <div className="flex flex-col gap-[2mm] min-h-0">
           {!nc && <Sec title="Step 1 – Look at the patient" color="red">
-            <div className="flex flex-wrap items-center gap-[1mm] font-semibold">
-              <span className="pill bg-destructive text-destructive-foreground">Looks unwell / unstable → Step 2: ABCDE, call for help / 000, transfer</span>
-              <span className="pill bg-secondary text-secondary-foreground">Looks well / stable → Step 3: discriminating questions → history → exam → selective tests</span>
+            <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
+              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold ${tab === "unwell" ? "bg-destructive text-destructive-foreground" : "bg-muted text-muted-foreground"}`}>Looks unwell / unstable → Step 2</button>
+              <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Looks well / stable → Step 3</button>
             </div>
-            <p className="mt-[0.6mm]">Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
+            <div className={tab === "unwell" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
+              <b className="text-sec-red">Step 2 – Unwell / unstable:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
+              <table className="grid-t mt-[0.4mm]"><tbody>
+                {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
+              </tbody></table>
+              {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if:</b><Ticks items={p.triage.call000} cross /></> : null}
+            </div>
+            <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
+              <b className="text-navy">Step 3 – Well / stable:</b> discriminating questions → focused history → examination → selective tests (below).
+              <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
+            </div>
           </Sec>}
           <Sec n="1" title="Key Objectives (GP)" color="blue"><Ticks items={p.objectives} /></Sec>
           {!nc && p.variantDdx?.length ? <Sec title="Differentials by Presentation Variant" color="orange">
@@ -90,7 +111,8 @@ export function SheetOne({ p }: { p: Presentation }) {
           <Sec n="3" title={`Focused History – ${p.history?.mnemonic}`} color="green">
             <table className="grid-t"><tbody>
               {p.history?.items?.map((h, i) => (
-                <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td></tr>
+                { const d = bestMatch(h.label + " " + h.question, p.discriminators, (x) => x.cause + " " + x.question + " " + x.positive);
+                  return <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td>{h.question}</td><td className="text-sec-red">{d ? <>If yes: {d.positive} → <b>{d.cause}</b></> : null}</td></tr>; }
               ))}
             </tbody></table>
           </Sec>
@@ -113,7 +135,8 @@ export function SheetOne({ p }: { p: Presentation }) {
           )}
           <Sec n="5" title="Focused Examination" color="teal">
             <table className="grid-t"><tbody>
-              {p.examination?.map((e, i) => <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td></tr>)}
+              {p.examination?.map((e, i) => { const f = bestMatch(e.area + " " + e.detail, p.positiveFindings?.exam, (x) => x.sign + " " + x.suggests);
+                return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-sec-red">{f ? <>Positive: {f.sign} → <b>{f.suggests}</b>{f.lr ? ` (LR ${f.lr})` : ""}</> : null}</td></tr>; })}
             </tbody></table>
           </Sec>
         </div>
@@ -258,23 +281,6 @@ function FourBody({ p }: { p: Presentation }) {
           <table className="grid-t"><tbody>{p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
         </Sec>
       ) : null}
-      {p.gpDomains && (
-        <Sec n="13" title="GP Domains – Health Checks · Care Plans · Immunisation · Screening · Population Health · Depression Screening · GP Aids" color="blue">
-          <div className="grid grid-cols-4 gap-[1.5mm]">
-            {([
-              ["Health checks / assessments", p.gpDomains.healthChecks ?? []],
-              ["Care plan advice", p.gpDomains.carePlan ?? []],
-              ["Immunisations", p.gpDomains.immunisations ?? []],
-              ["Age-appropriate screening", p.gpDomains.screening ?? []],
-              ["Population health & recall", p.gpDomains.populationHealth ?? []],
-              ["Depression screening", p.gpDomains.depressionScreening ?? []],
-              ["Calculators, questionnaires & scores", p.gpDomains.gpAids ?? []],
-            ] as const).map(([t, l]) => (
-              <div key={t}><p className="font-bold text-navy">{t}</p><Ticks items={l} /></div>
-            ))}
-          </div>
-        </Sec>
-      )}
     </>
   );
 }
