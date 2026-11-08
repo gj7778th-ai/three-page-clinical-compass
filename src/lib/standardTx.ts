@@ -1,3 +1,4 @@
+import { MORE_DRUGS } from "./allDrugs";
 /** Standard GP treatment library (adult, Australian TG/AMH-style first-line). Static — no AI credits. Always check current TG/AMH. */
 export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all?: string | undefined };
 type Entry = [RegExp, Tx];
@@ -264,7 +265,7 @@ const ALL: [RegExp, string][] = [
   [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
   [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
 ];
-export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; return undefined; }
+export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
 export function findStandardTx(condition: string): Tx | undefined {
   for (const [re, tx] of T) if (re.test(condition)) return { ...tx, all: findAllDrugs(condition) };
