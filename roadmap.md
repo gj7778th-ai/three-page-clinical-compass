@@ -6,6 +6,8 @@
 - [ ] Diagnostic numbers (Sn/Sp/LR) on exam signs and imaging — backfill running on presentation sheets and condition pages; still to do: signs atlas and radiology guide
 
 ## Open
+- [x] Reorder sheets into logical consultation sequence (triage → history → exam/tests → ddx/treatment → drugs → prevention/close)
+- [ ] Build skipped presentations chapter by chapter, from Cardiovascular (needs AI credits)
 - [ ] System posters for remaining 12 systems (neuro, peripheral nerve, MSK, endocrine, eyes, ENT, skin, urogenital, women's, paediatric, older person, mental state) + new sign pictures (needs image credits OK)
 - [ ] Poster link + sign strip on presentation sheets
 - [ ] Fit CARPA / WBM / Medicines Book / RCH / FPnotebook material into sheets
