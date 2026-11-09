@@ -13,15 +13,15 @@ function audit(kind:"presentation"|"condition",catalogue:Catalogue[],folder:stri
  const findings:Finding[]=[];
  for(const row of catalogue){
   const file=path.join(folder,String(row.n).padStart(4,"0")+".json");
-  const full=path.join(root,file);
-  if(!fs.existsSync(full)){findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"missing",missing:["file"],path:file});continue}
+  const full=path.join(root,file);\n  const alternate=kind==="presentation"?path.join(root,"src/data/cardio",String(row.n).padStart(3,"0")+".json"):null;
+  if(!fs.existsSync(full)&&!(alternate&&fs.existsSync(alternate))){findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"missing",missing:["file"],path:file});continue}
   let doc:any;
-  try{doc=read(file)}catch{findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"incomplete",missing:["invalid JSON"],path:file});continue}
+  try{doc=JSON.parse(fs.readFileSync(fs.existsSync(full)?full:alternate!,"utf8"))}catch{findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"incomplete",missing:["invalid JSON"],path:file});continue}
   const absent:string[]=[];
   const has=(v:unknown)=>Array.isArray(v)?v.length>0:typeof v==="string"?v.trim().length>0:!!v;
   if(kind==="presentation"){
-   for(const key of ["triage","history","examination","investigations","differentials","pathway","safetyNetting","references"]){if(!has(doc[key]))absent.push(key)}
-   if(!has(doc.conditions)&&!has(doc.management))absent.push("condition-specific management");
+   for(const key of ["triage","history","examination","investigations","differentials","pathway","safetyNet","references"]){if(!has(doc[key]))absent.push(key)}
+   if(!has(doc.conditionMgmt))absent.push("condition-specific management");
   }else{
    for(const key of ["summary","keyFeatures","redFlags","diagnosis","firstLine","refer"]){if(!has(doc.short?.[key]))absent.push("short."+key)}
    for(const key of ["definition","pathophysiology","history","examination","investigations","differentials","management","drugs","referral","followUp"]){if(!has(doc.long?.[key]))absent.push("long."+key)}
