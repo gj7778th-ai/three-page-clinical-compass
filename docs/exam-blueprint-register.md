@@ -25,3 +25,19 @@ Do not generate or advertise college-standard examinations until the relevant cu
 5. Verify AMC MCQ clinician-task matrix, and AMC clinical station rubrics, against current specifications.
 6. Verify GMC MLA content map version and PLAB domain reporting; use UK guidance for UK exams and Australian/NZ guidance for those jurisdictions.
 7. Build a versioned machine-readable blueprint and validators. Every generated item must link to a complete clinical source, checked answer, rationale, curriculum tags, difficulty, patient group and reviewed references.
+
+
+## Verified updates (9 November 2026)
+- **RCGP AKT**: RCGP confirms that from October 2025 the paper is 160 single-best-answer questions in 2h 40m, distributed 80% clinical, 10% evidence-based practice, 10% primary care organisation and management. Source: https://www.rcgp.org.uk/mrcgp-exams/applied-knowledge-test/akt-introduction
+- **RACGP KFP**: RACGP states that since 2025.2 the KFP consists of **70 independent scenarios**, each with a multiple-selection question answered on a paper bubble sheet. The questions assess clinical reasoning and key decisions, not handwritten short answers. Source: https://www1.racgp.org.au/CMSPages/Newsletters/GetEmailBrowserContent.ashx?hash=1404da5f648ceaab6ef076f4c050a808a9d19b5cb8207ff7735a299270ffc38f&issueGuid=29049036-bce9-402c-9459-bb8f2888ef4d
+- **RACGP AKT 2026.1 public report**: Examples demonstrate multi-step clinical reasoning and ethics/professionalism, so avoid pure recall and generic stem formats. Source: https://www.racgp.org.au/FSDEDEV/media/documents/Education/Registrars/Fellowship%20Pathways/Exams/AKT-2026-1-Public-Exam-Report.pdf
+- **ACRRM CGT StAMPS**: ACRRM curriculum describes **eight scenarios, three questions each**, with scoring in rural/remote management (three per scenario), problem definition/structured approach, communication/professionalism and flexibility to changing context. Total 48 ratings, each 0–7, maximum 336; standard setting may change by sitting. Source: https://curriculum.acrrm.org.au/fellowship-assessment/assessment-modalities
+- **ACRRM curriculum**: Eight rural practice domains, including primary care, secondary care, emergencies, population health, culturally safe care, professional/ethical care and geographical/professional isolation. These are **competency domains, not eight equal percentage allocations**. Source: https://www.acrrm.org.au/docs/default-source/default-document-library/handbook-for-fellowship-assessment-2024.pdf
+- **ACRRM latest reports**: Refer to current public assessment reports for tested topics and examiner feedback, without inferring exact percentages from reported examples. Source: https://www.acrrm.org.au/resources/assessment/public-assessment-reports
+
+### Validation gate for exam generator
+- Block generation for an exam type until its official current blueprint is recorded with a source URL and review date.
+- Keep `officialWeights` separate from `suggestedPracticeWeights`; missing official specialty weights must remain `null`.
+- RACGP KFP requires multiple-selection scoring, not a legacy free-text answer box.
+- ACRRM StAMPS needs three sequential questions per scenario and a multidimensional examiner rubric, not a standard OSCE checklist.
+- Maintain source-backed clinical answer keys and clinical review status for every question.
