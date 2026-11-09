@@ -67,3 +67,4 @@
 - Step numbering, colour-coded causes (green/orange/red), drugs+doses green, classes blue
 - [ ] Write missing presentations one by one in catalogue order (writer /tmp/w/write3.py)
 - Conditions: ON HOLD – user request (do not start condition writer)
+- [x] GP Atlas title page with Presentations/Conditions tabs, Preview, Subscribe (subscribe is placeholder, no payments)
