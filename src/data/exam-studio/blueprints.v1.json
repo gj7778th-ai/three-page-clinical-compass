@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "blueprintVersion": "2026-11-10.1",
+  "blueprintVersion": "2026-11-10.2",
   "updatedOn": "2026-11-10",
   "policy": {
     "officialSourcesOnlyForVerified": true,
     "unpublishedSpecialtyPercentages": "null",
     "recommendedPracticeAllocation": "separate, never represented as college weight",
-    "generationGate": "DISABLED until each target exam has verified current blueprint and clinical review of source mappings",
+    "generationGate": "DISABLED: blueprint verification alone does not authorize question generation; clinical source mapping, answer-key validation and safety review required.",
     "clinicalSourceReviewRequired": true,
     "doNotUseUnverifiedMarking": true
   },
@@ -129,40 +129,40 @@
       "patientGroups": [
         "Australian general practice"
       ],
-      "rubric": "Selection count stated per item; scoring details require official validation",
+      "rubric": "70 independent multiple-selection questions; 2–6 correct responses; each item states required selection count. Official scoring algorithm not published here.",
       "sources": [
         {
-          "url": "https://www.racgp.org.au/education/fracgp-exams/sitting-your-exams/venues",
-          "sourceDate": "2026-02-16",
+          "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Education/Registrars/Fellowship%20Pathways/Exams/Examinations-guide.pdf",
+          "sourceDate": "2026",
           "verifiedOn": "2026-11-10",
           "authority": "official"
         }
       ],
-      "status": "pending-official-format-confirmation",
-      "notes": "2025.2 format changed from free text to 70 independent multiple-selection scenarios; question count and duration supported by secondary reports, pending direct RACGP source."
+      "status": "verified-core",
+      "notes": "2025.2 onward: multiple selection replaces handwritten responses; 3.5h plus universal 30min allowance (4h total)."
     },
     {
       "id": "racgp-cce",
       "college": "RACGP",
       "exam": "FRACGP CCE",
       "format": "clinical encounters and case discussions",
-      "items": null,
+      "items": 9,
       "durationMinutes": null,
       "domains": [],
       "specialtyPercentages": null,
       "patientGroups": [
         "Australian general practice"
       ],
-      "rubric": "Official detailed competency rubric not yet extracted",
+      "rubric": "Four examiner case discussions and five clinical encounters; detailed case-level scoring rubric still requires verification.",
       "sources": [
         {
-          "url": "https://www.racgp.org.au/education/fracgp-exams/sitting-your-exams/venues",
-          "sourceDate": "2026-02-16",
+          "url": "https://www.racgp.org.au/getattachment/94321dbe-1a84-4a49-b941-56ccc631e5b9/Fellowship-examinations-handbook.aspx",
+          "sourceDate": "2026",
           "verifiedOn": "2026-11-10",
           "authority": "official"
         }
       ],
-      "status": "partial",
+      "status": "verified-core",
       "notes": "Official source verifies online Zoom delivery; counts and station timing await direct official confirmation."
     },
     {
@@ -353,12 +353,30 @@
           "percent": null
         }
       ],
-      "specialtyPercentages": null,
+      "specialtyPercentages": {
+        "Adult health—medicine": 30,
+        "Adult health—surgery": 20,
+        "Women's health": 12.5,
+        "Child health": 12.5,
+        "Mental health": 12.5,
+        "Population health": 12.5
+      },
       "patientGroups": [
-        "Australian clinical practice"
+        "Adult health—medicine (30%)",
+        "Adult health—surgery (20%)",
+        "Women's health (12.5%)",
+        "Child health (12.5%)",
+        "Mental health (12.5%)",
+        "Population health (12.5%)"
       ],
       "rubric": "CAT; 2026 pass standard revised, format unchanged; official blueprint specialty percentages not extracted",
       "sources": [
+        {
+          "url": "https://www.amc.org.au/wp-content/uploads/2025/09/2025-09-09-MCQ-Specifications-V8.pdf",
+          "sourceDate": "2025-09-09",
+          "verifiedOn": "2026-11-10",
+          "authority": "official"
+        },
         {
           "url": "https://www.amc.org.au/pathways/standard-pathway/amc-assessments/mcq-examination/",
           "sourceDate": "date not shown",
@@ -373,7 +391,7 @@
         }
       ],
       "status": "verified-core",
-      "notes": "AMC 2025 blueprint should be read from official Examination Specifications before percentages are populated; no inferred weights."
+      "notes": "Official AMC CAT MCQ V8 September 2025 patient-group blueprint. These are patient-group percentages, not specialty allocations within medicine/surgery. Clinician-task weights unspecified."
     },
     {
       "id": "amc-clinical",
