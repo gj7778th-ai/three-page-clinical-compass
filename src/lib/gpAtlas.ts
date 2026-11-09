@@ -3,7 +3,7 @@ import data from "@/data/refs/gpatlas.json";
 type Row = [string, string, string, string, string];
 type Over = [string, string, string];
 type Spec = { name: string; re: string; branches: string[]; tests: string[]; mgmt: string };
-const D = data as unknown as { domains: Row[]; catOverrides: Record<string, Over[]>; map: Record<string, [string, string, number]>; admin: Record<string, string[]>; specific: Spec[] };
+const D = data as unknown as { domains: Row[]; catOverrides: Record<string, Over[]>; map: Record<string, [string, string, number]>; admin: Record<string, string[]>; specific: Spec[]; keyQs: Record<string, [string, string, string][]> };
 
 export type DomainRow = { domain: string; ask: string; assess: string; act: string; doc: string; focused: boolean };
 
@@ -55,4 +55,22 @@ export function adminWorkbook(title: string, section = ""): { group: string; ste
       ["Documentation", "What must the consultation record show?", a[3] ?? ""],
     ],
   };
+}
+
+const KEYQ_RULES: [RegExp, string][] = [
+  [/suicid|mood|depress|anxi|psych|mental|halluc|mania|stress|panic/i, "Mental health"],
+  [/baby|infant|child|toddler|elderly|frail|confus|delirium|fall/i, "Paediatric / geriatric"],
+  [/chest|palpit|heart|faint|syncope|bp|blood pressure|ankle swell/i, "Cardiovascular / emergency"],
+  [/breath|cough|wheez|sputum|asthma|lung/i, "Respiratory"],
+  [/abdo|vomit|nause|stool|bowel|diarr|constip|swallow|jaundice|stomach|rectal|liver/i, "Gastrointestinal"],
+  [/head|dizz|vertigo|vision|eye|ear|hear|numb|weak|seiz|tremor|speech|memory|smell|taste/i, "Neurology / senses"],
+  [/back|neck|joint|knee|hip|shoulder|muscle|bone|ankle|wrist|foot|hand|limb|sprain/i, "Musculoskeletal"],
+  [/rash|skin|itch|mole|lump|spot|blister|hair|nail|wound|ulcer/i, "Dermatology"],
+  [/urin|pee|bladder|kidney|testic|penis|vagin|period|pregnan|pelvic|sti|discharge|breast|erect/i, "Genitourinary / reproductive"],
+];
+/** Key system-level discriminating questions: question, possible positive answer, importance. */
+export function keyQuestions(title: string, category = ""): [string, string, string][] {
+  const s = `${title} ${category}`;
+  const g = KEYQ_RULES.find(([r]) => r.test(s))?.[1];
+  return g ? D.keyQs[g] ?? [] : [];
 }
