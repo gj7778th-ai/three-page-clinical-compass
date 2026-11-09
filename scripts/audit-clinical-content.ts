@@ -13,7 +13,8 @@ function audit(kind:"presentation"|"condition",catalogue:Catalogue[],folder:stri
  const findings:Finding[]=[];
  for(const row of catalogue){
   const file=path.join(folder,String(row.n).padStart(4,"0")+".json");
-  const full=path.join(root,file);\n  const alternate=kind==="presentation"?path.join(root,"src/data/cardio",String(row.n).padStart(3,"0")+".json"):null;
+  const full=path.join(root,file);
+  const alternate=kind==="presentation"?path.join(root,"src/data/cardio",String(row.n).padStart(3,"0")+".json"):null;
   if(!fs.existsSync(full)&&!(alternate&&fs.existsSync(alternate))){findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"missing",missing:["file"],path:file});continue}
   let doc:any;
   try{doc=JSON.parse(fs.readFileSync(fs.existsSync(full)?full:alternate!,"utf8"))}catch{findings.push({id:row.n,title:row.t,specialty:row.s||row.sys||"",status:"incomplete",missing:["invalid JSON"],path:file});continue}
