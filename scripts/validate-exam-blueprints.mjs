@@ -1,0 +1,19 @@
+/** Zero-dependency exam blueprint integrity audit. Run: node scripts/validate-exam-blueprints.mjs */
+import { readFileSync } from 'node:fs';
+const data=JSON.parse(readFileSync(new URL('../src/data/exam-studio/blueprints.v1.json',import.meta.url),'utf8'));
+const errors=[];
+const ids=new Set();
+if(!/^\\d{4}-\\d{2}-\\d{2}\\.\\d+$/.test(data.blueprintVersion)) errors.push('Invalid blueprint version');
+if(!String(data.policy.generationGate).startsWith('DISABLED')) errors.push('Unsafe generation gate');
+for(const e of data.exams){
+ if(ids.has(e.id)) errors.push('Duplicate exam id: '+e.id);ids.add(e.id);
+ if(!e.sources?.length || e.sources.some(s=>!/^https:\\/\\//.test(s.url)||!s.verifiedOn||s.authority!=='official'))errors.push(e.id+': source metadata missing');
+ if(e.specialtyPercentages!==null){
+  const vals=Object.values(e.specialtyPercentages);
+  if(!vals.length||vals.some(x=>typeof x!=='number'||x<0)||Math.abs(vals.reduce((a,b)=>a+b,0)-100)>0.01)errors.push(e.id+': invalid weights');
+ }
+ for(const d of e.domains||[])if(d.percent!==null&&(typeof d.percent!=='number'||d.percent<0||d.percent>100))errors.push(e.id+': invalid domain percentage');
+ if(e.items!==null&&(!Number.isInteger(e.items)||e.items<1))errors.push(e.id+': invalid item count');
+ if(e.status?.startsWith('verified')&&!e.sources?.some(s=>s.authority==='official'))errors.push(e.id+': verified without official source');
+}
+if(errors.length){console.error(errors.join('\\n'));process.exitCode=1;}else console.log('PASS: '+data.exams.length+' exam configurations; version '+data.blueprintVersion+'; generation disabled');
