@@ -30,7 +30,7 @@ function GpDomains() {
   const pg = Math.min(page, pages - 1);
   return (
     <main className="mx-auto max-w-6xl p-4 text-sm">
-      <Link to="/" className="text-primary underline print:hidden">← Contents</Link>
+      <Link to="/book" className="text-primary underline print:hidden">← Contents</Link>
       <h1 className="font-display text-2xl font-bold">GP Domains – 1,800 presentations</h1>
       <p className="mb-2 text-muted-foreground">18 GP responsibilities per presentation. ★ = focused for that presentation; other rows: consider if relevant. Emergency care comes before screening or paperwork. Rule-assisted first edition – apply clinical judgement.</p>
       <div className="mb-3 flex flex-wrap gap-2 print:hidden">

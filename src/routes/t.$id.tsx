@@ -26,7 +26,7 @@ function TopicPage() {
   const { id } = Route.useParams();
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <Link to="/book" className="text-sm underline">← Back to book</Link>
       <p className="mt-2 text-sm text-muted-foreground">{d.part} · {d.chapter} · {id}</p>
       <h1 className="font-display text-3xl font-bold text-primary">{d.title}</h1>
       <article className="ref-doc mt-4" dangerouslySetInnerHTML={{ __html: d.html }} />
