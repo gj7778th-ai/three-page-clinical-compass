@@ -65,3 +65,4 @@
 - [ ] Detailed history like the CVS poster (question groups + inferences); pack sections tightly to cut pages per sheet
 - [ ] Complete drug option lists per condition (e.g. iron deficiency: ferrous sulphate, Maltofer, IV ferric carboxymaltose)
 - Step numbering, colour-coded causes (green/orange/red), drugs+doses green, classes blue
+- [ ] Write missing presentations one by one in catalogue order (writer /tmp/w/write3.py)
