@@ -80,6 +80,10 @@ function Index() {
             <span className="font-semibold">Focused Psychological Strategies</span>
             <span className="mt-1 block text-sm text-muted-foreground">Stress · Anxiety · Depression · Bipolar · Self-harm · Crisis · Grief</span>
           </Link>
+          <Link to="/ref/$slug" params={{ slug: "bariatrics" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
+            <span className="font-semibold">Weight management and therapeutic diets</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Weight assessment · Mediterranean/DASH · Diabetes/CKD/IBS diets · Seven-day meal plan · Medicines · Bariatric aftercare</span>
+          </Link>
           <Link to="/p/$num" params={{ num: "1827" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
             <span className="font-semibold">P1827 — Toddler speech delay</span>
             <span className="mt-1 block text-sm text-muted-foreground">Structured consultation sheet, formal audiology and early speech pathology</span>
