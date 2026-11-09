@@ -42,7 +42,7 @@ function Symptoms() {
   const open = (n: number) => nav({ to: "/p/$num", params: { num: String(n) } });
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <Link to="/book" className="text-sm underline">← Back to book</Link>
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">Symptoms Panel</h1>
       <p className="mb-4 text-muted-foreground">{SYMPTOMS.length} symptoms. Type and press Enter to open the best-matching presentation.</p>
       <form onSubmit={(e) => { e.preventDefault(); const n = hits[0]?.n; if (n != null) open(n); }}>

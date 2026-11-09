@@ -69,7 +69,7 @@ function Page() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <nav className="no-print mb-4 flex gap-4">
-        <Link to="/" className="underline">← Back to book</Link>
+        <Link to="/book" className="underline">← Back to book</Link>
         <button onClick={() => window.print()} className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Print / Save PDF</button>
       </nav>
 

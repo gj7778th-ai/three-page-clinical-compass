@@ -33,7 +33,7 @@ function Panels() {
   }, [q]);
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <Link to="/book" className="text-sm underline">← Back to book</Link>
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">Diagnostic Panels by Presentation</h1>
       <p className="mb-2 text-muted-foreground">386 assessment and investigation pathways for general practice and telehealth.</p>
       <p className="mb-4 rounded-md border border-destructive p-2 text-sm">A panel is a prioritised pathway, not a standing order. Most uncomplicated problems need no routine bloods. Red flags need urgent face-to-face or emergency assessment.</p>

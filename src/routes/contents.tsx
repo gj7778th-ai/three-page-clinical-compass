@@ -30,7 +30,7 @@ function Contents() {
   }, [q]);
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/" className="text-sm underline">← Back to book</Link>
+      <Link to="/book" className="text-sm underline">← Back to book</Link>
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">Presentations Index by Body System</h1>
       <p className="mb-2 text-muted-foreground">300 core presentations in 30 groups. Open a symptom to jump to its sheets.</p>
       <p className="mb-4 rounded-md border p-2 text-sm">For each symptom, think through these angles: {VARIANTS.join(" · ")}.</p>
