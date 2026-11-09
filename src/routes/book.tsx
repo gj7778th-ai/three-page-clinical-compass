@@ -64,6 +64,29 @@ function Index() {
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
       </div>
 
+      <section aria-labelledby="featured-clinical-chapters" className="mb-8 rounded-xl border border-primary/30 bg-card p-5">
+        <h2 id="featured-clinical-chapters" className="font-display text-xl font-bold text-primary">Featured clinical consultation chapters</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Detailed assessment pathways with discriminating questions, examination, investigation, management and safety-netting. Educational drafts pending clinical review.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link to="/ref/$slug" params={{ slug: "high-risk-presentations" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
+            <span className="font-semibold">Four high-risk presentations</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Post-knee-replacement dyspnoea · Weight loss and bloating · New diabetes · Drenching night sweats</span>
+          </Link>
+          <Link to="/ref/$slug" params={{ slug: "development-attention" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
+            <span className="font-semibold">Child development and attention</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Inattention · Study focus · Speech delay · Social communication differences</span>
+          </Link>
+          <Link to="/ref/$slug" params={{ slug: "fps" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
+            <span className="font-semibold">Focused Psychological Strategies</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Stress · Anxiety · Depression · Bipolar · Self-harm · Crisis · Grief</span>
+          </Link>
+          <Link to="/p/$num" params={{ num: "1827" }} className="rounded-lg border p-4 hover:border-primary hover:bg-secondary">
+            <span className="font-semibold">P1827 — Toddler speech delay</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Structured consultation sheet, formal audiology and early speech pathology</span>
+          </Link>
+        </div>
+      </section>
+
       <h2 id="presentations" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
       {presentationChapters.map((c, ci) => {
         const items = c.items.filter((p) => has(p.t, qp));
