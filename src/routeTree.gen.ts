@@ -10,11 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookRouteImport } from './routes/book'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
+import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as SignsRouteImport } from './routes/signs'
+import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as PNumRouteImport } from './routes/p.$num'
@@ -25,6 +28,11 @@ import { Route as TIdRouteImport } from './routes/t.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContentsRoute = ContentsRouteImport.update({
@@ -47,9 +55,19 @@ const PanelsRoute = PanelsRouteImport.update({
   path: '/panels',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewRoute = PreviewRouteImport.update({
+  id: '/preview',
+  path: '/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignsRoute = SignsRouteImport.update({
   id: '/signs',
   path: '/signs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscribeRoute = SubscribeRouteImport.update({
+  id: '/subscribe',
+  path: '/subscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SymptomsRoute = SymptomsRouteImport.update({
@@ -85,11 +103,14 @@ const TIdRoute = TIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
+  '/preview': typeof PreviewRoute
   '/signs': typeof SignsRoute
+  '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
@@ -99,11 +120,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
+  '/preview': typeof PreviewRoute
   '/signs': typeof SignsRoute
+  '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
@@ -114,11 +138,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
+  '/preview': typeof PreviewRoute
   '/signs': typeof SignsRoute
+  '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/p/$num': typeof PNumRoute
@@ -130,11 +157,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/book'
     | '/contents'
     | '/gp-domains'
     | '/library'
     | '/panels'
+    | '/preview'
     | '/signs'
+    | '/subscribe'
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
@@ -144,11 +174,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/book'
     | '/contents'
     | '/gp-domains'
     | '/library'
     | '/panels'
+    | '/preview'
     | '/signs'
+    | '/subscribe'
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
@@ -158,11 +191,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/book'
     | '/contents'
     | '/gp-domains'
     | '/library'
     | '/panels'
+    | '/preview'
     | '/signs'
+    | '/subscribe'
     | '/symptoms'
     | '/c/$num'
     | '/p/$num'
@@ -173,11 +209,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookRoute: typeof BookRoute
   ContentsRoute: typeof ContentsRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
+  PreviewRoute: typeof PreviewRoute
   SignsRoute: typeof SignsRoute
+  SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
   CNumRoute: typeof CNumRoute
   PNumRoute: typeof PNumRoute
@@ -193,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contents': {
@@ -223,11 +269,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preview': {
+      id: '/preview'
+      path: '/preview'
+      fullPath: '/preview'
+      preLoaderRoute: typeof PreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signs': {
       id: '/signs'
       path: '/signs'
       fullPath: '/signs'
       preLoaderRoute: typeof SignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscribe': {
+      id: '/subscribe'
+      path: '/subscribe'
+      fullPath: '/subscribe'
+      preLoaderRoute: typeof SubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/symptoms': {
@@ -277,11 +337,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookRoute: BookRoute,
   ContentsRoute: ContentsRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,
+  PreviewRoute: PreviewRoute,
   SignsRoute: SignsRoute,
+  SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
   CNumRoute: CNumRoute,
   PNumRoute: PNumRoute,

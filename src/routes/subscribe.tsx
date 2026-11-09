@@ -28,7 +28,7 @@ function Subscribe() {
       </ul>
       <div className="mt-6 rounded-lg border bg-card p-5">
         <div className="font-semibold">Subscriptions are coming soon.</div>
-        {done ? <p className="mt-2 text-primary">Thank you – we'll let you know when subscriptions open.</p> :
+        {done ? <p className="mt-2 text-primary">Thank you – subscriptions are not open yet. Please check back soon.</p> :
         <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
           <input type="email" required placeholder="Your email" className="flex-1 rounded-md border px-3 py-2" />
           <button className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground">Subscribe</button>
