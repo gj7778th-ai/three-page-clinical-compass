@@ -2,7 +2,7 @@ import { evidenceFor } from "@/lib/evidence";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
-function FitSheet({ children }: { children: ReactNode }) {
+export function FitSheet({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -39,7 +39,7 @@ import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardT
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
-function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
+export function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
   return (
     <section className={`sec ${color} ${className}`}>
       <h3 className="sec-h">{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}</h3>
@@ -60,7 +60,7 @@ function GreenDrugs({ text, names = [] }: { text?: string; names?: string[] }) {
   return <>{out}</>;
 }
 
-const Ticks = ({ items, cross, check }: { items: string[]; cross?: boolean; check?: boolean }) => (
+export const Ticks = ({ items, cross, check }: { items: string[]; cross?: boolean; check?: boolean }) => (
   <ul className={cross ? "crosses" : check ? "ticks checklist" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
 );
 
@@ -86,7 +86,7 @@ function ddxRows(p: Presentation) {
   });
 }
 
-function Header({ p, page, sub }: { p: Presentation; page: number | string; sub: string }) {
+export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: number | string; sub: string; total?: number }) {
   return (
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
@@ -96,7 +96,7 @@ function Header({ p, page, sub }: { p: Presentation; page: number | string; sub:
         {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
       </div>
       <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of 5</div>
+        <div className="text-[12pt] font-bold">Page {page} of {total}</div>
         <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
       </div>
     </header>

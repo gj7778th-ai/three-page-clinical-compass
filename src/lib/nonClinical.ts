@@ -14,6 +14,7 @@ const TITLE = /\b(form|forms|certificate|cert|report|letter|paperwork|insurance|
  * discriminating-question boxes.
  */
 export function isNonClinical(n: number, title: string): boolean {
+  if (STAY_CLINICAL.test(title)) return false;
   if (CLINICAL.test(title) && !/report|certificate|claim|form|evidence/i.test(title)) return false;
   return CHAPTER.test(chapterOf.get(n) ?? "") || TITLE.test(title);
 }
@@ -25,4 +26,23 @@ const ECG_CHAPTER = /cardio|cvs|heart|circulat/i;
 export function needsEcg(n: number, title: string): boolean {
   if (isNonClinical(n, title)) return false;
   return ECG_CHAPTER.test(chapterOf.get(n) ?? "") || ECG_TITLE.test(title);
+}
+
+/** Counselling and reproductive topics stay on the clinical format even when worded like a request. */
+const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use/i;
+
+export type AdminKind = "certificate" | "forms" | "complaint" | "ethical" | "planning" | "work";
+const KINDS: [AdminKind, RegExp][] = [
+  ["planning", /advance care|advance directive|care directive|\bdnr\b|resuscitat|power of attorney|guardianship|future healthcare/i],
+  ["complaint", /complain|abusive|threaten|aggressi|demands?\b|insists|requests? a medication|controlled drug|unnecessary test|unlikely to benefit/i],
+  ["ethical", /ethic|dilemma|backdate|exaggerat|confidential|consent|capacity|unable to understand|refuses|withhold|not to disclose|colleague|impaired|pharmaceutical|gift|alter a clinical record|error in|court|coroner|subpoena|medicare investigation|professional review|malinger|religious|cultural beliefs|professional judgement|family member outside|requests? a medical certificate/i],
+  ["work", /employer|employment|pre-employment|workplace|fit(ness)? for work|work capacity/i],
+  ["forms", /centrelink|ndis|disability|insurance|insurer|immigration|compensation|report|form|claim|\bdsp\b|evidence|daily living/i],
+  ["certificate", /certificate|\bcert\b|clearance|letter|return to work/i],
+];
+
+/** Which administrative sheet format a presentation uses, or null for the clinical format. */
+export function adminKind(n: number, title: string): AdminKind | null {
+  if (!isNonClinical(n, title)) return null;
+  return KINDS.find(([, re]) => re.test(title))?.[0] ?? "ethical";
 }
