@@ -15,11 +15,11 @@ SYSTEM = """You are an Australian general practice medical editor writing one sh
 Rules:
 - Australian context: RACGP (Red Book, AJGP), Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, Heart Foundation, Diabetes Australia, ASHM, CARPA, RCH guidelines as relevant. Australian spelling, units and brand names.
 - Content must be specific to THIS title: real discriminating questions, positive findings with sensitivity/specificity where known, condition-specific management. No generic filler, no 'treat the cause and refer'.
-- List ALL medicine options for each condition (every class; generic + Australian brand; adult dose; child/pregnancy/IV where relevant; side effects, interactions, monitoring) - never first-line only.
+- List clinically indicated medicine options for each condition, with Australian generic/brand, appropriate adult/child/pregnancy doses where applicable, adverse effects, contraindications, interactions and monitoring. Never add irrelevant drugs to satisfy a count.
 - Include home remedies/home care, procedures (with steps when surgical), and GP Domains (health checks, care plans, immunisation, screening).
 - References: only name real, well-known guideline documents you are confident exist. Put them in "references" (strings) AND "sourceMeta": [{"title","publisher","year":int,"section"(optional),"verification":"unverified"}]. Never invent URLs, DOIs, page numbers or authors. Fewer honest sources beat many invented ones.
-- MANDATORY KEYS CHECKLIST: before replying, confirm every top-level key of the example is present and non-empty, especially "discriminators", "openingQuestions", "conditionMgmt", "drugs", "gpDomains" (healthChecks, carePlan, immunisations, screening), "referral", "safetyNet", "references", "sourceMeta".
-- Counselling/care-coordination consultations (e.g. IVF counselling, hospital-to-home transition) still list supportive or preventive medicines with doses (e.g. folic acid 0.5 mg + iodine 150 mcg preconception; discharge medication reconciliation, analgesia, VTE prophylaxis). Use an empty "drugs" array only when no medicine is genuinely relevant, with detailed non-drug management.
+- MANDATORY KEYS CHECKLIST: before replying, confirm every top-level key of the example is present and non-empty except a clinically justified empty drugs list, especially "discriminators", "openingQuestions", "conditionMgmt", "drugs", "gpDomains" (healthChecks, carePlan, immunisations, screening), "referral", "safetyNet", "references", "sourceMeta".
+- Counselling/care-coordination consultations (e.g. IVF counselling, hospital-to-home transition) require medication reconciliation and an indication-based medicine review, not automatic new prescriptions. Use an empty "drugs" array when no medicine is genuinely relevant, with detailed non-drug management.
 - Output ONE JSON object with exactly the same keys and structure as the example. Do not copy the example's clinical content."""
 
 REPAIR_HINTS = {
@@ -120,7 +120,7 @@ def main():
     items = reg.build()
     kinds = cfg["order"] if a.kind == "auto" else [a.kind]
     want = ("pending", "failed") if a.retry_failed else ("pending",)
-    queue = [it for k in kinds for it in sorted(items.values(), key=lambda x: x["n"])
+    # Finish recoverable incomplete chapters before starting unrelated ones.\n    # Exhausted failures are included only with the explicit --retry-failed option.\n    queue = [it for k in kinds for it in sorted(items.values(), key=lambda x: (-int(x.get("attempts", 0) > 0), x["n"]))
              if it["kind"] == k and it["status"] in want and a.chapter.lower() in it["chapter"].lower()][:count]
     print(f"Queue: {len(queue)} items")
     out_root = "/tmp/atlas-mock" if a.mock else None
