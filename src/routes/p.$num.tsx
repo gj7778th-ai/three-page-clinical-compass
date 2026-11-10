@@ -4,6 +4,8 @@ import { presentationChapters } from "@/lib/chapters";
 
 const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
+import { AdminSheets } from "@/components/AdminSheets";
+import { adminKind } from "@/lib/nonClinical";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 
 export const Route = createFileRoute("/p/$num")({
@@ -40,11 +42,11 @@ function Page() {
         <button onClick={() => window.print()} className="rounded bg-sec-red px-3 py-1 font-semibold">Print / Save PDF</button>
       </nav>
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
-        <SheetOne p={p} />
-        <SheetExam p={p} />
-        <SheetTwo p={p} />
-        <SheetThree p={p} />
-        <SheetFour p={p} />
+        {(() => {
+          const kind = adminKind(p.number, p.presentation);
+          if (kind) return <AdminSheets p={p} kind={kind} />;
+          return <><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} /><SheetThree p={p} /><SheetFour p={p} /></>;
+        })()}
       </div>
     </div>
   );
