@@ -28,7 +28,7 @@ describe("adminKind", () => {
     expect(adminKind(0, "A patient asks the GP to backdate a certificate.")).toBe("ethical");
   });
   it("demanding antibiotics is a difficult encounter", () => {
-    expect(adminKind(0, "A patient demands antibiotics despite having an illness that appears viral.")).toBe("complaint");
+    expect(adminKind(1351, "A patient demands antibiotics despite having an illness that appears viral.")).toBe("complaint");
   });
   it("grief after miscarriage stays clinical", () => {
     expect(adminKind(0, "I am experiencing grief after a miscarriage.")).toBeNull();
