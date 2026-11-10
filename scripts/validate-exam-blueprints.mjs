@@ -22,6 +22,8 @@ for(const e of data.exams){
  if(e.status==='blocked-official-detail'&&e.specialtyPercentages!==null)errors.push(e.id+': blocked exam cannot have verified weights');
  if(e.id==='rcgp-akt'&&(e.items!==160||e.durationMinutes!==160||JSON.stringify(e.domains.map(x=>x.percent))!==JSON.stringify([80,10,10])))errors.push('RCGP AKT official blueprint regression');
  if(e.id==='racgp-kfp'&&(e.items!==70||e.format!=='multiple-selection'))errors.push('RACGP KFP format regression');
+ if(e.id==='acrrm-stamps'&&(!e.rubric.includes('48 ratings')||!e.rubric.includes('336')||e.items!==8))errors.push('ACRRM StAMPS scoring regression');
+ if(e.id==='rnzcgp-gpep'&&(e.items!==null||e.durationMinutes!==null))errors.push('RNZCGP unsupported exam counts');
  if(e.id==='amc-mcq'&&(!e.specialtyPercentages||Math.abs(Object.values(e.specialtyPercentages).reduce((a,b)=>a+b,0)-100)>0.01))errors.push('AMC V8 patient-group weights missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('PASS: '+data.exams.length+' exam configurations; version '+data.blueprintVersion+'; generation disabled');
