@@ -31,6 +31,8 @@ def exemplar(kind):
 
 def call_openai(model, kind, item):
     ex = exemplar(kind)
+    if not ex or not isinstance(ex, dict):
+        raise RuntimeError("Source schema exemplar is missing or invalid; generation halted")
     user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n"
             f"Set \"n\": {item['n']} and \"title\" to that text. Add \"sourceMeta\" as specified.\n"
             f"EXAMPLE (structure only):\n{json.dumps(ex, ensure_ascii=False)}")
@@ -91,6 +93,8 @@ def main():
               "Set pipeline_validated=true in scripts/atlas/config.json after reviewing the first draft PR.")
         count = cfg["test_batch_size"]
     count = min(count, cfg.get("hard_max_per_run", 5))
+    if count < 1:
+        print("Batch count must be positive."); return 2
     if not a.mock and not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set (add it under GitHub repo Settings -> Secrets -> Actions)."); return 2
 
@@ -101,6 +105,11 @@ def main():
              if it["kind"] == k and it["status"] in want and a.chapter.lower() in it["chapter"].lower()][:count]
     print(f"Queue: {len(queue)} items")
     out_root = "/tmp/atlas-mock" if a.mock else None
+    # Control spend predictably during the first real-world validation: avoid
+    # concurrent paid API calls that can exceed the soft cap before it triggers.
+    if not a.mock and a.workers != 1:
+        print("Phase 1 safety: forcing one paid request at a time.")
+        a.workers = 1
     run = {"started": now(), "mock": a.mock, "model": cfg["model"], "requested": count,
            "ok": 0, "failed": 0, "input_tokens": 0, "output_tokens": 0, "items": []}
     made = []
@@ -161,6 +170,8 @@ def main():
     with open(os.path.join("/tmp" if a.mock else HERE, "last_run.md"), "w") as f:
         f.write(body)
     print(body[:2000])
+    if run["failed"]:
+        print("Batch contained failed sheets. Review the report before retrying.")
     return 0
 
 if __name__ == "__main__":
