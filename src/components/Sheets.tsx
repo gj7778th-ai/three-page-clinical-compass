@@ -49,8 +49,8 @@ export function Sec({ n, title, color, children, className = "" }: { n?: string;
   );
 }
 
-export const Ticks = ({ items, cross, check }: { items: string[]; cross?: boolean; check?: boolean }) => (
-  <ul className={cross ? "crosses" : check ? "ticks checklist" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
+export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?: boolean; check?: boolean; drugs?: boolean }) => (
+  <ul className={cross ? "crosses" : check ? "ticks checklist" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{drugs ? <GreenDrugs text={t} /> : t}</span></li>)}</ul>
 );
 
 const words = (t: string) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
@@ -268,7 +268,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
         const sa = specialActionsFor([p.title, ...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? [])].join(" ")).slice(0, 4);
         const cols = [
           p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td><GreenDrugs text={x.indication} /></td></tr>)}</tbody></table>] : null,
-          p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} />] : null,
+          p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} drugs />] : null,
           p.homeCare?.length ? ["Home Care & Monitoring", <Ticks items={p.homeCare} />] : null,
           sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
         ].filter(Boolean) as [string, ReactNode][];
@@ -301,7 +301,7 @@ export function SheetThree({ p }: { p: Presentation }) {
       <div className="grid grid-cols-2 gap-[2mm]">
         <Sec title="⚠ High-Risk Interactions" color="red"><Ticks items={p.interactionAlerts} cross /></Sec>
         <Sec title="Special Populations" color="teal">
-          {p.specialPopulations?.map((s, i) => <p key={i} className="mb-[0.5mm]"><b className="text-navy">{s.group}:</b> {s.advice}</p>)}
+          {p.specialPopulations?.map((s, i) => <p key={i} className="mb-[0.5mm]"><b className="text-navy">{s.group}:</b> <GreenDrugs text={s.advice} /></p>)}
         </Sec>
       </div>
       <p className="text-center text-[6pt] text-muted-foreground">Clinical reference only – verify doses against current Therapeutic Guidelines, AMH and product information before prescribing.</p>
