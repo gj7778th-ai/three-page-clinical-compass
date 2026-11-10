@@ -10,24 +10,22 @@ type Fmt = { label: string; pages: { sub: string; steps: [string, Color, string[
 /** Administrative / ethical / paperwork presentations: their own step format instead of the clinical sheets. */
 export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
   const f = (formats as unknown as Record<AdminKind, Fmt>)[kind];
-  const total = f.pages.length + 1;
+  const total = 2;
   let n = 0;
   return (
     <>
-      {f.pages.map((pg, i) => (
-        <FitSheet key={i}>
-          <Header p={p} page={i + 1} total={total} sub={`${f.label}: ${pg.sub}`} />
-          {i === 0 && p.objectives?.length ? <Sec title="Key Objectives" color="blue"><Ticks items={p.objectives} /></Sec> : null}
-          <div className="grid flex-1 grid-cols-2 gap-[1.5mm]">
-            {pg.steps.map(([title, color, items]) => (
-              <Sec key={title} n={String(++n)} title={title} color={color}><Ticks items={items} /></Sec>
-            ))}
-          </div>
-        </FitSheet>
-      ))}
       <FitSheet>
-        <Header p={p} page={total} total={total} sub="Specific points for this request → patient advice → follow-up → references" />
-        <div className="grid grid-cols-2 gap-[1.5mm]">
+        <Header p={p} page={1} total={total} sub={`${f.label}: ${f.pages.map((pg) => pg.sub).join(" → ")}`} />
+        {p.objectives?.length ? <Sec title="Key Objectives" color="blue"><Ticks items={p.objectives} /></Sec> : null}
+        <div className="columns-3 gap-[1.5mm] [&>section]:mb-[1.5mm] [&>section]:break-inside-avoid">
+          {f.pages.flatMap((pg) => pg.steps).map(([title, color, items]) => (
+            <Sec key={title} n={String(++n)} title={title} color={color}><Ticks items={items} /></Sec>
+          ))}
+        </div>
+      </FitSheet>
+      <FitSheet>
+        <Header p={p} page={2} total={total} sub="Specific points for this request → patient advice → follow-up → references" />
+        <div className="columns-2 gap-[1.5mm] [&>section]:mb-[1.5mm] [&>section]:break-inside-avoid">
           {p.pathway?.length ? <Sec title="Specific steps for this request" color="green"><Ticks items={p.pathway} /></Sec> : null}
           {p.patientEducation?.length ? <Sec title="What to tell the patient" color="teal"><Ticks items={p.patientEducation} /></Sec> : null}
           {p.followUp?.length ? <Sec title="Follow-up" color="orange"><Ticks items={p.followUp} /></Sec> : null}
