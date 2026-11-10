@@ -26,6 +26,8 @@ stop = threading.Event()
 def exemplar(kind):
     p = sheet_path(kind, 6 if kind == "presentations" else 1)
     d = load(p)
+    if not isinstance(d, dict):
+        raise RuntimeError(f"Source schema exemplar missing or invalid: {p}")
     d.pop("variantDdx", None)
     return d
 
@@ -87,7 +89,7 @@ def main():
         h = datetime.datetime.now(ZoneInfo(cfg["schedule_timezone"])).hour
         if h != cfg["schedule_local_hour"] and not os.environ.get("ATLAS_FORCE"):
             print(f"Not {cfg['schedule_local_hour']}:00 in Melbourne (hour={h}); skipping."); return 0
-    count = a.count or (cfg["daily_batch_size"] if a.scheduled else cfg["test_batch_size"])
+    count = a.count if a.count is not None else (cfg["daily_batch_size"] if a.scheduled else cfg["test_batch_size"])
     if not cfg["pipeline_validated"] and count > cfg["test_batch_size"]:
         print(f"Pipeline not yet validated -> limiting to {cfg['test_batch_size']} test items. "
               "Set pipeline_validated=true in scripts/atlas/config.json after reviewing the first draft PR.")
@@ -171,7 +173,11 @@ def main():
         f.write(body)
     print(body[:2000])
     if run["failed"]:
-        print("Batch contained failed sheets. Review the report before retrying.")
+        print("ERROR: Batch contained failed sheets. Review the report before retrying.")
+        return 1
+    if not a.mock and run["ok"] != len(queue):
+        print(f"ERROR: Incomplete real batch: {run['ok']} of {len(queue)} sheets generated.")
+        return 1
     return 0
 
 if __name__ == "__main__":
