@@ -40,6 +40,14 @@ class T(unittest.TestCase):
         d = mock_sheet("presentations", 9, "Doctor, I want help with IVF counselling")
         d["sourceMeta"] = "a fake source"
         self.assertTrue(any("sourceMeta must be an array" in e for e in validate("presentations", 9, d["title"], d)))
+    def test_malformed_history_type_rejected(self):
+        d = mock_sheet("presentations", 5, "Doctor, I have chest pain")
+        d["history"] = " ".join(d["history"])
+        self.assertTrue(any("history must be" in e for e in validate("presentations", 5, d["title"], d)))
+    def test_malformed_drug_dose_type_rejected(self):
+        d = mock_sheet("presentations", 5, "Doctor, I have chest pain")
+        d["drugs"][0]["dose"] = {"value": 5, "unit": "mg"}
+        self.assertTrue(any("plain text" in e for e in validate("presentations", 5, d["title"], d)))
     def test_duplicate_detected(self):
         a = mock_sheet("conditions", 1, "Atrial fibrillation")
         self.assertGreater(similarity(a, a), 0.99)
