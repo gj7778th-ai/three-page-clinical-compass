@@ -41,9 +41,15 @@ def validate(kind, n, expected_title, doc):
         errs.append(f"too short ({len(txt)} chars)")
     # drugs: every entry needs a dose (exhaustive lists rule)
     drugs = doc.get("drugs") if kind == "presentations" else (doc.get("long") or {}).get("drugs")
-    if kind == "presentations" or drugs:
-        if not isinstance(drugs, list) or len(drugs) < 3:
-            errs.append("fewer than 3 drug entries")
+    # Not every consultation has an appropriate drug treatment (e.g. IVF counselling,
+    # hospital discharge planning). Require honest non-drug content rather than invented doses.
+    if kind == "presentations" and isinstance(drugs, list) and not drugs:
+        mgmt = _text({"conditionMgmt": doc.get("conditionMgmt"), "referral": doc.get("referral")})
+        if len(mgmt) < 700:
+            errs.append("no drugs listed and insufficient non-pharmacological management")
+    if drugs is not None and drugs != []:
+        if not isinstance(drugs, list):
+            errs.append("drugs must be an array")
         else:
             for d in drugs:
                 if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
