@@ -58,6 +58,8 @@ def validate(kind, n, expected_title, doc):
     # references: honest provenance, no fabricated URLs/DOIs
     yr = datetime.date.today().year
     sm = doc.get("sourceMeta") or []
+    if not isinstance(sm, list):
+        errs.append("sourceMeta must be an array")
     if isinstance(sm, list):
         for s in sm:
             if not isinstance(s, dict) or _empty(s.get("title")) or _empty(s.get("publisher")):
