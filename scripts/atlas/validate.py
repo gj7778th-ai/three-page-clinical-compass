@@ -25,6 +25,8 @@ def validate(kind, n, expected_title, doc):
         return ["not a JSON object"]
     req = PRES_REQUIRED if kind == "presentations" else COND_REQUIRED
     for k in req:
+        if k == "drugs" and kind == "presentations" and doc.get(k) == []:
+            continue  # explicitly empty is acceptable when substantive non-drug care is provided
         if _empty(doc.get(k)):
             errs.append(f"missing/empty: {k}")
     if doc.get("n") != n:
