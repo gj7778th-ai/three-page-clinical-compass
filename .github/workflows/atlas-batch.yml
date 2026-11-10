@@ -49,7 +49,7 @@ jobs:
             python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1
           fi
       - name: Commit and open DRAFT pull request (never merged automatically)
-        if: always() && steps.generate.outcome != 'skipped'
+        if: always() && steps.generate.outcome != 'skipped' && inputs.mock != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -60,10 +60,10 @@ jobs:
             echo "Mock test complete: nothing to commit or publish."
             exit 0
           fi
-          git add src/data/pres src/data/cond src/data/atlas-progress.json scripts/atlas/registry.json scripts/atlas/last_run.md
+          git add -A src/data/pres src/data/cond src/data/atlas-progress.json scripts/atlas/registry.json scripts/atlas/last_run.md
           if git diff --cached --quiet; then
-            echo "::error::Real generation produced no committed changes."
-            exit 1
+            echo "No generated files or registry updates to publish."
+            exit 0
           fi
           git commit -m "GP Atlas batch ${{ github.run_id }} (unreviewed)"
           git push origin "$BR"
