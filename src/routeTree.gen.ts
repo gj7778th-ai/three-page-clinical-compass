@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
@@ -28,6 +29,11 @@ import { Route as TIdRouteImport } from './routes/t.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtlasDashboardRoute = AtlasDashboardRouteImport.update({
+  id: '/atlas-dashboard',
+  path: '/atlas-dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookRoute = BookRouteImport.update({
@@ -103,6 +109,7 @@ const TIdRoute = TIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
@@ -138,6 +146,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/contents': typeof ContentsRoute
   '/gp-domains': typeof GpDomainsRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/atlas-dashboard'
     | '/book'
     | '/contents'
     | '/gp-domains'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/atlas-dashboard'
     | '/book'
     | '/contents'
     | '/gp-domains'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/atlas-dashboard'
     | '/book'
     | '/contents'
     | '/gp-domains'
@@ -209,6 +221,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
   ContentsRoute: typeof ContentsRoute
   GpDomainsRoute: typeof GpDomainsRoute
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas-dashboard': {
+      id: '/atlas-dashboard'
+      path: '/atlas-dashboard'
+      fullPath: '/atlas-dashboard'
+      preLoaderRoute: typeof AtlasDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -337,6 +357,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,
   ContentsRoute: ContentsRoute,
   GpDomainsRoute: GpDomainsRoute,
