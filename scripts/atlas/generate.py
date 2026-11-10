@@ -145,6 +145,12 @@ def main():
                 run["input_tokens"] += ti; run["output_tokens"] += to
             # Do not discard a mostly good chapter because its first response was incomplete.
             # A repair request is billed, so keep a strict bounded attempt count.
+            with lock:
+                already_over_cap = (run["input_tokens"] / 1e6 * cfg["price_per_million_input_usd"]
+                                    + run["output_tokens"] / 1e6 * cfg["price_per_million_output_usd"]
+                                    >= cfg.get("max_cost_usd_per_run", 1.0))
+                if already_over_cap:
+                    stop.set()
             for _ in range(max_repairs if not a.mock else 0):
                 if not errs or stop.is_set():
                     break
