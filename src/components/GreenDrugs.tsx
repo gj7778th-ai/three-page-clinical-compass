@@ -19,7 +19,7 @@ function greenPass(text: string, extra: Set<string>, key: string): ReactNode[] {
 }
 
 /** Colours medicine names and doses green and drug classes blue; the rest of the text stays plain. */
-export function GreenDrugs({ text, names = [] }: { text?: string | null; names?: string[] }) {
+export function GreenDrugs({ text, names = [] }: { text?: string | null | undefined; names?: string[] }) {
   if (!text) return null;
   const extra = new Set(names.map((n) => n.toLowerCase()).filter((n) => n.length > 3));
   const out: ReactNode[] = [];
