@@ -55,6 +55,21 @@ def validate(kind, n, expected_title, doc):
         for d in drugs:
             if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
                 errs.append("drug entry without name or dose"); break
+    # Structural checks prevent malformed but long AI responses from being accepted.
+    # These are format checks only, not clinical or citation verification.
+    if kind == "presentations":
+        for field in ("objectives", "history", "examination", "investigations",
+                      "differentials", "conditionMgmt", "referral", "safetyNet",
+                      "discriminators", "openingQuestions", "gpDomains", "references"):
+            value = doc.get(field)
+            if value is not None and not isinstance(value, (list, dict)):
+                errs.append(f"{field} must be an array or object")
+        triage = doc.get("triage")
+        if triage is not None and not isinstance(triage, (list, dict)):
+            errs.append("triage must be an array or object")
+        for d in doc.get("drugs", []) if isinstance(doc.get("drugs"), list) else []:
+            if isinstance(d, dict) and any(isinstance(d.get(k), (list, dict)) for k in ("drug", "dose")):
+                errs.append("drug and dose must be plain text"); break
     # references: honest provenance, no fabricated URLs/DOIs
     yr = datetime.date.today().year
     sm = doc.get("sourceMeta") or []
