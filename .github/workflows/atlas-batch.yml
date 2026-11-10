@@ -1,0 +1,51 @@
+# GP Atlas Phase 1: MANUAL ONLY. No schedule, no auto-merge, no deploy.
+name: GP Atlas batch (manual test)
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many sheets to write (Phase 1 max 5)"
+        default: "5"
+      kind:
+        description: "auto, presentations or conditions"
+        default: "presentations"
+      mock:
+        description: "true = free dry run without OpenAI"
+        default: "false"
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: atlas-batch, cancel-in-progress: false }
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Validation self-tests
+        run: python -m unittest scripts/atlas/test_validate.py
+      - name: Create development branch
+        run: |
+          BR="atlas/dev-batch-${{ github.run_id }}"
+          echo "BR=$BR" >> $GITHUB_ENV
+          git checkout -b "$BR"
+      - name: Generate sheets
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          MOCK=""; [ "${{ inputs.mock }}" = "true" ] && MOCK="--mock"
+          python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 2 $MOCK
+      - name: Commit and open DRAFT pull request (never merged automatically)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "gp-atlas-bot"
+          git config user.email "gp-atlas-bot@users.noreply.github.com"
+          git add src/data/pres src/data/cond src/data/atlas-progress.json scripts/atlas/registry.json scripts/atlas/last_run.md || true
+          if git diff --cached --quiet; then echo "Nothing generated."; exit 0; fi
+          git commit -m "GP Atlas batch ${{ github.run_id }} (unreviewed)"
+          git push origin "$BR"
+          gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$BR" \
+            --title "GP Atlas batch ${{ github.run_id }} - REVIEW REQUIRED" --body-file scripts/atlas/last_run.md
