@@ -21,6 +21,7 @@ Rules:
 - Output ONE JSON object with exactly the same keys and structure as the example. Do not copy the example's clinical content."""
 
 lock = threading.Lock()
+stop = threading.Event()
 
 def exemplar(kind):
     p = sheet_path(kind, 6 if kind == "presentations" else 1)
@@ -52,7 +53,7 @@ def call_openai(model, kind, item):
 def mock_sheet(kind, n, title):
     """Deterministic offline sheet used to test the pipeline without spending money."""
     w = title_kw = title.replace("Doctor, I have", "").strip(" .") or title
-    lines = [f"{w}: specific point {i} about assessment, red flags and follow-up in Australian general practice." for i in range(60)]
+    lines = [f"{w}: specific point {i} about assessment, red flags and follow-up in Australian general practice." for i in range(160)]
     drugs = [{"drug": f"Mockdrug{i} (Brand{i})", "class": "Class", "dose": f"{i*10} mg daily", "sideEffects": "nausea",
               "interactions": "none", "monitoring": "EUC"} for i in range(1, 5)]
     src = [{"title": "Therapeutic Guidelines", "publisher": "Therapeutic Guidelines Ltd", "year": 2024, "verification": "unverified"}]
@@ -62,7 +63,7 @@ def mock_sheet(kind, n, title):
                 "references": ["Therapeutic Guidelines"], "sourceMeta": src, "_mock": True}
     keys = ["objectives", "triage", "history", "examination", "investigations", "differentials", "conditionMgmt",
             "referral", "safetyNet", "discriminators", "openingQuestions", "gpDomains"]
-    d = {k: lines[i*5:(i+1)*5] for i, k in enumerate(keys)}
+    d = {k: lines[i*12:(i+1)*12] for i, k in enumerate(keys)}
     d.update({"n": n, "id": f"p-{n}", "number": n, "title": title, "drugs": drugs,
               "references": ["Therapeutic Guidelines"], "sourceMeta": src, "_mock": True})
     return d
@@ -89,6 +90,7 @@ def main():
         print(f"Pipeline not yet validated -> limiting to {cfg['test_batch_size']} test items. "
               "Set pipeline_validated=true in scripts/atlas/config.json after reviewing the first draft PR.")
         count = cfg["test_batch_size"]
+    count = min(count, cfg.get("hard_max_per_run", 5))
     if not a.mock and not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set (add it under GitHub repo Settings -> Secrets -> Actions)."); return 2
 
@@ -108,8 +110,8 @@ def main():
         path = sheet_path(it["kind"], it["n"])
         if out_root:
             path = os.path.join(out_root, os.path.relpath(path, DATA))
-        if os.path.exists(path):
-            return  # restart safety: never overwrite
+        if os.path.exists(path) or stop.is_set():
+            return  # restart safety: never overwrite; spend cap reached
         try:
             if a.mock:
                 doc, ti, to = mock_sheet(it["kind"], it["n"], it["title"]), 0, 0
@@ -123,6 +125,8 @@ def main():
                     if other[0] == it["kind"] and not a.mock and similarity(doc, other[1]) > 0.85:
                         errs.append("near-duplicate of another sheet in this batch")
                 run["input_tokens"] += ti; run["output_tokens"] += to
+                if run["input_tokens"] / 1e6 * cfg["price_per_million_input_usd"] + run["output_tokens"] / 1e6 * cfg["price_per_million_output_usd"] > cfg.get("max_cost_usd_per_run", 1.0):
+                    stop.set()
             if errs:
                 raise ValueError("; ".join(errs))
             os.makedirs(os.path.dirname(path), exist_ok=True)

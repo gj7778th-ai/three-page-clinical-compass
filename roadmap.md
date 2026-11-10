@@ -68,3 +68,5 @@
 - [ ] Write missing presentations one by one in catalogue order (writer /tmp/w/write3.py)
 - Conditions: ON HOLD – user request (do not start condition writer)
 - [x] GP Atlas title page with Presentations/Conditions tabs, Preview, Subscribe (subscribe is placeholder, no payments)
+- [x] Phase 1 batch pipeline: manual GitHub workflow (max 5), draft PR on separate branch, /atlas-dashboard progress page
+- [ ] Real 5-sheet OpenAI test — run from GitHub Actions page (needs user's OPENAI_API_KEY secret in GitHub)
