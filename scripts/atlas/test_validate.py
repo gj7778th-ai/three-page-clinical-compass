@@ -36,6 +36,10 @@ class T(unittest.TestCase):
         d["conditionMgmt"] = []
         d["referral"] = []
         self.assertTrue(any("no drugs listed" in e for e in validate("presentations", 9, "Doctor, I want help with IVF counselling", d)))
+    def test_source_meta_wrong_type_rejected(self):
+        d = mock_sheet("presentations", 9, "Doctor, I want help with IVF counselling")
+        d["sourceMeta"] = "a fake source"
+        self.assertTrue(any("sourceMeta must be an array" in e for e in validate("presentations", 9, d["title"], d)))
     def test_duplicate_detected(self):
         a = mock_sheet("conditions", 1, "Atrial fibrillation")
         self.assertGreater(similarity(a, a), 0.99)
