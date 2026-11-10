@@ -11,7 +11,7 @@ on:
         default: "presentations"
       mock:
         description: "true = free dry run without OpenAI"
-        default: "false"
+        default: "true"
 permissions:
   contents: write
   pull-requests: write
@@ -35,8 +35,17 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          MOCK=""; [ "${{ inputs.mock }}" = "true" ] && MOCK="--mock"
-          python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1 $MOCK
+          if [ "${{ inputs.mock }}" = "true" ]; then
+            echo "MOCK MODE: no OpenAI request or paid usage."
+            python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1 --mock
+          else
+            if [ -z "$OPENAI_API_KEY" ]; then
+              echo "::error::OPENAI_API_KEY secret is missing or unavailable; cannot start paid generation."
+              exit 2
+            fi
+            echo "REAL MODE: maximum five sequential API requests. Check API billing before running."
+            python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1
+          fi
       - name: Commit and open DRAFT pull request (never merged automatically)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
