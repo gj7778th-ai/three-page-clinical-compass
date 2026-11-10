@@ -18,7 +18,17 @@ Rules:
 - List ALL medicine options for each condition (every class; generic + Australian brand; adult dose; child/pregnancy/IV where relevant; side effects, interactions, monitoring) - never first-line only.
 - Include home remedies/home care, procedures (with steps when surgical), and GP Domains (health checks, care plans, immunisation, screening).
 - References: only name real, well-known guideline documents you are confident exist. Put them in "references" (strings) AND "sourceMeta": [{"title","publisher","year":int,"section"(optional),"verification":"unverified"}]. Never invent URLs, DOIs, page numbers or authors. Fewer honest sources beat many invented ones.
+- MANDATORY KEYS CHECKLIST: before replying, confirm every top-level key of the example is present and non-empty, especially "discriminators", "openingQuestions", "conditionMgmt", "drugs", "gpDomains" (healthChecks, carePlan, immunisations, screening), "referral", "safetyNet", "references", "sourceMeta".
+- Counselling/care-coordination consultations (e.g. IVF counselling, hospital-to-home transition) still list supportive or preventive medicines with doses (e.g. folic acid 0.5 mg + iodine 150 mcg preconception; discharge medication reconciliation, analgesia, VTE prophylaxis). Use an empty "drugs" array only when no medicine is genuinely relevant, with detailed non-drug management.
 - Output ONE JSON object with exactly the same keys and structure as the example. Do not copy the example's clinical content."""
+
+REPAIR_HINTS = {
+    "gpDomains": "gpDomains must be an object with healthChecks, carePlan, immunisations and screening, specific to this presentation (MBS items where relevant).",
+    "drugs": "drugs must be an array of {drug (generic + AU brand), class, dose, sideEffects, interactions, monitoring}; include supportive/preventive medicines for counselling consultations.",
+    "discriminators": "discriminators must be an array of {cause, question, positive} specific to this presentation.",
+    "openingQuestions": "openingQuestions must be an array of the initial discriminating questions.",
+    "sourceMeta": "sourceMeta must list real guideline documents with title, publisher, year and verification 'unverified'.",
+}
 
 lock = threading.Lock()
 stop = threading.Event()
@@ -42,6 +52,7 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
         user += ("\nREPAIR PREVIOUS OUTPUT. Fix every validation error below without removing valid clinical detail. "
                  "Keep Australian context, the exact patient presentation, full references and sourceMeta. "
                  "Return one complete corrected JSON object, not a patch.\n"
+                 + "".join(f"HINT: {h}\n" for k, h in REPAIR_HINTS.items() if any(k in e for e in validation_errors)) +
                  "ERRORS: " + json.dumps(validation_errors, ensure_ascii=False) + "\n"
                  "PREVIOUS OUTPUT: " + json.dumps(previous, ensure_ascii=False))
     body = json.dumps({"model": model, "temperature": 0.4, "response_format": {"type": "json_object"},
