@@ -36,7 +36,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           MOCK=""; [ "${{ inputs.mock }}" = "true" ] && MOCK="--mock"
-          python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 2 $MOCK
+          python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1 $MOCK
       - name: Commit and open DRAFT pull request (never merged automatically)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
