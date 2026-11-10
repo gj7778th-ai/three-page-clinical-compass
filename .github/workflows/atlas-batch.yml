@@ -69,7 +69,7 @@ jobs:
           git push origin "$BR"
           # Some repositories disallow PR creation by GITHUB_TOKEN even with pull-requests:write.
           # Preserve the pushed branch and report the manual PR URL instead of losing the batch.
-          if ! gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$BR" \\
+          if ! gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$BR" \
             --title "GP Atlas batch ${{ github.run_id }} - REVIEW REQUIRED" --body-file scripts/atlas/last_run.md; then
             echo "::warning::Repository settings prevent GitHub Actions from creating pull requests."
             echo "Create a draft PR manually: https://github.com/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$BR?expand=1"
