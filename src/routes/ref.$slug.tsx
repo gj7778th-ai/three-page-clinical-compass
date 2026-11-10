@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import pathology from "@/data/refs/pathology.html?raw";
 import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
+import highRiskPresentations from "@/data/refs/high-risk-presentations.html?raw";
+import developmentAttention from "@/data/refs/development-attention.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import domains from "@/data/refs/domains.html?raw";
 import pccm from "@/data/refs/pccm.html?raw";
@@ -22,6 +24,8 @@ import malaria from "@/assets/img-film-malaria.jpg";
 
 type Pic = { src: string; title: string; findings: string };
 const REFS: Record<string, { title: string; intro: string; html: string; pics: Pic[] }> = {
+  "high-risk-presentations": { title: "Four High-Risk Clinical Presentations", intro: "Postoperative dyspnoea, weight loss and bloating, newly diagnosed diabetes, fatigue with drenching night sweats.", html: highRiskPresentations, pics: [] },
+  "development-attention": { title: "Child Development and Attention", intro: "School inattention, study concentration, speech delay and social communication differences.", html: developmentAttention, pics: [] },
   pathology: {
     title: "Choosing & Interpreting Pathology",
     intro: "Combined Pathology Test Selection Guide (Australian Clinical Labs + Dorevitch), with microscopy and biopsy examples.",
