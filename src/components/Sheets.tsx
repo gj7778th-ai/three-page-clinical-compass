@@ -240,6 +240,7 @@ export function SheetExam({ p }: { p: Presentation }) {
 /** Page 4: differentials, then treatment for each, procedures and home care. */
 export function SheetTwo({ p }: { p: Presentation }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
+  const drugNames = (p.drugs ?? []).flatMap((x) => [x.drug?.split(/[ (,]/)[0] ?? ""]);
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />

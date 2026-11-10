@@ -28,7 +28,7 @@ export function ConsultDomains({ p }: { p: Presentation }) {
         </tbody></table>
         {gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
         <div className="text-[0.8em] text-muted-foreground">★ focused for this presentation; other rows: consider if relevant. Rule-assisted (GP Atlas 1,800 domains) – apply clinical judgement.</div>
-        <div className="mt-[0.6mm] flex flex-wrap items-baseline gap-x-[2mm]"><b className="text-navy">10-point safety check:</b>{CHECK.map((c) => <span key={c} className="whitespace-nowrap">☐ {c}</span>)}</div>
+        <div className="mt-[0.6mm] flex flex-wrap items-baseline gap-x-[2mm]"><b className="text-sec-purple">10-point safety check:</b>{CHECK.map((c) => <span key={c} className="whitespace-nowrap text-sec-purple">☐ {c}</span>)}</div>
       </div>
     </section>
   );
