@@ -12,3 +12,4 @@
 - Standard history question sets live in src/lib/historyTemplate.ts and render on a dedicated page 1b via HistoryFull — why: static, credit-free, and page 1 has no room.
 - Treatment evidence grades come from conditionMgmt[].evidence, falling back to the static keyword map in src/lib/evidence.ts — why: credit-free coverage for older sheets.
 - GP Atlas template data (18 GP domains, category overrides, admin workbook, family pattern boxes) lives in src/data/refs/gpatlas.json, accessed only via src/lib/gpAtlas.ts — why: static, credit-free, one place to update when new template versions arrive.
+- Administrative/ethical/paperwork presentations render AdminSheets (6 formats from src/data/refs/admin-formats.json, kind via adminKind in src/lib/nonClinical.ts) instead of the clinical sheets — why: certificates, forms, complaints and dilemmas need their own steps, credit-free.
