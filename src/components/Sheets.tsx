@@ -13,10 +13,13 @@ function FitSheet({ children }: { children: ReactNode }) {
       const over = () =>
         el.scrollHeight > el.clientHeight + 1 ||
         [...el.querySelectorAll<HTMLElement>(".sec-b")].some((b) => b.scrollHeight > b.clientHeight + 1);
-      while (over() && size > 5.2) {
+      el.classList.remove("sheet-grow");
+      while (over() && size > 7.6) {
         size -= 0.15;
         el.style.fontSize = size.toFixed(2) + "pt";
       }
+      // Never shrink below a readable size: let the page grow instead.
+      if (over()) el.classList.add("sheet-grow");
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -45,8 +48,20 @@ function Sec({ n, title, color, children, className = "" }: { n?: string; title:
   );
 }
 
-const Ticks = ({ items, cross }: { items: string[]; cross?: boolean }) => (
-  <ul className={cross ? "crosses" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
+/** Colours only medicine doses (and listed drug names) green, leaving the rest of the text plain. */
+const DOSE_RE = /(\b\d+(?:[.,]\d+)?(?:\s?[-–\/]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|g|mcg|microg|micrograms|µg|mL|ml|L|units|IU|U|mmol|%)(?:\/(?:kg|day|dose|m2|hr|h))?\b(?:\s(?:od|bd|tds|qid|nocte|mane|daily|weekly|prn|stat|q\dh|q\d-\dh))?)/g;
+function GreenDrugs({ text, names = [] }: { text?: string; names?: string[] }) {
+  if (!text) return null;
+  const n = names.filter((x) => x && x.length > 3).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = n.length ? new RegExp(`${DOSE_RE.source}|(\\b(?:${n.join("|")})\\b)`, "gi") : DOSE_RE;
+  const out: ReactNode[] = []; let last = 0; let m: RegExpExecArray | null; re.lastIndex = 0;
+  while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } out.push(text.slice(last, m.index)); out.push(<span key={m.index} className="font-semibold text-sec-green">{m[0]}</span>); last = m.index + m[0].length; }
+  out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+const Ticks = ({ items, cross, check }: { items: string[]; cross?: boolean; check?: boolean }) => (
+  <ul className={cross ? "crosses" : check ? "ticks checklist" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul>
 );
 
 const words = (t: string) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
@@ -225,6 +240,7 @@ export function SheetExam({ p }: { p: Presentation }) {
 /** Page 4: differentials, then treatment for each, procedures and home care. */
 export function SheetTwo({ p }: { p: Presentation }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
+  const drugNames = (p.drugs ?? []).flatMap((x) => [x.drug?.split(/[ (,]/)[0] ?? ""]);
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
@@ -252,7 +268,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td><span className="text-sec-green">{c.medicines}</span>{findAllDrugs(c.condition) ? <div><b>All drug options:</b> {findAllDrugs(c.condition)}</div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td><GreenDrugs text={c.medicines} names={drugNames} />{findAllDrugs(c.condition) ? <div><b>All drug options:</b> <GreenDrugs text={findAllDrugs(c.condition) ?? ""} names={drugNames} /></div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
             <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
@@ -316,7 +332,7 @@ export function SheetFour({ p }: { p: Presentation }) {
           <Ticks items={p.followUp} />
           <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
         </Sec>
-        <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} /></Sec>
+        <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} check /></Sec>
       </div>
       <ConsultDomains p={p} />
       <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
