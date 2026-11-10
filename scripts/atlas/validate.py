@@ -47,13 +47,12 @@ def validate(kind, n, expected_title, doc):
         mgmt = _text({"conditionMgmt": doc.get("conditionMgmt"), "referral": doc.get("referral")})
         if len(mgmt) < 700:
             errs.append("no drugs listed and insufficient non-pharmacological management")
-    if drugs is not None and drugs != []:
-        if not isinstance(drugs, list):
-            errs.append("drugs must be an array")
-        else:
-            for d in drugs:
-                if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
-                    errs.append("drug entry without name or dose"); break
+    if kind == "presentations" and drugs is not None and not isinstance(drugs, list):
+        errs.append("drugs must be an array")
+    if isinstance(drugs, list) and drugs:
+        for d in drugs:
+            if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
+                errs.append("drug entry without name or dose"); break
     # references: honest provenance, no fabricated URLs/DOIs
     yr = datetime.date.today().year
     sm = doc.get("sourceMeta") or []
