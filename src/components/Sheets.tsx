@@ -1,4 +1,5 @@
 import { evidenceFor } from "@/lib/evidence";
+import { GreenDrugs } from "@/components/GreenDrugs";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
@@ -46,18 +47,6 @@ export function Sec({ n, title, color, children, className = "" }: { n?: string;
       <div className="sec-b">{children}</div>
     </section>
   );
-}
-
-/** Colours only medicine doses (and listed drug names) green, leaving the rest of the text plain. */
-const DOSE_RE = /(\b\d+(?:[.,]\d+)?(?:\s?[-–\/]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|g|mcg|microg|micrograms|µg|mL|ml|L|units|IU|U|mmol|%)(?:\/(?:kg|day|dose|m2|hr|h))?\b(?:\s(?:od|bd|tds|qid|nocte|mane|daily|weekly|prn|stat|q\dh|q\d-\dh))?)/g;
-function GreenDrugs({ text, names = [] }: { text?: string; names?: string[] }) {
-  if (!text) return null;
-  const n = names.filter((x) => x && x.length > 3).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = n.length ? new RegExp(`${DOSE_RE.source}|(\\b(?:${n.join("|")})\\b)`, "gi") : DOSE_RE;
-  const out: ReactNode[] = []; let last = 0; let m: RegExpExecArray | null; re.lastIndex = 0;
-  while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } out.push(text.slice(last, m.index)); out.push(<span key={m.index} className="font-semibold text-sec-green">{m[0]}</span>); last = m.index + m[0].length; }
-  out.push(text.slice(last));
-  return <>{out}</>;
 }
 
 export const Ticks = ({ items, cross, check }: { items: string[]; cross?: boolean; check?: boolean }) => (
@@ -271,14 +260,14 @@ export function SheetTwo({ p }: { p: Presentation }) {
             <tr key={i}><td className="lbl">{c.condition}</td><td><GreenDrugs text={c.medicines} names={drugNames} />{findAllDrugs(c.condition) ? <div><b>All drug options:</b> <GreenDrugs text={findAllDrugs(c.condition) ?? ""} names={drugNames} /></div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
-            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> {r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> {findAllDrugs(r.ddx)} </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> {t.tx}. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> {t.all}</> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
+            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> <GreenDrugs text={r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} /> – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> <GreenDrugs text={findAllDrugs(r.ddx)} /> </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> <GreenDrugs text={t.tx} />. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> <GreenDrugs text={t.all} /></> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
       {(() => {
         const sa = specialActionsFor([p.title, ...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? [])].join(" ")).slice(0, 4);
         const cols = [
-          p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td>{x.indication}</td></tr>)}</tbody></table>] : null,
+          p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td><GreenDrugs text={x.indication} /></td></tr>)}</tbody></table>] : null,
           p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} />] : null,
           p.homeCare?.length ? ["Home Care & Monitoring", <Ticks items={p.homeCare} />] : null,
           sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
@@ -305,7 +294,7 @@ export function SheetThree({ p }: { p: Presentation }) {
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
-            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><div className="font-normal text-sec-blue">{x.class}</div></td><td>{x.indication}</td><td className="font-semibold text-sec-green">{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td>{x.interactions}</td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
+            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><div className="font-normal text-sec-blue">{x.class}</div></td><td><GreenDrugs text={x.indication} /></td><td className="font-semibold text-sec-green">{x.dose}</td><td>{x.sideEffects}</td><td>{x.contraindications}</td><td><GreenDrugs text={x.interactions} /></td><td>{x.monitoring}</td><td>{x.pbs}</td></tr>
           ))}</tbody>
         </table>
       </Sec>
