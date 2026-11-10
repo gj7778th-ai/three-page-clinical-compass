@@ -26,6 +26,16 @@ class T(unittest.TestCase):
     def test_drug_without_dose_rejected(self):
         d = mock_sheet("presentations", 5, "Doctor, I have chest pain"); d["drugs"][0]["dose"] = ""
         self.assertTrue(any("dose" in e for e in validate("presentations", 5, "Doctor, I have chest pain", d)))
+    def test_no_drugs_for_appropriate_non_pharmacological_consultation(self):
+        d = mock_sheet("presentations", 9, "Doctor, I want help with IVF counselling")
+        d["drugs"] = []
+        self.assertEqual(validate("presentations", 9, "Doctor, I want help with IVF counselling", d), [])
+    def test_no_drugs_without_management_rejected(self):
+        d = mock_sheet("presentations", 9, "Doctor, I want help with IVF counselling")
+        d["drugs"] = []
+        d["conditionMgmt"] = []
+        d["referral"] = []
+        self.assertTrue(any("no drugs listed" in e for e in validate("presentations", 9, "Doctor, I want help with IVF counselling", d)))
     def test_duplicate_detected(self):
         a = mock_sheet("conditions", 1, "Atrial fibrillation")
         self.assertGreater(similarity(a, a), 0.99)

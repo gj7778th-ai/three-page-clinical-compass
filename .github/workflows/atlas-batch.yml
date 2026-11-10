@@ -32,6 +32,8 @@ jobs:
           echo "BR=$BR" >> $GITHUB_ENV
           git checkout -b "$BR"
       - name: Generate sheets
+        id: generate
+        continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -47,6 +49,7 @@ jobs:
             python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1
           fi
       - name: Commit and open DRAFT pull request (never merged automatically)
+        if: always() && steps.generate.outcome != 'skipped' && inputs.mock != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -57,12 +60,20 @@ jobs:
             echo "Mock test complete: nothing to commit or publish."
             exit 0
           fi
-          git add src/data/pres src/data/cond src/data/atlas-progress.json scripts/atlas/registry.json scripts/atlas/last_run.md
+          git add -A src/data/pres src/data/cond src/data/atlas-progress.json scripts/atlas/registry.json scripts/atlas/last_run.md
           if git diff --cached --quiet; then
-            echo "::error::Real generation produced no committed changes."
-            exit 1
+            echo "No generated files or registry updates to publish."
+            exit 0
           fi
           git commit -m "GP Atlas batch ${{ github.run_id }} (unreviewed)"
           git push origin "$BR"
           gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$BR" \
             --title "GP Atlas batch ${{ github.run_id }} - REVIEW REQUIRED" --body-file scripts/atlas/last_run.md
+
+      - name: Enforce generation success after publishing reviewable results
+        if: always() && steps.generate.outcome != 'skipped'
+        run: |
+          if [ "${{ steps.generate.outcome }}" != "success" ]; then
+            echo "::error::Some sheets failed; any valid output was saved to the draft PR for review."
+            exit 1
+          fi

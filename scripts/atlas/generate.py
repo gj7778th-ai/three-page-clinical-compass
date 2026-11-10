@@ -31,13 +31,19 @@ def exemplar(kind):
     d.pop("variantDdx", None)
     return d
 
-def call_openai(model, kind, item):
+def call_openai(model, kind, item, previous=None, validation_errors=None):
     ex = exemplar(kind)
     if not ex or not isinstance(ex, dict):
         raise RuntimeError("Source schema exemplar is missing or invalid; generation halted")
     user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n"
             f"Set \"n\": {item['n']} and \"title\" to that text. Add \"sourceMeta\" as specified.\n"
             f"EXAMPLE (structure only):\n{json.dumps(ex, ensure_ascii=False)}")
+    if previous is not None and validation_errors:
+        user += ("\nREPAIR PREVIOUS OUTPUT. Fix every validation error below without removing valid clinical detail. "
+                 "Keep Australian context, the exact patient presentation, full references and sourceMeta. "
+                 "Return one complete corrected JSON object, not a patch.\n"
+                 "ERRORS: " + json.dumps(validation_errors, ensure_ascii=False) + "\n"
+                 "PREVIOUS OUTPUT: " + json.dumps(previous, ensure_ascii=False))
     body = json.dumps({"model": model, "temperature": 0.4, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body, headers={
@@ -115,6 +121,7 @@ def main():
     run = {"started": now(), "mock": a.mock, "model": cfg["model"], "requested": count,
            "ok": 0, "failed": 0, "input_tokens": 0, "output_tokens": 0, "items": []}
     made = []
+    max_repairs = 1  # Phase 1: allow one paid repair attempt per incomplete sheet
 
     def work(it):
         key = f"{it['kind'][0]}{it['n']}"
@@ -128,7 +135,7 @@ def main():
                 doc, ti, to = mock_sheet(it["kind"], it["n"], it["title"]), 0, 0
             else:
                 doc, ti, to = call_openai(cfg["model"], it["kind"], it)
-            doc["n"] = it["n"]; doc["title"] = doc.get("title") or it["title"]
+            doc["n"] = it["n"]; doc["title"] = it["title"]
             doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
             errs = validate(it["kind"], it["n"], it["title"], doc)
             with lock:
@@ -136,6 +143,28 @@ def main():
                     if other[0] == it["kind"] and not a.mock and similarity(doc, other[1]) > 0.85:
                         errs.append("near-duplicate of another sheet in this batch")
                 run["input_tokens"] += ti; run["output_tokens"] += to
+            # Do not discard a mostly good chapter because its first response was incomplete.
+            # A repair request is billed, so keep a strict bounded attempt count.
+            with lock:
+                already_over_cap = (run["input_tokens"] / 1e6 * cfg["price_per_million_input_usd"]
+                                    + run["output_tokens"] / 1e6 * cfg["price_per_million_output_usd"]
+                                    >= cfg.get("max_cost_usd_per_run", 1.0))
+                if already_over_cap:
+                    stop.set()
+            for _ in range(max_repairs if not a.mock else 0):
+                if not errs or stop.is_set():
+                    break
+                fixed, ri, ro = call_openai(cfg["model"], it["kind"], it, previous=doc, validation_errors=errs)
+                doc, ti, to = fixed, ri, ro
+                doc["n"] = it["n"]; doc["title"] = it["title"]
+                doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
+                errs = validate(it["kind"], it["n"], it["title"], doc)
+                with lock:
+                    run["input_tokens"] += ri; run["output_tokens"] += ro
+                    for other in made:
+                        if other[0] == it["kind"] and similarity(doc, other[1]) > 0.85:
+                            errs.append("near-duplicate of another sheet in this batch")
+            with lock:
                 if run["input_tokens"] / 1e6 * cfg["price_per_million_input_usd"] + run["output_tokens"] / 1e6 * cfg["price_per_million_output_usd"] > cfg.get("max_cost_usd_per_run", 1.0):
                     stop.set()
             if errs:

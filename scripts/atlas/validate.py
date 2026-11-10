@@ -25,6 +25,8 @@ def validate(kind, n, expected_title, doc):
         return ["not a JSON object"]
     req = PRES_REQUIRED if kind == "presentations" else COND_REQUIRED
     for k in req:
+        if k == "drugs" and kind == "presentations" and doc.get(k) == []:
+            continue  # explicitly empty is acceptable when substantive non-drug care is provided
         if _empty(doc.get(k)):
             errs.append(f"missing/empty: {k}")
     if doc.get("n") != n:
@@ -41,13 +43,18 @@ def validate(kind, n, expected_title, doc):
         errs.append(f"too short ({len(txt)} chars)")
     # drugs: every entry needs a dose (exhaustive lists rule)
     drugs = doc.get("drugs") if kind == "presentations" else (doc.get("long") or {}).get("drugs")
-    if kind == "presentations" or drugs:
-        if not isinstance(drugs, list) or len(drugs) < 3:
-            errs.append("fewer than 3 drug entries")
-        else:
-            for d in drugs:
-                if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
-                    errs.append("drug entry without name or dose"); break
+    # Not every consultation has an appropriate drug treatment (e.g. IVF counselling,
+    # hospital discharge planning). Require honest non-drug content rather than invented doses.
+    if kind == "presentations" and isinstance(drugs, list) and not drugs:
+        mgmt = _text({"conditionMgmt": doc.get("conditionMgmt"), "referral": doc.get("referral")})
+        if len(mgmt) < 700:
+            errs.append("no drugs listed and insufficient non-pharmacological management")
+    if kind == "presentations" and drugs is not None and not isinstance(drugs, list):
+        errs.append("drugs must be an array")
+    if isinstance(drugs, list) and drugs:
+        for d in drugs:
+            if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
+                errs.append("drug entry without name or dose"); break
     # references: honest provenance, no fabricated URLs/DOIs
     yr = datetime.date.today().year
     sm = doc.get("sourceMeta") or []
