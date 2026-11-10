@@ -1,3 +1,4 @@
+import { GreenDrugs } from "@/components/GreenDrugs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { loadCondition } from "@/lib/conditionSheets";
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/c/$num")({
 });
 
 function L({ items }: { items: string[] }) {
-  return <ul className="list-disc space-y-0.5 pl-5">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
+  return <ul className="list-disc space-y-0.5 pl-5">{items.map((x, i) => <li key={i}><GreenDrugs text={x} /></li>)}</ul>;
 }
 function Box({ title, color, children }: { title: string; color: string; children: React.ReactNode }) {
   return (
@@ -177,7 +178,7 @@ function Page() {
             <div className="overflow-x-auto">
               <table className="grid-t w-full">
                 <thead><tr><th>Drug</th><th>Dose</th><th>Side effects</th><th>Contraindications</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-                <tbody>{l.drugs.map((d, i) => <tr key={i}><td className="font-semibold">{d.drug}</td><td>{d.dose}</td><td>{d.sideEffects}</td><td>{d.contraindications}</td><td>{d.interactions}</td><td>{d.monitoring}</td></tr>)}</tbody>
+                <tbody>{l.drugs.map((d, i) => <tr key={i}><td className="font-semibold text-sec-green">{d.drug}</td><td className="font-semibold text-sec-green">{d.dose}</td><td>{d.sideEffects}</td><td>{d.contraindications}</td><td><GreenDrugs text={d.interactions} /></td><td>{d.monitoring}</td></tr>)}</tbody>
               </table>
             </div>
             {findAllDrugs(c.title) ? <p className="mt-2"><b>All drug options:</b> {findAllDrugs(c.title)}</p> : null}
