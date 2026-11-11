@@ -46,5 +46,6 @@ export const ICE: HxRow[] = [
   ["What do you think is causing this?", "Ideas – address directly"],
   ["What worries you most about it?", "Concerns – hidden agenda, fear of cancer etc."],
   ["What were you hoping we could do today?", "Expectations – negotiate plan"],
+  ["Is the patient trying to tell me something? (cues, hesitation, hidden agenda)", "Unspoken agenda – DV, mental health, sexual, fear"],
   ["Is there anything else you wanted to mention?", "Additional agenda before closing"],
 ];

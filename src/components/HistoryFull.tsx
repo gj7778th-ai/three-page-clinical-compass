@@ -17,7 +17,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
       <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
       <div className="sec-b grid grid-cols-2 items-start gap-[2mm]"><div>
         <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
-          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question}</td></tr>)}
+          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group>
         {!nc && p.openingQuestions?.length ? <Group t="Clarify what the patient means">
           {p.openingQuestions.map((q, i) => <Row key={i} label={`“${q.patientSays}”`} q={q.ask} a={q.pointsTo} />)}

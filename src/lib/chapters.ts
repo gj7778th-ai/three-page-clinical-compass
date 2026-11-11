@@ -48,7 +48,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Functional & Integrative Medicine", match: /^$/ },
   { name: "Addiction Medicine", sections: ["Addiction medicine and substance-use disorders"] },
   { name: "Telehealth Consultations", match: /^$/ },
-  { name: "Domestic Violence & Abuse", match: /\b(domestic violence|family violence|abuse|strangl|coercive)/i },
+  { name: "Domestic Violence & Abuse", match: /\b(domestic violence|family violence|intimate partner|child abuse|elder abuse|sexual abuse|physical abuse|strangl|coercive)/i },
   { name: "Rural & Remote Medicine", match: /^$/ },
   { name: "Trauma & Initial Management", match: /^$/ },
   { name: "Dilemmas in General Practice", match: /^$/ },
