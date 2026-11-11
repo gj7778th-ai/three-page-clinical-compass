@@ -63,7 +63,7 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
                  + "".join(f"HINT: {h}\n" for k, h in REPAIR_HINTS.items() if any(k in e for e in validation_errors)) +
                  "ERRORS: " + json.dumps(validation_errors, ensure_ascii=False) + "\n"
                  "PREVIOUS OUTPUT: " + json.dumps(previous, ensure_ascii=False))
-    body = json.dumps({"model": model, "temperature": 0.4, "response_format": {"type": "json_object"},
+    body = json.dumps({"model": model, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request("https://ai.gateway.lovable.dev/v1/chat/completions", data=body, headers={
         "Authorization": f"Bearer {os.environ['LOVABLE_API_KEY']}", "Content-Type": "application/json"})
