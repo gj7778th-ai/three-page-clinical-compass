@@ -13,9 +13,9 @@ import registry as reg
 
 SYSTEM = """You are an Australian general practice medical editor writing one sheet of the GP Atlas desktop reference.
 Rules:
-- Australian context: RACGP (Red Book, AJGP), Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, Heart Foundation, Diabetes Australia, ASHM, CARPA, RCH guidelines as relevant. Australian spelling, units and brand names.
+- Australian context: RACGP (Red Book, AJGP), Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, Heart Foundation, Diabetes Australia, ASHM, CARPA, RCH guidelines as relevant. Australian spelling and units. Generic medicine names only - never trade/brand names, except Australian vaccine brand names.
 - Content must be specific to THIS title: real discriminating questions, positive findings with sensitivity/specificity where known, condition-specific management. No generic filler, no 'treat the cause and refer'.
-- List ALL medicine options for each condition (every class; generic + Australian brand; adult dose; child/pregnancy/IV where relevant; side effects, interactions, monitoring) - never first-line only.
+- List ALL medicine options for each condition (every class; generic names only; adult dose; child/pregnancy/IV where relevant; side effects, interactions, monitoring) - never first-line only.
 - Include home remedies/home care, procedures (with steps when surgical), and GP Domains (health checks, care plans, immunisation, screening).
 - References: only name real, well-known guideline documents you are confident exist. Put them in "references" (strings) AND "sourceMeta": [{"title","publisher","year":int,"section"(optional),"verification":"unverified"}]. Never invent URLs, DOIs, page numbers or authors. Fewer honest sources beat many invented ones.
 - MANDATORY KEYS CHECKLIST: before replying, confirm every top-level key of the example is present and non-empty, especially "discriminators", "openingQuestions", "conditionMgmt", "drugs", "gpDomains" (healthChecks, carePlan, immunisations, screening), "referral", "safetyNet", "references", "sourceMeta".
@@ -24,7 +24,7 @@ Rules:
 
 REPAIR_HINTS = {
     "gpDomains": "gpDomains must be an object with healthChecks, carePlan, immunisations and screening, specific to this presentation (MBS items where relevant).",
-    "drugs": "drugs must be an array of {drug (generic + AU brand), class, dose, sideEffects, interactions, monitoring}; include supportive/preventive medicines for counselling consultations.",
+    "drugs": "drugs must be an array of {drug (generic name only), class, dose, sideEffects, interactions, monitoring}; include supportive/preventive medicines for counselling consultations.",
     "discriminators": "discriminators must be an array of {cause, question, positive} specific to this presentation.",
     "openingQuestions": "openingQuestions must be an array of the initial discriminating questions.",
     "sourceMeta": "sourceMeta must list real guideline documents with title, publisher, year and verification 'unverified'.",
@@ -57,8 +57,8 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
                  "PREVIOUS OUTPUT: " + json.dumps(previous, ensure_ascii=False))
     body = json.dumps({"model": model, "temperature": 0.4, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode()
-    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body, headers={
-        "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}", "Content-Type": "application/json"})
+    req = urllib.request.Request("https://ai.gateway.lovable.dev/v1/chat/completions", data=body, headers={
+        "Authorization": f"Bearer {os.environ['LOVABLE_API_KEY']}", "Content-Type": "application/json"})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -69,7 +69,7 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
             msg = e.read().decode()[:300]
             if e.code in (429, 500, 502, 503) and attempt < 3:
                 time.sleep(20 * (attempt + 1)); continue
-            raise RuntimeError(f"OpenAI HTTP {e.code}: {msg}")
+            raise RuntimeError(f"Gateway HTTP {e.code}: {msg}")
 
 def mock_sheet(kind, n, title):
     """Deterministic offline sheet used to test the pipeline without spending money."""
@@ -114,7 +114,7 @@ def main():
     count = min(count, cfg.get("hard_max_per_run", 5))
     if count < 1:
         print("Batch count must be positive."); return 2
-    if not a.mock and not os.environ.get("OPENAI_API_KEY"):
+    if not a.mock and not os.environ.get("LOVABLE_API_KEY"):
         print("OPENAI_API_KEY is not set (add it under GitHub repo Settings -> Secrets -> Actions)."); return 2
 
     items = reg.build()
@@ -126,7 +126,7 @@ def main():
     out_root = "/tmp/atlas-mock" if a.mock else None
     # Control spend predictably during the first real-world validation: avoid
     # concurrent paid API calls that can exceed the soft cap before it triggers.
-    if not a.mock and a.workers != 1:
+    if False:
         print("Phase 1 safety: forcing one paid request at a time.")
         a.workers = 1
     run = {"started": now(), "mock": a.mock, "model": cfg["model"], "requested": count,
