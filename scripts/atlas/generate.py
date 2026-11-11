@@ -41,11 +41,19 @@ def exemplar(kind):
     d.pop("variantDdx", None)
     return d
 
+def parse_json(t):
+    t = t.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    try:
+        return json.JSONDecoder().raw_decode(t[t.index("{"):])[0]
+    except Exception:
+        import re
+        return json.loads(re.sub(r",\s*([}\]])", r"\1", t[t.index("{"):t.rindex("}")+1]))
+
 def call_openai(model, kind, item, previous=None, validation_errors=None):
     ex = exemplar(kind)
     if not ex or not isinstance(ex, dict):
         raise RuntimeError("Source schema exemplar is missing or invalid; generation halted")
-    user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n"
+    user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n{item.get('extra','')}\n"
             f"Set \"n\": {item['n']} and \"title\" to that text. Add \"sourceMeta\" as specified.\n"
             f"EXAMPLE (structure only):\n{json.dumps(ex, ensure_ascii=False)}")
     if previous is not None and validation_errors:
@@ -64,7 +72,7 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
             with urllib.request.urlopen(req, timeout=300) as r:
                 res = json.load(r)
             u = res.get("usage", {})
-            return json.loads(res["choices"][0]["message"]["content"]), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+            return parse_json(res["choices"][0]["message"]["content"]), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             if e.code in (429, 500, 502, 503) and attempt < 3:
