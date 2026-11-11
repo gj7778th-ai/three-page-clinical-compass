@@ -25,6 +25,7 @@ import r_older_adults from "@/data/refs/older-adults.html?raw";
 import r_new_drugs from "@/data/refs/new-drugs.html?raw";
 import r_occupational from "@/data/refs/occupational.html?raw";
 import r_ramadan_diabetes from "@/data/refs/ramadan-diabetes.html?raw";
+import r_specialties from "@/data/refs/specialties.html?raw";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
 import cxrPtx from "@/assets/img-cxr-pneumothorax.jpg";
 import ctRing from "@/assets/img-ct-ring-lesion.jpg";
@@ -105,6 +106,7 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
   "new-drugs": { title: "Latest Drug Releases & New Protocols", intro: "Recent medicines, procedures and screening programs.", html: r_new_drugs, pics: [] },
   "occupational": { title: "Occupational Medicine Essentials", intro: "Work-relatedness decisions, zoonoses, injection injuries, burns, falls, whiplash, work stress.", html: r_occupational, pics: [] },
   "ramadan-diabetes": { title: "Ramadan Fasting with Diabetes", intro: "Risk category, medicine and insulin changes, glucose testing, when to break the fast.", html: r_ramadan_diabetes, pics: [] },
+  specialties: { title: "Specialty Quick Guides", intro: "Military, diving, wilderness and altitude, aviation, marine, HIV and BBV, regenerative, functional, metabolic, dietetics, sports, allergy and immunology.", html: r_specialties, pics: [] },
 };
 
 export const Route = createFileRoute("/ref/$slug")({

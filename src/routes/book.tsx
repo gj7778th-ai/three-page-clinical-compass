@@ -175,6 +175,7 @@ function Index() {
       <Link to="/ref/$slug" params={{ slug: "new-drugs" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Latest Drug Releases &amp; New Protocols</Link>
       <Link to="/ref/$slug" params={{ slug: "occupational" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Occupational Medicine Essentials</Link>
       <Link to="/ref/$slug" params={{ slug: "ramadan-diabetes" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Ramadan Fasting with Diabetes</Link>
+      <Link to="/ref/$slug" params={{ slug: "specialties" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Specialty quick guides (12 areas)</Link>
       <Link to="/symptoms" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🔎 Symptoms panel: search a symptom to open its presentation, A–Z list with chapters</Link>
       <Link to="/contents" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗂️ Presentations index by body system: 300 symptoms in 30 groups</Link>
       <Link to="/panels" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Diagnostic panels by presentation: 386 investigation pathways (telehealth companion)</Link>
