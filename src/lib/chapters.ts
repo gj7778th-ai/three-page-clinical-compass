@@ -120,6 +120,7 @@ export const SKILLS: { name: string; topics: string[]; ref?: { slug: string; lab
   { name: "Latest Drug Releases & New Protocols", ref: { slug: "new-drugs", label: "Latest Drug Releases & New Protocols (full guide)" }, topics: ["Recent medicines, procedures and screening programs."] },
   { name: "Occupational Medicine Essentials", ref: { slug: "occupational", label: "Occupational Medicine Essentials (full guide)" }, topics: ["Work-relatedness decisions, zoonoses, injection injuries, burns, falls, whiplash, work stress."] },
   { name: "Ramadan Fasting with Diabetes", ref: { slug: "ramadan-diabetes", label: "Ramadan Fasting with Diabetes (full guide)" }, topics: ["Risk category, medicine and insulin changes, glucose testing, when to break the fast."] },
+  { name: "Specialty Quick Guides", ref: { slug: "specialties", label: "Specialty quick guides (full): military, diving, altitude, aviation, marine, HIV/BBV, regenerative, functional, metabolic, dietetics, sports, allergy" }, topics: ["Military and veterans' medicine", "Diving medicine", "Wilderness and high altitude", "Aviation medicine", "Marine medicine", "HIV and blood-borne viruses", "Regenerative medicine", "Functional and integrative medicine", "Metabolic medicine", "Dietetics and weight-loss diets", "Sports and exercise medicine", "Allergy and immunology"] },
   { name: "30 Domains of a GP Consultation", ref: { slug: "consult-domains", label: "30 consultation domains (full guide): ICE, shared decisions, safety-netting, cascading approach, 10-point safety check" }, topics: ["Clinical assessment and diagnostic reasoning (domains 1–10)", "Patient-centred care and communication incl. ICE (11–16)", "Prevention and long-term health (17–22)", "Safety, ethical and professional responsibilities (23–26)", "Coordination, follow-up and safety-netting (27–29)", "Closure and documentation (30)", "Cascading consultation worked example", "10-point consultation safety check"] },
   { name: "System History & Examination Posters", ref: { slug: "posters", label: "System posters: history questions, systematic exam with pictures, findings & interpretation" }, topics: ["Cardiovascular", "Respiratory", "Abdomen & GI"] },
   { name: "Domains of Australian General Practice", ref: { slug: "domains", label: "Domains of Australian General Practice (full guide): RACGP five domains + Aboriginal & Torres Strait Islander Health and Rural Health units" }, topics: ["Domain 1 – Communication skills and the patient-doctor relationship", "Domain 2 – Applied professional knowledge and skills", "Domain 3 – Population health and the context of general practice", "Domain 4 – Professional and ethical role", "Domain 5 – Organisational and legal dimensions", "Aboriginal and Torres Strait Islander Health unit", "Rural Health unit", "Key contextual focus areas (mental health, cardiovascular, child and youth, palliative)", "How the GP-domain blocks on each sheet map to the RACGP domains"] },
@@ -153,3 +154,19 @@ export const procedures = (() => {
   let seq = 0;
   return PROCEDURES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
+
+/** Static guide covering a topic that has no written sheet yet (credit-free fallback). */
+const GUIDE_MAP: [RegExp, string][] = [
+  [/ramadan|fasting/i, "ramadan-diabetes"],
+  [/snor|stop breathing|fall asleep|nodded off|sleepwalk|dreams|won't settle|insomnia/i, "sleep-medicine"],
+  [/partner hurts|by the neck|bruises on his ears|bank account|domestic|abuse/i, "abuse"],
+  [/manager screams|grease gun|shed|cement|acid on|rear-ended|work related|scaffold/i, "occupational"],
+  [/brown snake|drought|chemist is|in labour|200 km/i, "rural-medicine"],
+  [/quad bike|tractor|road rash|trauma/i, "trauma"],
+  [/bridge|depressed/i, "care-plans"],
+  [/knee replacement|warfarin|palpitations|night sweats|losing weight|wait the whole day/i, "therapeutics"],
+  [/vaccin|immunis/i, "immunisations"],
+  [/\b(dive|diving|altitude|veteran|pilot|jellyfish|prep\b|hiv|hepatitis c|stem cell|prp|supplement|allerg|anaphyla|concussion|sport)/i, "specialties"],
+  [/medication review|deprescrib|polypharm/i, "polypharmacy"],
+];
+export const guideFor = (t: string) => GUIDE_MAP.find(([r]) => r.test(t))?.[1];

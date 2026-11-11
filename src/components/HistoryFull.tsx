@@ -1,6 +1,16 @@
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
 
+const SOCRATES: [string, string][] = [
+  ["Site / onset", "Where exactly, and when and how did it start (sudden or gradual)?"],
+  ["Character", "What is it like? Constant or comes and goes?"],
+  ["Radiation / spread", "Does it spread or affect anywhere else?"],
+  ["Associated symptoms", "Fever, weight loss, night sweats, other new symptoms?"],
+  ["Timing / course", "Getting better, worse or the same? Episodes before?"],
+  ["Exacerbating / relieving", "What makes it better or worse? What have you tried?"],
+  ["Severity / impact", "How bad (0–10)? Effect on sleep, work, daily life?"],
+];
+
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
   <tr>{label !== undefined && <td className="lbl whitespace-nowrap">{label}</td>}<td>{q}</td><td className="text-sec-red">{a ? <>If yes → {a}</> : null}</td></tr>
 );
@@ -17,6 +27,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
       <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
       <div className="sec-b grid grid-cols-2 items-start gap-[2mm]"><div>
         <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
+          {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
           {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group>
         {!nc && p.openingQuestions?.length ? <Group t="Clarify what the patient means">
