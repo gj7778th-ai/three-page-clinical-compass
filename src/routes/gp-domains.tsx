@@ -11,7 +11,7 @@ export const Route = createFileRoute("/gp-domains")({
   head: () => ({
     meta: [
       { title: "GP Domains for 1,800 Presentations – GP Desktop Reference" },
-      { name: "description", content: "18 GP responsibilities (ask, assess/act, document) tailored to each presentation, for Australian general practice." },
+      { name: "description", content: "GP Domains (ask, assess/act, document) tailored to each presentation, for Australian general practice." },
       { property: "og:title", content: "GP Domains for 1,800 Presentations" },
       { property: "og:description", content: "Ask, assess and document checklists for every GP presentation, searchable by category." },
       { property: "og:type", content: "article" },
@@ -32,7 +32,7 @@ function GpDomains() {
     <main className="mx-auto max-w-6xl p-4 text-sm">
       <Link to="/book" className="text-primary underline print:hidden">← Contents</Link>
       <h1 className="font-display text-2xl font-bold">GP Domains – 1,800 presentations</h1>
-      <p className="mb-2 text-muted-foreground">18 GP responsibilities per presentation. ★ = focused for that presentation; other rows: consider if relevant. Emergency care comes before screening or paperwork. Rule-assisted first edition – apply clinical judgement.</p>
+      <p className="mb-2 text-muted-foreground">GP Domains per presentation. ★ = focused for that presentation; other rows: consider if relevant. Emergency care comes before screening or paperwork. Rule-assisted first edition – apply clinical judgement.</p>
       <div className="mb-3 flex flex-wrap gap-2 print:hidden">
         <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search presentation or number" className="flex-1 rounded-md border bg-background px-3 py-2" />
         <select value={cat} onChange={(e) => { setCat(e.target.value); setPage(0); }} className="rounded-md border bg-background px-2"><option value="">All categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
