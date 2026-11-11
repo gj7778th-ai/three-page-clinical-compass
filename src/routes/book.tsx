@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
-import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor } from "@/lib/chapters";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -26,6 +26,12 @@ function Placeholder({ label, t }: { label: string; t: string }) {
   if (topicIds.has(label)) return (
     <Link to="/t/$id" params={{ id: label }} className="flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">
       <span className="letter">{label}</span><span>{t}</span>
+    </Link>
+  );
+  const g = label.startsWith("P") && !label.startsWith("PR") ? guideFor(t) : undefined;
+  if (g) return (
+    <Link to="/ref/$slug" params={{ slug: g }} className="flex gap-3 rounded-md border border-dashed bg-card p-3 hover:border-primary hover:bg-secondary">
+      <span className="letter">{label}</span><span>{t} <span className="text-xs text-muted-foreground">– read the guide (full sheet coming)</span></span>
     </Link>
   );
   return (

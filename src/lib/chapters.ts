@@ -153,3 +153,18 @@ export const procedures = (() => {
   let seq = 0;
   return PROCEDURES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
+
+/** Static guide covering a topic that has no written sheet yet (credit-free fallback). */
+const GUIDE_MAP: [RegExp, string][] = [
+  [/ramadan|fasting/i, "ramadan-diabetes"],
+  [/snor|stop breathing|fall asleep|nodded off|sleepwalk|dreams|won't settle|insomnia/i, "sleep-medicine"],
+  [/partner hurts|by the neck|bruises on his ears|bank account|domestic|abuse/i, "abuse"],
+  [/manager screams|grease gun|shed|cement|acid on|rear-ended|work related|scaffold/i, "occupational"],
+  [/brown snake|drought|chemist is|in labour|200 km/i, "rural-medicine"],
+  [/quad bike|tractor|road rash|trauma/i, "trauma"],
+  [/bridge|depressed/i, "care-plans"],
+  [/knee replacement|warfarin|palpitations|night sweats|losing weight|wait the whole day/i, "therapeutics"],
+  [/vaccin|immunis/i, "immunisations"],
+  [/medication review|deprescrib|polypharm/i, "polypharmacy"],
+];
+export const guideFor = (t: string) => GUIDE_MAP.find(([r]) => r.test(t))?.[1];
