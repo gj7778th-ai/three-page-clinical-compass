@@ -80,7 +80,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
       <div>
-        <div className="sheet-title">“{p.presentation.replace(/\.$/, "")}” – GP Approach</div>
+        <div className="sheet-title">“{(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
         {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
       </div>
