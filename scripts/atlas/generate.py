@@ -8,6 +8,7 @@ import argparse, json, os, sys, time, threading, urllib.request, urllib.error, d
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
+from normalize import normalize
 from validate import validate, similarity
 import registry as reg
 
@@ -155,7 +156,7 @@ def main():
             else:
                 doc, ti, to = call_openai(cfg["model"], it["kind"], it)
             doc["n"] = it["n"]; doc["title"] = it["title"]
-            doc.setdefault("presentation", doc.get("title") or it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
+            normalize(doc, it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
             errs = validate(it["kind"], it["n"], it["title"], doc)
             with lock:
                 for other in made:
@@ -176,7 +177,7 @@ def main():
                 fixed, ri, ro = call_openai(cfg["model"], it["kind"], it, previous=doc, validation_errors=errs)
                 doc, ti, to = fixed, ri, ro
                 doc["n"] = it["n"]; doc["title"] = it["title"]
-                doc.setdefault("presentation", doc.get("title") or it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
+                normalize(doc, it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
                 errs = validate(it["kind"], it["n"], it["title"], doc)
                 with lock:
                     run["input_tokens"] += ri; run["output_tokens"] += ro
