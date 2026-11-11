@@ -6,3 +6,4 @@
 - [ ] Then write the condition sheets in the existing format
 - [ ] Ramadan fasting full sheet in Endocrine & Metabolic (P2863)
 - [ ] Refusal of treatment guide with scenarios (general, not only Jehovah's Witness)
+- [ ] Two refusal-of-treatment presentations (adult, minor) with full sheets
