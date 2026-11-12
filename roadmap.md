@@ -8,3 +8,7 @@
 - [x] Refusal of treatment guide with scenarios (general, not only Jehovah's Witness)
 - [x] Two refusal-of-treatment presentations (adult, minor) with full sheets
 - [x] Jehovah's Witness presentation; DNR scenario for inoperable aortic aneurysm
+- [ ] Caveats & pitfalls box on presentations; typical case on conditions (writer + backfill)
+- [ ] Update Medicare item numbers (health assessments, care plans, mental health plans, FPS)
+- [ ] Blue/green keyword colouring on presentation and condition sheets
+- [ ] Safe import pathway for outside drafts (waiting on user)
