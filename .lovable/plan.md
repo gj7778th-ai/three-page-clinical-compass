@@ -22,3 +22,10 @@ The safe import pathway for outside drafts (duplicate rejection, keep catalogue 
 - Condition JSON: optional `typicalCase: { vignette, findings[], diagnosis, firstStep }`, rendered in `src/routes/c.$num.tsx` (Short + Detailed tabs).
 - `scripts/atlas/generate.py` prompt + `validate.py` schema; new `scripts/atlas/backfill_extras.py` that merges only the new key (atomic write, skips files that already have it); extend `test_validate.py` and add a vitest for rendering-safe shape.
 - Uses the existing cheaper ChatGPT mini model; roughly a few US dollars for the backfill.
+
+## Added: updated Medicare item numbers (care plans, mental health plans, health assessments, FPS)
+1. Check the current item numbers and rules on MBS Online and the RACGP / Services Australia pages before changing anything (e.g. the July 2025 replacement of GP Management Plans and Team Care Arrangements with the GP Chronic Condition Management Plan, and any mental health plan and face-to-face / video / phone changes).
+2. Update every place the app shows these numbers — the health assessment and care plan guides, the mental health plan guide, the FPS guide, worked examples, letter templates and presentation sheets that quote them — and show the date checked with a link to the source.
+3. Old numbers stay only as "replaced by…" notes, never as current advice. Anything that can't be confirmed from an official source is flagged instead of guessed.
+4. Add a test that no sheet or guide still lists a retired item number as current.
+5. Record this task in the roadmap.
