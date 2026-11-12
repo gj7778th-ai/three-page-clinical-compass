@@ -1,11 +1,206 @@
-## GP Atlas batch 2026-11-10
+## GP Atlas batch 2026-11-11
 
-Generated **3**, failed **2**, model `gpt-4o-mini`, tokens 84879+25739, est. cost US$0.0282
+Generated **24**, failed **176**, model `gpt-4o-mini`, tokens 3300124+789399, est. cost US$0.9687
 
 All sources are marked *unverified* - please check references before merging. Do not merge without review.
 
-- p1242 I take many medications and want to reduce my treatment burden safely. - ok
-- p1245 I need help transitioning from hospital to home. - missing/empty: drugs
-- p1276 I am considering in vitro fertilisation (IVF). - missing/empty: gpDomains
-- p1283 I have bleeding or pain after an embryo transfer. - ok
-- p1285 My IVF cycle has failed and I need emotional support. - ok
+- p1245 I need help transitioning from hospital to home. - missing/empty: differentials
+- p1276 I am considering in vitro fertilisation (IVF). - ok
+- p1286 I have experienced repeated implantation failure. - ok
+- p1287 I am considering using donor eggs. - too short (8435 chars)
+- p1288 I am considering using donor sperm. - missing/empty: differentials; no drugs listed and insufficient non-pharmacological management
+- p1289 My partner and I are considering embryo donation. - missing/empty: differentials; too short (7611 chars); no drugs listed and insufficient non-pharmacological management
+- p1290 I want to understand the medical implications of donor conception. - missing/empty: differentials; missing/empty: openingQuestions; too short (8010 chars); no drugs listed and insufficient non-pharmacological management
+- p1291 I am considering surrogacy and need advice about the medical pathway. - missing/empty: differentials; missing/empty: openingQuestions
+- p1292 I need advice about the health implications of a multiple pregnancy. - ok
+- p1293 I am considering elective single-embryo transfer. - ok
+- p1294 I want to discuss genetic testing of embryos with my fertility specialist. - too short (8195 chars); no drugs listed and insufficient non-pharmacological management
+- p1295 I have frozen embryos and need advice about ongoing storage decisions. - missing/empty: differentials; too short (8938 chars)
+- p1296 I am separating from my partner and we disagree about stored embryos. - missing/empty: differentials; too short (8586 chars)
+- p1297 My partner and I disagree about whether to continue fertility treatment. - missing/empty: differentials
+- p1298 I want to understand the emotional effects of fertility treatment. - missing/empty: differentials; too short (8034 chars)
+- p1299 I need help understanding the costs, rebates and eligibility requirements for IVF. - missing/empty: examination; missing/empty: investigations; missing/empty: differentials; missing/empty: conditionMgmt; too short (6072 chars); no drugs listed and insufficient non-pharmacological mana
+- p1300 I want a second opinion about my fertility treatment plan. - missing/empty: differentials; missing/empty: openingQuestions
+- p1326 I want information about becoming an organ donor after death. - missing/empty: examination; missing/empty: investigations; missing/empty: referral; missing/empty: safetyNet; too short (5426 chars); no drugs listed and insufficient non-pharmacological management
+- p1327 I want to understand how to record my organ donation decision in Australia. - missing/empty: investigations; missing/empty: differentials; missing/empty: referral; missing/empty: openingQuestions; too short (6417 chars); no drugs listed and insufficient non-pharmacological mana
+- p1328 My family disagrees with my decision to become an organ donor. - missing/empty: referral; missing/empty: discriminators; too short (7532 chars); no drugs listed and insufficient non-pharmacological management
+- p1329 I need to discuss organ donation with my family. - missing/empty: differentials; missing/empty: openingQuestions; too short (7302 chars); no drugs listed and insufficient non-pharmacological management
+- p1330 I want to know whether my medical history affects my eligibility to donate organs. - missing/empty: differentials
+- p1331 I want to become a living kidney donor. - missing/empty: differentials
+- p1332 I am considering donating part of my liver to a relative. - too short (8883 chars)
+- p1333 My family member needs a transplant and has asked me to donate. - missing/empty: differentials
+- p1334 I feel pressured to become a living organ donor. - missing/empty: differentials; too short (8475 chars)
+- p1335 I want to withdraw from consideration as a living donor. - missing/empty: referral; too short (8312 chars)
+- p1336 I am concerned about the medical risks of living donation. - ok
+- p1337 I need help understanding the psychological assessment for living donation. - missing/empty: differentials; missing/empty: openingQuestions; too short (7491 chars)
+- p1338 I am considering paired kidney donation. - ok
+- p1339 I want to understand the difference between living and deceased donation. - missing/empty: differentials; missing/empty: referral; too short (6424 chars); no drugs listed and insufficient non-pharmacological management
+- p1340 I need advice about organ donation and my religious or cultural beliefs. - missing/empty: examination; missing/empty: investigations; missing/empty: differentials; too short (6942 chars); no drugs listed and insufficient non-pharmacological management
+- p1341 I have been diagnosed with organ failure and need a transplant referral. - missing/empty: differentials
+- p1342 I am awaiting a transplant and need help managing my health. - missing/empty: differentials; missing/empty: gpDomains
+- p1343 I have developed symptoms while taking immunosuppressive medication after - ok
+- p1344 I need vaccination advice after an organ transplant. - missing/empty: differentials
+- p1345 I am concerned about infection risk after transplantation. - ok
+- p1346 I need help coordinating shared care with my transplant centre. - missing/empty: differentials
+- p1347 I am experiencing emotional distress while waiting for a transplant. - missing/empty: differentials
+- p1348 I am a transplant recipient and want advice about returning to work. - missing/empty: differentials
+- p1349 I need advice about medication continuity while travelling after transplantation. - missing/empty: differentials
+- p1350 I want to discuss ethical concerns about organ allocation, donor consent or transplant - missing/empty: differentials; missing/empty: referral; too short (6841 chars); no drugs listed and insufficient non-pharmacological management
+- p1351 A patient demands antibiotics despite having an illness that appears viral. - missing/empty: differentials
+- p1352 A patient insists on an investigation that is unlikely to benefit them. - missing/empty: openingQuestions; too short (8519 chars)
+- p1353 A patient requests a medication that the GP considers unsafe. - missing/empty: discriminators; missing/empty: openingQuestions; too short (6449 chars)
+- p1354 A patient requests a controlled drug without sufficient clinical justification. - missing/empty: openingQuestions; too short (8483 chars)
+- p1355 A patient requests a medical certificate for a condition that has not been adequately - missing/empty: differentials; too short (8877 chars)
+- p1356 A patient asks the GP to backdate a certificate. - missing/empty: examination; missing/empty: investigations; missing/empty: differentials; missing/empty: referral; missing/empty: discriminators; missing/empty: openingQuestions; too short (3471 chars)
+- p1357 A patient asks the GP to exaggerate their disability in an insurance report. - missing/empty: differentials
+- p1358 An employer requests a patient's diagnosis without the patient's consent. - too short (8123 chars); no drugs listed and insufficient non-pharmacological management; source year invalid: 1988
+- p1359 A parent requests confidential information from their adolescent child's consultation. - missing/empty: investigations; missing/empty: openingQuestions
+- p1360 Separated parents disagree about access to a child's medical records. - missing/empty: differentials; missing/empty: openingQuestions; too short (7571 chars); no drugs listed and insufficient non-pharmacological management
+- p1361 A competent adult refuses a potentially life-saving treatment. - missing/empty: differentials; missing/empty: referral; missing/empty: discriminators; too short (7478 chars); no drugs listed and insufficient non-pharmacological management
+- p1362 A patient appears unable to understand the consequences of a major treatment decision. - missing/empty: differentials; too short (8804 chars); no drugs listed and insufficient non-pharmacological management
+- p1363 A family asks the GP to withhold a serious diagnosis from a competent patient. - missing/empty: investigations; missing/empty: discriminators; missing/empty: openingQuestions; too short (5112 chars)
+- p1364 A patient asks the GP not to disclose a diagnosis to their family. - missing/empty: gpDomains; too short (8145 chars)
+- p1365 A patient requests treatment that conflicts with their religious or cultural beliefs. - missing/empty: differentials; too short (8412 chars)
+- p1366 A patient requests an intervention that conflicts with the GP's professional judgement. - missing/empty: differentials; missing/empty: openingQuestions; too short (7797 chars)
+- p1367 A GP discovers that a colleague may have made a serious clinical error. - too short (6608 chars)
+- p1368 A GP suspects another clinician is practising while impaired. - missing/empty: differentials; too short (8723 chars)
+- p1369 A pharmaceutical company offers the GP a benefit linked to prescribing its product. - missing/empty: discriminators; too short (5944 chars); no drugs listed and insufficient non-pharmacological management
+- p1370 A patient offers the GP an expensive gift. - missing/empty: investigations; missing/empty: drugs; missing/empty: referral; missing/empty: discriminators; missing/empty: openingQuestions; too short (3175 chars)
+- p1371 A patient asks the GP to treat a family member outside normal clinical processes. - missing/empty: openingQuestions; too short (6595 chars); no drugs listed and insufficient non-pharmacological management
+- p1372 A patient asks the GP to alter a clinical record after a dispute. - missing/empty: drugs; missing/empty: discriminators; missing/empty: openingQuestions; too short (5359 chars)
+- p1373 A GP discovers an error in a previously issued medical report. - missing/empty: examination; missing/empty: investigations; missing/empty: referral; too short (5219 chars); no drugs listed and insufficient non-pharmacological management
+- p1374 A patient requests an unnecessary test mainly for reassurance. - missing/empty: investigations; too short (8081 chars)
+- p1375 A GP must balance a patient's preference with limited healthcare resources. - too short (7359 chars)
+- p1376 A patient wants to withdraw consent after a procedure has been arranged. - missing/empty: investigations; missing/empty: drugs; too short (6741 chars)
+- p1377 A patient requests an interpreter but their relative insists on translating. - missing/empty: differentials; missing/empty: drugs; missing/empty: discriminators; too short (5525 chars)
+- p1378 A patient with limited English proficiency needs to make a complex treatment decision. - missing/empty: differentials; missing/empty: discriminators; missing/empty: openingQuestions; missing/empty: gpDomains; too short (6584 chars)
+- p1379 A patient with an intellectual disability needs support to understand a treatment option. - missing/empty: differentials; too short (8029 chars); no drugs listed and insufficient non-pharmacological management
+- p1380 A patient with fluctuating cognition needs assessment of decision-making capacity. - missing/empty: differentials
+- p1381 A family member claims authority to make decisions for a patient. - too short (7963 chars); no drugs listed and insufficient non-pharmacological management
+- p1382 A substitute decision-maker disagrees with the patient's previously expressed wishes. - missing/empty: differentials
+- p1383 A patient with dementia refuses assistance with personal care. - missing/empty: differentials
+- p1384 A patient asks the GP to disclose confidential information to a third party. - missing/empty: differentials; missing/empty: drugs; too short (8767 chars)
+- p1385 A patient asks the GP to keep information secret when another person may be at risk. - too short (8584 chars); no drugs listed and insufficient non-pharmacological management
+- p1386 A patient discloses possible child abuse but asks the GP not to report it. - missing/empty: differentials; too short (7610 chars); no drugs listed and insufficient non-pharmacological management
+- p1387 A young person requests confidential contraception or sexual health care. - missing/empty: differentials; missing/empty: drugs; missing/empty: discriminators; too short (6623 chars)
+- p1388 A young person discloses a potentially exploitative sexual relationship. - missing/empty: differentials; too short (7759 chars)
+- p1389 A patient reports domestic violence but does not want police involvement. - missing/empty: differentials; missing/empty: openingQuestions; too short (7670 chars)
+- p1390 A patient has injuries suggesting non-accidental harm but denies being abused. - missing/empty: discriminators; missing/empty: openingQuestions; too short (7367 chars)
+- p1391 A patient asks the GP to provide a statement supporting a disputed legal claim. - missing/empty: differentials; too short (7246 chars); no drugs listed and insufficient non-pharmacological management
+- p1392 A patient contacts the GP through social media and requests clinical advice. - too short (8440 chars); no drugs listed and insufficient non-pharmacological management
+- p1393 A former patient attempts to establish a personal or romantic relationship with the GP. - missing/empty: investigations; missing/empty: differentials; too short (7601 chars); no drugs listed and insufficient non-pharmacological management
+- p1394 A GP recognises a patient as a close friend or family member of someone they know. - missing/empty: differentials; too short (6633 chars); no drugs listed and insufficient non-pharmacological management
+- p1395 A GP's personal beliefs may affect access to a requested service. - missing/empty: discriminators; missing/empty: openingQuestions; too short (6060 chars)
+- p1396 A patient complains that they have experienced discrimination in healthcare. - missing/empty: differentials; missing/empty: openingQuestions
+- p1397 A patient requests access to their medical records and disputes the contents. - missing/empty: examination; missing/empty: investigations; missing/empty: referral; missing/empty: discriminators; missing/empty: openingQuestions; too short (4358 chars)
+- p1398 A GP needs to correct an inaccurate or incomplete clinical record. - missing/empty: differentials; missing/empty: conditionMgmt; missing/empty: referral; missing/empty: safetyNet; too short (5568 chars); no drugs listed and insufficient non-pharmacological management; 
+- p1399 A patient asks for another clinician's confidential notes. - missing/empty: triage; missing/empty: history; missing/empty: examination; missing/empty: investigations; missing/empty: differentials; missing/empty: referral; missing/empty: openingQuestions; too sh
+- p1400 A GP must decide whether disclosure without consent is justified by a serious risk or legal - missing/empty: investigations; missing/empty: differentials; no drugs listed and insufficient non-pharmacological management
+- p1401 I need a Centrelink medical certificate. - missing/empty: differentials; too short (7284 chars)
+- p1402 I need medical evidence for a Disability Support Pension application. - ok
+- p1403 I need a report describing why my illness prevents me from working. - missing/empty: differentials
+- p1404 I need a medical certificate for an extension of income support. - missing/empty: discriminators; missing/empty: openingQuestions; too short (7117 chars)
+- p1405 I need an assessment of my current work capacity. - missing/empty: differentials
+- p1406 I need a fitness-for-work certificate after illness. - missing/empty: differentials
+- p1407 My employer wants me to return to work before I feel ready. - missing/empty: differentials
+- p1408 I need a certificate recommending modified duties. - missing/empty: differentials
+- p1409 I need a certificate recommending reduced working hours. - missing/empty: differentials; too short (8681 chars)
+- p1410 I need a medical report for a workers compensation claim. - ok
+- p1411 I need a progress certificate following a workplace injury. - missing/empty: differentials
+- p1412 I need a medical report for a motor vehicle accident claim. - missing/empty: differentials
+- p1413 I need a report for a compulsory third-party insurer. - missing/empty: differentials; too short (6978 chars)
+- p1414 I need an income-protection insurance report. - missing/empty: differentials; missing/empty: openingQuestions
+- p1415 I need a life insurance medical report. - ok
+- p1416 I need a travel insurance medical certificate. - ok
+- p1417 I need a report supporting a cancellation or refund because of illness. - missing/empty: differentials; too short (7930 chars)
+- p1418 I need a report for a superannuation-related disability claim. - missing/empty: differentials
+- p1419 I need a medical report for a legal proceeding. - missing/empty: differentials; missing/empty: conditionMgmt; missing/empty: referral; missing/empty: safetyNet; missing/empty: gpDomains; too short (5863 chars); no drugs listed and insufficient non-ph
+- p1420 I need a report supporting a request for workplace adjustments. - missing/empty: differentials; missing/empty: openingQuestions; too short (8929 chars)
+- p1421 I need a certificate for university or school special consideration. - missing/empty: differentials; missing/empty: drugs
+- p1422 I need a certificate for an examination deferral. - missing/empty: differentials; missing/empty: drugs; too short (6787 chars)
+- p1423 I need a letter supporting disability-related parking or transport assistance. - too short (8805 chars)
+- p1424 I need a medical report for an aged-care or home-care assessment. - missing/empty: differentials
+- p1425 I need a report for an insurer, but I am concerned that it may not accurately reflect my - too short (8514 chars)
+- p1426 my daughter lives with me part-time and I need to discuss her medical care. - missing/empty: openingQuestions
+- p1427 I have part custody of my child and want access to their medical results. - missing/empty: examination; missing/empty: investigations; missing/empty: differentials; missing/empty: conditionMgmt; missing/empty: referral; missing/empty: openingQuestions; too short (5493 chars);
+- p1428 My child's other parent has requested their medical records. - missing/empty: differentials; no drugs listed and insufficient non-pharmacological management
+- p1429 My child's parents disagree about a proposed treatment. - missing/empty: differentials; missing/empty: openingQuestions; too short (6774 chars); no drugs listed and insufficient non-pharmacological management
+- p1430 I am unsure whether I have legal authority to consent to my child's procedure. - missing/empty: investigations; missing/empty: differentials; too short (7100 chars); no drugs listed and insufficient non-pharmacological management; source year invalid: 1975
+- p1431 My child lives in two households and has different medication routines. - missing/empty: differentials
+- p1432 My child has missed appointments while staying with the other parent. - too short (8942 chars)
+- p1433 I am worried that my child is not receiving prescribed treatment in the other household. - too short (8689 chars)
+- p1434 I need advice about communicating with separated parents without breaching - missing/empty: differentials; missing/empty: referral; missing/empty: discriminators; missing/empty: openingQuestions; too short (7048 chars); no drugs listed and insufficient non-pharmacological mana
+- p1435 My adolescent child wants confidential care that they do not want me to know about. - ok
+- p1436 My child has disclosed something that raises a safeguarding concern. - missing/empty: differentials; missing/empty: openingQuestions; too short (7424 chars); no drugs listed and insufficient non-pharmacological management
+- p1437 I need help coordinating my child's care between school, specialists and both households. - missing/empty: differentials; missing/empty: referral
+- p1438 I am a grandparent caring for a child and need advice about consent. - too short (7963 chars); no drugs listed and insufficient non-pharmacological management
+- p1439 I am a foster carer and need to understand my authority to consent to healthcare. - ok
+- p1440 I am a kinship carer and need help accessing my child's health records. - missing/empty: referral; too short (6323 chars); no drugs listed and insufficient non-pharmacological management
+- p1441 I need a medical report for a family court proceeding. - too short (8556 chars)
+- p1442 I am concerned that a custody dispute is affecting my child's mental health. - missing/empty: differentials; missing/empty: drugs; too short (8072 chars)
+- p1443 I need a report describing my child's medical needs for a parenting arrangement. - missing/empty: differentials
+- p1444 A parent requests information about a child when authority to access the records is - too short (8020 chars); no drugs listed and insufficient non-pharmacological management
+- p1445 A child refuses treatment while their parent insists on proceeding. - too short (8132 chars); no drugs listed and insufficient non-pharmacological management
+- p1446 Parents disagree about vaccination. - missing/empty: differentials; missing/empty: openingQuestions; too short (7824 chars); no drugs listed and insufficient non-pharmacological management
+- p1447 Parents disagree about a child's psychological or developmental assessment. - ok
+- p1448 I need to discuss the impact of family violence on my child's health. - missing/empty: differentials; too short (8636 chars)
+- p1449 I am caring for a child whose usual GP is unavailable. - missing/empty: differentials
+- p1450 I need a coordinated medical plan for a child moving between carers or households. - missing/empty: differentials; too short (8083 chars)
+- p1476 I need a referral to a specialist. - missing/empty: drugs
+- p1477 I need an urgent referral because my symptoms are worsening. - missing/empty: differentials; missing/empty: openingQuestions
+- p1478 I have been waiting a long time for a specialist appointment. - ok
+- p1479 I cannot afford the treatment or investigation recommended to me. - missing/empty: referral; too short (7203 chars)
+- p1480 I need help finding an affordable healthcare service. - no drugs listed and insufficient non-pharmacological management
+- p1481 I want a second opinion because I disagree with my diagnosis. - missing/empty: differentials; too short (8368 chars)
+- p1482 I have received conflicting advice from different specialists. - missing/empty: differentials; missing/empty: openingQuestions; too short (7229 chars)
+- p1483 I need help coordinating care between several specialists. - missing/empty: openingQuestions
+- p1484 I have missed several appointments and need to re-establish care. - missing/empty: differentials; too short (8322 chars)
+- p1485 I have moved to a new area and need a new GP. - too short (6975 chars); no drugs listed and insufficient non-pharmacological management
+- p1486 My regular GP is unavailable and I need continuity of treatment. - missing/empty: differentials; too short (8500 chars)
+- p1487 I need copies of my medical records transferred to another practice. - missing/empty: examination; missing/empty: investigations; missing/empty: drugs; missing/empty: referral; missing/empty: openingQuestions; too short (4823 chars)
+- p1488 I need help understanding an abnormal test result from another provider. - missing/empty: differentials; too short (8279 chars)
+- p1489 I have not received my investigation results and am worried. - missing/empty: differentials; missing/empty: openingQuestions; too short (8393 chars)
+- p1490 I want to know why a referral or investigation was not arranged. - missing/empty: differentials; too short (7712 chars)
+- p1491 I have difficulty accessing healthcare because of transport or mobility problems. - missing/empty: differentials
+- p1492 I need telehealth because I cannot attend the clinic in person. - missing/empty: differentials
+- p1493 I am unsure whether my problem can safely be managed by telehealth. - missing/empty: differentials; too short (8280 chars)
+- p1494 I need an interpreter or communication support to participate in my consultation. - missing/empty: investigations; missing/empty: conditionMgmt; missing/empty: discriminators; missing/empty: openingQuestions; missing/empty: gpDomains; too short (6448 chars)
+- p1495 I am unhappy with the care I received and want to make a complaint. - missing/empty: triage; missing/empty: history; missing/empty: examination; missing/empty: investigations; missing/empty: differentials; missing/empty: referral; too short (4851 chars); no drugs listed
+- p1496 I want to discuss a medical error that affected my treatment. - missing/empty: differentials; too short (7802 chars); no drugs listed and insufficient non-pharmacological management
+- p1497 My GP has advised that my needs are outside their scope of practice. - ok
+- p1498 I need help obtaining treatment when a recommended service is unavailable locally. - missing/empty: differentials; missing/empty: openingQuestions; too short (8892 chars)
+- p1499 I want to discuss my treatment options, including cost, convenience, risk and expected - missing/empty: openingQuestions; too short (8170 chars)
+- p1500 I need a comprehensive review because my medical, psychological, family and social - too short (8794 chars)
+- p1501 I want healthcare that respects my Aboriginal or Torres Strait Islander culture and - missing/empty: differentials
+- p1502 I need help accessing an Aboriginal Community Controlled Health Service. - missing/empty: investigations; missing/empty: gpDomains; too short (7338 chars); no drugs listed and insufficient non-pharmacological management
+- p1503 I want a culturally safe chronic disease review. - missing/empty: differentials
+- p1504 I need to discuss how racism or discrimination has affected my health. - missing/empty: differentials
+- p1505 I need support accessing preventive health checks and screening. - missing/empty: gpDomains; too short (8325 chars)
+- p1506 I have difficulty accessing medicines or follow-up care in my community. - ok
+- p1507 I need a culturally appropriate discussion about mental health or social and emotional - missing/empty: investigations; missing/empty: differentials; missing/empty: gpDomains
+- p1508 I want support involving family or community in my care, with my consent. - missing/empty: differentials; missing/empty: openingQuestions; too short (7904 chars)
+- p1509 I need help coordinating care between a mainstream service and an Aboriginal health - missing/empty: differentials; too short (8396 chars)
+- p1510 I am returning to Country and need a continuity-of-care plan. - missing/empty: differentials; too short (8343 chars)
+- p1511 I need support with antenatal or postnatal care that reflects my cultural preferences. - missing/empty: differentials
+- p1512 I need a culturally safe discussion about alcohol or other drug use. - ok
+- p1513 I need help accessing rehabilitation or specialist care from a remote community. - missing/empty: differentials; no drugs listed and insufficient non-pharmacological management
+- p1514 I want to discuss a family history of chronic disease and prevention. - ok
+- p1515 I have experienced culturally unsafe healthcare and want to raise my concerns. - missing/empty: discriminators; too short (7172 chars); no drugs listed and insufficient non-pharmacological management
+- p1516 I live remotely and cannot easily attend specialist appointments. - too short (8664 chars)
+- p1517 I need a decision about whether to manage an illness locally or arrange transfer. - missing/empty: differentials
+- p1518 I have an acute condition, but the local clinic has limited diagnostic equipment. - missing/empty: differentials
+- p1519 I need advice while waiting for retrieval or ambulance transfer. - missing/empty: differentials; too short (8977 chars)
+- p1520 I need a telehealth review with a specialist because of distance. - too short (8280 chars)
+- p1521 I need a safe follow-up plan when phone or internet access is unreliable. - missing/empty: differentials; missing/empty: openingQuestions; too short (7769 chars)
+- p1522 I need treatment continuity during an extended period away from medical services. - missing/empty: differentials
+- p1523 I need help planning medicines and emergency supplies for remote travel. - missing/empty: differentials
+- p1524 I need a plan for a patient who may deteriorate before retrieval arrives. - too short (7983 chars)
+- p1525 I need to decide whether an investigation can be safely deferred until I reach a larger - ok
+- p1526 I need advice about managing an emergency with limited staff and equipment. - missing/empty: investigations; missing/empty: differentials
+- p1527 I need to coordinate care across a rural hospital, local GP and retrieval service. - ok
+- p1528 I am concerned about confidentiality in a small community where everyone knows one - too short (7740 chars); no drugs listed and insufficient non-pharmacological management
+- p1529 I need healthcare while working or living in a geographically isolated area. - ok
+- p1530 I need a contingency plan for clinic closure, staff shortages or a disrupted supply chain. - missing/empty: differentials
+- p1531 I am a doctor and I think I may be experiencing burnout. - missing/empty: differentials
+- p1532 I am a health professional and need confidential assessment for depression or anxiety. - ok
+- p1533 I am concerned that fatigue is affecting my clinical judgement. - missing/empty: differentials
