@@ -12,7 +12,7 @@ const SOCRATES: [string, string][] = [
 ];
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
-  <tr>{label !== undefined && <td className="lbl whitespace-nowrap">{label}</td>}<td>{q}</td><td className="text-sec-red">{a ? <>If yes → {a}</> : null}</td></tr>
+  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td>{q}</td><td className="text-sec-red">{a ? <>If yes → {a}</> : null}</td></tr>
 );
 const Group = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <div className="mb-[0.8mm] break-inside-avoid"><b className="text-navy">{t}</b><table className="grid-t"><tbody>{children}</tbody></table></div>
@@ -27,8 +27,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
       <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
       <div className="sec-b grid grid-cols-2 items-start gap-[2mm]"><div>
         <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
-          {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
-          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+          {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
+          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group>
         {!nc && p.openingQuestions?.length ? <Group t="Clarify what the patient means">
           {p.openingQuestions.map((q, i) => <Row key={i} label={`“${q.patientSays}”`} q={q.ask} a={q.pointsTo} />)}
