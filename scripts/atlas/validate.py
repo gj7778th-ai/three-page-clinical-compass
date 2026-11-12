@@ -8,6 +8,10 @@ COND_REQUIRED = ["title", "system", "short", "long", "sourceMeta"]
 PLACEHOLDERS = re.compile(r"lorem ipsum|\bTBD\b|\bTODO\b|\[insert|placeholder|example drug|drug name here|"
                           r"\bXXX\b|treat the (underlying )?cause and refer|as per (local )?guidelines only|"
                           r"consult (a|your) (doctor|physician)\.?$", re.I)
+NONCLIN = re.compile(r"form|certificate|centrelink|ndis|insurance|work ?cover|complain|legal|consent|capacity|"
+    r"advance|directive|refus|ethic|dilemma|record|custody|donat|report|letter|licen[cs]e|driv|fitness|"
+    r"guardian|power of attorney|confidential|anxi|depress|mental|stress|grief|suicid|self-harm|worry|understand|advice|"
+    r"know|want|need help|cultur|religio|prescription|referral|medicare|cost|afford", re.I)
 STOP = set("doctor i have my is am the a an of and or with in on to for it has been feel feeling pain".split())
 
 def _text(o):
@@ -24,6 +28,9 @@ def validate(kind, n, expected_title, doc):
     if not isinstance(doc, dict):
         return ["not a JSON object"]
     req = PRES_REQUIRED if kind == "presentations" else COND_REQUIRED
+    if kind == "presentations" and NONCLIN.search(expected_title or ""):
+        # non-clinical / mental health: no ABCDE triage, differentials or discriminators required
+        req = [k for k in req if k not in ("triage", "differentials", "discriminators", "drugs")]
     for k in req:
         if k == "drugs" and kind == "presentations" and doc.get(k) == []:
             continue  # explicitly empty is acceptable when substantive non-drug care is provided
