@@ -110,7 +110,7 @@ export function SheetOne({ p }: { p: Presentation }) {
             <div className="mt-[0.6mm]">
               <b className="text-sec-red">Unwell / unstable – start ABCDE:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
               <table className="grid-t mt-[0.4mm]"><tbody>
-                {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl whitespace-nowrap"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
+                {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
               </tbody></table>
               {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if ANY of:</b><Ticks items={p.triage.call000} cross /></> : null}
             </div>
@@ -121,7 +121,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>}
           {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>
-              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl whitespace-nowrap">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
+              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><b>{v.ddx}</b></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
           {!nc && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
