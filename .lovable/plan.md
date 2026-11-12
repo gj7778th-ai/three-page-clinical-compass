@@ -29,3 +29,8 @@ The safe import pathway for outside drafts (duplicate rejection, keep catalogue 
 3. Old numbers stay only as "replaced by…" notes, never as current advice. Anything that can't be confirmed from an official source is flagged instead of guessed.
 4. Add a test that no sheet or guide still lists a retired item number as current.
 5. Record this task in the roadmap.
+
+## Added: coloured key words in every section
+- On presentation and condition sheets, key words in each section are highlighted automatically: **green** for medicine names and doses, **blue** for medicine classes and key clinical terms (diagnoses, red-flag signs, key tests). Existing common/uncommon/rare colours stay as they are.
+- Done on screen from a fixed word list — no sheet files are rewritten and no credits are used. Works for sheets already written and new ones.
+- Test that a known medicine shows green, a known class shows blue, and ordinary words are untouched.
