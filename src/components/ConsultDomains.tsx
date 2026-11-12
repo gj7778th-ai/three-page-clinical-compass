@@ -23,7 +23,7 @@ export function ConsultDomains({ p }: { p: Presentation }) {
         </div>}
         <table className="grid-t"><thead><tr><th>GP responsibility</th><th>Ask</th><th>Assess / act</th><th>Document</th></tr></thead><tbody>
           {gpDomainRows(p.number).map((r, i) => <tr key={r.domain} className={r.focused ? "bg-secondary/60" : ""}>
-            <td className="lbl whitespace-nowrap">{i + 1}. {r.domain}{r.focused ? <b className="text-sec-red"> ★</b> : null}</td>
+            <td className="lbl">{i + 1}. {r.domain}{r.focused ? <b className="text-sec-red"> ★</b> : null}</td>
             <td>{r.ask}</td><td>{r.assess}{r.act !== r.assess ? <> → <b>{r.act}</b></> : null}</td><td>{r.doc}</td></tr>)}
         </tbody></table>
         {gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
