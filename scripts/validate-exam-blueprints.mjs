@@ -11,9 +11,9 @@ if(!Array.isArray(data.exams)||data.exams.length<13)errors.push('Expected 13 exa
 for(const e of data.exams){
  if(ids.has(e.id)) errors.push('Duplicate exam id: '+e.id);ids.add(e.id);
  if(!e.sources?.length || e.sources.some(s=>!/^https:\/\//.test(s.url)||!s.verifiedOn||s.authority!=='official'))errors.push(e.id+': source metadata missing');
- if(e.specialtyPercentages!==null){
-  const vals=Object.values(e.specialtyPercentages);
-  if(!vals.length||vals.some(x=>typeof x!=='number'||x<0)||Math.abs(vals.reduce((a,b)=>a+b,0)-100)>0.01)errors.push(e.id+': invalid weights');
+ for(const [name,weights] of [['specialty',e.specialtyPercentages],['patient group',e.patientGroupPercentages??null]])if(weights!==null){
+  const vals=Object.values(weights);
+  if(!vals.length||vals.some(x=>typeof x!=='number'||x<0)||Math.abs(vals.reduce((a,b)=>a+b,0)-100)>0.01)errors.push(e.id+': invalid '+name+' weights');
  }
  for(const d of e.domains||[])if(d.percent!==null&&(typeof d.percent!=='number'||d.percent<0||d.percent>100))errors.push(e.id+': invalid domain percentage');
  if(e.items!==null&&(!Number.isInteger(e.items)||e.items<1))errors.push(e.id+': invalid item count');
@@ -24,6 +24,7 @@ for(const e of data.exams){
  if(e.id==='racgp-kfp'&&(e.items!==70||e.format!=='multiple-selection'))errors.push('RACGP KFP format regression');
  if(e.id==='acrrm-stamps'&&(!e.rubric.includes('48 ratings')||!e.rubric.includes('336')||e.items!==8))errors.push('ACRRM StAMPS scoring regression');
  if(e.id==='rnzcgp-gpep'&&(e.items!==null||e.durationMinutes!==null))errors.push('RNZCGP unsupported exam counts');
- if(e.id==='amc-mcq'&&(!e.specialtyPercentages||Math.abs(Object.values(e.specialtyPercentages).reduce((a,b)=>a+b,0)-100)>0.01))errors.push('AMC V8 patient-group weights missing');
+ if(e.id==='amc-mcq'&&(e.specialtyPercentages!==null||!e.patientGroupPercentages||Math.abs(Object.values(e.patientGroupPercentages).reduce((a,b)=>a+b,0)-100)>0.01))errors.push('AMC V8 patient-group weights incorrectly classified');
+ if(e.id==='amc-clinical'&&(e.items!==16||e.scoredStations!==14||e.pilotStations!==2||e.restStations!==4))errors.push('AMC clinical pilot/scored station regression');
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('PASS: '+data.exams.length+' exam configurations; version '+data.blueprintVersion+'; generation disabled');
