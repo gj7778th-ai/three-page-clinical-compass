@@ -15,7 +15,7 @@ export function FitSheet({ children }: { children: ReactNode }) {
         el.scrollHeight > el.clientHeight + 1 ||
         [...el.querySelectorAll<HTMLElement>(".sec-b")].some((b) => b.scrollHeight > b.clientHeight + 1);
       el.classList.remove("sheet-grow");
-      while (over() && size > 7.6) {
+      while (over() && size > 6.6) {
         size -= 0.15;
         el.style.fontSize = size.toFixed(2) + "pt";
       }
