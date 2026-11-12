@@ -159,8 +159,8 @@ export function SheetExam({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
-      <div className="grid min-h-0 grid-cols-[1.2fr_1fr] gap-[2mm]">
-        <div className="flex flex-col gap-[2mm] min-h-0">
+      <div className="grid min-h-0 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-[2mm]">
+        <div className="flex min-w-0 flex-col gap-[2mm] min-h-0">
           <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
             <table className="grid-t"><tbody>
               {p.examination?.map((e, i) => { const m = bestMatch(e.area + " " + e.detail, f?.exam, (x) => x.sign + " " + x.suggests);
@@ -168,7 +168,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             </tbody></table>
           </Sec>
           {f?.exam?.length ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
-            <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
+            <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
           </Sec> : null}
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
@@ -183,7 +183,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             </Sec>
           )}
         </div>
-        <div className="flex flex-col gap-[2mm] min-h-0">
+        <div className="flex min-w-0 flex-col gap-[2mm] min-h-0">
           <Sec n="5" title="Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-sec-red">{pos}</td></tr>; })}</tbody></table>
@@ -193,7 +193,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
           </Sec> : null}
           {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
-            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="whitespace-nowrap text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
+            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table>
           </Sec> : null}
           {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
             <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
@@ -201,7 +201,7 @@ export function SheetExam({ p }: { p: Presentation }) {
           </Sec>}
         </div>
       </div>
-      {p.riskTool?.rows?.length ? <div className="grid grid-cols-[2.1fr_1fr] gap-[2mm]">
+      {p.riskTool?.rows?.length ? <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] gap-[2mm]">
         <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
           <table className="grid-t">
             <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
@@ -213,10 +213,10 @@ export function SheetExam({ p }: { p: Presentation }) {
         </Sec>
       </div> : null}
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
-        <div className="flex items-stretch gap-[1mm]">
+        <div className="flex flex-wrap items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (
-            <div key={i} className="flex flex-1 items-center gap-[1mm]">
-              <div className="flex-1 rounded-[2mm] border-2 border-sec-orange bg-accent p-[1mm] text-center font-semibold">{s}</div>
+            <div key={i} className="flex min-w-[28mm] flex-1 items-center gap-[1mm]">
+              <div className="min-w-0 flex-1 break-words rounded-[2mm] border-2 border-sec-orange bg-accent p-[1mm] text-center font-semibold leading-tight">{s}</div>
               {i < p.pathway.length - 1 && <span className="font-bold text-sec-red">➜</span>}
             </div>
           ))}
@@ -244,7 +244,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
         </div>
       </Sec>
       {(p.masquerades?.length || p.notToBeMissed?.length) ? (
-        <div className="grid grid-cols-2 gap-[2mm]">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
           <Sec title="Masquerades to Rule Out (Murtagh)" color="orange">
             <table className="grid-t"><tbody>{p.masquerades?.map((m, i) => <tr key={i}><td className="lbl">{m.masquerade}</td><td>{m.clue}</td></tr>)}</tbody></table>
           </Sec>
@@ -298,7 +298,7 @@ export function SheetThree({ p }: { p: Presentation }) {
           ))}</tbody>
         </table>
       </Sec>
-      <div className="grid grid-cols-2 gap-[2mm]">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
         <Sec title="⚠ High-Risk Interactions" color="red"><Ticks items={p.interactionAlerts} cross /></Sec>
         <Sec title="Special Populations" color="teal">
           {p.specialPopulations?.map((s, i) => <p key={i} className="mb-[0.5mm]"><b className="text-navy">{s.group}:</b> <GreenDrugs text={s.advice} /></p>)}
