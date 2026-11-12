@@ -5,7 +5,8 @@ export type ExamDomain={name:string;percent:number|null};
 export type ExamBlueprint={
  id:string;college:string;exam:string;format:string;items:number|null;durationMinutes:number|null;
  readingMinutesPerCase?:number;consultationMinutesPerCase?:number;domains:ExamDomain[];
- specialtyPercentages:Record<string,number>|null;patientGroups:string[];rubric:string;
+ specialtyPercentages:Record<string,number>|null;patientGroupPercentages?:Record<string,number>;patientGroups:string[];rubric:string;
+ scoredStations?:number;pilotStations?:number;restStations?:number;
  sources:ExamSource[];status:string;notes?:string;
 };
 export const BLUEPRINT_VERSION=registry.blueprintVersion;
@@ -18,9 +19,11 @@ export function validateBlueprint(b:ExamBlueprint):string[]{
  if(b.items!==null&&(!Number.isInteger(b.items)||b.items<1))errors.push("Invalid question count");
  if(b.durationMinutes!==null&&(!Number.isFinite(b.durationMinutes)||b.durationMinutes<=0))errors.push("Invalid duration");
  for(const domain of b.domains)if(domain.percent!==null&&(!Number.isFinite(domain.percent)||domain.percent<0||domain.percent>100))errors.push("Invalid domain percentage");
- if(b.specialtyPercentages!==null){
-  const weights=Object.values(b.specialtyPercentages);
-  if(!weights.length||weights.some(x=>!Number.isFinite(x)||x<0)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.01)errors.push("Published group weights must sum to 100%");
+ for(const [label,allocation] of [["specialty",b.specialtyPercentages],["patient-group",b.patientGroupPercentages??null]] as const){
+ if(allocation!==null){
+  const weights=Object.values(allocation);
+  if(!weights.length||weights.some(x=>!Number.isFinite(x)||x<0)||Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.01)errors.push(label+" published weights must sum to 100%");
+ }
  }
  return errors;
 }
