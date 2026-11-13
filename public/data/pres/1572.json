@@ -1,0 +1,626 @@
+{
+ "id": "p-1572",
+ "number": 1572,
+ "n": 1572,
+ "title": "I am concerned about a privacy or cybersecurity incident involving my medical records.",
+ "shortTitle": "Medical Records Privacy/Cybersecurity Incident",
+ "subtitle": "Assessment and response to suspected unauthorised access, disclosure, loss, ransomware, or data integrity breach affecting health information",
+ "objectives": [
+  "Identify immediate patient safety and privacy risks after a records incident",
+  "Distinguish accidental disclosure, unauthorised access, data loss, ransomware/system outage scenarios",
+  "Escalate correctly within the practice, health service, and notifiable data breach pathways",
+  "Preserve evidence and maintain clinical care continuity while limiting further harm",
+  "Provide patient-centred counselling, documentation, follow-up, and preventive actions"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Not usually relevant unless the incident coincides with acute distress, panic, or self-harm risk."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Assess for hyperventilation, panic symptoms, or severe anxiety after disclosure of sensitive information."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Check pulse, BP, syncope risk if the patient is acutely distressed or frail."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Assess mental state, confusion, capacity, acute agitation, and self-harm risk if sensitive records were exposed."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Clarify what was exposed: identity data, pathology, letters, images, medications, sexual health, mental health, Aboriginal and Torres Strait Islander status, or other sensitive information."
+   }
+  ],
+  "call000": [
+   "Current suicidal intent, severe agitation, or psychosis triggered by disclosure of highly sensitive information",
+   "Threats of violence, stalking, or immediate personal safety risk after a privacy breach",
+   "Acute medical deterioration because critical results, discharge instructions, or medicines were withheld, delayed, or altered due to system failure",
+   "Major system outage causing inability to provide time-critical care, dispense essential medicines, or access allergy/anticoagulation information"
+  ]
+ },
+ "history": {
+  "mnemonic": "PRIVACY",
+  "items": [
+   {
+    "letter": "P",
+    "label": "Privacy event",
+    "detail": "What exactly happened, and how did you find out? Was it a wrong recipient, portal issue, lost device, suspicious login, ransom note, or someone in the practice viewing your file?"
+   },
+   {
+    "letter": "R",
+    "label": "Records involved",
+    "detail": "Which records were involved: referrals, pathology, imaging, prescriptions, discharge summaries, photos, mental health notes, sexual health, or Medicare/identity details?"
+   },
+   {
+    "letter": "I",
+    "label": "Integrity",
+    "detail": "Were the records only viewed, or also changed, deleted, merged, or exported? Do any allergies, medicines, diagnoses, or contact details now look wrong?"
+   },
+   {
+    "letter": "V",
+    "label": "Vulnerability",
+    "detail": "Are you worried about identity theft, blackmail, discrimination, family violence, stalking, workplace issues, or personal safety?"
+   },
+   {
+    "letter": "A",
+    "label": "Access and accounts",
+    "detail": "Has anyone else accessed your patient portal, email, shared device, or passwords? Were there unexpected login alerts, password resets, or unread messages marked as read?"
+   },
+   {
+    "letter": "C",
+    "label": "Continuity of care",
+    "detail": "Do you need urgent scripts, pathology follow-up, results, or a safe copy of your medicines and allergies for another doctor?"
+   },
+   {
+    "letter": "Y",
+    "label": "Your communication preferences",
+    "detail": "What is the safest way to contact you? Is it safe to leave voicemail, SMS, email, or send letters to your home address?"
+   }
+  ]
+ },
+ "openingQuestions": [
+  {
+   "patientSays": "I think someone saw my records or sent them to the wrong person.",
+   "ask": "What exactly happened, and how did you find out? Was it an email, SMS, portal message, printed record, phone call, lost device, or someone in the practice? Do you know what information was exposed and who may have accessed it?",
+   "pointsTo": "Clarifies the incident type, likely scope, and whether this is a privacy breach, cybersecurity event, or both."
+  },
+  {
+   "patientSays": "My results or letters are appearing where they should not.",
+   "ask": "Which records were involved: referrals, pathology, imaging, prescriptions, discharge summaries, photos, mental health notes, sexual health, or Medicare/identity details? Were they only viewed, or also changed, deleted, or exported?",
+   "pointsTo": "Determines data categories, integrity issues, and whether clinical decisions may be affected by altered records."
+  },
+  {
+   "patientSays": "I can’t get into my portal / the system is down.",
+   "ask": "When did access stop, is it everyone or just you, and have you seen ransom messages, suspicious login prompts, or unexpected password-reset emails? Was any device lost or stolen?",
+   "pointsTo": "Suggests ransomware, account compromise, phishing, or outage; lost/stolen devices raise immediate containment needs."
+  },
+  {
+   "patientSays": "I’m worried someone will use my information.",
+   "ask": "Are you worried about identity theft, blackmail, discrimination, family conflict, workplace issues, or physical safety? Do you need a safe way to contact you, and is it safe to leave voicemail or email messages?",
+   "pointsTo": "Identifies downstream harms and preferred communication channels for containment and support."
+  },
+  {
+   "patientSays": "I need my records for another doctor, but I’m not sure what is safe now.",
+   "ask": "Do you need urgent care, scripts, or a summary of allergies and medicines? Would you like help checking what records are correct and arranging a secure copy for your care team?",
+   "pointsTo": "Preserves continuity of care while reducing re-exposure and supporting record reconciliation."
+  }
+ ],
+ "discriminators": [
+  {
+   "cause": "Accidental disclosure",
+   "question": "Was the wrong message, letter, image, or file sent to an unintended recipient by mistake?",
+   "positive": "Single unintended recipient, no evidence of system compromise, often a one-off human error",
+   "followUp": "Notify privacy lead, document what was disclosed, contact recipient for deletion/return, advise patient on likely impact and rights"
+  },
+  {
+   "cause": "Unauthorised internal access",
+   "question": "Do you suspect someone inside the practice viewed your file without a care reason?",
+   "positive": "Curiosity access, access by non-treating staff, or repeated access outside usual care",
+   "followUp": "Audit log review, restrict access, preserve evidence, manage as potential notifiable data breach"
+  },
+  {
+   "cause": "External cyberattack",
+   "question": "Did you receive strange emails, password resets, ransom notes, or notice locked files/changed extensions?",
+   "positive": "Multiple users affected, widespread outages, unusual encryption, or exfiltration warning signs",
+   "followUp": "Activate incident response, isolate systems, change credentials, involve IT/security and senior leadership"
+  },
+  {
+   "cause": "Lost or stolen device",
+   "question": "Was a laptop, phone, USB drive, paper file, or medication chart lost or stolen?",
+   "positive": "Portable device or paper record missing, with possible unencrypted data exposure",
+   "followUp": "Remote wipe if possible, assess encryption, change access credentials, notify relevant authorities as needed"
+  },
+  {
+   "cause": "Record integrity error",
+   "question": "Were the records changed, merged incorrectly, or attached to the wrong patient?",
+   "positive": "Mismatched demographics, wrong pathology/image, duplicate chart, or altered medication/allergy history",
+   "followUp": "Immediate clinical reconciliation, lock incorrect documents, correct source data, notify patients/receiving clinicians"
+  },
+  {
+   "cause": "Patient portal compromise",
+   "question": "Has anyone else accessed your patient portal or email account?",
+   "positive": "Unexpected login alerts, unread messages marked read, changes to contact details, or appointment tampering",
+   "followUp": "Reset passwords, enable multifactor authentication, review contacts and notifications, assess linked email compromise"
+  }
+ ],
+ "riskFactors": [
+  {
+   "group": "Patient factors",
+   "detail": "Identity theft concerns, family violence, coercive control, stalking, mental health vulnerability, safety-dependent confidentiality, shared devices or accounts"
+  },
+  {
+   "group": "Record sensitivity",
+   "detail": "Sexual health, mental health, fertility, pregnancy, termination, family violence, child protection, Aboriginal and Torres Strait Islander status, HIV/hepatitis, genetic, medico-legal records"
+  },
+  {
+   "group": "Practice/system factors",
+   "detail": "Poor access controls, shared logins, weak passwords, absent multifactor authentication, outdated software, unencrypted devices, inadequate audit logs"
+  },
+  {
+   "group": "Cybersecurity exposures",
+   "detail": "Phishing, credential reuse, malware, ransomware, remote access tools, lost/stolen portable media, unsecured email forwarding"
+  }
+ ],
+ "examination": [
+  {
+   "area": "Immediate safety",
+   "detail": "Distress, panic, self-harm risk, agitation, intoxication, capacity to understand the incident and its implications"
+  },
+  {
+   "area": "Communication preferences",
+   "detail": "Safe phone number, email, written mail, interpreter needs, need for secrecy from household members or employer"
+  },
+  {
+   "area": "Affected care",
+   "detail": "Confirm whether any allergies, medications, test results, referrals, appointments, or care plans are incorrect or inaccessible"
+  },
+  {
+   "area": "Evidence of breach",
+   "detail": "Screenshots, message headers, timestamps, account notifications, portal alerts, device loss details, suspicious contacts"
+  },
+  {
+   "area": "Clinical risk from outage",
+   "detail": "Whether essential meds, pathology, anticoagulation, insulin, opioids, or discharge instructions are unavailable"
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Audit trail review",
+   "detail": "Access logs, message logs, export history, login locations, account changes, timestamp correlation"
+  },
+  {
+   "test": "Record reconciliation",
+   "detail": "Compare source documents, medication list, allergies, problem list, recent pathology, imaging, and shared-care records"
+  },
+  {
+   "test": "Cybersecurity review",
+   "detail": "IT security assessment of device encryption, endpoint protection, backups, patch status, and account compromise"
+  },
+  {
+   "test": "Notifiable breach assessment",
+   "detail": "Assess likelihood of serious harm from unauthorised access, disclosure, or loss, and whether containment has reduced risk"
+  },
+  {
+   "test": "Capacity and distress assessment",
+   "detail": "If sensitive information is exposed, assess suicidality, acute anxiety, safeguarding concerns, and decision-making capacity"
+  }
+ ],
+ "pathway": [
+  "Stabilise any urgent clinical or psychological risk first.",
+  "Identify the incident type: disclosure, unauthorised access, data loss, system compromise, or record integrity error.",
+  "Contain the event: stop further access, change credentials, isolate affected accounts/devices, and preserve logs.",
+  "Reconcile the patient record and any affected clinical actions such as scripts, allergies, results, referrals, and appointments.",
+  "Escalate internally to practice manager, privacy lead, IT/security, and senior clinician; document facts, not assumptions.",
+  "Assess whether the incident is a notifiable data breach and follow Australian privacy and health-service processes.",
+  "Communicate clearly with the patient about what is known, what is uncertain, what has been done, and next steps.",
+  "Arrange follow-up to confirm resolution, monitoring, and any downstream support needed."
+ ],
+ "differentials": {
+  "common": [
+   "Accidental email or fax disclosure",
+   "Unintentional release of paper records",
+   "Shared account or weak password compromise",
+   "Portal access issue or temporary system outage",
+   "Wrong-patient record attachment or merge error"
+  ],
+  "lessCommon": [
+   "Internal unauthorised access by staff",
+   "Lost or stolen unencrypted device",
+   "Third-party vendor or cloud service incident",
+   "Phishing with credential theft",
+   "Ransomware with data encryption and possible exfiltration"
+  ],
+  "rare": [
+   "Targeted stalking or coercive-control-related access",
+   "Large-scale health service breach",
+   "Malicious alteration of clinical records",
+   "Threat to life if confidentiality is breached in family violence, sexual assault, or protected health contexts"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Accidental disclosure of medical information",
+   "medicines": "No specific medicine required for the breach itself. If acute anxiety is present, consider short-term symptomatic treatment only after assessment and with caution: diazepam 2.5–5 mg orally up to 3 times daily short term in selected adults; avoid in older adults, pregnancy, respiratory disease, and substance use disorder. For panic-related insomnia, melatonin 2 mg modified-release at night may be considered in adults. If a comorbid depressive or anxiety disorder is diagnosed, treat according to usual guidelines rather than the breach alone.",
+   "sideEffects": "Sedation, falls, confusion, dependence, impaired driving (benzodiazepines); vivid dreams or daytime drowsiness (melatonin).",
+   "contraindications": "Benzodiazepines: severe respiratory insufficiency, myasthenia gravis, sleep apnoea, pregnancy unless specialist advice.",
+   "monitoring": "Mental state, suicidality, functional impact, sedative adverse effects, ongoing confidentiality risk."
+  },
+  {
+   "condition": "Ransomware or major systems outage affecting care",
+   "medicines": "No breach-specific medicine. If records are unavailable, use best available history and paper backup to continue essential therapy. Reissue time-critical medicines where clinically necessary: insulin according to usual regimen, anticoagulants per indication, antihypertensives, inhalers, anti-epileptics, and antibiotics only if there is a clinical indication. Provide simple analgesia if required: paracetamol 500 mg to 1 g orally up to 4 times daily in adults (max 4 g/day; lower if frail/liver disease).",
+   "sideEffects": "Medication reconciliation errors, duplication, over-sedation, missed doses, glycaemic instability, bleeding risk.",
+   "contraindications": "Do not restart high-risk medicines blindly if dose or indication is uncertain; avoid NSAIDs if CKD, bleeding risk, or dehydration.",
+   "monitoring": "Vital signs, symptom control, medication list reconciliation, pathology follow-up, glucose if diabetic, INR if on warfarin."
+  },
+  {
+   "condition": "Record integrity error or wrong-patient charting",
+   "medicines": "No specific medicine required. If an incorrect allergy, dose, or diagnosis is in the chart, correct the record urgently before prescribing. If a hazardous medicine was entered or administered in error, manage according to the drug involved: for example, naloxone 400 micrograms IV/IM/IN for opioid toxicity; glucagon 1 mg IM/SC or IV dextrose for severe hypoglycaemia; tranexamic acid for bleeding if appropriate.",
+   "sideEffects": "Depends on medication used; errors in reconciliation can cause severe harm.",
+   "contraindications": "Depends on the drug and clinical context.",
+   "monitoring": "Repeated medication reconciliation, adverse event surveillance, incident reporting, and patient notification where needed."
+  },
+  {
+   "condition": "Acute distress after confidentiality breach",
+   "medicines": "If severe acute anxiety or insomnia is present, consider a brief course only when non-drug measures are insufficient: temazepam 10 mg orally at night short term in adults may be used in exceptional circumstances; avoid if there is suicidality, substance misuse, frailty, or sleep apnoea. If ongoing anxiety/depression is diagnosed, first-line longer-term options include sertraline 25 mg daily increasing to 50–200 mg daily, escitalopram 5 mg daily increasing to 10–20 mg daily, or psychotherapy without medicine. In pregnancy, discuss risks/benefits and prefer non-drug support when possible.",
+   "sideEffects": "Sedation, dependence, sexual dysfunction, nausea, activation/anxiety early in SSRI use, discontinuation symptoms.",
+   "contraindications": "Benzodiazepines: high-risk patients as above. SSRIs: MAOI use, serotonin syndrome risk, caution with bleeding risk and bipolar disorder.",
+   "monitoring": "Suicidality, sleep, panic symptoms, adverse effects, safety planning, follow-up within days if severely distressed."
+  }
+ ],
+ "chronicPrevention": [
+  "Use unique passwords and multifactor authentication for portals and practice systems",
+  "Apply role-based access, least-privilege permissions, and regular access review",
+  "Encrypt portable devices and removable media; avoid shared logins",
+  "Maintain secure backup and disaster recovery processes with tested restores",
+  "Train staff in phishing recognition, secure messaging, privacy, and incident reporting",
+  "Separate highly sensitive notes where clinically appropriate and lawful",
+  "Record minimum necessary information and verify recipient details before sending"
+ ],
+ "drugs": [
+  {
+   "drug": "Diazepam",
+   "class": "Benzodiazepine",
+   "indication": "Short-term severe acute anxiety in selected adults after breach-related distress",
+   "dose": "2.5–5 mg orally up to 3 times daily short term; lower doses in older adults",
+   "sideEffects": "Sedation, falls, impaired memory, dependence, respiratory depression",
+   "contraindications": "Myasthenia gravis, severe respiratory insufficiency, sleep apnoea, pregnancy unless specialist advice",
+   "interactions": "Alcohol, opioids, other sedatives, CYP inhibitors",
+   "monitoring": "Sedation, falls, dependence, mental state"
+  },
+  {
+   "drug": "Temazepam",
+   "class": "Benzodiazepine",
+   "indication": "Short-term severe insomnia due to acute distress",
+   "dose": "10 mg orally at night short term in adults",
+   "sideEffects": "Sedation, falls, confusion, dependence",
+   "contraindications": "Same class cautions as above",
+   "interactions": "Alcohol, opioids, other sedatives",
+   "monitoring": "Next-day sedation, falls, ongoing need"
+  },
+  {
+   "drug": "Melatonin",
+   "class": "Melatonin receptor agonist",
+   "indication": "Short-term insomnia where sedation risk should be minimised",
+   "dose": "2 mg modified-release orally at night in adults",
+   "sideEffects": "Headache, dizziness, drowsiness",
+   "contraindications": "Caution in pregnancy and with significant liver disease",
+   "interactions": "Anticoagulants, sedatives, alcohol",
+   "monitoring": "Sleep quality, daytime somnolence"
+  },
+  {
+   "drug": "Sertraline",
+   "class": "SSRI",
+   "indication": "Diagnosed anxiety or depressive disorder after confidentiality incident",
+   "dose": "25 mg orally daily for 1 week, then 50 mg daily; usual range 50–200 mg daily",
+   "sideEffects": "Nausea, insomnia, sexual dysfunction, hyponatraemia, GI upset",
+   "contraindications": "MAOI use, caution bipolar disorder, serotonin syndrome risk",
+   "interactions": "Tramadol, linezolid, triptans, other serotonergic drugs, anticoagulants",
+   "monitoring": "Mood, suicidality, sodium in older adults or diuretic use"
+  },
+  {
+   "drug": "Escitalopram",
+   "class": "SSRI",
+   "indication": "Diagnosed anxiety or depressive disorder",
+   "dose": "5 mg orally daily, increase to 10 mg daily; usual range 10–20 mg daily",
+   "sideEffects": "Nausea, sleep disturbance, QT prolongation at higher doses, sexual dysfunction",
+   "contraindications": "MAOI use, congenital long QT, caution with QT-prolonging drugs",
+   "interactions": "Other serotonergic medicines, QT-prolonging agents",
+   "monitoring": "Mood, adverse effects, ECG if risk factors"
+  },
+  {
+   "drug": "Paracetamol",
+   "class": "Analgesic/antipyretic",
+   "indication": "Headache or stress-related pain during incident response",
+   "dose": "500 mg to 1 g orally up to 4 times daily in adults; max 4 g/day, reduce in frail or liver disease",
+   "sideEffects": "Usually well tolerated; hepatotoxicity in overdose",
+   "contraindications": "Severe liver failure or overdose risk",
+   "interactions": "Warfarin with prolonged regular use may increase INR",
+   "monitoring": "Pain relief, liver risk, total daily dose"
+  }
+ ],
+ "interactionAlerts": [
+  "Benzodiazepines + opioids/alcohol -> increased sedation, respiratory depression, falls",
+  "SSRIs + tramadol/linezolid/triptans -> serotonin syndrome risk",
+  "SSRIs + anticoagulants/NSAIDs -> increased bleeding risk",
+  "Melatonin + sedatives/alcohol -> additive drowsiness"
+ ],
+ "specialPopulations": [
+  {
+   "group": "Children and adolescents",
+   "advice": "Use age-appropriate explanations and involve guardians carefully; consider mandatory reporting or safeguarding issues if sensitive information exposure creates risk at home or school."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Prioritise non-drug reassurance and safety planning; avoid benzodiazepines if possible; if medicines are needed, use the lowest effective dose and follow pregnancy-specific guidance."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Higher risk of delirium, falls, medication misadventure, and harm from system errors; verify medicines, renal function, and communication needs."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Confirm preferred contact pathways and cultural safety; confidentiality breaches may have broader family/community consequences, so ask before sharing information."
+  },
+  {
+   "group": "Family violence or stalking risk",
+   "advice": "Use discreet contact methods, do not leave unsafe voicemails, and consider safety planning before sending messages or releasing records."
+  }
+ ],
+ "patientEducation": [
+  "Ask for a plain-language explanation of what happened and what has been done",
+  "Change portal and email passwords; use multifactor authentication where available",
+  "Check account notifications, prescriptions, appointments, and contact details for unauthorised changes",
+  "Keep copies of important documents such as scripts, allergy lists, and discharge summaries separately and securely",
+  "If you feel unsafe, tell the practice which communication method is safe and which is not"
+ ],
+ "homeRemedies": [
+  "Limit repeat checking of the incident news or messages if this worsens anxiety",
+  "Use grounding, paced breathing, and regular sleep routines if distressed",
+  "Keep a written list of current medicines and allergies for continuity of care"
+ ],
+ "homeCare": [
+  "Document dates, times, screenshots, and names of anyone contacted",
+  "Monitor for fraud, scam messages, or unexpected account changes after the incident",
+  "Bring a list of any affected medicines, allergies, and urgent care needs to the review"
+ ],
+ "procedures": [
+  {
+   "procedure": "Privacy incident containment review",
+   "indication": "Confirm scope, affected records, and immediate steps to stop further exposure",
+   "steps": [
+    "Identify the affected system, user, device, or communication channel",
+    "Suspend unsafe access and change credentials",
+    "Preserve logs, screenshots, and messages",
+    "Notify practice leadership and privacy/IT leads",
+    "Record actions and patient communications"
+   ]
+  },
+  {
+   "procedure": "Record reconciliation and correction",
+   "indication": "Wrong-patient record, altered medication list, or compromised data integrity",
+   "steps": [
+    "Compare source documents with the electronic record",
+    "Correct allergies, medicines, results, and identifiers",
+    "Lock or annotate erroneous documents according to local policy",
+    "Notify downstream clinicians and the patient as appropriate",
+    "Re-audit after correction"
+   ]
+  },
+  {
+   "procedure": "Secure patient communication plan",
+   "indication": "Need to communicate breach information safely",
+   "steps": [
+    "Confirm safe contact method and identity",
+    "Use minimum necessary detail in messages",
+    "Avoid leaving sensitive information on voicemail or shared email",
+    "Arrange in-person or secure telehealth follow-up if needed",
+    "Document consent and preferences"
+   ]
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 715 Aboriginal and Torres Strait Islander health assessment where relevant",
+   "MBS 699/177 Heart Health Check may identify cardiovascular risk worsened by stress, sleep loss, or medication disruption",
+   "Medication review and reconciliation after any breach affecting current treatment"
+  ],
+  "carePlan": [
+   "GP Management Plan and Team Care Arrangements when ongoing health impacts or record reconciliation needs multidisciplinary support",
+   "Mental Health Treatment Plan if anxiety, acute stress disorder, or depression persists",
+   "Chronic disease care planning if record loss affects diabetes, anticoagulation, epilepsy, or asthma management"
+  ],
+  "immunisations": [
+   "Check whether vaccination records were affected and re-create from AIR where possible",
+   "Offer routine age-appropriate immunisation catch-up if records are incomplete",
+   "Influenza and COVID-19 status should be reconciled if documentation is lost"
+  ],
+  "screening": [
+   "Review overdue screening that may have been missed during the incident, including cervical screening, bowel screening, breast screening, and diabetes/CVD risk checks",
+   "If identity theft is suspected, consider verifying demographic details before future recalls",
+   "Audit whether results follow-up systems need strengthening"
+  ]
+ },
+ "referral": [
+  {
+   "specialist": "Practice manager / privacy officer",
+   "when": "Any suspected privacy breach, wrong-recipient disclosure, or record access concern requiring formal incident management"
+  },
+  {
+   "specialist": "IT/security team or external cybersecurity provider",
+   "when": "Ransomware, account compromise, malware, lost device, or significant system outage"
+  },
+  {
+   "specialist": "Psychologist",
+   "when": "Ongoing anxiety, trauma symptoms, insomnia, or adjustment disorder after the incident"
+  },
+  {
+   "specialist": "Psychiatrist",
+   "when": "Severe distress, suicidality, psychosis, or complex medication questions"
+  },
+  {
+   "specialist": "Legal/privacy adviser",
+   "when": "Formal advice is needed on obligations, documentation, complaints, or reporting pathways"
+  }
+ ],
+ "safetyNet": [
+  "Seek urgent help if you feel unsafe, suicidal, or unable to cope after learning about the incident",
+  "Escalate immediately if you discover unauthorised changes to medicines, allergies, results, or appointments",
+  "Return urgently if you receive suspicious messages, identity-theft signs, or threats linked to the breach",
+  "Seek emergency care if essential treatment has been interrupted and you develop chest pain, severe shortness of breath, seizure, hypoglycaemia, bleeding, or other acute deterioration"
+ ],
+ "positiveFindings": {
+  "incidentIndicators": [
+   {
+    "finding": "Unexpected account activity or login alerts",
+    "suggests": "Portal compromise or unauthorised access",
+    "sn": "Unknown",
+    "sp": "Unknown",
+    "lr": "Unknown"
+   },
+   {
+    "finding": "Ransom note, encrypted files, or multiple system users affected",
+    "suggests": "Ransomware or broader cyber incident",
+    "sn": "Unknown",
+    "sp": "High",
+    "lr": "High"
+   },
+   {
+    "finding": "Wrong-recipient email/fax or misfiled document",
+    "suggests": "Accidental disclosure",
+    "sn": "N/A",
+    "sp": "N/A",
+    "lr": "N/A"
+   },
+   {
+    "finding": "Mismatched patient identifiers, incorrect allergies/medicines",
+    "suggests": "Record integrity error or wrong-patient charting",
+    "sn": "N/A",
+    "sp": "N/A",
+    "lr": "N/A"
+   }
+  ],
+  "clinicalImpact": [
+   {
+    "finding": "Panic, insomnia, or intrusive thoughts after exposure",
+    "suggests": "Acute stress response",
+    "sn": "Common",
+    "sp": "N/A",
+    "lr": "N/A"
+   },
+   {
+    "finding": "Missed anticoagulant, insulin, or epilepsy medicine because records were unavailable",
+    "suggests": "Direct clinical harm from systems outage",
+    "sn": "N/A",
+    "sp": "N/A",
+    "lr": "N/A"
+   }
+  ]
+ },
+ "masquerades": [
+  {
+   "masquerade": "A routine administrative query",
+   "clue": "Patient concern is vague but there are specific access alerts, missing records, or mismatched results"
+  },
+  {
+   "masquerade": "Phishing or scam",
+   "clue": "The message asks for passwords, codes, or payment and contains suspicious links or attachments"
+  },
+  {
+   "masquerade": "Perceived breach without actual compromise",
+   "clue": "Audit logs show legitimate access by treating staff only, but explanation and reassurance are still needed"
+  },
+  {
+   "masquerade": "Domestic violence / coercive control",
+   "clue": "Requests to hide contact details, access to emails or portal by another person, or unexplained surveillance of communications"
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Ransomware with exfiltration",
+   "why": "Can block care, corrupt data, and cause large-scale privacy harm",
+   "ruleOut": "Isolate systems, preserve logs, and follow incident response procedures"
+  },
+  {
+   "condition": "Wrong-patient medication or allergy record",
+   "why": "May lead to immediate treatment error",
+   "ruleOut": "Urgent medication reconciliation and source-document review"
+  },
+  {
+   "condition": "Identity theft or stalking risk",
+   "why": "Can create ongoing physical safety risks beyond the breach",
+   "ruleOut": "Ask about threats, coercive control, and safe communication methods"
+  },
+  {
+   "condition": "Suicidality or severe psychological distress",
+   "why": "Sensitive-record exposure can precipitate crisis",
+   "ruleOut": "Direct mental state and self-harm assessment"
+  }
+ ],
+ "followUp": [
+  "Re-contact within 24 to 72 hours if the incident is unresolved or the patient is distressed",
+  "Confirm correction of the record and any downstream notifications",
+  "Review whether the patient wants a new safe contact method, portal reset, or updated communication preferences",
+  "Audit the event in practice governance and implement lessons learned"
+ ],
+ "takeHome": [
+  "Start with safety, then contain the incident, then restore accurate care",
+  "Only share the minimum necessary information and use the patient’s safe contact method",
+  "Audit trails and source documents are key to determining what really happened",
+  "A privacy incident can also be a clinical incident when records are missing, wrong, or altered"
+ ],
+ "references": [
+  "Office of the Australian Information Commissioner: Notifiable Data Breaches scheme",
+  "Australian Digital Health Agency: My Health Record access controls and privacy settings",
+  "Australian Cyber Security Centre: Essential Eight",
+  "RACGP: Privacy and managing patient information in general practice",
+  "Australian Commission on Safety and Quality in Health Care: National Model Clinical Governance Framework"
+ ],
+ "sourceMeta": [
+  {
+   "title": "Notifiable Data Breaches scheme",
+   "publisher": "Office of the Australian Information Commissioner",
+   "year": 2018,
+   "verification": "unverified"
+  },
+  {
+   "title": "My Health Record access controls and privacy settings",
+   "publisher": "Australian Digital Health Agency",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Essential Eight",
+   "publisher": "Australian Cyber Security Centre",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Privacy and managing patient information in general practice",
+   "publisher": "RACGP",
+   "year": 2022,
+   "verification": "unverified"
+  },
+  {
+   "title": "National Model Clinical Governance Framework",
+   "publisher": "Australian Commission on Safety and Quality in Health Care",
+   "year": 2017,
+   "verification": "unverified"
+  }
+ ],
+ "presentation": "I am concerned about a privacy or cybersecurity incident involving my medical records.",
+ "_generated": {
+  "at": "2026-11-12T11:55:29+00:00",
+  "model": "openai/gpt-5.4-mini",
+  "pipeline": "atlas-batch",
+  "reviewed": false
+ }
+}

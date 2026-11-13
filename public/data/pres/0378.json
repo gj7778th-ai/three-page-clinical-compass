@@ -1,0 +1,604 @@
+{
+ "id": "p-378",
+ "number": 378,
+ "title": "Doctor, I need a repeat prescription.",
+ "shortTitle": "Repeat Prescriptions",
+ "subtitle": "Clinical governance, medication safety, and rational prescribing in general practice",
+ "objectives": [
+  "Verify the clinical appropriateness and indication for each requested medication",
+  "Identify potential adverse drug events, interactions, or monitoring requirements",
+  "Assess patient adherence and therapeutic efficacy of current treatments",
+  "Screen for drug-seeking behavior or misuse of high-risk medications",
+  "Utilise repeat requests as opportunities for preventive health and chronic disease review"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Usually patent. Assess for anaphylaxis if requesting new meds for allergy."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Assess for wheeze/SOB if requesting repeats for asthma/COPD (SABA overuse?)."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Check BP/HR if requesting antihypertensives or stimulants."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Assess cognitive state if patient is confused about their medication regimen."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Inspect skin for rashes if requesting topical steroids or monitoring for DRESS."
+   }
+  ],
+  "call000": [
+   "Patient requesting 'repeats' while showing signs of acute toxicity/overdose",
+   "Request for emergency supply of life-critical meds (e.g. Insulin, Adrenaline) with signs of instability",
+   "Severe respiratory distress in a patient overusing SABA inhalers",
+   "Chest pain in a patient requesting GTN or anti-anginals",
+   "Signs of anaphylaxis to a recently started medication",
+   "Acute withdrawal symptoms from benzodiazepines or opioids (e.g. seizures, delirium)"
+  ]
+ },
+ "history": {
+  "mnemonic": "SCRIPTS",
+  "items": [
+   {
+    "letter": "S",
+    "label": "Symptoms",
+    "question": "Is the condition the medication is treating well-controlled or have symptoms changed?"
+   },
+   {
+    "letter": "C",
+    "label": "Compliance",
+    "question": "How often do you miss a dose? Are you using it exactly as prescribed?"
+   },
+   {
+    "letter": "R",
+    "label": "Reactions",
+    "question": "Have you noticed any new side effects or unusual symptoms since the last script?"
+   },
+   {
+    "letter": "I",
+    "label": "Indication",
+    "question": "Do you understand what this medicine is for and why you are taking it?"
+   },
+   {
+    "letter": "P",
+    "label": "Pharmacy/Purchases",
+    "question": "Are you using any over-the-counter herbs, supplements, or other doctor's scripts?"
+   },
+   {
+    "letter": "T",
+    "label": "Time/Duration",
+    "question": "How long have you been on this? Should we consider a trial of ceasing it?"
+   },
+   {
+    "letter": "S",
+    "label": "Storage/Safety",
+    "question": "Where do you keep your meds? Are they safe from children or pets?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Medication Misuse",
+   "detail": "Requests for early repeats, lost scripts, specific brand requests, escalated doses of S8/S4D."
+  },
+  {
+   "group": "Polypharmacy",
+   "detail": "Taking >5 medications, multiple prescribing doctors, multiple pharmacies, age >75."
+  },
+  {
+   "group": "Adverse Events",
+   "detail": "Renal impairment (NSAIDS/ACEi), liver disease, history of falls (sedatives), GI bleed Hx."
+  },
+  {
+   "group": "Inaccuracy",
+   "detail": "Inability to name medications, poor health literacy, visual or cognitive impairment."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Vitals",
+   "detail": "BP/HR mandatory for antihypertensives, stimulants, and OCP repeats."
+  },
+  {
+   "area": "Weight/BMI",
+   "detail": "Assess for dose adjustment requirements or metabolic side effects (e.g. antipsychotics)."
+  },
+  {
+   "area": "Mental State",
+   "detail": "Screen for depression/anxiety in psychotropic repeats; assess for sedation/impairment."
+  },
+  {
+   "area": "Systemic Check",
+   "detail": "Focused exam of the target organ (e.g., lungs for asthma, joints for NSAIDs)."
+  },
+  {
+   "area": "Injection Sites",
+   "detail": "Inspect for lipohypertrophy if requesting insulin or biologics."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Monitoring Pathology",
+   "detail": "UEC (ACEi/Diuretics/Lithium), LFTs (Statins/Valproate), FBC (Clozapine/MTX), HbA1c (Diabetes)."
+  },
+  {
+   "test": "Drug Levels",
+   "detail": "Digoxin, Lithium, Phenytoin, Tacrolimus to ensure therapeutic range and prevent toxicity."
+  },
+  {
+   "test": "Real-Time Prescription Monitoring (RTPM)",
+   "detail": "Mandatory check of QScript/SafeScript/ScriptCheckSA for S8 and high-risk S4 (e.g. Benzos)."
+  },
+  {
+   "test": "Urinary Drug Screen",
+   "detail": "Indicated if suspicious of diversion or non-compliance in chronic pain management."
+  }
+ ],
+ "riskTool": {
+  "name": "Medication Appropriateness Index (MAI)",
+  "columns": [
+   "Criterion",
+   "Appropriate",
+   "Inappropriate"
+  ],
+  "rows": [
+   [
+    "Indication",
+    "Evidence-based for condition",
+    "No clear indication"
+   ],
+   [
+    "Effectiveness",
+    "Condition well-controlled",
+    "Condition poorly controlled"
+   ],
+   [
+    "Dose",
+    "Correct for age/weight/renal",
+    "Too high or too low"
+   ],
+   [
+    "Drug-Drug Interaction",
+    "None significant",
+    "High risk/Major interaction"
+   ],
+   [
+    "Duration",
+    "Optimal duration",
+    "Unnecessarily long term"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "High Appropriateness",
+    "action": "Issue repeat with standard monitoring and follow-up plan."
+   },
+   {
+    "band": "Low Appropriateness",
+    "action": "Deprescribe, switch, or adjust dose. Delay repeat until further testing done."
+   }
+  ]
+ },
+ "pathway": [
+  "Confirm patient identity and the exact name/strength/dose of requested medication.",
+  "Review clinical notes to confirm the original diagnosis and rationale for treatment.",
+  "Check mandatory monitoring (e.g. BP for OCP, UEC for ACEi) and RTPM for controlled drugs.",
+  "Identify red flags: early request, multiple prescribers, lack of clinical benefit.",
+  "Educate on correct use, issue script with appropriate repeats, and document the review."
+ ],
+ "differentials": {
+  "common": [
+   "Routine refill of chronic stable medication",
+   "Patient running out due to lack of planning",
+   "Suboptimal control requiring dose adjustment",
+   "Side effect intolerance causing irregular use",
+   "Misunderstanding of instructions/health literacy issue"
+  ],
+  "lessCommon": [
+   "Drug-seeking behavior (pseudoaddiction or addiction)",
+   "Medication diversion to family/friends",
+   "Unauthorised dose escalation by the patient",
+   "Alternative practitioner prescribed a conflicting agent",
+   "Inadvertent double-dosing (taking brand and generic)"
+  ],
+  "rare": [
+   "Munchausen syndrome / Factitious disorder",
+   "Pharmacy error in previous dispensing",
+   "Stockpiling for self-harm intent",
+   "Counterfeit medication use"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Hypertension (Routine)",
+   "medicines": "Check BP target <140/90 (or <130/80 if high risk).",
+   "sideEffects": "Dizziness, electrolyte imbalance.",
+   "contraindications": "ACEi in pregnancy.",
+   "monitoring": "UEC/eGFR at least annually."
+  },
+  {
+   "condition": "Asthma (SABA overuse)",
+   "medicines": "Identify if using >2 Salbutamol canisters/year.",
+   "sideEffects": "Tachycardia, tremor.",
+   "contraindications": "None for rescue, but suggests poor control.",
+   "monitoring": "ACT score, spirometry, spacer technique check."
+  },
+  {
+   "condition": "Chronic Pain (Opioids)",
+   "medicines": "Ensure Opioid Management Plan is in place.",
+   "sideEffects": "Constipation, sedation, OIRD.",
+   "contraindications": "Respiratory failure, untreated OSA.",
+   "monitoring": "RTPM check every script; assess '4As' (Analgesia, ADLs, Adverse, Aberrant)."
+  },
+  {
+   "condition": "Oral Contraceptive Pill",
+   "medicines": "Combined vs Progesterone-only.",
+   "sideEffects": "VTE risk, breakthrough bleeding.",
+   "contraindications": "Migraine with aura, BP >160/100, smoking >35yo.",
+   "monitoring": "Annual BP and BMI."
+  },
+  {
+   "condition": "Diabetes (Metformin)",
+   "medicines": "Metformin XR vs IR.",
+   "sideEffects": "GI upset, B12 deficiency.",
+   "contraindications": "eGFR <30.",
+   "monitoring": "HbA1c 3-6 monthly, annual eGFR."
+  },
+  {
+   "condition": "Insomnia (Benzodiazepines)",
+   "medicines": "Attempt gradual taper/deprescribing.",
+   "sideEffects": "Falls risk, cognitive decline, dependence.",
+   "contraindications": "Sleep apnoea, heavy alcohol use.",
+   "monitoring": "RTPM, falls assessment in elderly."
+  },
+  {
+   "condition": "Anticoagulation (DOACs)",
+   "medicines": "Apixaban/Rivaroxaban.",
+   "sideEffects": "Bleeding, GI upset.",
+   "contraindications": "Mechanical valves, severe CKD.",
+   "monitoring": "CrCl calculated via Cockcroft-Gault annually."
+  },
+  {
+   "condition": "Statins",
+   "medicines": "Atorvastatin/Rosuvastatin.",
+   "sideEffects": "Myalgia (rarely rhabdo), diabetes risk.",
+   "contraindications": "Active liver disease, pregnancy.",
+   "monitoring": "Lipids at target, LFTs if symptomatic."
+  }
+ ],
+ "chronicPrevention": [
+  "Deprescribing: Regularly review the need for PPIs, benzodiazepines, and antipsychotics.",
+  "Health Literacy: Use 'Teach-back' method to ensure patient understands dose and frequency.",
+  "Generic Substitution: Explain that different brands contain the same active ingredient.",
+  "Medication Packs: Consider Webster-pak for complex polypharmacy/cognitive impairment.",
+  "Home Medicines Review (HMR): Referral to pharmacist for comprehensive home safety check."
+ ],
+ "drugs": [
+  {
+   "drug": "Paracetamol/Codeine (paracetamol-codeine)",
+   "class": "Opioid Combination (S4D/S8)",
+   "indication": "Acute moderate pain",
+   "dose": "1-2 tabs q4-6h PRN (Max 8/day)",
+   "sideEffects": "Constipation, sedation, addiction",
+   "contraindications": "Ultra-rapid CYP2D6 metabolisers, children <12",
+   "interactions": "CNS depressants (Alcohol/Benzos)",
+   "monitoring": "RTPM, bowel function",
+   "pbs": "PBS General (Restricted)"
+  },
+  {
+   "drug": "Diazepam (diazepam)",
+   "class": "Benzodiazepine (S4D)",
+   "indication": "Short-term anxiety, muscle spasm",
+   "dose": "2-5mg PO BD-TDS",
+   "sideEffects": "Drowsiness, ataxia, dependence",
+   "contraindications": "Myasthenia gravis, severe respiratory insufficiency",
+   "interactions": "Opioids (Fatal respiratory depression)",
+   "monitoring": "Duration of use, RTPM",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Salbutamol (salbutamol)",
+   "class": "SABA Inhaler",
+   "indication": "Relief of bronchospasm",
+   "dose": "1-2 puffs PRN",
+   "sideEffects": "Tachycardia, palpitations, hypokalaemia",
+   "contraindications": "None in emergency",
+   "interactions": "Beta-blockers (antagonism)",
+   "monitoring": "Frequency of use (>2/week = poor control)",
+   "pbs": "PBS General / OTC"
+  },
+  {
+   "drug": "Metoprolol",
+   "class": "Beta-blocker",
+   "indication": "HTN, Angina, Rate control",
+   "dose": "25-100mg PO BD",
+   "sideEffects": "Bradycardia, fatigue, vivid dreams",
+   "contraindications": "Asthma (relative), 2nd/3rd degree heart block",
+   "interactions": "Verapamil, Digoxin",
+   "monitoring": "HR and BP",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Ramipril",
+   "class": "ACE Inhibitor",
+   "indication": "HTN, CHF, Nephropathy",
+   "dose": "2.5-10mg PO daily",
+   "sideEffects": "Dry cough, hyperkalaemia, angioedema",
+   "contraindications": "Pregnancy, Renal artery stenosis",
+   "interactions": "NSAIDs, Potassium supplements",
+   "monitoring": "UEC 2 weeks after start/change",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone",
+   "class": "Corticosteroid",
+   "indication": "Inflammation, Asthma/COPD flare",
+   "dose": "5-50mg PO daily (tapered)",
+   "sideEffects": "Weight gain, insomnia, osteoporosis, hyperglycaemia",
+   "contraindications": "Systemic fungal infections",
+   "interactions": "NSAIDs (GI bleed risk)",
+   "monitoring": "Blood glucose, BP, bone density (long-term)",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Warfarin",
+   "class": "Anticoagulant (Vitamin K Antagonist)",
+   "indication": "VTE, AF, Metallic valves",
+   "dose": "Adjusted per INR",
+   "sideEffects": "Major bleeding, skin necrosis",
+   "contraindications": "Active bleeding, pregnancy",
+   "interactions": "Broad-spectrum antibiotics, Amiodarone, Leafy greens",
+   "monitoring": "Regular INR (target 2.0-3.0)",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "Sildenafil + Nitrates: Life-threatening hypotension.",
+  "NSAIDs + ACEi + Diuretic: 'Triple Whammy' causing acute kidney injury.",
+  "SSRIs + Tramadol: Increased risk of Serotonin Syndrome.",
+  "Warfarin + Antibiotics: Significant INR fluctuations.",
+  "Spironolactone + ACEi: Risk of severe hyperkalaemia.",
+  "Statins + Clarithromycin: Increased risk of rhabdomyolysis."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "Review for Beers Criteria (potentially inappropriate meds). Higher risk of falls and delirium with sedatives/anticholinergics."
+  },
+  {
+   "group": "Pregnancy",
+   "advice": "Review all scripts for teratogenicity (e.g. avoid ACEi, Statins, Valproate). Switch to safer alternatives early."
+  },
+  {
+   "group": "Paediatrics",
+   "advice": "Dosing must be weight-based. Ensure liquid formulations are understood by parents."
+  },
+  {
+   "group": "Renal Impairment",
+   "advice": "Calculate CrCl (Cockcroft-Gault) for all DOACs, Metformin, and Gabapentinoids repeats."
+  }
+ ],
+ "patientEducation": [
+  "Plan ahead: Request repeats at least 1 week before the current supply runs out.",
+  "Do not share medications with others, even if they have similar symptoms.",
+  "Return unused or expired medications to the pharmacy for safe disposal (RUM project).",
+  "Keep an up-to-date medication list in your wallet or phone for emergencies.",
+  "A 'repeat' visit is a safety check, not just a clerical task."
+ ],
+ "followUp": [
+  "Review stable chronic medications every 6-12 months.",
+  "S8 medications require more frequent review (e.g. monthly or 3-monthly).",
+  "Schedule pathology 1 week prior to the script renewal visit for efficiency.",
+  "Assess for therapeutic goals (e.g. BP target) at every script request visit."
+ ],
+ "referral": [
+  {
+   "specialist": "Accredited Pharmacist",
+   "when": "For a Home Medicines Review (HMR) if patient is on >5 meds or has recent hospital discharge."
+  },
+  {
+   "specialist": "Drug and Alcohol Services",
+   "when": "If drug-seeking behavior is identified or patient requests help with titration off opioids/benzos."
+  },
+  {
+   "specialist": "Pain Specialist",
+   "when": "For chronic non-cancer pain management when opioid doses exceed 50-100mg OME."
+  }
+ ],
+ "takeHome": [
+  "A request for a repeat is a clinical consultation; never sign scripts without reviewing the file.",
+  "Check RTPM (e.g. SafeScript) for every S8/S4D request every time.",
+  "Always check the 'Triple Whammy' combination in elderly patients.",
+  "Use every repeat request as an opportunity for preventive screening (BP, BMI, Smoking).",
+  "Document the clinical rationale for continuing long-term therapy."
+ ],
+ "safetyNet": [
+  "Advise patient to contact GP immediately if they experience allergic reactions (rash, swelling).",
+  "If providing an emergency bridge script, ensure a follow-up appointment is booked.",
+  "Warn about the dangers of sudden cessation of certain meds (e.g. Beta-blockers, SSRIs, Benzos)."
+ ],
+ "references": [
+  "RACGP Guiding principles for medication management in residential aged care facilities, 2022",
+  "NPS MedicineWise: Quality use of medicines and medicines safety, 2023",
+  "Therapeutic Guidelines: Principles of Prescribing, 2024",
+  "Australian Medicines Handbook (AMH): Medication Review, 2024",
+  "RACGP Red Book 9th Ed: Preventive activities in General Practice, 2016",
+  "ASHP Guidelines on Remote Medication Management Services, 2020"
+ ],
+ "presentation": "Doctor, I need a repeat prescription.",
+ "discriminators": [
+  {
+   "cause": "Routine refill",
+   "question": "Is the condition stable, and has the patient been reviewed recently with normal monitoring?",
+   "positive": "Yes - stable BP/Labs",
+   "followUp": "Issue repeat; set next review date"
+  },
+  {
+   "cause": "Suboptimal control",
+   "question": "Is the patient using the medication more often than prescribed (e.g. salbutamol, GTN, Opioids)?",
+   "positive": "Yes - using extra",
+   "followUp": "Do not just repeat; investigate why control is poor (compliance, severity, diagnosis?)"
+  },
+  {
+   "cause": "Drug seeking",
+   "question": "Is the request early, for a lost script, or flagged on RTPM?",
+   "positive": "Yes - RTPM alert",
+   "followUp": "Review SafeScript; discuss dependency/tapering; do not feel pressured to prescribe"
+  },
+  {
+   "cause": "Adverse Effect",
+   "question": "Is the patient reporting new dizziness, cough, rash, or GI pain?",
+   "positive": "Yes",
+   "followUp": "Perform physical exam; check UEC/LFTs; consider switching drug class"
+  },
+  {
+   "cause": "Cognitive Impairment",
+   "question": "Does the patient seem confused about their doses or indications?",
+   "positive": "Yes",
+   "followUp": "Request HMR; involve family/carer; consider Dose Administration Aid (Webster-pak)"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "High Blood Pressure",
+    "suggests": "Ineffective antihypertensive dose or poor compliance",
+    "sn": "Sn 31%",
+    "sp": "Sp 99%",
+    "lr": "LR+ 21.0"
+   },
+   {
+    "sign": "Wheeze on auscultation",
+    "suggests": "Poorly controlled asthma despite SABA requests",
+    "sn": "Sn 63%",
+    "sp": "Sp 88%",
+    "lr": "LR+ 4.8"
+   },
+   {
+    "sign": "Pinpoint pupils / Slurred speech",
+    "suggests": "Opioid/Sedative toxicity or misuse",
+    "sn": "Sn 78%",
+    "sp": "Sp 97%",
+    "lr": "LR+ 26.0"
+   },
+   {
+    "sign": "Peripheral oedema",
+    "suggests": "Side effect of CCBs (Amlodipine) or heart failure",
+    "sn": "Sn 39%",
+    "sp": "Sp 92%",
+    "lr": "LR+ 2.1"
+   }
+  ],
+  "ecg": [],
+  "bloods": [
+   {
+    "test": "Creatinine / eGFR",
+    "result": "Declining",
+    "suggests": "Need for dose reduction of renally cleared drugs"
+   },
+   {
+    "test": "INR",
+    "result": ">4.0",
+    "suggests": "Warfarin toxicity; high bleeding risk"
+   },
+   {
+    "test": "HbA1c",
+    "result": "Rising",
+    "suggests": "Secondary failure of oral hypoglycaemics"
+   }
+  ],
+  "imaging": []
+ },
+ "ecgPatterns": [],
+ "homeRemedies": [
+  "Use a pillbox or smartphone app for reminders",
+  "Keep medicines in a cool, dry place away from sunlight",
+  "Maintain a paper list of medicines for emergency use"
+ ],
+ "homeCare": [
+  "Regular home BP monitoring for hypertensive patients",
+  "Asthma Action Plan for self-adjustment of puffers",
+  "Hypoglycaemia management plan for those on insulin/sulfonylureas"
+ ],
+ "procedures": [
+  {
+   "procedure": "Injection technique review",
+   "indication": "Insulin, B12, or Biologics"
+  },
+  {
+   "procedure": "Inhaler technique assessment",
+   "indication": "Asthma/COPD repeats"
+  },
+  {
+   "procedure": "BP measurement (Standardized)",
+   "indication": "All antihypertensive/OCP repeats"
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 75+ Health Assessment: Comprehensive med review.",
+   "MBS 715: Medication review for ATSI patients."
+  ],
+  "carePlan": [
+   "MBS 721/723: GP Management Plan to coordinate chronic meds.",
+   "MBS 900: Home Medicines Review (HMR) pharmacy referral."
+  ],
+  "immunisations": [
+   "Review pneumococcal status in patients on immunosuppressants.",
+   "Annual flu vaccine for those with chronic disease."
+  ],
+  "screening": [
+   "CVD risk assessment during statin/HTN repeat visits.",
+   "Renal function screening for patients on long-term NSAIDs."
+  ],
+  "gpAids": [
+   "SafeScript/QScript/ScriptCheckSA for monitored drugs.",
+   "Cockcroft-Gault Calculator for renal dosing.",
+   "Beers Criteria for inappropriate prescribing in elderly."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "New or acute onset",
+   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
+   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding"
+  },
+  {
+   "variant": "Persistent or chronic",
+   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; chronic functional/degenerative or medication-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; chronic inflammatory or endocrine disease",
+   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult malignancy or chronic infection"
+  },
+  {
+   "variant": "Recurrent or intermittent",
+   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; episodic triggers or intermittent medication effects · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; intermittent arrhythmia, migraine or inflammatory flare where applicable",
+   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; intermittent vascular/ischaemic pathology where clinically relevant"
+  },
+  {
+   "variant": "With red flags or rapid deterioration",
+   "ddx": "Common: Acute deterioration of underlying common disease; Age-related screening need; medication adverse effects; incidental benign result · Less common: Complicated infection or organ dysfunction; Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
+   "clue": "Must not miss: TIME-CRITICAL: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; shock or evolving organ failure"
+  },
+  {
+   "variant": "In a child or adolescent",
+   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; age-specific viral/functional conditions · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; congenital or developmental conditions",
+   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; invasive bacterial infection or congenital emergency"
+  },
+  {
+   "variant": "In an older or frail adult",
+   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
+   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+  }
+ ]
+}
