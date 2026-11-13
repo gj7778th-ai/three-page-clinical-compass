@@ -1,0 +1,688 @@
+{
+ "id": "p-390",
+ "number": 390,
+ "title": "Doctor, I think my medication is causing side effects.",
+ "shortTitle": "Medication Side Effects",
+ "subtitle": "Systematic assessment of Adverse Drug Reactions (ADRs), causality, and management",
+ "objectives": [
+  "Differentiate between Type A (augmented) and Type B (idiosyncratic) adverse reactions",
+  "Assess temporal relationship and causality using the Naranjo algorithm",
+  "Identify severe, life-threatening drug reactions (e.g., anaphylaxis, SJS/TEN)",
+  "Implement a rational approach to medication withdrawal or dose adjustment",
+  "Ensure appropriate reporting of ADRs to the TGA via the Blue Card system"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Assess for angioedema (ACEi), stridor, or tongue swelling."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Bronchospasm (Beta-blockers/NSAIDs), wheeze, tachypnoea."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Hypotension (anaphylaxis), bradycardia (Beta-blockers/CCB), tachycardia."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Confusion (anticholinergics), serotonin syndrome, extrapyramidal signs."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Widespread rashes, blistering (SJS/TEN), jaundice, or purpura."
+   }
+  ],
+  "call000": [
+   "Suspected anaphylaxis (respiratory distress, hypotension, facial swelling)",
+   "Severe skin peeling, mucosal involvement, or blisters (SJS/TEN)",
+   "Acute cardiac arrhythmia or syncope suspected from QT prolongation",
+   "Serotonin syndrome (hyperthermia, clonus, agitation)",
+   "Neuroleptic Malignant Syndrome (lead-pipe rigidity, autonomic instability)",
+   "Profound suicidal ideation following new SSRI or montelukast"
+  ]
+ },
+ "history": {
+  "mnemonic": "MEDICATION",
+  "items": [
+   {
+    "letter": "M",
+    "label": "Medicine name",
+    "question": "What is the exact name, dose, and frequency of the drug?"
+   },
+   {
+    "letter": "E",
+    "label": "Event timing",
+    "question": "When did the symptom start relative to the first dose or dose change?"
+   },
+   {
+    "letter": "D",
+    "label": "Description",
+    "question": "What exactly are you feeling? (Rash, nausea, cough, mood change?)"
+   },
+   {
+    "letter": "I",
+    "label": "Improvement",
+    "question": "Did the symptom improve if you missed a dose?"
+   },
+   {
+    "letter": "C",
+    "label": "Challenge",
+    "question": "Have you ever had this symptom with this drug before?"
+   },
+   {
+    "letter": "A",
+    "label": "Alternatives",
+    "question": "Could this be the illness itself rather than the medicine?"
+   },
+   {
+    "letter": "T",
+    "label": "Toxins/Interactions",
+    "question": "Have you started any herbal supplements or OTC meds recently?"
+   },
+   {
+    "letter": "I",
+    "label": "Indication",
+    "question": "Why were you taking this medicine originally?"
+   },
+   {
+    "letter": "O",
+    "label": "Other allergies",
+    "question": "Do you have a history of allergies to other drug classes?"
+   },
+   {
+    "letter": "N",
+    "label": "Naranjo Score",
+    "question": "Are there previous reports of this reaction in the literature?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Patient Factors",
+   "detail": "Age (>65 or neonates), female sex, polypharmacy (>5 meds), genetics (HLA alleles)."
+  },
+  {
+   "group": "Clinical Factors",
+   "detail": "Renal impairment (reduced clearance), hepatic failure, cognitive impairment."
+  },
+  {
+   "group": "Drug Factors",
+   "detail": "Narrow therapeutic index (lithium, digoxin, warfarin), high dose, rapid titration."
+  },
+  {
+   "group": "Lifestyle",
+   "detail": "Alcohol consumption (interacts with metronidazole, sedatives), smoking (induces CYP1A2)."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Skin",
+   "detail": "Check for urticaria, morbilliform rash, fixed drug eruption, or mucosal ulcers."
+  },
+  {
+   "area": "Vitals",
+   "detail": "Orthostatic BP (antihypertensives), Heart rate (rhythm/rate), Temperature (drug fever)."
+  },
+  {
+   "area": "Neurological",
+   "detail": "Tremor, rigidity, ataxia (lithium), brisk reflexes (SSRI), or sedation."
+  },
+  {
+   "area": "Gastrointestinal",
+   "detail": "Epigastric tenderness (NSAIDs), jaundice (DRESS/Hepatotoxicity)."
+  },
+  {
+   "area": "Mental State",
+   "detail": "Assess for agitation, vivid dreams, or depressed mood changes."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Serum Levels",
+   "detail": "Check Digoxin, Lithium, Phenytoin, or Theophylline levels if toxicity suspected."
+  },
+  {
+   "test": "UEC / eGFR",
+   "detail": "Assess renal function as a driver for accumulation (e.g., Metformin, DOACs)."
+  },
+  {
+   "test": "LFTs",
+   "detail": "Check for transaminitis or cholestasis (Statins, Flucloxacillin, Valproate)."
+  },
+  {
+   "test": "FBC",
+   "detail": "Eosinophilia (DRESS), Neutropenia (Clozapine, Carbimazole), Anaemia (NSAID bleed)."
+  },
+  {
+   "test": "ECG",
+   "detail": "Check QTc interval (Antipsychotics, Erythromycin, Sotalol) or heart block (Beta-blockers)."
+  }
+ ],
+ "riskTool": {
+  "name": "Naranjo Causality Scale (ADR probability)",
+  "columns": [
+   "Score Range",
+   "Probability",
+   "Interpretation"
+  ],
+  "rows": [
+   [
+    "9+",
+    "Definite",
+    "Reaction followed a reasonable temporal sequence and was confirmed by withdrawal and rechallenge."
+   ],
+   [
+    "5 - 8",
+    "Probable",
+    "Reaction followed a reasonable temporal sequence and was confirmed by withdrawal but not rechallenge."
+   ],
+   [
+    "1 - 4",
+    "Possible",
+    "Reaction followed a temporal sequence but could be explained by the patient's clinical state."
+   ],
+   [
+    "0 or less",
+    "Doubtful",
+    "Reaction is likely due to factors other than the drug."
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Definite/Probable",
+    "action": "Cease drug immediately. Document allergy in MyHealthRecord. Report to TGA."
+   },
+   {
+    "band": "Possible",
+    "action": "Consider dose reduction or trial of withdrawal with close monitoring. Investigate other causes."
+   },
+   {
+    "band": "Doubtful",
+    "action": "Continue medication; monitor for symptom progression."
+   }
+  ]
+ },
+ "pathway": [
+  "Identify the suspect drug and assess for immediate 'Red Flag' life-threats.",
+  "Categorise the reaction: Type A (Predictable/Dose-related) vs Type B (Hypersensitivity/Idiosyncratic).",
+  "Evaluate temporal relationship (onset since drug start) and de-challenge (improvement on stopping).",
+  "Decide to cease, reduce dose, or switch to an alternative class.",
+  "Document the ADR in the patient record, alert the pharmacist, and report to the TGA.",
+  "Provide the patient with a written plan and an allergy alert card if appropriate."
+ ],
+ "differentials": {
+  "common": [
+   "Gastrointestinal upset (Nausea/Diarrhoea from antibiotics or Metformin)",
+   "Dry cough (ACE inhibitors - happens in ~15% of patients)",
+   "Peripheral oedema (Dihydropyridine Calcium Channel Blockers like Amlodipine)",
+   "Statin-associated muscle symptoms (SAMS / Myalgia)",
+   "Sedation / Dizziness (Benzodiazepines, Anticonvulsants)",
+   "Sexual dysfunction (SSRIs / SNRIs)"
+  ],
+  "lessCommon": [
+   "Bruising / Bleeding (Anticoagulants, Antiplatelets, SSRIs)",
+   "Photosensitivity (Doxycycline, Thiazides)",
+   "Drug-induced constipation (Opioids, Verapamil, Anticholinergics)",
+   "Hyponatraemia (SSRIs, Diuretics - SIADH)",
+   "Gingival hyperplasia (Phenytoin, Nifedipine, Ciclosporin)"
+  ],
+  "rare": [
+   "SJS / TEN (Allopurinol, Lamotrigine, Sulfonamides)",
+   "DRESS Syndrome (Eosinophilia and Systemic Symptoms)",
+   "Agranulocytosis (Clozapine, Carbimazole, Methimazole)",
+   "Tendon Rupture (Fluoroquinolones)",
+   "Osteonecrosis of the jaw (Bisphosphonates, Denosumab)"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "ACEi Induced Cough",
+   "medicines": "Switch to ARB (e.g., Candesartan 8-16mg daily).",
+   "sideEffects": "Dizziness, hyperkalaemia.",
+   "contraindications": "Pregnancy, bilateral renal artery stenosis.",
+   "monitoring": "Cough usually resolves within 1-4 weeks of cessation."
+  },
+  {
+   "condition": "Statin Myalgia",
+   "medicines": "Hold statin for 2-4 weeks; then trial different statin (e.g., Pravastatin) or lower dose.",
+   "sideEffects": "Abdominal pain, rash.",
+   "contraindications": "Active liver disease.",
+   "monitoring": "Check CK levels; monitor for rhabdomyolysis (rare)."
+  },
+  {
+   "condition": "Metformin GI Intolerance",
+   "medicines": "Switch to Metformin XR (Extended Release) 500mg-2g daily.",
+   "sideEffects": "Less frequent bloating/diarrhoea.",
+   "contraindications": "eGFR <30 mL/min.",
+   "monitoring": "HbA1c, renal function."
+  },
+  {
+   "condition": "NSAID Gastropathy",
+   "medicines": "Add PPI (e.g., Omeprazole 20mg daily) or switch to Celecoxib.",
+   "sideEffects": "Headache, GI upset.",
+   "contraindications": "Celecoxib CI in sulfonamide allergy, post-CABG.",
+   "monitoring": "Iron levels, faecal occult blood if anaemic."
+  },
+  {
+   "condition": "SSRI Sexual Dysfunction",
+   "medicines": "Trial 'drug holiday' (weekend) or switch to Vortioxetine or Agomelatine.",
+   "sideEffects": "Nausea (Vortioxetine), LFT elevation (Agomelatine).",
+   "contraindications": "Agomelatine CI in hepatic impairment.",
+   "monitoring": "Mood stability during switch."
+  }
+ ],
+ "chronicPrevention": [
+  "Deprescribing: Regularly review medications for clinical necessity (MBS 900).",
+  "Start low, go slow: Particularly in elderly patients to avoid Type A reactions.",
+  "Pharmacogenomic testing: Consider for specific drugs (e.g., HLA-B*5701 for Abacavir).",
+  "Home Medicines Review (HMR): Utilise pharmacists to identify potential ADRs/Interactions.",
+  "Patient Education: Counsel on expected vs unexpected side effects at the time of prescribing."
+ ],
+ "drugs": [
+  {
+   "drug": "Amlodipine (amlodipine)",
+   "class": "CCB",
+   "indication": "Hypertension",
+   "dose": "5-10mg daily",
+   "sideEffects": "Peripheral oedema, flushing, headache.",
+   "contraindications": "Severe aortic stenosis.",
+   "interactions": "Simvastatin (limit to 20mg).",
+   "monitoring": "Ankle swelling, BP.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Perindopril (perindopril)",
+   "class": "ACE Inhibitor",
+   "indication": "HTN, Heart Failure",
+   "dose": "2.5-10mg daily",
+   "sideEffects": "Dry cough (bradykinin mediated), hyperkalaemia.",
+   "contraindications": "History of angioedema.",
+   "interactions": "NSAIDs (AKI risk), Spironolactone.",
+   "monitoring": "UEC 2 weeks after start.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Atorvastatin (atorvastatin)",
+   "class": "Statin",
+   "indication": "Hyperlipidaemia",
+   "dose": "10-80mg daily",
+   "sideEffects": "Myalgia, transaminitis, new-onset diabetes.",
+   "contraindications": "Pregnancy, liver disease.",
+   "interactions": "Clarithromycin (myopathy).",
+   "monitoring": "LFTs, CK if muscle pain.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Metformin (metformin)",
+   "class": "Biguanide",
+   "indication": "Type 2 Diabetes",
+   "dose": "500mg-2g daily",
+   "sideEffects": "Diarrhoea, nausea, B12 deficiency (long-term).",
+   "contraindications": "eGFR <30, severe heart failure.",
+   "interactions": "Iodinated contrast (lactic acidosis risk).",
+   "monitoring": "B12 levels, eGFR.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Sertraline (sertraline)",
+   "class": "SSRI",
+   "indication": "Depression, Anxiety",
+   "dose": "50-200mg daily",
+   "sideEffects": "Nausea, insomnia, sexual dysfunction, hyponatraemia.",
+   "contraindications": "MAOI use within 14 days.",
+   "interactions": "Tramadol (Serotonin syndrome), NSAIDs (bleed).",
+   "monitoring": "Sodium in elderly, mood.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Spironolactone (spironolactone)",
+   "class": "Aldosterone Antagonist",
+   "indication": "Heart Failure, HTN",
+   "dose": "12.5-100mg daily",
+   "sideEffects": "Gynaecomastia (anti-androgen), hyperkalaemia.",
+   "contraindications": "Anuria, acute renal failure.",
+   "interactions": "ACEi/ARB, K+ supplements.",
+   "monitoring": "UEC, breast tenderness.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone (Panafcortelone)",
+   "class": "Corticosteroid",
+   "indication": "Inflammation",
+   "dose": "5-60mg daily (tapered)",
+   "sideEffects": "Insomnia, weight gain, hyperglycaemia, osteoporosis.",
+   "contraindications": "Systemic fungal infections.",
+   "interactions": "NSAIDs (increased ulcer risk).",
+   "monitoring": "BGL, Bone density (long-term).",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "NSAIDs + ACEi + Diuretic: 'Triple Whammy' causing acute kidney injury.",
+  "Warfarin + Antibiotics (e.g. Metronidazole): Potentiation of bleeding risk.",
+  "SSRIs + Tramadol/Triptans: Risk of Serotonin Syndrome.",
+  "Statins + Macrolides: Increased risk of rhabdomyolysis.",
+  "Sildenafil + Nitrates: Severe refractory hypotension."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "Higher risk of ADRs due to impaired clearance and polypharmacy. Review 'Beers Criteria' or 'STOPP/START' tools."
+  },
+  {
+   "group": "Renal Impairment",
+   "advice": "Adjust doses for drugs cleared renally (e.g., Gabapentin, DOACs, Digoxin). Avoid NSAIDs."
+  },
+  {
+   "group": "Hepatic Impairment",
+   "advice": "Caution with hepatotoxic drugs and those with high first-pass metabolism."
+  },
+  {
+   "group": "Pregnancy",
+   "advice": "Consult 'MotherSafe' or specialized databases for drug safety in pregnancy/lactation."
+  }
+ ],
+ "patientEducation": [
+  "Keep an up-to-date medication list (including OTC and herbs) in your wallet.",
+  "Don't stop critical medications (e.g., blood thinners) without discussing with your GP first.",
+  "Common side effects often settle within the first 2 weeks; severe ones require immediate review.",
+  "If you develop a rash, fever, or swelling shortly after a new med, seek urgent care.",
+  "Check with the pharmacist before buying over-the-counter medicines to avoid interactions."
+ ],
+ "followUp": [
+  "Review 1-2 weeks after starting high-risk medications (ACEi, SSRIs).",
+  "Monitor UEC/LFTs as per specific drug guidelines.",
+  "Annual 'Home Medicines Review' for patients on >5 medications.",
+  "Check adherence at every visit; ADRs are a leading cause of non-compliance."
+ ],
+ "referral": [
+  {
+   "specialist": "Clinical Pharmacist",
+   "when": "For HMR to clarify polypharmacy and potential interactions."
+  },
+  {
+   "specialist": "Immunologist",
+   "when": "Severe drug hypersensitivity or to confirm penicillin allergy via testing."
+  },
+  {
+   "specialist": "Specialist (Prescriber)",
+   "when": "If the side effect occurs with a drug essential for a complex condition (e.g., Oncology, Neurology)."
+  },
+  {
+   "specialist": "Emergency Department",
+   "when": "Severe reactions: anaphylaxis, SJS, organ failure."
+  }
+ ],
+ "takeHome": [
+  "Assume any new symptom in a patient on medication is a side effect until proven otherwise.",
+  "Use the Naranjo scale to objectively assess causality.",
+  "Distinguish between annoying side effects (Type A) and dangerous allergies (Type B).",
+  "Report significant ADRs to the TGA to help national drug safety monitoring.",
+  "The 'Triple Whammy' is a preventable cause of hospitalisation in Australian general practice."
+ ],
+ "safetyNet": [
+  "Give clear instructions on when to stop a drug (e.g., 'If you get a rash, stop immediately and call').",
+  "Ensure all drug allergies are prominently flagged in the clinical software.",
+  "Provide a 'Sick Day Plan' for patients on ACEi/Diuretics/Metformin."
+ ],
+ "references": [
+  "RACGP Guidelines for preventive activities in general practice (Red Book) 9th Ed",
+  "Therapeutic Guidelines: Principles of monitoring and adverse effects, 2024",
+  "Australian Medicines Handbook (AMH): Adverse Effects and Interactions",
+  "AJGP: Identifying and managing adverse drug reactions in general practice, 2021",
+  "TGA: Reporting adverse events - The Blue Card system"
+ ],
+ "presentation": "Doctor, I think my medication is causing side effects.",
+ "discriminators": [
+  {
+   "cause": "Anaphylaxis",
+   "question": "Are you having trouble breathing, or is your tongue swelling?",
+   "positive": "Yes - Stridor/Wheeze",
+   "followUp": "IM Adrenaline 0.5mg, Call 000"
+  },
+  {
+   "cause": "SJS / TEN",
+   "question": "Do you have any sores in your mouth or eyes, or skin peeling?",
+   "positive": "Yes - Mucosal involvement",
+   "followUp": "Immediate ED transfer; do not re-expose"
+  },
+  {
+   "cause": "Type A Reaction",
+   "question": "Is the symptom a known common effect (e.g. cough with ACEi)?",
+   "positive": "Yes",
+   "followUp": "Trial dose reduction or switch class"
+  },
+  {
+   "cause": "Serotonin Syndrome",
+   "question": "Are you feeling agitated with shaky muscles and sweating?",
+   "positive": "Yes - Hyperreflexia/Clonus",
+   "followUp": "Cease serotonergic agents; Urgent hospital review"
+  },
+  {
+   "cause": "Toxicity",
+   "question": "Are you taking a drug with a narrow window (e.g. Lithium, Digoxin)?",
+   "positive": "Yes",
+   "followUp": "Check serum levels and renal function"
+  },
+  {
+   "cause": "Interaction",
+   "question": "Did this start after adding a new OTC med or supplement?",
+   "positive": "Yes",
+   "followUp": "Check Interaction checker; cease culprit"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Morbilliform rash",
+    "suggests": "Simple drug eruption (Type B)",
+    "sn": "Sn 90-95%",
+    "lr": "LR+ 1.5"
+   },
+   {
+    "sign": "Ankle oedema",
+    "suggests": "CCB effect (Type A)",
+    "sn": "Sn 66-93%",
+    "sp": "Sp 19-64%",
+    "lr": "LR+ 1.1"
+   },
+   {
+    "sign": "Lead-pipe rigidity",
+    "suggests": "Neuroleptic Malignant Syndrome",
+    "sn": "Sn 90%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 18"
+   },
+   {
+    "sign": "Jaundice",
+    "suggests": "Drug induced liver injury (DILI)",
+    "sn": "Sn 68-75%",
+    "sp": "Sp 70-82%",
+    "lr": "LR+ 3.8"
+   },
+   {
+    "sign": "Oral ulcers/blisters",
+    "suggests": "SJS/TEN",
+    "sn": "Sn 70%",
+    "sp": "Sp 98%",
+    "lr": "LR+ 35"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "normal",
+    "suggests": "Most common; side effect is likely non-cardiac"
+   },
+   {
+    "finding": "brady",
+    "suggests": "Beta-blocker or CCB toxicity"
+   },
+   {
+    "finding": "firstdeg",
+    "suggests": "Digoxin or Beta-blocker effect"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "FBC",
+    "result": "Eosinophilia",
+    "suggests": "DRESS or allergic reaction"
+   },
+   {
+    "test": "Serum Level",
+    "result": "Supratherapeutic",
+    "suggests": "Toxicity"
+   },
+   {
+    "test": "UEC",
+    "result": "High Creatinine",
+    "suggests": "NSAID/ACEi toxicity or AKI"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Ultrasound",
+    "finding": "Normal biliary tree",
+    "suggests": "Supports drug-induced cholestasis over gallstones",
+    "sn": "Sn 30-60%",
+    "sp": "Sp 95-98%",
+    "lr": "LR- 0.5"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal",
+  "brady",
+  "firstdeg"
+ ],
+ "homeRemedies": [
+  "Stop suspected non-essential OTC supplements immediately.",
+  "For mild GI upset: Take medication with food.",
+  "For dry mouth: Frequent sips of water, sugarless gum.",
+  "For mild photosensitivity: Strict sun avoidance and high SPF sunscreen."
+ ],
+ "homeCare": [
+  "Keep a diary of symptoms and when they occur relative to dosing.",
+  "Use a Webster pack if polypharmacy-related confusion is suspected.",
+  "Download the 'MedicineWise' app for reminders and side effect info."
+ ],
+ "procedures": [
+  {
+   "procedure": "Naranjo Algorithm",
+   "indication": "Causality assessment"
+  },
+  {
+   "procedure": "MBS 900 HMR Referral",
+   "indication": "Comprehensive medication review"
+  },
+  {
+   "procedure": "TGA Reporting (Blue Card)",
+   "indication": "Post-market surveillance of new drugs"
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 900: Home Medicines Review.",
+   "MBS 2712: Mental Health Treatment Plan review for SSRI effects."
+  ],
+  "carePlan": [
+   "MBS 721: GP Management Plan for chronic conditions requiring multi-drug therapy."
+  ],
+  "immunisations": [
+   "Check for egg allergy if administering certain vaccines (though rarely a contraindication now)."
+  ],
+  "screening": [
+   "Renal function screening for all patients on long-term NSAIDs or ACEi.",
+   "B12 screening for long-term Metformin users."
+  ],
+  "gpAids": [
+   "AMH Interaction Checker.",
+   "MIMS Online.",
+   "Beers Criteria for potentially inappropriate medication use in older adults."
+  ],
+  "populationHealth": [
+   "PBS Safety Net: Monitor cumulative scripts for patients on multiple medications to reduce out-of-pocket costs.",
+   "Home Medicines Review (HMR/Item 900): Refer patients on >5 medications or with suspected adverse events for pharmacist review.",
+   "B12 Screening: Annual screening for patients on long-term Metformin (>2 years) as per Australian Diabetes Society.",
+   "eGFR/Renal Monitoring: Routine monitoring for patients on ACEi, ARBs, or NSAIDs to prevent iatrogenic CKD."
+  ],
+  "depressionScreening": [
+   "Screen all patients reporting sexual dysfunction or lethargy attributed to medications.",
+   "Use PHQ-9 to differentiate between medication side effects (e.g. fatigue) and clinical depression.",
+   "A score of ≥10 triggers a mental health treatment plan (Item 2715/2717) and risk assessment."
+  ]
+ },
+ "masquerades": [
+  {
+   "masquerade": "Anxiety",
+   "clue": "Hyperventilation, palpitations, or panic attacks that pre-date or exist independently of the new medication timeline."
+  },
+  {
+   "masquerade": "Depression",
+   "clue": "Early morning waking, anhedonia, and weight changes that started before the drug (e.g., SSRI) was initiated."
+  },
+  {
+   "masquerade": "Hypothyroidism",
+   "clue": "Fatigue and weight gain despite medication; requires TSH testing rather than adjusting current drug doses."
+  },
+  {
+   "masquerade": "Menopause",
+   "clue": "Vasomotor symptoms (hot flushes, night sweats) in the relevant age bracket, often confused with drug-induced diaphoresis."
+  },
+  {
+   "masquerade": "Iron Deficiency Anaemia",
+   "clue": "Exertional dyspnoea and lethargy; check ferritin before attributing fatigue to beta-blockers or statins."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "SJS / TEN",
+   "why": "High mortality drug reaction causing widespread epidermal necrolysis.",
+   "ruleOut": "Nikolsky sign (positive) or mucosal involvement on physical exam."
+  },
+  {
+   "condition": "Agranulocytosis",
+   "why": "Life-threatening neutropenia (Clozapine/Carbimazole) leading to septic shock.",
+   "ruleOut": "Urgent FBC (Neutrophil count <0.5 x 10^9/L)."
+  },
+  {
+   "condition": "DRESS Syndrome",
+   "why": "Systemic multi-organ failure with high mortality rate.",
+   "ruleOut": "FBC for eosinophilia and LFTs for hepatic dysfunction."
+  },
+  {
+   "condition": "Anaphylaxis",
+   "why": "Immediate life-threatening airway, breathing, or circulation compromise.",
+   "ruleOut": "Urticaria, angioedema, wheeze, or hypotension (Clinical diagnosis)."
+  },
+  {
+   "condition": "Tendon Rupture",
+   "why": "Irreversible disability, especially with Fluoroquinolones.",
+   "ruleOut": "Thompson test (Simmonds' sign) for Achilles integrity."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Alcohol and Sedation",
+   "ask": "How often do you have a drink? I ask because alcohol can significantly worsen the dizziness or drowsiness from your new tablets.",
+   "why": "Alcohol synergizes with CNS depressants like benzodiazepines or anticonvulsants."
+  },
+  {
+   "topic": "Sexual Function",
+   "ask": "Have you noticed any changes in your sexual desire or performance since starting this? This is a common and manageable side effect.",
+   "why": "SSRIs/SNRIs frequently cause delayed ejaculation or anorgasmia, leading to non-adherence."
+  },
+  {
+   "topic": "Over-the-counter / Herbal",
+   "ask": "Are you taking any supplements or shop-bought remedies like St John's Wort or anti-inflammatories?",
+   "why": "Potential CYP450 interactions (St John's Wort) or increased bleeding risk (NSAIDs + SSRIs/Anticoagulants)."
+  }
+ ]
+}

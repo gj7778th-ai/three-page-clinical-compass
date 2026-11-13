@@ -1,0 +1,544 @@
+{
+ "id": "p-1574",
+ "number": 1574,
+ "n": 1574,
+ "title": "I need to understand the limits of AI-generated medical information or clinical decision",
+ "shortTitle": "Limits of AI Medical Information",
+ "subtitle": "Clinical governance, safety, accountability, and appropriate use of AI in general practice",
+ "objectives": [
+  "Recognise common failure modes of AI-generated medical information, including hallucination, outdated knowledge, and hidden bias",
+  "Distinguish suitable administrative or educational uses of AI from unsafe autonomous clinical decision-making",
+  "Apply verification steps before relying on AI outputs for diagnosis, prescribing, referral, or documentation",
+  "Identify medicolegal, privacy, consent, and governance issues when AI is used in practice systems",
+  "Use a structured GP approach to safer human oversight, documentation, and patient communication about AI"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Not usually relevant to an AI query; if the clinical question concerns an acutely unwell patient, assess the patient first, not the model output."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "If AI is being used in an acute presentation, do not delay direct clinical assessment for information retrieval."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "If the clinical question affects urgent management, treat as potentially time-critical and verify with a primary source before acting."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Check for cognitive load, fatigue, time pressure, or automation bias in the clinician using the tool."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Inspect the system context: what prompt, data, policy, and source material produced the answer?"
+   }
+  ],
+  "call000": [
+   "Any situation where an AI-generated recommendation is being considered for a potentially life-threatening presentation without direct clinician review",
+   "An AI output recommending a medicine dose, procedure, or discharge plan that conflicts with local policy and the patient appears clinically unstable",
+   "Suspected privacy breach, unsafe disclosure of patient data, or cyber incident involving an AI tool",
+   "A patient deteriorating while staff are relying on AI-generated advice instead of bedside assessment",
+   "Any decision where the AI output is the only basis for withholding urgent care"
+  ]
+ },
+ "history": {
+  "mnemonic": "VERIFY",
+  "items": [
+   {
+    "letter": "V",
+    "label": "Version and vendor",
+    "detail": "What tool was used, which version, and is it approved by the practice or health service?"
+   },
+   {
+    "letter": "E",
+    "label": "Evidence source",
+    "detail": "Did the answer cite Australian guidelines, and can those references be independently checked?"
+   },
+   {
+    "letter": "R",
+    "label": "Reason for use",
+    "detail": "Was it used for education, drafting, triage, diagnosis, prescribing, or consent?"
+   },
+   {
+    "letter": "I",
+    "label": "Input quality",
+    "detail": "Was the prompt specific, complete, and based on the real patient context?"
+   },
+   {
+    "letter": "F",
+    "label": "Flags for harm",
+    "detail": "Did the output include doses, contraindications, urgency advice, or privacy-sensitive content?"
+   },
+   {
+    "letter": "Y",
+    "label": "Your review",
+    "detail": "Did a clinician verify the answer against the chart and an authoritative source before acting?"
+   }
+  ]
+ },
+ "openingQuestions": [
+  {
+   "patientSays": "Can I trust what the AI told me about my condition?",
+   "ask": "What did the AI say, and what decision are you thinking of making because of it? Was the answer used for diagnosis, treatment, triage, consent, or administration?",
+   "pointsTo": "Clarifies the use case. Risk is much lower for generic education than for diagnosis, prescribing, or triage. AI outputs should never be treated as a final clinical decision without human review and a suitable source check."
+  },
+  {
+   "patientSays": "I copied my symptoms into an AI tool and it gave me a diagnosis.",
+   "ask": "Have you already been reviewed by a doctor, and are you currently unwell right now with chest pain, shortness of breath, fainting, severe pain, bleeding, or confusion?",
+   "pointsTo": "Screens for urgent illness that must be assessed clinically regardless of the AI response. A reassuring AI answer does not rule out serious disease."
+  },
+  {
+   "patientSays": "The AI suggested a medicine for me.",
+   "ask": "What medicine, what dose, and was any allergy, pregnancy, kidney disease, liver disease, age, or other medicines considered?",
+   "pointsTo": "AI systems may omit contraindications, interactions, renal dosing, and pregnancy safety. Prescribing must be checked against an authoritative Australian reference."
+  },
+  {
+   "patientSays": "We use AI for notes and letters at work.",
+   "ask": "What exactly does the system do: transcription, summarising, coding, drafting letters, triage, or clinical recommendation? Who checks it before it is used?",
+   "pointsTo": "Different AI functions carry different risks. Documentation support is generally lower risk than autonomous clinical advice, but still requires review for inaccuracies and privacy issues."
+  },
+  {
+   "patientSays": "The AI answer was different from my doctor.",
+   "ask": "Did the clinician explain why the advice differed, and what guidelines or patient-specific factors were used?",
+   "pointsTo": "A discrepancy may reflect the AI missing context, misreading symptoms, or using non-Australian or outdated information. Human clinical judgement remains primary."
+  }
+ ],
+ "discriminators": [
+  {
+   "cause": "Hallucinated or fabricated information",
+   "question": "Did the AI give a confident answer with specific facts, doses, references, or pathways that you could not verify elsewhere?",
+   "positive": "Specific details are incorrect, unverifiable, or inconsistent with local guidance",
+   "followUp": "Cross-check with Therapeutic Guidelines, AMH, or disease-specific Australian guidance before acting"
+  },
+  {
+   "cause": "Outdated or non-Australian guidance",
+   "question": "Did the answer mention overseas practice, unavailable medicines, or dosing that does not match PBS or Australian guidelines?",
+   "positive": "Recommendation conflicts with Australian practice or formulary",
+   "followUp": "Use Australian sources only; verify PBS status, dosing, and local pathways"
+  },
+  {
+   "cause": "Automation bias",
+   "question": "Were you about to accept the AI answer because it sounded polished or because time pressure made it attractive?",
+   "positive": "Decision deferred to AI despite uncertainty or missing clinical context",
+   "followUp": "Pause and apply independent clinical review, especially for diagnosis, triage, prescribing, or consent"
+  },
+  {
+   "cause": "Bias or inequity",
+   "question": "Does the answer seem to rely on stereotypes about age, sex, race, weight, disability, or socioeconomic status?",
+   "positive": "Advice appears to generalise rather than individualise",
+   "followUp": "Reassess for bias and ensure culturally safe, patient-specific care"
+  },
+  {
+   "cause": "Privacy or consent breach",
+   "question": "Was identifiable patient information entered into a tool without a proper privacy review or patient consent?",
+   "positive": "Sensitive data uploaded to an unapproved system or cross-border service",
+   "followUp": "Treat as a governance incident; notify practice leadership and follow privacy/security policy"
+  },
+  {
+   "cause": "Unsafe clinical delegation",
+   "question": "Was the AI asked to decide on diagnosis, triage urgency, medication changes, or discharge suitability without clinician review?",
+   "positive": "AI used as a decision-maker rather than a support tool",
+   "followUp": "Escalate to senior clinician, apply local policy, and document human oversight"
+  }
+ ],
+ "riskFactors": [
+  {
+   "group": "User factors",
+   "detail": "Fatigue, cognitive overload, inexperience, time pressure, overconfidence, and poor digital literacy increase reliance on AI output without verification."
+  },
+  {
+   "group": "System factors",
+   "detail": "Unapproved tools, no audit trail, poor source transparency, weak governance, and lack of local testing increase risk."
+  },
+  {
+   "group": "Clinical factors",
+   "detail": "Complex multimorbidity, pregnancy, paediatrics, renal impairment, polypharmacy, and acute presentations are high-risk settings for AI use."
+  },
+  {
+   "group": "Information factors",
+   "detail": "Sparse prompts, missing context, ambiguous wording, and rapidly changing evidence can produce unreliable outputs."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Patient assessment",
+   "detail": "Assess the patient, not the AI. Look for vital sign abnormalities, red flags, and objective findings before relying on any generated suggestion."
+  },
+  {
+   "area": "System assessment",
+   "detail": "Identify the tool type, version, data source, last update, whether it is approved for use, and whether outputs are logged and reviewable."
+  },
+  {
+   "area": "Process assessment",
+   "detail": "Determine who entered the prompt, who reviewed the response, what source was used to verify it, and whether the final decision was documented."
+  },
+  {
+   "area": "Governance assessment",
+   "detail": "Check privacy, consent, role-based access, and whether the use aligns with practice policy, Medicare, and local health service rules."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Source verification",
+   "detail": "Check recommendations against an Australian authoritative source such as Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, RACGP guidance, or specialty guidelines."
+  },
+  {
+   "test": "Medication reconciliation",
+   "detail": "Verify medicine list, allergies, interactions, renal/hepatic function, pregnancy status, and recent changes before accepting AI-generated prescribing advice."
+  },
+  {
+   "test": "Clinical record review",
+   "detail": "Confirm the AI output against the history, examination, and results in the record; do not allow unsupported additions to become part of the chart."
+  },
+  {
+   "test": "Governance audit",
+   "detail": "Review access logs, prompt handling, consent processes, and incident reports when AI is used in a practice workflow."
+  }
+ ],
+ "pathway": [
+  "Start with the clinical task: education, documentation, triage, coding, or decision support",
+  "Classify risk: low-risk administrative support versus high-risk diagnosis, prescribing, referral, or discharge decisions",
+  "Verify the answer against an authoritative Australian source before action",
+  "Apply human clinical judgement and document how the final decision was reached",
+  "Escalate governance concerns: privacy breach, unsafe recommendation, or recurrent errors"
+ ],
+ "differentials": {
+  "common": [
+   "Helpful for drafting, summarising, coding, or patient education when clinically reviewed",
+   "Unsafe when used alone for diagnosis, triage, prescribing, or differential diagnosis",
+   "Variable quality depending on prompt quality, model version, and source transparency",
+   "Can be distorted by bias, stale training data, or overconfident language"
+  ],
+  "lessCommon": [
+   "May amplify rare errors that look plausible and are hard to detect",
+   "May mis-handle nuanced issues such as pregnancy, paediatrics, drug interactions, and renal dosing",
+   "May produce inconsistent outputs across repeated prompts"
+  ],
+  "rare": [
+   "Model hallucination with fabricated citations or non-existent recommendations",
+   "Security or privacy incident through data leakage or inappropriate retention",
+   "Systemic bias causing inequitable recommendations for specific populations"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "AI used for patient education only",
+   "medicines": "No medicine required for the AI use itself. If the underlying clinical issue warrants treatment, verify all medicines with Australian guidance before prescribing.",
+   "sideEffects": "Main risk is misinformation rather than pharmacological adverse effects.",
+   "contraindications": "Do not use AI as a sole source for diagnosis, prescribing, or triage in high-risk situations.",
+   "monitoring": "Review the patient’s understanding, the accuracy of the content, and whether advice was verified before use."
+  },
+  {
+   "condition": "AI used for drafting clinical documents",
+   "medicines": "No medicine required. If a discharge or care plan includes medicines, reconcile all doses, timings, and stopping rules against the chart and PBS/AMH.",
+   "sideEffects": "Risks include transcription errors, omitted medicines, and invented history or investigations.",
+   "contraindications": "Do not auto-sign letters, referrals, scripts, or discharge summaries without clinician review.",
+   "monitoring": "Spot-check for omissions, wrong patient data, and unsupported statements before issue."
+  },
+  {
+   "condition": "AI used for triage or decision support",
+   "medicines": "No medicine required for the AI process. If a clinical decision affects medicine choice, verify with Therapeutic Guidelines/AMH and use patient-specific data.",
+   "sideEffects": "Automation bias, delayed escalation, and false reassurance.",
+   "contraindications": "Avoid use as an autonomous triage tool in red-flag presentations.",
+   "monitoring": "Confirm against objective findings, repeat assessment, and local escalation criteria."
+  },
+  {
+   "condition": "AI governance incident",
+   "medicines": "No medicine required unless patient care is affected; then reconcile and correct all medicines as part of incident management.",
+   "sideEffects": "Privacy breach, inaccurate records, unsafe recommendations, medico-legal exposure.",
+   "contraindications": "Do not continue using the tool until the incident is reviewed and the workflow is made safe.",
+   "monitoring": "Report, review, remediate, and re-train users; document corrective actions."
+  }
+ ],
+ "chronicPrevention": [
+  "Use AI only within a defined clinical governance framework",
+  "Prefer tools with transparent sources, local testing, and an audit trail",
+  "Maintain strong medicine reconciliation and human review for all prescribing",
+  "Educate staff about hallucination, bias, and privacy risks",
+  "Build practice policies for approved tools, prohibited uses, consent, and incident reporting"
+ ],
+ "drugs": [],
+ "interactionAlerts": [
+  "AI-generated advice must be checked against Australian references before prescribing",
+  "Unapproved AI tools may create privacy and confidentiality risks if patient data are uploaded",
+  "Automation bias increases when AI output is presented with confident language or pseudo-references",
+  "If AI output conflicts with the clinical picture, the patient assessment takes precedence"
+ ],
+ "specialPopulations": [
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Use culturally safe communication and verify that AI-generated content is appropriate, respectful, and not stereotyped. Follow local Aboriginal health service governance."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Higher risk of multimorbidity, polypharmacy, and communication errors. Do not rely on AI for medicine changes without reconciliation."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Use AI cautiously; verify every medicine, imaging suggestion, and triage recommendation with Australian pregnancy-safe guidance."
+  },
+  {
+   "group": "Paediatrics",
+   "advice": "Higher risk from weight-based dosing errors and age-specific red flags. Human review is essential."
+  }
+ ],
+ "patientEducation": [
+  "AI can help draft or summarise information, but it can also be wrong, incomplete, or biased",
+  "A polished answer is not the same as an accurate answer",
+  "Never use AI alone for urgent symptoms, medication decisions, or diagnosis",
+  "Ask what sources were used and whether the answer was checked by a clinician",
+  "If the advice changes treatment, seek a doctor or pharmacist review before acting"
+ ],
+ "followUp": [
+  "Review how the AI tool was used and whether the output was clinically appropriate",
+  "Update practice policy if the tool was used outside approved scope",
+  "Recheck any patient advice, scripts, referrals, or documents that may have been affected",
+  "Record the source used to verify the final decision"
+ ],
+ "referral": [
+  {
+   "specialist": "Practice manager / clinical governance lead",
+   "when": "For unapproved tool use, workflow redesign, audit, and incident management"
+  },
+  {
+   "specialist": "Privacy officer / information security lead",
+   "when": "For suspected data breach, confidentiality concern, or unsafe data handling"
+  },
+  {
+   "specialist": "Senior GP / relevant specialist",
+   "when": "When AI advice conflicts with the clinical picture or complex decision-making is required"
+  },
+  {
+   "specialist": "Pharmacist",
+   "when": "For verification of medicine doses, interactions, pregnancy safety, or renal adjustment"
+  }
+ ],
+ "safetyNet": [
+  "Never let AI delay assessment of a sick patient",
+  "Escalate privacy breaches, unsafe recommendations, and repeated hallucinations",
+  "If in doubt, stop and verify before acting"
+ ],
+ "references": [
+  "RACGP guidance on clinical governance and the use of digital health technologies",
+  "Therapeutic Guidelines",
+  "Australian Medicines Handbook",
+  "PBS",
+  "Australian Commission on Safety and Quality in Health Care: Clinical Governance Standard",
+  "Australian Privacy Principles and health information governance resources",
+  "Australian Digital Health Agency guidance on digital health security and data use"
+ ],
+ "sourceMeta": [
+  {
+   "title": "RACGP guidance on clinical governance and the use of digital health technologies",
+   "publisher": "RACGP",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Therapeutic Guidelines",
+   "publisher": "Therapeutic Guidelines Limited",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Australian Medicines Handbook",
+   "publisher": "Australian Medicines Handbook",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Pharmaceutical Benefits Scheme",
+   "publisher": "Australian Government Department of Health and Aged Care",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Clinical Governance Standard",
+   "publisher": "Australian Commission on Safety and Quality in Health Care",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Australian Privacy Principles",
+   "publisher": "Office of the Australian Information Commissioner",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Australian Digital Health Agency guidance on digital health security and data use",
+   "publisher": "Australian Digital Health Agency",
+   "year": 2024,
+   "verification": "unverified"
+  }
+ ],
+ "presentation": "I need to understand the limits of AI-generated medical information or clinical decision.",
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Confident recommendation without source transparency",
+    "suggests": "Potential hallucination or unsupported advice",
+    "sn": "No dependable sensitivity",
+    "sp": "No dependable specificity",
+    "lr": "Not established"
+   },
+   {
+    "sign": "Conflict with the patient’s actual presentation or chart",
+    "suggests": "Automation bias or poor context handling",
+    "sn": "No dependable sensitivity",
+    "sp": "No dependable specificity",
+    "lr": "Not established"
+   },
+   {
+    "sign": "Use of non-Australian dosing or unavailable medicines",
+    "suggests": "Inappropriate localisation for Australian practice",
+    "sn": "No dependable sensitivity",
+    "sp": "No dependable specificity",
+    "lr": "Not established"
+   }
+  ],
+  "ecg": [
+   {
+    "finding": "Not applicable",
+    "suggests": "AI governance issue rather than a cardiology diagnosis"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "Not applicable",
+    "result": "N/A",
+    "suggests": "Clinical safety depends on source verification, not laboratory testing"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Not applicable",
+    "finding": "N/A",
+    "suggests": "AI outputs require human verification rather than imaging confirmation"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "normal"
+ ],
+ "homeRemedies": [
+  "For patients using AI to prepare for an appointment, write down questions and bring the original source if possible",
+  "Use a second trusted source for any medicine, pregnancy, or red-flag question",
+  "Pause before acting on urgent advice from an AI chatbot"
+ ],
+ "homeCare": [
+  "Patients should treat AI output as preliminary information only",
+  "Encourage use of official health information websites and direct clinician review",
+  "Keep a record of the question asked and the answer received if it may affect care"
+ ],
+ "procedures": [
+  {
+   "procedure": "Human verification step",
+   "indication": "Required before relying on any AI-generated diagnosis, prescription, triage, or discharge decision",
+   "steps": [
+    "Check the patient’s actual history, examination, and test results",
+    "Compare the AI answer with an authoritative Australian source",
+    "Confirm doses, contraindications, and interactions",
+    "Document the final decision and who reviewed it"
+   ]
+  },
+  {
+   "procedure": "Practice AI governance review",
+   "indication": "When introducing or auditing AI use in the clinic",
+   "steps": [
+    "Define approved uses and prohibited uses",
+    "Assess privacy, security, and consent",
+    "Test outputs on representative scenarios",
+    "Set escalation pathways and incident reporting"
+   ]
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "Include a digital health safety review in high-risk practice workflows",
+   "Review medication reconciliation and consent when using any decision-support software"
+  ],
+  "carePlan": [
+   "Add AI-use governance to chronic disease and complex care planning when relevant to care coordination",
+   "Document who is responsible for clinical verification of any AI-assisted task"
+  ],
+  "immunisations": [
+   "No specific immunisation issue; if AI is used to advise vaccines, verify against the Australian Immunisation Handbook"
+  ],
+  "screening": [
+   "Use validated tools and authoritative guidelines rather than relying on AI-generated screening thresholds or intervals"
+  ],
+  "gpAids": [
+   "Australian Immunisation Handbook",
+   "Therapeutic Guidelines",
+   "AMH",
+   "PBS",
+   "Local clinical governance policy"
+  ],
+  "populationHealth": [
+   "Use approved population health tools only within their intended scope",
+   "Ensure culturally safe, equitable, and accessible communication when AI is used to support patient-facing information"
+  ]
+ },
+ "takeHome": [
+  "AI can assist, but it does not replace clinical judgement",
+  "If the answer affects diagnosis, prescribing, or triage, verify it with a trusted Australian source",
+  "Confident language does not equal accuracy",
+  "Use human oversight, documentation, and governance every time"
+ ],
+ "masquerades": [
+  {
+   "masquerade": "Reliable medical advice",
+   "clue": "Sounds authoritative but may be incomplete, stale, or fabricated"
+  },
+  {
+   "masquerade": "Clinical decision support",
+   "clue": "May be mistaken for a certified medical recommendation when it is only generated text"
+  },
+  {
+   "masquerade": "Administrative efficiency",
+   "clue": "Can save time for drafting, but final clinical responsibility remains with the clinician"
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "False reassurance from AI",
+   "why": "May delay urgent diagnosis or treatment in a genuinely unwell patient",
+   "ruleOut": "Direct clinical assessment and appropriate escalation"
+  },
+  {
+   "condition": "Privacy breach",
+   "why": "Can expose sensitive patient information and create legal or ethical harm",
+   "ruleOut": "Approved tool use, consent, and data governance review"
+  },
+  {
+   "condition": "Unsafe prescribing or triage",
+   "why": "Can lead to medication error, delayed referral, or missed emergency care",
+   "ruleOut": "Human review against Australian prescribing guidance"
+  }
+ ],
+ "closingQuestions": [
+  {
+   "patientSays": "What do I do next?",
+   "ask": "What is the safest next step for this patient: bedside assessment, source verification, documentation review, escalation, or governance review?",
+   "pointsTo": "Converts the conversation from AI output to safe clinical action and human accountability."
+  },
+  {
+   "patientSays": "Can AI ever be used safely?",
+   "ask": "Which task is it doing, who checks it, what source is used, and what local policy applies?",
+   "pointsTo": "AI can be appropriate for limited administrative or educational tasks when there is transparent governance and clinician oversight."
+  }
+ ],
+ "_generated": {
+  "at": "2026-11-12T11:55:22+00:00",
+  "model": "openai/gpt-5.4-mini",
+  "pipeline": "atlas-batch",
+  "reviewed": false
+ }
+}

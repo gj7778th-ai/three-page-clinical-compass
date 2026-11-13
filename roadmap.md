@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Keep clinical sheets out of the publishing server package and verify existing sheets still open
 - [x] Plan: pending chapters and fixes
 - [x] Ramadan fasting with diabetes presentation
 - [ ] Full sheets for 773 remaining presentations (blocked: AI credits)

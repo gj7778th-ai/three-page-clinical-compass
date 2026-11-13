@@ -1,0 +1,654 @@
+{
+ "id": "p-376",
+ "number": 376,
+ "title": "Doctor, I need a prescription.",
+ "shortTitle": "Prescribing Request",
+ "subtitle": "Safe prescribing, medication review, and management of requests for controlled substances",
+ "objectives": [
+  "Confirm patient identity and clinical indication for the requested medication",
+  "Identify and manage requests for medications with high dependency or misuse potential",
+  "Perform a structured medication review to ensure safety and appropriateness",
+  "Navigate legal and regulatory requirements for S8 and S4D prescriptions",
+  "Utilise Real-Time Prescription Monitoring (RTPM) systems effectively"
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Assess for signs of anaphylaxis if requesting a known allergen."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Identify respiratory depression if patient appears intoxicated or over-sedated."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Check for signs of IV drug use (tracks, infections) if requesting injectables."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Assess GCS/mental state; check for drowsiness or drug-seeking agitation."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Check skin for patches (e.g., Fentanyl) or injection sites if relevant."
+   }
+  ],
+  "call000": [
+   "Acute drug toxicity or respiratory depression (RR < 10)",
+   "Anaphylaxis following medication administration",
+   "Aggressive or threatening behaviour towards staff",
+   "Signs of serotonin syndrome or neuroleptic malignant syndrome",
+   "Acute withdrawal syndrome with haemodynamic instability",
+   "Intentional overdose or high suicide risk expressed during request"
+  ]
+ },
+ "history": {
+  "mnemonic": "SCRIPTS",
+  "items": [
+   {
+    "letter": "S",
+    "label": "Source",
+    "question": "Who usually prescribes this? Are you registered with a single GP or clinic?"
+   },
+   {
+    "letter": "C",
+    "label": "Condition",
+    "question": "What medical condition is this medication treating? Is it stable?"
+   },
+   {
+    "letter": "R",
+    "label": "Reason",
+    "question": "Why do you need the script today? (e.g. lost, ran out, visiting from interstate?)"
+   },
+   {
+    "letter": "I",
+    "label": "Identity",
+    "question": "Can I see your photo ID? Have we seen you at this practice before?"
+   },
+   {
+    "letter": "P",
+    "label": "Past History",
+    "question": "Have you had any side effects or problems with this medication in the past?"
+   },
+   {
+    "letter": "T",
+    "label": "Trial/Time",
+    "question": "How long have you been on this dose? When was your last review?"
+   },
+   {
+    "letter": "S",
+    "label": "Screening",
+    "question": "Are you using any other medications, alcohol, or illicit substances?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Medication Misuse",
+   "detail": "History of substance use disorder, multiple prescribers ('doctor shopping'), lost scripts, escalating doses."
+  },
+  {
+   "group": "Safety Risks",
+   "detail": "Polypharmacy (>5 meds), high MME (>50mg/day morphine equivalent), renal/hepatic impairment, elderly."
+  },
+  {
+   "group": "Regulatory Risks",
+   "detail": "Interstate patients, lack of MyHR access, expired permits, high-risk drug combinations (e.g. Benzodiazepines + Opioids)."
+  },
+  {
+   "group": "Social Factors",
+   "detail": "Financial stress, lack of a regular GP, homelessness, recent discharge from hospital or prison."
+  }
+ ],
+ "examination": [
+  {
+   "area": "General Appearance",
+   "detail": "Level of consciousness, pupils (pinpoint/dilated), signs of intoxication or withdrawal (tremor, sweating)."
+  },
+  {
+   "area": "Vitals",
+   "detail": "BP, HR, RR. Check for respiratory depression or autonomic instability in withdrawal."
+  },
+  {
+   "area": "Systemic Exam",
+   "detail": "Examine relevant system (e.g. MSK for back pain, chest for asthma) to justify the clinical need."
+  },
+  {
+   "area": "Mental State",
+   "detail": "Mood, affect, cognitions, and urgency of the request. Assess for deceptive behaviours."
+  },
+  {
+   "area": "Skin",
+   "detail": "Track marks, abscesses, or current transdermal patches."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Real-Time Prescription Monitoring (e.g. SafeScript)",
+   "detail": "Mandatory/Recommended check of high-risk S4/S8 history before prescribing."
+  },
+  {
+   "test": "My Health Record",
+   "detail": "Review dispense history and hospital discharge summaries for medication reconciliation."
+  },
+  {
+   "test": "Urine Drug Screen (UDS)",
+   "detail": "If appropriate, to confirm presence of prescribed meds and absence of illicit substances."
+  },
+  {
+   "test": "Pathology",
+   "detail": "UEC/LFTs if medication requires dose adjustment for organ impairment (e.g. Lithium, DOACs, Methotrexate)."
+  }
+ ],
+ "riskTool": {
+  "name": "Prescribing Safety Framework (The 5 'R's)",
+  "columns": [
+   "Component",
+   "Requirement",
+   "Red Flag"
+  ],
+  "rows": [
+   [
+    "Right Patient",
+    "Confirmed ID and matching records",
+    "Aliases or inconsistent DOB"
+   ],
+   [
+    "Right Drug",
+    "Evidence-based indication for use",
+    "Requesting by brand name/specific colour"
+   ],
+   [
+    "Right Dose",
+    "Matches previous history/guidelines",
+    "Requests for early refills/higher doses"
+   ],
+   [
+    "Right Reason",
+    "Clinical need established by exam",
+    "Aggressive demand or vague symptoms"
+   ],
+   [
+    "Right Record",
+    "RTPM checked and permit in place",
+    "Multiple recent prescribers/pharmacies"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Low Risk",
+    "action": "Issue script for standard duration with appropriate repeats; plan review."
+   },
+   {
+    "band": "Moderate Risk",
+    "action": "Small supply only (2-3 days). Contact previous GP/Pharmacy. Check RTPM."
+   },
+   {
+    "band": "High Risk",
+    "action": "Refuse script. Offer non-drug alternatives. Refer to AOD services if appropriate."
+   }
+  ]
+ },
+ "pathway": [
+  "Verify patient identity and search clinical database for existing records.",
+  "Check Real-Time Prescription Monitoring (SafeScript/QScript etc.) for all S8 and high-risk S4 meds.",
+  "Perform clinical assessment to confirm the medication is still indicated and safe.",
+  "Liaise with the primary prescriber or pharmacist if the patient is 'transient' or records are unavailable.",
+  "Document rationale for prescribing or refusing, including any permits obtained or notified."
+ ],
+ "differentials": {
+  "common": [
+   "Legitimate need for chronic medication (ran out, lost script)",
+   "New acute condition requiring treatment (e.g. infection, injury)",
+   "Transition of care (interstate move, new to area)",
+   "Simple administrative oversight (forgot to book follow-up)"
+  ],
+  "lessCommon": [
+   "Pseudoaddiction (under-treated pain driving drug-seeking)",
+   "Medication non-adherence due to cost or side effects",
+   "Dementia/Cognitive impairment causing confusion about doses"
+  ],
+  "rare": [
+   "Prescription fraud (stolen scripts, altered quantities)",
+   "Diversion (selling or sharing medications)",
+   "Munchausen syndrome / Factitious disorder"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Chronic Pain (Opioid Request)",
+   "medicines": "Consult RTPM. Aim for lowest dose. Consider non-opioids (NSAIDs, SNRIs).",
+   "sideEffects": "Constipation, sedation, dependence.",
+   "contraindications": "Respiratory failure, untreated OSA.",
+   "monitoring": "MME total, functional goals, UDS."
+  },
+  {
+   "condition": "Insomnia (Benzodiazepine Request)",
+   "medicines": "Short course only (<2 weeks). Temazepam 10mg nocte.",
+   "sideEffects": "Falls, cognitive impairment, rebound insomnia.",
+   "contraindications": "Myasthenia gravis, severe COPD.",
+   "monitoring": "Review in 1 week. Discuss sleep hygiene."
+  },
+  {
+   "condition": "Asthma (SABA Request)",
+   "medicines": "Salbutamol 100mcg 2 puffs PRN. Must assess preventer use.",
+   "sideEffects": "Tachycardia, tremor.",
+   "contraindications": "None in acute settings.",
+   "monitoring": "ACT score, frequency of SABA use (>2/week = poor control)."
+  },
+  {
+   "condition": "Diabetes (Insulin/OHG Request)",
+   "medicines": "Reconcile with hospital/GP summary. Metformin 500mg-1g BD.",
+   "sideEffects": "GI upset, lactic acidosis (rare).",
+   "contraindications": "eGFR < 30.",
+   "monitoring": "HbA1c, UEC, home BGL diary."
+  },
+  {
+   "condition": "Mental Health (SSRI Request)",
+   "medicines": "Sertraline 50mg-100mg daily. Confirm no mania history.",
+   "sideEffects": "Nausea, sexual dysfunction, SI.",
+   "contraindications": "MAOI use.",
+   "monitoring": "K10/PHQ9, suicide risk assessment."
+  },
+  {
+   "condition": "Hypertension (Antihypertensive)",
+   "medicines": "Candesartan 8mg-16mg daily. Re-check BP in clinic.",
+   "sideEffects": "Dizziness, hyperkalaemia.",
+   "contraindications": "Pregnancy, bilateral renal artery stenosis.",
+   "monitoring": "BP, UEC/Cr within 2 weeks of start."
+  },
+  {
+   "condition": "Oral Contraceptive (OCP)",
+   "medicines": "Ethinylestradiol/Levonorgestrel. Check BP and BMI first.",
+   "sideEffects": "VTE risk, spotting, mood changes.",
+   "contraindications": "Migraine with aura, smoking >35yo.",
+   "monitoring": "Annual BP and cervical screening check."
+  },
+  {
+   "condition": "Antibiotics (Request for 'just in case')",
+   "medicines": "Education on viral vs bacterial. Delayed prescribing strategy.",
+   "sideEffects": "Diarrhoea, rash, resistance.",
+   "contraindications": "Known allergy.",
+   "monitoring": "Symptom review in 48-72h."
+  }
+ ],
+ "chronicPrevention": [
+  "Deprescribing: Regularly review the need for PPIs, Benzodiazepines, and Opioids.",
+  "Opioid Stewardship: Avoid starting opioids for chronic non-cancer pain; use multidisciplinary care.",
+  "Antibiotic Stewardship: Use Therapeutic Guidelines (eTG) to prevent community resistance.",
+  "Regular Review: Ensure all long-term scripts have a clinical review every 6-12 months.",
+  "One Doctor Policy: Encourage patients on high-risk meds to see only one GP and one pharmacy."
+ ],
+ "drugs": [
+  {
+   "drug": "Temazepam (Normison)",
+   "class": "Benzodiazepine",
+   "indication": "Short-term management of insomnia",
+   "dose": "10-20mg nocte for max 2 weeks.",
+   "sideEffects": "Drowsiness, ataxia, dependence, respiratory depression.",
+   "contraindications": "Sleep apnoea, severe hepatic impairment.",
+   "interactions": "Alcohol, opioids (increased CNS depression).",
+   "monitoring": "Signs of misuse, daytime sedation.",
+   "pbs": "PBS Restricted Benefit"
+  },
+  {
+   "drug": "Oxycodone (oxycodone)",
+   "class": "Opioid Analgesic",
+   "indication": "Severe acute pain (short term)",
+   "dose": "2.5-5mg PO q4-6h PRN. Avoid chronic use.",
+   "sideEffects": "Nausea, constipation, pruritus, sedation.",
+   "contraindications": "Respiratory depression, paralytic ileus.",
+   "interactions": "CNS depressants, CYP3A4 inhibitors.",
+   "monitoring": "RTPM, bowel function, pain scores.",
+   "pbs": "PBS Authority Required (Streamlined)"
+  },
+  {
+   "drug": "Pregabalin (pregabalin)",
+   "class": "Gabapentinoid (S4D/S8)",
+   "indication": "Neuropathic pain",
+   "dose": "75mg BD, titrating to 150-300mg BD.",
+   "sideEffects": "Dizziness, peripheral oedema, weight gain.",
+   "contraindications": "Hypersensitivity.",
+   "interactions": "Other sedatives.",
+   "monitoring": "Mood changes, suicidal ideation, RTPM.",
+   "pbs": "PBS General/Restricted"
+  },
+  {
+   "drug": "Salbutamol (salbutamol)",
+   "class": "SABA",
+   "indication": "Relief of bronchospasm",
+   "dose": "100mcg 2-4 puffs q4h PRN.",
+   "sideEffects": "Tachycardia, palpitations, hypokalaemia (high dose).",
+   "contraindications": "Tachyarrhythmias.",
+   "interactions": "Beta-blockers (antagonism).",
+   "monitoring": "Asthma control, inhaler technique.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Metformin (metformin)",
+   "class": "Biguanide",
+   "indication": "Type 2 Diabetes",
+   "dose": "500mg daily to 1g BD with food.",
+   "sideEffects": "Diarrhoea, abdominal pain, metallic taste.",
+   "contraindications": "Severe renal impairment (eGFR < 30).",
+   "interactions": "Contrast media (risk of AKI).",
+   "monitoring": "HbA1c, eGFR annually.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Amoxicillin",
+   "class": "Penicillin Antibiotic",
+   "indication": "Susceptible infections",
+   "dose": "500mg TDS for 5 days.",
+   "sideEffects": "Rash, diarrhoea, candidiasis.",
+   "contraindications": "Anaphylaxis to penicillins.",
+   "interactions": "Methotrexate (increased toxicity).",
+   "monitoring": "Resolution of infection, rash.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Atorvastatin (atorvastatin)",
+   "class": "Statin",
+   "indication": "Dyslipidaemia",
+   "dose": "10-80mg daily.",
+   "sideEffects": "Myalgia, transaminitis.",
+   "contraindications": "Active liver disease, pregnancy.",
+   "interactions": "Cyclosporin, clarithromycin.",
+   "monitoring": "LFTs, lipids at 6-8 weeks.",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "Opioids + Benzodiazepines + Z-drugs: Extreme risk of fatal respiratory depression.",
+  "Warfarin + NSAIDs/SSRIs: Significantly increased risk of major GI bleeding.",
+  "Sildenafil + Nitrates: Risk of life-threatening hypotension.",
+  "Potassium-sparing diuretics + ACEi/ARB: Risk of severe hyperkalaemia.",
+  "Methotrexate + Trimethoprim: Risk of bone marrow suppression.",
+  "Monoamine Oxidase Inhibitors (MAOIs) + SSRIs/SNRIs: Serotonin syndrome risk."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Elderly",
+   "advice": "High risk of adverse drug events (ADEs). Use Beers Criteria or STOPP/START criteria for medication reviews."
+  },
+  {
+   "group": "Pediatrics",
+   "advice": "Dose by weight (mg/kg). Check concentration of liquid formulations carefully."
+  },
+  {
+   "group": "Renal Impairment",
+   "advice": "Adjust doses for Gabapentinoids, DOACs, and certain antibiotics based on CrCl."
+  },
+  {
+   "group": "Pregnant/Breastfeeding",
+   "advice": "Check TGA Pregnancy Categories. Avoid Category X (e.g. Statins, Isotretinoin, Warfarin)."
+  }
+ ],
+ "patientEducation": [
+  "Do not share medications with others; it is dangerous and illegal.",
+  "Store medications, especially S8s, in a secure/locked cabinet away from children.",
+  "Report any new side effects or allergic reactions immediately.",
+  "Plan ahead: Request scripts 1-2 weeks before your supply runs out to allow for review.",
+  "Understand the 'One GP' rule for safe management of high-risk medicines."
+ ],
+ "followUp": [
+  "Schedule a comprehensive medication review (MBS 750-758) for complex patients.",
+  "Review clinical response and side effects 2-4 weeks after starting a new medication.",
+  "Monitor pathology (UEC, LFTs, FBC) as required by the specific drug profile.",
+  "Perform annual review for all chronic disease medications."
+ ],
+ "referral": [
+  {
+   "specialist": "Accredited Pharmacist",
+   "when": "For a Home Medicines Review (HMR) if polypharmacy or complex regimens are present."
+  },
+  {
+   "specialist": "Pain Specialist / Clinic",
+   "when": "If chronic opioid therapy is failing or doses are escalating."
+  },
+  {
+   "specialist": "Drug and Alcohol Services",
+   "when": "Suspected opioid or benzodiazepine use disorder."
+  },
+  {
+   "specialist": "Specialist (Relevant to med)",
+   "when": "For medications requiring specialist-only initiation (e.g. certain biologics, clozapine)."
+  }
+ ],
+ "takeHome": [
+  "Prescribing is a clinical consultation, not just an administrative task.",
+  "Always check Real-Time Prescription Monitoring before prescribing S8/S4D medications.",
+  "You have the right to refuse a prescription if it is not clinically indicated or safe.",
+  "Document every decision, especially when refusing or departing from standard guidelines.",
+  "Ensure the patient has a clear follow-up plan for monitoring and review."
+ ],
+ "safetyNet": [
+  "Advise the patient on symptoms of toxicity or overdose (e.g. extreme somnolence).",
+  "Provide contact details for the Poisons Information Centre (13 11 26).",
+  "Advise to present to ED if signs of anaphylaxis (swelling, wheeze) occur with new meds."
+ ],
+ "references": [
+  "RACGP Prescribing drugs of dependence in general practice, 2022",
+  "Therapeutic Guidelines: Principles of safe prescribing, 2023",
+  "Australian Medicines Handbook (AMH), 2024",
+  "NPS MedicineWise: Quality use of medicines, 2023",
+  "TGA Poison Standard (SUSMP) and state-based legislative guidelines",
+  "RACGP Red Book: Preventive activities (medication review sections), 9th Ed"
+ ],
+ "presentation": "Doctor, I need a prescription.",
+ "discriminators": [
+  {
+   "cause": "Controlled Drug Request",
+   "question": "Are you asking for a specific brand of painkiller or sedative? Is it an early refill?",
+   "positive": "Yes - 'only the red ones work'",
+   "followUp": "Check RTPM; verify identity; check for permit; assess for dependency"
+  },
+  {
+   "cause": "Lost/Stolen Medication",
+   "question": "Have you lost your script or had your medication stolen?",
+   "positive": "Yes",
+   "followUp": "Request police report for S8s; consider small supply; contact regular GP"
+  },
+  {
+   "cause": "Transient Patient",
+   "question": "Are you visiting from interstate or just passing through?",
+   "positive": "Yes",
+   "followUp": "Verify with interstate GP; check national MyHR; limited supply only"
+  },
+  {
+   "cause": "Inadequate Monitoring",
+   "question": "When did you last have blood tests or a BP check for this medication?",
+   "positive": "Never / Long time ago",
+   "followUp": "Withhold full repeats until monitoring performed; clinical review"
+  },
+  {
+   "cause": "Clinical Misalignment",
+   "question": "Is the medication actually indicated for the current symptoms?",
+   "positive": "No (e.g. Antibiotics for viral cold)",
+   "followUp": "Patient education; offer non-pharmacological symptomatic relief"
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Pinpoint pupils, slurred speech",
+    "suggests": "Opioid intoxication",
+    "sn": "Sn 91%",
+    "sp": "Sp 95%",
+    "lr": "LR+ 18.2"
+   },
+   {
+    "sign": "Mydriasis, tachycardia, tremor",
+    "suggests": "Stimulant use or withdrawal",
+    "sn": "Sn 54%",
+    "sp": "Sp 92%",
+    "lr": "LR+ 6.8"
+   },
+   {
+    "sign": "Injection site infections / tracks",
+    "suggests": "IV drug misuse",
+    "sn": "Sn 53%",
+    "sp": "Sp 97%",
+    "lr": "LR+ 17.7"
+   },
+   {
+    "sign": "High BP / BMI",
+    "suggests": "Contraindication for OCP or need for dose adjustment",
+    "sn": "Sn 22%",
+    "sp": "Sp 85%",
+    "lr": "LR+ 1.5"
+   }
+  ],
+  "ecg": [],
+  "bloods": [
+   {
+    "test": "UEC / CrCl",
+    "result": "Reduced eGFR",
+    "suggests": "Need for renal dose adjustment (e.g. DOACs, Metformin)"
+   },
+   {
+    "test": "LFTs",
+    "result": "Elevated ALT/AST",
+    "suggests": "Caution with hepatotoxic drugs or statins"
+   },
+   {
+    "test": "Urine Drug Screen",
+    "result": "Negative for prescribed drug",
+    "suggests": "Possible diversion or non-adherence"
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "None usually required for script request",
+    "finding": "N/A",
+    "suggests": "N/A"
+   }
+  ]
+ },
+ "ecgPatterns": [],
+ "homeRemedies": [
+  "Sleep: Sleep hygiene, limit blue light, avoid caffeine",
+  "Pain: Heat/ice packs, gentle movement, psychological strategies",
+  "Viral illness: Honey/lemon for cough, rest, fluids"
+ ],
+ "homeCare": [
+  "Keep a medication list or use an app (e.g., MedicineWise) for tracking",
+  "Use a Webster pack or Dosette box for complex regimens",
+  "Return unwanted or expired medications to the pharmacy (RUM project)"
+ ],
+ "procedures": [
+  {
+   "procedure": "Home Medicines Review (HMR)",
+   "indication": "Polypharmacy, recent hospital discharge, suspected ADEs"
+  },
+  {
+   "procedure": "Medication Reconciliation",
+   "indication": "Every transition of care"
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "MBS 750-758: Medication Management Reviews (HMR/RMMR).",
+   "MBS 699: Heart Health Check (review statins/antihypertensives)."
+  ],
+  "carePlan": [
+   "MBS 721/723: GPMP/TCA to manage chronic disease and medication needs.",
+   "MBS 732: Review of care plan every 3-6 months."
+  ],
+  "immunisations": [
+   "Check NIP status if presenting for scripts (e.g. Flu/Pneumococcal if chronic disease)."
+  ],
+  "screening": [
+   "RTPM: Mandatory screening for high-risk medicine requests.",
+   "CVD Risk: Before renewing long-term antihypertensives or statins."
+  ],
+  "gpAids": [
+   "SafeScript/RTPM: Portal for real-time history.",
+   "CAT4/Topbar: To identify patients at risk of polypharmacy.",
+   "Deprescribing.org: Resources for tapering PPIs and Benzos."
+  ],
+  "populationHealth": [
+   "Verify MBS 715 eligibility if patient identifies as Aboriginal or Torres Strait Islander.",
+   "Review My Health Record for recent hospital discharges or specialist changes.",
+   "Assess for PBS 'Closing the Gap' (CTG) co-payment register eligibility.",
+   "Check AIR for immunisation status if script is for childhood/travel/pneumococcal conditions."
+  ],
+  "depressionScreening": [
+   "Screen patients requesting opioids or benzodiazepines for chronic pain/insomnia using PHQ-2.",
+   "Positive PHQ-2 triggers PHQ-9 and assessment of suicide risk before prescribing sedatives.",
+   "Screen for postnatal depression using EPDS if mother is requesting scripts for infant or sleep."
+  ]
+ },
+ "masquerades": [
+  {
+   "masquerade": "Depression",
+   "clue": "Patient requesting 'nerve' tablets or sleep aids may have underlying low mood and anhedonia."
+  },
+  {
+   "masquerade": "Alcohol misuse",
+   "clue": "High dose benzodiazepine or B-vitamin requests; elevated GGT or macrocytosis on recent FBC."
+  },
+  {
+   "masquerade": "Diabetes Mellitus",
+   "clue": "Frequent requests for antifungals or UTI treatments may indicate poorly controlled hyperglycaemia."
+  },
+  {
+   "masquerade": "Hypothyroidism",
+   "clue": "Requests for weight loss aids or laxatives may mask symptoms of slow metabolism and lethargy."
+  },
+  {
+   "masquerade": "Anxiety",
+   "clue": "Frequent requests for 'prn' medications or multiple doctor visits for reassurance."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Prescription Fraud/Forgery",
+   "why": "Legal risk to GP and patient safety; potential for fatal overdose or illicit sale.",
+   "ruleOut": "Mandatory Real-Time Prescription Monitoring (RTPM) check (e.g. QScript, SafeScript)."
+  },
+  {
+   "condition": "Opioid/Benzo Dependence",
+   "why": "Chronic use increases mortality risk, falls, and respiratory depression.",
+   "ruleOut": "Review of original diagnosis, morphine equivalent dose (MED) calculation, and DDU search."
+  },
+  {
+   "condition": "Diversion",
+   "why": "Medications may be sold or shared, causing community harm and lack of therapeutic efficacy.",
+   "ruleOut": "Urine Drug Screen (UDS) showing absence of the prescribed metabolite."
+  },
+  {
+   "condition": "Doctor Shopping",
+   "why": "Duplication of high-risk scripts across multiple providers leading to toxicity.",
+   "ruleOut": "Medicare My Health Record review or contacting previous GP for verification."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Recreational Drug Use",
+   "ask": "'Do you use any other substances, like cannabis or stimulants, that might interact with this medicine?' Avoids serotonin syndrome or cardiovascular strain.",
+   "why": "Safety check for drug-drug interactions."
+  },
+  {
+   "topic": "Alcohol Use",
+   "ask": "'How many standard drinks do you have in a typical week?' Essential if prescribing CNS depressants.",
+   "why": "Mitigates risk of respiratory depression and hepatotoxicity."
+  },
+  {
+   "topic": "Injecting Drug Use",
+   "ask": "'Have you ever injected drugs, even just once?' Relevant for BBV screening if requesting opioids.",
+   "why": "Triggers HCV/HBV/HIV screening and harm reduction advice."
+  },
+  {
+   "topic": "Contraception",
+   "ask": "'Is there any chance you could be pregnant or are you planning a pregnancy soon?' Required for teratogenic scripts.",
+   "why": "Prevents foetal exposure to Category X or D medications."
+  }
+ ]
+}

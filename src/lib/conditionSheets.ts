@@ -1,3 +1,6 @@
+import manifest from "@/data/sheet-manifest.json";
+import { fetchSheetAsset } from "@/lib/sheetAssets";
+
 /** Condition write-up in the MEDCOMPEND sheet layout: Short Notes / Detailed Notes / Questions. */
 export type Drug = { drug: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string };
 /** MEDCOMPEND "Short Notes" labelled bullets. */
@@ -63,11 +66,10 @@ export type ConditionSheet = {
   };
 };
 
-const loaders = import.meta.glob<{ default: ConditionSheet }>("../data/cond/*.json");
-const byNumber = new Map<number, () => Promise<{ default: ConditionSheet }>>();
-for (const [path, load] of Object.entries(loaders)) byNumber.set(Number(path.match(/(\d+)\.json$/)![1]), load);
-export const builtConditions = new Set(byNumber.keys());
+const paths: Record<string, string> = manifest.conditions;
+export const builtConditions = new Set(Object.keys(paths).map(Number));
 export async function loadCondition(n: number) {
-  const l = byNumber.get(n);
-  return l ? (await l()).default : undefined;
+  if (!Number.isSafeInteger(n) || n < 1) return undefined;
+  const path = paths[String(n)];
+  return path ? fetchSheetAsset<ConditionSheet>(path) : undefined;
 }
