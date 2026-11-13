@@ -1,3 +1,6 @@
+import manifest from "@/data/sheet-manifest.json";
+import { fetchSheetAsset } from "@/lib/sheetAssets";
+
 export type Row = Record<string, string>;
 export interface Presentation {
   id: string;
@@ -66,17 +69,12 @@ export interface Presentation {
   drugSexHistory?: { topic: string; ask: string }[];
 }
 
-/** Sheets are loaded on demand (one JSON per presentation) so the book stays fast with 1,800+ sheets. */
-const loaders = {
-  ...import.meta.glob<{ default: Presentation }>("../data/cardio/*.json"),
-  ...import.meta.glob<{ default: Presentation }>("../data/pres/*.json"),
-};
-const byNumber = new Map<number, () => Promise<{ default: Presentation }>>();
-for (const [path, load] of Object.entries(loaders)) byNumber.set(Number(path.match(/(\d+)\.json$/)![1]), load);
-
-export const builtNumbers = new Set(byNumber.keys());
-export const sortedBuilt = [...byNumber.keys()].sort((a, b) => a - b);
+/** Only paths are bundled; clinical sheet contents are fetched individually. */
+const paths: Record<string, string> = manifest.presentations;
+export const builtNumbers = new Set(Object.keys(paths).map(Number));
+export const sortedBuilt = [...builtNumbers].sort((a, b) => a - b);
 export async function loadPresentation(n: number): Promise<Presentation | undefined> {
-  const l = byNumber.get(n);
-  return l ? (await l()).default : undefined;
+  if (!Number.isSafeInteger(n) || n < 1) return undefined;
+  const path = paths[String(n)];
+  return path ? fetchSheetAsset<Presentation>(path) : undefined;
 }
