@@ -37,7 +37,9 @@ describe("static sheet delivery", () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
     vi.stubGlobal("fetch", fetcher);
     expect(await loadCondition(n)).toEqual(source);
-    expect(fetcher).toHaveBeenCalledWith(new URL(paths[String(n)], "http://localhost:8080").href);
+    const path = paths[String(n)];
+    if (!path) throw new Error("Expected a static path for the condition.");
+    expect(fetcher).toHaveBeenCalledWith(new URL(path, "http://localhost:8080").href);
   });
   it("does not fetch absent or invalid identifiers", async () => {
     const fetcher = vi.fn();
