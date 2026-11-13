@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Current batch: inspect catalogue; add adult hyperkalaemia, paediatric hypoglycaemia and missing P187; validate and check live sheets without publishing or touching Exam Studio
 - [x] Keep clinical sheets out of the publishing server package and verify existing sheets still open
 - [x] Plan: pending chapters and fixes
 - [x] Ramadan fasting with diabetes presentation
