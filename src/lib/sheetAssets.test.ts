@@ -4,6 +4,9 @@ import manifest from "@/data/sheet-manifest.json";
 import { loadPresentation, builtNumbers } from "@/lib/presentations";
 import { loadCondition, builtConditions } from "@/lib/conditionSheets";
 
+// Vitest does not run Start's client/server transform; simulate the SSR request context.
+vi.mock("@tanstack/react-start/server", () => ({ getRequestUrl: () => new URL("http://localhost:8080/p/1286") }));
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe("static sheet delivery", () => {
@@ -24,16 +27,17 @@ describe("static sheet delivery", () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
     vi.stubGlobal("fetch", fetcher);
     expect(await loadPresentation(1286)).toEqual(source);
-    expect(fetcher).toHaveBeenCalledWith(manifest.presentations["1286"]);
+    expect(fetcher).toHaveBeenCalledWith(new URL(manifest.presentations["1286"], "http://localhost:8080").href);
   });
   it("loads a condition through the same delivery path", async () => {
     const n = [...builtConditions][0];
+    if (n === undefined) throw new Error("Expected existing conditions in the manifest.");
     const paths: Record<string, string> = manifest.conditions;
     const source = { n, title: "Existing condition" };
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
     vi.stubGlobal("fetch", fetcher);
     expect(await loadCondition(n)).toEqual(source);
-    expect(fetcher).toHaveBeenCalledWith(paths[String(n)]);
+    expect(fetcher).toHaveBeenCalledWith(new URL(paths[String(n)], "http://localhost:8080").href);
   });
   it("does not fetch absent or invalid identifiers", async () => {
     const fetcher = vi.fn();
