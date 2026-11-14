@@ -1,5 +1,6 @@
 import catalogue from "@/data/catalogue.json";
 import conditionsData from "@/data/conditions.json";
+import { appendStandaloneChapters } from "@/lib/guideChapters";
 
 /** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
 export type CatItem = { n: number; t: string; s: string; src?: string };
@@ -128,7 +129,7 @@ export const SKILLS: { name: string; topics: string[]; ref?: { slug: string; lab
 ];
 export const skills = (() => {
   let seq = 0;
-  return SKILLS.map((c) => ({ name: c.name, ref: c.ref, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
+  return appendStandaloneChapters(SKILLS).map((c) => ({ name: c.name, ref: c.ref, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
 
 /** Part 4: practical procedures and practice-based topics, numbered PR1…. */
