@@ -1,6 +1,7 @@
 import { topicIds } from "@/lib/topics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
 import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor } from "@/lib/chapters";
@@ -80,7 +81,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">P{c.items[0]!.seq}–P{c.items.at(-1)!.seq}</span>
+              <span className="text-sm font-normal">P{c.items[0]?.seq}–P{c.items.at(-1)?.seq}</span>
             </button>
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">
@@ -109,7 +110,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[si % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{si + 1}. {sys.name}</span>
-              <span className="text-sm font-normal">C{all[0]!.n}–C{all.at(-1)!.n} · {all.length}</span>
+              <span className="text-sm font-normal">C{all[0]?.n}–C{all.at(-1)?.n} · {all.length}</span>
             </button>
             {isOpen && (
               <div className="p-3">
@@ -136,52 +137,24 @@ function Index() {
           </section>
         );
       })}
-      <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 3 – Clinical Skills, Investigations, Tools & Guides</h2>
+      <h2 id="skills" className="sheet-title mb-3 mt-8 text-2xl">Part 3 – Clinical Skills, Investigations, Tools & Guides</h2>
       {skills.map((c, ci) => {
         const items = c.topics;
         const k = "s:" + c.name, isOpen = open === k;
         return (
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
+            <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">S{c.topics[0]!.seq}–S{c.topics.at(-1)!.seq}</span>
-            </button>
+              <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
+            </Button>
             {isOpen && c.ref && (
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
             )}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}><Placeholder label={`S${t.seq}`} t={t.t} /></li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
           </section>
         );
       })}
 
-      <Link to="/ref/$slug" params={{ slug: "fps" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧠 Focused Psychological Strategies – process guide</Link>
-      <Link to="/ref/$slug" params={{ slug: "posters" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩺 System history &amp; examination posters (with sign pictures)</Link>
-      <Link to="/ref/$slug" params={{ slug: "consult-domains" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧭 30 domains of a GP consultation: ICE, safety-netting, closure</Link>
-      <Link to="/ref/$slug" params={{ slug: "bariatrics" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🥗 Bariatrics, diet &amp; exercise</Link>
-      <Link to="/ref/$slug" params={{ slug: "fitness-to-fly" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">✈️ Fitness to fly – Qantas &amp; IATA guide</Link>
-      <Link to="/ref/$slug" params={{ slug: "driving" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚗 Fitness to drive – Austroads 2022 checklist</Link>
-      <Link to="/ref/$slug" params={{ slug: "centrelink-ndis" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📝 Centrelink DSP &amp; NDIS documentation guide</Link>
-      <Link to="/ref/$slug" params={{ slug: "pccm" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚑 Remote &amp; Rural Emergency Care (PCCM 2025)</Link>
-      <Link to="/ref/$slug" params={{ slug: "immunisations" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Immunisations by Age Group</Link>
-      <Link to="/ref/$slug" params={{ slug: "therapeutics" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Therapeutics</Link>
-      <Link to="/ref/$slug" params={{ slug: "polypharmacy" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Polypharmacy &amp; Medication Review</Link>
-      <Link to="/ref/$slug" params={{ slug: "indigenous-health" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Aboriginal &amp; Torres Strait Islander Health</Link>
-      <Link to="/ref/$slug" params={{ slug: "care-plans" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Health Assessments &amp; Care Plans</Link>
-      <Link to="/ref/$slug" params={{ slug: "rural-medicine" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Rural &amp; Remote Medicine</Link>
-      <Link to="/ref/$slug" params={{ slug: "trauma" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Trauma &amp; Initial Management</Link>
-      <Link to="/ref/$slug" params={{ slug: "abuse" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Domestic Violence, Child &amp; Elder Abuse</Link>
-      <Link to="/ref/$slug" params={{ slug: "sleep-medicine" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Sleep Medicine</Link>
-      <Link to="/ref/$slug" params={{ slug: "older-adults" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Older Adults, Capacity &amp; Palliative Care</Link>
-      <Link to="/ref/$slug" params={{ slug: "new-drugs" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Latest Drug Releases &amp; New Protocols</Link>
-      <Link to="/ref/$slug" params={{ slug: "occupational" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Occupational Medicine Essentials</Link>
-      <Link to="/ref/$slug" params={{ slug: "ramadan-diabetes" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Ramadan Fasting with Diabetes</Link>
-      <Link to="/ref/$slug" params={{ slug: "specialties" }} className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📘 Specialty quick guides (12 areas)</Link>
-      <Link to="/symptoms" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🔎 Symptoms panel: search a symptom to open its presentation, A–Z list with chapters</Link>
-      <Link to="/contents" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗂️ Presentations index by body system: 300 symptoms in 30 groups</Link>
-      <Link to="/panels" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Diagnostic panels by presentation: 386 investigation pathways (telehealth companion)</Link>
-      <Link to="/gp-domains" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧭 GP Domains for 1,800 presentations: ask, assess/act, document</Link>
-      <Link to="/library" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📚 Clinical guides library: bites & stings, snake bite, marine envenomation, travel, diving & hyperbaric, wilderness, sports injuries, splinting, family violence, telehealth</Link>
-      <Link to="/signs" className="mb-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩺 Physical Signs Atlas – pictures of classic exam signs (splinter haemorrhages, Osler nodes, clubbing, jaundice and more)</Link>
       <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Practical Procedures</h2>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
@@ -189,7 +162,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">PR{c.topics[0]!.seq}–PR{c.topics.at(-1)!.seq}</span>
+              <span className="text-sm font-normal">PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
             </button>
             {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
