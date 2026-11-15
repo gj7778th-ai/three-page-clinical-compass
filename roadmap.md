@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Current condition: add missing C144 Acute Pericarditis with source-checked notes and three questions; preserve existing conditions and verify its reading page.
 - [ ] Expand every standalone Part 3 guide/tool into a substantive chapter; consolidate numbered coloured navigation; preserve source guides and existing identifiers; verify desktop/mobile reading.
 - [ ] Current batch: inspect catalogue; add adult hyperkalaemia, paediatric hypoglycaemia and missing P187; validate and check live sheets without publishing or touching Exam Studio
 - [x] Keep clinical sheets out of the publishing server package and verify existing sheets still open
