@@ -12,7 +12,7 @@ Turn the ~130 uploaded RACGP check units into a permanent, original (re-worded, 
 
 ## Extraction approach
 - Work through every uploaded check unit (dedupe repeats; skip the corrupt respiratory PDF).
-- Target per unit: 3 KFP, 5 MCQ, 1 CCE case — new names, new numbers, own words, Australian guidelines (TG, AMH, RACGP).
+- Target per unit: 4–5 KFP, 10 MCQ, 3 CCE cases — new names, new numbers, own words, Australian guidelines (TG, AMH, RACGP).
 - Done in batches of ~10 units; each batch saved and tested before the next.
 - Fold in the earlier chat-only drafts (delirium/fall, systemic sclerosis, septic arthritis+gout, myopericarditis, eclampsia/HELLP, SCFE, renal colic, etc.).
 
