@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as CceStationsRouteImport } from './routes/cce-stations'
 import { Route as ContentsRouteImport } from './routes/contents'
+import { Route as ExamBankRouteImport } from './routes/exam-bank'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
@@ -41,9 +43,19 @@ const BookRoute = BookRouteImport.update({
   path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CceStationsRoute = CceStationsRouteImport.update({
+  id: '/cce-stations',
+  path: '/cce-stations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContentsRoute = ContentsRouteImport.update({
   id: '/contents',
   path: '/contents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamBankRoute = ExamBankRouteImport.update({
+  id: '/exam-bank',
+  path: '/exam-bank',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GpDomainsRoute = GpDomainsRouteImport.update({
@@ -111,7 +123,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
+  '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/exam-bank': typeof ExamBankRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -129,7 +143,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
+  '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/exam-bank': typeof ExamBankRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -148,7 +164,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
+  '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/exam-bank': typeof ExamBankRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -168,7 +186,9 @@ export interface FileRouteTypes {
     | '/'
     | '/atlas-dashboard'
     | '/book'
+    | '/cce-stations'
     | '/contents'
+    | '/exam-bank'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -186,7 +206,9 @@ export interface FileRouteTypes {
     | '/'
     | '/atlas-dashboard'
     | '/book'
+    | '/cce-stations'
     | '/contents'
+    | '/exam-bank'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -204,7 +226,9 @@ export interface FileRouteTypes {
     | '/'
     | '/atlas-dashboard'
     | '/book'
+    | '/cce-stations'
     | '/contents'
+    | '/exam-bank'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -223,7 +247,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
+  CceStationsRoute: typeof CceStationsRoute
   ContentsRoute: typeof ContentsRoute
+  ExamBankRoute: typeof ExamBankRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
@@ -261,11 +287,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cce-stations': {
+      id: '/cce-stations'
+      path: '/cce-stations'
+      fullPath: '/cce-stations'
+      preLoaderRoute: typeof CceStationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contents': {
       id: '/contents'
       path: '/contents'
       fullPath: '/contents'
       preLoaderRoute: typeof ContentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-bank': {
+      id: '/exam-bank'
+      path: '/exam-bank'
+      fullPath: '/exam-bank'
+      preLoaderRoute: typeof ExamBankRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gp-domains': {
@@ -359,7 +399,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,
+  CceStationsRoute: CceStationsRoute,
   ContentsRoute: ContentsRoute,
+  ExamBankRoute: ExamBankRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,

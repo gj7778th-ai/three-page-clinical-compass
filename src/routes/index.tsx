@@ -38,7 +38,11 @@ function Title() {
             <div className="mt-2 text-sm opacity-80">{conditions.length.toLocaleString()} conditions by speciality and body system</div>
           </Link>
         </div>
-        <Link to="/book" className="mt-6 text-sm underline text-muted-foreground">Full contents, skills & procedures</Link>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
+          <Link to="/book" className="underline text-muted-foreground">Full contents, skills & procedures</Link>
+          <Link to="/exam-bank" className="font-semibold underline text-navy">Exam Bank — KFP, MCQ & CCE</Link>
+          <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
+        </div>
       </main>
       <footer className="border-t p-4 text-center text-sm text-muted-foreground">A service by Vita Clinical Education. All rights reserved. © 2026</footer>
     </div>
