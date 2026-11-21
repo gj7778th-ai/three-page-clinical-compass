@@ -37,3 +37,15 @@ describe("adminKind", () => {
     expect(adminKind(26, "I have chest pain.")).toBeNull();
   });
 });
+
+describe("safeguarding format", () => {
+  it("routes DV without police to safeguarding, not clinical", () => {
+    expect(adminKind(1665, "A patient reports domestic violence but does not want police involvement.")).toBe("safeguarding");
+  });
+  it("keeps the abusive-patient topic as a complaint", () => {
+    expect(adminKind(0, "An abusive patient threatens staff.")).toBe("complaint");
+  });
+  it("does not treat grief-related neglect of treatment as safeguarding", () => {
+    expect(adminKind(0, "I have neglected chronic disease treatment because of grief.")).not.toBe("safeguarding");
+  });
+});

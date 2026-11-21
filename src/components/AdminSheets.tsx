@@ -10,8 +10,27 @@ type Fmt = { label: string; pages: { sub: string; steps: [string, Color, string[
 /** Administrative / ethical / paperwork presentations: their own step format instead of the clinical sheets. */
 export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
   const f = (formats as unknown as Record<AdminKind, Fmt>)[kind];
-  const total = 2;
   let n = 0;
+  if (f.pages.length > 2) {
+    const total = f.pages.length + 1;
+    return (
+      <>
+        {f.pages.map((pg, i) => (
+          <FitSheet key={pg.sub}>
+            <Header p={p} page={i + 1} total={total} sub={`${f.label}: ${pg.sub}`} />
+            {i === 0 && p.objectives?.length ? <Sec title="Key Objectives" color="blue"><Ticks items={p.objectives} /></Sec> : null}
+            <div className="columns-2 gap-[1.5mm] [&>section]:mb-[1.5mm] [&>section]:break-inside-avoid">
+              {pg.steps.map(([title, color, items]) => (
+                <Sec key={title} n={String(++n)} title={title} color={color}><Ticks items={items} /></Sec>
+              ))}
+            </div>
+          </FitSheet>
+        ))}
+        <SpecificPage p={p} page={total} total={total} />
+      </>
+    );
+  }
+  const total = 2;
   return (
     <>
       <FitSheet>
@@ -23,8 +42,15 @@ export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
           ))}
         </div>
       </FitSheet>
+      <SpecificPage p={p} page={2} total={total} />
+    </>
+  );
+}
+
+function SpecificPage({ p, page, total }: { p: Presentation; page: number; total: number }) {
+  return (
       <FitSheet>
-        <Header p={p} page={2} total={total} sub="Specific points for this request → patient advice → follow-up → references" />
+        <Header p={p} page={page} total={total} sub="Specific points for this request → patient advice → follow-up → references" />
         <div className="columns-2 gap-[1.5mm] [&>section]:mb-[1.5mm] [&>section]:break-inside-avoid">
           {p.pathway?.length ? <Sec title="Specific steps for this request" color="green"><Ticks items={p.pathway} /></Sec> : null}
           {p.patientEducation?.length ? <Sec title="What to tell the patient" color="teal"><Ticks items={p.patientEducation} /></Sec> : null}
@@ -35,6 +61,5 @@ export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
         </div>
         <ConsultDomains p={p} />
       </FitSheet>
-    </>
   );
 }

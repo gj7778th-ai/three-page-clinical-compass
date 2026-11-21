@@ -13,7 +13,11 @@ const TITLE = /\b(form|forms|certificate|cert|report|letter|paperwork|insurance|
  * and insurance consultations: no ABCDE triage, emergency alarms or
  * discriminating-question boxes.
  */
+/** Family violence, abuse, neglect and safeguarding disclosures: psychosocial/legal format, never the disease template. */
+export const SAFEGUARDING = /violence|(?<!substance |drug |alcohol )abuse(?!ive patient)|abused|coercive control|non-accidental|harmed or neglected|neglect of|being neglected|mandatory reporting/i;
+
 export function isNonClinical(n: number, title: string): boolean {
+  if (SAFEGUARDING.test(title)) return true;
   if (STAY_CLINICAL.test(title)) return false;
   if (CLINICAL.test(title) && !/report|certificate|claim|form|evidence/i.test(title)) return false;
   return CHAPTER.test(chapterOf.get(n) ?? "") || TITLE.test(title);
@@ -31,8 +35,9 @@ export function needsEcg(n: number, title: string): boolean {
 /** Counselling and reproductive topics stay on the clinical format even when worded like a request. */
 const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use/i;
 
-export type AdminKind = "certificate" | "forms" | "complaint" | "ethical" | "planning" | "work";
+export type AdminKind = "certificate" | "forms" | "complaint" | "ethical" | "planning" | "work" | "safeguarding";
 const KINDS: [AdminKind, RegExp][] = [
+  ["safeguarding", SAFEGUARDING],
   ["planning", /advance care|advance directive|care directive|\bdnr\b|resuscitat|power of attorney|guardianship|future healthcare/i],
   ["complaint", /complain|abusive|threaten|aggressi|demands?\b|insists|requests? a medication|controlled drug|unnecessary test|unlikely to benefit/i],
   ["ethical", /ethic|dilemma|backdate|exaggerat|confidential|consent|capacity|unable to understand|refuses|withhold|not to disclose|colleague|impaired|pharmaceutical|gift|alter a clinical record|error in|court|coroner|subpoena|medicare investigation|professional review|malinger|religious|cultural beliefs|professional judgement|family member outside|requests? a medical certificate/i],
