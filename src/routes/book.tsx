@@ -81,7 +81,7 @@ function Index() {
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">P{c.items[0]?.seq}–P{c.items.at(-1)?.seq}</span>
+              <span className="text-sm font-normal">{c.items.length} topics</span>
             </button>
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">

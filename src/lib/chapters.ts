@@ -1,4 +1,5 @@
 import catalogue from "@/data/catalogue.json";
+import presentationNumbers from "@/data/presentation-numbers.json";
 import conditionsData from "@/data/conditions.json";
 import { appendStandaloneChapters } from "@/lib/guideChapters";
 
@@ -12,7 +13,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Respiratory System", sections: ["Respiratory presentations"] },
   { name: "Digestive System", sections: ["Gastrointestinal and abdominal presentations"] },
   { name: "Central Nervous System", sections: ["Neurological presentations"] },
-  { name: "Peripheral Nervous System", match: /numb|tingl|pins and needles|nerve|neuropath|carpal|sciatica/i },
+  { name: "Peripheral Nervous System", match: /\b(?:numb(?:ness)?|tingl\w*|pins and needles|nerve|neuropath\w*|carpal|sciatica)\b/i },
   { name: "Urogenital System", sections: ["Renal and urinary presentations"] },
   { name: "Men's Health", match: /\b(prostat|erecti|testic|testosterone|androgen|anabolic|scrot|penis|penile|vasectom|ejaculat|foreskin|phimosis|paraphimosis|peyronie|hypospad|circumcis|men's|male infertil)/i },
   { name: "Women's Health", sections: ["Reproductive, sexual and genitourinary health"] },
@@ -35,8 +36,8 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Sleep Medicine", sections: ["Sleep, fatigue and functional presentations"], match: /\b(snor|sleep apn|insomnia|narcolep|parasomn|sleepwalk|night terror|microsleep|restless leg)/i },
   { name: "Paediatrics & Adolescents", sections: ["Paediatric presentations", "Child development and neurodevelopmental medicine", "Adolescent medicine and young people's health"] },
   { name: "Gynaecology & Obstetrics", sections: ["Pregnancy, postpartum and maternity care", "Fertility, infertility and preconception medicine", "IVF, assisted reproduction and third-party reproduction", "Pregnancy decisions, pregnancy loss and reproductive ethics"] },
-  { name: "Local Anaesthesia & Procedures", match: /anaesth|suture|excision|procedure|wound repair/i },
-  { name: "General Anaesthesia & Peri-operative", match: /surgery|operation|pre-?op|anaesthetic/i },
+  { name: "Local Anaesthesia & Procedures", match: /\b(?:local anaesth\w*|sutur\w*|excision|procedure|wound repair)\b/i },
+  { name: "General Anaesthesia & Peri-operative", match: /\b(?:surgery|operations?|operative|pre-?op(?:erative)?|post-?op(?:erative)?|general anaesth\w*)\b/i },
   { name: "Expedition, High-Altitude & Environmental", sections: ["High-altitude and mountain medicine", "Wilderness, expedition and remote-area medicine", "Environmental, occupational and exposure medicine", "Disaster, emergency and mass-casualty medicine"] },
   { name: "Bites & Stings", sections: ["Animal bites, human bites and insect bites", "Stings, envenomation and allergic reactions"] },
   { name: "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)", sections: ["Haematology and blood disorders"], match: /polycythaemia|myelo|thrombocyth|platelet count|leukaemia|haemoglobin is high|lymphoma|hodgkin|waldenstr|mastocyt|macroglobulin/i },
@@ -59,26 +60,29 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
 const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) => !used.has(s) && !s.startsWith("@"));
 
-/** Each presentation is placed in exactly one chapter so numbering is unique:
- *  textbook "@Chapter" tags first, then keyword chapters, then catalogue sections. */
+/** Explicit textbook tags and catalogue sections outrank title-keyword fallback. */
 const chapterNames = new Set(CHAPTERS.map((c) => c.name));
-const home = new Map<number, string>();
-for (const i of catalogueItems) {
-  if (i.s.startsWith("@")) home.set(i.n, chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated");
+export function chapterFor(i: CatItem): string {
+  if (i.s.startsWith("@")) return chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated";
+  const section = CHAPTERS.find((c) => c.sections?.includes(i.s));
+  if (section) return section.name;
+  // An official section without a consolidated chapter still owns its topics.
+  if (i.s.trim()) return i.s;
+  return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "General & Undifferentiated";
 }
-for (const c of CHAPTERS) if (c.match) for (const i of catalogueItems) if (!home.has(i.n) && c.match.test(i.t)) home.set(i.n, c.name);
-for (const c of CHAPTERS) if (c.sections) for (const i of catalogueItems) if (!home.has(i.n) && c.sections.includes(i.s)) home.set(i.n, c.name);
-for (const i of catalogueItems) if (!home.has(i.n)) home.set(i.n, i.s);
+const home = new Map<number, string>();
+for (const i of catalogueItems) home.set(i.n, chapterFor(i));
 
 export const chapters = [
   ...CHAPTERS.map((c) => ({ name: c.name, items: catalogueItems.filter((i) => home.get(i.n) === c.name) })),
   ...otherSections.map((s) => ({ name: s, items: catalogueItems.filter((i) => home.get(i.n) === s) })),
 ];
 
-/** Part 2 numbering: presentations numbered P1… continuously across chapters (book order). */
+/** Preserve published P identifiers when correcting chapter placements; append new ones. */
 export const presentationChapters = (() => {
-  let seq = 0;
-  return chapters.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, seq: ++seq })) }));
+  const numbers: Record<string, number> = presentationNumbers;
+  let seq = Math.max(0, ...Object.values(numbers));
+  return chapters.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, seq: numbers[String(i.n)] ?? ++seq })).sort((a, b) => a.seq - b.seq) }));
 })();
 
 /** Part 3: conditions system-wise (MEDCOMPENDS layout), numbered C1… continuously. */
@@ -156,18 +160,10 @@ export const procedures = (() => {
   return PROCEDURES.map((c) => ({ name: c.name, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
 
-/** Static guide covering a topic that has no written sheet yet (credit-free fallback). */
+/** Only explicit guide requests may substitute a reference; symptoms never do. */
 const GUIDE_MAP: [RegExp, string][] = [
-  [/ramadan|fasting/i, "ramadan-diabetes"],
-  [/snor|stop breathing|fall asleep|nodded off|sleepwalk|dreams|won't settle|insomnia/i, "sleep-medicine"],
-  [/partner hurts|by the neck|bruises on his ears|bank account|domestic|abuse/i, "abuse"],
-  [/manager screams|grease gun|shed|cement|acid on|rear-ended|work related|scaffold/i, "occupational"],
-  [/brown snake|drought|chemist is|in labour|200 km/i, "rural-medicine"],
-  [/quad bike|tractor|road rash|trauma/i, "trauma"],
-  [/bridge|depressed/i, "care-plans"],
-  [/knee replacement|warfarin|palpitations|night sweats|losing weight|wait the whole day/i, "therapeutics"],
-  [/vaccin|immunis/i, "immunisations"],
-  [/\b(dive|diving|altitude|veteran|pilot|jellyfish|prep\b|hiv|hepatitis c|stem cell|prp|supplement|allerg|anaphyla|concussion|sport)/i, "specialties"],
-  [/medication review|deprescrib|polypharm/i, "polypharmacy"],
+  [/^Ramadan fasting (?:guide|with diabetes)$/i, "ramadan-diabetes"],
+  [/^(?:Immunisation|Vaccination) (?:guide|schedule)$/i, "immunisations"],
+  [/^Polypharmacy (?:and |& )medication review guide$/i, "polypharmacy"],
 ];
 export const guideFor = (t: string) => GUIDE_MAP.find(([r]) => r.test(t))?.[1];

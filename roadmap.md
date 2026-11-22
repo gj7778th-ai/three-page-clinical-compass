@@ -16,3 +16,5 @@
 - [ ] Update Medicare item numbers (health assessments, care plans, mental health plans, FPS)
 - [ ] Blue/green keyword colouring on presentation and condition sheets
 - [ ] Safe import pathway for outside drafts (waiting on user)
+
+- [ ] Current request: correct atlas-wide chapter/guide miscouplings, preserve P identifiers, and author the missing pancreatic-focused P135 sheet; run regression and reading checks.
