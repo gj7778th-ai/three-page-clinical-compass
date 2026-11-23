@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { loadIndex, loadUnit, scoreKfp, type ExamIndex, type ExamUnit, type KfpQ } from "@/lib/examBank";
+import { loadIndex, loadUnit, scoreKfp, scoreEmq, type Emq, type ExamIndex, type ExamUnit, type KfpQ } from "@/lib/examBank";
 
 export const Route = createFileRoute("/exam-bank")({
   head: () => ({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/exam-bank")({
   component: ExamBank,
 });
 
-type Tab = "kfp" | "mcq" | "cce";
+type Tab = "kfp" | "mcq" | "cce" | "emq";
 
 function ExamBank() {
   const [idx, setIdx] = useState<ExamIndex | null>(null);
@@ -38,7 +38,7 @@ function ExamBank() {
     if (!unitId) return;
     setUnit(null);
     loadUnit(unitId)
-      .then(setUnit)
+      .then((u) => { setUnit(u); if (u.emq?.length && !u.kfp.length) setTab("emq"); })
       .catch(() => setError("Could not load this case set."));
   }, [unitId]);
 
@@ -77,7 +77,7 @@ function ExamBank() {
           <>
             <p className="mb-3 text-xs text-muted-foreground">{unit.source}</p>
             <div className="mb-6 flex gap-1 rounded-lg border bg-card p-1">
-              {(["kfp", "mcq", "cce"] as Tab[]).map((t) => (
+              {(["kfp", "mcq", "cce", "emq"] as Tab[]).map((t) => (
                 <button
                   key={t}
                   onClick={() => setTab(t)}
@@ -85,7 +85,7 @@ function ExamBank() {
                     tab === t ? "bg-navy text-primary-foreground" : "text-muted-foreground hover:bg-secondary"
                   }`}
                 >
-                  {t === "kfp" ? `KFP (${unit.kfp.length})` : t === "mcq" ? `MCQ (${unit.mcq.length})` : `CCE (${unit.cce.length})`}
+                  {t === "kfp" ? `KFP (${unit.kfp.length})` : t === "mcq" ? `MCQ (${unit.mcq.length})` : t === "cce" ? `CCE (${unit.cce.length})` : `EMQ (${unit.emq?.length ?? 0})`}
                 </button>
               ))}
             </div>
@@ -93,6 +93,7 @@ function ExamBank() {
             {tab === "kfp" && <KfpList unit={unit} key={unit.id} />}
             {tab === "mcq" && <McqList unit={unit} key={unit.id} />}
             {tab === "cce" && <CceList unit={unit} />}
+            {tab === "emq" && <EmqList unit={unit} key={unit.id} />}
           </>
         )}
 
@@ -266,5 +267,78 @@ function CceList({ unit }: { unit: ExamUnit }) {
         </section>
       ))}
     </div>
+  );
+}
+
+
+function EmqList({ unit }: { unit: ExamUnit }) {
+  const [q, setQ] = useState("");
+  const [limit, setLimit] = useState(20);
+  const sets = (unit.emq ?? []).filter((e) => e.theme.toLowerCase().includes(q.toLowerCase()));
+  if (!unit.emq?.length) return <p className="text-sm text-muted-foreground">No EMQ sets in this topic yet.</p>;
+  return (
+    <div className="space-y-6">
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${unit.emq.length} EMQ themes…`} className="w-full rounded-md border bg-card px-3 py-2 text-sm" />
+      {sets.slice(0, limit).map((e) => <EmqSet key={e.id} e={e} />)}
+      {sets.length > limit && (
+        <button onClick={() => setLimit((l) => l + 20)} className="w-full rounded-md border bg-card py-2 text-sm font-semibold text-navy">Show more ({sets.length - limit} left)</button>
+      )}
+    </div>
+  );
+}
+
+function EmqSet({ e }: { e: Emq }) {
+  const [picks, setPicks] = useState<(number | null)[]>(() => e.vignettes.map(() => null));
+  const [marked, setMarked] = useState(false);
+  const short = e.vignettes.length < 8;
+  return (
+    <section className="rounded-xl border bg-card p-5 shadow-sm">
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-lg font-bold text-navy">{e.theme}</h2>
+        <span className="text-xs font-mono text-muted-foreground">{e.id}</span>
+      </div>
+      <p className="mb-3 text-xs text-muted-foreground">
+        Match each case to the single best option. Each option may be used once, more than once, or not at all.
+        {short && " (Imported set — below the 8–10 case standard; pending expansion.)"}
+      </p>
+      <ol className="mb-4 grid gap-1 rounded-md bg-secondary p-3 text-xs sm:grid-cols-2">
+        {e.options.map((o, i) => <li key={i}><span className="mr-1 font-mono font-bold">{String.fromCharCode(65 + i)}.</span>{o}</li>)}
+      </ol>
+      <div className="space-y-3">
+        {e.vignettes.map((v, i) => {
+          const ok = picks[i] === v.answer;
+          return (
+            <div key={i} className="rounded-lg border bg-background p-3">
+              <p className="mb-2 text-sm text-foreground"><span className="mr-2 font-mono text-muted-foreground">{i + 1}.</span>{v.stem}</p>
+              {v.img && <figure className="mb-2"><img src={v.img} alt={v.caption ?? "Teaching illustration"} loading="lazy" className="max-h-48 rounded border" />{v.caption && <figcaption className="text-[11px] text-muted-foreground">{v.caption}</figcaption>}</figure>}
+              <select
+                disabled={marked}
+                value={picks[i] ?? ""}
+                onChange={(ev) => setPicks((p) => p.map((x, j) => (j === i ? (ev.target.value === "" ? null : Number(ev.target.value)) : x)))}
+                className="w-full rounded-md border bg-card px-2 py-1.5 text-xs"
+              >
+                <option value="">Select an option…</option>
+                {e.options.map((o, oi) => <option key={oi} value={oi}>{String.fromCharCode(65 + oi)}. {o}</option>)}
+              </select>
+              {marked && (
+                <p className={`mt-2 rounded-md p-2 text-xs ${ok ? "bg-green-600/10" : "bg-destructive/10"}`}>
+                  <span className="font-semibold">{ok ? "Correct. " : `Answer: ${String.fromCharCode(65 + v.answer)}. ${e.options[v.answer]}. `}</span>{v.why}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-3 flex items-center gap-3">
+        {!marked ? (
+          <button onClick={() => setMarked(true)} className="rounded-md bg-navy px-4 py-1.5 text-xs font-semibold text-primary-foreground">Mark</button>
+        ) : (
+          <>
+            <span className="rounded-md bg-secondary px-3 py-1 text-xs font-bold">Score: {Math.round(scoreEmq(picks, e) * 100)}%</span>
+            <button onClick={() => { setMarked(false); setPicks(e.vignettes.map(() => null)); }} className="text-xs underline text-muted-foreground">Try again</button>
+          </>
+        )}
+      </div>
+    </section>
   );
 }
