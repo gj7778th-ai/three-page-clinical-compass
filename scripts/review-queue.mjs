@@ -1,0 +1,87 @@
+import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, copyFileSync, rmSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { inspectConditionImport, applyConditionImport } from './import-conditions.mjs';
+import { inspectImport, applyImport } from './import-presentations.mjs';
+import { syncSheetAssets } from './sheet-assets.mjs';
+
+const DRAFTS = 'drafts/chat-extracts';
+const list = (dir) => (existsSync(dir) ? readdirSync(dir).sort() : []);
+
+/** Owner review status by queue id; only the owner changes it. */
+export function readReview(root) {
+  const file = resolve(root, DRAFTS, 'review.json');
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+}
+export function setReview(root, id, status) {
+  if (!['unreviewed', 'approved', 'rejected'].includes(status)) throw new Error('Unknown status.');
+  const review = readReview(root);
+  review[id] = { status, reviewedAt: new Date().toISOString() };
+  writeFileSync(resolve(root, DRAFTS, 'review.json'), JSON.stringify(review, null, 1));
+  return review[id];
+}
+
+function checkOne(root, kind, path) {
+  const dir = mkdtempSync(join(tmpdir(), 'rq-'));
+  try {
+    copyFileSync(path, join(dir, 'item.json'));
+    const r = kind === 'cond' ? inspectConditionImport(root, dir) : inspectImport(root, dir);
+    if (r.skipped.length) return ['A sheet with this number already exists in the atlas.'];
+    return r.errors.map((e) => e.error);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/** Every recovered draft with its importer check; text drafts always need conversion before approval can load them. */
+export function buildQueue(root) {
+  const base = resolve(root, DRAFTS), review = readReview(root), items = [];
+  const conds = JSON.parse(readFileSync(resolve(root, 'src/data/conditions.json'), 'utf8'));
+  const cat = JSON.parse(readFileSync(resolve(root, 'src/data/catalogue.json'), 'utf8'));
+  const numbers = JSON.parse(readFileSync(resolve(root, 'src/data/presentation-numbers.json'), 'utf8'));
+  const condTitle = new Map(conds.map((c) => [c.n, c.t])), presTitle = new Map(cat.map((c) => [c.n, c.t]));
+  for (const [kind, folder] of [['cond', 'cond'], ['pres', 'pres']]) {
+    for (const name of list(join(base, folder))) {
+      const n = Number(name.slice(0, 4)), path = join(base, folder, name), json = name.endsWith('.json');
+      const id = `${kind}-${name}`;
+      const problems = json ? checkOne(root, kind, path)
+        : ['Text draft: must be converted into the sheet sections before it can load.'];
+      items.push({ id, type: kind === 'cond' ? 'condition' : 'presentation', n,
+        label: kind === 'cond' ? `C${n}` : `P${numbers[String(n)] ?? '?'}`,
+        title: (kind === 'cond' ? condTitle : presTitle).get(n) ?? '(not in catalogue)',
+        file: `${folder}/${name}`, ready: problems.length === 0, problems, status: review[id]?.status ?? 'unreviewed' });
+    }
+  }
+  for (const sub of list(join(base, 'exam'))) for (const name of list(join(base, 'exam', sub))) {
+    const id = `exam-${sub}-${name}`;
+    items.push({ id, type: 'exam', n: 0, label: sub.toUpperCase(), title: `Chat reply ${name.replace(/\D/g, '')}`,
+      file: `exam/${sub}/${name}`, ready: false, problems: ['Must be split into single questions in exam bank format before it can load.'],
+      status: review[id]?.status ?? 'unreviewed' });
+  }
+  return items;
+}
+
+/** Load only approved, importer-valid items; nothing unapproved or existing is ever written. */
+export function loadApproved(root, { write = false } = {}) {
+  const queue = buildQueue(root).filter((i) => i.status === 'approved');
+  const loadable = queue.filter((i) => i.ready), blocked = queue.filter((i) => !i.ready);
+  let written = 0;
+  for (const kind of ['condition', 'presentation']) {
+    const batch = loadable.filter((i) => i.type === kind);
+    if (!batch.length) continue;
+    const dir = mkdtempSync(join(tmpdir(), 'load-'));
+    try {
+      for (const i of batch) copyFileSync(resolve(root, DRAFTS, i.file), join(dir, i.file.split('/')[1]));
+      const report = kind === 'condition' ? inspectConditionImport(root, dir) : inspectImport(root, dir);
+      if (report.errors.length) throw new Error(JSON.stringify(report.errors));
+      if (write) written += kind === 'condition' ? applyConditionImport(root, report) : applyImport(root, report);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+  if (write && written) syncSheetAssets(root);
+  return { loadable: loadable.map((i) => i.label), blocked: blocked.map((i) => ({ label: i.label, problems: i.problems })), written };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const write = process.argv.includes('--write');
+  const r = loadApproved(process.cwd(), { write });
+  console.log(JSON.stringify({ mode: write ? 'write' : 'dry-run', ...r }, null, 2));
+}

@@ -19,3 +19,4 @@
 - Import externally authored presentation JSON through scripts/import-presentations.mjs with whole-batch validation, canonical catalogue IDs and exclusive file creation; default to dry-run and preserve bytes — why: deterministic maintenance must not generate clinical text, overwrite existing sheets or renumber links.
 - Import externally authored condition JSON through scripts/import-conditions.mjs (same whole-batch, dry-run, exclusive-create rules, keyed by conditions.json numbers) — why: Vol 2 grows without AI-written text or overwriting existing monographs.
 - drafts/chat-extracts holds unreviewed chat-recovered drafts outside src/data; never package or link them — why: content must be reviewed before it reaches the atlas.
+- Recovered drafts reach src/data only via scripts/review-queue.mjs after owner approval in /review (editor preview only) and the standard importers — why: unreviewed chat text must never enter the atlas.

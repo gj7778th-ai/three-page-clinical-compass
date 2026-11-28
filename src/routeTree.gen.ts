@@ -19,6 +19,7 @@ import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
@@ -78,6 +79,11 @@ const PreviewRoute = PreviewRouteImport.update({
   path: '/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignsRoute = SignsRouteImport.update({
   id: '/signs',
   path: '/signs',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/panels'
     | '/preview'
+    | '/review'
     | '/signs'
     | '/subscribe'
     | '/symptoms'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/panels'
     | '/preview'
+    | '/review'
     | '/signs'
     | '/subscribe'
     | '/symptoms'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/panels'
     | '/preview'
+    | '/review'
     | '/signs'
     | '/subscribe'
     | '/symptoms'
@@ -254,6 +266,7 @@ export interface RootRouteChildren {
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
   PreviewRoute: typeof PreviewRoute
+  ReviewRoute: typeof ReviewRoute
   SignsRoute: typeof SignsRoute
   SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signs': {
       id: '/signs'
       path: '/signs'
@@ -406,6 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,
   PreviewRoute: PreviewRoute,
+  ReviewRoute: ReviewRoute,
   SignsRoute: SignsRoute,
   SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
