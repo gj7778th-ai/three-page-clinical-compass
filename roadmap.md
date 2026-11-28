@@ -31,3 +31,6 @@
 - [ ] dig out remaining chat drafts (21–27 Nov) in further rounds
 
 - AI-fill progress (28 Nov): 8 of 525 loaded (P1113, P1847, P1894, P1483, P1485, P1439, P427, P430). 51 flagged drafts now converted under catalogue numbers via converted/overrides.json (45 still to fill), then 468 remaining converted sheets, then 3 KFPs + opioid CCE. Fills in drafts/chat-extracts/ai-fills/batch-NN.json; examination/investigations must be {area|test, detail} objects.
+
+- Exam recovery (28 Nov): 140 more questions loaded into Recovered chat questions (51 MCQ, 79 EMQ, 6 KFP, 4 CCE incl. earlier); 14 held as needs edit. Older replies 1786-1963, 1700-1711 swept; 2056/2105 KFPs not yet parsed.
+- Review the 8 AI-drafted sheets for clinical inaccuracies (owner request 28 Nov) — report in .lovable/reviews/ai-drafted-review.md.
