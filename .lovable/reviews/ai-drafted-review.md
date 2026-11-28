@@ -20,3 +20,4 @@ I checked these against my knowledge of Australian guidance (TG, ASHM, Immunisat
 | P1847 donation | — | No medicines. Content is informational only; no clinical errors found |
 
 No dangerous dosing errors were found. The one likely inaccuracy is the P1485 flood-wound antibiotic regimen.
+| P1835 memory loss | Haloperidol and risperidone doses for delirium and BPSD | Check against the current TG Psychotropic doses; risperidone PBS limit is 12 weeks |

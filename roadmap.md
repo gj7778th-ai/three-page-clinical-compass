@@ -34,3 +34,4 @@
 
 - Exam recovery (28 Nov): 140 more questions loaded into Recovered chat questions (51 MCQ, 79 EMQ, 6 KFP, 4 CCE incl. earlier); 14 held as needs edit. Older replies 1786-1963, 1700-1711 swept; 2056/2105 KFPs not yet parsed.
 - Review the 8 AI-drafted sheets for clinical inaccuracies (owner request 28 Nov) — report in .lovable/reviews/ai-drafted-review.md.
+- Owner request 28 Nov: after recovered sheets, AI-generate the 482 missing presentations, missing conditions (full detailed sheets, every section) and Part 3 procedure sheets, all marked AI-drafted, unreviewed.
