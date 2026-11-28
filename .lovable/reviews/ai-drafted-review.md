@@ -24,3 +24,4 @@ No dangerous dosing errors were found. The one likely inaccuracy is the P1485 fl
 | P1850 post-surgical pain | Opioid doses and the vitamin C advice for CRPS | Vitamin C prevention evidence is mixed; check ANZCA wording |
 | P1852 obesity | PBS status and pregnancy washout for GLP-1 agents | PBS listings change often; check the current schedule |
 | P1843 end-of-life | Subcutaneous dose ranges and the case conference MBS items 735–758 | Check against palliMEDS and the current MBS |
+| P1833 child behaviour | ADHD and autism doses, PBS melatonin rule, MBS 135/139 | Check against the AMH Children's Dosing Companion and the current MBS |
