@@ -21,3 +21,5 @@ I checked these against my knowledge of Australian guidance (TG, ASHM, Immunisat
 
 No dangerous dosing errors were found. The one likely inaccuracy is the P1485 flood-wound antibiotic regimen.
 | P1835 memory loss | Delirium and BPSD doses | Updated to TG Psychotropic; owner marked reviewed 28 Nov |
+| P1850 post-surgical pain | Opioid doses and the vitamin C advice for CRPS | Vitamin C prevention evidence is mixed; check ANZCA wording |
+| P1852 obesity | PBS status and pregnancy washout for GLP-1 agents | PBS listings change often; check the current schedule |
