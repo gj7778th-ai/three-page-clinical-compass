@@ -42,24 +42,24 @@ describe("external condition import safety", () => {
   it("rejects unknown numbers", () => {
     const f = fixture(); f.sheet.n = 9999;
     writeFileSync(f.file, JSON.stringify(f.sheet));
-    expect(inspectConditionImport(f.root, f.directory).errors[0].error).toContain("catalogue number");
+    expect(inspectConditionImport(f.root, f.directory).errors[0]?.error).toContain("catalogue number");
   });
   it("rejects title mismatch", () => {
     const f = fixture(); f.sheet.title = "Adenomyosis";
     writeFileSync(f.file, JSON.stringify(f.sheet));
-    expect(inspectConditionImport(f.root, f.directory).errors[0].error).toContain("Endometriosis");
+    expect(inspectConditionImport(f.root, f.directory).errors[0]?.error).toContain("Endometriosis");
   });
   it("rejects missing sections and blocks the whole batch", () => {
     const f = fixture(); delete f.sheet.long.references;
     writeFileSync(f.file, JSON.stringify(f.sheet));
     const report = inspectConditionImport(f.root, f.directory);
-    expect(report.errors[0].error).toContain("long.references");
+    expect(report.errors[0]?.error).toContain("long.references");
     expect(() => applyConditionImport(f.root, report)).toThrow("Import blocked");
   });
   it("rejects placeholder text", () => {
     const f = fixture(); f.sheet.short.summary = "TODO write this";
     writeFileSync(f.file, JSON.stringify(f.sheet));
-    expect(inspectConditionImport(f.root, f.directory).errors[0].error).toContain("placeholder");
+    expect(inspectConditionImport(f.root, f.directory).errors[0]?.error).toContain("placeholder");
   });
   it("accepts every already-packaged sheet shape (sample)", () => {
     for (const id of ["0001", "0050", "0100"]) {
