@@ -22,4 +22,6 @@
 ## Chat draft rescue
 - [~] Extract sheet drafts (28 Nov chats done: 435 presentations, 92 conditions; started 21–27 Nov exam questions and care plans; more rounds needed) (presentations, conditions) and MCQs/KFPs/CCEs from chat history into drafts/chat-extracts (unreviewed, not published)
 - [ ] Owner reviews drafts in /review; approved, check-passing items load via "Load approved batch" (waits on owner review)
-- [ ] Convert 435 presentation + 92 condition text drafts and exam replies into sheet/exam formats (needed before they can load)
+- [x] Convert text drafts into sheet format: 388 presentations + 88 conditions converted (sections the drafts lacked marked, not filled); 51 flagged needs edit
+- [ ] Complete the marked sections of converted sheets from sources (waits on owner/external authoring)
+- [ ] Split exam replies into single exam bank questions

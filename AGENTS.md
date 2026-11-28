@@ -20,3 +20,4 @@
 - Import externally authored condition JSON through scripts/import-conditions.mjs (same whole-batch, dry-run, exclusive-create rules, keyed by conditions.json numbers) — why: Vol 2 grows without AI-written text or overwriting existing monographs.
 - drafts/chat-extracts holds unreviewed chat-recovered drafts outside src/data; never package or link them — why: content must be reviewed before it reaches the atlas.
 - Recovered drafts reach src/data only via scripts/review-queue.mjs after owner approval in /review (editor preview only) and the standard importers — why: unreviewed chat text must never enter the atlas.
+- Text drafts become sheet JSON only via scripts/convert-chat-drafts.mjs into drafts/chat-extracts/converted (deterministic, copies draft words, marks absent sections, exclusive create); sheets with markers stay blocked — why: conversion must never invent clinical content.

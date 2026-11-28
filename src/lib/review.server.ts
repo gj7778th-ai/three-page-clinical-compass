@@ -10,7 +10,7 @@ function devOnly() {
 export const listQueue = () => buildQueue(devOnly());
 export const readDraft = (file: string) => {
   const root = devOnly();
-  if (!/^(cond|pres|exam\/[a-z]+)\/[\w.-]+$/.test(file)) throw new Error("Invalid draft path.");
+  if (!/^(cond|pres|converted\/(?:cond|pres)|exam\/[a-z]+)\/[\w.-]+$/.test(file)) throw new Error("Invalid draft path.");
   return readFileSync(resolve(root, "drafts/chat-extracts", file), "utf8").slice(0, 200_000);
 };
 export const markDraft = (id: string, status: string) => setReview(devOnly(), id, status);

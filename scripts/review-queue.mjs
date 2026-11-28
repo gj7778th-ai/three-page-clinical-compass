@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { inspectConditionImport, applyConditionImport } from './import-conditions.mjs';
 import { inspectImport, applyImport } from './import-presentations.mjs';
 import { syncSheetAssets } from './sheet-assets.mjs';
+import { MISSING } from './convert-chat-drafts.mjs';
 
 const DRAFTS = 'drafts/chat-extracts';
 const list = (dir) => (existsSync(dir) ? readdirSync(dir).sort() : []);
@@ -38,17 +39,31 @@ export function buildQueue(root) {
   const conds = JSON.parse(readFileSync(resolve(root, 'src/data/conditions.json'), 'utf8'));
   const cat = JSON.parse(readFileSync(resolve(root, 'src/data/catalogue.json'), 'utf8'));
   const numbers = JSON.parse(readFileSync(resolve(root, 'src/data/presentation-numbers.json'), 'utf8'));
+  const reportFile = join(base, 'converted', 'report.json');
+  const report = existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : { converted: [], needsEdit: [] };
   const condTitle = new Map(conds.map((c) => [c.n, c.t])), presTitle = new Map(cat.map((c) => [c.n, c.t]));
   for (const [kind, folder] of [['cond', 'cond'], ['pres', 'pres']]) {
     for (const name of list(join(base, folder))) {
-      const n = Number(name.slice(0, 4)), path = join(base, folder, name), json = name.endsWith('.json');
+      const n = Number(name.slice(0, 4)), json = name.endsWith('.json');
       const id = `${kind}-${name}`;
-      const problems = json ? checkOne(root, kind, path)
-        : ['Text draft: must be converted into the sheet sections before it can load.'];
+      const convertedRel = `converted/${folder}/${name.slice(0, 4)}.json`;
+      const converted = !json && existsSync(join(base, convertedRel));
+      const file = converted ? convertedRel : `${folder}/${name}`, path = join(base, file);
+      let problems;
+      if (json || converted) {
+        problems = checkOne(root, kind, path);
+        if (converted) {
+          const missing = (report.converted.find((c) => c.file === `${folder}/${name}`)?.missing) ?? [];
+          if (missing.length || readFileSync(path, 'utf8').includes(MISSING)) problems.unshift(`Converted, but sections still to be completed: ${missing.join(', ') || 'some fields'}.`);
+        }
+      } else {
+        const flagged = report.needsEdit.find((c) => c.file === `${folder}/${name}`);
+        problems = [flagged ? `Needs edit: ${flagged.reason}` : 'Text draft: must be converted into the sheet sections before it can load.'];
+      }
       items.push({ id, type: kind === 'cond' ? 'condition' : 'presentation', n,
         label: kind === 'cond' ? `C${n}` : `P${numbers[String(n)] ?? '?'}`,
         title: (kind === 'cond' ? condTitle : presTitle).get(n) ?? '(not in catalogue)',
-        file: `${folder}/${name}`, ready: problems.length === 0, problems, status: review[id]?.status ?? 'unreviewed' });
+        file, ready: problems.length === 0, problems, status: review[id]?.status ?? 'unreviewed' });
     }
   }
   for (const sub of list(join(base, 'exam'))) for (const name of list(join(base, 'exam', sub))) {
@@ -70,7 +85,7 @@ export function loadApproved(root, { write = false } = {}) {
     if (!batch.length) continue;
     const dir = mkdtempSync(join(tmpdir(), 'load-'));
     try {
-      for (const i of batch) copyFileSync(resolve(root, DRAFTS, i.file), join(dir, i.file.split('/')[1]));
+      for (const i of batch) copyFileSync(resolve(root, DRAFTS, i.file), join(dir, i.file.split('/').pop()));
       const report = kind === 'condition' ? inspectConditionImport(root, dir) : inspectImport(root, dir);
       if (report.errors.length) throw new Error(JSON.stringify(report.errors));
       if (write) written += kind === 'condition' ? applyConditionImport(root, report) : applyImport(root, report);
