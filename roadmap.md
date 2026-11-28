@@ -29,3 +29,5 @@
 - [x] Leftover sheet groups filed into best-fit chapters + new Miscellaneous chapter (P numbers unchanged)
 - [~] AI-fill marked sections (owner approved 28 Nov): 2 of 476 done and loaded (P1113, P1847); fills saved in drafts/chat-extracts/ai-fills/; then 51 flagged drafts, 3 KFPs, 1 CCE
 - [ ] dig out remaining chat drafts (21–27 Nov) in further rounds
+
+- AI-fill progress (28 Nov): 8 of 525 loaded (P1113, P1847, P1894, P1483, P1485, P1439, P427, P430). 51 flagged drafts now converted under catalogue numbers via converted/overrides.json (45 still to fill), then 468 remaining converted sheets, then 3 KFPs + opioid CCE. Fills in drafts/chat-extracts/ai-fills/batch-NN.json; examination/investigations must be {area|test, detail} objects.

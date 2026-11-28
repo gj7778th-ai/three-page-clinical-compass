@@ -140,13 +140,17 @@ export function convertAll(root, { write = false } = {}) {
   const numbers = JSON.parse(readFileSync(resolve(root, 'src/data/presentation-numbers.json'), 'utf8'));
   const conds = new Map(JSON.parse(readFileSync(resolve(root, 'src/data/conditions.json'), 'utf8')).map((c) => [c.n, c]));
   const report = { converted: [], needsEdit: [], skipped: [] }, seen = new Set();
+  // Owner-accepted mismatches: { "pres/1388.md": "note" } — the catalogue number decides; the note is kept on the sheet.
+  const ovPath = join(base, 'converted', 'overrides.json');
+  const overrides = existsSync(ovPath) ? JSON.parse(readFileSync(ovPath, 'utf8')) : {};
   for (const [kind, folder] of [['pres', 'pres'], ['cond', 'cond']]) {
     const dir = join(base, folder);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir).sort().filter((f) => f.endsWith('.md'))) {
       const n = Number(name.slice(0, 4)), md = readFileSync(join(dir, name), 'utf8'), file = `${folder}/${name}`;
       const h = parseHeading(parseDraft(md).heading);
-      const flag = (reason) => report.needsEdit.push({ file, n, reason });
+      const override = overrides[file];
+      const flag = (reason) => override && /^Heading /.test(reason) ? false : (report.needsEdit.push({ file, n, reason }), true);
       const out = join(base, 'converted', folder, `${String(n).padStart(4, '0')}.json`);
       if (existsSync(out)) { report.skipped.push({ file, reason: 'Already converted; left unchanged.' }); continue; }
       if (!h) { flag('Heading has no recognisable number and title.'); continue; }
@@ -154,21 +158,22 @@ export function convertAll(root, { write = false } = {}) {
       if (kind === 'pres') {
         const rec = cat.get(n);
         if (!rec) { flag('Not in the presentation catalogue.'); continue; }
-        if (numbers[String(n)] !== h.display) { flag(`Heading says P${h.display}; catalogue record is P${numbers[String(n)]}.`); continue; }
+        if (numbers[String(n)] !== h.display) { if (flag(`Heading says P${h.display}; catalogue record is P${numbers[String(n)]}.`)) continue; }
         // Chat headings often use the clinical name; number and P identifier agreeing is enough, the title is kept as a note.
-        if (!titlesMatch(h.title, rec.t) && h.catalogue !== n) { flag(`Heading title "${h.title}" does not match catalogue title "${rec.t}".`); continue; }
+        if (!titlesMatch(h.title, rec.t) && h.catalogue !== n) { if (flag(`Heading title "${h.title}" does not match catalogue title "${rec.t}".`)) continue; }
         if (seen.has(`p:${norm(rec.t)}`)) { flag('Duplicate topic.'); continue; }
         seen.add(`p:${norm(rec.t)}`);
         res = convertPresentation(md, { number: n, title: rec.t });
       } else {
         const rec = conds.get(n);
         if (!rec || /^\d+ condition/i.test(rec.t)) { flag('Not a valid condition catalogue record.'); continue; }
-        if (h.display !== n) { flag(`Heading says C${h.display}; file is C${n}.`); continue; }
-        if (!titlesMatch(h.title, rec.t)) { flag(`Heading title "${h.title}" does not match catalogue title "${rec.t}".`); continue; }
+        if (h.display !== n) { if (flag(`Heading says C${h.display}; file is C${n}.`)) continue; }
+        if (!titlesMatch(h.title, rec.t)) { if (flag(`Heading title "${h.title}" does not match catalogue title "${rec.t}".`)) continue; }
         if (seen.has(`c:${norm(rec.t)}`)) { flag('Duplicate topic.'); continue; }
         seen.add(`c:${norm(rec.t)}`);
         res = convertCondition(md, { n, title: rec.t, system: rec.sys });
       }
+      if (override) res.sheet.mismatchNote = override;
       report.converted.push({ file, out: `converted/${folder}/${String(n).padStart(4, '0')}.json`, n, missing: res.missing });
       if (write) { mkdirSync(join(base, 'converted', folder), { recursive: true }); writeFileSync(out, JSON.stringify(res.sheet, null, 1), { flag: 'wx' }); }
     }
