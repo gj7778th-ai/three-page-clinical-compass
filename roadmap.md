@@ -1,13 +1,13 @@
 # Roadmap
+- [x] Current build: manifest-based searchable coverage and duplicate-safe external presentation import; 61 tests passed, P135 reading and desktop/mobile filters verified.
 - [x] Current condition: add missing C144 Acute Pericarditis with source-checked notes and three questions; preserve existing conditions and verify its reading page.
 - [ ] Expand every standalone Part 3 guide/tool into a substantive chapter; consolidate numbered coloured navigation; preserve source guides and existing identifiers; verify desktop/mobile reading.
 - [ ] Current batch: inspect catalogue; add adult hyperkalaemia, paediatric hypoglycaemia and missing P187; validate and check live sheets without publishing or touching Exam Studio
 - [x] Keep clinical sheets out of the publishing server package and verify existing sheets still open
 - [x] Plan: pending chapters and fixes
 - [x] Ramadan fasting with diabetes presentation
-- [ ] Full sheets for 773 remaining presentations (blocked: AI credits)
-- [ ] Write the remaining presentation sheets in the existing format (writer running)
-- [ ] Then write the condition sheets in the existing format
+- [ ] Import 482 missing presentation sheets (blocked: complete externally authored, source-reviewed JSON; permanent rules prohibit AI clinical generation).
+- [ ] Then import 4,195 missing condition sheets (blocked: externally authored, source-reviewed JSON; presentations remain the priority).
 - [x] Ramadan fasting full sheet in Endocrine & Metabolic (P2863)
 - [x] Refusal of treatment guide with scenarios (general, not only Jehovah's Witness)
 - [x] Two refusal-of-treatment presentations (adult, minor) with full sheets
@@ -15,6 +15,6 @@
 - [ ] Caveats & pitfalls box on presentations; typical case on conditions (writer + backfill)
 - [ ] Update Medicare item numbers (health assessments, care plans, mental health plans, FPS)
 - [ ] Blue/green keyword colouring on presentation and condition sheets
-- [ ] Safe import pathway for outside drafts (waiting on user)
+- [x] Safe offline import pathway for external presentation drafts (dry-run, reader-format validation, duplicate protection, byte preservation).
 
 - [ ] Current request: correct atlas-wide chapter/guide miscouplings, preserve P identifiers, and author the missing pancreatic-focused P135 sheet; run regression and reading checks.

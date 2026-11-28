@@ -42,6 +42,7 @@ function Title() {
           <Link to="/book" className="underline text-muted-foreground">Full contents, skills & procedures</Link>
           <Link to="/exam-bank" className="font-semibold underline text-navy">Exam Bank — KFP, MCQ & CCE</Link>
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
+          <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
         </div>
       </main>
       <footer className="border-t p-4 text-center text-sm text-muted-foreground">A service by Vita Clinical Education. All rights reserved. © 2026</footer>

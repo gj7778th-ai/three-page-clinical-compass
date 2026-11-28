@@ -25,11 +25,14 @@ describe("presentation placement regressions", () => {
     if (!item) throw new Error(`Missing catalogue item ${n}`);
     expect(chapterFor(item)).toBe(expected);
   });
-  it.each(["I want to reduce the number of tablets.", "Operational duties.", "Testosterone replacement.", "An established relationship."])(
+  it.each(["I want to reduce the number of tablets.", "Operational duties.", "An established relationship."])(
     "does not classify substring collisions: %s", (t) => {
       expect(chapterFor({ n: 99999, t, s: "" })).toBe("General & Undifferentiated");
     },
   );
+  it("recognises a genuine testosterone topic rather than treating it as a substring collision", () => {
+    expect(chapterFor({ n: 99999, t: "Testosterone replacement.", s: "" })).toBe("Men's Health");
+  });
   it("preserves P132 and P135 and assigns every presentation exactly once", () => {
     const items = presentationChapters.flatMap((c) => c.items);
     expect(items.find((i) => i.n === 2828)?.seq).toBe(132);
