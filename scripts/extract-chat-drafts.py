@@ -33,3 +33,16 @@ for f in sys.argv[1:]:
         dest = out / "cond" / f"{n:04d}.md"
         if dest.exists() or (out / "cond" / f"{n:04d}.json").exists(): continue
         dest.write_text(parts[i] + "\n" + parts[i+1]); print("saved C%d (markdown)" % n)
+
+# Exam questions and care plans: keep each whole reply under its type, named by message number.
+KINDS = [("kfp", r"Key Feature|\bKFP\b"), ("emq", r"\bEMQ\b"), ("cce", r"\bCCE\b|Clinical Encounter|Case Discussion|StAMPS"),
+         ("mcq", r"\bMCQ\b|Single Best Answer|\bAKT\b"), ("plans", r"MBS Item|Care Plan|GPCCMP|Consultation Card")]
+for f in sys.argv[1:]:
+    p = pathlib.Path(f); text = p.read_text()
+    if re.search(r"(?m)^#{3,4} (?:\d+\. )?[PC]\d+", text): continue  # sheet batches handled above
+    for kind, pat in KINDS:
+        if len(re.findall(pat, text)) >= 3:
+            d = out / ("plans" if kind == "plans" else f"exam/{kind}"); d.mkdir(parents=True, exist_ok=True)
+            dest = d / p.name.split("-")[1].join(["msg-", ".md"])
+            if not dest.exists(): dest.write_text(text); print("saved", kind, p.name)
+            break
