@@ -20,5 +20,5 @@
 - [ ] Current request: correct atlas-wide chapter/guide miscouplings, preserve P identifiers, and author the missing pancreatic-focused P135 sheet; run regression and reading checks.
 
 ## Chat draft rescue
-- [~] Extract sheet drafts (11 conditions done; ~2,300 older chat messages remain) (presentations, conditions) and MCQs/KFPs/CCEs from chat history into drafts/chat-extracts (unreviewed, not published)
+- [~] Extract sheet drafts (28 Nov chats done: 435 presentations, 92 conditions; earlier chats incl. exam questions remain) (presentations, conditions) and MCQs/KFPs/CCEs from chat history into drafts/chat-extracts (unreviewed, not published)
 - [ ] Owner reviews extracts; reviewed files go in via the importers
