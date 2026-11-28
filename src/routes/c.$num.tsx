@@ -79,6 +79,7 @@ function Page() {
         <div>
           <p className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{c.system}</p>
           <h1 className="sheet-title text-3xl">{c.title}</h1>
+          {(c as any).review ? <p className="text-xs font-bold text-red-700">⚠ {(c as any).review} — check before clinical use</p> : null}
         </div>
       </header>
 

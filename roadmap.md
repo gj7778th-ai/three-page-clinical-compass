@@ -26,5 +26,6 @@
 - [ ] Complete the marked sections of converted sheets from sources (waits on owner/external authoring)
 - [x] Split exam replies: 13 of 17 loaded into Exam Bank 'Recovered chat questions'; 3 KFPs + 1 CCE need edit (write-in questions / no tasks)
 - [x] Owner approval applied: 11 conditions + 13 exam items loaded
-- [ ] Complete marked sections of 476 converted sheets (blocked: no AI-written clinical text)
+- [x] Leftover sheet groups filed into best-fit chapters + new Miscellaneous chapter (P numbers unchanged)
+- [~] AI-fill marked sections (owner approved 28 Nov): 2 of 476 done and loaded (P1113, P1847); fills saved in drafts/chat-extracts/ai-fills/; then 51 flagged drafts, 3 KFPs, 1 CCE
 - [ ] dig out remaining chat drafts (21–27 Nov) in further rounds

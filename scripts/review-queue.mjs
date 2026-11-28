@@ -54,7 +54,7 @@ export function buildQueue(root) {
         problems = checkOne(root, kind, path);
         if (converted) {
           const missing = (report.converted.find((c) => c.file === `${folder}/${name}`)?.missing) ?? [];
-          if (missing.length || readFileSync(path, 'utf8').includes(MISSING)) problems.unshift(`Converted, but sections still to be completed: ${missing.join(', ') || 'some fields'}.`);
+          if (readFileSync(path, 'utf8').includes(MISSING)) problems.unshift(`Converted, but sections still to be completed: ${missing.join(', ') || 'some fields'}.`);
         }
       } else {
         const flagged = report.needsEdit.find((c) => c.file === `${folder}/${name}`);
