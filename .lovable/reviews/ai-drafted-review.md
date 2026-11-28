@@ -25,3 +25,4 @@ No dangerous dosing errors were found. The one likely inaccuracy is the P1485 fl
 | P1852 obesity | PBS status and pregnancy washout for GLP-1 agents | PBS listings change often; check the current schedule |
 | P1843 end-of-life | Subcutaneous dose ranges and the case conference MBS items 735–758 | Check against palliMEDS and the current MBS |
 | P1833 child behaviour | ADHD and autism doses, PBS melatonin rule, MBS 135/139 | Check against the AMH Children's Dosing Companion and the current MBS |
+| P1800 bereavement care plan | MBS 2700–2717 item numbers, number of sessions, agomelatine LFT schedule | Better Access rules changed in 2023–25; check them |
