@@ -36,3 +36,4 @@
 - Review the 8 AI-drafted sheets for clinical inaccuracies (owner request 28 Nov) — report in .lovable/reviews/ai-drafted-review.md.
 - Owner request 28 Nov: after recovered sheets, AI-generate the 482 missing presentations, missing conditions (full detailed sheets, every section) and Part 3 procedure sheets, all marked AI-drafted, unreviewed.
 - Order (owner 28 Nov, latest): 40 flagged presentations → 385 other recovered presentations → 92 recovered conditions (full) → 482 never-written presentations → Part 3.
+- Merge duplicate Takotsubo condition sheets (C106/C107) into one; flag all recovered conditions (owner 28 Nov).
