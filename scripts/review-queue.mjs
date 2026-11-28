@@ -66,13 +66,41 @@ export function buildQueue(root) {
         file, ready: problems.length === 0, problems, status: review[id]?.status ?? 'unreviewed' });
     }
   }
+  const examReport = join(base, 'converted', 'exam', 'report.json');
+  const split = existsSync(examReport) ? JSON.parse(readFileSync(examReport, 'utf8')).items : [];
+  const splitSources = new Set(split.map((i) => i.source));
+  for (const it of split) {
+    const id = `exam-${it.id}`;
+    items.push({ id, type: 'exam', n: 0, label: it.type.toUpperCase(), title: it.title, file: it.file, ready: it.problems.length === 0,
+      problems: it.problems.map((p) => `Needs edit: ${p}`), status: review[id]?.status ?? 'unreviewed' });
+  }
   for (const sub of list(join(base, 'exam'))) for (const name of list(join(base, 'exam', sub))) {
+    if (splitSources.has(`exam/${sub}/${name}`)) continue;
     const id = `exam-${sub}-${name}`;
     items.push({ id, type: 'exam', n: 0, label: sub.toUpperCase(), title: `Chat reply ${name.replace(/\D/g, '')}`,
       file: `exam/${sub}/${name}`, ready: false, problems: ['Must be split into single questions in exam bank format before it can load.'],
       status: review[id]?.status ?? 'unreviewed' });
   }
   return items;
+}
+
+const UNIT = { id: 'recovered', topic: 'Recovered chat questions', source: 'Owner-approved questions recovered from chat drafts' };
+/** Append approved exam items to the recovered unit only; other units are never touched and existing IDs are kept. */
+function loadExams(root, exams, write) {
+  const unitPath = resolve(root, 'public/exam/recovered.json'), indexPath = resolve(root, 'public/exam/index.json');
+  const unit = existsSync(unitPath) ? JSON.parse(readFileSync(unitPath, 'utf8')) : { ...UNIT, kfp: [], mcq: [], cce: [], emq: [] };
+  let added = 0;
+  for (const i of exams) {
+    const type = i.file.split('/')[2], item = JSON.parse(readFileSync(resolve(root, DRAFTS, i.file), 'utf8'));
+    if (unit[type].some((x) => x.id === item.id)) continue;
+    unit[type].push(item); added++;
+  }
+  if (write && added) {
+    writeFileSync(unitPath, JSON.stringify(unit, null, 1));
+    const index = JSON.parse(readFileSync(indexPath, 'utf8'));
+    if (!index.units.some((u) => u.id === UNIT.id)) { index.units.push(UNIT); writeFileSync(indexPath, JSON.stringify(index, null, 1)); }
+  }
+  return added;
 }
 
 /** Load only approved, importer-valid items; nothing unapproved or existing is ever written. */
@@ -92,6 +120,8 @@ export function loadApproved(root, { write = false } = {}) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
   if (write && written) syncSheetAssets(root);
+  const exams = loadable.filter((i) => i.type === 'exam');
+  if (exams.length) written += loadExams(root, exams, write);
   return { loadable: loadable.map((i) => i.label), blocked: blocked.map((i) => ({ label: i.label, problems: i.problems })), written };
 }
 

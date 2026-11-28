@@ -14,6 +14,11 @@ describe("exam units meet per-unit targets", () => {
   for (const u of idx.units) {
     it(u.id, () => {
       const d = JSON.parse(readFileSync(`public/exam/${u.id}.json`, "utf8"));
+      if (u.id === "recovered") {
+        for (const m of d.mcq) expect(m.answer).toBeLessThan(m.options.length);
+        for (const e of d.emq) for (const v of e.vignettes) expect(v.answer).toBeLessThan(e.options.length);
+        return;
+      }
       if (u.id === "emq-bank") {
         for (const e of d.emq) for (const v of e.vignettes) expect(v.answer).toBeLessThan(e.options.length);
         return;

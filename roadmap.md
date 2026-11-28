@@ -24,4 +24,7 @@
 - [ ] Owner reviews drafts in /review; approved, check-passing items load via "Load approved batch" (waits on owner review)
 - [x] Convert text drafts into sheet format: 388 presentations + 88 conditions converted (sections the drafts lacked marked, not filled); 51 flagged needs edit
 - [ ] Complete the marked sections of converted sheets from sources (waits on owner/external authoring)
-- [ ] Split exam replies into single exam bank questions
+- [x] Split exam replies: 13 of 17 loaded into Exam Bank 'Recovered chat questions'; 3 KFPs + 1 CCE need edit (write-in questions / no tasks)
+- [x] Owner approval applied: 11 conditions + 13 exam items loaded
+- [ ] Complete marked sections of 476 converted sheets (blocked: no AI-written clinical text)
+- [ ] dig out remaining chat drafts (21–27 Nov) in further rounds
