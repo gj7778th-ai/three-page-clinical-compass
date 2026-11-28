@@ -18,3 +18,7 @@
 - [x] Safe offline import pathway for external presentation drafts (dry-run, reader-format validation, duplicate protection, byte preservation).
 
 - [ ] Current request: correct atlas-wide chapter/guide miscouplings, preserve P identifiers, and author the missing pancreatic-focused P135 sheet; run regression and reading checks.
+
+## Chat draft rescue
+- [~] Extract sheet drafts (11 conditions done; ~2,300 older chat messages remain) (presentations, conditions) and MCQs/KFPs/CCEs from chat history into drafts/chat-extracts (unreviewed, not published)
+- [ ] Owner reviews extracts; reviewed files go in via the importers
