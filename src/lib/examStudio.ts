@@ -1,0 +1,43 @@
+// Static Exam Studio data in public/exam-studio (fetched on demand, never bundled).
+export const FORMATS = [
+  { id: "mcq", label: "MCQ" }, { id: "emq", label: "EMQ" }, { id: "kfp", label: "KFP" },
+  { id: "stamps", label: "StAMPS" }, { id: "cce", label: "CCE" }, { id: "osce", label: "OSCE" },
+] as const;
+export type Format = (typeof FORMATS)[number]["id"];
+export const LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;
+export const TARGETS: Record<Format, number> = { mcq: 5000, emq: 4000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 };
+export const EXAMS_WORLDWIDE = "Suitable for postgraduate primary-care and family-medicine exams worldwide — RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS), AMC, MRCGP (AKT, SCA), CCFP, ABFM, RNZCGP, MCPS/FCPS, ICFP/MRCGP International and similar. Australian guidelines remain the reference standard.";
+
+export type StudioIndex = { formats: Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }> };
+export type Item = Record<string, unknown> & { sid: string; title?: string; level: string };
+
+export async function loadStudioIndex(): Promise<StudioIndex> {
+  const r = await fetch("/exam-studio/index.json"); if (!r.ok) throw new Error("index"); return r.json();
+}
+const cache = new Map<string, Item[]>();
+export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
+  const hit = cache.get(f); if (hit) return hit;
+  const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
+    fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
+  const all = parts.flatMap((p) => p.items); cache.set(f, all); return all;
+}
+/** Parse fields that older batches stored as Python-style list strings. */
+export function asList(v: unknown): string[] {
+  if (Array.isArray(v)) return v.map((x) => (typeof x === "string" ? x : JSON.stringify(x)));
+  if (typeof v !== "string" || !v.trim()) return [];
+  const s = v.trim();
+  if (s.startsWith("[")) { try { return JSON.parse(s.replace(/'/g, '"')); } catch { /* fall through */ } }
+  return [s];
+}
+export function asNums(v: unknown): number[] { return asList(v).map(Number).filter((n) => Number.isFinite(n)); }
+export function text(v: unknown): string {
+  if (v == null) return ""; if (typeof v === "string") return v;
+  if (Array.isArray(v)) return v.map(text).join("; ");
+  if (typeof v === "object") return Object.entries(v as Record<string, unknown>).map(([k, x]) => `${k.replace(/_/g, " ")}: ${text(x)}`).join("\n");
+  return String(v);
+}
+/** KFP: full marks only for exactly the keyed set; partial per correct pick, none if over-selected. */
+export function scoreKfpPick(picked: number[], keyed: number[]): number {
+  if (picked.length > keyed.length) return 0;
+  return picked.filter((p) => keyed.includes(p)).length / Math.max(keyed.length, 1);
+}

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""DEVELOPMENT ONLY. Deterministically merge every uploaded Exam Studio batch (question_bank*.json)
+plus drafts/ai-generated/exam/*.json into public/exam-studio/: de-duplicate by normalised stem,
+seeded option shuffle, 40/40/20 difficulty levels, chunked files + index.json. No AI calls.
+Usage: python3 scripts/import-exam-studio.py <dir-with-extracted-batches> [more dirs]"""
+import json, glob, os, re, sys, random, hashlib
+FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
+LEVELS = ["Moderate", "Difficult", "Very difficult"]
+OUT = "public/exam-studio"; CHUNK = 250
+
+def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()[:220]
+def key(fmt, it):
+    if fmt == "emq": return norm(it.get("theme", "")) + "|" + norm(" ".join(v.get("stem", "") for v in it.get("vignettes", [])))
+    for f in ("scenario", "stem", "brief", "candidate_task", "title"):
+        v = it.get(f)
+        if v: return norm(json.dumps(v) if not isinstance(v, str) else v)
+    return ""
+def seed(s): return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
+
+def shuffle_opts(it, idx_field, multi=False):
+    opts = it.get("options")
+    if not isinstance(opts, list) or len(opts) < 2: return
+    r = random.Random(seed(json.dumps(opts)))
+    order = list(range(len(opts))); r.shuffle(order)
+    it["options"] = [opts[i] for i in order]
+    inv = {o: n for n, o in enumerate(order)}
+    if multi: it[idx_field] = sorted(inv[i] for i in it.get(idx_field, []) if i in inv)
+    elif isinstance(it.get(idx_field), int) and it[idx_field] in inv: it[idx_field] = inv[it[idx_field]]
+    obo = it.get("option_by_option_v4")
+    if isinstance(obo, list) and len(obo) == len(order): it["option_by_option_v4"] = [obo[i] for i in order]
+
+def valid(fmt, it):
+    if fmt == "mcq": return isinstance(it.get("options"), list) and len(it["options"]) >= 3 and isinstance(it.get("correct_index"), int) and 0 <= it["correct_index"] < len(it["options"])
+    if fmt == "kfp": return isinstance(it.get("options"), list) and it.get("correct_indices") and all(0 <= i < len(it["options"]) for i in it["correct_indices"])
+    if fmt == "emq": return isinstance(it.get("options"), list) and len(it.get("vignettes", [])) >= 2 and all(isinstance(v.get("answer_index"), int) and 0 <= v["answer_index"] < len(it["options"]) for v in it["vignettes"])
+    return bool(it.get("title"))
+
+def hint(it):
+    d = str(it.get("difficulty", "")).lower()
+    if "very" in d or "advanced" in d: return 2
+    if "complex" in d or "difficult" in d: return 1
+    return None
+
+def main(dirs):
+    pools = {f: {} for f in FMT}
+    files = sorted(set(sum([glob.glob(os.path.join(d, "**", "*.json"), recursive=True) for d in dirs + ["drafts/ai-generated/exam"]], [])))
+    for f in files:
+        try: d = json.load(open(f))
+        except Exception: continue
+        if not isinstance(d, dict): continue
+        for fmt in FMT:
+            for it in d.get(fmt, []) if isinstance(d.get(fmt), list) else []:
+                if not isinstance(it, dict) or not valid(fmt, it): continue
+                k = key(fmt, it)
+                if k and k not in pools[fmt]: pools[fmt][k] = it
+    os.makedirs(OUT, exist_ok=True)
+    for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
+    index = {"formats": {}}
+    for fmt in FMT:
+        items = [pools[fmt][k] for k in sorted(pools[fmt])]
+        random.Random(fmt).shuffle(items)
+        n = len(items); quota = [round(n * .4), round(n * .4)]; quota.append(n - sum(quota)); used = [0, 0, 0]
+        # honour source hints first, then fill remaining quotas in order
+        for it in items:
+            h = hint(it)
+            if h is not None and used[h] < quota[h]: it["level"] = LEVELS[h]; used[h] += 1
+        for it in items:
+            if "level" in it: continue
+            lv = next(i for i in range(3) if used[i] < quota[i]); it["level"] = LEVELS[lv]; used[lv] += 1
+        for i, it in enumerate(items):
+            it["sid"] = f"{fmt.upper()}-{i+1:05d}"
+            it["review"] = "AI-drafted, unreviewed"
+            if fmt == "mcq": shuffle_opts(it, "correct_index")
+            if fmt == "kfp": shuffle_opts(it, "correct_indices", multi=True)
+        chunks = [items[i:i + CHUNK] for i in range(0, n, CHUNK)]
+        for c, chunk in enumerate(chunks):
+            json.dump({"format": fmt, "items": chunk}, open(f"{OUT}/{fmt}-{c+1:03d}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        cases = sum(len(it.get("vignettes", [])) for it in items) if fmt == "emq" else n
+        index["formats"][fmt] = {"count": n, "cases": cases, "chunks": len(chunks), "levels": dict(zip(LEVELS, used))}
+    json.dump(index, open(f"{OUT}/index.json", "w"), indent=1)
+    print(json.dumps(index))
+
+if __name__ == "__main__": main(sys.argv[1:])

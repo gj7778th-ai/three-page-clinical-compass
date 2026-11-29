@@ -15,6 +15,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as CceStationsRouteImport } from './routes/cce-stations'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
+import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
@@ -59,6 +60,11 @@ const ContentsRoute = ContentsRouteImport.update({
 const ExamBankRoute = ExamBankRouteImport.update({
   id: '/exam-bank',
   path: '/exam-bank',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamStudioRoute = ExamStudioRouteImport.update({
+  id: '/exam-studio',
+  path: '/exam-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GpDomainsRoute = GpDomainsRouteImport.update({
@@ -144,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-studio': typeof ExamStudioRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-studio': typeof ExamStudioRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-studio': typeof ExamStudioRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/cce-stations'
     | '/contents'
     | '/exam-bank'
+    | '/exam-studio'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/cce-stations'
     | '/contents'
     | '/exam-bank'
+    | '/exam-studio'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/cce-stations'
     | '/contents'
     | '/exam-bank'
+    | '/exam-studio'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -286,6 +298,7 @@ export interface RootRouteChildren {
   CceStationsRoute: typeof CceStationsRoute
   ContentsRoute: typeof ContentsRoute
   ExamBankRoute: typeof ExamBankRoute
+  ExamStudioRoute: typeof ExamStudioRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
@@ -345,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/exam-bank'
       fullPath: '/exam-bank'
       preLoaderRoute: typeof ExamBankRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-studio': {
+      id: '/exam-studio'
+      path: '/exam-studio'
+      fullPath: '/exam-studio'
+      preLoaderRoute: typeof ExamStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gp-domains': {
@@ -462,6 +482,7 @@ const rootRouteChildren: RootRouteChildren = {
   CceStationsRoute: CceStationsRoute,
   ContentsRoute: ContentsRoute,
   ExamBankRoute: ExamBankRoute,
+  ExamStudioRoute: ExamStudioRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,

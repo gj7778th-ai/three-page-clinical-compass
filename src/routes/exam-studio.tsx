@@ -1,0 +1,104 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
+
+export const Route = createFileRoute("/exam-studio")({
+  head: () => ({
+    meta: [
+      { title: "Exam Studio – MCQ, EMQ, KFP, StAMPS, CCE & OSCE | GP Atlas" },
+      { name: "description", content: "Part 2 Exam Studio: postgraduate family-medicine exam practice in MCQ, EMQ, KFP, StAMPS, CCE and OSCE formats with difficulty levels." },
+      { property: "og:title", content: "Exam Studio | GP Atlas" },
+      { property: "og:description", content: "Practice MCQ, EMQ, KFP, StAMPS, CCE and OSCE cases for postgraduate GP exams worldwide." },
+    ],
+  }),
+  component: Studio,
+});
+
+const PAGE = 20;
+const CASE_ANSWER = ["examiner_essentials", "model_answer", "model_answer_brief", "answer_explanation", "examiner_rubric", "examiner_checklist", "scoring_guidance", "critical_errors", "critical_error"];
+
+function Studio() {
+  const [idx, setIdx] = useState<StudioIndex | null>(null);
+  const [fmt, setFmt] = useState<Format>("mcq");
+  const [items, setItems] = useState<Item[] | null>(null);
+  const [level, setLevel] = useState("all");
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { loadStudioIndex().then(setIdx).catch(() => setError("Could not load the Exam Studio index.")); }, []);
+  useEffect(() => {
+    if (!idx) return; setItems(null); setPage(0);
+    loadFormat(fmt, idx.formats[fmt].chunks).then(setItems).catch(() => setError("Could not load these questions."));
+  }, [idx, fmt]);
+  const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level) && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q]);
+  const pageItems = shown.slice(page * PAGE, page * PAGE + PAGE);
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
+      <h1 className="sheet-title text-3xl">Exam Studio</h1>
+      <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
+      {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
+      {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
+      {idx && (<>
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-6" role="tablist">
+          {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
+            <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-lg border p-3 text-left ${fmt === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
+              <div className="font-display font-bold">{f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
+            </button>); })}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
+          <select aria-label="Difficulty level" value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
+            <option value="all">All levels</option>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+          </select>
+        </div>
+        {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
+        {items && !shown.length && <p className="mt-6 text-muted-foreground">No questions match.</p>}
+        <div className="mt-4 space-y-4">{pageItems.map((it) => <Card key={it.sid} it={it} fmt={fmt} />)}</div>
+        {shown.length > PAGE && (
+          <div className="mt-6 flex items-center justify-between">
+            <button disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">← Previous</button>
+            <span className="text-sm">Page {page + 1} of {Math.ceil(shown.length / PAGE)} · {shown.length} items</span>
+            <button disabled={(page + 1) * PAGE >= shown.length} onClick={() => setPage(page + 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">Next →</button>
+          </div>)}
+      </>)}
+    </main>
+  );
+}
+
+function Card({ it, fmt }: { it: Item; fmt: Format }) {
+  const [picked, setPicked] = useState<number[]>([]);
+  const [done, setDone] = useState(false);
+  const opts = asList(it["options"]);
+  const stem = text(it["scenario"] ?? it["brief"] ?? it["stem"]);
+  const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{it.title ?? text(it["theme"])}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span></div>);
+  if (fmt === "mcq" || fmt === "kfp") {
+    const keyed = fmt === "mcq" ? [Number(it["correct_index"])] : asNums(it["correct_indices"]);
+    const multi = fmt === "kfp";
+    const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
+    return (
+      <article className="sec blue p-4">{head}<p className="mt-2">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
+        <ul className="mt-3 space-y-1">{opts.map((o, i) => (
+          <li key={i}><button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{String.fromCharCode(65 + i)}. {o}</button></li>))}</ul>
+        <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => setDone(true)} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
+          : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {text(it["explanation"])} {text(it["answer_explanation_brief"])}</p>}</div>
+      </article>);
+  }
+  if (fmt === "emq") {
+    const vs = (it["vignettes"] as { stem: string; answer_index: number; brief_explanation?: string }[]) ?? [];
+    return (
+      <article className="sec green p-4">{head}
+        <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{vs.map((v, n) => <li key={n}>{v.stem}{done && <span className="block font-semibold text-green-700">→ {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} {v.brief_explanation ? `— ${v.brief_explanation}` : ""}</span>}</li>)}</ol>
+        <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide answers" : "Show answers"}</button>
+      </article>);
+  }
+  return (
+    <article className="sec orange p-4">{head}<p className="mt-2">{stem}</p>
+      {["candidate_task", "candidate_instructions", "simulated_patient_opening", "tasks", "actor_prompts", "patient_prompts", "timing", "time_minutes"].filter((k) => it[k]).map((k) => (
+        <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>))}
+      <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide model answer" : "Show model answer & marking"}</button>
+      {done && <div className="mt-3 space-y-2 text-sm">{CASE_ANSWER.filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</div>}
+    </article>);
+}

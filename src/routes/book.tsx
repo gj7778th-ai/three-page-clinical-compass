@@ -80,7 +80,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 {conditions.length} Conditions · Part 3 Procedures & Skin Surgery
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio · Part 3 {conditions.length} Conditions (coming soon) · Part 4 Procedures & Skin Surgery (coming soon)
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations · {builtConditions.size} of {conditions.length} conditions
@@ -135,7 +135,10 @@ function Index() {
 
       {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
-      <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Conditions by System</h2>
+      <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
+      <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
+
+      <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;
@@ -172,7 +175,7 @@ function Index() {
           </section>
         );
       })}
-      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
+      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
