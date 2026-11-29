@@ -18,3 +18,5 @@
 - [done] Parts 3 Conditions and 4 Procedures marked "Coming soon"
 - Presentation writer: finish remaining ~369 sheets (running)
 - Care plan sheets (after presentations)
+- Harder MCQs: long clinical stems, plausible homogeneous options, next/best investigation and management questions (rewrite generator; regenerate weak items)
+- Harder KFP, StAMPS, CCE and OSCE: nuanced evolving cases, plausible distractors, competing priorities

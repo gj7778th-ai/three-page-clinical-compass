@@ -41,6 +41,11 @@ def hint(it):
     if "complex" in d or "difficult" in d: return 1
     return None
 
+def plausible_mcq(it):
+    """Same gate as plausibleMcq in generate-exam-items.mjs: long stem, options of similar length."""
+    lens = [len(str(o)) for o in it.get("options", [])]
+    return len(str(it.get("scenario", "")).split()) >= 80 and lens and max(lens) <= 2.5 * max(8, min(lens))
+
 def main(dirs):
     pools = {f: {} for f in FMT}
     files = sorted(set(sum([glob.glob(os.path.join(d, "**", "*.json"), recursive=True) for d in dirs + ["drafts/ai-generated/exam"]], [])))
@@ -51,6 +56,7 @@ def main(dirs):
         for fmt in FMT:
             for it in d.get(fmt, []) if isinstance(d.get(fmt), list) else []:
                 if not isinstance(it, dict) or not valid(fmt, it): continue
+                if fmt == "mcq" and "ai-generated" in f and not plausible_mcq(it): continue
                 k = key(fmt, it)
                 if k and k not in pools[fmt]: pools[fmt][k] = it
     os.makedirs(OUT, exist_ok=True)

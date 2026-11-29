@@ -9,7 +9,7 @@ import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@
 export const MODEL = 'openai/gpt-6.1-terra';
 const TARGET = { mcq: 5000, emq: 450, kfp: 1500, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (~4,000 cases)
 const SHAPE = {
-  mcq: '{"title","scenario" (rich vignette with age, sex, history, exam, results; ends with a question),"options":[5 strings],"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
+  mcq: '{"title","scenario" (AKT-style vignette of 90-180 words: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"question_type","options":[5 strings],"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
   emq: '{"theme","options":[12-15 strings],"vignettes":[8-10 x {"stem","answer_index","answer_text","brief_explanation"}]}',
   kfp: '{"title","scenario","task" ("Select up to N…"),"options":[10-15 strings],"correct_indices":[2-6 ints],"answer_texts":[…],"explanation","option_by_option_v4":[one per option]}',
   stamps: '{"title","scenario" (rural/remote ACRRM StAMPS),"tasks":[4 strings],"examiner_essentials","critical_errors","scoring_guidance"}',
@@ -19,14 +19,24 @@ const SHAPE = {
 const TOPICS = ['cardiology','respiratory','gastroenterology','endocrinology & diabetes','renal & urology','neurology','psychiatry & mental health','paediatrics','neonatology','obstetrics','gynaecology','sexual & reproductive health','men\'s health','older persons & palliative care','musculoskeletal & sports','dermatology','ophthalmology','ENT','infectious diseases & travel','haematology','oncology','emergency & trauma','Aboriginal & Torres Strait Islander health','rural & remote medicine','prescribing & pharmacology','preventive care & screening','ethics, law & professionalism','addiction medicine','occupational medicine','evidence-based medicine & statistics','allergy & immunology','genetics'];
 const LEVEL_MIX = ['Moderate','Moderate','Difficult','Difficult','Very difficult'];
 const LEVEL_DESC = { Moderate: 'typical fellowship candidate standard', Difficult: 'subtle discriminators, competing priorities, two-step reasoning', 'Very difficult': 'rare-but-important or atypical presentations, multimorbidity, guideline nuance; only strong candidates answer correctly' };
-const RULES = `You write original postgraduate family-medicine exam items (RACGP AKT/KFP/CCE, ACRRM StAMPS, OSCE). Australian guidelines (Therapeutic Guidelines, AMH, RACGP Red Book, Immunisation Handbook, PBS/MBS). Generic medicine names only (vaccine brand names allowed). New patient names, original wording; never copy textbook text. EMQ sets must have 8-10 vignettes. KFP: 10-15 options, select up to 5-6 where appropriate. Clinically accurate, one defensible key.`;
+const RULES = `You write original postgraduate family-medicine exam items (RACGP AKT/KFP/CCE, ACRRM StAMPS, OSCE). Australian guidelines (Therapeutic Guidelines, AMH, RACGP Red Book, Immunisation Handbook, PBS/MBS). Generic medicine names only (vaccine brand names allowed). New patient names, original wording; never copy textbook text. EMQ sets must have 8-10 vignettes. KFP: 10-15 options, select up to 5-6 where appropriate. Clinically accurate, one defensible key.
+MCQs must be complex and tricky: mostly next step in management, best next investigation, most appropriate treatment or most likely diagnosis; few pure recall items. All 5 options are homogeneous (all investigations, or all management steps, or all diagnoses), similar in length and grammar, and each is plausible to a partly prepared candidate: include correct-but-later steps, right action wrong timing or dose, reasonable alternatives that the vignette's details rule out, and common candidate errors. Never include absurd, unrelated or obviously wrong options, and never let length or wording give away the key. The key depends on a subtle detail in the stem.
+KFPs: 150-250 word case that evolves over 2-4 questions (new results or a change in condition before each next-step question); 10-15 options that are all plausible and homogeneous for that question, with near-miss distractors (right test wrong order, reasonable but less urgent actions); scoring penalises over-selection.
+StAMPS, CCE and OSCE: complex, realistic cases with competing priorities (multimorbidity, a hidden agenda, a safety issue, ethics, rural resource limits or cultural safety) that the candidate must uncover; actor prompts that reveal key facts only when asked; examiner checklists that reward the subtle discriminators and list critical errors a weaker candidate would make; at least one question on next step in management or investigation with several defensible options to weigh.`;
+/** Harder-MCQ gate: long stem and options of similar length so the key is not guessable. */
+export function plausibleMcq(i) {
+  const words = String(i.scenario ?? '').trim().split(/\s+/).length;
+  const lens = (i.options ?? []).map((o) => String(o).length);
+  return words >= 80 && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens));
+}
+const words = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
 const ok = {
-  mcq: (i) => Array.isArray(i.options) && i.options.length >= 4 && Number.isInteger(i.correct_index) && i.correct_index < i.options.length && i.scenario,
+  mcq: (i) => Array.isArray(i.options) && i.options.length >= 5 && Number.isInteger(i.correct_index) && i.correct_index < i.options.length && plausibleMcq(i),
   emq: (i) => Array.isArray(i.options) && i.options.length >= 8 && Array.isArray(i.vignettes) && i.vignettes.length >= 8 && i.vignettes.length <= 10 && i.vignettes.every((v) => Number.isInteger(v.answer_index) && v.answer_index < i.options.length),
-  kfp: (i) => Array.isArray(i.options) && i.options.length >= 10 && Array.isArray(i.correct_indices) && i.correct_indices.length && i.correct_indices.every((n) => Number.isInteger(n) && n < i.options.length),
-  stamps: (i) => i.title && i.scenario && Array.isArray(i.tasks),
-  cce: (i) => i.title && i.scenario && i.model_answer,
-  osce: (i) => i.title && i.scenario && i.candidate_task,
+  kfp: (i) => words(i.scenario ?? i.case ?? i.stem) >= 120 && Array.isArray(i.options) && i.options.length >= 10 && Array.isArray(i.correct_indices) && i.correct_indices.length && i.correct_indices.every((n) => Number.isInteger(n) && n < i.options.length),
+  stamps: (i) => i.title && words(i.scenario) >= 120 && Array.isArray(i.tasks) && i.tasks.length >= 3,
+  cce: (i) => i.title && words(i.scenario) >= 120 && i.model_answer && Array.isArray(i.critical_errors) && i.critical_errors.length >= 2,
+  osce: (i) => i.title && words(i.scenario) >= 100 && i.candidate_task,
 };
 const arg = (k, d) => { const a = process.argv.indexOf(k); return a > 0 ? process.argv[a + 1] : d; };
 const fmt = arg('--format', 'mcq'), calls = Number(arg('--calls', 5)), per = Number(arg('--per', fmt === 'emq' ? 2 : 8));

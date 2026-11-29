@@ -25,6 +25,8 @@ import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as CNumRouteImport } from './routes/c.$num'
+import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
+import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
 import { Route as ExamSlugRouteImport } from './routes/exam.$slug'
 import { Route as PNumRouteImport } from './routes/p.$num'
@@ -112,6 +114,16 @@ const CNumRoute = CNumRouteImport.update({
   path: '/c/$num',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarePlanIndexRoute = CarePlanIndexRouteImport.update({
+  id: '/care-plan/',
+  path: '/care-plan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarePlanSlugRoute = CarePlanSlugRouteImport.update({
+  id: '/care-plan/$slug',
+  path: '/care-plan/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamIndexRoute = ExamIndexRouteImport.update({
   id: '/exam/',
   path: '/exam/',
@@ -160,11 +172,13 @@ export interface FileRoutesByFullPath {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
+  '/care-plan/$slug': typeof CarePlanSlugRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
+  '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
 }
 export interface FileRoutesByTo {
@@ -184,11 +198,13 @@ export interface FileRoutesByTo {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
+  '/care-plan/$slug': typeof CarePlanSlugRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
+  '/care-plan': typeof CarePlanIndexRoute
   '/exam': typeof ExamIndexRoute
 }
 export interface FileRoutesById {
@@ -209,11 +225,13 @@ export interface FileRoutesById {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
+  '/care-plan/$slug': typeof CarePlanSlugRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
+  '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
 }
 export interface FileRouteTypes {
@@ -235,11 +253,13 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/c/$num'
+    | '/care-plan/$slug'
     | '/exam/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
+    | '/care-plan/'
     | '/exam/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -259,11 +279,13 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/c/$num'
+    | '/care-plan/$slug'
     | '/exam/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
+    | '/care-plan'
     | '/exam'
   id:
     | '__root__'
@@ -283,11 +305,13 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/c/$num'
+    | '/care-plan/$slug'
     | '/exam/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
+    | '/care-plan/'
     | '/exam/'
   fileRoutesById: FileRoutesById
 }
@@ -308,11 +332,13 @@ export interface RootRouteChildren {
   SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
   CNumRoute: typeof CNumRoute
+  CarePlanSlugRoute: typeof CarePlanSlugRoute
   ExamSlugRoute: typeof ExamSlugRoute
   PNumRoute: typeof PNumRoute
   PosterSystemRoute: typeof PosterSystemRoute
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
+  CarePlanIndexRoute: typeof CarePlanIndexRoute
   ExamIndexRoute: typeof ExamIndexRoute
 }
 
@@ -430,6 +456,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CNumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/care-plan/': {
+      id: '/care-plan/'
+      path: '/care-plan'
+      fullPath: '/care-plan/'
+      preLoaderRoute: typeof CarePlanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/care-plan/$slug': {
+      id: '/care-plan/$slug'
+      path: '/care-plan/$slug'
+      fullPath: '/care-plan/$slug'
+      preLoaderRoute: typeof CarePlanSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam/': {
       id: '/exam/'
       path: '/exam'
@@ -492,11 +532,13 @@ const rootRouteChildren: RootRouteChildren = {
   SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
   CNumRoute: CNumRoute,
+  CarePlanSlugRoute: CarePlanSlugRoute,
   ExamSlugRoute: ExamSlugRoute,
   PNumRoute: PNumRoute,
   PosterSystemRoute: PosterSystemRoute,
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
+  CarePlanIndexRoute: CarePlanIndexRoute,
   ExamIndexRoute: ExamIndexRoute,
 }
 export const routeTree = rootRouteImport
