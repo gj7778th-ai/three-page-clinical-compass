@@ -7,3 +7,4 @@
 - [x] Three new presentations added to the catalogue (penile rash, unwanted pregnancy, implant with heavy bleeding) — sheets written by the generator run
 - [x] Specialty guides shown in their specialty chapters
 - [x] Part 3 renamed and placed before Skills (now Part 4)
+- [x] Examination pictures added to system sheets (13 sheets)

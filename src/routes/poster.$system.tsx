@@ -60,6 +60,18 @@ function PosterPage() {
           </tbody></table>
         </Box>
       </div>
+      {p.plates && p.plates.length > 0 && (
+        <div className="mt-3"><Box title="Examination Pictures – Normal & Positive Findings" color="orange">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {p.plates.map((pl) => (
+              <a key={pl.src} href={pl.src} target="_blank" rel="noreferrer" className="block rounded border bg-card p-1">
+                <img src={pl.src} alt={pl.caption} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded object-contain" />
+                <span className="mt-1 block text-center text-sm font-semibold">{pl.caption}</span>
+              </a>
+            ))}
+          </div>
+        </Box></div>
+      )}
       <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         <Box title="Common Presentations" color="purple"><ul className="ml-4 list-disc">{p.presentations.map((x) => { const it = findP(x.q); return <li key={x.t}>{it ? <Link to="/p/$num" params={{ num: String(it.n) }} className="underline">{x.t} (P{it.seq})</Link> : x.t}</li>; })}</ul></Box>
         <Box title="Consider Differential Diagnoses" color="green"><ul className="ticks">{p.ddx.map((x) => <li key={x}><span>{x}</span></li>)}</ul></Box>
