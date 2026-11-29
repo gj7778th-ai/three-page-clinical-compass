@@ -145,7 +145,6 @@ export const GUIDE_HOME: Record<string, string> = {
   "Ramadan Fasting with Diabetes": "Endocrine & Metabolic",
   "Adolescent Health (incl. Gender Dysphoria)": "Paediatrics & Adolescents",
   "Immunisations by Age Group": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
-  "Health Assessments & Care Plans": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
   "Aboriginal & Torres Strait Islander Health": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
   "Polypharmacy & Medication Review": "Prescribing & Medication Requests",
   "New Medicines & Protocol Appraisal": "Prescribing & Medication Requests",

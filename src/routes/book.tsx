@@ -23,6 +23,12 @@ export const Route = createFileRoute("/book")({
 
 const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
+// Part 1 = presentations plus the former Part 4 skill chapters: these lead, care plans close, the rest follow presentations.
+const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculators, Questionnaires & Scores"];
+const CARE = "Health Assessments & Care Plans";
+const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
+const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)!).filter(Boolean);
+const TAIL = [...unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && c.name !== CARE), ...skills.filter((c) => c.name === CARE)];
 
 function Placeholder({ label, t }: { label: string; t: string }) {
   if (topicIds.has(label)) return (
@@ -51,6 +57,22 @@ function Index() {
   const toggle = (k: string) => setOpen(open === k ? null : k);
   const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
 
+  const renderSkill = (c: (typeof skills)[number], num: number) => {
+        const items = c.topics;
+        const k = "s:" + c.name, isOpen = open === k;
+        return (
+          <section key={k} className={`sec ${COLORS[num % 6]} mb-3`}>
+            <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
+              <span className="flex-1">{num}. {c.name}</span>
+              <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
+            </Button>
+            {isOpen && c.ref && (
+              <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
+            )}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+          </section>
+        );
+  };
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <header className="sheet-header mb-6">
@@ -58,7 +80,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Procedures & Skin Surgery · Part 4 Skills, Investigations & Tools
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 {conditions.length} Conditions · Part 3 Procedures & Skin Surgery
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations · {builtConditions.size} of {conditions.length} conditions
@@ -73,7 +95,9 @@ function Index() {
       </div>
 
       <h2 id="presentations" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
-      {presentationChapters.map((c, ci) => {
+      {LEAD.map((c, i) => renderSkill(c, i + 1))}
+      {presentationChapters.map((c, ci0) => {
+        const ci = ci0 + LEAD.length;
         const items = c.items.filter((p) => has(p.t, qp));
         const guides = guidesByChapter(c.name);
         if (qp && !items.length) return null;
@@ -108,6 +132,8 @@ function Index() {
           </section>
         );
       })}
+
+      {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
       <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Conditions by System</h2>
       {conditionSystems.map((sys, si) => {
@@ -160,23 +186,6 @@ function Index() {
         );
       })}
 
-      <h2 id="skills" className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Clinical Skills, Investigations, Tools & Guides</h2>
-      {skills.filter((c) => !GUIDE_HOME[c.name]).map((c, ci) => {
-        const items = c.topics;
-        const k = "s:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
-            <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
-            </Button>
-            {isOpen && c.ref && (
-              <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
-            )}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
-          </section>
-        );
-      })}
 
     </main>
   );

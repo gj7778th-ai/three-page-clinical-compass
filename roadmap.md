@@ -11,3 +11,5 @@
 - [x] Physical exam sheets (29) built from chat modules, checked, no review flag
 
 - [done] Procedure sheets: lipoma removal (PR33), ingrown toenail wedge resection (PR35)
+- [done] Move History Taking, Physical Examination, GP Tools to start of Part 1; Care plans & assessments to end
+- [done] Merge Part 4 chapters 3+ into end of Part 1 (single part)
