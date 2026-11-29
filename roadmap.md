@@ -24,3 +24,4 @@
 
 - Part 2 mock exams and study tools: built
 - Exam bank writers running in parallel toward targets (MCQ 5000, EMQ 4000 cases, KFP 1500, StAMPS 1000, CCE/OSCE 600)
+- Exam writing style guide: done (scripts/exam-style-guide.md)
