@@ -74,7 +74,7 @@ function CceStations() {
             <p className="text-sm text-muted-foreground">Structured consultation stations with ICE and follow-up anchors. All patients are fictional.</p>
           </div>
           <div className="flex gap-3 text-sm">
-            <Link to="/exam-bank" className="underline text-muted-foreground">Exam Bank</Link>
+            <Link to="/exam-studio" className="underline text-muted-foreground">Exam Studio</Link>
             <Link to="/" className="underline text-muted-foreground">Home</Link>
           </div>
         </div>

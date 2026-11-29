@@ -46,6 +46,25 @@ def plausible_mcq(it):
     lens = [len(str(o)) for o in it.get("options", [])]
     return len(str(it.get("scenario", "")).split()) >= 80 and lens and max(lens) <= 2.5 * max(8, min(lens))
 
+def bank_items():
+    """Former Exam Bank units (public/exam/*.json) mapped into Exam Studio shapes, so both live in one bank."""
+    out = {f: [] for f in FMT}
+    for f in sorted(glob.glob("public/exam/*.json")):
+        if f.endswith("index.json"): continue
+        try: u = json.load(open(f))
+        except Exception: continue
+        topic = u.get("topic", "")
+        for m in u.get("mcq", []):
+            out["mcq"].append({"title": topic, "scenario": m["stem"], "options": m["options"], "correct_index": m["answer"], "explanation": m.get("why", ""), "topic": topic, "source": "Exam Bank"})
+        for k in u.get("kfp", []):
+            for n, q in enumerate(k.get("questions", [])):
+                out["kfp"].append({"title": f"{k['title']} – Q{n+1}", "scenario": k["stem"], "task": f"{q['q']} (select up to {q['max']})", "options": q["options"], "correct_indices": q["answers"], "explanation": q.get("why", ""), "topic": topic, "source": "Exam Bank"})
+        for c in u.get("cce", []):
+            out["cce"].append({"title": c["title"], "scenario": c["brief"], "candidate_tasks": c.get("tasks", []), "examiner_checklist": c.get("examiner", []), "examiner_domains": c.get("domains", []), "model_answer": "; ".join(c.get("examiner", [])), "topic": topic, "source": "Exam Bank"})
+        for e in u.get("emq", []) or []:
+            out["emq"].append({"theme": e["theme"], "options": e["options"], "vignettes": [{"stem": v["stem"], "answer_index": v["answer"], "brief_explanation": v.get("why", ""), **({"img": v["img"], "caption": v.get("caption", "")} if v.get("img") else {})} for v in e.get("vignettes", [])], "topic": topic, "source": "Exam Bank"})
+    return out
+
 def main(dirs):
     pools = {f: {} for f in FMT}
     files = sorted(set(sum([glob.glob(os.path.join(d, "**", "*.json"), recursive=True) for d in dirs + ["drafts/ai-generated/exam"]], [])))
@@ -59,6 +78,11 @@ def main(dirs):
                 if fmt == "mcq" and "ai-generated" in f and not plausible_mcq(it): continue
                 k = key(fmt, it)
                 if k and k not in pools[fmt]: pools[fmt][k] = it
+    for fmt, its in bank_items().items():
+        for it in its:
+            if not valid(fmt, it): continue
+            k = key(fmt, it)
+            if k and k not in pools[fmt]: pools[fmt][k] = it
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
