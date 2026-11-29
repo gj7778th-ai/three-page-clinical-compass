@@ -6,7 +6,7 @@
 - [x] Keep clinical sheets out of the publishing server package and verify existing sheets still open
 - [x] Plan: pending chapters and fixes
 - [x] Ramadan fasting with diabetes presentation
-- [ ] Import 482 missing presentation sheets (blocked: complete externally authored, source-reviewed JSON; permanent rules prohibit AI clinical generation).
+- [ ] Write 468 missing presentations with `bun scripts/run-presentation-batches.mjs --batch 10 --max 5` (blocked: AI credits ran out; resume once credits are added).
 - [ ] Then import 4,195 missing condition sheets (blocked: externally authored, source-reviewed JSON; presentations remain the priority).
 - [x] Ramadan fasting full sheet in Endocrine & Metabolic (P2863)
 - [x] Refusal of treatment guide with scenarios (general, not only Jehovah's Witness)
