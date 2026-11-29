@@ -77,7 +77,7 @@ function Mock() {
       </div>
       <article className="sec blue p-4">
         <p className="text-xs text-muted-foreground">{it.level}</p>
-        <h2 className="font-display text-lg font-bold">{it.title ?? text(it["theme"])}</h2>
+        <h2 className="font-display text-lg font-bold">{paper.format === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
         <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>
         {paper.format === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {(paper.format === "mcq" || paper.format === "kfp") && <ul className="mt-3 space-y-1">{opts.map((o, i) => {

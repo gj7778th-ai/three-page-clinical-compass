@@ -89,7 +89,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
   const stem = text(it["scenario"] ?? it["brief"] ?? it["stem"]);
   const [marked, setMarked] = useState(false);
   useEffect(() => setMarked(readProgress().bookmarks.includes(it.sid)), [it.sid]);
-  const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{it.title ?? text(it["theme"])}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span><button onClick={() => setMarked(toggleBookmark(it.sid))} aria-pressed={marked} aria-label={marked ? "Remove bookmark" : "Bookmark question"} className="text-lg">{marked ? "★" : "☆"}</button></div>);
+  const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{fmt === "emq" ? text(it["theme"]) : done ? it.title : "Question"}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span><button onClick={() => setMarked(toggleBookmark(it.sid))} aria-pressed={marked} aria-label={marked ? "Remove bookmark" : "Bookmark question"} className="text-lg">{marked ? "★" : "☆"}</button></div>);
   if (fmt === "mcq" || fmt === "kfp") {
     const keyed = fmt === "mcq" ? [Number(it["correct_index"])] : asNums(it["correct_indices"]);
     const multi = fmt === "kfp";
