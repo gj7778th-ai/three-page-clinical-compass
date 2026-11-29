@@ -9,7 +9,18 @@ const sheetUrl = createIsomorphicFn()
   });
 
 export async function fetchSheetAsset<T>(path: string): Promise<T> {
-  const response = await fetch(await sheetUrl(path));
+  const url = await sheetUrl(path);
+  let response: Response | undefined;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      response = await fetch(url);
+      if (response.ok || response.status === 404) break;
+    } catch (error) {
+      if (attempt === 2) throw new Error("Unable to reach the sheet library. Please try again.", { cause: error });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+  }
+  if (!response) throw new Error("Unable to reach the sheet library. Please try again.");
   if (!response.ok) throw new Error(`Unable to load the requested sheet (${response.status}). Please try again.`);
   return response.json() as Promise<T>;
 }
