@@ -81,6 +81,25 @@ export function buildQueue(root) {
       file: `exam/${sub}/${name}`, ready: false, problems: ['Must be split into single questions in exam bank format before it can load.'],
       status: review[id]?.status ?? 'unreviewed' });
   }
+  const manual = 'illustrated-procedures';
+  if (existsSync(join(base, manual, 'README.md'))) {
+    const addManualItem = (name, title, problem) => {
+      const file = `${manual}/${name}`;
+      if (!existsSync(join(base, file))) return;
+      const id = `procedure-${name}`;
+      items.push({ id, type: 'procedure', n: 0, label: 'Procedures', title, file, ready: false,
+        problems: [problem], status: review[id]?.status ?? 'unreviewed' });
+    };
+    addManualItem('volume-1-mapping.md', 'Illustrated manual topic mapping', 'Check the proposed GP Atlas catalogue matches.');
+    addManualItem('Clinical_Procedures.md', 'Supplementary clinical procedures', 'Review the Australian clinical content and prepare procedure pages.');
+    addManualItem('GP_Atlas_Part4_Review_Build.zip', 'GP Atlas Part 4 review package', 'Compare the proposed pages with existing GP Atlas content.');
+    for (const name of list(join(base, manual, 'Available_drafts'))) {
+      addManualItem(`Available_drafts/${name}`, name, 'Check the source chapter numbering and clinically review the draft.');
+    }
+    for (const name of list(join(base, manual, 'Unverified_illustrations'))) {
+      addManualItem(`Unverified_illustrations/${name}`, name, 'Verify the clinical illustration and identify its GP Atlas procedure.');
+    }
+  }
   return items;
 }
 
