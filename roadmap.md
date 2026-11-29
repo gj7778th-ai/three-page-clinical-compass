@@ -8,3 +8,4 @@
 - [x] Specialty guides shown in their specialty chapters
 - [x] Part 3 renamed and placed before Skills (now Part 4)
 - [x] Examination pictures added to system sheets (13 sheets)
+- [x] Physical exam sheets (29) built from chat modules, checked, no review flag

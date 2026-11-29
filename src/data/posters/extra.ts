@@ -1,3 +1,7 @@
+import cardiovascular_examination_clinical_guide from "@/assets/exam-plates/cardiovascular-examination-clinical-guide.png.asset.json";
+import peripheral_nervous_system_examination_guide from "@/assets/exam-plates/peripheral-nervous-system-examination-guide.png.asset.json";
+import respiratory_examination_findings_infographic from "@/assets/exam-plates/respiratory-examination-findings-infographic.png.asset.json";
+import chest_and_respiratory_examination_guide from "@/assets/exam-plates/chest-and-respiratory-examination-guide.png.asset.json";
 import lymphatic_system_examination_infographic from "@/assets/exam-plates/lymphatic-system-examination-infographic.webp.asset.json";
 import anterior_segment_eye_exam_guide from "@/assets/exam-plates/anterior-segment-eye-exam-guide.webp.asset.json";
 import breast_examination_clinical_approach_infographic from "@/assets/exam-plates/breast-examination-clinical-approach-infographic.webp.asset.json";
@@ -40,10 +44,12 @@ type Plate = { src: string; caption: string };
 const pl = (a: { url: string }, caption: string): Plate => ({ src: a.url, caption });
 
 export const PLATES: Record<string, Plate[]> = {
-  cvs: [pl(peripheral_vascular_examination_guide, "Peripheral vascular examination – pulses, ischaemia and venous signs")],
+  cvs: [pl(cardiovascular_examination_clinical_guide, "Cardiovascular examination – clinical guide"), pl(peripheral_vascular_examination_guide, "Peripheral vascular examination – pulses, ischaemia and venous signs")],
+  resp: [pl(respiratory_examination_findings_infographic, "Respiratory examination – findings"), pl(chest_and_respiratory_examination_guide, "Chest and respiratory examination guide")],
   abdo: [pl(comprehensive_abdominal_examination_infographic, "Abdominal examination – inspection to special tests")],
   ent: [pl(ent_examination_normal_and_positive_findings, "Ear, nose and throat – normal vs positive findings"), pl(mouth_throat_and_neck_examination_guide, "Mouth, throat and neck examination"), pl(special_senses_examination_guide, "Special senses – hearing, smell and taste")],
-  neuro: [pl(cns_examination_clinical_reference_poster, "Central nervous system examination – cranial nerves, cerebellum, higher function"), pl(peripheral_nervous_system_examination_guide_1, "Peripheral nervous system – tone, power, reflexes"), pl(peripheral_nervous_system_examination_guide_2, "Peripheral nervous system – sensation, coordination, gait")],
+  neuro: [pl(cns_examination_clinical_reference_poster, "Central nervous system examination – cranial nerves, cerebellum, higher function")],
+  pns: [pl(peripheral_nervous_system_examination_guide, "Peripheral nervous system examination guide"), pl(peripheral_nervous_system_examination_guide_1, "Peripheral nervous system – tone, power, reflexes"), pl(peripheral_nervous_system_examination_guide_2, "Peripheral nervous system – sensation, coordination, gait")],
   eye: [pl(visual_function_assessment_guide, "Visual function – acuity, fields, colour, pupils"), pl(anterior_segment_eye_exam_guide, "Anterior segment – lids, conjunctiva, cornea, iris"), pl(eye_examination_positive_findings_guide, "Eye examination – positive findings"), pl(fundoscopy_and_iop_positive_findings_guide, "Fundoscopy and intraocular pressure – positive findings"), pl(special_senses_examination_guide, "Special senses overview")],
   face: [pl(general_appearance_positive_findings, "General appearance – positive findings"), pl(head_scalp_and_face_examination_findings, "Head, scalp and face findings"), pl(head_face_and_neck_examination_guide, "Head, face and neck examination"), pl(comprehensive_facial_and_ocular_signs_atlas, "Facial and ocular signs atlas"), pl(various_facies_in_disease_syndromes, "Facies in disease and syndromes"), pl(clinical_facial_features_reference_chart, "Clinical facial features reference")],
   breast: [pl(breast_examination_clinical_approach_infographic, "Breast examination – clinical approach")],
