@@ -1,3 +1,4 @@
+import lymphatic_system_examination_infographic from "@/assets/exam-plates/lymphatic-system-examination-infographic.webp.asset.json";
 import anterior_segment_eye_exam_guide from "@/assets/exam-plates/anterior-segment-eye-exam-guide.webp.asset.json";
 import breast_examination_clinical_approach_infographic from "@/assets/exam-plates/breast-examination-clinical-approach-infographic.webp.asset.json";
 import cervical_spine_examination_clinical_guide from "@/assets/exam-plates/cervical-spine-examination-clinical-guide.webp.asset.json";
@@ -50,6 +51,7 @@ export const PLATES: Record<string, Plate[]> = {
   obs: [pl(obstetric_examination_clinical_infographic, "Obstetric examination – fundal height, lie, presentation")],
   mse: [pl(psychiatric_examination_mental_state_examination_guide, "Mental state examination guide")],
   foot: [pl(comprehensive_foot_examination_clinical_guide, "Foot examination incl. diabetic foot")],
+  lymph: [pl(lymphatic_system_examination_infographic, "Lymphatic system – node groups and examination")],
   msk: [pl(cervical_spine_examination_clinical_guide, "Cervical spine"), pl(thoracic_spine_examination_clinical_guide, "Thoracic spine"), pl(lumbosacral_spine_examination_clinical_guide, "Lumbosacral spine"), pl(comprehensive_shoulder_examination_infographic, "Shoulder"), pl(elbow_examination_key_findings_and_management, "Elbow"), pl(wrist_and_hand_examination_clinical_infographic, "Wrist and hand"), pl(hip_examination_clinical_infographic, "Hip"), pl(hip_examination_clinical_cheat_sheet, "Hip – cheat sheet"), pl(knee_examination_clinical_approach_infographic, "Knee"), pl(comprehensive_ankle_examination_clinical_infographic, "Ankle")],
 };
 
@@ -146,6 +148,16 @@ export const EXTRA_POSTERS: Record<string, Poster> = {
     ddx: ["Diabetic neuropathy, ulcer", "PAD", "Plantar fasciitis, gout", "Charcot neuroarthropathy", "Cellulitis, osteomyelitis"],
     tests: ["HbA1c, FBC, CRP", "X-ray ± MRI", "Arterial Doppler"],
     redFlags: ["Spreading infection or gangrene", "Acute limb ischaemia", "Suspected active Charcot foot"],
+  },
+  lymph: {
+    title: "Lymphatic System", icon: "🔵",
+    history: [H("Presenting symptoms", "🔵", ["Lump – site, duration, size change, pain, tenderness", "B symptoms: fever, drenching night sweats, weight loss >10% in 6 months", "Itch, alcohol-induced node pain"]), H("Exposures", "🐈", ["Recent infection, cat scratch, travel, TB contacts", "Sexual history and BBV risk (HIV, syphilis)", "Medicines (phenytoin, allopurinol)"])],
+    exam: [H("Head & neck", "🧑", ["Submental, submandibular, pre/post-auricular, occipital, cervical chains, supraclavicular"]), H("Axillae & groins", "✋", ["Five axillary groups; inguinal horizontal and vertical chains"]), H("Each node", "📏", ["Size, consistency, tenderness, mobility/fixation, matting, overlying skin"]), H("Look elsewhere", "🔍", ["Liver and spleen, drainage area for a primary, skin and throat"])],
+    findings: [F("Tender, mobile, soft node with infection", "🟢", "Reactive lymphadenitis – review in 2–4 weeks"), F("Hard, fixed, non-tender node", "⚠️", "Metastatic carcinoma"), F("Rubbery, matted nodes", "🟣", "Lymphoma"), F("Left supraclavicular node (Virchow)", "🔵", "Abdominal or gastric malignancy"), F("Generalised lymphadenopathy + splenomegaly", "🟪", "Lymphoma, leukaemia, EBV, HIV"), F("Node >2 cm or persisting >4–6 weeks", "📏", "Investigate – ultrasound ± biopsy")],
+    presentations: [{ t: "Lump in neck", q: "neck lump" }, { t: "Lymphadenopathy", q: "lymph" }, { t: "Night sweats", q: "sweat" }],
+    ddx: ["Reactive (viral, bacterial)", "EBV, CMV, toxoplasmosis, HIV, TB, syphilis, cat-scratch disease", "Lymphoma, leukaemia", "Metastatic cancer", "Sarcoidosis, SLE, drug reaction"],
+    tests: ["FBC and film, LDH, CRP/ESR", "EBV/CMV serology, HIV, syphilis", "Ultrasound; excision or core biopsy (not FNA alone for lymphoma)", "CXR"],
+    redFlags: ["Supraclavicular node at any age", "B symptoms", "Hard fixed or rapidly growing node", "Node with stridor or SVC obstruction"],
   },
   msk: {
     title: "Musculoskeletal (Spine & Joints)", icon: "🦴",
