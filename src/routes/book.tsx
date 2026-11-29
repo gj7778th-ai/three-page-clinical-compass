@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
-import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -57,7 +57,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Skills, Investigations & Tools · Part 4 Procedures
+            Part 1 {catalogueItems.length} Presentations · Part 2 {conditions.length} Conditions · Part 3 Procedures & Skin Surgery · Part 4 Skills, Investigations & Tools
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations · {builtConditions.size} of {conditions.length} conditions
@@ -74,8 +74,9 @@ function Index() {
       <h2 id="presentations" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
       {presentationChapters.map((c, ci) => {
         const items = c.items.filter((p) => has(p.t, qp));
+        const guides = guidesByChapter(c.name);
         if (qp && !items.length) return null;
-        if (!c.items.length) return null;
+        if (!c.items.length && !guides.length) return null;
         const k = "p:" + c.name, isOpen = !!qp || open === k;
         return (
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
@@ -83,6 +84,13 @@ function Index() {
               <span className="flex-1">{ci + 1}. {c.name}</span>
               <span className="text-sm font-normal">{c.items.length} topics</span>
             </button>
+            {isOpen && guides.length > 0 && (
+              <div className="mx-3 mt-3 flex flex-wrap gap-2">
+                {guides.map((g) => g.ref
+                  ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 {g.name} <span className="font-mono text-muted-foreground">S{g.topics[0]?.seq}{g.topics.length > 1 ? `–S${g.topics.at(-1)?.seq}` : ""}</span></Link>
+                  : <span key={g.name} className="rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground">📖 {g.name} (S{g.topics[0]?.seq}–S{g.topics.at(-1)?.seq})</span>)}
+              </div>
+            )}
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">
                 {items.map((p) => (
@@ -137,8 +145,22 @@ function Index() {
           </section>
         );
       })}
-      <h2 id="skills" className="sheet-title mb-3 mt-8 text-2xl">Part 3 – Clinical Skills, Investigations, Tools & Guides</h2>
-      {skills.map((c, ci) => {
+      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
+      {procedures.map((c, ci) => {
+        const k = "pr:" + c.name, isOpen = open === k;
+        return (
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
+            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
+              <span className="flex-1">{ci + 1}. {c.name}</span>
+              <span className="text-sm font-normal">PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
+            </button>
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
+          </section>
+        );
+      })}
+
+      <h2 id="skills" className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Clinical Skills, Investigations, Tools & Guides</h2>
+      {skills.filter((c) => !GUIDE_HOME[c.name]).map((c, ci) => {
         const items = c.topics;
         const k = "s:" + c.name, isOpen = open === k;
         return (
@@ -151,20 +173,6 @@ function Index() {
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
             )}
             {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
-          </section>
-        );
-      })}
-
-      <h2 className="sheet-title mb-3 mt-8 text-2xl">Part 4 – Practical Procedures</h2>
-      {procedures.map((c, ci) => {
-        const k = "pr:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
-            </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
         );
       })}

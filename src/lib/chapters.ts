@@ -31,7 +31,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Tropical Medicine", sections: ["Tropical medicine and imported infections"] },
   { name: "Diving Medicine", sections: ["Diving and underwater medicine"] },
   { name: "Aviation Medicine", sections: ["Aviation medicine and pilot fitness"] },
-  { name: "Occupational Medicine", sections: ["Occupational medicine and workplace health", "Occupational exposure and fitness for hazardous work", "Certificates, Centrelink, work capacity and insurance requests", "Veterans’ health and military service", "Military medicine and operational health"] },
+  { name: "Occupational Medicine", sections: ["Occupational medicine and workplace health", "Occupational exposure and fitness for hazardous work", "Veterans’ health and military service", "Military medicine and operational health"] },
   { name: "Psychiatry & Mental Health", sections: ["Mental health and psychological presentations", "Bereavement-related clinical assessment and follow-up"] },
   { name: "Sleep Medicine", sections: ["Sleep, fatigue and functional presentations"], match: /\b(snor|sleep apn|insomnia|narcolep|parasomn|sleepwalk|night terror|microsleep|restless leg)/i },
   { name: "Paediatrics & Adolescents", sections: ["Paediatric presentations", "Child development and neurodevelopmental medicine", "Adolescent medicine and young people's health"] },
@@ -54,7 +54,8 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Rural & Remote Medicine", sections: ["Rural, remote and resource-limited practice"], match: /^$/ },
   { name: "Trauma & Initial Management", match: /^$/ },
   { name: "Dilemmas in General Practice", sections: ["Ethical dilemmas in everyday general practice", "Consent, confidentiality, capacity and professional boundaries", "Death certification, family communication and ethical dilemmas", "Family circumstances, custody and child-related requests", "Missed diagnosis, delayed diagnosis and diagnostic error"], match: /^$/ },
-  { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Practice systems, clinical governance and health technology", "Practice access, continuity, referrals and difficult consultations", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
+  { name: "Everyday Non-Clinical Scenarios", sections: ["Certificates, Centrelink, work capacity and insurance requests", "Practice access, continuity, referrals and difficult consultations", "Practice systems, clinical governance and health technology"] },
+  { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
   { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
 ];
 
@@ -137,7 +138,32 @@ export const skills = (() => {
   return appendStandaloneChapters(SKILLS).map((c) => ({ name: c.name, ref: c.ref, topics: c.topics.map((t) => ({ t, seq: ++seq })) }));
 })();
 
-/** Part 4: practical procedures and practice-based topics, numbered PR1…. */
+/** Specialty guide chapters shown inside their Part 1 specialty chapter (S numbers unchanged; keyed by guide chapter name). */
+export const GUIDE_HOME: Record<string, string> = {
+  "Fitness to Fly": "Inflight & Flight Emergencies",
+  "Bariatrics, Diet & Exercise": "Endocrine & Metabolic",
+  "Ramadan Fasting with Diabetes": "Endocrine & Metabolic",
+  "Adolescent Health (incl. Gender Dysphoria)": "Paediatrics & Adolescents",
+  "Immunisations by Age Group": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
+  "Health Assessments & Care Plans": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
+  "Aboriginal & Torres Strait Islander Health": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
+  "Polypharmacy & Medication Review": "Prescribing & Medication Requests",
+  "New Medicines & Protocol Appraisal": "Prescribing & Medication Requests",
+  "Sleep Medicine": "Sleep Medicine",
+  "Rural & Remote Medicine": "Rural & Remote Medicine",
+  "Remote & Rural Emergency Care (PCCM)": "Rural & Remote Medicine",
+  "Trauma & Initial Management": "Trauma & Initial Management",
+  "Domestic Violence, Child & Elder Abuse": "Domestic Violence & Abuse",
+  "Occupational & Insurance Medicine": "Occupational Medicine",
+  "Fitness to Drive": "Occupational Medicine",
+  "Centrelink DSP & NDIS Documentation": "Everyday Non-Clinical Scenarios",
+  "Older Adults, Capacity & Palliative Care": "Older Persons & Disability",
+  "Focused Psychological Strategies": "Psychiatry & Mental Health",
+  "Teleconsultation": "Telehealth Consultations",
+};
+export const guidesByChapter = (name: string) => skills.filter((c) => GUIDE_HOME[c.name] === name);
+
+/** Part 3: practical procedures and practice-based topics, numbered PR1…. */
 export const PROCEDURES: { name: string; topics: string[] }[] = [
   { name: "Cardiorespiratory Tests", topics: ["Recording a 12-lead ECG (lead placement, artefact)", "Spirometry with bronchodilator response", "Peak flow measurement and diary", "Ankle-brachial index (ABI) with Doppler", "Pulse oximetry and home oxygen assessment", "Setting up CPAP and troubleshooting", "Ventilator basics: modes, settings and alarms", "Nebuliser and spacer technique"] },
   { name: "Splints, Casts & Plasters", topics: ["Principles of splinting", "Volar wrist (cock-up) splint", "Scaphoid / thumb spica", "Ulnar gutter and buddy strapping", "Below-knee backslab and walking cast", "Above-elbow backslab", "Collar and cuff, broad arm sling", "Cast checks and complications (compartment syndrome)"] },

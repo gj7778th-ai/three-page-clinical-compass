@@ -3,9 +3,18 @@ import data from "@/data/refs/gpatlas.json";
 type Row = [string, string, string, string, string];
 type Over = [string, string, string];
 type Spec = { name: string; re: string; branches: string[]; tests: string[]; mgmt: string };
-const D = data as unknown as { domains: Row[]; catOverrides: Record<string, Over[]>; map: Record<string, [string, string, number]>; admin: Record<string, string[]>; specific: Spec[]; keyQs: Record<string, [string, string, string][]> };
+const D = data as unknown as { domains: Row[]; catOverrides: Record<string, Over[]>; map: Record<string, [string, string, number]>; admin: Record<string, string[]>; specific: Spec[]; keyQs: Record<string, [string, string, string][]>; essential?: string[] };
 
 export type DomainRow = { domain: string; ask: string; assess: string; act: string; doc: string; focused: boolean };
+
+export type TieredDomains = { essential: DomainRow[]; preferable: DomainRow[] };
+
+/** Splits the 18 rows into Essential (every consultation) and Preferable (triggered/opportunistic) tiers. */
+export function tieredDomainRows(n: number): TieredDomains {
+  const ess = new Set(D.essential ?? []);
+  const rows = gpDomainRows(n);
+  return { essential: rows.filter((r) => ess.has(r.domain)), preferable: rows.filter((r) => !ess.has(r.domain)) };
+}
 
 /** Curriculum tags for a catalogue presentation (from the GP Atlas 1,800 index). */
 export function atlasTags(n: number): { category: string; context: string } | undefined {
