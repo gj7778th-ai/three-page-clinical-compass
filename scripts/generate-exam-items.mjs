@@ -17,6 +17,9 @@ const SHAPE = {
   osce: '{"title","alignment","scenario","candidate_task","simulated_patient_opening","actor_prompts":[3-5],"examiner_rubric","model_answer_brief","critical_errors","timing":"8–10 minutes"}',
 };
 const TOPICS = ['cardiology','respiratory','gastroenterology','endocrinology & diabetes','renal & urology','neurology','psychiatry & mental health','paediatrics','neonatology','obstetrics','gynaecology','sexual & reproductive health','men\'s health','older persons & palliative care','musculoskeletal & sports','dermatology','ophthalmology','ENT','infectious diseases & travel','haematology','oncology','emergency & trauma','Aboriginal & Torres Strait Islander health','rural & remote medicine','prescribing & pharmacology','preventive care & screening','ethics, law & professionalism','addiction medicine','occupational medicine','evidence-based medicine & statistics','allergy & immunology','genetics'];
+// MCQ lead-in rotation: 30% diagnosis, 30% next step in management, 25% best next investigation, 15% treatment.
+export const MCQ_TYPES = { diagnosis: 'What is the most likely diagnosis? Options are 5 diagnoses from one differential, including masquerades and not-to-be-missed causes; the key turns on a subtle sign, timeline or test pattern; explanation says why each other diagnosis is less likely', management: 'What is the most appropriate next step in management? Options are 5 management steps', investigation: 'What is the best next investigation? Options are 5 investigations', treatment: 'What is the most appropriate medicine or treatment? Options are 5 treatments' };
+export const MCQ_ROTATION = [...Array(6).fill('diagnosis'), ...Array(6).fill('management'), ...Array(5).fill('investigation'), ...Array(3).fill('treatment')];
 const LEVEL_MIX = ['Moderate','Moderate','Difficult','Difficult','Very difficult'];
 const LEVEL_DESC = { Moderate: 'typical fellowship candidate standard', Difficult: 'subtle discriminators, competing priorities, two-step reasoning', 'Very difficult': 'rare-but-important or atypical presentations, multimorbidity, guideline nuance; only strong candidates answer correctly' };
 const RULES = `You write original postgraduate family-medicine exam items (RACGP AKT/KFP/CCE, ACRRM StAMPS, OSCE). Australian guidelines (Therapeutic Guidelines, AMH, RACGP Red Book, Immunisation Handbook, PBS/MBS). Generic medicine names only (vaccine brand names allowed). New patient names, original wording; never copy textbook text. EMQ sets must have 8-10 vignettes. KFP: 10-15 options, select up to 5-6 where appropriate. Clinically accurate, one defensible key.
@@ -31,7 +34,7 @@ export function plausibleMcq(i) {
 }
 const words = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
 const ok = {
-  mcq: (i) => Array.isArray(i.options) && i.options.length >= 5 && Number.isInteger(i.correct_index) && i.correct_index < i.options.length && plausibleMcq(i),
+  mcq: (i) => i.question_type in MCQ_TYPES && Array.isArray(i.options) && i.options.length >= 5 && Number.isInteger(i.correct_index) && i.correct_index < i.options.length && plausibleMcq(i),
   emq: (i) => Array.isArray(i.options) && i.options.length >= 8 && Array.isArray(i.vignettes) && i.vignettes.length >= 8 && i.vignettes.length <= 10 && i.vignettes.every((v) => Number.isInteger(v.answer_index) && v.answer_index < i.options.length),
   kfp: (i) => words(i.scenario ?? i.case ?? i.stem) >= 120 && Array.isArray(i.options) && i.options.length >= 10 && Array.isArray(i.correct_indices) && i.correct_indices.length && i.correct_indices.every((n) => Number.isInteger(n) && n < i.options.length),
   stamps: (i) => i.title && words(i.scenario) >= 120 && Array.isArray(i.tasks) && i.tasks.length >= 3,
@@ -47,12 +50,14 @@ const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? [])
 for (let c = 0; c < calls; c++) {
   if (have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
   const level = LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
+  const lead = fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.` : '';
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
-      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.` }],
+      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
       text: { format: { type: 'json_object' } } });
-    items = (JSON.parse(textOf(r)).items ?? []).filter(ok[fmt]).map((i) => ({ ...i, difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', review: 'AI-drafted, unreviewed' }));
+    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : i)).filter(ok[fmt]).map((i) => ({ ...i, difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
     console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;

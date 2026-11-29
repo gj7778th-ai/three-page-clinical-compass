@@ -20,3 +20,4 @@
 - Care plan sheets (after presentations)
 - Harder MCQs: long clinical stems, plausible homogeneous options, next/best investigation and management questions (rewrite generator; regenerate weak items)
 - Harder KFP, StAMPS, CCE and OSCE: nuanced evolving cases, plausible distractors, competing priorities
+- Write MCQs and EMQs in parallel until targets (MCQ 5000, EMQ ~4000 cases)
