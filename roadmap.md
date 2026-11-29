@@ -26,3 +26,7 @@
 - Exam bank writers running in parallel toward targets (MCQ 5000, EMQ 4000 cases, KFP 1500, StAMPS 1000, CCE/OSCE 600)
 - Exam writing style guide: done (scripts/exam-style-guide.md)
 - Merge Exam Bank into Exam Studio: done
+- [ ] Import the original Exam Studio exactly as it is on GitHub (needs GitHub access to the repo)
+- [ ] MCQ 7,000 / EMQ 5,000 cases writers (running)
+- [ ] Remaining 329 presentations (running)
+- [x] Interactive CCE/OSCE/StAMPS stations (timer, typed answer, staged prompts, checklist marking)

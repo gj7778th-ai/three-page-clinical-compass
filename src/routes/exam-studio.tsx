@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { StationWorkstation } from "@/components/StationWorkstation";
 import { readProgress, recordAttempt, toggleBookmark } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
@@ -113,8 +114,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
   }
   return (
     <article className="sec orange p-4">{head}<p className="mt-2">{stem}</p>
-      {["candidate_task", "candidate_instructions", "simulated_patient_opening", "tasks", "actor_prompts", "patient_prompts", "timing", "time_minutes"].filter((k) => it[k]).map((k) => (
-        <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>))}
+      <StationWorkstation it={it} fmt={fmt} />
       <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide model answer" : "Show model answer & marking"}</button>
       {done && <div className="mt-3 space-y-2 text-sm">{CASE_ANSWER.filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</div>}
     </article>);
