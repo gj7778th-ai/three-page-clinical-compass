@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { readProgress, recordAttempt, toggleBookmark } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio")({
@@ -23,6 +24,10 @@ function Studio() {
   const [items, setItems] = useState<Item[] | null>(null);
   const [level, setLevel] = useState("all");
   const [q, setQ] = useState("");
+  const [qtype, setQtype] = useState("all");
+  const [only, setOnly] = useState("all");
+  const [prog, setProg] = useState<ReturnType<typeof readProgress> | null>(null);
+  useEffect(() => setProg(readProgress()), [items, only]);
   const [page, setPage] = useState(0);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { loadStudioIndex().then(setIdx).catch(() => setError("Could not load the Exam Studio index.")); }, []);
@@ -30,13 +35,17 @@ function Studio() {
     if (!idx) return; setItems(null); setPage(0);
     loadFormat(fmt, idx.formats[fmt].chunks).then(setItems).catch(() => setError("Could not load these questions."));
   }, [idx, fmt]);
-  const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level) && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q]);
+  const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level)
+    && (qtype === "all" || i["question_type"] === qtype)
+    && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
+    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, only, prog]);
   const pageItems = shown.slice(page * PAGE, page * PAGE + PAGE);
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
       <h1 className="sheet-title text-3xl">Exam Studio</h1>
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
+      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && (<>
@@ -47,10 +56,16 @@ function Studio() {
             </button>); })}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
           <select aria-label="Difficulty level" value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
             <option value="all">All levels</option>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+          </select>
+          <select aria-label="Question type" value={qtype} onChange={(e) => { setQtype(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
+            <option value="all">All question types</option><option value="diagnosis">Most likely diagnosis</option><option value="management">Next step in management</option><option value="investigation">Best next investigation</option><option value="treatment">Best treatment</option>
+          </select>
+          <select aria-label="Show" value={only} onChange={(e) => { setOnly(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
+            <option value="all">All questions</option><option value="new">Not yet attempted</option><option value="wrong">Got wrong – retry</option><option value="bookmarked">Bookmarked</option>
           </select>
         </div>
         {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
@@ -72,7 +87,9 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
   const [done, setDone] = useState(false);
   const opts = asList(it["options"]);
   const stem = text(it["scenario"] ?? it["brief"] ?? it["stem"]);
-  const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{it.title ?? text(it["theme"])}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span></div>);
+  const [marked, setMarked] = useState(false);
+  useEffect(() => setMarked(readProgress().bookmarks.includes(it.sid)), [it.sid]);
+  const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{it.title ?? text(it["theme"])}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span><button onClick={() => setMarked(toggleBookmark(it.sid))} aria-pressed={marked} aria-label={marked ? "Remove bookmark" : "Bookmark question"} className="text-lg">{marked ? "★" : "☆"}</button></div>);
   if (fmt === "mcq" || fmt === "kfp") {
     const keyed = fmt === "mcq" ? [Number(it["correct_index"])] : asNums(it["correct_indices"]);
     const multi = fmt === "kfp";
@@ -81,7 +98,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
       <article className="sec blue p-4">{head}<p className="mt-2">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         <ul className="mt-3 space-y-1">{opts.map((o, i) => (
           <li key={i}><button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{String.fromCharCode(65 + i)}. {o}</button></li>))}</ul>
-        <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => setDone(true)} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
+        <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => { setDone(true); recordAttempt(it, fmt, multi ? scoreKfpPick(picked, keyed) : picked[0] === keyed[0] ? 1 : 0); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
           : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {text(it["explanation"])} {text(it["answer_explanation_brief"])}</p>}</div>
       </article>);
   }

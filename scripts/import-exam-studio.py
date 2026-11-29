@@ -86,4 +86,8 @@ def main(dirs):
     json.dump(index, open(f"{OUT}/index.json", "w"), indent=1)
     print(json.dumps(index))
 
-if __name__ == "__main__": main(sys.argv[1:])
+if __name__ == "__main__":
+    import fcntl  # lock so parallel writers never rebuild the bank at the same moment
+    with open("/tmp/exam-studio-import.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        main(sys.argv[1:])

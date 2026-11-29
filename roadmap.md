@@ -21,3 +21,6 @@
 - Harder MCQs: long clinical stems, plausible homogeneous options, next/best investigation and management questions (rewrite generator; regenerate weak items)
 - Harder KFP, StAMPS, CCE and OSCE: nuanced evolving cases, plausible distractors, competing priorities
 - Write MCQs and EMQs in parallel until targets (MCQ 5000, EMQ ~4000 cases)
+
+- Part 2 mock exams and study tools: built
+- Exam bank writers running in parallel toward targets (MCQ 5000, EMQ 4000 cases, KFP 1500, StAMPS 1000, CCE/OSCE 600)

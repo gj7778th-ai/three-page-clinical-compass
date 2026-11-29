@@ -138,6 +138,7 @@ function Index() {
 
       <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
+      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link></div>
 
       <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
       {conditionSystems.map((sys, si) => {

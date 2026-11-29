@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@lovable.dev/ai-gateway';
 
 export const MODEL = 'openai/gpt-6.1-terra';
-const TARGET = { mcq: 5000, emq: 450, kfp: 1500, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (~4,000 cases)
+const TARGET = { mcq: 5000, emq: 4000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (~4,000 cases)
 const SHAPE = {
   mcq: '{"title","scenario" (AKT-style vignette of 90-180 words: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"question_type","options":[5 strings],"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
   emq: '{"theme","options":[12-15 strings],"vignettes":[8-10 x {"stem","answer_index","answer_text","brief_explanation"}]}',
@@ -44,7 +44,7 @@ const ok = {
 const arg = (k, d) => { const a = process.argv.indexOf(k); return a > 0 ? process.argv[a + 1] : d; };
 const fmt = arg('--format', 'mcq'), calls = Number(arg('--calls', 5)), per = Number(arg('--per', fmt === 'emq' ? 2 : 8));
 const OUT = resolve('drafts/ai-generated/exam'); mkdirSync(OUT, { recursive: true });
-const have = () => JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt]?.count ?? 0;
+const have = () => { const f = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt]; return (fmt === 'emq' ? f?.cases : f?.count) ?? 0; }; // EMQ target counts cases
 const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
 
 for (let c = 0; c < calls; c++) {
