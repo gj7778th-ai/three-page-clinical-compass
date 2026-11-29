@@ -30,3 +30,4 @@
 - [ ] MCQ 7,000 / EMQ 5,000 cases writers (running)
 - [ ] Remaining 329 presentations (running)
 - [x] Interactive CCE/OSCE/StAMPS stations (timer, typed answer, staged prompts, checklist marking)
+- [ ] Book questions: Oxford Assess & Progress (Specialties, Surgery), EMQs in Clinical Medicine, Nasir Shah MCQs → reworded into Exam Studio bank

@@ -48,6 +48,40 @@ const OUT = resolve('drafts/ai-generated/exam'); mkdirSync(OUT, { recursive: tru
 const have = () => { const f = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt]; return (fmt === 'emq' ? f?.cases : f?.count) ?? 0; }; // EMQ target counts cases
 const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
 
+// --from-draft <book>: reword questions from drafts/book-extracts/<book>/chunks.json (owner request 29 Nov 2026).
+// Keeps only the clinical point; new names, wording, option order; keys checked against Australian guidance.
+const fromDraft = arg('--from-draft', null);
+if (fromDraft) {
+  const dir = resolve('drafts/book-extracts', fromDraft);
+  const { title, chunks } = JSON.parse(readFileSync(resolve(dir, 'chunks.json'), 'utf8'));
+  const doneFile = resolve(dir, 'done.json');
+  const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  for (const ch of chunks) {
+    if (done.has(ch.id)) continue;
+    const level = LEVEL_MIX[done.size % 5];
+    const prompt = `Below is raw text (pages ${ch.pages.join('-')}) from the book "${title}". It contains exam questions (single best answer and/or extended matching sets), sometimes with answers. For EVERY complete question, write an ORIGINAL reworded item that tests the same clinical point: new patient name, age and setting (Australian general practice or ED where sensible), new wording, options re-ordered, generic medicine names, Australian units. Never copy sentences from the book. If the book's answer conflicts with current Australian guidance (Therapeutic Guidelines, AMH, RACGP), key the guideline answer and say so in the explanation. Single-best-answer questions become MCQs (shape ${SHAPE.mcq}, plus "question_type" one of diagnosis|management|investigation|treatment); MCQ stems must be at least 90 words, expanded with relevant history, examination and results. Extended-matching sets become EMQs (shape ${SHAPE.emq}), adding cases to reach 8-10. Default level "${level}" unless the item is clearly easier or harder; add "level" field: Moderate|Difficult|Very difficult. Return JSON {"mcq":[...],"emq":[...]}.\n\nRAW TEXT:\n${ch.text.slice(0, 14000)}`;
+    let out = { mcq: [], emq: [] };
+    try {
+      const r = await generateResponse({ model: MODEL, instructions: RULES, input: [{ role: 'user', content: prompt }], text: { format: { type: 'json_object' } } });
+      const j = JSON.parse(textOf(r));
+      for (const f of ['mcq', 'emq']) {
+        out[f] = (j[f] ?? []).filter(ok[f]).map((i) => {
+          const lv = ['Moderate', 'Difficult', 'Very difficult'].includes(i.level) ? i.level : level;
+          return { ...i, difficulty: lv === 'Very difficult' ? 'very difficult' : lv === 'Difficult' ? 'difficult' : 'moderate', topic: i.topic ?? 'general practice', source: `Adapted from ${title}`, citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' };
+        });
+      }
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ chunk: ch.id, error: String(e?.code ?? e?.message) })); continue;
+    }
+    for (const f of ['mcq', 'emq']) if (out[f].length) writeFileSync(resolve(OUT, `${f}-book-${ch.id}-${Date.now()}.json`), JSON.stringify({ [f]: out[f] }), { flag: 'wx' });
+    if (out.mcq.length || out.emq.length) execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
+    done.add(ch.id); writeFileSync(doneFile, JSON.stringify([...done]));
+    console.log(JSON.stringify({ chunk: ch.id, mcq: out.mcq.length, emq: out.emq.length }));
+  }
+  process.exit(0);
+}
+
 for (let c = 0; c < calls; c++) {
   if (have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
   const level = LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
