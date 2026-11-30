@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Presentation writer resumed (Dec 1) for remaining 329 sheets, folding in chat-discussed rules (compound tricky content, full-width pictures)
+- [x] Sheet pictures fit full sheet width
 - [ ] Generate the remaining missing presentations (running in background: `bun scripts/run-presentation-batches.mjs --batch 10 --max 50`; resume with the same command if it stops)
 - [ ] Part 3 procedure sheets from the uploaded procedure archives (rewritten into the standard procedure template, PR numbers kept)
 - [ ] Exam Studio: load uploaded question sources as static data with names, wording and order changed

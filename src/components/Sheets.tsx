@@ -192,11 +192,11 @@ export function SheetExam({ p }: { p: Presentation }) {
           </Sec> : null}
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
-              <div className="flex flex-wrap gap-[1.5mm]">
+              <div className="grid gap-[1.5mm]">
                 {signPics.map((s) => (
-                  <figure key={s.src} className="w-[40mm]">
-                    <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-[18mm] w-full rounded-[1.5mm] border object-cover" />
-                    <figcaption className="text-[5.5pt] leading-[1.15]">{s.caption}</figcaption>
+                  <figure key={s.src} className="w-full">
+                    <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto w-full rounded-[1.5mm] border object-contain" />
+                    <figcaption className="text-[7pt] leading-[1.2]">{s.caption}</figcaption>
                   </figure>
                 ))}
               </div>
