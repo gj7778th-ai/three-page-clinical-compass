@@ -12,6 +12,7 @@ function GuideIndex() {
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Guides</h1>
+      <Link to="/pathways" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🧭 200 Clinical Decision Pathways — step-by-step charts by system</Link>
       {groups.map((g) => (
         <section key={g} className="sec blue mb-3"><h2 className="sec-h">{g}</h2>
           <ul className="grid gap-2 p-3 sm:grid-cols-2">{CHAT_GUIDES.filter((x) => x.group === g).map((x) => (

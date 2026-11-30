@@ -1,0 +1,38 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { PATHWAYS } from "@/lib/pathways";
+
+export const Route = createFileRoute("/pathways/")({
+  head: () => ({ meta: [{ title: "200 Clinical Decision Pathways – GP Atlas" }, { name: "description", content: "Step-by-step GP decision pathways across 12 systems." }] }),
+  component: PathwayIndex,
+});
+
+function PathwayIndex() {
+  const [written, setWritten] = useState<Set<string> | null>(null);
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    fetch("/pathways/index.json").then((r) => (r.ok ? r.json() : { written: [] })).then((j: { written: string[] }) => setWritten(new Set(j.written))).catch(() => setWritten(new Set()));
+  }, []);
+  const term = q.trim().toLowerCase();
+  const list = PATHWAYS.filter((p) => !term || `${p.title} ${p.brief} ${p.system}`.toLowerCase().includes(term));
+  const systems = [...new Set(list.map((p) => p.system))];
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-6">
+      <Link to="/guide" className="text-sm underline">← Clinical guides</Link>
+      <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Decision Pathways</h1>
+      <p className="mb-2 text-sm text-muted-foreground">{written ? `${written.size} of ${PATHWAYS.length} written` : "Loading…"}</p>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pathways" aria-label="Search pathways" className="mb-3 w-full rounded-md border bg-card px-3 py-2" />
+      {!list.length && <p>No pathway matches that search.</p>}
+      {systems.map((s) => (
+        <section key={s} className="sec blue mb-3"><h2 className="sec-h">{s}</h2>
+          <ul className="grid gap-2 p-3 sm:grid-cols-2">{list.filter((p) => p.system === s).map((p) => (
+            <li key={p.slug}>{written?.has(p.slug)
+              ? <Link to="/pathways/$slug" params={{ slug: p.slug }} className="block rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="font-medium">{p.n}. {p.title}</span><span className="block text-xs text-muted-foreground">{p.brief}</span></Link>
+              : <div aria-disabled className="block rounded-md border bg-muted p-3 opacity-50"><span className="font-medium">{p.n}. {p.title}</span><span className="block text-xs">Not yet written</span></div>}
+            </li>
+          ))}</ul>
+        </section>
+      ))}
+    </main>
+  );
+}

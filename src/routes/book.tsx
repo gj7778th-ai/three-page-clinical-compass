@@ -140,6 +140,7 @@ function Index() {
       {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
       <Link to="/guide" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📖 Clinical Guides — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
+      <Link to="/pathways" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🧭 200 Clinical Decision Pathways</Link>
 
       <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>

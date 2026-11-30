@@ -43,3 +43,6 @@
 - [ ] Add 1,000 Difficult/Very difficult compound-option MCQs (background writer)
 - [ ] Upgrade all CCE/OSCE stations: 150-250 word briefs, 6-8 tasks, per-task prompts, 15+ checklist items
 - [ ] Write Telehealth (25) and Trauma (4) chapters, which had guides only — prioritised in the running writer
+
+- Raise MCQs to 3,500 for now (owner 30 Nov), then 5,000 later; sources: uploaded books, RACGP check units, Nasir Shah (scanned, needs OCR), Imran MCQs
+- Guides and 200 pathways: writers running; /pathways page
