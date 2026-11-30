@@ -13,29 +13,29 @@ const CHECK = [
 export function ConsultDomains({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
   const t = tieredDomainRows(p.number);
-  const [onlyTriggered, setOnlyTriggered] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const g = p.gpDomains;
   const gd = ([["Health checks", g?.healthChecks], ["Care plan", g?.carePlan], ["Immunisation", g?.immunisations], ["Screening", g?.screening], ["Population health & recall", g?.populationHealth], ["Depression screening", g?.depressionScreening]] as [string, string[] | undefined][])
     .filter(([, v]) => v?.length).map(([k, v]) => [k, v!.join("; ")] as [string, string]);
+  const triggered = t.preferable.filter((r) => r.focused);
   return (
     <section className="sec teal">
       <h3 className="sec-h">20. GP Domains & Consultation Checklist</h3>
       <div className="sec-b">
-        {!nc && <div className="mb-[0.8mm] flex flex-wrap items-center gap-[0.8mm] font-semibold">
-          {CASCADE.map((c, i) => <span key={c} className="pill bg-secondary text-secondary-foreground">{i + 1}. {c}</span>)}
-        </div>}
-        <b className="text-sec-teal">Essential – every consultation (E1–E{t.essential.length})</b>
-        <DomainTable rows={t.essential} prefix="E" />
-        <div className="mt-[0.6mm] flex flex-wrap items-center gap-[1.5mm]">
-          <b>Preferable – triggered or opportunistic (P1–P{t.preferable.length})</b>
-          <button type="button" className="pill bg-secondary text-secondary-foreground" aria-pressed={onlyTriggered} onClick={() => setOnlyTriggered((v) => !v)}>
-            {onlyTriggered ? `Show all (${t.preferable.length})` : `Show only triggered ★ (${t.preferable.filter((r) => r.focused).length})`}
-          </button>
+        {!nc && <div className="mb-[0.4mm] text-[0.85em] text-muted-foreground">{CASCADE.map((c, i) => `${i + 1}. ${c}`).join(" → ")}</div>}
+        <b className="text-sec-teal">Essential (E1–E{t.essential.length})</b>
+        <ul className="grid grid-cols-2 gap-x-[2mm] gap-y-[0.2mm]">
+          {t.essential.map((r, i) => <li key={r.domain} className="min-w-0"><b>E{i + 1}. {r.domain}:</b> {r.act}</li>)}
+        </ul>
+        <div className="mt-[0.4mm] flex flex-wrap items-center gap-[0.8mm]">
+          <b>Preferable ★ triggered:</b>
+          {triggered.length ? triggered.map((r) => <span key={r.domain} className="pill bg-secondary text-secondary-foreground" title={r.act}>{r.domain}</span>) : <span className="text-muted-foreground">none</span>}
+          <button type="button" className="pill border" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>{showAll ? "Hide preferable" : `Show all preferable (${t.preferable.length})`}</button>
         </div>
-        <DomainTable rows={onlyTriggered ? t.preferable.filter((r) => r.focused) : t.preferable} prefix="P" all={t.preferable} />
-        {gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
-        <div className="text-[0.8em] text-muted-foreground">★ Triggered for this presentation; untriggered Preferable rows: consider if relevant. Rule-assisted (GP Atlas 1,800 domains) – apply clinical judgement.</div>
-        <div className="mt-[0.6mm] flex flex-wrap items-baseline gap-x-[2mm]"><b className="text-sec-purple">10-point safety check:</b>{CHECK.map((c) => <span key={c} className="whitespace-nowrap text-sec-purple">☐ {c}</span>)}</div>
+        {showAll && <DomainTable rows={t.preferable} prefix="P" />}
+        {gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
+        <div className="mt-[0.4mm] flex flex-wrap gap-x-[1.5mm] text-[0.85em] text-sec-purple"><b>Safety check:</b>{CHECK.map((c) => <span key={c}>☐ {c}</span>)}</div>
+        <div className="text-[0.75em] text-muted-foreground">Rule-assisted – apply clinical judgement.</div>
       </div>
     </section>
   );

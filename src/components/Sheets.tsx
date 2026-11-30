@@ -99,26 +99,19 @@ export function SheetOne({ p }: { p: Presentation }) {
   return (
     <>
     <FitSheet>
-      <Header p={p} page={1} sub="Objectives → first look: unwell (start ABCDE) or well → complete history" />
+      <Header p={p} page={1} sub="Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" />
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="grid min-h-0 flex-1 grid-cols-[1fr_2.6fr] gap-[1.5mm]">
         <div className="flex flex-col gap-[1.5mm] min-h-0">
-          {!nc && <Sec className="flex-1" n="Step 1" title="First Look – Well or Unwell?" color="red">
-            <div className="flex flex-wrap gap-[1mm] print:hidden" role="tablist">
-              <button role="tab" aria-selected={tab === "unwell"} onClick={() => setTab("unwell")} className={`pill font-bold bg-destructive text-destructive-foreground ${tab === "unwell" ? "ring-2 ring-destructive ring-offset-1" : "opacity-80"}`}>Patient looks unwell or unstable → Start ABCDE</button>
-              <button role="tab" aria-selected={tab === "well"} onClick={() => setTab("well")} className={`pill font-bold ${tab === "well" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Patient looks well or stable → Go to complete history</button>
-            </div>
-            <div className="mt-[0.6mm]">
-              <b className="text-sec-red">Unwell / unstable – start ABCDE:</b> call for help / 000, ABCDE, oxygen, IV access, monitor, transfer to ED.
-              <table className="grid-t mt-[0.4mm]"><tbody>
-                {p.triage?.abcde?.map((t, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{t.letter}</span>{t.label}</td><td>{t.detail}</td></tr>)}
-              </tbody></table>
-              {p.triage?.call000?.length ? <><b className="text-sec-red">Transfer / 000 if ANY of:</b><Ticks items={p.triage.call000} cross /></> : null}
-            </div>
-            <div className={tab === "well" ? "mt-[0.6mm]" : "mt-[0.6mm] hidden print:block"}>
-              <b className="text-navy">Well / stable – go to complete history:</b> complete history (right) → examination &amp; tests (page 2) → diagnosis &amp; treatment (page 3) → medicines (page 4) → prevention, safety-net &amp; close (page 5).
-              <p>Reassuring first observations do not exclude evolving serious disease – re-check if anything changes.</p>
-            </div>
+          {!nc && <Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
+            <b className="text-navy">→ Go to Step 2</b> (complete history, right). Re-check if anything changes.
+          </Sec>}
+          {!nc && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
+            <span className="text-sec-red">Call for help / 000 · O₂ · IV access · monitor · transfer to ED.</span>
+            {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
+              {p.triage.abcde.map((t, i) => <li key={i} className="truncate print:whitespace-normal" title={`${t.label}: ${t.detail}`}><span className="letter mr-1">{t.letter}</span><b>{t.label}:</b> {t.detail}</li>)}
+            </ul> : null}
+            {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
           {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>

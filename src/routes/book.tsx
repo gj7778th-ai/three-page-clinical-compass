@@ -28,7 +28,7 @@ const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculat
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
 const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)!).filter(Boolean);
-const TAIL = [...unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && c.name !== CARE), ...skills.filter((c) => c.name === CARE)];
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
   if (topicIds.has(label)) return (
@@ -110,6 +110,7 @@ function Index() {
               <span className="flex-1">{ci + 1}. {c.name}</span>
               <span className="text-sm font-normal">{c.items.length} topics</span>
             </button>
+            {isOpen && guides.some((g) => g.name === CARE) && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Health assessments &amp; care plans – open all sheets</Link>}
             {isOpen && guides.length > 0 && (
               <div className="mx-3 mt-3 flex flex-wrap gap-2">
                 {guides.map((g) => g.ref

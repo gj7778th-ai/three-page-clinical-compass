@@ -160,6 +160,7 @@ export const GUIDE_HOME: Record<string, string> = {
   "Focused Psychological Strategies": "Psychiatry & Mental Health",
   "Teleconsultation": "Telehealth Consultations",
   "Dermatology Consultation Scheme": "Skin",
+  "Health Assessments & Care Plans": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
 };
 export const guidesByChapter = (name: string) => skills.filter((c) => GUIDE_HOME[c.name] === name);
 
