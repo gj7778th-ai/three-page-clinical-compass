@@ -38,9 +38,11 @@ function Page() {
         <Link to="/book" className="font-display text-lg font-bold">← All presentations</Link>
         <span className="flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
-        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="px-2">Next ›</Link>}
-        <button onClick={() => window.print()} className="rounded bg-sec-red px-3 py-1 font-semibold">Print / Save PDF</button>
+        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}
       </nav>
+      {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
+        <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
+      )}
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
         {(() => {
           const kind = adminKind(p.number, p.presentation);

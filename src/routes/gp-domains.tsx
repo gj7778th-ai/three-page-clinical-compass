@@ -36,7 +36,7 @@ function GpDomains() {
       <div className="mb-3 flex flex-wrap gap-2 print:hidden">
         <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search presentation or number" className="flex-1 rounded-md border bg-background px-3 py-2" />
         <select value={cat} onChange={(e) => { setCat(e.target.value); setPage(0); }} className="rounded-md border bg-background px-2"><option value="">All categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
-        <button onClick={() => window.print()} className="rounded-md border px-3">Print page</button>
+        <Link to="/book" className="rounded-md border px-3 py-2">Next › Book contents</Link>
       </div>
       <div className="mb-2 flex items-center gap-2 print:hidden">
         <button disabled={pg === 0} onClick={() => setPage(pg - 1)} className="rounded border px-2 disabled:opacity-40">Previous</button>

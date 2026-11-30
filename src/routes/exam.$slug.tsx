@@ -50,10 +50,10 @@ function ExamSheet() {
       )}
       {plates.length > 0 && (
         <section className="sec orange mb-3"><h2 className="sec-h">Examination Pictures – Normal & Positive Findings</h2>
-          <div className="grid gap-3 p-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 p-2">
             {plates.map((p) => (
               <a key={p.src} href={p.src} target="_blank" rel="noreferrer" className="block rounded border bg-card p-1">
-                <img src={p.src} alt={p.caption} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded object-contain" />
+                <img src={p.src} alt={p.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
                 <span className="mt-1 block text-center text-sm font-semibold">{p.caption}</span>
               </a>
             ))}

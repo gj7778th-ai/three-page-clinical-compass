@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import pathology from "@/data/refs/pathology.html?raw";
 import radiology from "@/data/refs/radiology.html?raw";
 import fps from "@/data/refs/fps.html?raw";
+import dermScheme from "@/data/refs/dermatology-scheme.html?raw";
 import teleconsultation from "@/data/refs/teleconsultation.html?raw";
 import domains from "@/data/refs/domains.html?raw";
 import pccm from "@/data/refs/pccm.html?raw";
@@ -56,6 +57,12 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
       { src: ctRing, title: "CT brain (contrast) – ring-enhancing lesion", findings: "Ring enhancement with central necrosis and surrounding vasogenic oedema → abscess, glioblastoma or metastasis." },
       { src: usStones, title: "Ultrasound – gallstones", findings: "Echogenic foci in the gallbladder with posterior acoustic shadowing → cholelithiasis." },
     ],
+  },
+  "dermatology-scheme": {
+    title: "Systematic Approach to Skin Disease – Dermatology Consultation Scheme",
+    intro: "Step-by-step skin consultation: triage, primary lesions, SCAR-EFUL secondary changes, pattern and distribution, focused history, diagnostic pathways, emergency red flags, biopsy choice and dermoscopy chaos and clues.",
+    html: dermScheme,
+    pics: [],
   },
   fps: {
     title: "Focused Psychological Strategies – Process",

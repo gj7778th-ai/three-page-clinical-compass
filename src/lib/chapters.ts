@@ -159,6 +159,7 @@ export const GUIDE_HOME: Record<string, string> = {
   "Older Adults, Capacity & Palliative Care": "Older Persons & Disability",
   "Focused Psychological Strategies": "Psychiatry & Mental Health",
   "Teleconsultation": "Telehealth Consultations",
+  "Dermatology Consultation Scheme": "Skin",
 };
 export const guidesByChapter = (name: string) => skills.filter((c) => GUIDE_HOME[c.name] === name);
 

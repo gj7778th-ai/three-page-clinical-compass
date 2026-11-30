@@ -31,6 +31,7 @@ export const standaloneGuides = [
   { slug: "gp-domain-practice", title: "Applying GP Domains in Clinical Practice" },
   { slug: "clinical-library", title: "Using Clinical Guides in Complex & Remote Care" },
   { slug: "physical-signs", title: "Physical Signs: Recognition & Interpretation" },
+  { slug: "dermatology-scheme", title: "Dermatology Consultation Scheme" },
 ] as const;
 
 /** Add missing chapters after existing skills; existing S numbers must not change. */

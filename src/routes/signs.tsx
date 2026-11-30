@@ -24,7 +24,7 @@ function Page() {
     <main className="mx-auto max-w-6xl px-4 py-6">
       <nav className="no-print mb-4 flex gap-4">
         <Link to="/book" className="underline">← Back to book</Link>
-        <button onClick={() => window.print()} className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Print / Save PDF</button>
+        <Link to="/exam" className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next › Physical examination</Link>
       </nav>
 
       <header className="sheet-header mb-4">
@@ -39,10 +39,10 @@ function Page() {
         </div>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6">
         {SIGN_IMAGES.map((s) => (
           <figure key={s.src} className="sec teal">
-            <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-48 w-full rounded-md object-cover" />
+            <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto w-full rounded-md object-contain" />
             <figcaption className="p-3 text-sm">
               <span className="font-semibold">{s.sign}</span>
               <span className="block text-muted-foreground">{s.caption}</span>

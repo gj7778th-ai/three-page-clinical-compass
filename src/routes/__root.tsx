@@ -111,6 +111,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Content protection: no right-click menu, no print or save shortcuts.
+  useEffect(() => {
+    const noMenu = (e: MouseEvent) => e.preventDefault();
+    const noKeys = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) e.preventDefault();
+    };
+    document.addEventListener("contextmenu", noMenu);
+    document.addEventListener("keydown", noKeys);
+    return () => { document.removeEventListener("contextmenu", noMenu); document.removeEventListener("keydown", noKeys); };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
