@@ -118,9 +118,12 @@ function RootComponent() {
       const k = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) e.preventDefault();
     };
+    const noCopy = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.("input,textarea,[contenteditable]")) e.preventDefault(); };
     document.addEventListener("contextmenu", noMenu);
     document.addEventListener("keydown", noKeys);
-    return () => { document.removeEventListener("contextmenu", noMenu); document.removeEventListener("keydown", noKeys); };
+    document.addEventListener("copy", noCopy);
+    document.addEventListener("dragstart", noCopy);
+    return () => { document.removeEventListener("contextmenu", noMenu); document.removeEventListener("keydown", noKeys); document.removeEventListener("copy", noCopy); document.removeEventListener("dragstart", noCopy); };
   }, []);
 
   return (

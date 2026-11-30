@@ -1,0 +1,22 @@
+/** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
+export type ChatGuide = { slug: string; title: string; group: string };
+export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "prescribing-safety", title: "Prescribing Safety & Organ Toxicity", group: "Prescribing" },
+  { slug: "vaccine-safety", title: "Vaccine Contraindications & Live/Inactivated Spacing", group: "Prescribing" },
+  { slug: "biologics-antivirals", title: "Biologics, Antivirals, Immunomodulators & Allergen Immunotherapy", group: "Prescribing" },
+  { slug: "weight-smoking", title: "Weight-Loss Medicines & Smoking/Vaping Cessation", group: "Prescribing" },
+  { slug: "hormone-therapy", title: "Menopausal Hormone Therapy & Testosterone Replacement", group: "Prescribing" },
+  { slug: "contraception", title: "Choice of Contraception", group: "Prescribing" },
+  { slug: "diabetes-hypertension", title: "Type 1 & 2 Diabetes and Hypertension Algorithms", group: "Prescribing" },
+  { slug: "psychotropics", title: "Psychotropic Prescribing", group: "Mental health" },
+  { slug: "benzo-adhd", title: "Benzodiazepine Deprescribing & Adult ADHD Medicines", group: "Mental health" },
+  { slug: "addiction", title: "Opioid, Alcohol, Stimulant & Inhalant Use Disorders", group: "Mental health" },
+  { slug: "psychiatric-assessment", title: "Psychiatric Assessment Algorithm", group: "Mental health" },
+  { slug: "cbt-fps", title: "CBT & Focused Psychological Strategies – Step by Step", group: "Mental health" },
+  { slug: "fps-stations", title: "FPS Practice Stations (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
+  { slug: "cvs-examination", title: "Cardiovascular Examination – Step by Step", group: "Pathways & examination" },
+  { slug: "clinical-pathways", title: "Clinical Decision Pathways", group: "Pathways & examination" },
+  { slug: "pathway-catalogue", title: "200 Clinical Pathways – Catalogue", group: "Pathways & examination" },
+  { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Pathways & examination" },
+];
+export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

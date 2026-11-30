@@ -31,6 +31,8 @@ import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
 import { Route as ExamSlugRouteImport } from './routes/exam.$slug'
+import { Route as GuideIndexRouteImport } from './routes/guide.index'
+import { Route as GuideSlugRouteImport } from './routes/guide.$slug'
 import { Route as PNumRouteImport } from './routes/p.$num'
 import { Route as PosterSystemRouteImport } from './routes/poster.$system'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
@@ -146,6 +148,16 @@ const ExamSlugRoute = ExamSlugRouteImport.update({
   path: '/exam/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideIndexRoute = GuideIndexRouteImport.update({
+  id: '/guide/',
+  path: '/guide/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideSlugRoute = GuideSlugRouteImport.update({
+  id: '/guide/$slug',
+  path: '/guide/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PNumRoute = PNumRouteImport.update({
   id: '/p/$num',
   path: '/p/$num',
@@ -188,12 +200,14 @@ export interface FileRoutesByFullPath {
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
+  '/guide/': typeof GuideIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -216,12 +230,14 @@ export interface FileRoutesByTo {
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
   '/exam': typeof ExamIndexRoute
+  '/guide': typeof GuideIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -245,12 +261,14 @@ export interface FileRoutesById {
   '/exam-studio_/mock': typeof ExamStudioMockRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/poster/$system': typeof PosterSystemRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
+  '/guide/': typeof GuideIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -275,12 +293,14 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
+    | '/guide/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
     | '/exam/'
+    | '/guide/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -303,12 +323,14 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
+    | '/guide/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan'
     | '/exam'
+    | '/guide'
   id:
     | '__root__'
     | '/'
@@ -331,12 +353,14 @@ export interface FileRouteTypes {
     | '/exam-studio_/mock'
     | '/exam-studio_/progress'
     | '/exam/$slug'
+    | '/guide/$slug'
     | '/p/$num'
     | '/poster/$system'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
     | '/exam/'
+    | '/guide/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -360,12 +384,14 @@ export interface RootRouteChildren {
   ExamStudioMockRoute: typeof ExamStudioMockRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
   ExamSlugRoute: typeof ExamSlugRoute
+  GuideSlugRoute: typeof GuideSlugRoute
   PNumRoute: typeof PNumRoute
   PosterSystemRoute: typeof PosterSystemRoute
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
   ExamIndexRoute: typeof ExamIndexRoute
+  GuideIndexRoute: typeof GuideIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -524,6 +550,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guide/': {
+      id: '/guide/'
+      path: '/guide'
+      fullPath: '/guide/'
+      preLoaderRoute: typeof GuideIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide/$slug': {
+      id: '/guide/$slug'
+      path: '/guide/$slug'
+      fullPath: '/guide/$slug'
+      preLoaderRoute: typeof GuideSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/p/$num': {
       id: '/p/$num'
       path: '/p/$num'
@@ -576,12 +616,14 @@ const rootRouteChildren: RootRouteChildren = {
   ExamStudioMockRoute: ExamStudioMockRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
   ExamSlugRoute: ExamSlugRoute,
+  GuideSlugRoute: GuideSlugRoute,
   PNumRoute: PNumRoute,
   PosterSystemRoute: PosterSystemRoute,
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,
   ExamIndexRoute: ExamIndexRoute,
+  GuideIndexRoute: GuideIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

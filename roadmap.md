@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Block print, save, copy and right-click on all sheets
+- [x] Recovered chat guides (17 at /guide) + 47 MCQs loaded (Dec 1)
+- [ ] Recovered chat content not yet placed: FPS stations as playable Exam Studio stations, uncertainty presentation sheet, foreword page, CVS home preview, subscription $200/$500
 - [ ] Presentation writer resumed (Dec 1) for remaining 329 sheets, folding in chat-discussed rules (compound tricky content, full-width pictures)
 - [x] Sheet pictures fit full sheet width
 - [ ] Generate the remaining missing presentations (running in background: `bun scripts/run-presentation-batches.mjs --batch 10 --max 50`; resume with the same command if it stops)
