@@ -54,12 +54,12 @@ async function writeOne(item, example, root, extra = '') {
   return doc;
 }
 
-export async function runBatch({ root = process.cwd(), batch = 10, load = false } = {}) {
+export async function runBatch({ root = process.cwd(), batch = 10, load = false, only = 0 } = {}) {
   mkdirSync(resolve(root, OUT), { recursive: true });
   const held = existsSync(HELD) ? JSON.parse(readFileSync(HELD, 'utf8')) : {};
   const review = existsSync(REVIEW) ? JSON.parse(readFileSync(REVIEW, 'utf8')) : {};
   const example = readFileSync(resolve(root, 'src/data/pres/0001.json'), 'utf8');
-  const todo = buildWorklist(root).filter((i) => !held[i.n] && !existsSync(resolve(root, OUT, `${i.n}.json`))).slice(0, batch);
+  const todo = buildWorklist(root).filter((i) => (!only || i.n === only) && !held[i.n] && !existsSync(resolve(root, OUT, `${i.n}.json`))).slice(0, batch);
   const done = [];
   for (const item of todo) {
     let doc, problems = [];
@@ -95,5 +95,5 @@ export async function runBatch({ root = process.cwd(), batch = 10, load = false 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const a = process.argv; const bi = a.indexOf('--batch');
-  console.log(JSON.stringify(await runBatch({ batch: bi > 0 ? Number(a[bi + 1]) : 10, load: a.includes('--load') })));
+  console.log(JSON.stringify(await runBatch({ batch: bi > 0 ? Number(a[bi + 1]) : 10, load: a.includes('--load'), only: a.includes('--only') ? Number(a[a.indexOf('--only') + 1]) : 0 })));
 }

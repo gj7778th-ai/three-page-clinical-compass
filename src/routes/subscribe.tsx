@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 
 export const Route = createFileRoute("/subscribe")({
   head: () => ({
@@ -15,25 +14,44 @@ export const Route = createFileRoute("/subscribe")({
   component: Subscribe,
 });
 
+const CORE = [
+  "Every patient presentation sheet (P#) in the same multi-page layout: Step 1A/1B, history, examination, investigations, management, GP domains and safety-netting",
+  "Conditions by body system (C#) with all medicines by generic name, doses, and child, pregnancy and IV notes",
+  "Physical examination sheets and the physical signs picture atlas",
+  "Health assessments and care plan sheets (GPCCMP items)",
+  "Clinical guides: prescribing safety, vaccines, contraception, hormone therapy, mental health, CBT/FPS and addiction",
+  "Exam Studio: MCQ, EMQ, KFP, StAMPS, CCE, OSCE, FPS stations, timed mock exams and progress tracking",
+];
+const PLANS = [
+  { name: "Introductory", price: 200, when: "Available now, while the atlas is being completed", tag: "Early access", extra: ["Price locked for as long as you stay subscribed", "Every new sheet and question added during development, at no extra cost", "Your corrections and suggestions shape the finished atlas"] },
+  { name: "Standard", price: 500, when: "Applies once the project is complete", tag: "After completion", extra: ["The complete atlas: all presentations, conditions and procedures", "Ongoing updates as guidelines change", "Full Exam Studio question banks"] },
+];
+
 function Subscribe() {
-  const [done, setDone] = useState(false);
   return (
-    <div className="mx-auto max-w-xl p-6">
+    <main className="mx-auto max-w-5xl px-4 py-10">
       <Link to="/" className="text-sm underline">← GP Atlas</Link>
-      <h1 className="mt-4 font-display text-4xl font-bold text-navy">Subscribe</h1>
-      <ul className="ticks mt-4 text-base">
-        <li><span>Every patient presentation sheet, printable on A4</span></li>
-        <li><span>Specialities & conditions by body system</span></li>
-        <li><span>Skills, procedures, GP aids and reference guides</span></li>
-      </ul>
-      <div className="mt-6 rounded-lg border bg-card p-5">
-        <div className="font-semibold">Subscriptions are coming soon.</div>
-        {done ? <p className="mt-2 text-primary">Thank you – subscriptions are not open yet. Please check back soon.</p> :
-        <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
-          <input type="email" required placeholder="Your email" className="flex-1 rounded-md border px-3 py-2" />
-          <button className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground">Subscribe</button>
-        </form>}
+      <h1 className="mt-4 font-display text-4xl font-bold text-navy">Subscribe to GP Atlas</h1>
+      <p className="mt-3 max-w-3xl text-lg">GP Atlas is a desktop reference built for Australian general practice. Every presentation follows the way a real consultation unfolds — is the patient well or unwell, what to ask, what to examine, what to order, how to manage, and how to safety-net — with every medicine listed by generic name and grounded in RACGP, Therapeutic Guidelines and Australian guidance. Alongside the clinical sheets, Exam Studio prepares you for the RACGP and ACRRM fellowship exams with realistic, tricky questions and timed stations. Join now at the introductory price and grow with the atlas as it is completed.</p>
+
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        {PLANS.map((p, i) => (
+          <section key={p.name} className={`rounded-xl border-2 bg-card p-6 ${i === 0 ? "border-primary" : ""}`}>
+            <span className={`rounded px-2 py-0.5 text-xs font-semibold ${i === 0 ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{p.tag}</span>
+            <h2 className="mt-3 text-2xl font-bold">{p.name}</h2>
+            <p className="mt-1"><span className="text-4xl font-bold">${p.price}</span> <span className="text-muted-foreground">AUD / year</span></p>
+            <p className="mt-1 text-sm text-muted-foreground">{p.when}</p>
+            <ul className="ticks mt-4 text-sm">{p.extra.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
+            <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">{i === 0 ? "Checkout opening soon" : "Available after completion"}</button>
+          </section>
+        ))}
       </div>
-    </div>
+
+      <section className="mt-8 rounded-xl border bg-card p-6">
+        <h2 className="text-xl font-bold">Included in both plans</h2>
+        <ul className="ticks mt-3 grid gap-1 text-sm sm:grid-cols-2">{CORE.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
+      </section>
+      <p className="mt-6 text-xs text-muted-foreground">Prices in Australian dollars. GP Atlas is an educational reference and does not replace clinical judgement. See the <Link to="/foreword" className="underline">foreword</Link> for clinical and copyright notices.</p>
+    </main>
   );
 }

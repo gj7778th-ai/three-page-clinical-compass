@@ -16,6 +16,7 @@ import { Route as CceStationsRouteImport } from './routes/cce-stations'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
 import { Route as ExamStudioRouteImport } from './routes/exam-studio'
+import { Route as ForewordRouteImport } from './routes/foreword'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PanelsRouteImport } from './routes/panels'
@@ -27,6 +28,7 @@ import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
+import { Route as ExamStudioFpsRouteImport } from './routes/exam-studio_.fps'
 import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
@@ -71,6 +73,11 @@ const ExamBankRoute = ExamBankRouteImport.update({
 const ExamStudioRoute = ExamStudioRouteImport.update({
   id: '/exam-studio',
   path: '/exam-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForewordRoute = ForewordRouteImport.update({
+  id: '/foreword',
+  path: '/foreword',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GpDomainsRoute = GpDomainsRouteImport.update({
@@ -126,6 +133,11 @@ const CarePlanIndexRoute = CarePlanIndexRouteImport.update({
 const CarePlanSlugRoute = CarePlanSlugRouteImport.update({
   id: '/care-plan/$slug',
   path: '/care-plan/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamStudioFpsRoute = ExamStudioFpsRouteImport.update({
+  id: '/exam-studio_/fps',
+  path: '/exam-studio/fps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamStudioMockRoute = ExamStudioMockRouteImport.update({
@@ -187,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
+  '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -197,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
+  '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
@@ -217,6 +231,7 @@ export interface FileRoutesByTo {
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
+  '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -227,6 +242,7 @@ export interface FileRoutesByTo {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
+  '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
@@ -248,6 +264,7 @@ export interface FileRoutesById {
   '/contents': typeof ContentsRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
+  '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/panels': typeof PanelsRoute
@@ -258,6 +275,7 @@ export interface FileRoutesById {
   '/symptoms': typeof SymptomsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
+  '/exam-studio_/fps': typeof ExamStudioFpsRoute
   '/exam-studio_/mock': typeof ExamStudioMockRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
@@ -280,6 +298,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/exam-bank'
     | '/exam-studio'
+    | '/foreword'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -290,6 +309,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/care-plan/$slug'
+    | '/exam-studio/fps'
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
@@ -310,6 +330,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/exam-bank'
     | '/exam-studio'
+    | '/foreword'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -320,6 +341,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/care-plan/$slug'
+    | '/exam-studio/fps'
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
@@ -340,6 +362,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/exam-bank'
     | '/exam-studio'
+    | '/foreword'
     | '/gp-domains'
     | '/library'
     | '/panels'
@@ -350,6 +373,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/c/$num'
     | '/care-plan/$slug'
+    | '/exam-studio_/fps'
     | '/exam-studio_/mock'
     | '/exam-studio_/progress'
     | '/exam/$slug'
@@ -371,6 +395,7 @@ export interface RootRouteChildren {
   ContentsRoute: typeof ContentsRoute
   ExamBankRoute: typeof ExamBankRoute
   ExamStudioRoute: typeof ExamStudioRoute
+  ForewordRoute: typeof ForewordRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   PanelsRoute: typeof PanelsRoute
@@ -381,6 +406,7 @@ export interface RootRouteChildren {
   SymptomsRoute: typeof SymptomsRoute
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
+  ExamStudioFpsRoute: typeof ExamStudioFpsRoute
   ExamStudioMockRoute: typeof ExamStudioMockRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
   ExamSlugRoute: typeof ExamSlugRoute
@@ -443,6 +469,13 @@ declare module '@tanstack/react-router' {
       path: '/exam-studio'
       fullPath: '/exam-studio'
       preLoaderRoute: typeof ExamStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foreword': {
+      id: '/foreword'
+      path: '/foreword'
+      fullPath: '/foreword'
+      preLoaderRoute: typeof ForewordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gp-domains': {
@@ -520,6 +553,13 @@ declare module '@tanstack/react-router' {
       path: '/care-plan/$slug'
       fullPath: '/care-plan/$slug'
       preLoaderRoute: typeof CarePlanSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-studio_/fps': {
+      id: '/exam-studio_/fps'
+      path: '/exam-studio/fps'
+      fullPath: '/exam-studio/fps'
+      preLoaderRoute: typeof ExamStudioFpsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam-studio_/mock': {
@@ -603,6 +643,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContentsRoute: ContentsRoute,
   ExamBankRoute: ExamBankRoute,
   ExamStudioRoute: ExamStudioRoute,
+  ForewordRoute: ForewordRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   PanelsRoute: PanelsRoute,
@@ -613,6 +654,7 @@ const rootRouteChildren: RootRouteChildren = {
   SymptomsRoute: SymptomsRoute,
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,
+  ExamStudioFpsRoute: ExamStudioFpsRoute,
   ExamStudioMockRoute: ExamStudioMockRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
   ExamSlugRoute: ExamSlugRoute,

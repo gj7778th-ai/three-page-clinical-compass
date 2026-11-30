@@ -46,7 +46,7 @@ function Studio() {
       <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
       <h1 className="sheet-title text-3xl">Exam Studio</h1>
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
+      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link><Link to="/exam-studio/fps" className="rounded-md border bg-card px-4 py-2 hover:border-primary">🧠 FPS practice stations</Link></div>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && (<>

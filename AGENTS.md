@@ -38,3 +38,5 @@
 - scripts/run-exam-batches.sh runs one writer per format in parallel; import-exam-studio.py holds /tmp/exam-studio-import.lock; EMQ target counts cases — why: owner targets met faster without corrupting the bank.
 - Exam item writing follows scripts/exam-style-guide.md (NBME, key-features, RACGP CCE/AKT-KFP, ACRRM StAMPS, check-unit evolving cases), injected into the writer prompt — why: owner wants items built the way real exam items are manufactured.
 - Exam Studio hides item titles (except EMQ themes) until the answer is checked; writers keep titles neutral, options matched to the case's site/nature, KFP cases medium length (90-180 words) — why: titles must not give away the diagnosis.
+- FPS stations: scripts/build-fps-stations.py splits public/chat-guides/fps-stations.html into public/exam-studio/fps-stations.json, played at /exam-studio/fps with StationWorkstation — why: deterministic, static, reuses station marking.
+- generate-presentations.mjs --only <n> writes a single catalogue item — why: targeted owner-requested sheets without waiting for the worklist.

@@ -36,3 +36,7 @@
 - [ ] Remaining 329 presentations (running)
 - [x] Interactive CCE/OSCE/StAMPS stations (timer, typed answer, staged prompts, checklist marking)
 - [ ] Book questions: Oxford Assess & Progress (Specialties, Surgery), EMQs in Clinical Medicine, Nasir Shah MCQs → reworded into Exam Studio bank
+- [x] Turn five FPS practice guides into playable step-by-step Exam Studio stations
+- [x] Clinical-uncertainty presentation (new P number at end) in standard sheet format
+- [x] Foreword page (/foreword) linked from home and Book
+- [x] Subscribe page: $200/yr introductory, $500/yr after completion, feature details, blurb (checkout not yet connected)

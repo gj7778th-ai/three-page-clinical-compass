@@ -38,13 +38,13 @@ function Placeholder({ label, t }: { label: string; t: string }) {
   );
   const g = label.startsWith("P") && !label.startsWith("PR") ? guideFor(t) : undefined;
   if (g) return (
-    <Link to="/ref/$slug" params={{ slug: g }} className="flex gap-3 rounded-md border border-dashed bg-card p-3 hover:border-primary hover:bg-secondary">
-      <span className="letter">{label}</span><span>{t} <span className="text-xs text-muted-foreground">– read the guide (full sheet coming)</span></span>
+    <Link to="/ref/$slug" params={{ slug: g }} className="flex gap-3 rounded-md border border-dashed bg-card p-3 opacity-80 hover:border-primary hover:bg-secondary hover:opacity-100">
+      <span className="letter">{label}</span><span>{t} <span className="ml-1 rounded bg-secondary px-1.5 py-0.5 text-xs text-muted-foreground">Guide only</span></span>
     </Link>
   );
   return (
-    <div className="flex gap-3 rounded-md border border-dashed p-3 text-muted-foreground">
-      <span className="letter opacity-50">{label}</span><span>{t}</span>
+    <div aria-disabled="true" title="Not yet written" className="flex cursor-not-allowed select-none gap-3 rounded-md border border-dashed bg-muted p-3 text-muted-foreground opacity-50">
+      <span className="letter grayscale">{label}</span><span>{t} <span className="ml-1 rounded border px-1.5 py-0.5 text-xs">Not yet written</span></span>
     </div>
   );
 }
@@ -95,6 +95,7 @@ function Index() {
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
       </div>
 
+      <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 Foreword, clinical disclaimer &amp; copyright</Link>
       <h2 id="presentations" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
@@ -104,11 +105,12 @@ function Index() {
         if (qp && !items.length) return null;
         if (!c.items.length && !guides.length) return null;
         const k = "p:" + c.name, isOpen = !!qp || open === k;
+        const done = c.items.filter((p) => built.has(p.n)).length;
         return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${done === 0 && !guides.length ? "opacity-60 grayscale" : ""}`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">{c.items.length} topics</span>
+              <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>
             </button>
             {isOpen && guides.some((g) => g.name === CARE) && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Health assessments &amp; care plans – open all sheets</Link>}
             {isOpen && guides.length > 0 && (
@@ -141,7 +143,7 @@ function Index() {
 
       <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
-      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link></div>
+      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link><Link to="/exam-studio/fps" className="rounded-md border bg-card px-4 py-2 hover:border-primary">🧠 FPS practice stations</Link></div>
 
       <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
       {conditionSystems.map((sys, si) => {
@@ -149,11 +151,12 @@ function Index() {
         if (qc && !subs.length) return null;
         const all = sys.subs.flatMap((s) => s.items);
         const k = "c:" + sys.name, isOpen = qc.length > 2 || open === k;
+        const done = all.filter((c) => builtConditions.has(c.n)).length;
         return (
-          <section key={k} className={`sec ${COLORS[si % 6]} mb-3`}>
+          <section key={k} className={`sec ${COLORS[si % 6]} mb-3 ${done === 0 ? "opacity-60 grayscale" : ""}`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{si + 1}. {sys.name}</span>
-              <span className="text-sm font-normal">C{all[0]?.n}–C{all.at(-1)?.n} · {all.length}</span>
+              <span className="text-sm font-normal">C{all[0]?.n}–C{all.at(-1)?.n} · {done === 0 ? <span className="mx-1 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {all.length} written</span>
             </button>
             {isOpen && (
               <div className="p-3">
@@ -168,7 +171,7 @@ function Index() {
                               <span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span>
                             </Link>
                           ) : (
-                            <span className="flex gap-2 text-muted-foreground"><span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span></span>
+                            <span aria-disabled="true" title="Not yet written" className="flex cursor-not-allowed gap-2 text-muted-foreground opacity-50"><span className="w-14 shrink-0 font-mono">C{c.n}</span><span>{c.t}</span></span>
                           )}
                         </li>
                       ))}
@@ -184,10 +187,10 @@ function Index() {
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3`}>
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal">PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
+              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
             </button>
             {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
