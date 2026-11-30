@@ -66,7 +66,7 @@ def bank_items():
     return out
 
 def main(dirs):
-    pools = {f: {} for f in FMT}
+    pools = {f: {} for f in FMT}; repl = {f: [] for f in FMT}
     files = sorted(set(sum([glob.glob(os.path.join(d, "**", "*.json"), recursive=True) for d in dirs + ["drafts/ai-generated/exam"]], [])))
     for f in files:
         try: d = json.load(open(f))
@@ -76,6 +76,7 @@ def main(dirs):
             for it in d.get(fmt, []) if isinstance(d.get(fmt), list) else []:
                 if not isinstance(it, dict) or not valid(fmt, it): continue
                 if fmt == "mcq" and "ai-generated" in f and not plausible_mcq(it): continue
+                if it.get("replaces_scenario"): repl[fmt].append(it); continue
                 k = key(fmt, it)
                 if k and k not in pools[fmt]: pools[fmt][k] = it
     for fmt, its in bank_items().items():
@@ -83,6 +84,17 @@ def main(dirs):
             if not valid(fmt, it): continue
             k = key(fmt, it)
             if k and k not in pools[fmt]: pools[fmt][k] = it
+    # Upgraded stations replace their original in place (same topic); original key taken from replaces_scenario.
+    for fmt in FMT:
+        for it in repl[fmt]:
+            ok_ = norm(it["replaces_scenario"])
+            if ok_ not in pools[fmt]:
+                t = it.get("replaces_title") or it["replaces_scenario"]
+                ok_ = next((k for k, v in pools[fmt].items() if not v.get("upgraded") and v.get("title") == t), ok_)
+            if ok_ in pools[fmt]: pools[fmt][ok_] = it
+            else:
+                k = key(fmt, it)
+                if k and k not in pools[fmt]: pools[fmt][k] = it
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
@@ -93,10 +105,11 @@ def main(dirs):
         # honour source hints first, then fill remaining quotas in order
         for it in items:
             h = hint(it)
+            if h is not None and it.get("hard"): it["level"] = LEVELS[h]; used[h] += 1; continue  # owner-requested hard batch keeps its level
             if h is not None and used[h] < quota[h]: it["level"] = LEVELS[h]; used[h] += 1
         for it in items:
             if "level" in it: continue
-            lv = next(i for i in range(3) if used[i] < quota[i]); it["level"] = LEVELS[lv]; used[lv] += 1
+            lv = next((i for i in range(3) if used[i] < quota[i]), 0); it["level"] = LEVELS[lv]; used[lv] += 1
         for i, it in enumerate(items):
             it["sid"] = f"{fmt.upper()}-{i+1:05d}"
             it["review"] = "AI-drafted, unreviewed"

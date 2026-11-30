@@ -40,3 +40,6 @@
 - [x] Clinical-uncertainty presentation (new P number at end) in standard sheet format
 - [x] Foreword page (/foreword) linked from home and Book
 - [x] Subscribe page: $200/yr introductory, $500/yr after completion, feature details, blurb (checkout not yet connected)
+- [ ] Add 1,000 Difficult/Very difficult compound-option MCQs (background writer)
+- [ ] Upgrade all CCE/OSCE stations: 150-250 word briefs, 6-8 tasks, per-task prompts, 15+ checklist items
+- [ ] Write Telehealth (25) and Trauma (4) chapters, which had guides only — prioritised in the running writer

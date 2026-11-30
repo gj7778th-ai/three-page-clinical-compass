@@ -40,3 +40,6 @@
 - Exam Studio hides item titles (except EMQ themes) until the answer is checked; writers keep titles neutral, options matched to the case's site/nature, KFP cases medium length (90-180 words) — why: titles must not give away the diagnosis.
 - FPS stations: scripts/build-fps-stations.py splits public/chat-guides/fps-stations.html into public/exam-studio/fps-stations.json, played at /exam-studio/fps with StationWorkstation — why: deterministic, static, reuses station marking.
 - generate-presentations.mjs --only <n> writes a single catalogue item — why: targeted owner-requested sheets without waiting for the worklist.
+- generate-exam-items.mjs --hard writes Difficult/Very difficult compound-option MCQs (stricter hardOk gate, flagged hard:true); the importer keeps their level outside the 40/40/20 quota — why: owner asked for a block of hard items; mock papers still draw 40/40/20.
+- generate-exam-items.mjs --upgrade rewrites existing CCE/OSCE stations (150+ word brief, 6+ tasks, 15+ checklist items); upgraded items carry replaces_scenario and the importer swaps them in place of the original — why: richer stations without duplicating topics.
+- Presentation worklist puts numbers in drafts/ai-generated/priority.json first — why: owner-chosen chapters get written next.

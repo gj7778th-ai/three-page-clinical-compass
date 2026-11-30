@@ -17,7 +17,10 @@ export function buildWorklist(root = process.cwd()) {
   const items = catalogue
     .filter((c) => Number.isSafeInteger(numbers[String(c.n)]) && !have.has(c.n))
     .map((c) => ({ n: c.n, p: numbers[String(c.n)], title: c.t, chapter: c.s ?? '', recovered: recovered.has(c.n) }));
-  items.sort((a, b) => Number(b.recovered) - Number(a.recovered) || a.chapter.localeCompare(b.chapter) || a.n - b.n);
+  // drafts/ai-generated/priority.json: catalogue numbers to write first (owner: "guide only" chapters, 30 Nov 2026).
+  const pf = resolve(root, 'drafts/ai-generated/priority.json');
+  const pri = new Set(existsSync(pf) ? JSON.parse(readFileSync(pf, 'utf8')) : []);
+  items.sort((a, b) => Number(pri.has(b.n)) - Number(pri.has(a.n)) || Number(b.recovered) - Number(a.recovered) || a.chapter.localeCompare(b.chapter) || a.n - b.n);
   return items;
 }
 

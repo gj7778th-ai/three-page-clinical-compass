@@ -27,6 +27,9 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
   const prompts = strList(it["actor_prompts"] ?? it["patient_prompts"]);
   const opening = text(it["simulated_patient_opening"]);
   const rural = text(it["rural_remote_considerations"] ?? it["rural_context"]);
+  const findings = text(it["examination_findings"]);
+  const model = text(it["model_answer"] ?? it["model_answer_brief"]);
+  const [showFindings, setShowFindings] = useState(false);
 
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
   useEffect(() => { if (started && left === 0 && stage < 2) finish(); }, [left, started]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -75,6 +78,9 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
           {shownPrompts < prompts.length && stage < 2 && (
             <button onClick={() => setShownPrompts(shownPrompts + 1)} className="mt-2 rounded border px-2 py-1">{stamps ? "Next stage →" : "Ask / continue → next response"}</button>)}
         </div>)}
+      {started && findings && (showFindings
+        ? <div className="rounded-md border bg-card p-3"><b>Examination findings</b><p className="mt-1 whitespace-pre-line">{findings}</p></div>
+        : <button onClick={() => setShowFindings(true)} className="rounded border px-2 py-1">🩺 Request examination findings</button>)}
       {started && stage < 2 && (<>
         <label className="block"><b>Your answer</b> <span className="text-muted-foreground">(type what you would say and do: history, examination, investigations, management, safety-netting)</span>
           <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={10} aria-label="Your answer" className="mt-1 w-full rounded-md border bg-card p-2" /></label>
@@ -91,6 +97,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
             {Object.entries(result.byDomain).map(([d, v]) => <tr key={d}><td>{d}</td><td>{v.got} / {v.of}</td></tr>)}</tbody></table>
           <ul className="space-y-1">{checklist.map((c, i) => { const ok = result.met.includes(c); return (
             <li key={i} className={ok ? "text-green-700" : c.vital ? "text-destructive" : ""}>{ok ? "✓" : "✗"} <b>{c.domain}:</b> {c.text}</li>); })}</ul>
+          {model && <details open className="rounded-md border p-2"><summary className="cursor-pointer font-semibold">Model answer</summary><p className="mt-1 whitespace-pre-line">{model}</p></details>}
           <p className="text-xs text-muted-foreground">Marked automatically by matching key terms in your answer; check the model answer below for anything worded differently.</p>
         </div>)}
     </div>

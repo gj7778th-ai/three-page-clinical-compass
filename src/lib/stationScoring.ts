@@ -52,7 +52,7 @@ export function buildChecklist(it: Record<string, unknown>): CheckItem[] {
   for (const row of list(it["examiner_checklist"] ?? it["marking_rubric"])) {
     if (row && typeof row === "object") {
       const r = row as Record<string, unknown>;
-      out.push({ domain: String(r["domain"] ?? "Checklist"), text: String(r["expected_evidence"] ?? r["item"] ?? r["criterion"] ?? ""), marks: Number(r["marks"]) || 1, vital: false });
+      out.push({ domain: String(r["domain"] ?? "Checklist"), text: String(r["expected_evidence"] ?? r["item"] ?? r["criterion"] ?? ""), marks: Number(r["marks"]) || 1, vital: r["vital"] === true });
     } else if (String(row).trim()) out.push({ domain: "Checklist", text: String(row), marks: 1, vital: false });
   }
   if (!out.length) {

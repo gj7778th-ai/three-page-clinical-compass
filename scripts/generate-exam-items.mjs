@@ -43,6 +43,7 @@ const ok = {
   osce: (i) => i.title && words(i.scenario) >= 80 && i.candidate_task,
 };
 const arg = (k, d) => { const a = process.argv.indexOf(k); return a > 0 ? process.argv[a + 1] : d; };
+const HARD = process.argv.includes('--hard');
 const fmt = arg('--format', 'mcq'), calls = Number(arg('--calls', 5)), per = Number(arg('--per', fmt === 'emq' ? 2 : 8));
 const OUT = resolve('drafts/ai-generated/exam'); mkdirSync(OUT, { recursive: true });
 const have = () => { const f = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt]; return (fmt === 'emq' ? f?.cases : f?.count) ?? 0; }; // EMQ target counts cases
@@ -82,17 +83,55 @@ if (fromDraft) {
   process.exit(0);
 }
 
+// --hard: Difficult/Very difficult only (60/40), compound options, stricter gate (owner request 30 Nov 2026).
+const COMPOUND = ' Options are compound: each pairs two concrete actions (e.g. a medicine with dose plus an investigation, a procedure plus advice, a referral plus a test), all 5 the same structure and similar length; distractors mix one correct half with one wrong or mistimed half, so only full understanding finds the key. Stem at least 110 words with history, examination with vital signs and results; the key turns on a subtle detail. option_by_option_v4 explains all 5 options.';
+const hardOk = (i) => ok.mcq(i) && words(i.scenario) >= 100 && i.options.length === 5 && Array.isArray(i.option_by_option_v4) && i.option_by_option_v4.length === 5 && String(i.explanation ?? '').length > 150;
+
+// --upgrade: rewrite existing CCE/OSCE stations into long, complex, multi-task stations (owner request 30 Nov 2026).
+const UPGRADE = process.argv.includes('--upgrade');
+const origOf = (b) => b.scenario ?? b.stem ?? b.brief ?? b.candidate_task ?? b.title; // same field order as key() in import-exam-studio.py
+const UP_SHAPE = '{"title" (neutral, never names the diagnosis),"scenario" (candidate brief 150-250 words: age, sex, setting, past history, medicines, social context, vital signs, available results; includes competing diagnoses, one hidden red flag and a complicating factor such as multimorbidity, interacting medicine, resistant patient or third party),"candidate_tasks":[6-8 strings covering history, focused examination, interpreting results, explaining diagnosis, shared management with medicines and doses, ethics or legal where relevant, safety-netting and follow-up],"simulated_patient_opening","actor_prompts":[one per task, each revealing new information such as a result or new symptom only when asked],"examination_findings" (string given on request),"examiner_checklist":[15-25 x {"domain" (RACGP domain),"marks":1-3,"expected_evidence","vital":bool}],"model_answer" (paragraph per task),"critical_errors":[3-6],"time_minutes":"15"}';
+const upOk = (i) => i.title && words(i.scenario) >= 150 && Array.isArray(i.candidate_tasks) && i.candidate_tasks.length >= 6 && Array.isArray(i.actor_prompts) && i.actor_prompts.length >= 5 && Array.isArray(i.examiner_checklist) && i.examiner_checklist.length >= 15 && words(i.model_answer) >= 150 && Array.isArray(i.critical_errors) && i.critical_errors.length >= 3;
+if (UPGRADE) {
+  const doneFile = resolve(OUT, `upgraded-${fmt}.json`);
+  const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const all = []; for (let n = 1; n <= idx.chunks; n++) all.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(n).padStart(3, '0')}.json`, 'utf8')).items);
+  const todo = all.filter((i) => !i.upgraded && !done.has(String(origOf(i))) && !done.has(String(i.title)));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, per);
+    const out = [];
+    try {
+      const r = await generateResponse({ model: MODEL, instructions: RULES,
+        input: [{ role: 'user', content: `Rewrite each of these ${fmt.toUpperCase()} stations into a harder, richer fellowship station on the SAME clinical problem. Return JSON {"items":[...]} in the same order, each shape ${UP_SHAPE}. Original stations:\n${JSON.stringify(batch.map((b) => ({ title: b.title, scenario: origOf(b), tasks: b.candidate_tasks ?? b.candidate_task, rubric: b.examiner_rubric ?? b.examiner_checklist })))}` }],
+        text: { format: { type: 'json_object' } } });
+      const got = JSON.parse(textOf(r)).items ?? [];
+      batch.forEach((b, n) => { const i = got[n]; if (i && upOk(i)) out.push({ ...i, candidate_task: fmt === 'osce' ? i.candidate_tasks.join(' ') : undefined, replaces_scenario: origOf(b), replaces_title: b.title, upgraded: true, topic: b.topic, difficulty: 'difficult', source: 'AI-upgraded (development)', review: 'AI-drafted, unreviewed' }); });
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
+    }
+    for (const o of out) done.add(String(o.replaces_scenario));
+    if (out.length) {
+      writeFileSync(resolve(OUT, `${fmt}-upgrade-${Date.now()}.json`), JSON.stringify({ [fmt]: out }), { flag: 'wx' });
+      writeFileSync(doneFile, JSON.stringify([...done]));
+    }
+    console.log(JSON.stringify({ fmt, upgrade: c + 1, upgraded: out.length, of: batch.length, left: todo.length }));
+  }
+  process.exit(0);
+}
+
 for (let c = 0; c < calls; c++) {
-  if (have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
-  const level = LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
+  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
   const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
-  const lead = fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.` : '';
+  const lead = fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
       input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
       text: { format: { type: 'json_object' } } });
-    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : i)).filter(ok[fmt]).map((i) => ({ ...i, difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
+    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
     console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
