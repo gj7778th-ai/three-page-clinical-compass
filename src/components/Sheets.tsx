@@ -263,7 +263,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
             <div key={t as string} className="rounded-[2mm] border">
               <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className={`ddx-dots p-[1mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              <ul className={`ddx-dots p-[1mm] pl-[4mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </div>
           ))}
         </div>
