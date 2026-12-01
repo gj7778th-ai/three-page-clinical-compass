@@ -22,5 +22,9 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "fps-stations", title: "FPS Practice Stations (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
   { slug: "teleconsultation", title: "Teleconsultation – Conducting, History, Remote Examination & Suitable Consultations", group: "Teleconsultation", owner: true },
   { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true },
+  { slug: "teleconsult-shortcuts", title: "Teleconsultation Shortcuts", group: "Teleconsultation", owner: true },
+  { slug: "telehealth-clinical-reference", title: "Telehealth Clinical Reference Handbook", group: "Teleconsultation", owner: true },
+  { slug: "teleconsult-checklist-one-page", title: "Universal Teleconsultation Safety Checklist (one page)", group: "Teleconsultation", owner: true },
+  { slug: "telehealth-workspace", title: "GP Telehealth Clinical Workspace (interactive)", group: "Teleconsultation", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

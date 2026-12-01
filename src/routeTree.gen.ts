@@ -26,6 +26,7 @@ import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
+import { Route as TelehealthNoteRouteImport } from './routes/telehealth-note'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
@@ -129,6 +130,11 @@ const SubscribeRoute = SubscribeRouteImport.update({
 const SymptomsRoute = SymptomsRouteImport.update({
   id: '/symptoms',
   path: '/symptoms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TelehealthNoteRoute = TelehealthNoteRouteImport.update({
+  id: '/telehealth-note',
+  path: '/telehealth-note',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CNumRoute = CNumRouteImport.update({
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
+  '/telehealth-note': typeof TelehealthNoteRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -283,6 +290,7 @@ export interface FileRoutesByTo {
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
+  '/telehealth-note': typeof TelehealthNoteRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
+  '/telehealth-note': typeof TelehealthNoteRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -362,6 +371,7 @@ export interface FileRouteTypes {
     | '/signs'
     | '/subscribe'
     | '/symptoms'
+    | '/telehealth-note'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -400,6 +410,7 @@ export interface FileRouteTypes {
     | '/signs'
     | '/subscribe'
     | '/symptoms'
+    | '/telehealth-note'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -438,6 +449,7 @@ export interface FileRouteTypes {
     | '/signs'
     | '/subscribe'
     | '/symptoms'
+    | '/telehealth-note'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -477,6 +489,7 @@ export interface RootRouteChildren {
   SignsRoute: typeof SignsRoute
   SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
+  TelehealthNoteRoute: typeof TelehealthNoteRoute
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
   EcgSlugRoute: typeof EcgSlugRoute
@@ -617,6 +630,13 @@ declare module '@tanstack/react-router' {
       path: '/symptoms'
       fullPath: '/symptoms'
       preLoaderRoute: typeof SymptomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telehealth-note': {
+      id: '/telehealth-note'
+      path: '/telehealth-note'
+      fullPath: '/telehealth-note'
+      preLoaderRoute: typeof TelehealthNoteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/c/$num': {
@@ -773,6 +793,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignsRoute: SignsRoute,
   SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
+  TelehealthNoteRoute: TelehealthNoteRoute,
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,
   EcgSlugRoute: EcgSlugRoute,
