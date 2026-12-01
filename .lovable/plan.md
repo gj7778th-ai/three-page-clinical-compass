@@ -1,27 +1,31 @@
-# ECG chapter: systematic interpretation and common patterns
+# ECG Interpretation chapter: build out the existing chapter
 
-## Where it sits
-A new chapter, "ECG Interpretation", in Book Part 1 straight after Physical Examination, with its own page at /ecg. Existing chapter and P numbers don't change. Cardiovascular sheets that show an ECG strip get a "Read the ECG chapter" link.
+## What is there now
+The Book already has an "ECG Interpretation" chapter with 17 topics. None of them has a page yet, so they all show greyed out as "Coming soon". The plan fills this chapter in place. Its chapter number, S numbers and topic order stay as they are, and no new chapter is added.
 
-## Contents
-1. **Before you read**: patient identity, date and time, calibration (10 mm/mV, 25 mm/s), lead placement errors, comparison with old ECGs, and whether the patient is stable or unstable (unstable means ABCDE and 000 first).
-2. **Systematic 10-step interpretation**, one coloured numbered step each with normal values and what an abnormal result means:
-   rate → rhythm → axis → P wave → PR interval → QRS (width, morphology, Q waves) → ST segment → T wave → QT/QTc and U waves → overall summary and comparison.
-3. **Quick tools**: rate by the 300/1500 methods, an axis finder using leads I and aVF (with II), and a QTc calculator (Bazett and Fridericia) that warns at >470 ms (female), >450 ms (male) and >500 ms.
-4. **Common ECG patterns gallery**, about 35 patterns grouped into:
-   - Rhythms: sinus tachy/brady, AF, flutter, SVT, junctional, ectopics, VT, torsades, VF, asystole, paced
-   - Blocks: first degree, Mobitz I, Mobitz II, complete heart block, RBBB, LBBB, fascicular blocks
-   - Ischaemia: STEMI by territory, posterior MI, ST depression, Wellens, de Winter, LBBB with Sgarbossa
-   - Other: pericarditis, early repolarisation, LVH, RVH, WPW, Brugada, long QT, hyper- and hypokalaemia, hypocalcaemia, digoxin effect, hypothermia, PE, athlete's heart
-   Each card has a drawn strip, key features, causes, a "do not miss" flag, urgency (000 / same day / routine), GP action, and links to the matching P sheets.
-5. **GP pitfalls and safety-netting**: a normal ECG doesn't exclude ACS (repeat it and check troponin), when to send the ECG to ED versus a cardiologist, and medicines that prolong QT (generic names).
-6. **Sources**: Heart Foundation/CSANZ ACS guideline, Therapeutic Guidelines: Cardiovascular, AMH, NICE, ESC, and Geeky Medics/Oxford Medical Education ECG guides, in our own words, using the new citation list with currency flags.
+## Topic pages
+Each of the 17 topics gets its own page, opened from the Book like Physical Examination topics:
+1. Normal ECG and systematic reading. This is the anchor page: before you read (identity, calibration 10 mm/mV and 25 mm/s, lead errors, old ECGs, stable vs unstable), then 10 coloured numbered steps: rate → rhythm → axis → P → PR → QRS → ST → T → QT/QTc and U → summary and comparison.
+2. Rate, rhythm and axis, with quick tools: rate by 300/1500, an axis finder from leads I and aVF, and a QTc calculator (Bazett and Fridericia) that warns at >470 ms (female), >450 ms (male) and >500 ms.
+3–17. The remaining topics as listed in the Book: sinus rhythms, AF and flutter, SVT and WPW, VT and VF, heart blocks, bundle branch blocks, STEMI territories, NSTEMI/ischaemia, pericarditis, LVH, PE, electrolytes, long QT and drug effects, paediatric and athlete variants, and pacemakers.
 
-The chapter is marked "AI-drafted, unreviewed" until you review it, and the review box and Mark reviewed tools apply as on presentation sheets.
+Each pattern on a page has:
+- a drawn strip
+- key features with figures
+- causes
+- a "do not miss" flag
+- urgency (000 / same day / routine)
+- GP action, with generic medicine names only
+- links to the matching P sheets
+
+Every page ends with GP pitfalls and safety-netting (for example, a normal ECG doesn't exclude ACS), and with sources: Heart Foundation/CSANZ, Therapeutic Guidelines: Cardiovascular, AMH, NICE, ESC, Geeky Medics and Oxford Medical Education, written in our own words. These appear in the new citation list with currency flags.
+
+Pages are marked "AI-drafted, unreviewed", with the review box and your owner Review/Edit/Mark reviewed tools. Cardiovascular sheets that show an ECG strip get a link to the matching topic.
 
 ## Technical details
-- Content in `public/ecg/ecg-guide.json` (steps, patterns, pitfalls, refs), fetched by `src/routes/ecg.tsx`. It is not bundled, and it is written once at development time and checked for no brand names and every pattern field filled.
-- Extend `src/components/Ecg.tsx` with the new strip drawings (Mobitz I/II, BBBs, torsades, VF, asystole, paced, Brugada, Wellens, de Winter, long QT, hypokalaemia, digoxin, Osborn wave, ectopics, junctional, RVH). Existing patterns keep their keys.
-- QTc and axis tools go in `src/lib/ecgTools.ts`, with tests for Bazett/Fridericia values and axis quadrants.
-- Book: add the chapter to `LEAD_NAMES` order after Physical Examination via a skills entry. S numbers are computed after existing ones so links stay stable.
-- Owner toolbar on /ecg (kind "guide", key "ecg").
+- Content goes in `public/ecg/<topic>.json`, one file per topic, written once at development time (no runtime AI) and checked for: every pattern field filled, no brand names, sources present. It is fetched by `src/routes/ecg.$slug.tsx`, and `src/lib/ecgTopics.ts` maps the 17 topic titles to slugs.
+- `src/routes/book.tsx`: link the ECG Interpretation topics to `/ecg/$slug`, as is done for the Physical Examination topics.
+- `src/components/Ecg.tsx`: add strips for Mobitz I/II, RBBB/LBBB, fascicular block, torsades, VF, asystole, paced, Brugada, Wellens, de Winter, posterior MI, long QT, hypokalaemia, digoxin effect, Osborn wave, ectopics, junctional and RVH. Existing pattern keys are unchanged.
+- `src/lib/ecgTools.ts` holds the QTc and axis functions, with tests.
+- An OwnerToolbar on each page (kind "guide", key "ecg-<slug>").
+- Add the task to roadmap.md.
