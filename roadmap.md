@@ -60,3 +60,4 @@
 - [x] Import latest MCQs and report exact count toward 5,000
 - [ ] Remaining presentations (writer running)
 - [x] Exam stems (new items; existing items keep old length until rewritten): MCQ/EMQ 3–5 lines (~45–90 words), KFP 3–7 lines (~45–130 words); short realistic options (book style)
+- [x] Add MBS item numbers to 45–49 health assessment (from AusDoc uploads)
