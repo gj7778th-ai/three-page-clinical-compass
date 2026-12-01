@@ -150,14 +150,14 @@ def main(dirs):
         k0 = (str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160]
         for i, v in enumerate(it.get("vignettes", [])):
             t = trims.get((k0, i))
-            if t and len(t.split()) <= 50 and not RESULTS.search(t): v["stem"] = t
+            if t and len(t.split()) <= 50: v["stem"] = t
     # MCQ scenario trims (--mcq-trim, keyed by id) and removal of curriculum/blueprint/college mentions everywhere.
     mt = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/mcq-trim-*.json")):
         for r in json.load(open(f)).get("mcq_trim", []): mt[r["key"]] = r["stem"]
     for it in pools["mcq"].values():
         t = mt.get(str(it.get("id", it.get("sid"))))
-        if t and len(t.split()) <= 50 and not RESULTS.search(t): it["scenario"] = t
+        if t and len(t.split()) <= 50: it["scenario"] = t
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
     os.makedirs(OUT, exist_ok=True)
