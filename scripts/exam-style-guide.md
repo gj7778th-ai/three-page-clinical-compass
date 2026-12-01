@@ -37,4 +37,4 @@ Sources (own words): NBME Item-Writing Guide 2024; Farmer & Page, Med Educ 2005 
 - A focused task (history, examination, explanation, procedure or counselling) for a 10-minute station, with a patient opening line, scripted answers and a rubric of observable items plus global rating and critical errors.
 
 ## EMQ question types (owner 1 Dec 2026)
-Each EMQ set asks one thing, stated in its lead-in: most likely diagnosis (40%), most appropriate next investigation (30%) or most appropriate next management step (30%). All options in a set are the same kind (all diagnoses, all tests or all management steps), 1–6 words each.
+Each EMQ set asks one thing, stated in its lead-in: mostly (about 85%) most likely diagnosis, next investigation or next management step; about 15% may use other domains (medicine choice, drug responsible, organism/cause, referral, legal/ethical action, prevention/screening). All options in a set are the same kind (all diagnoses, all tests or all management steps), 1–6 words each.

@@ -20,7 +20,8 @@ const TOPICS = ['cardiology','respiratory','gastroenterology','endocrinology & d
 // MCQ lead-in rotation: 30% diagnosis, 30% next step in management, 25% best next investigation, 15% treatment.
 export const MCQ_TYPES = { diagnosis: 'What is the most likely diagnosis? Options are 5 diagnoses from one differential, including masquerades and not-to-be-missed causes; the key turns on a subtle sign, timeline or test pattern; explanation says why each other diagnosis is less likely', management: 'What is the most appropriate next step in management? Options are 5 management steps', investigation: 'What is the best next investigation? Options are 5 investigations', treatment: 'What is the most appropriate medicine or treatment? Options are 5 treatments' };
 // EMQ sets ask diagnosis / investigation / management (owner 1 Dec 2026): 40/30/30.
-export const EMQ_ROTATION = [...Array(4).fill('diagnosis'), ...Array(3).fill('investigation'), ...Array(3).fill('management')];
+export const EMQ_ROTATION = [...Array(7).fill('diagnosis'), ...Array(5).fill('investigation'), ...Array(5).fill('management'), 'other', 'other', 'other']; // owner: mostly these three, some other domains
+const EMQ_OTHER = { treatment: 'For each patient, choose the most appropriate medicine.', 'prescribing safety': 'For each patient, choose the medicine most likely responsible.', cause: 'For each patient, choose the most likely causative organism or cause.', referral: 'For each patient, choose the most appropriate referral.', 'legal/ethical': 'For each scenario, choose the most appropriate legal or ethical action.', prevention: 'For each patient, choose the most appropriate preventive or screening action.' };
 const EMQ_LEAD = { diagnosis: 'For each patient, choose the most likely diagnosis.', investigation: 'For each patient, choose the most appropriate next investigation.', management: 'For each patient, choose the most appropriate next management step.' };
 export const MCQ_ROTATION = [...Array(6).fill('diagnosis'), ...Array(6).fill('management'), ...Array(5).fill('investigation'), ...Array(3).fill('treatment')];
 const LEVEL_MIX = ['Moderate','Moderate','Difficult','Difficult','Very difficult'];
@@ -162,7 +163,30 @@ if (UPGRADE) {
 
 // --emq-leadin: classify existing EMQ sets (diagnosis/investigation/management/treatment) and add a lead-in.
 // Never changes vignettes or answers; output merged by the importer (emq_leadin, keyed by theme + first stem).
-const EMQ_TYPES = new Set(['diagnosis', 'investigation', 'management', 'treatment']);
+const EMQ_TYPES = new Set(['diagnosis', 'investigation', 'management', 'treatment', 'prescribing safety', 'cause', 'referral', 'legal/ethical', 'prevention']);
+// --emq-fix: rewrite sets flagged mixed_options so every option is one question type; cases kept, re-keyed.
+if (process.argv.includes('--emq-fix')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
+  const doneFile = resolve('drafts/ai-generated/emq-fix-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = sets.filter((e) => e.mixed_options && !done.has(kid(e)));
+  const okFix = (o, e) => Array.isArray(o.options) && o.options.length >= 10 && o.options.length <= 15 && o.options.every((x) => String(x).split(/\s+/).length <= 6) && EMQ_TYPES.has(o.question_type) && typeof o.lead_in === 'string' && Array.isArray(o.vignettes) && o.vignettes.length === e.vignettes.length && o.vignettes.every((v) => Number.isInteger(v.answer_index) && v.answer_index >= 0 && v.answer_index < o.options.length && String(v.stem).split(/\s+/).length >= 30);
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 3); const rows = [];
+    try {
+      const r = await generateResponse({ model: MODEL, instructions: RULES, input: [{ role: 'user', content: `Each EMQ set below mixes kinds of options. For each, choose the one question_type most of its cases already fit (diagnosis, investigation, management, treatment, prescribing safety, cause, referral, legal/ethical, prevention). Write a one-sentence lead_in, a new list of 12-15 options ALL of that kind (1-6 words, plausible, homogeneous), and return every vignette in the same order: keep the stem unchanged unless its answer cannot fit the type (then minimally rewrite it, 45-90 words), give answer_index into the new options and a brief_explanation. Return JSON {"items":[{"n","question_type","lead_in","options","vignettes":[{"stem","answer_index","brief_explanation"}]}]}.\n${JSON.stringify(batch.map((e, n) => ({ n, theme: e.theme, options: e.options, vignettes: e.vignettes.map((v) => ({ stem: v.stem, answer: e.options[v.answer_index] })) })))}` }], text: { format: { type: 'json_object' } } });
+      for (const o of JSON.parse(textOf(r)).items ?? []) { const e = batch[o.n]; if (e && okFix(o, e)) rows.push({ replaces_key: kid(e), theme: e.theme, question_type: o.question_type, lead_in: o.lead_in, options: o.options, vignettes: o.vignettes.map((v, i) => ({ ...e.vignettes[i], stem: v.stem, answer_index: v.answer_index, answer_text: o.options[v.answer_index], brief_explanation: v.brief_explanation || e.vignettes[i].brief_explanation })) }); }
+      if (rows.length) writeFileSync(resolve(OUT, `emq-fix-${Date.now()}.json`), JSON.stringify({ emq_fix: rows }), { flag: 'wx' });
+      rows.forEach((x) => done.add(x.replaces_key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ fix: c + 1, fixed: rows.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 if (process.argv.includes('--emq-leadin')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
@@ -190,14 +214,15 @@ for (let c = 0; c < calls; c++) {
   if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
   const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
   const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
-  const etype = EMQ_ROTATION[c % EMQ_ROTATION.length];
-  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${EMQ_LEAD[etype]}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : 'concrete management step'} (no mixing kinds); each vignette stem 45-90 words.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
+  let etype = EMQ_ROTATION[c % EMQ_ROTATION.length]; if (etype === 'other') { const ks = Object.keys(EMQ_OTHER); etype = ks[(Date.now() / 1000 | 0) % ks.length]; }
+  const elead = EMQ_LEAD[etype] ?? EMQ_OTHER[etype];
+  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${elead}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : etype === 'management' ? 'concrete management step' : etype + ' choice'} (no mixing kinds); each vignette stem 45-90 words.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
       input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
       text: { format: { type: 'json_object' } } });
-    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: EMQ_LEAD[etype] } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
+    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
     console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
