@@ -69,3 +69,4 @@
 - Scenario length 35–50 words (EMQ+MCQ) unless chart/table/pathology report
 - No investigation results in CCE/OSCE/StAMPS opening briefs (new stations)
 - Remove result-based diagnoses from existing station openings (running)
+- [done] Pathways and Guidelines removed from Exam Studio (kept in Book Part 1)
