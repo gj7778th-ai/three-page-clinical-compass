@@ -73,6 +73,7 @@ function Index() {
               <span className="flex-1">{num}. {c.name}</span>
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
+            {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Combined Pathology Test Selection Guide (full document)</Link>}
             {isOpen && c.ref && (
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
             )}

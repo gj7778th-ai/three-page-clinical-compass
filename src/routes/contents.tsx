@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 
@@ -52,7 +53,7 @@ function Contents() {
                 ) : null}
                 {i.p.length ? (
                   <ul className="mt-2 list-disc pl-5 text-sm">
-                    {i.p.map(([n, t]) => <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary">{t}</Link></li>)}
+                    {i.p.map(([n, t]) => <li key={n}>{builtNumbers.has(n) ? <Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary">{t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{t}</span>}</li>)}
                   </ul>
                 ) : <p className="mt-2 text-sm text-muted-foreground">No dedicated sheet yet. Use search on the front page.</p>}
               </details>

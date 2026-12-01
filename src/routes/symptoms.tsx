@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 import { presentationChapters } from "@/lib/chapters";
@@ -59,8 +60,8 @@ function Symptoms() {
         <tbody>
           {hits.map((x) => (
             <tr key={x.sys + x.t} className="border-b align-top">
-              <td className="py-1 pr-2"><Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary">{x.t}</Link>
-                {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline">{t}</Link>)}</span> : null}
+              <td className="py-1 pr-2">{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary">{x.t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
+                {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => builtNumbers.has(Number(n)) ? <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline">{t}</Link> : <span key={n} className="mr-2 text-muted-foreground opacity-60">{t}</span>)}</span> : null}
               </td>
               <td className="pr-2 text-muted-foreground">{x.ch}</td>
               <td className="whitespace-nowrap">P{x.seq}</td>

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
 import catalogue from "@/data/catalogue.json";
 import { atlasTags, gpDomainRows } from "@/lib/gpAtlas";
@@ -45,7 +46,7 @@ function GpDomains() {
       </div>
       {list.slice(pg * 5, pg * 5 + 5).map((c) => (
         <article key={c.n} className="mb-4 rounded-md border bg-card p-3">
-          <h2 className="font-semibold"><Link to="/p/$num" params={{ num: String(c.n) }} className="text-primary underline">#{c.n} – {c.t}</Link></h2>
+          <h2 className="font-semibold">{builtNumbers.has(c.n) ? <Link to="/p/$num" params={{ num: String(c.n) }} className="text-primary underline">#{c.n} – {c.t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">#{c.n} – {c.t} (coming soon)</span>}</h2>
           <div className="mb-1 text-xs text-muted-foreground">{c.tag!.category} · Curriculum: {c.tag!.context}</div>
           <div className="overflow-x-auto"><table className="w-full text-xs"><thead><tr className="text-left"><th>Responsibility</th><th>Ask</th><th>Assess / act</th><th>Document</th></tr></thead><tbody>
             {gpDomainRows(c.n).map((r, i) => <tr key={r.domain} className={`border-t align-top ${r.focused ? "bg-secondary" : ""}`}><td className="pr-2 font-medium">{i + 1}. {r.domain}{r.focused ? " ★" : ""}</td><td className="pr-2">{r.ask}</td><td className="pr-2">{r.assess}{r.act !== r.assess ? <> → <b>{r.act}</b></> : null}</td><td>{r.doc}</td></tr>)}
