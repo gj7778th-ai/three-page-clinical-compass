@@ -13,7 +13,7 @@ function GuideIndex() {
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Guides</h1>
-      <Link to="/pathways" className="tab-1 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">🧭 200 Clinical Decision Pathways — step-by-step charts by system</Link>
+      <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">🧭 Clinical Decision Pathways</Link>
       <nav aria-label="Guide chapters" className="mb-4 flex flex-wrap gap-2">{groups.map((g, i) => (
         <a key={g} href={`#gch-${i + 1}`} className={`${tabFor(i)} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{i + 1}. {g}</a>
       ))}</nav>

@@ -41,7 +41,7 @@ function GuideSheet() {
       <OwnerToolbar kind={"pathway"} id={slug} source={html ?? ""} format="html" />
       {(() => { const sys = [...new Set(PATHWAYS.map((x) => x.system))]; const gi = sys.indexOf(p.system); return (
         <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
-          <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.system} · PW{p.n}</p>
+          <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.system} · PW{sys.flatMap((s) => PATHWAYS.filter((x) => x.system === s)).findIndex((x) => x.slug === p.slug) + 1}</p>
           <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
         </div>); })()}
       {state === "ok" && <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}

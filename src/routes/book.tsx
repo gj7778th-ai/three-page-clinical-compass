@@ -162,8 +162,8 @@ function Index() {
       <Link to="/guide" className="tab-3 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guidelines</Link>
       <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 Clinical Decision Pathways</Link>
 
-      <h2 id="exam-studio" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
-      <section className="studio-panel mb-3 rounded-lg p-5 shadow-md">
+      <section id="exam-studio" className="part1-panel mb-3 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
+        <h2 className="mb-2 font-display text-3xl font-bold">Part 2 – Exam Studio</h2>
         <p className="mb-3 font-display text-lg font-semibold">MCQ · EMQ · KFP · StAMPS · CCE · OSCE</p>
         <Link to="/exam-studio" className="studio-btn inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🎓 Open Exam Studio</Link>
         <div className="mt-4 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="studio-chip rounded-md px-4 py-2">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="studio-chip rounded-md px-4 py-2">📈 My progress</Link></div>
