@@ -51,3 +51,5 @@
 - [x] Add Drug Safety Reference PDF as a section of the Therapeutics chapter
 - [x] Exam Studio: tabs for Clinical Guides and Pathways
 - [x] Pathways: show steps as cascades
+
+- Yard wound CCE/OSCE/StAMPS: keep cross-format overlap at or below 20 percent

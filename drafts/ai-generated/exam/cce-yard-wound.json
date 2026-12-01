@@ -1,0 +1,147 @@
+{
+ "cce": [
+  {
+   "title": "A cut hand on a Saturday",
+   "scenario": "Daniel, a 46-year-old landscaper, attends your suburban practice on Saturday morning. Two hours ago he cut the palm side of his left forearm while clearing an overgrown garden bed; he is not sure what cut him. He has wrapped it in a tea towel. He is right-handed, otherwise well and takes no regular medicines. The practice nurse has recorded pulse 84, blood pressure 132/80 and temperature 36.8\u00b0C. A 4 cm laceration is visible with soil around the edges. You have 15 minutes to assess and manage Daniel.",
+   "candidate_tasks": [
+    "Take a focused history of the injury mechanism and contamination.",
+    "Ask about relevant past history, medicines, allergies and immunisation.",
+    "Request a focused examination of the wound, including neurovascular and tendon function.",
+    "Decide on investigations and explain why.",
+    "Explain and carry out wound management, including cleaning, anaesthesia and closure decision.",
+    "Decide on tetanus prophylaxis and antibiotics, with doses.",
+    "Give safety-netting, wound care and follow-up advice."
+   ],
+   "simulated_patient_opening": "Doctor, I have a wound. Can you just put a few stitches in? I need to get back to work.",
+   "actor_prompts": [
+    "If asked how it happened, say you were pulling out roots with your hands and felt a sharp sting; there were broken terracotta pots and an old rusty wire fence in the bed.",
+    "If asked whether anything could still be in it, say it still feels 'gritty' when you move your wrist.",
+    "If asked about tetanus, say you think you had a needle 'years ago, maybe when I was at school'. You have never had a full course recorded.",
+    "If asked about medical history, you have no diabetes, no immune problems, no allergies.",
+    "If the candidate prepares to suture without cleaning, ask: 'Shouldn't that dirt come out first?'",
+    "If the candidate has not mentioned anything being left in the wound, ask: 'Could there be a bit of pot or wire still in there?'",
+    "If the candidate has not mentioned injections by the end of management, ask: 'Do I need any shots for this?'"
+   ],
+   "examination_findings": "4 cm linear laceration on the volar distal forearm, 5 cm proximal to the wrist crease, edges slightly ragged, soil and two small dark fragments visible in the base; bleeding controlled with pressure. Flexor tendons intact on isolated testing against resistance; no tendon seen in the wound base on full range of movement. Radial and ulnar pulses present, capillary refill under 2 s; sensation normal in median, ulnar and radial distributions; two-point discrimination normal.",
+   "lab_report": {
+    "title": "X-ray left forearm (soft-tissue technique)",
+    "rows": [
+     [
+      "Finding",
+      "Two radio-opaque fragments, 2 mm and 4 mm, in subcutaneous tissue at the laceration site"
+     ],
+     [
+      "Bone",
+      "No fracture"
+     ],
+     [
+      "Comment",
+      "Fragments consistent with glass/ceramic or metal"
+     ]
+    ]
+   },
+   "examiner_checklist": [
+    {
+     "domain": "History",
+     "marks": 2,
+     "expected_evidence": "Clarifies mechanism, time since injury and contamination (soil, rusty wire, broken pots).",
+     "vital": false
+    },
+    {
+     "domain": "History",
+     "marks": 3,
+     "expected_evidence": "Asks specifically about a possible foreign body (sensation of grit, what broke).",
+     "vital": true
+    },
+    {
+     "domain": "History",
+     "marks": 3,
+     "expected_evidence": "Asks tetanus immunisation history (number of doses, date of last dose).",
+     "vital": true
+    },
+    {
+     "domain": "History",
+     "marks": 1,
+     "expected_evidence": "Asks about diabetes, immunosuppression, anticoagulants, allergies (including local anaesthetic, antibiotics), hand dominance and occupation.",
+     "vital": false
+    },
+    {
+     "domain": "Examination",
+     "marks": 2,
+     "expected_evidence": "Requests neurovascular examination distal to the wound and individual tendon testing.",
+     "vital": false
+    },
+    {
+     "domain": "Examination",
+     "marks": 3,
+     "expected_evidence": "Explores the wound base under good light and bloodless field, through full range of movement, looking for foreign body and tendon injury.",
+     "vital": true
+    },
+    {
+     "domain": "Investigation",
+     "marks": 2,
+     "expected_evidence": "Requests X-ray for suspected radio-opaque foreign body (glass, ceramic, metal); notes ultrasound for wood/plant material.",
+     "vital": false
+    },
+    {
+     "domain": "Management",
+     "marks": 3,
+     "expected_evidence": "Copious pressure irrigation with potable tap water or sterile saline and removal of soil and debris.",
+     "vital": true
+    },
+    {
+     "domain": "Management",
+     "marks": 2,
+     "expected_evidence": "Local anaesthetic infiltration (e.g. lidocaine 1% up to 3 mg/kg, or 7 mg/kg with adrenaline) before exploration; removes fragments; debrides devitalised tissue.",
+     "vital": false
+    },
+    {
+     "domain": "Management",
+     "marks": 2,
+     "expected_evidence": "Justifies closure choice: primary closure if clean after debridement and under ~12 h on the limb, otherwise delayed primary closure; non-absorbable sutures out in 10\u201314 days on the forearm.",
+     "vital": false
+    },
+    {
+     "domain": "Management",
+     "marks": 3,
+     "expected_evidence": "Tetanus-prone wound with uncertain history: gives tetanus-containing vaccine (dTpa or ADT) and tetanus immunoglobulin 250 IU IM at a separate site; arranges catch-up course to complete 3 doses.",
+     "vital": true
+    },
+    {
+     "domain": "Management",
+     "marks": 2,
+     "expected_evidence": "Considers antibiotics for a heavily contaminated wound: cefalexin 500 mg orally 6-hourly for 5 days (or as per Therapeutic Guidelines); alternative if severe penicillin allergy.",
+     "vital": false
+    },
+    {
+     "domain": "Safety-netting",
+     "marks": 2,
+     "expected_evidence": "Explains signs of infection (spreading redness, pus, fever, red streaks), tetanus warning signs (jaw stiffness, muscle spasm), when to return, and review in 48 hours.",
+     "vital": false
+    },
+    {
+     "domain": "Communication",
+     "marks": 2,
+     "expected_evidence": "Addresses wish to return to work; advises keeping wound dry and elevated 24\u201348 h, gloves at work; checks understanding with teach-back.",
+     "vital": false
+    }
+   ],
+   "model_answer": "Daniel has a soil-contaminated, tetanus-prone forearm laceration from a yard with broken pots and rusty wire. History: mechanism, time, contamination, gritty sensation (suggests retained foreign body), tetanus history (uncertain, likely incomplete course), comorbidities, allergies, hand dominance and occupation. Examination: distal neurovascular status, isolated flexor tendon testing, then exploration under local anaesthetic in a bloodless field through full range of movement. X-ray shows two radio-opaque fragments; ultrasound is used if wood or plant material is suspected. Management: copious pressure irrigation, removal of fragments, debridement, then primary closure if clean (or delayed primary closure if not); sutures out in 10\u201314 days. Tetanus: because the wound is tetanus-prone and the history is uncertain, give a tetanus-containing vaccine and tetanus immunoglobulin 250 IU IM at a different site, then complete a primary course. Consider oral cefalexin for heavy contamination. Safety-net for infection and tetanus symptoms, wound review in 48 hours, return earlier if worse. Missing the foreign body search, failing to irrigate, or failing to ask and act on tetanus status are each critical errors.",
+   "critical_errors": [
+    "Fails to look for a foreign body: does not ask about glass, metal, wood or soil, inspect the wound base under good light and full range of movement, or consider X-ray/ultrasound for a retained or deep foreign body.",
+    "Fails to irrigate and clean the wound: no copious pressure irrigation with potable water or sterile saline and no debridement of soil or devitalised tissue before any closure.",
+    "Fails to ask tetanus immunisation status and act on it: this soil-contaminated wound is tetanus-prone, so a tetanus-containing vaccine is needed if the last dose was more than 5 years ago or unknown, plus tetanus immunoglobulin 250 IU IM if fewer than 3 doses or unknown history."
+   ],
+   "time_minutes": "15",
+   "citation": {
+    "publisher": "Australian Government Department of Health",
+    "title": "Australian Immunisation Handbook",
+    "section": "Tetanus \u2014 management of tetanus-prone wounds",
+    "url": "https://immunisationhandbook.health.gov.au/"
+   },
+   "difficulty": "difficult",
+   "source": "Owner-requested station (development)",
+   "review": "AI-drafted, unreviewed"
+  }
+ ]
+}
