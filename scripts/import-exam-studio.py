@@ -76,7 +76,9 @@ def main(dirs):
             for it in d.get(fmt, []) if isinstance(d.get(fmt), list) else []:
                 if not isinstance(it, dict) or not valid(fmt, it): continue
                 if fmt == "mcq" and "ai-generated" in f and not plausible_mcq(it): continue
-                if it.get("replaces_scenario"): repl[fmt].append(it); continue
+                if it.get("replaces_scenario"):  # owner (1 Dec 2026): keep original CCE/OSCE format; upgrades only with EXAM_UPGRADES=1
+                    if os.environ.get("EXAM_UPGRADES") == "1": repl[fmt].append(it)
+                    continue
                 k = key(fmt, it)
                 if k and k not in pools[fmt]: pools[fmt][k] = it
     for fmt, its in bank_items().items():

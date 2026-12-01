@@ -33,6 +33,9 @@ const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
 const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)!).filter(Boolean);
 // The 30 consultation domains guide stays reachable at /ref/consult-domains but is left out of the Domains chapters list (owner, 1 Dec 2026).
 const HIDDEN_SKILLS = ["30 Domains of a GP Consultation"];
+// Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
+const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/gp-aids" } as const;
+const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
 const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
@@ -74,12 +77,13 @@ function Index() {
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Combined Pathology Test Selection Guide (full document)</Link>}
-            {isOpen && c.ref && (
+            {isOpen && altOf(c.ref?.slug) && <Link to={altOf(c.ref?.slug)!} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Open {c.name}</Link>}
+            {isOpen && c.ref && !altOf(c.ref.slug) && (
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
             )}
             {isOpen && c.name.startsWith("GP Aids") && <Link to="/gp-aids" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 Open all GP Aids calculators and scores</Link>}
             {isOpen && c.name === CARE && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Open all care plan and health assessment sheets</Link>}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : altOf(c.ref?.slug) ? <Link to={altOf(c.ref?.slug)!} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
           </section>
         );
   };
@@ -150,8 +154,8 @@ function Index() {
 
       {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
-      <Link to="/guide" className="tab-3 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">📖 Clinical Guidelines chapters — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
-      <Link to="/pathways" className="tab-1 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">🧭 200 Clinical Decision Pathways (PW1–PW200)</Link>
+      <Link to="/guide" className="tab-3 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guidelines chapters — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
+      <Link to="/pathways" className="tab-1 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 200 Clinical Decision Pathways (PW1–PW200)</Link>
 
       <h2 id="exam-studio" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <section className="studio-panel mb-3 rounded-lg p-5 shadow-md">

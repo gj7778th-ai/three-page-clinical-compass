@@ -61,3 +61,7 @@
 - [ ] Remaining presentations (writer running)
 - [x] Exam stems (new items; existing items keep old length until rewritten): MCQ/EMQ 3–5 lines (~45–90 words), KFP 3–7 lines (~45–130 words); short realistic options (book style)
 - [x] Add MBS item numbers to 45–49 health assessment (from AusDoc uploads)
+- Number Guidelines/Pathways chapters (68, 69); fix chapters 61-67 that don't open
+- CCE/OSCE/StAMPS: 3-5 tasks only
+- Stop EMQ writing; run MCQ writer
+- Restore original CCE/OSCE format in Exam Studio
