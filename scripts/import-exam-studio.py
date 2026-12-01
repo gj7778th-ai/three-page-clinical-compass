@@ -8,6 +8,7 @@ FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
 OUT = "public/exam-studio"; CHUNK = 250
 
+RESULTS = re.compile(r"""\d\s*(mmol|µmol|umol|mg|g/L|g/dL|U/L|IU|%|x\s?10|×\s?10|mL/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b""", re.I)
 BLUEPRINT = re.compile(r"[^.;\n]*(curricul|blueprint|\bAMC\b|\bGMC\b|\bcolleges?\b)[^.;\n]*[.;]?\s*", re.I)
 SKIPK = {"id", "sid", "source", "source_status", "derived_from", "review", "review_status", "tags", "atlas_link"}
 def strip_blueprint(x):
@@ -149,14 +150,14 @@ def main(dirs):
         k0 = (str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160]
         for i, v in enumerate(it.get("vignettes", [])):
             t = trims.get((k0, i))
-            if t and len(t.split()) <= 60: v["stem"] = t
+            if t and len(t.split()) <= 50 and not RESULTS.search(t): v["stem"] = t
     # MCQ scenario trims (--mcq-trim, keyed by id) and removal of curriculum/blueprint/college mentions everywhere.
     mt = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/mcq-trim-*.json")):
         for r in json.load(open(f)).get("mcq_trim", []): mt[r["key"]] = r["stem"]
     for it in pools["mcq"].values():
         t = mt.get(str(it.get("id", it.get("sid"))))
-        if t and len(t.split()) <= 50: it["scenario"] = t
+        if t and len(t.split()) <= 50 and not RESULTS.search(t): it["scenario"] = t
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
     os.makedirs(OUT, exist_ok=True)
