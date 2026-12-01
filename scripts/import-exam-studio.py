@@ -97,6 +97,16 @@ def main(dirs):
             else:
                 k = key(fmt, it)
                 if k and k not in pools[fmt]: pools[fmt][k] = it
+    # EMQ lead-ins (question type) added by generate-exam-items.mjs --emq-leadin; later files win.
+    tags = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/emq-leadin-*.json")):
+        if f.endswith("done.json"): continue
+        for r in json.load(open(f)).get("emq_leadin", []): tags[r["key"]] = r
+    for it in pools["emq"].values():
+        t = tags.get((str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160])
+        if t and not it.get("lead_in"):
+            it["lead_in"], it["question_type"] = t["lead_in"], t["question_type"]
+            if t.get("mixed_options"): it["mixed_options"] = True
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}

@@ -107,6 +107,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     const vs = (it["vignettes"] as { stem: string; answer_index: number; brief_explanation?: string; img?: string; caption?: string }[]) ?? [];
     return (
       <article className="sec green p-4">{head}
+        {typeof it["lead_in"] === "string" && <p className="mt-2 text-sm font-semibold text-primary">{it["lead_in"] as string}</p>}
         <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{vs.map((v, n) => <li key={n}>{v.stem}{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}{done && <span className="block font-semibold text-green-700">→ {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} {v.brief_explanation ? `— ${v.brief_explanation}` : ""}</span>}</li>)}</ol>
         <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide answers" : "Show answers"}</button>
