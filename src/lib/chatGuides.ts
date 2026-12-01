@@ -1,6 +1,10 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
-export type ChatGuide = { slug: string; title: string; group: string; owner?: true }; // owner: owner-supplied document, no AI-drafted banner
+export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "cvs-examination", title: "Cardiovascular Examination – Step by Step", group: "Examination & Investigations" },
+  { slug: "clinical-pathways", title: "Clinical Decision Pathways", group: "Examination & Investigations", hidden: true },
+  { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Examination & Investigations" },
+  { slug: "pathology-test-selection", title: "Combined Pathology Test Selection Guide", group: "Examination & Investigations", owner: true },
   { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },
   { slug: "prescribing-safety", title: "Prescribing Safety & Organ Toxicity", group: "Prescribing" },
@@ -16,9 +20,5 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "psychiatric-assessment", title: "Psychiatric Assessment Algorithm", group: "Mental health" },
   { slug: "cbt-fps", title: "CBT & Focused Psychological Strategies – Step by Step", group: "Mental health" },
   { slug: "fps-stations", title: "FPS Practice Stations (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
-  { slug: "cvs-examination", title: "Cardiovascular Examination – Step by Step", group: "Pathways & examination" },
-  { slug: "clinical-pathways", title: "Clinical Decision Pathways", group: "Pathways & examination" },
-  { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Pathways & examination" },
-  { slug: "pathology-test-selection", title: "Combined Pathology Test Selection Guide", group: "Pathways & examination", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

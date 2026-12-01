@@ -22,9 +22,10 @@ function PathwayIndex() {
   const num = (slug: string) => ordered.findIndex((p) => p.slug === slug) + 1;
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
-      <Link to="/guide" className="text-sm underline">← Clinical guides</Link>
+      <Link to="/book" className="text-sm underline">← Book contents</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Decision Pathways</h1>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pathways" aria-label="Search pathways" className="mb-3 w-full rounded-md border bg-card px-3 py-2" />
+            <Link to="/guide/$slug" params={{ slug: "clinical-pathways" }} className="mb-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">📘 Introduction: Clinical Decision Pathways</Link>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pathways" aria-label="Search pathways" className="mb-3 w-full rounded-md border bg-card px-3 py-2" />
       {!list.length && <p>No pathway matches that search.</p>}
       <nav aria-label="Pathway groups" className="mb-4 flex flex-wrap gap-2">{allSystems.map((s, i) => (
         <a key={s} href={`#grp-${i + 1}`} className={`${tabFor(i)} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{i + 1}. {s}</a>
