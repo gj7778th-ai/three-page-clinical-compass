@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
 import { OriginalStation } from "@/components/studio/OriginalStation";
-import { readProgress, recordAttempt, toggleBookmark } from "@/lib/examPractice";
+import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio")({
@@ -95,6 +95,7 @@ function Studio() {
 function Card({ it, fmt }: { it: Item; fmt: Format }) {
   const [picked, setPicked] = useState<number[]>([]);
   const [done, setDone] = useState(false);
+  const [emq, setEmq] = useState<(number | undefined)[]>([]);
   const opts = asList(it["options"]);
   const stem = text(it["scenario"] ?? it["brief"] ?? it["stem"]);
   const [marked, setMarked] = useState(false);
@@ -122,9 +123,20 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     return (
       <article className="sec green p-4">{head}
         {typeof it["lead_in"] === "string" && <p className="mt-2 text-sm font-semibold text-primary">{it["lead_in"] as string}</p>}
-        <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
-        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{vs.map((v, n) => <li key={n}>{v.stem}{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}{done && <span className="block font-semibold text-green-700">→ {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} {v.brief_explanation ? `— ${v.brief_explanation}` : ""}</span>}</li>)}</ol>
-        <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide answers" : "Show answers"}</button>
+        <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
+        <p className="mt-2 text-xs text-muted-foreground">Choose the best option for each case. Each option may be used once, more than once or not at all.</p>
+        <ol className="mt-2 list-decimal space-y-3 pl-5 text-sm">{vs.map((v, n) => { const ok = emq[n] === v.answer_index; return (
+          <li key={n}>{v.stem}{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
+            <select aria-label={`Answer for case ${n + 1}`} disabled={done} value={emq[n] ?? ""} onChange={(e) => { const next = [...emq]; next[n] = e.target.value === "" ? undefined : Number(e.target.value); setEmq(next); }} className={`mt-1 block w-full max-w-md rounded border bg-card px-2 py-1 ${done ? (ok ? "border-green-600" : "border-destructive") : ""}`}>
+              <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
+              {opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}
+            </select>
+            {done && <span className={`block font-semibold ${ok ? "text-green-700" : "text-destructive"}`}>{ok ? "✓ Correct" : "✗ Incorrect"} → {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} {v.brief_explanation ? `— ${v.brief_explanation}` : ""}</span>}
+          </li>); })}</ol>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          {!done ? <button disabled={!emq.some((x) => x !== undefined)} onClick={() => { setDone(true); recordAttempt(it, fmt, scoreEmq(emq, vs.map((v) => v.answer_index))); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answers</button>
+            : <><p className="text-sm font-semibold" role="status">{vs.filter((v, n) => emq[n] === v.answer_index).length}/{vs.length} correct</p><button onClick={() => { setEmq([]); setDone(false); }} className="rounded-md border px-3 py-2 text-sm">Try again</button></>}
+        </div>
       </article>);
   }
   return (

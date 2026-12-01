@@ -86,3 +86,5 @@
 - [x] ECG question answered; chapter built
 - [x] ECG Interpretation chapter: 17 topic pages at /ecg/$slug (Dec 1)
 - [x] Teleconsultation: 4 owner source sheets + clinician note template (/telehealth-note)
+- [x] EMQ practice: per-case answer picker, Check answers, score, Try again
+- [ ] Presentations: writer running in background (61 missing at start, 1 Dec)
