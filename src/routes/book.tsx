@@ -1,7 +1,8 @@
 import { topicIds } from "@/lib/topics";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useAllOverrides } from "@/lib/owner";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
@@ -61,6 +62,13 @@ function Placeholder({ label, t }: { label: string; t: string }) {
 function Index() {
   const [qp, setQp] = useState("");
   const [qc, setQc] = useState("");
+  const [rv, setRv] = useState<"all" | "ai" | "reviewed">("all");
+  const [drafted, setDrafted] = useState<Set<number>>(new Set());
+  useEffect(() => { fetch("/data/citation-flags.json").then((r) => (r.ok ? r.json() : {})).then((f: Record<string, { drafted?: 1 }>) => setDrafted(new Set(Object.entries(f).filter(([, v]) => v.drafted).map(([k]) => Number(k))))).catch(() => {}); }, []);
+  const { data: ovs } = useAllOverrides("presentation");
+  const reviewedSet = new Set((ovs ?? []).filter((o) => o.status === "reviewed").map((o) => Number(o.key)));
+  // AI-drafted = carries the unreviewed flag and not yet marked reviewed by the owner.
+  const reviewOk = (n: number) => rv === "all" || (built.has(n) && (rv === "reviewed" ? reviewedSet.has(n) : drafted.has(n) && !reviewedSet.has(n)));
   const [open, setOpen] = useState<string | null>(null);
   const showCond = useShowConditions();
   const showProc = useShowProcedures();
@@ -105,6 +113,11 @@ function Index() {
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         <input value={qp} onChange={(e) => setQp(e.target.value)} placeholder="🔎 Search a presentation…" aria-label="Search a presentation"
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
+        <select aria-label="Review status" value={rv} onChange={(e) => setRv(e.target.value as typeof rv)} className="w-full rounded-lg border bg-card px-4 py-3 text-base">
+          <option value="all">All presentation sheets</option>
+          <option value="ai">AI-drafted – still need clinical review</option>
+          <option value="reviewed">Reviewed by the clinical team</option>
+        </select>
         {showCond && <input value={qc} onChange={(e) => setQc(e.target.value)} placeholder="🔎 Search a condition…" aria-label="Search a condition"
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />}
       </div>
@@ -119,11 +132,11 @@ function Index() {
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
         const ci = ci0 + LEAD.length;
-        const items = c.items.filter((p) => has(p.t, qp));
+        const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));
         const guides = guidesByChapter(c.name);
-        if (qp && !items.length) return null;
+        if ((qp || rv !== "all") && !items.length) return null;
         if (!c.items.length && !guides.length) return null;
-        const k = "p:" + c.name, isOpen = !!qp || open === k;
+        const k = "p:" + c.name, isOpen = !!qp || rv !== "all" || open === k;
         const done = c.items.filter((p) => built.has(p.n)).length;
         return (
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${done === 0 && !guides.length ? "opacity-60 grayscale" : ""}`}>
@@ -148,6 +161,8 @@ function Index() {
                     {built.has(p.n) ? (
                       <Link to="/p/$num" params={{ num: String(p.n) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary">
                         <span className="letter">P{p.seq}</span><span className="font-medium">{p.t}</span>
+                        {drafted.has(p.n) && !reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-orange-100 px-1.5 py-0.5 text-xs text-orange-900">AI-drafted</span>}
+                        {reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-900">Reviewed</span>}
                       </Link>
                     ) : <Placeholder label={`P${p.seq}`} t={p.t} />}
                   </li>

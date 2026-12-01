@@ -31,6 +31,9 @@ function Studio() {
   const [level, setLevel] = useState("all");
   const [q, setQ] = useState("");
   const [qtype, setQtype] = useState("all");
+  const [topic, setTopic] = useState("all");
+  const topicOf = (i: Item) => String(i["topic"] ?? "").trim().toLowerCase();
+  const topics = useMemo(() => [...new Set((items ?? []).map(topicOf).filter((t) => t && !t.includes("all themes")))].sort(), [items]);
   const [only, setOnly] = useState("all");
   const [prog, setProg] = useState<ReturnType<typeof readProgress> | null>(null);
   useEffect(() => setProg(readProgress()), [items, only]);
@@ -38,15 +41,16 @@ function Studio() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { loadStudioIndex().then(setIdx).catch(() => setError("Could not load the Exam Studio index.")); }, []);
   useEffect(() => {
-    if (!idx) return; setItems(null); setPage(0); setError(null);
+    if (!idx) return; setItems(null); setPage(0); setTopic("all"); setError(null);
     let cancelled = false;
     loadFormat(fmt, idx.formats[fmt].chunks).then((next) => { if (!cancelled) { setItems(next); setLoadedFormat(fmt); } }).catch(() => { if (!cancelled) setError("Could not load these questions."); });
     return () => { cancelled = true; };
   }, [idx, fmt]);
   const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level)
     && (qtype === "all" || i["question_type"] === qtype)
+    && (topic === "all" || topicOf(i) === topic)
     && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
-    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, only, prog]);
+    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, topic, only, prog]);
   const stationFormat = fmt === "cce" || fmt === "osce" || fmt === "stamps";
   const pageSize = stationFormat ? 1 : PAGE;
   const pageItems = loadedFormat === fmt ? shown.slice(page * pageSize, page * pageSize + pageSize) : [];
@@ -66,8 +70,11 @@ function Studio() {
             </button>); })}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto]">
+        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
+          <select aria-label="Topic" value={topic} onChange={(e) => { setTopic(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2 capitalize">
+            <option value="all">All topics</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
           <select aria-label="Difficulty level" value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
             <option value="all">All levels</option>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
