@@ -1,16 +1,17 @@
-# Owner-only lock on Part 4 Conditions (password version)
+# Beautify the About GP Atlas blurb and Foreword page
 
-Recognising your Lovable account automatically isn't available in this project, so the lock uses a private owner password instead. You've already saved that password.
+## What is wrong now
+The blurb and foreword both sit inside the presentation-sheet frame, which is a fixed landscape page with tiny 7.2pt text and anything past the page edge cut off. That is why the blurb looks incomplete (its lower part is hidden) and the text is small, especially on a phone.
 
-## What changes for people
-- **You:** open the new "Owner unlock" page (link at the bottom of the Book), enter your password once, and Part 4 Conditions appears in the Book and every condition page opens. It stays unlocked on that browser for 7 days, with a "Lock" button to end it early. Works in preview and on the published site.
-- **Everyone else** (preview-link visitors, published visitors, anyone typing a condition address): no Part 4 section, no condition search, condition pages say "Page not found". The condition files themselves are stored scrambled, so fetching them directly gives unreadable data.
-- When Conditions is finished, one switch opens it to everyone.
+## What will change
+- Both sections become a normal, scrolling reading page, so every paragraph of the blurb and foreword shows in full.
+- Larger, comfortable reading text (about 17–18px body, generous line spacing), narrower reading column.
+- Blurb: a coloured banner opening with "GP ATLAS", the tagline and the motto; "Who is GP Atlas for?" as tick-style chips; the eight "What awaits you?" features as coloured cards in two columns (one column on phones), with the exam list shown as a neat grouped list; closing call-to-action banner.
+- Foreword: elegant title with a short opening quote-style intro, the Clinical Team signature, then each notice (currency of evidence, clinical judgement, procedures/supervision/rescue, copyright) in its own softly coloured, clearly headed box.
+- Section dividers and a small "contents" strip at the top so readers can jump to About, Foreword or Notices.
+- Same wording as now, no text removed; colours from the existing theme.
 
 ## Technical details
-- `src/lib/ownerGate.functions.ts`: `unlockOwner` (timing-safe compare against `OWNER_PASSWORD`), `lockOwner`, `getOwnerAccess` → `{ allowed }`, and `getConditionKey` (returns the decryption key only when the encrypted session cookie, signed with `SESSION_SECRET`, says unlocked). Cookie: httpOnly, secure, SameSite=None, 7 days.
-- Encryption: the sheet-assets build plugin writes each `src/data/cond/N.json` to `public/data/cond/N.json` encrypted with AES-256-GCM (base64 of iv + ciphertext + tag). Key lives in a server-only file `src/lib/condKey.server.ts` (read by the plugin, never shipped to the browser). Authoring files in `src/data/cond` stay unchanged.
-- `loadCondition`: get key via `getConditionKey`, fetch ciphertext, decrypt with Web Crypto; `/c/$num` loader throws notFound when no key.
-- `/owner` route: unlock form + lock button. Book and home use `getOwnerAccess` (replacing the host check in `src/lib/devPreview.ts`); keep `CONDITIONS_PUBLIC` as the launch switch (when true, key is returned to everyone).
-- Tests: unlocked-only key release; encrypt/decrypt round trip. Browser check: locked → Part 4 hidden and `/c/<n>` not found; raw file unreadable; unlock with password not testable by me (I don't know it) — I'll test with a temporary test password in a unit test instead.
-- Update AGENTS.md rule; record owner memory note that the lock is password-based.
+- `src/routes/foreword.tsx`: drop the `sheet` / `sheet-title` classes; use a `max-w-3xl` article with Tailwind prose-like spacing and theme tokens (primary, sec-green, sec-orange, sec-red, card, muted).
+- Copy/print protections stay as they are elsewhere; no logic changes.
+- Check at 1280px and a phone width that all text, including the final banner and copyright notice, is visible.
