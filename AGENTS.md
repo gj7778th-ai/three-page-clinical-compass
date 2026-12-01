@@ -54,3 +54,4 @@
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
 - MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
 
+- Telehealth guides: scripts/build-telehealth-guide.py converts owner DOCX handbooks into public/chat-guides/teleconsultation*.html (Clinical Guides chapter 5, owner words unchanged, plates via src/assets/telehealth) — why: deterministic, bundle-free.

@@ -20,5 +20,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "psychiatric-assessment", title: "Psychiatric Assessment Algorithm", group: "Mental health" },
   { slug: "cbt-fps", title: "CBT & Focused Psychological Strategies – Step by Step", group: "Mental health" },
   { slug: "fps-stations", title: "FPS Practice Stations (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
+  { slug: "teleconsultation", title: "Teleconsultation – Conducting, History, Remote Examination & Suitable Consultations", group: "Teleconsultation", owner: true },
+  { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
