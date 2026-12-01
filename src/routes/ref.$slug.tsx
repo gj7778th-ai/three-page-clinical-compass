@@ -162,6 +162,12 @@ function RefPage() {
           <span className="block text-sm text-muted-foreground">Pregnancy, children, breastfeeding, drug–drug and drug–food interactions, timing with meals, blood dyscrasias, movement disorders, cognition, organ toxicities, monitoring and 33 parts in all.</span>
         </Link>
       )}
+      {slug === "therapeutics" && (
+        <Link to="/guide/$slug" params={{ slug: "lifestyle-diet-exercise" }} className="mb-6 block rounded-md border-2 border-sec-green bg-card p-4 hover:bg-secondary">
+          <span className="font-bold text-sec-green">🥗 Lifestyle, Diet & Exercise chapter</span>
+          <span className="block text-sm text-muted-foreground">Balanced eating and portions, therapeutic diets, weight loss, fitness, and rehabilitation exercises for neck, shoulder, elbow, wrist, hand, TMJ, back, knee and ankle, after surgery and after heart attack.</span>
+        </Link>
+      )}
       <article className="ref-doc" dangerouslySetInnerHTML={{ __html: r.html }} />
     </main>
   );

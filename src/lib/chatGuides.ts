@@ -1,6 +1,7 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
 export type ChatGuide = { slug: string; title: string; group: string };
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },
   { slug: "prescribing-safety", title: "Prescribing Safety & Organ Toxicity", group: "Prescribing" },
   { slug: "vaccine-safety", title: "Vaccine Contraindications & Live/Inactivated Spacing", group: "Prescribing" },
