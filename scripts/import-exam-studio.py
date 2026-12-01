@@ -44,7 +44,7 @@ def hint(it):
 def plausible_mcq(it):
     """Same gate as plausibleMcq in generate-exam-items.mjs: long stem, options of similar length."""
     lens = [len(str(o)) for o in it.get("options", [])]
-    return len(str(it.get("scenario", "")).split()) >= 80 and lens and max(lens) <= 2.5 * max(8, min(lens))
+    return len(str(it.get("scenario", "")).split()) >= 45 and lens and max(lens) <= 2.5 * max(8, min(lens))
 
 def bank_items():
     """Former Exam Bank units (public/exam/*.json) mapped into Exam Studio shapes, so both live in one bank."""
