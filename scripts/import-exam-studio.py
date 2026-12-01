@@ -197,7 +197,7 @@ def main(dirs):
         for r in json.load(open(f)).get("kfp_split", []): groups[r["key"]] = r["groups"]
     for it in pools["kfp"].values():
         split_kfp(it)
-        if isinstance(it.get("task"), str): it["task"] = re.sub(r"\s*Indices are zero-based\.?", "", it["task"]).strip()
+        if isinstance(it.get("task"), str): it["task"] = re.sub(r"\s*\(?\s*indices are zero-based\s*\)?\.?", "", it["task"], flags=re.I).strip()
         g = groups.get(str(it.get("id") or it.get("title")))
         if it.get("questions") and g and len(g) == len(it["questions"]):
             for q, gi in zip(it["questions"], g): q["options"] = gi
