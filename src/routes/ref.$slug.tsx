@@ -156,6 +156,12 @@ function RefPage() {
           </div>
         </section>
       )}
+      {slug === "therapeutics" && (
+        <Link to="/guide/$slug" params={{ slug: "drug-safety" }} className="mb-6 block rounded-md border-2 border-sec-red bg-card p-4 hover:bg-secondary">
+          <span className="font-bold text-sec-red">💊 Drug Safety chapter</span>
+          <span className="block text-sm text-muted-foreground">Pregnancy, children, breastfeeding, drug–drug and drug–food interactions, timing with meals, blood dyscrasias, movement disorders, cognition, organ toxicities, monitoring and 33 parts in all.</span>
+        </Link>
+      )}
       <article className="ref-doc" dangerouslySetInnerHTML={{ __html: r.html }} />
     </main>
   );

@@ -38,9 +38,28 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This pathway is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+          {html && <Cascade html={html} />}
         </div>
       </section>
     </main>
+  );
+}
+
+const TONES = ["border-sec-green", "border-sec-orange", "border-primary", "border-sec-red"];
+/** Show each section of a pathway as a numbered step box joined by down arrows. */
+function Cascade({ html }: { html: string }) {
+  const parts = html.split(/(?=<h2[\s>])/i).map((x) => x.trim()).filter(Boolean);
+  return (
+    <ol className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-primary">
+      {parts.map((h, i) => (
+        <li key={i}>
+          {i > 0 && <div aria-hidden className="py-1 text-center text-2xl leading-none text-muted-foreground">↓</div>}
+          <div className={`rounded-md border-l-[6px] border bg-card p-3 shadow-sm ${TONES[i % TONES.length]}`}>
+            <span className="mb-1 inline-block rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">Step {i + 1}</span>
+            <div dangerouslySetInnerHTML={{ __html: h }} />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

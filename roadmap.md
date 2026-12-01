@@ -48,3 +48,6 @@
 - Guides and 200 pathways: writers running; /pathways page
 - [x] Erectile dysfunction, ejaculation and testicular topics moved to Men's Health
 - [x] FPS practice stations moved into the FPS chapter
+- [x] Add Drug Safety Reference PDF as a section of the Therapeutics chapter
+- [x] Exam Studio: tabs for Clinical Guides and Pathways
+- [x] Pathways: show steps as cascades
