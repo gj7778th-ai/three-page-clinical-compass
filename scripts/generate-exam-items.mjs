@@ -238,6 +238,36 @@ if (process.argv.includes('--mcq-trim')) {
   }
   process.exit(0);
 }
+// --station-unspoil: in existing CCE/OSCE/StAMPS openings, remove only wording that states a diagnosis from a test result;
+// raw results stay for the candidate to interpret. Nothing else in the station changes (owner 1 Dec 2026).
+if (process.argv.includes('--station-unspoil')) {
+  const HINT = /(shows?|showed|reveals?|revealed|confirms?|confirmed|consistent with|diagnostic of|suggestive of|in keeping with|diagnosed (with|as))/i;
+  const FIELDS = ['scenario', 'brief', 'candidate_instructions', 'simulated_patient_opening', 'candidate_task'];
+  const doneFile = resolve('drafts/ai-generated/station-unspoil-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  for (const f of ['cce', 'osce', 'stamps']) {
+    const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[f];
+    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items)
+      for (const fl of FIELDS) { const t = st[fl]; const id = `${f}|${st.id}|${fl}`; if (typeof t === 'string' && HINT.test(t) && !done.has(id)) todo.push({ fmt: f, id: st.id, field: fl, key: id, text: t }); }
+  }
+  console.log(JSON.stringify({ unspoil_todo: todo.length }));
+  const words = (t) => String(t).toLowerCase().match(/[a-z0-9.\/%]+/g) ?? [];
+  const okEdit = (o, n) => { const a = words(o), b = words(n); const set = new Set(a); return b.length >= a.length * 0.6 && b.length <= a.length + 3 && b.filter((w) => set.has(w)).length >= b.length * 0.9; };
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Each text is the opening of an exam station. Remove ONLY words that state or interpret a diagnosis from an investigation result (e.g. "CT shows acute appendicitis" -> "CT report: 9 mm non-compressible appendix with periappendiceal fat stranding" if the raw finding is given, otherwise "CT report available"; "ECG consistent with inferior STEMI" -> "ECG attached"). Keep raw values and descriptive findings for the candidate to interpret. Keep known past diagnoses in the history. Change nothing else: same sentences, order, wording and line breaks. If nothing needs removing return the text unchanged. Return JSON {"items":[{"n","text"}]}.\n${batch.map((x, n) => `${n}. ${JSON.stringify(x.text)}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.text ?? ''); if (x && t && t !== x.text && okEdit(x.text, t)) rows.push({ fmt: x.fmt, id: x.id, field: x.field, text: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `station-unspoil-${Date.now()}.json`), JSON.stringify({ station_unspoil: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ unspoil: c + 1, edited: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 if (process.argv.includes('--emq-leadin')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);

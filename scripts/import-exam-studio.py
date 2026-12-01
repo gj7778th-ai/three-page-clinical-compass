@@ -160,6 +160,11 @@ def main(dirs):
         if t and len(t.split()) <= 50: it["scenario"] = t
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
+    # Station openings: remove diagnosis-from-result wording only (--station-unspoil), keyed by format+id+field.
+    for f in sorted(glob.glob("drafts/ai-generated/exam/station-unspoil-*.json")):
+        for r in json.load(open(f)).get("station_unspoil", []):
+            for it in pools.get(r["fmt"], {}).values():
+                if str(it.get("id")) == str(r["id"]) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
