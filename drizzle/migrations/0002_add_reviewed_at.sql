@@ -1,0 +1,1 @@
+ALTER TABLE public.content_overrides ADD COLUMN IF NOT EXISTS reviewed_at timestamptz;

@@ -81,3 +81,5 @@
 - [x] Part 1 banner; owner-only review/edit/save/delete on sheets
 
 - [ ] ENT/oral signs 0122–0171 on /signs: text done; pictures wait on the image archive (set "image" in public/signs/ent-oral.json)
+- [x] Citations with publisher links and currency flags, review box (2-year cycle) and owner review status list on presentation sheets
+- [x] Station analytics: submissions, scores/pass, retries (built-in visitor analytics)

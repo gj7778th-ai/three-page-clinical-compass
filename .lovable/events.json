@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.station_retried": {
+      "event_schema_version": 1,
+      "description": "A candidate pressed Retry station to attempt a station again.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "station_id"
+        ],
+        "type": "object"
+      }
+    },
+    "project.station_scored": {
+      "event_schema_version": 1,
+      "description": "A candidate recorded their self-mark for a station after submitting.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "critical_error": {
+            "type": "boolean"
+          },
+          "format": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "score_pct": {
+            "type": "number"
+          },
+          "source": {
+            "enum": [
+              "generated",
+              "original"
+            ],
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "station_id",
+          "source",
+          "score_pct",
+          "passed",
+          "critical_error"
+        ],
+        "type": "object"
+      }
+    },
+    "project.station_submitted": {
+      "event_schema_version": 1,
+      "description": "A candidate submitted a CCE, OSCE or StAMPS station (or its timer ran out).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "generated",
+              "original"
+            ],
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          },
+          "timed_out": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "format",
+          "station_id",
+          "source",
+          "timed_out"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

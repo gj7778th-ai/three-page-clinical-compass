@@ -58,7 +58,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
   const updateTask = (key: string, value: string) => updateMany({ [key]: value });
-  const finish = () => { const found = autoDetected(item, allAnswers()); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  const finish = () => { const found = autoDetected(item, allAnswers()); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
   useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const advance = () => {
     const cur = steps[step];
@@ -70,7 +70,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     if (step >= steps.length - 1) return finish();
     updateMany({ __step: String(step + 1) });
   };
-  const restart = () => { setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
+  const restart = () => { window.__lovableEvents?.track?.("project.station_retried", { format, station_id: item.id }); setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
 
   useEffect(() => {
     setDraft(loadPadDraft(item.id));
@@ -91,6 +91,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
 
   const handleSaveSelfMark = () => {
     setSaved(true);
+    window.__lovableEvents?.track?.("project.station_scored", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", score_pct: Math.round((score.earned / Math.max(1, score.possible)) * 100), passed: score.passed, critical_error: criticalFlag });
     onRecord({
       id: item.id,
       format,

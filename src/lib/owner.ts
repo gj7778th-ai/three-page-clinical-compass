@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export type OverrideKind = "presentation" | "condition" | "reference" | "guide" | "pathway" | "gp-aid" | "exam" | "history";
-export type Override = { kind: string; key: string; status: string; review_note: string | null; body: string | null; deleted: boolean; updated_at: string };
+export type Override = { kind: string; key: string; status: string; review_note: string | null; body: string | null; deleted: boolean; updated_at: string; reviewed_at?: string | null };
 
 /** True only when the signed-in user holds the admin (owner) role in user_roles. Hides UI; the database enforces writes. */
 export function useIsOwner(): boolean {
@@ -39,8 +39,8 @@ export function useAllOverrides(kind: OverrideKind) {
   return useQuery({
     queryKey: ["overrides", kind],
     queryFn: async () => {
-      const { data } = await supabase.from("content_overrides").select("key,deleted,status").eq("kind", kind);
-      return (data ?? []) as Pick<Override, "key" | "deleted" | "status">[];
+      const { data } = await supabase.from("content_overrides").select("key,deleted,status,reviewed_at,updated_at").eq("kind", kind);
+      return (data ?? []) as Pick<Override, "key" | "deleted" | "status" | "reviewed_at" | "updated_at">[];
     },
     staleTime: 60_000,
   });
@@ -49,7 +49,7 @@ export function useAllOverrides(kind: OverrideKind) {
 export function useSaveOverride(kind: OverrideKind, key: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (patch: Partial<Pick<Override, "status" | "review_note" | "body" | "deleted">>) => {
+    mutationFn: async (patch: Partial<Pick<Override, "status" | "review_note" | "body" | "deleted" | "reviewed_at">>) => {
       const { error } = await supabase.from("content_overrides").upsert({ kind, key, ...patch, updated_at: new Date().toISOString() });
       if (error) throw new Error(error.message);
     },

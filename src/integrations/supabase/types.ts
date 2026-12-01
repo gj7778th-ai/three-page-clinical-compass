@@ -21,6 +21,7 @@ export type Database = {
           key: string
           kind: string
           review_note: string | null
+          reviewed_at: string | null
           status: string
           updated_at: string
         }
@@ -31,6 +32,7 @@ export type Database = {
           key: string
           kind: string
           review_note?: string | null
+          reviewed_at?: string | null
           status?: string
           updated_at?: string
         }
@@ -40,6 +42,7 @@ export type Database = {
           key?: string
           kind?: string
           review_note?: string | null
+          reviewed_at?: string | null
           status?: string
           updated_at?: string
         }

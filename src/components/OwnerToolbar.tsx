@@ -27,7 +27,7 @@ export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: Over
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">Owner tools</span>
         <span className="rounded bg-secondary px-2 py-0.5 text-xs">Status: {o?.deleted ? "deleted" : o?.status ?? "unreviewed"}{o?.body ? " · edited" : ""}</span>
-        <button className={`${btn} bg-emerald-700 text-white`} onClick={() => save.mutate({ status: "reviewed" })}>✔ Mark reviewed</button>
+        <button className={`${btn} bg-emerald-700 text-white`} onClick={() => save.mutate({ status: "reviewed", reviewed_at: new Date().toISOString() })}>✔ Mark reviewed</button>
         <button className={`${btn} bg-orange-700 text-white`} onClick={() => save.mutate({ status: "needs-work" })}>⚑ Needs work</button>
         <button className={`${btn} border bg-background`} onClick={openEdit}>✎ Edit</button>
         {o?.deleted
