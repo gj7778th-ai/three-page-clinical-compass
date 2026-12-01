@@ -83,4 +83,5 @@
 - [ ] ENT/oral signs 0122–0171 on /signs: text done; pictures wait on the image archive (set "image" in public/signs/ent-oral.json)
 - [x] Citations with publisher links and currency flags, review box (2-year cycle) and owner review status list on presentation sheets
 - [x] Station analytics: submissions, scores/pass, retries (built-in visitor analytics)
-- [ ] Answer: where ECG presentations are (asked Dec 1) — ECG strips sit inside cardiovascular sheets; no standalone ECG chapter yet
+- [x] ECG question answered; chapter built
+- [x] ECG Interpretation chapter: 17 topic pages at /ecg/$slug (Dec 1)

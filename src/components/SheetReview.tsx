@@ -1,11 +1,11 @@
-import { useOverride } from "@/lib/owner";
+import { useOverride, type OverrideKind } from "@/lib/owner";
 import { parseCitation, FLAG_LABEL, nextReviewDue, reviewState } from "@/lib/citations";
 
 const fmt = (d: string | Date) => new Date(d).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
 
 /** Review box shown above each presentation sheet: last reviewed, reviewer and next review due. */
-export function ReviewBox({ num }: { num: number }) {
-  const { data: o } = useOverride("presentation", String(num));
+export function ReviewBox({ num, kind = "presentation", id }: { num?: number; kind?: OverrideKind; id?: string }) {
+  const { data: o } = useOverride(kind, id ?? String(num));
   const at = o?.status === "reviewed" ? o.reviewed_at ?? o.updated_at : null;
   const state = reviewState(at);
   const tone = state === "current" ? "border-emerald-600 bg-emerald-50 text-emerald-950" : state === "overdue" ? "border-red-600 bg-red-50 text-red-950" : "border-border bg-muted text-foreground";
