@@ -91,8 +91,43 @@ const hardOk = (i) => ok.mcq(i) && words(i.scenario) >= 100 && i.options.length 
 // --upgrade: rewrite existing CCE/OSCE stations into long, complex, multi-task stations (owner request 30 Nov 2026).
 const UPGRADE = process.argv.includes('--upgrade');
 const origOf = (b) => b.scenario ?? b.stem ?? b.brief ?? b.candidate_task ?? b.title; // same field order as key() in import-exam-studio.py
-const UP_SHAPE = '{"title" (neutral, never names the diagnosis),"scenario" (candidate brief 150-250 words: age, sex, setting, past history, medicines, social context, vital signs, available results; includes competing diagnoses, one hidden red flag and a complicating factor such as multimorbidity, interacting medicine, resistant patient or third party),"candidate_tasks":[6-8 strings covering history, focused examination, interpreting results, explaining diagnosis, shared management with medicines and doses, ethics or legal where relevant, safety-netting and follow-up],"simulated_patient_opening","actor_prompts":[one per task, each revealing new information such as a result or new symptom only when asked],"examination_findings" (string given on request),"examiner_checklist":[15-25 x {"domain" (RACGP domain),"marks":1-3,"expected_evidence","vital":bool}],"model_answer" (paragraph per task),"critical_errors":[3-6],"time_minutes":"15"}';
-const upOk = (i) => i.title && words(i.scenario) >= 150 && Array.isArray(i.candidate_tasks) && i.candidate_tasks.length >= 6 && Array.isArray(i.actor_prompts) && i.actor_prompts.length >= 5 && Array.isArray(i.examiner_checklist) && i.examiner_checklist.length >= 15 && words(i.model_answer) >= 150 && Array.isArray(i.critical_errors) && i.critical_errors.length >= 3;
+const UP_SHAPE = '{"title" (neutral, never names the diagnosis),"scenario" (concise candidate brief 80-120 words: age, sex, setting, reason for visit and only key background; leave other details for actor prompts, examination findings and results; includes competing diagnoses, one hidden red flag and a complicating factor such as multimorbidity, interacting medicine, resistant patient or third party),"candidate_tasks":[6-8 strings covering history, focused examination, interpreting results, explaining diagnosis, shared management with medicines and doses, ethics or legal where relevant, safety-netting and follow-up],"simulated_patient_opening","actor_prompts":[one per task, each revealing new information such as a result or new symptom only when asked],"examination_findings" (string given on request),"lab_report" (ONLY when asked for in this request: [5-12 x {"test","result","unit","range" (Australian adult reference range),"flag":"H"|"L"|""}] realistic results the candidate interprets; add a task to interpret it and a checklist item marking that interpretation),"examiner_checklist":[15-25 x {"domain" (RACGP domain),"marks":1-3,"expected_evidence","vital":bool}],"model_answer" (paragraph per task),"critical_errors":[3-6],"time_minutes":"15"}';
+const labOk = (l) => l === undefined || (Array.isArray(l) && l.length >= 3 && l.every((r) => r && r.test && r.result !== undefined && r.range !== undefined));
+const upOk = (i) => i.title && words(i.scenario) >= 70 && words(i.scenario) <= 130 && labOk(i.lab_report) && Array.isArray(i.candidate_tasks) && i.candidate_tasks.length >= 6 && Array.isArray(i.actor_prompts) && i.actor_prompts.length >= 5 && Array.isArray(i.examiner_checklist) && i.examiner_checklist.length >= 15 && words(i.model_answer) >= 150 && Array.isArray(i.critical_errors) && i.critical_errors.length >= 3;
+// --trim: shorten already-upgraded CCE/OSCE briefs to 80-120 words, adding a lab report to every third (owner 1 Dec 2026).
+if (process.argv.includes('--trim')) {
+  const { readdirSync } = await import('node:fs');
+  const doneFile = resolve(OUT, `trimmed-${fmt}.json`);
+  const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  for (const f of readdirSync(OUT).filter((f) => f.startsWith(`${fmt}-upgrade-`)).sort())
+    for (const i of JSON.parse(readFileSync(resolve(OUT, f), 'utf8'))[fmt] ?? []) if (words(i.scenario) > 130 && !done.has(String(i.replaces_scenario))) todo.push(i);
+  let k = 0;
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, per); const out = [];
+    try {
+      const r = await generateResponse({ model: MODEL, instructions: RULES,
+        input: [{ role: 'user', content: `For each ${fmt.toUpperCase()} station below, rewrite ONLY the candidate brief to 80-120 words (keep age, sex, setting, reason for visit and key background; drop detail already in actor prompts, findings or results). For stations marked lab:true also write a realistic lab_report [5-12 x {"test","result","unit","range" (Australian adult reference range),"flag":"H"|"L"|""}] consistent with the case, one extra candidate task to interpret it and one checklist item {"domain","marks":2,"expected_evidence","vital":false}. Return JSON {"items":[{"scenario","lab_report"?,"extra_task"?,"extra_check"?}]} in the same order. Stations:\n${JSON.stringify(batch.map((b, n) => ({ lab: (k + n) % 3 === 0, title: b.title, scenario: b.scenario, tasks: b.candidate_tasks, findings: b.examination_findings })))}` }],
+        text: { format: { type: 'json_object' } } });
+      const got = JSON.parse(textOf(r)).items ?? [];
+      batch.forEach((b, n) => {
+        const g = got[n]; if (!g || words(g.scenario) < 70 || words(g.scenario) > 130 || !labOk(g.lab_report)) return;
+        const tasks = g.lab_report && g.extra_task ? [...b.candidate_tasks, g.extra_task] : b.candidate_tasks;
+        const it = { ...b, scenario: g.scenario, candidate_tasks: tasks, candidate_task: fmt === 'osce' ? tasks.join(' ') : undefined };
+        if (g.lab_report) { it.lab_report = g.lab_report; if (g.extra_check?.expected_evidence) it.examiner_checklist = [...b.examiner_checklist, g.extra_check]; }
+        out.push(it);
+      });
+      k += batch.length;
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
+    }
+    for (const o of out) done.add(String(o.replaces_scenario));
+    if (out.length) { writeFileSync(resolve(OUT, `${fmt}-upgrade-${Date.now()}.json`), JSON.stringify({ [fmt]: out }), { flag: 'wx' }); writeFileSync(doneFile, JSON.stringify([...done])); }
+    console.log(JSON.stringify({ fmt, trim: c + 1, trimmed: out.length, of: batch.length, left: todo.length }));
+  }
+  process.exit(0);
+}
 if (UPGRADE) {
   const doneFile = resolve(OUT, `upgraded-${fmt}.json`);
   const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
@@ -104,7 +139,7 @@ if (UPGRADE) {
     const out = [];
     try {
       const r = await generateResponse({ model: MODEL, instructions: RULES,
-        input: [{ role: 'user', content: `Rewrite each of these ${fmt.toUpperCase()} stations into a harder, richer fellowship station on the SAME clinical problem. Return JSON {"items":[...]} in the same order, each shape ${UP_SHAPE}. Original stations:\n${JSON.stringify(batch.map((b) => ({ title: b.title, scenario: origOf(b), tasks: b.candidate_tasks ?? b.candidate_task, rubric: b.examiner_rubric ?? b.examiner_checklist })))}` }],
+        input: [{ role: 'user', content: `Rewrite each of these ${fmt.toUpperCase()} stations into a harder, richer fellowship station on the SAME clinical problem. Include lab_report for station numbers ${batch.map((_, n) => n).filter((n) => (c + n) % 3 === 0).map((n) => n + 1).join(', ') || 'none'}; omit it for the others. Return JSON {"items":[...]} in the same order, each shape ${UP_SHAPE}. Original stations:\n${JSON.stringify(batch.map((b) => ({ title: b.title, scenario: origOf(b), tasks: b.candidate_tasks ?? b.candidate_task, rubric: b.examiner_rubric ?? b.examiner_checklist })))}` }],
         text: { format: { type: 'json_object' } } });
       const got = JSON.parse(textOf(r)).items ?? [];
       batch.forEach((b, n) => { const i = got[n]; if (i && upOk(i)) out.push({ ...i, candidate_task: fmt === 'osce' ? i.candidate_tasks.join(' ') : undefined, replaces_scenario: origOf(b), replaces_title: b.title, upgraded: true, topic: b.topic, difficulty: 'difficult', source: 'AI-upgraded (development)', review: 'AI-drafted, unreviewed' }); });

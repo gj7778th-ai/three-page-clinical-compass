@@ -30,6 +30,8 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
   const findings = text(it["examination_findings"]);
   const model = text(it["model_answer"] ?? it["model_answer_brief"]);
   const [showFindings, setShowFindings] = useState(false);
+  const labs = Array.isArray(it["lab_report"]) ? (it["lab_report"] as { test?: string; result?: unknown; unit?: string; range?: string; flag?: string }[]) : [];
+  const [showLabs, setShowLabs] = useState(false);
 
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
   useEffect(() => { if (started && left === 0 && stage < 2) finish(); }, [left, started]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -81,6 +83,11 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
       {started && findings && (showFindings
         ? <div className="rounded-md border bg-card p-3"><b>Examination findings</b><p className="mt-1 whitespace-pre-line">{findings}</p></div>
         : <button onClick={() => setShowFindings(true)} className="rounded border px-2 py-1">🩺 Request examination findings</button>)}
+      {started && labs.length > 0 && (showLabs
+        ? <div className="rounded-md border bg-card p-3"><b>Results – lab report</b>
+            <table className="mt-1 w-full text-sm"><thead><tr className="bg-secondary text-left"><th className="p-1">Test</th><th className="p-1">Result</th><th className="p-1">Units</th><th className="p-1">Reference range</th><th className="p-1">Flag</th></tr></thead>
+              <tbody>{labs.map((l, i) => { const f = String(l.flag ?? "").toUpperCase(); const c = f === "H" ? "font-bold text-sec-red" : f === "L" ? "font-bold text-blue-700" : ""; return <tr key={i} className="border-t"><td className="p-1">{l.test}</td><td className={`p-1 ${c}`}>{String(l.result ?? "")}</td><td className="p-1">{l.unit}</td><td className="p-1">{l.range}</td><td className={`p-1 ${c}`}>{f}</td></tr>; })}</tbody></table></div>
+        : <button onClick={() => setShowLabs(true)} className="rounded border px-2 py-1">🧪 Show lab report</button>)}
       {started && stage < 2 && (<>
         <label className="block"><b>Your answer</b> <span className="text-muted-foreground">(type what you would say and do: history, examination, investigations, management, safety-netting)</span>
           <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={10} aria-label="Your answer" className="mt-1 w-full rounded-md border bg-card p-2" /></label>

@@ -89,6 +89,8 @@ def main(dirs):
         for it in repl[fmt]:
             ok_ = norm(it["replaces_scenario"])
             if ok_ not in pools[fmt]:
+                ok_ = next((k for k, v in pools[fmt].items() if v.get("upgraded") and norm(v.get("replaces_scenario") or "") == norm(it["replaces_scenario"])), ok_)
+            if ok_ not in pools[fmt]:
                 t = it.get("replaces_title") or it["replaces_scenario"]
                 ok_ = next((k for k, v in pools[fmt].items() if not v.get("upgraded") and v.get("title") == t), ok_)
             if ok_ in pools[fmt]: pools[fmt][ok_] = it
