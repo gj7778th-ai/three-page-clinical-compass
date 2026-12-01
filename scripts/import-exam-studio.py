@@ -8,6 +8,21 @@ FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
 OUT = "public/exam-studio"; CHUNK = 250
 
+BLUEPRINT = re.compile(r"[^.;\n]*(curricul|blueprint|\bAMC\b|\bGMC\b|\bcolleges?\b)[^.;\n]*[.;]?\s*", re.I)
+SKIPK = {"id", "sid", "source", "source_status", "derived_from", "review", "review_status", "tags", "atlas_link"}
+def strip_blueprint(x):
+    if isinstance(x, dict):
+        for k, v in list(x.items()):
+            if k in SKIPK: continue
+            if isinstance(v, str):
+                n = BLUEPRINT.sub("", v).strip()
+                if n != v: x[k] = n or v if k in ("scenario", "stem", "answer_text") else n
+            else: strip_blueprint(v)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            if isinstance(v, str) and BLUEPRINT.search(v): x[i] = BLUEPRINT.sub("", v).strip() or v
+            else: strip_blueprint(v)
+
 def tidy_stem(s):
     s = re.sub(r"(?im)^\s*(presentation|examination|history|findings|vitals)\s*:\s*", "", str(s))
     s = re.sub(r"\s*\n+\s*", "; ", s.strip())
@@ -50,7 +65,7 @@ def hint(it):
 def plausible_mcq(it):
     """Same gate as plausibleMcq in generate-exam-items.mjs: long stem, options of similar length."""
     lens = [len(str(o)) for o in it.get("options", [])]
-    return len(str(it.get("scenario", "")).split()) >= 45 and lens and max(lens) <= 2.5 * max(8, min(lens))
+    return len(str(it.get("scenario", "")).split()) >= 35 and lens and max(lens) <= 2.5 * max(8, min(lens))
 
 def bank_items():
     """Former Exam Bank units (public/exam/*.json) mapped into Exam Studio shapes, so both live in one bank."""
@@ -135,6 +150,15 @@ def main(dirs):
         for i, v in enumerate(it.get("vignettes", [])):
             t = trims.get((k0, i))
             if t and len(t.split()) <= 60: v["stem"] = t
+    # MCQ scenario trims (--mcq-trim, keyed by id) and removal of curriculum/blueprint/college mentions everywhere.
+    mt = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/mcq-trim-*.json")):
+        for r in json.load(open(f)).get("mcq_trim", []): mt[r["key"]] = r["stem"]
+    for it in pools["mcq"].values():
+        t = mt.get(str(it.get("id", it.get("sid"))))
+        if t and len(t.split()) <= 50: it["scenario"] = t
+    for fmt in FMT:
+        for it in pools[fmt].values(): strip_blueprint(it)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}

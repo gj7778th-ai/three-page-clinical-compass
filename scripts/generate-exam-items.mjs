@@ -9,7 +9,7 @@ import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@
 export const MODEL = 'openai/gpt-6.1-terra';
 const TARGET = { mcq: 7000, emq: 5000, kfp: 1000, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (~4,000 cases)
 const SHAPE = {
-  mcq: '{"title","scenario" (AKT-style vignette of 3-5 lines, 45-90 words, like Oxford/Nasir Shah books: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"question_type","options":[5 short strings, each 1-10 words, realistic and homogeneous, no padding],"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
+  mcq: '{"title","scenario" (AKT-style vignette of 2-4 lines, 35-50 words (up to 120 only when it includes a lab table, chart or pathology report), like Oxford/Nasir Shah books: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"question_type","options":[5 short strings, each 1-10 words, realistic and homogeneous, no padding],"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
   emq: '{"theme","question_type","lead_in","options":[12-15 strings, all of the question_type kind, 1-6 words each],"vignettes":[8-10 x {"stem","answer_index","answer_text","brief_explanation"}]}',
   kfp: '{"title","scenario","task" ("Select up to N…"),"options":[10-15 strings],"correct_indices":[2-6 ints],"answer_texts":[…],"explanation","option_by_option_v4":[one per option]}',
   stamps: '{"title","scenario" (rural/remote ACRRM StAMPS),"tasks":[4 strings],"examiner_essentials","critical_errors","scoring_guidance"}',
@@ -35,12 +35,13 @@ StAMPS, CCE and OSCE: the scenario field alone must be 150-250 words; complex, r
 export function plausibleMcq(i) {
   const words = String(i.scenario ?? '').trim().split(/\s+/).length;
   const lens = (i.options ?? []).map((o) => String(o).length);
-  return words >= 45 && words <= 95 && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
+  const tab = /\|.*\||\breport\b|\bresults?:/i.test(String(i.scenario ?? ''));
+  return words >= 35 && words <= (tab ? 120 : 50) && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
 }
 const words = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
 const ok = {
   mcq: (i) => i.question_type in MCQ_TYPES && Array.isArray(i.options) && i.options.length >= 5 && Number.isInteger(i.correct_index) && i.correct_index < i.options.length && plausibleMcq(i),
-  emq: (i) => Array.isArray(i.options) && i.options.length >= 8 && i.options.every((o) => String(o).split(/\s+/).length <= 6) && typeof i.lead_in === 'string' && i.vignettes?.every?.((v) => { const w = String(v.stem).split(/\s+/).length; return w >= 40 && w <= 95; }) && Array.isArray(i.vignettes) && i.vignettes.length >= 8 && i.vignettes.length <= 10 && i.vignettes.every((v) => Number.isInteger(v.answer_index) && v.answer_index < i.options.length),
+  emq: (i) => Array.isArray(i.options) && i.options.length >= 8 && i.options.every((o) => String(o).split(/\s+/).length <= 6) && typeof i.lead_in === 'string' && i.vignettes?.every?.((v) => { const w = String(v.stem).split(/\s+/).length; return w >= 30 && w <= (/\|.*\||\breport\b|\bresults?:/i.test(String(v.stem)) ? 120 : 50); }) && Array.isArray(i.vignettes) && i.vignettes.length >= 8 && i.vignettes.length <= 10 && i.vignettes.every((v) => Number.isInteger(v.answer_index) && v.answer_index < i.options.length),
   kfp: (i) => words(i.scenario ?? i.case ?? i.stem) >= 45 && words(i.scenario ?? i.case ?? i.stem) <= 130 && Array.isArray(i.options) && i.options.length >= 10 && Array.isArray(i.correct_indices) && i.correct_indices.length && i.correct_indices.every((n) => Number.isInteger(n) && n < i.options.length),
   stamps: (i) => i.title && words(i.scenario) >= 90 && Array.isArray(i.tasks) && i.tasks.length >= 3 && i.tasks.length <= 5,
   cce: (i) => i.title && words(i.scenario) >= 90 && i.model_answer && Array.isArray(i.critical_errors) && i.critical_errors.length >= 2,
@@ -194,14 +195,38 @@ if (process.argv.includes('--emq-trim')) {
   const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
   const wc = (t) => String(t).trim().split(/\s+/).length;
   const doneFile = resolve('drafts/ai-generated/emq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
-  const todo = []; for (const e of sets) e.vignettes.forEach((v, i) => { const id = kid(e) + '#' + i; if (wc(v.stem) > 60 && !done.has(id)) todo.push({ key: kid(e), i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
+  const todo = []; for (const e of sets) e.vignettes.forEach((v, i) => { const id = kid(e) + '#' + i; if (wc(v.stem) > 50 && !/\|.*\|/.test(v.stem) && !done.has(id)) todo.push({ key: kid(e), i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
   console.log(JSON.stringify({ trim_todo: todo.length }));
   for (let c = 0; c < calls && todo.length; c++) {
     const batch = todo.splice(0, 20);
     try {
-      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Shorten each EMQ scenario to 35-60 words, one paragraph, no lists. Keep age, sex, the key discriminating findings and any vital numbers needed so the stated answer stays the single best answer. Never name the answer or diagnosis. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
-      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 25 && wc(t) <= 60 && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Shorten each EMQ scenario to 35-50 words (keep any lab table or report intact), one paragraph, no lists. Keep age, sex, the key discriminating findings and any vital numbers needed so the stated answer stays the single best answer. Never name the answer or diagnosis. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 25 && wc(t) <= 50 && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
       if (rows.length) writeFileSync(resolve(OUT, `emq-trim-${Date.now()}.json`), JSON.stringify({ emq_trim: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ trim: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --mcq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
+if (process.argv.includes('--mcq-trim')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const kid = (e) => String(e.id ?? e.sid);
+  const wc = (t) => String(t).trim().split(/\s+/).length;
+  const doneFile = resolve('drafts/ai-generated/mcq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = []; for (const e of sets) { const v = { stem: e.scenario ?? '' }; const id = kid(e); if (wc(v.stem) > 50 && !/\|.*\||\breport\b/i.test(v.stem) && !done.has(id)) todo.push({ key: id, i: 0, id, stem: v.stem, answer: e.answer_text ?? e.options[e.correct_index] }); }
+  console.log(JSON.stringify({ trim_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Shorten each MCQ scenario to 35-50 words (keep any lab table or report intact), one paragraph, no lists. Keep age, sex, the key discriminating findings and any vital numbers needed so the stated answer stays the single best answer. Never name the answer or diagnosis. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 25 && wc(t) <= 50 && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `mcq-trim-${Date.now()}.json`), JSON.stringify({ mcq_trim: rows }), { flag: 'wx' });
       batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ trim: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
@@ -240,7 +265,7 @@ for (let c = 0; c < calls; c++) {
   const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
   let etype = EMQ_ROTATION[c % EMQ_ROTATION.length]; if (etype === 'other') { const ks = Object.keys(EMQ_OTHER); etype = ks[(Date.now() / 1000 | 0) % ks.length]; }
   const elead = EMQ_LEAD[etype] ?? EMQ_OTHER[etype];
-  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${elead}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : etype === 'management' ? 'concrete management step' : etype + ' choice'} (no mixing kinds); each vignette stem 35-60 words, one short paragraph, no bullet lists.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
+  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${elead}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : etype === 'management' ? 'concrete management step' : etype + ' choice'} (no mixing kinds); each vignette stem 35-50 words (longer only when it carries a chart, table or pathology report), one short paragraph.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,

@@ -52,4 +52,4 @@
 - Highlighting in src/lib/highlight.ts (shared); tab-N colours from src/lib/tabColors.ts; PW#/G# computed from list order — why: one scheme, stable numbers.
 - GP Aids: src/lib/gpAids.ts (tested), /gp-aids — why: static, zero runtime AI.
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
-- EMQ scenarios ≤60 words: importer tidies stems, merges emq-trim-*.json (--emq-trim) — why: owner wants short cases.
+- EMQ/MCQ scenarios 35–50 words (except charts/tables/reports): importer tidies stems, merges emq-trim-*.json (--emq-trim) — why: owner wants short cases.

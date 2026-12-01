@@ -65,3 +65,5 @@
 - CCE/OSCE/StAMPS: 3-5 tasks only
 - Stop EMQ writing; run MCQ writer
 - Restore original CCE/OSCE format in Exam Studio
+- Trim long MCQs (e.g. MCQ 0004) and remove curriculum/blueprint/college mentions from items
+- Scenario length 35–50 words (EMQ+MCQ) unless chart/table/pathology report
