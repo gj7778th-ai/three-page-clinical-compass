@@ -58,7 +58,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
   const updateTask = (key: string, value: string) => updateMany({ [key]: value });
-  const finish = () => { setChecked(autoDetected(item, allAnswers())); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  const finish = () => { const found = autoDetected(item, allAnswers()); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
   useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const advance = () => {
     const cur = steps[step];
@@ -278,7 +278,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-destructive">
                     Critical Safety Errors (Automatic Fail Gate)
                   </h3>
-                  <p className="text-sm text-foreground">{item.criticalErrors}</p>
+                  <p className="text-sm text-foreground whitespace-pre-line">{item.criticalErrors}</p>
                 </div>
               </div>
               <label className="inline-flex items-center gap-2 text-xs font-medium text-destructive cursor-pointer pt-1">
@@ -304,7 +304,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             <div className="space-y-4">
               {checklistGroups.map((group) => (
                 <section key={group} className="space-y-2">
-                  {item.stages && <h4 className="border-b border-border pb-1 text-xs font-semibold text-primary">{group}</h4>}
+                  {(item.stages || checklistGroups.length > 1) && <h4 className="border-b border-border pb-1 text-xs font-semibold text-primary">{group}</h4>}
                   {item.checklist.map((c, idx) => {
                     if ((c.group ?? "Competency checklist") !== group) return null;
                     const isChecked = checked.includes(idx);
@@ -336,6 +336,13 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             </div>
           </div>
 
+          {item.noMarkingGuide && <p className="rounded-md border border-border bg-muted p-3 text-sm">Marking guide not yet available for this station.</p>}
+          {item.caseSummary && (
+            <div className="rounded-md border border-primary/30 bg-secondary/40 p-4 space-y-1.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Case Summary — What Was Required</h3>
+              <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">{item.caseSummary}</p>
+            </div>
+          )}
           {item.modelAnswer && (
             <div className="rounded-md border border-border bg-muted p-4 space-y-1.5">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">

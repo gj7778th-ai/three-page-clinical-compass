@@ -87,3 +87,59 @@ export function stagedPrompt(r: StationResult): string | null {
   const hint = terms(c.text).slice(0, 3).join(", ");
   return `Examiner: "Before we move on — what else would you do now? Think about ${hint}."`;
 }
+
+export type StationRubric = {
+  checklist: { criterion: string; marks: number; detail: string; group: string }[];
+  criticalErrors: string;
+  modelAnswer: string;
+  caseSummary: string;
+  hasGuide: boolean;
+};
+
+const str = (v: unknown) => (v == null ? "" : Array.isArray(v) ? v.map(String).join("\n") : String(v)).trim();
+
+/**
+ * Results rubric for generated stations, built only from text the station already carries:
+ * one group per candidate task (the task itself plus the examiner points that best match it),
+ * then each critical error as its own fail-gate line, a model answer and a case summary.
+ */
+export function buildStationRubric(it: Record<string, unknown>): StationRubric {
+  const tasks = list(it["tasks"] ?? it["candidate_tasks"] ?? it["candidate_task"]).map(String).map((t) => t.trim()).filter(Boolean);
+  const points: { text: string; marks: number; domain: string }[] = [];
+  for (const row of list(it["examiner_checklist"] ?? it["marking_rubric"])) {
+    if (row && typeof row === "object") { const r = row as Record<string, unknown>; points.push({ text: String(r["expected_evidence"] ?? r["item"] ?? r["criterion"] ?? ""), marks: Number(r["marks"]) || 2, domain: String(r["domain"] ?? "") }); }
+    else if (String(row).trim()) points.push({ text: String(row), marks: 2, domain: "" });
+  }
+  const rubricText = str(it["examiner_rubric"]).replace(/^Key clinical concern:[^.]*\.\s*/i, "");
+  for (const t of rubricText ? rubricText.split(/;\s*|\n+/) : []) if (t.trim()) points.push({ text: t.trim(), marks: 2, domain: "" });
+  for (const t of list(it["examiner_essentials"] ?? it["answer_key_points"])) if (String(t).trim()) points.push({ text: String(t), marks: 2, domain: "" });
+  const seen = new Set<string>();
+  const uniq = points.filter((p) => { const k = p.text.toLowerCase(); if (!terms(p.text).length || seen.has(k)) return false; seen.add(k); return true; });
+
+  const groups = tasks.length ? tasks : ["Station requirements"];
+  const byTask: StationRubric["checklist"][] = groups.map((t, i) => tasks.length ? [{ criterion: `Addresses the task: ${t}`, marks: 2, detail: "", group: `Task ${i + 1}` }] : []);
+  uniq.forEach((p, idx) => {
+    let best = -1, bestCov = 0;
+    groups.forEach((t, i) => { const cv = coverage(p.text, t) + coverage(t, p.text); if (cv > bestCov) { bestCov = cv; best = i; } });
+    const i = best >= 0 && bestCov >= 0.2 ? best : Math.min(groups.length - 1, Math.floor((idx * groups.length) / Math.max(1, uniq.length)));
+    byTask[i]!.push({ criterion: p.text, marks: p.marks, detail: p.domain, group: tasks.length ? `Task ${i + 1}` : "Station requirements" });
+  });
+  const crit = list(it["critical_errors"] ?? it["critical_error"]).map(String).map((e) => e.trim()).filter(Boolean);
+  const checklist = [...byTask.flat(), ...crit.map((e) => ({ criterion: e.replace(/^(delays or omits|inappropriately substitutes)[:\s]*/i, (m) => m), marks: 3, detail: "Critical safety step — missing it fails the station", group: "Critical safety steps" }))];
+
+  const modelAnswer = [str(it["model_answer"]), str(it["model_answer_brief"]), str(it["reasoned_answer"]), str(it["answer_explanation"])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join("\n\n")
+    || (list(it["examiner_essentials"] ?? it["answer_key_points"]).map((t) => `• ${String(t)}`).join("\n"));
+  const concern = /^Key clinical concern:\s*([^.]*)\./i.exec(str(it["examiner_rubric"]))?.[1];
+  const summary = [
+    concern ? `Key clinical concern: ${concern}.` : "",
+    tasks.length ? `The candidate was required to: ${tasks.map((t) => t.replace(/\.$/, "")).join("; ")}.` : "",
+    crit.length ? `Safety gate: ${crit.map((c) => c.replace(/\.$/, "")).join("; ")}.` : "",
+  ].filter(Boolean).join("\n");
+  return {
+    checklist,
+    criticalErrors: crit.map((c) => `• ${c}`).join("\n"),
+    modelAnswer,
+    caseSummary: summary,
+    hasGuide: uniq.length + crit.length > 0 || Boolean(modelAnswer),
+  };
+}

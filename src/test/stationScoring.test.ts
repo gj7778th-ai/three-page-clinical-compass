@@ -21,3 +21,23 @@ describe("station marking", () => {
     expect(stagedPrompt(markStation(items, "withhold lithium, serum lithium level, urgent renal function and electrolytes"))).toBeNull();
   });
 });
+
+import { buildStationRubric } from "@/lib/stationScoring";
+describe("generated station rubric", () => {
+  const gen = {
+    candidate_tasks: ["Assess sepsis risk", "Plan joint aspiration"],
+    examiner_rubric: "Key clinical concern: Septic arthritis. Obtain blood cultures for sepsis; Urgent joint aspiration for culture",
+    critical_errors: "Assuming gout excludes infection; Failure to escalate",
+    model_answer_brief: "Aspirate the joint.",
+  };
+  it("groups criteria by task and lists each critical error separately", () => {
+    const r = buildStationRubric(gen);
+    expect(r.checklist.filter((c) => c.group === "Task 2").some((c) => /aspiration/i.test(c.criterion))).toBe(true);
+    expect(r.checklist.filter((c) => c.group === "Critical safety steps")).toHaveLength(2);
+    expect(r.caseSummary).toMatch(/Septic arthritis/);
+    expect(r.hasGuide).toBe(true);
+  });
+  it("reports no marking guide when the station has nothing to mark against", () => {
+    expect(buildStationRubric({ title: "x" }).hasGuide).toBe(false);
+  });
+});

@@ -43,6 +43,9 @@ export function progressiveSteps(item: CceStation | OsceStation): ProgressiveSte
       for (const s of stages.slice(Math.floor(i * stages.length / n), Math.floor((i + 1) * stages.length / n))) byStep[i]!.push(...s.checklist);
     });
   }
+  if (byStep.every((c) => c.length === 0) && item.checklist.some((c) => /^Task \d+$/.test(c.group ?? ""))) {
+    item.checklist.forEach((c) => { const m = /^Task (\d+)$/.exec(c.group ?? ""); const i = m ? Number(m[1]) - 1 : n - 1; byStep[Math.min(n - 1, Math.max(0, i))]!.push(c); });
+  }
   if (byStep.every((c) => c.length === 0)) {
     item.checklist.forEach((c, idx) => {
       let best = -1, bestCov = 0;

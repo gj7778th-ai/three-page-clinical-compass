@@ -108,6 +108,10 @@ export interface CceStation extends EducationalMetadata {
   checklist: RubricItem[];
   criticalErrors: string;
   modelAnswer: string;
+  /** Generated stations: what was required of the candidate, shown after submit. */
+  caseSummary?: string;
+  /** Generated stations with nothing to mark against. */
+  noMarkingGuide?: boolean;
   illustration: ClinicalIllustration | null;
   atlasLink: AtlasLink | null;
   durationMinutes?: number;
@@ -132,6 +136,10 @@ export interface OsceStation extends EducationalMetadata {
   checklist: RubricItem[];
   criticalErrors: string;
   modelAnswer: string;
+  /** Generated stations: what was required of the candidate, shown after submit. */
+  caseSummary?: string;
+  /** Generated stations with nothing to mark against. */
+  noMarkingGuide?: boolean;
   atlasLink: AtlasLink | null;
   durationMinutes?: number;
   passThreshold?: number;
@@ -162,6 +170,10 @@ export interface StampsStation extends EducationalMetadata {
   checklist: RubricItem[];
   criticalErrors: string;
   modelAnswer: string;
+  /** Generated stations: what was required of the candidate, shown after submit. */
+  caseSummary?: string;
+  /** Generated stations with nothing to mark against. */
+  noMarkingGuide?: boolean;
   illustration: ClinicalIllustration | null;
   atlasLink: AtlasLink | null;
 }

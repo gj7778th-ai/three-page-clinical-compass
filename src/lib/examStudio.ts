@@ -31,7 +31,11 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
   const originalIds = new Set(original.map((item) => item['id']));
-  const all = [...original, ...parts.flatMap((p) => p.items).filter((item) => !originalIds.has(item['id']))]; cache.set(f, all); return all;
+  const generated = parts.flatMap((p) => p.items);
+  const byId = new Map(generated.map((item) => [item['id'], item]));
+  // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
+  for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
+  const all = [...original, ...generated.filter((item) => !originalIds.has(item['id']))]; cache.set(f, all); return all;
 }
 /** Parse fields that older batches stored as Python-style list strings. */
 export function asList(v: unknown): string[] {
