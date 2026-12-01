@@ -263,7 +263,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
             <div key={t as string} className="rounded-[2mm] border">
               <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className={`ddx-dots p-[1mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}><span className={t === "Common / Likely" ? "font-semibold text-sec-green" : t === "Less Common" ? "font-semibold text-sec-orange" : "font-semibold text-sec-red"}>{x}</span></li>)}</ul>
+              <ul className={`ddx-dots p-[1mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -355,7 +355,7 @@ export function SheetFour({ p }: { p: Presentation }) {
   );
 }
 
-const GROUPS = [["Common causes", "common", "text-sec-green", "dot-green"], ["Less common causes", "lessCommon", "text-sec-orange", "dot-orange"], ["Rare / must not miss", "rare", "text-sec-red", "dot-red"]] as const;
+const GROUPS = [["Common causes", "common", "bg-sec-green", "dot-green"], ["Less common causes", "lessCommon", "bg-sec-orange", "dot-orange"], ["⚠ Rare / must not miss", "rare", "bg-sec-red", "dot-red"]] as const;
 /** Sort a variant's comma-separated causes under the sheet's own common / less common / rare lists. */
 export function groupByLikelihood(text: string, d?: { common?: string[]; lessCommon?: string[]; rare?: string[] }) {
   const xs = text.split(/\s*[;,]\s*/).map((x) => x.trim()).filter(Boolean);
@@ -370,6 +370,6 @@ export function groupByLikelihood(text: string, d?: { common?: string[]; lessCom
 }
 function DdxGroups({ text, d }: { text: string; d?: { common?: string[]; lessCommon?: string[]; rare?: string[] } }) {
   const g = groupByLikelihood(text, d);
-  const rows = [...GROUPS.map(([label, key, c, dot]) => [label, g[key], c, dot] as const), ["Other causes", g["other"], "text-muted-foreground", "dot-grey"] as const].filter(([, l]) => l.length);
-  return <>{rows.map(([label, list, c, dot]) => <div key={label}><div className={`text-[0.85em] font-bold ${c}`}>{label}</div><ul className={`ddx-dots ${dot}`}>{list.map((x, j) => <li key={j}><b>{x}</b></li>)}</ul></div>)}</>;
+  const rows = [...GROUPS.map(([label, key, c, dot]) => [label, g[key], c, dot] as const), ["Other causes", g["other"], "bg-muted-foreground", "dot-grey"] as const].filter(([, l]) => l.length);
+  return <>{rows.map(([label, list, c, dot]) => <div key={label}><div className={`ddx-head mt-[1mm] rounded-sm px-[1.2mm] py-[0.3mm] text-[0.85em] font-bold text-white ${c}`}>{label}</div><ul className={`ddx-dots ${dot}`}>{list.map((x, j) => <li key={j}>{x}</li>)}</ul></div>)}</>;
 }
