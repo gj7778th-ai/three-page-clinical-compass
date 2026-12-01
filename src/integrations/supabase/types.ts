@@ -48,6 +48,40 @@ export type Database = {
         }
         Relationships: []
       }
+      presentation_review_log: {
+        Row: {
+          changes: string
+          created_at: string
+          follow_up: string
+          follow_up_due: string | null
+          id: string
+          presentation_number: string
+          reviewed_on: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          changes?: string
+          created_at?: string
+          follow_up?: string
+          follow_up_due?: string | null
+          id?: string
+          presentation_number: string
+          reviewed_on?: string
+          updated_at?: string
+        }
+        Update: {
+          changes?: string
+          created_at?: string
+          follow_up?: string
+          follow_up_due?: string | null
+          id?: string
+          presentation_number?: string
+          reviewed_on?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
