@@ -1,3 +1,5 @@
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, type Aid, type Band } from "@/lib/gpAids";
@@ -57,10 +59,15 @@ function Formula({ aid }: { aid: Aid }) {
 
 function AidPage() {
   const { slug } = Route.useParams();
-  const aid = gpAid(slug)!;
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("gp-aid", slug);
+  const base = gpAid(slug)!;
+  const aid = applyJsonOverride(base, ov);
+  if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
       <Link to="/gp-aids" className="text-sm underline">← All GP Aids</Link>
+      <OwnerToolbar kind="gp-aid" id={slug} source={base} />
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{aid.title}</h1>
       <p className="mb-3 text-lg">{aid.what}</p>
       <section className="sec teal mb-3"><h2 className="sec-h">How to use</h2><ul className="list-disc space-y-1 p-3 pl-8">{aid.how.map((h, i) => <li key={i}>{h}</li>)}</ul></section>

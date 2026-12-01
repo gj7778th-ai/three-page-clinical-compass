@@ -1,3 +1,5 @@
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { pathway, PATHWAYS } from "@/lib/pathways";
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/pathways/$slug")({
 
 function GuideSheet() {
   const { slug } = Route.useParams();
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("pathway", slug);
   const p = pathway(slug)!;
   const [html, setHtml] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "missing" | "failed" | "ok">("loading");
@@ -30,9 +34,11 @@ function GuideSheet() {
       .catch(() => live && setState("failed"));
     return () => { live = false; };
   }, [slug]);
+  if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <Link to="/pathways" className="text-sm underline">← All pathways</Link>
+      <OwnerToolbar kind={"pathway"} id={slug} source={html ?? ""} format="html" />
       {(() => { const sys = [...new Set(PATHWAYS.map((x) => x.system))]; const gi = sys.indexOf(p.system); return (
         <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
           <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.system} · PW{p.n}</p>
@@ -44,7 +50,7 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This pathway is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {html && <Cascade html={html} />}
+          {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} />}
         </div>
       </section>
     </main>

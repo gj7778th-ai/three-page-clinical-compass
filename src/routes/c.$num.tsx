@@ -25,6 +25,8 @@ function SignPics({ texts }: { texts: string[] }) {
   );
 }
 
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 export const Route = createFileRoute("/c/$num")({
   loader: async ({ params }) => {
     const c = await loadCondition(Number(params.num));
@@ -70,15 +72,20 @@ function Page() {
 }
 
 function ConditionPage() {
-  const { c } = Route.useLoaderData();
+  const { c: base } = Route.useLoaderData();
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("condition", String(base.n));
+  const c = applyJsonOverride(base, ov);
   const s = c.short, l = c.long, mc = c.mc;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Short Notes");
   const definition = mc?.definition || l.definition || s.summary;
   const riskFactors = mc?.riskFactors ?? [];
   const classification = mc?.classification ?? [];
 
+  if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
+      <OwnerToolbar kind="condition" id={String(base.n)} source={base} />
       <nav className="no-print mb-4 flex gap-4">
         <Link to="/book" className="underline">← Back to book</Link>
         {(() => { const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">

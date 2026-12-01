@@ -19,6 +19,7 @@ import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as ForewordRouteImport } from './routes/foreword'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
+import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as ReviewRouteImport } from './routes/review'
@@ -92,6 +93,11 @@ const GpDomainsRoute = GpDomainsRouteImport.update({
 const LibraryRoute = LibraryRouteImport.update({
   id: '/library',
   path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PanelsRoute = PanelsRouteImport.update({
@@ -226,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
+  '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/review': typeof ReviewRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
+  '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/review': typeof ReviewRoute
@@ -299,6 +307,7 @@ export interface FileRoutesById {
   '/foreword': typeof ForewordRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
+  '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/review': typeof ReviewRoute
@@ -337,6 +346,7 @@ export interface FileRouteTypes {
     | '/foreword'
     | '/gp-domains'
     | '/library'
+    | '/owner'
     | '/panels'
     | '/preview'
     | '/review'
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/foreword'
     | '/gp-domains'
     | '/library'
+    | '/owner'
     | '/panels'
     | '/preview'
     | '/review'
@@ -409,6 +420,7 @@ export interface FileRouteTypes {
     | '/foreword'
     | '/gp-domains'
     | '/library'
+    | '/owner'
     | '/panels'
     | '/preview'
     | '/review'
@@ -446,6 +458,7 @@ export interface RootRouteChildren {
   ForewordRoute: typeof ForewordRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
+  OwnerRoute: typeof OwnerRoute
   PanelsRoute: typeof PanelsRoute
   PreviewRoute: typeof PreviewRoute
   ReviewRoute: typeof ReviewRoute
@@ -542,6 +555,13 @@ declare module '@tanstack/react-router' {
       path: '/library'
       fullPath: '/library'
       preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/panels': {
@@ -726,6 +746,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForewordRoute: ForewordRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
+  OwnerRoute: OwnerRoute,
   PanelsRoute: PanelsRoute,
   PreviewRoute: PreviewRoute,
   ReviewRoute: ReviewRoute,

@@ -1,0 +1,1 @@
+- Owner editing: Review/Edit/Save/Delete via OwnerToolbar (src/components/OwnerToolbar.tsx) writing public.content_overrides (kind,key); pages overlay the override on the unchanged static file; admin role in user_roles granted by trigger to the owner's verified email; owner signs in at /owner with Lovable — why: static bytes stay intact and only the owner can write (RLS).

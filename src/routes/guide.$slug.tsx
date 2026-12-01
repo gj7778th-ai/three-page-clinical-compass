@@ -1,3 +1,5 @@
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { highlight } from "@/lib/highlight";
@@ -19,6 +21,8 @@ export const Route = createFileRoute("/guide/$slug")({
 
 function GuideSheet() {
   const { slug } = Route.useParams();
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("guide", slug);
   const p = chatGuide(slug)!;
   const [html, setHtml] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "missing" | "failed" | "ok">("loading");
@@ -34,9 +38,11 @@ function GuideSheet() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (html && ref.current) highlight(ref.current); }, [html]);
   const groups = [...new Set(CHAT_GUIDES.map((g) => g.group))], gi = groups.indexOf(p.group), gn = CHAT_GUIDES.indexOf(p) + 1;
+  if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <Link to="/guide" className="text-sm underline">← All clinical guides</Link>
+      <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.group} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
@@ -47,7 +53,7 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This guide is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+          {(ov?.body ?? html) && <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />}
         </div>
       </section>
     </main>

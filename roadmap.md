@@ -77,3 +77,5 @@
 - [x] Retrieve original GitHub players and all static exam content; preserve existing bank
 - [x] Restore 4–6 working boxes/tasks, missed-step prompts and full marking/model answers
 - [x] Verify CCE, OSCE and StAMPS on desktop/mobile
+- [x] Colour chapter 68/69 tabs, hide text under headers
+- [x] Part 1 banner; owner-only review/edit/save/delete on sheets

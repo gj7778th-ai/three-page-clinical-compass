@@ -4,6 +4,8 @@ import { presentationChapters } from "@/lib/chapters";
 
 const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { AdminSheets } from "@/components/AdminSheets";
 import { adminKind } from "@/lib/nonClinical";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
@@ -29,7 +31,11 @@ export const Route = createFileRoute("/p/$num")({
 });
 
 function Page() {
-  const { p } = Route.useLoaderData();
+  const { p: base } = Route.useLoaderData();
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("presentation", String(base.number));
+  const p = applyJsonOverride(base, ov);
+  if (ov?.deleted && !owner) return <Withdrawn />;
   const idx = order.findIndex((i) => i.n === p.number);
   const prev = order[idx - 1], next = order[idx + 1];
   return (
@@ -40,6 +46,7 @@ function Page() {
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}
       </nav>
+      <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}

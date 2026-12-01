@@ -109,7 +109,12 @@ function Index() {
       </div>
 
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
-      <h2 id="presentations" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
+      <section id="presentations" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
+        <h2 className="font-display text-3xl font-bold">Part 1 – Patient Presentations &amp; Clinical Aids</h2>
+        <div className="mt-3 flex flex-wrap gap-2 text-base">
+          {["Presentations", "History Taking", "Physical Examination", "GP Aids", "Clinical Guidelines", "Decision Pathways", "Care Plans", "and more"].map((t) => <span key={t} className="part1-chip rounded-md px-3 py-1.5 font-semibold">{t}</span>)}
+        </div>
+      </section>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
         const ci = ci0 + LEAD.length;
@@ -154,8 +159,8 @@ function Index() {
 
       {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
-      <Link to="/guide" className="tab-3 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guidelines chapters — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
-      <Link to="/pathways" className="tab-1 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 200 Clinical Decision Pathways (PW1–PW200)</Link>
+      <Link to="/guide" className="tab-3 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guidelines</Link>
+      <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 Clinical Decision Pathways</Link>
 
       <h2 id="exam-studio" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <section className="studio-panel mb-3 rounded-lg p-5 shadow-md">
@@ -165,7 +170,7 @@ function Index() {
       </section>
 
       {showProc && <>
-      <h2 id="procedures" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
@@ -180,7 +185,7 @@ function Index() {
       })}
       </>}
       {showCond && <>
-      <h2 id="conditions" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;

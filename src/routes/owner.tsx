@@ -1,0 +1,39 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
+import { Button } from "@/components/ui/button";
+import { lovable } from "@/integrations/lovable/index";
+import { supabase } from "@/integrations/supabase/client";
+import { useIsOwner } from "@/lib/owner";
+
+export const Route = createFileRoute("/owner")({
+  head: () => ({ meta: [{ title: "Owner sign-in – GP Atlas" }, { name: "robots", content: "noindex" }] }),
+  component: OwnerPage,
+});
+
+function OwnerPage() {
+  const owner = useIsOwner();
+  const [email, setEmail] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setEmail(s?.user?.email ?? null));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  const signIn = async () => {
+    const r = await lovable.auth.signInWithOAuth("lovable", { redirect_uri: window.location.origin + "/owner" });
+    if (r.error) setErr("Sign-in did not complete. Please try again.");
+  };
+  return (
+    <main className="mx-auto max-w-lg px-4 py-16">
+      <h1 className="mb-4 font-display text-3xl font-bold">Owner &amp; editor sign-in</h1>
+      {!email && <><p className="mb-4">Sign in with your Lovable account to review, edit, save or delete pages.</p>
+        <Button type="button" variant="outline" onClick={signIn}><LovableMark />Continue with Lovable</Button></>}
+      {email && <><p className="mb-2">Signed in as <b>{email}</b>.</p>
+        <p className="mb-4">{owner ? "✔ Owner tools are switched on — open any sheet to see the Review / Edit / Delete bar." : "This account does not have owner access."}</p>
+        <div className="flex gap-2"><Link to="/book" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Go to the Book</Link>
+        <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button></div></>}
+      {err && <p className="mt-3 text-red-700">{err}</p>}
+    </main>
+  );
+}
