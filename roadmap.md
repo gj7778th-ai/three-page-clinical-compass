@@ -79,3 +79,5 @@
 - [x] Verify CCE, OSCE and StAMPS on desktop/mobile
 - [x] Colour chapter 68/69 tabs, hide text under headers
 - [x] Part 1 banner; owner-only review/edit/save/delete on sheets
+
+- [ ] Add 50 ENT/oral signs (0122–0171) as structured entries + comparison tables in /signs, ready for images

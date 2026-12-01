@@ -14,7 +14,7 @@ export function workingTasks(item: CceStation | OsceStation): WorkingTask[] {
     });
   }
   const tasks = "candidateTasks" in item ? item.candidateTasks : [];
-  if (tasks.length >= 4) {
+  if (tasks.length >= 2) {
     const count = Math.min(6, tasks.length);
     return Array.from({ length: count }, (_, i) => ({ key: `task-${i}`, label: `Task ${i + 1}`, task: tasks.slice(Math.floor(i * tasks.length / count), Math.floor((i + 1) * tasks.length / count)).join("\n") }));
   }
