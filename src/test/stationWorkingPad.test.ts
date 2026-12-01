@@ -14,3 +14,24 @@ describe('4–6 station answer tasks', () => {
     for (const stage of stages) expect(tasks.some((task) => task.task.includes(stage.question))).toBe(true);
   });
 });
+import { progressiveSteps, stepPrompt, autoDetected } from '@/lib/stationWorkingPad';
+describe('progressive station tasks', () => {
+  const st = {
+    ...station, patientPrompts: [], candidateTasks: ['Take a focused history', 'Examine', 'Explain diagnosis', 'Plan management and safety-netting'],
+    checklist: [{ criterion: 'Asks about jaw claudication and visual loss', marks: 2, detail: '' }, { criterion: 'Arranges urgent same-day ESR CRP and escalation', marks: 2, detail: '' }],
+  } as unknown as CceStation;
+  it('shows an indirect prompt when the task answer misses its checklist', () => {
+    const steps = progressiveSteps(st);
+    const s = steps.find((x) => x.checks.length)!;
+    expect(stepPrompt(s, 'I would say hello')).not.toBeNull();
+  });
+  it('moves on without a prompt when the checklist is covered', () => {
+    const steps = progressiveSteps(st);
+    const s = steps.find((x) => x.checks.some((c) => /claudication/.test(c.criterion)))!;
+    const full = s.checks.map((c) => c.criterion).join(' ');
+    expect(stepPrompt(s, full)).toBeNull();
+  });
+  it('pre-ticks checklist items found in the answers', () => {
+    expect(autoDetected(st, 'urgent same-day ESR CRP escalation arranged')).toEqual([1]);
+  });
+});

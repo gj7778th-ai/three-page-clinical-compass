@@ -1,4 +1,4 @@
-import type { CceStation, OsceStation } from "./exam-types";
+import type { CceStation, OsceStation, RubricItem } from "./exam-types";
 import { coverage, MET } from "./stationScoring";
 
 export type WorkingTask = { key: string; label: string; task: string };
@@ -27,4 +27,50 @@ export function missedTaskPrompt(item: CceStation | OsceStation, answer: string)
   if (stage?.prompt) return stage.prompt;
   const missing = item.checklist.find((c) => /urgent|emergency|safety|tetanus|foreign body|irrigat|escalat/i.test(c.criterion) && coverage(c.criterion, answer) < MET);
   return missing ? "Examiner: Before finishing, reconsider immediate safety, escalation and follow-up. Is any essential step missing?" : null;
+}
+export type ProgressiveStep = WorkingTask & { prompt: string; disclosure: string; checks: RubricItem[] };
+const GENERIC_PROMPT = "Examiner: \"Is there anything else you would like to ask, check or explain before we move on?\"";
+
+/** One step per working task; each carries the checklist items it is marked against and an indirect prompt. */
+export function progressiveSteps(item: CceStation | OsceStation): ProgressiveStep[] {
+  const tasks = workingTasks(item);
+  const stages = item.stages ?? [];
+  const actorPrompts = "patientPrompts" in item ? item.patientPrompts : item.actorPrompts;
+  const n = tasks.length;
+  const byStep: RubricItem[][] = tasks.map(() => []);
+  if (stages.length >= 4) {
+    tasks.forEach((_, i) => {
+      for (const s of stages.slice(Math.floor(i * stages.length / n), Math.floor((i + 1) * stages.length / n))) byStep[i]!.push(...s.checklist);
+    });
+  }
+  if (byStep.every((c) => c.length === 0)) {
+    item.checklist.forEach((c, idx) => {
+      let best = -1, bestCov = 0;
+      tasks.forEach((t, i) => { const cv = coverage(c.criterion, `${t.label} ${t.task}`); if (cv > bestCov) { bestCov = cv; best = i; } });
+      byStep[best >= 0 && bestCov >= 0.2 ? best : Math.min(n - 1, Math.floor(idx * n / Math.max(1, item.checklist.length)))]!.push(c);
+    });
+  }
+  return tasks.map((t, i) => {
+    const group = stages.length >= 4 ? stages.slice(Math.floor(i * stages.length / n), Math.floor((i + 1) * stages.length / n)) : [];
+    const prompt = group.find((s) => s.prompt)?.prompt ?? actorPrompts[i] ?? GENERIC_PROMPT;
+    return { ...t, prompt, disclosure: group.map((s) => s.disclosure).filter(Boolean).join("\n"), checks: byStep[i]! };
+  });
+}
+
+/** Checklist items of a step not yet covered by the answer. */
+export function missedForStep(step: ProgressiveStep, answer: string): RubricItem[] {
+  return step.checks.filter((c) => coverage(`${c.criterion} ${c.detail ?? ""}`, answer) < MET && coverage(c.criterion, answer) < MET);
+}
+
+/** Indirect prompt when under half of the step's checklist is covered or a safety step is missing; never names the answer. */
+export function stepPrompt(step: ProgressiveStep, answer: string): string | null {
+  const missed = missedForStep(step, answer);
+  if (!step.checks.length) return answer.trim().length < 40 ? GENERIC_PROMPT : null;
+  const safety = missed.some((c) => /urgent|emergency|safety|red flag|tetanus|foreign body|irrigat|escalat|refer/i.test(c.criterion));
+  return safety || missed.length > step.checks.length / 2 ? step.prompt : null;
+}
+
+/** Indices of whole-station checklist items detected in the candidate's answers (starting point for self-marking). */
+export function autoDetected(item: CceStation | OsceStation, answer: string): number[] {
+  return item.checklist.flatMap((c, i) => (coverage(c.criterion, answer) >= MET ? [i] : []));
 }

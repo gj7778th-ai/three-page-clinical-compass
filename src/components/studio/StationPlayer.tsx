@@ -6,12 +6,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Link2,
-  MessageSquarePlus,
   Save,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { workingTasks, missedTaskPrompt } from "@/lib/stationWorkingPad";
+import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
+import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
 import type { AttemptRecord, CceStation, OsceStation, WorkingPadDraft } from "@/lib/exam-types";
 
@@ -36,29 +36,41 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [criticalFlag, setCriticalFlag] = useState(false);
   const [saved, setSaved] = useState(false);
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
-  const [nudge, setNudge] = useState<string | null>(null);
-  const [prompted, setPrompted] = useState(false);
   const [left, setLeft] = useState<number | null>(null);
-  const fields = workingTasks(item);
+  const steps = progressiveSteps(item);
+  const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
+  const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
-    setNudge(null); setPrompted(false); setLeft(null);
+    setLeft(null);
   }, [item.id]);
   useEffect(() => {
     if (left === null || left <= 0 || submitted) return;
     const timer = setInterval(() => setLeft((v) => v === null ? null : Math.max(0, v - 1)), 1000);
     return () => clearInterval(timer);
   }, [left, submitted]);
-  useEffect(() => { if (left === 0) setSubmitted(true); }, [left]);
-  const updateTask = (key: string, value: string) => {
-    const next = { ...taskDraft, [key]: value }; setTaskDraft(next);
-    try { localStorage.setItem(`gp_atlas_task_pad_v1_${item.id}`, JSON.stringify(next)); } catch { /* storage unavailable */ }
+  const updateMany = (patch: Record<string, string>) => {
+    setTaskDraft((prev) => {
+      const next = { ...prev, ...patch };
+      try { localStorage.setItem(`gp_atlas_task_pad_v1_${item.id}`, JSON.stringify(next)); } catch { /* storage unavailable */ }
+      return next;
+    });
   };
-  const submitStation = () => {
-    const prompt = missedTaskPrompt(item, Object.values(taskDraft).join(" ") + Object.values(draft).join(" "));
-    if (prompt && !prompted) { setNudge(prompt); setPrompted(true); return; }
-    setRevealedPrompts(promptTotal); setSubmitted(true);
+  const updateTask = (key: string, value: string) => updateMany({ [key]: value });
+  const finish = () => { setChecked(autoDetected(item, allAnswers())); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
+  const advance = () => {
+    const cur = steps[step];
+    if (!cur) return finish();
+    if (!promptOpen) {
+      const prompt = stepPrompt(cur, taskDraft[cur.key] ?? "");
+      if (prompt) { updateMany({ [`${cur.key}-prompted`]: "1" }); return; }
+    }
+    if (step >= steps.length - 1) return finish();
+    updateMany({ __step: String(step + 1) });
   };
+  const restart = () => { setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
 
   useEffect(() => {
     setDraft(loadPadDraft(item.id));
@@ -160,122 +172,95 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </figure>
       )}
 
-      {tasks.length > 0 && (
-        <div className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Candidate Tasks
-          </h3>
-          <ol className="list-decimal list-inside space-y-1.5 text-sm text-foreground">
-            {tasks.map((t, idx) => (
-              <li key={idx} className="leading-relaxed">
-                {t}
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-
-      <section className="space-y-3 border-t border-border pt-4">
+      <section className="space-y-4 border-t border-border pt-4" aria-label="Station tasks">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Candidate Working Pad (Open-Ended)
+            {submitted ? "Your responses" : `Task ${step + 1} of ${steps.length}`}
           </h3>
           <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-            <Save className="h-3.5 w-3.5" />
-            {Object.keys(taskDraft).length ? "Auto-saved in browser" : "Saves automatically as you type"}
+            <Save className="h-3.5 w-3.5" /> Saves automatically as you type
           </span>
         </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {fields.map((f) => (
-            <label key={f.key} className="block space-y-1">
-              <span className="text-xs font-medium text-foreground">{f.label}</span>
-              {f.task && <p className="text-sm text-muted-foreground whitespace-pre-line">{f.task}</p>}
+        {steps.slice(0, submitted ? steps.length : step + 1).map((st, idx) => {
+          const current = !submitted && idx === step;
+          const prompted = taskDraft[`${st.key}-prompted`] === "1";
+          return current ? (
+            <div key={st.key} className="rounded-md border-2 border-primary/50 bg-background p-4 space-y-3">
+              <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
+              {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
+              {st.disclosure && <p className="text-sm text-muted-foreground whitespace-pre-line"><span className="font-medium text-foreground">Findings disclosed: </span>{st.disclosure}</p>}
               <textarea
-                rows={4}
-                value={taskDraft[f.key] ?? ""}
-                disabled={submitted}
-                onChange={(e) => updateTask(f.key, e.target.value)}
-                placeholder="Your answer or approach plan…"
-                aria-label={f.label}
-                className="w-full min-h-36 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                rows={6}
+                value={taskDraft[st.key] ?? ""}
+                onChange={(e) => updateTask(st.key, e.target.value)}
+                placeholder="Write or dictate your response or approach…"
+                aria-label={`Task ${idx + 1} response`}
+                className="w-full min-h-40 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
               />
-            </label>
-          ))}
-        </div>
+              <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
+              {prompted && (
+                <div className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
+                  <p role="status" className="text-sm font-medium text-foreground">{st.prompt}</p>
+                  <textarea
+                    rows={4}
+                    value={taskDraft[`${st.key}-prompt`] ?? ""}
+                    onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)}
+                    placeholder="Your follow-up answer or further questions…"
+                    aria-label={`Task ${idx + 1} follow-up`}
+                    className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
+                  />
+                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="button" onClick={advance}>
+                  {step >= steps.length - 1 && (prompted || !stepPrompt(st, taskDraft[st.key] ?? "")) ? "Submit station" : prompted ? "Continue" : "Next task"}
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+                <span className="text-xs text-muted-foreground">Model answer and marking appear after submitting</span>
+              </div>
+            </div>
+          ) : (
+            <details key={st.key} className="rounded-md border border-border bg-muted p-3 text-sm">
+              <summary className="cursor-pointer font-medium text-foreground">Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}</summary>
+              {st.task && <p className="mt-2 text-muted-foreground whitespace-pre-line">{st.task}</p>}
+              {st.disclosure && <p className="mt-1 text-muted-foreground whitespace-pre-line">Findings: {st.disclosure}</p>}
+              <p className="mt-2 whitespace-pre-line text-foreground">{taskDraft[st.key] || "— no response —"}</p>
+              {prompted && <p className="mt-2 border-l-2 border-primary pl-3 italic text-muted-foreground">{st.prompt}</p>}
+              {taskDraft[`${st.key}-prompt`] && <p className="mt-1 whitespace-pre-line text-foreground">{taskDraft[`${st.key}-prompt`]}</p>}
+            </details>
+          );
+        })}
       </section>
 
-      {promptTotal > 0 && (
-        <section className="space-y-2.5 border-t border-border pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {item.stages ? "Progressive Examiner Stages" : "Examiner / Patient Prompts"} ({Math.min(revealedPrompts, promptTotal)} of {promptTotal} revealed)
-            </h3>
-            {revealedPrompts < promptTotal && (
-              <Button variant="outline"
-                type="button"
-                onClick={() => setRevealedPrompts((n) => Math.min(promptTotal, n + 1))}
-                className="inline-flex items-center gap-1.5 rounded-md border border-primary/40 bg-secondary/60 px-3 py-1.5 text-xs font-medium text-secondary-foreground hover:bg-secondary cursor-pointer"
-              >
-                <MessageSquarePlus className="h-3.5 w-3.5" />
-                {item.stages
-                  ? revealedPrompts === 0
-                    ? "Reveal First Stage"
-                    : `Reveal Stage ${revealedPrompts + 1}`
-                  : revealedPrompts === 0
-                    ? "Reveal First Prompt"
-                    : `Reveal Prompt ${revealedPrompts + 1}`}
-              </Button>
-            )}
-          </div>
-          {item.stages ? (
-            <div className="space-y-3">
-              {item.stages.slice(0, revealedPrompts).map((stage, index) => (
-                <section key={stage.id} className="rounded-md border border-border bg-muted p-4 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-sm font-semibold text-foreground">Stage {index + 1}: {stage.title}</h4>
-                    {stage.maximumMarks !== undefined && (
-                      <span className="font-mono text-xs text-muted-foreground">Up to {stage.maximumMarks} marks</span>
-                    )}
-                  </div>
-                  <p className="text-sm font-medium text-foreground">{stage.question}</p>
-                  {stage.disclosure && (
-                    <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
-                      <span className="font-medium text-foreground">Findings disclosed: </span>{stage.disclosure}
-                    </p>
-                  )}
-                  {stage.prompt && (
-                    <p className="border-l-2 border-primary pl-3 text-sm italic text-muted-foreground">Conditional prompt: {stage.prompt}</p>
-                  )}
-                </section>
-              ))}
-            </div>
-          ) : revealedPrompts > 0 ? (
-            <ol className="list-decimal list-inside space-y-1.5 rounded-md border border-border bg-muted p-3.5 text-sm text-foreground">
-              {prompts.slice(0, revealedPrompts).map((prompt, index) => (
-                <li key={index} className="leading-relaxed">{prompt}</li>
-              ))}
-            </ol>
-          ) : null}
-        </section>
-      )}
-
-      {nudge && !submitted && <p role="status" className="border-l-4 border-primary bg-secondary p-3">{nudge}</p>}
-      {!submitted ? (
-        <div className="border-t border-border pt-4 flex flex-wrap items-center justify-between gap-3">
-          <Button variant="outline"
-            type="button"
-            onClick={submitStation}
-            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-95 cursor-pointer"
-          >
-            {prompted ? "Submit final station & reveal marking" : "Submit Station & Reveal Marking Schedule"}
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            Specialty, model answer and examiner rubric appear after submitting
-          </span>
-        </div>
-      ) : (
+      {submitted && (
         <div className="space-y-4 border-t border-border pt-4">
+          <section className="rounded-md border border-border bg-background p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Task-by-task performance & what was required</h3>
+              <Button variant="outline" type="button" onClick={restart}>Retry station</Button>
+            </div>
+            {steps.map((st, idx) => {
+              const ans = `${taskDraft[st.key] ?? ""} ${taskDraft[`${st.key}-prompt`] ?? ""}`;
+              const missed = missedForStep(st, ans);
+              return (
+                <div key={st.key} className="space-y-1 border-t border-border pt-2 first:border-0 first:pt-0">
+                  <p className="text-sm font-semibold text-foreground">
+                    Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}
+                    {st.checks.length > 0 && <span className="ml-2 font-mono text-xs text-muted-foreground">{st.checks.length - missed.length}/{st.checks.length} covered</span>}
+                    {taskDraft[`${st.key}-prompted`] === "1" && <span className="ml-2 text-xs text-destructive">prompted</span>}
+                  </p>
+                  {st.checks.length > 0 && (
+                    <ul className="space-y-0.5 text-sm">
+                      {st.checks.map((c, i) => (
+                        <li key={i} className={missed.includes(c) ? "text-destructive" : "text-sec-green"}>{missed.includes(c) ? "✗" : "✓"} {c.criterion}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+            <p className="text-xs text-muted-foreground">Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark.</p>
+          </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
               Detailed Examiner Self-Marking Schedule
