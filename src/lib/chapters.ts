@@ -26,11 +26,10 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "STIs & Sexual Health", sections: ["Sexual health medicine and sexually transmitted infections"] },
   { name: "Infections & Immunology", sections: ["Infectious diseases, allergies and immunology"] },
   { name: "Parasites & Infestations", sections: ["Infestations and parasitic skin conditions"] },
-  { name: "Inflight & Flight Emergencies", sections: ["Inflight medicine and cabin-environment health"] },
   { name: "Travel Medicine", sections: ["Travel medicine and pre-travel consultations", "Refugee, migrant and culturally responsive medicine"] },
   { name: "Tropical Medicine", sections: ["Tropical medicine and imported infections"] },
   { name: "Diving Medicine", sections: ["Diving and underwater medicine"] },
-  { name: "Aviation Medicine", sections: ["Aviation medicine and pilot fitness"] },
+  { name: "Aviation Medicine", sections: ["Aviation medicine and pilot fitness", "Inflight medicine and cabin-environment health"] },
   { name: "Occupational Medicine", sections: ["Occupational medicine and workplace health", "Occupational exposure and fitness for hazardous work", "Veterans’ health and military service", "Military medicine and operational health"] },
   { name: "Psychiatry & Mental Health", sections: ["Mental health and psychological presentations", "Bereavement-related clinical assessment and follow-up"] },
   { name: "Sleep Medicine", sections: ["Sleep, fatigue and functional presentations"], match: /\b(snor|sleep apn|insomnia|narcolep|parasomn|sleepwalk|night terror|microsleep|restless leg)/i },
@@ -140,7 +139,7 @@ export const skills = (() => {
 
 /** Specialty guide chapters shown inside their Part 1 specialty chapter (S numbers unchanged; keyed by guide chapter name). */
 export const GUIDE_HOME: Record<string, string> = {
-  "Fitness to Fly": "Inflight & Flight Emergencies",
+  "Fitness to Fly": "Aviation Medicine",
   "Bariatrics, Diet & Exercise": "Endocrine & Metabolic",
   "Ramadan Fasting with Diabetes": "Endocrine & Metabolic",
   "Adolescent Health (incl. Gender Dysphoria)": "Paediatrics & Adolescents",

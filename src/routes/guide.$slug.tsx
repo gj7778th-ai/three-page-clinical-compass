@@ -1,5 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { highlight } from "@/lib/highlight";
+import { tabFor } from "@/lib/tabColors";
+import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { chatGuide } from "@/lib/chatGuides";
 
 export const Route = createFileRoute("/guide/$slug")({
@@ -28,13 +31,19 @@ function GuideSheet() {
       .catch(() => live && setState("failed"));
     return () => { live = false; };
   }, [slug]);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (html && ref.current) highlight(ref.current); }, [html]);
+  const groups = [...new Set(CHAT_GUIDES.map((g) => g.group))], gi = groups.indexOf(p.group), gn = CHAT_GUIDES.indexOf(p) + 1;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <Link to="/guide" className="text-sm underline">← All clinical guides</Link>
-      <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{p.title}</h1>
+      <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
+        <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.group} · G{gn}</p>
+        <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
+      </div>
       {state === "ok" && <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
-      <section className="sec blue mb-3">
-        <div className="exam-module chat-guide p-3 text-[0.95rem] leading-relaxed">
+      <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
+        <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This guide is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}

@@ -13,7 +13,7 @@ describe("presentation placement regressions", () => {
     [1430, "Dilemmas in General Practice"],
     [1543, "Miscellaneous"],
     [1316, "Gynaecology & Obstetrics"], [846, "Skin"], [526, "Occupational Medicine"],
-    [644, "Inflight & Flight Emergencies"], [661, "Aviation Medicine"], [683, "Diving Medicine"],
+    [644, "Aviation Medicine"], [661, "Aviation Medicine"], [683, "Diving Medicine"],
     [1122, "Oncology & Palliative Care"], [1238, "Older Persons & Disability"],
     [773, "Bites & Stings"], [677, "Diving Medicine"], [963, "STIs & Sexual Health"],
     [968, "STIs & Sexual Health"], [1263, "Gynaecology & Obstetrics"],

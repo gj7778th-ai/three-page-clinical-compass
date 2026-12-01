@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 /** Flip to true when Part 4 Conditions is complete and should show on the published site. */
 export const CONDITIONS_PUBLIC = false;
+/** Flip to true when Part 3 Procedures & Skin Surgery is ready for the published site. */
+export const PROCEDURES_PUBLIC = false;
 
 /** True on Lovable preview hosts and local development; false on the published site. Selects behaviour only, never authorises. */
 export function isDevPreviewHost(hostname: string): boolean {
@@ -21,5 +23,12 @@ export function isDevPreviewHost(hostname: string): boolean {
 export function useShowConditions(): boolean {
   const [show, setShow] = useState(CONDITIONS_PUBLIC);
   useEffect(() => { if (!CONDITIONS_PUBLIC) setShow(isDevPreviewHost(window.location.hostname)); }, []);
+  return show;
+}
+
+/** Procedures (Part 3) are visible publicly only once PROCEDURES_PUBLIC is set; until then only in preview. Evaluated after mount. */
+export function useShowProcedures(): boolean {
+  const [show, setShow] = useState(PROCEDURES_PUBLIC);
+  useEffect(() => { if (!PROCEDURES_PUBLIC) setShow(isDevPreviewHost(window.location.hostname)); }, []);
   return show;
 }

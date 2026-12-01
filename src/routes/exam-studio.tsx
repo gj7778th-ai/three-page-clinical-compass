@@ -113,7 +113,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
       </article>);
   }
   return (
-    <article className="sec orange p-4">{head}<p className="mt-2">{stem}</p>
+    <article className="sec studio p-4">{head}<p className="mt-2">{stem}</p>
       <StationWorkstation it={it} fmt={fmt} />
       <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide model answer" : "Show model answer & marking"}</button>
       {done && <div className="mt-3 space-y-2 text-sm">{CASE_ANSWER.filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</div>}

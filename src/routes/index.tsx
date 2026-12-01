@@ -40,7 +40,7 @@ function Title() {
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
           <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>
-          <Link to="/book" className="underline text-muted-foreground">Full contents, skills & procedures</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
+          <Link to="/book" className="underline text-muted-foreground">Full contents &amp; skills</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
           <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link>
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>

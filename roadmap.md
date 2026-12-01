@@ -53,3 +53,10 @@
 - [x] Pathways: show steps as cascades
 
 - Yard wound CCE/OSCE/StAMPS: keep cross-format overlap at or below 20 percent
+
+## 1 Dec 2026 requests
+- [x] Move In-flight emergencies chapter to Aviation / Travel medicine
+- [x] Part 2 Exam Studio in Book: dark green / rust instead of yellow; tab text "Open Exam Studio"
+- [x] Import latest MCQs and report exact count toward 5,000
+- [ ] Remaining presentations (writer running)
+- [x] Exam stems (new items; existing items keep old length until rewritten): MCQ/EMQ 3–5 lines (~45–90 words), KFP 3–7 lines (~45–130 words); short realistic options (book style)

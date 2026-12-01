@@ -10,3 +10,7 @@ describe("isDevPreviewHost", () => {
     expect(isDevPreviewHost("id-preview--x.evil.com")).toBe(false);
   });
 });
+import { PROCEDURES_PUBLIC } from "./devPreview";
+describe("Part 3 visibility", () => {
+  it("Procedures stay hidden on the published site until switched on", () => { expect(PROCEDURES_PUBLIC).toBe(false); });
+});

@@ -33,6 +33,8 @@ import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
 import { Route as ExamSlugRouteImport } from './routes/exam.$slug'
+import { Route as GpAidsIndexRouteImport } from './routes/gp-aids.index'
+import { Route as GpAidsSlugRouteImport } from './routes/gp-aids.$slug'
 import { Route as GuideIndexRouteImport } from './routes/guide.index'
 import { Route as GuideSlugRouteImport } from './routes/guide.$slug'
 import { Route as PNumRouteImport } from './routes/p.$num'
@@ -162,6 +164,16 @@ const ExamSlugRoute = ExamSlugRouteImport.update({
   path: '/exam/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GpAidsIndexRoute = GpAidsIndexRouteImport.update({
+  id: '/gp-aids/',
+  path: '/gp-aids/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GpAidsSlugRoute = GpAidsSlugRouteImport.update({
+  id: '/gp-aids/$slug',
+  path: '/gp-aids/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuideIndexRoute = GuideIndexRouteImport.update({
   id: '/guide/',
   path: '/guide/',
@@ -226,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/gp-aids/$slug': typeof GpAidsSlugRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
@@ -234,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
+  '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
 }
@@ -260,6 +274,7 @@ export interface FileRoutesByTo {
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/gp-aids/$slug': typeof GpAidsSlugRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
@@ -268,6 +283,7 @@ export interface FileRoutesByTo {
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
   '/exam': typeof ExamIndexRoute
+  '/gp-aids': typeof GpAidsIndexRoute
   '/guide': typeof GuideIndexRoute
   '/pathways': typeof PathwaysIndexRoute
 }
@@ -295,6 +311,7 @@ export interface FileRoutesById {
   '/exam-studio_/mock': typeof ExamStudioMockRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
+  '/gp-aids/$slug': typeof GpAidsSlugRoute
   '/guide/$slug': typeof GuideSlugRoute
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
@@ -303,6 +320,7 @@ export interface FileRoutesById {
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/exam/': typeof ExamIndexRoute
+  '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
 }
@@ -331,6 +349,7 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
+    | '/gp-aids/$slug'
     | '/guide/$slug'
     | '/p/$num'
     | '/pathways/$slug'
@@ -339,6 +358,7 @@ export interface FileRouteTypes {
     | '/t/$id'
     | '/care-plan/'
     | '/exam/'
+    | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
   fileRoutesByTo: FileRoutesByTo
@@ -365,6 +385,7 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/progress'
     | '/exam/$slug'
+    | '/gp-aids/$slug'
     | '/guide/$slug'
     | '/p/$num'
     | '/pathways/$slug'
@@ -373,6 +394,7 @@ export interface FileRouteTypes {
     | '/t/$id'
     | '/care-plan'
     | '/exam'
+    | '/gp-aids'
     | '/guide'
     | '/pathways'
   id:
@@ -399,6 +421,7 @@ export interface FileRouteTypes {
     | '/exam-studio_/mock'
     | '/exam-studio_/progress'
     | '/exam/$slug'
+    | '/gp-aids/$slug'
     | '/guide/$slug'
     | '/p/$num'
     | '/pathways/$slug'
@@ -407,6 +430,7 @@ export interface FileRouteTypes {
     | '/t/$id'
     | '/care-plan/'
     | '/exam/'
+    | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
   fileRoutesById: FileRoutesById
@@ -434,6 +458,7 @@ export interface RootRouteChildren {
   ExamStudioMockRoute: typeof ExamStudioMockRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
   ExamSlugRoute: typeof ExamSlugRoute
+  GpAidsSlugRoute: typeof GpAidsSlugRoute
   GuideSlugRoute: typeof GuideSlugRoute
   PNumRoute: typeof PNumRoute
   PathwaysSlugRoute: typeof PathwaysSlugRoute
@@ -442,6 +467,7 @@ export interface RootRouteChildren {
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
   ExamIndexRoute: typeof ExamIndexRoute
+  GpAidsIndexRoute: typeof GpAidsIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
   PathwaysIndexRoute: typeof PathwaysIndexRoute
 }
@@ -616,6 +642,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gp-aids/': {
+      id: '/gp-aids/'
+      path: '/gp-aids'
+      fullPath: '/gp-aids/'
+      preLoaderRoute: typeof GpAidsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gp-aids/$slug': {
+      id: '/gp-aids/$slug'
+      path: '/gp-aids/$slug'
+      fullPath: '/gp-aids/$slug'
+      preLoaderRoute: typeof GpAidsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guide/': {
       id: '/guide/'
       path: '/guide'
@@ -698,6 +738,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamStudioMockRoute: ExamStudioMockRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
   ExamSlugRoute: ExamSlugRoute,
+  GpAidsSlugRoute: GpAidsSlugRoute,
   GuideSlugRoute: GuideSlugRoute,
   PNumRoute: PNumRoute,
   PathwaysSlugRoute: PathwaysSlugRoute,
@@ -706,6 +747,7 @@ const rootRouteChildren: RootRouteChildren = {
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,
   ExamIndexRoute: ExamIndexRoute,
+  GpAidsIndexRoute: GpAidsIndexRoute,
   GuideIndexRoute: GuideIndexRoute,
   PathwaysIndexRoute: PathwaysIndexRoute,
 }

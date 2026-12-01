@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
-import { useShowConditions } from "@/lib/devPreview";
+import { aidsForTopic } from "@/lib/gpAids";
+import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
 
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
@@ -30,7 +31,9 @@ const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculat
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
 const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)!).filter(Boolean);
-const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name));
+// The 30 consultation domains guide stays reachable at /ref/consult-domains but is left out of the Domains chapters list (owner, 1 Dec 2026).
+const HIDDEN_SKILLS = ["30 Domains of a GP Consultation"];
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
   if (topicIds.has(label)) return (
@@ -56,6 +59,7 @@ function Index() {
   const [qc, setQc] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const showCond = useShowConditions();
+  const showProc = useShowProcedures();
 
   const toggle = (k: string) => setOpen(open === k ? null : k);
   const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
@@ -72,8 +76,9 @@ function Index() {
             {isOpen && c.ref && (
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
             )}
+            {isOpen && c.name.startsWith("GP Aids") && <Link to="/gp-aids" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 Open all GP Aids calculators and scores</Link>}
             {isOpen && c.name === CARE && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Open all care plan and health assessment sheets</Link>}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
           </section>
         );
   };
@@ -84,7 +89,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio · Part 3 Procedures & Skin Surgery (coming soon){showCond ? ` · Part 4 ${conditions.length} Conditions (in development)` : ""}
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio{showProc ? " · Part 3 Procedures & Skin Surgery (in development)" : ""}{showCond ? ` · Part 4 ${conditions.length} Conditions (in development)` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations{showCond ? ` · ${builtConditions.size} of ${conditions.length} conditions` : ""}
@@ -99,7 +104,7 @@ function Index() {
       </div>
 
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
-      <h2 id="presentations" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
+      <h2 id="presentations" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 1 – Patient Presentations</h2>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
         const ci = ci0 + LEAD.length;
@@ -144,14 +149,18 @@ function Index() {
 
       {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
 
-      <Link to="/guide" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📖 Clinical Guides — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
-      <Link to="/pathways" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🧭 200 Clinical Decision Pathways</Link>
+      <Link to="/guide" className="tab-3 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">📖 Clinical Guidelines chapters — prescribing safety, vaccines, contraception, hormone therapy, mental health, addiction, diabetes &amp; hypertension, clinical pathways</Link>
+      <Link to="/pathways" className="tab-1 tab-card mb-3 block rounded-md border bg-card p-4 font-medium hover:bg-secondary">🧭 200 Clinical Decision Pathways (PW1–PW200)</Link>
 
-      <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
-      <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
-      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link></div>
+      <h2 id="exam-studio" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
+      <section className="studio-panel mb-3 rounded-lg p-5 shadow-md">
+        <p className="mb-3 font-display text-lg font-semibold">MCQ · EMQ · KFP · StAMPS · CCE · OSCE</p>
+        <Link to="/exam-studio" className="studio-btn inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🎓 Open Exam Studio</Link>
+        <div className="mt-4 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="studio-chip rounded-md px-4 py-2">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="studio-chip rounded-md px-4 py-2">📈 My progress</Link></div>
+      </section>
 
-      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
+      {showProc && <>
+      <h2 id="procedures" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
@@ -164,8 +173,9 @@ function Index() {
           </section>
         );
       })}
+      </>}
       {showCond && <>
-      <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="conditions" className="sheet-title studio-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;

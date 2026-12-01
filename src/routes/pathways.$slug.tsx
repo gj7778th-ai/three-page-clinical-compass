@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { pathway } from "@/lib/pathways";
+import { useEffect, useRef, useState } from "react";
+import { pathway, PATHWAYS } from "@/lib/pathways";
+import { highlight } from "@/lib/highlight";
+import { tabFor } from "@/lib/tabColors";
 
 export const Route = createFileRoute("/pathways/$slug")({
   loader: ({ params }) => {
@@ -31,9 +33,13 @@ function GuideSheet() {
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <Link to="/pathways" className="text-sm underline">← All pathways</Link>
-      <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{p.title}</h1>
+      {(() => { const sys = [...new Set(PATHWAYS.map((x) => x.system))]; const gi = sys.indexOf(p.system); return (
+        <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
+          <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.system} · PW{p.n}</p>
+          <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
+        </div>); })()}
       {state === "ok" && <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
-      <section className="sec blue mb-3">
+      <section className="mb-3">
         <div className="exam-module chat-guide p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This pathway is not available yet.</p>}
@@ -45,17 +51,25 @@ function GuideSheet() {
   );
 }
 
-const TONES = ["border-sec-green", "border-sec-orange", "border-primary", "border-sec-red"];
+const TONES = ["tab-5", "tab-2", "tab-4", "tab-3", "tab-7", "tab-6", "tab-9", "tab-8"];
+function tone(h: string, i: number) {
+  const t = h.slice(0, 200).toLowerCase();
+  if (/red flag|unwell|emergency|abcde|urgent/.test(t)) return "tab-1";
+  if (/refer|escalat/.test(t)) return "tab-10";
+  return TONES[i % TONES.length]!;
+}
 /** Show each section of a pathway as a numbered step box joined by down arrows. */
 function Cascade({ html }: { html: string }) {
   const parts = html.split(/(?=<h2[\s>])/i).map((x) => x.trim()).filter(Boolean);
+  const ref = useRef<HTMLOListElement>(null);
+  useEffect(() => { if (ref.current) highlight(ref.current); }, [html]);
   return (
-    <ol className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-primary">
+    <ol ref={ref} className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:[color:var(--tab-c)]">
       {parts.map((h, i) => (
         <li key={i}>
-          {i > 0 && <div aria-hidden className="py-1 text-center text-2xl leading-none text-muted-foreground">↓</div>}
-          <div className={`rounded-md border-l-[6px] border bg-card p-3 shadow-sm ${TONES[i % TONES.length]}`}>
-            <span className="mb-1 inline-block rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">Step {i + 1}</span>
+          {i > 0 && <div aria-hidden className={`${tone(h, i)} py-1 text-center text-2xl leading-none [color:var(--tab-c)]`}>⬇</div>}
+          <div className={`${tone(h, i)} tab-card pathway-step rounded-md border bg-card p-3 shadow-sm`}>
+            <span className="tab-head mb-1 inline-block rounded px-2 py-0.5 text-xs font-bold">Step {i + 1}</span>
             <div dangerouslySetInnerHTML={{ __html: h }} />
           </div>
         </li>

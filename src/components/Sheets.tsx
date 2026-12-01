@@ -1,33 +1,9 @@
 import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
+import { highlight } from "@/lib/highlight";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
-const HL = /(\b\d+(?:[.,]\d+)?(?:\s?(?:–|-|to)\s?\d+(?:[.,]\d+)?)?\s?(?:mg\/kg|mg|mcg|g\/L|g|mL|L\/min|L|mmol\/L|micromol\/L|U\/L|IU|units?|mmHg|bpm|%|°C|kg|cm|mm|hours?|hrs?|h|days?|weeks?|months?|years?|yrs?|min(?:utes)?)\b|≥\s?\d+(?:\.\d+)?|≤\s?\d+(?:\.\d+)?|[<>]\s?\d+(?:\.\d+)?)|(\b(?:red flags?|urgent(?:ly)?|emergency|immediately|000|ED|avoid|contraindicated|do not|never|must not miss|not to be missed|life-threatening|sepsis|refer(?:ral)?)\b)|(\b(?:first[- ]line|second[- ]line|gold standard|diagnostic|investigation of choice|treatment of choice|most common|commonest|classic(?:ally)?|pathognomonic|hallmark)\b)/gi;
-/** Colour figures, warnings and key phrases in a sheet's static text so it scans easily (DOM only, runs once per text node). */
-function highlight(root: HTMLElement) {
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
-    const e = n.parentElement;
-    return !e || e.closest(".sheet-header,.sec-h,th,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,.hl-num,.hl-warn,.hl-key,[data-nohl]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-  } });
-  const nodes: Text[] = [];
-  while (w.nextNode()) nodes.push(w.currentNode as Text);
-  for (const t of nodes) {
-    const v = t.nodeValue!; HL.lastIndex = 0;
-    if (!HL.test(v)) continue;
-    HL.lastIndex = 0;
-    const frag = document.createDocumentFragment(); let last = 0; let m: RegExpExecArray | null;
-    while ((m = HL.exec(v))) {
-      if (m.index > last) frag.append(v.slice(last, m.index));
-      const s = document.createElement("span");
-      s.className = m[1] ? "hl-num" : m[2] ? "hl-warn" : "hl-key"; s.textContent = m[0]; frag.append(s);
-      last = m.index + m[0].length;
-    }
-    if (last < v.length) frag.append(v.slice(last));
-    t.replaceWith(frag);
-  }
-}
-
 export function FitSheet({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
