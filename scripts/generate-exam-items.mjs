@@ -187,6 +187,30 @@ if (process.argv.includes('--emq-fix')) {
   }
   process.exit(0);
 }
+// --emq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
+if (process.argv.includes('--emq-trim')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
+  const wc = (t) => String(t).trim().split(/\s+/).length;
+  const doneFile = resolve('drafts/ai-generated/emq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = []; for (const e of sets) e.vignettes.forEach((v, i) => { const id = kid(e) + '#' + i; if (wc(v.stem) > 60 && !done.has(id)) todo.push({ key: kid(e), i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
+  console.log(JSON.stringify({ trim_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Shorten each EMQ scenario to 35-60 words, one paragraph, no lists. Keep age, sex, the key discriminating findings and any vital numbers needed so the stated answer stays the single best answer. Never name the answer or diagnosis. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 25 && wc(t) <= 60 && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `emq-trim-${Date.now()}.json`), JSON.stringify({ emq_trim: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ trim: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 if (process.argv.includes('--emq-leadin')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
@@ -216,7 +240,7 @@ for (let c = 0; c < calls; c++) {
   const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
   let etype = EMQ_ROTATION[c % EMQ_ROTATION.length]; if (etype === 'other') { const ks = Object.keys(EMQ_OTHER); etype = ks[(Date.now() / 1000 | 0) % ks.length]; }
   const elead = EMQ_LEAD[etype] ?? EMQ_OTHER[etype];
-  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${elead}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : etype === 'management' ? 'concrete management step' : etype + ' choice'} (no mixing kinds); each vignette stem 45-90 words.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
+  const lead = fmt === 'emq' ? ` Every set is question_type "${etype}" with lead_in "${elead}"; every option is a ${etype === 'diagnosis' ? 'diagnosis' : etype === 'investigation' ? 'single test or imaging study' : etype === 'management' ? 'concrete management step' : etype + ' choice'} (no mixing kinds); each vignette stem 35-60 words, one short paragraph, no bullet lists.` : fmt === 'mcq' ? ` Every item is question_type "${qtype}": ${MCQ_TYPES[qtype]}.${HARD ? COMPOUND : ''}` : '';
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,

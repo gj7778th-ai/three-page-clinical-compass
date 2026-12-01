@@ -8,6 +8,12 @@ FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
 OUT = "public/exam-studio"; CHUNK = 250
 
+def tidy_stem(s):
+    s = re.sub(r"(?im)^\s*(presentation|examination|history|findings|vitals)\s*:\s*", "", str(s))
+    s = re.sub(r"\s*\n+\s*", "; ", s.strip())
+    s = re.sub(r"\s{2,}", " ", s).replace(":;", ":").replace("; ;", ";")
+    return s
+
 def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()[:220]
 def key(fmt, it):
     if fmt == "emq": return norm(it.get("theme", "")) + "|" + norm(" ".join(v.get("stem", "") for v in it.get("vignettes", [])))
@@ -119,6 +125,16 @@ def main(dirs):
         if it.get("lead_in") and not it.get("question_type"):  # uploaded sets already carry a lead-in
             l = it["lead_in"].lower()
             it["question_type"] = "diagnosis" if "diagnos" in l else "investigation" if "investig" in l or "test" in l else "treatment" if "drug" in l or "medic" in l or "treat" in l else "management"
+    # EMQ scenario trimming: deterministic tidy, then shortened stems from --emq-trim (keyed by set key + case index).
+    trims = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/emq-trim-*.json")):
+        for r in json.load(open(f)).get("emq_trim", []): trims[(r["key"], r["i"])] = r["stem"]
+    for it in pools["emq"].values():
+        for v in it.get("vignettes", []): v["stem"] = tidy_stem(v.get("stem", ""))
+        k0 = (str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160]
+        for i, v in enumerate(it.get("vignettes", [])):
+            t = trims.get((k0, i))
+            if t and len(t.split()) <= 60: v["stem"] = t
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
