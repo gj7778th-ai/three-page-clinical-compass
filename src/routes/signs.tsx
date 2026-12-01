@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { SIGN_IMAGES } from "@/lib/signs";
 
 export const Route = createFileRoute("/signs")({
@@ -50,6 +51,54 @@ function Page() {
           </figure>
         ))}
       </div>
+      <EntAtlas />
     </main>
+  );
+}
+
+type Entry = { num: string | null; title: string; findings: string[]; alerts: string[]; image: string | null };
+type Ent = { title: string; range: string; note: string; sections: { n: number; title: string; entries: Entry[] }[]; comparison: { head: string[]; rows: string[][] }; references: string[][] };
+
+/** ENT & oral signs 0122–0171 from public/signs/ent-oral.json (built by scripts/build-ent-signs.py). */
+function EntAtlas() {
+  const [d, setD] = useState<Ent | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => { fetch("/signs/ent-oral.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErr(true)); }, []);
+  if (err) return <p className="mt-8 text-sm">The ENT and oral signs could not be loaded. Reload the page to try again.</p>;
+  if (!d) return <p className="mt-8 text-sm text-muted-foreground">Loading ENT and oral signs…</p>;
+  return (
+    <section id="ent-oral" className="mt-10 scroll-mt-4">
+      <h2 className="part1-panel rounded-lg p-4 font-display text-2xl font-bold">ENT &amp; Oral Signs {d.range}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{d.title}. {d.note}</p>
+      <nav aria-label="ENT sections" className="my-3 flex flex-wrap gap-2">{d.sections.map((s) => <a key={s.n} href={`#ent-${s.n}`} className={`tab-${s.n} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{s.n}. {s.title}</a>)}<a href="#ent-compare" className="tab-8 tab-chip rounded-full px-3 py-1 text-sm font-semibold">8. Diagnostic comparisons</a></nav>
+      {d.sections.map((s) => (
+        <div key={s.n} id={`ent-${s.n}`} className={`tab-${s.n} mb-6 scroll-mt-4 overflow-hidden rounded-lg border`}>
+          <h3 className="tab-head px-4 py-2 font-display text-lg font-bold">{s.n}. {s.title}</h3>
+          <div className="grid gap-3 p-3">
+            {s.entries.map((e) => (
+              <article key={e.num ?? e.title} className="rounded-md border bg-card p-3">
+                <h4 className="font-bold"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">{e.num ?? "Plate"}</span>{e.title}</h4>
+                {e.image ? <img src={e.image} alt={e.title} loading="lazy" className="mt-2 h-auto w-full rounded-md object-contain" />
+                  : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+                <p className="mt-2 text-sm"><b>Characteristic findings:</b> {e.findings.join(" ")}</p>
+                {e.alerts.map((a) => <p key={a} className="mt-2 rounded-md border-l-4 border-destructive bg-destructive/10 p-2 text-sm font-semibold">⚠ {a}</p>)}
+              </article>
+            ))}
+          </div>
+          <div className="overflow-x-auto px-3 pb-3">
+            <table className="w-full text-sm"><caption className="mb-1 text-left font-semibold">Compare at a glance</caption>
+              <thead><tr className="tab-head text-left"><th className="p-2">No.</th><th className="p-2">Sign</th><th className="p-2">Key findings</th><th className="p-2">Act now?</th></tr></thead>
+              <tbody>{s.entries.map((e) => <tr key={e.num ?? e.title} className="border-t align-top"><td className="p-2 font-mono">{e.num ?? "–"}</td><td className="p-2 font-medium">{e.title}</td><td className="p-2">{e.findings[0]}</td><td className="p-2">{e.alerts.length ? "⚠ Yes" : "–"}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      <div id="ent-compare" className="tab-8 mb-6 scroll-mt-4 overflow-x-auto rounded-lg border">
+        <h3 className="tab-head px-4 py-2 font-display text-lg font-bold">8. Important diagnostic comparisons</h3>
+        <table className="w-full text-sm"><thead><tr className="text-left">{d.comparison.head.map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
+          <tbody>{d.comparison.rows.map((r) => <tr key={r[0]} className="border-t"><td className="p-2 font-medium">{r[0]}</td><td className="p-2">{r[1]}</td></tr>)}</tbody></table>
+      </div>
+      <p className="text-xs text-muted-foreground"><b>Sources:</b> {d.references.map((r) => `${r[0]} (${r[1]})`).join(" · ")}</p>
+    </section>
   );
 }
