@@ -11,6 +11,31 @@ OUT = "public/exam-studio"; CHUNK = 250
 RESULTS = re.compile(r"""\d\s*(mmol|µmol|umol|mg|g/L|g/dL|U/L|IU|%|x\s?10|×\s?10|mL/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b""", re.I)
 BLUEPRINT = re.compile(r"[^.;\n]*(curricul|blueprint|\bAMC\b|\bGMC\b|\bcolleges?\b)[^.;\n]*[.;]?\s*", re.I)
 SKIPK = {"id", "sid", "source", "source_status", "derived_from", "review", "review_status", "tags", "atlas_link"}
+MARK = re.compile(r"(?:Question|Stage|Q)\s?\d\s*[:.)]\s*", re.I)
+def split_kfp(it):
+    """Pull embedded questions out of a KFP case (Question/Stage N:, or a '?' sentence before 'Further information') so each shows clearly."""
+    sc = str(it.get("scenario", ""))
+    segs = re.split(r"\s*\n*\s*Further information\s*:\s*", sc, flags=re.I)
+    out, intro = [], ""
+    for n, seg in enumerate(segs):
+        m = MARK.search(seg)
+        if m:
+            e = re.search(r"[?.](\s|$)", seg[m.end():]); end = m.end() + (e.end() if e else len(seg) - m.end())
+            before, prompt, after = seg[:m.start()], seg[m.end():end], seg[end:]
+        else:
+            qs = list(re.finditer(r"[^.?!\n]*\?", seg))
+            if not qs: before, prompt, after = seg, "", ""
+            else: q = qs[-1]; before, prompt, after = seg[:q.start()], q.group(0), seg[q.end():]
+        before, prompt, after = before.strip(), prompt.strip(), after.strip()
+        if n == 0: intro = before; info = after
+        else: info = (before + ("\n" + after if after else "")).strip()
+        if prompt: out.append({"info": info, "prompt": prompt})
+        elif out: out[-1]["info"] = (out[-1]["info"] + "\n" + info).strip()
+        else: intro = (intro + "\n" + info).strip()
+    if len(out) < 2: return
+    it["scenario"] = intro
+    it["questions"] = out
+
 def strip_blueprint(x):
     if isinstance(x, dict):
         for k, v in list(x.items()):
@@ -148,6 +173,7 @@ def main(dirs):
     for it in pools["emq"].values():
         for v in it.get("vignettes", []): v["stem"] = tidy_stem(v.get("stem", ""))
         k0 = (str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160]
+        it["tk"] = k0
         for i, v in enumerate(it.get("vignettes", [])):
             t = trims.get((k0, i))
             if t and len(t.split()) <= 50: v["stem"] = t
@@ -164,7 +190,17 @@ def main(dirs):
     for f in sorted(glob.glob("drafts/ai-generated/exam/station-unspoil-*.json")):
         for r in json.load(open(f)).get("station_unspoil", []):
             for it in pools.get(r["fmt"], {}).values():
-                if str(it.get("id")) == str(r["id"]) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
+                if r.get("id") is not None and str(it.get("id")) == str(r["id"]) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
+    # KFP: show each embedded question on its own with its own options (kfp-split-*.json groups, keyed by id/title).
+    groups = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/kfp-split-*.json")):
+        for r in json.load(open(f)).get("kfp_split", []): groups[r["key"]] = r["groups"]
+    for it in pools["kfp"].values():
+        split_kfp(it)
+        if isinstance(it.get("task"), str): it["task"] = re.sub(r"\s*Indices are zero-based\.?", "", it["task"]).strip()
+        g = groups.get(str(it.get("id") or it.get("title")))
+        if it.get("questions") and g and len(g) == len(it["questions"]):
+            for q, gi in zip(it["questions"], g): q["options"] = gi
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}

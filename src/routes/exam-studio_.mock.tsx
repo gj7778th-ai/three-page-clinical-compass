@@ -1,3 +1,4 @@
+import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Item } from "@/lib/examStudio";
@@ -80,10 +81,15 @@ function Mock() {
         <h2 className="font-display text-lg font-bold">{paper.format === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
         <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>
         {paper.format === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
-        {(paper.format === "mcq" || paper.format === "kfp") && <ul className="mt-3 space-y-1">{opts.map((o, i) => {
-          const on = a.pick?.includes(i);
-          const pick = paper.format === "mcq" ? [i] : on ? (a.pick ?? []).filter((x) => x !== i) : [...(a.pick ?? []), i];
-          return <li key={i}><button onClick={() => set({ pick })} aria-pressed={!!on} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${on ? "border-primary bg-secondary font-semibold" : "bg-card"}`}>{String.fromCharCode(65 + i)}. {o}</button></li>; })}</ul>}
+        {(paper.format === "mcq" || paper.format === "kfp") && (() => {
+          const btn = (i: number, letter: string) => {
+            const on = a.pick?.includes(i);
+            const pick = paper.format === "mcq" ? [i] : on ? (a.pick ?? []).filter((x) => x !== i) : [...(a.pick ?? []), i];
+            return <button onClick={() => set({ pick })} aria-pressed={!!on} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${on ? "border-primary bg-secondary font-semibold" : "bg-card"}`}>{letter}. {opts[i]}</button>;
+          };
+          const qs = paper.format === "kfp" ? (it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined) : undefined;
+          return qs?.length ? <KfpQuestions questions={qs} opts={opts} renderOption={btn} /> : <ul className="mt-3 space-y-1">{opts.map((_, i) => <li key={i}>{btn(i, String.fromCharCode(65 + i))}</li>)}</ul>;
+        })()}
         {paper.format === "emq" && (<>
           <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
           <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm">{((it["vignettes"] as { stem: string }[]) ?? []).map((v, n) => (

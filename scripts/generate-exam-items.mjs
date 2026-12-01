@@ -194,7 +194,7 @@ if (process.argv.includes('--emq-fix')) {
 if (process.argv.includes('--emq-trim')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
-  const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
+  const kid = (e) => e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
   const wc = (t) => String(t).trim().split(/\s+/).length;
   const doneFile = resolve('drafts/ai-generated/emq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = []; for (const e of sets) e.vignettes.forEach((v, i) => { const id = kid(e) + '#' + i; if (wc(v.stem) > 50 && !v.img && !/\|.*\|/.test(v.stem) && !done.has(id)) todo.push({ key: kid(e), i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
@@ -261,6 +261,33 @@ if (process.argv.includes('--station-unspoil')) {
       if (rows.length) writeFileSync(resolve(OUT, `station-unspoil-${Date.now()}.json`), JSON.stringify({ station_unspoil: rows }), { flag: 'wx' });
       batch.forEach((x) => done.add(x.key)); writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ unspoil: c + 1, edited: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --kfp-split: KFPs with several "Question N:" in the case get each option assigned to its question (owner 1 Dec 2026).
+if (process.argv.includes('--kfp-split')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.kfp;
+  const its = []; for (let k = 1; k <= idx.chunks; k++) its.push(...JSON.parse(readFileSync(`public/exam-studio/kfp-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const kid = (e) => String(e.id ?? e.title);
+  const todo = its.filter((e) => Array.isArray(e.questions) && e.questions.length > 1 && !e.questions.every((q) => Array.isArray(q.options)));
+  console.log(JSON.stringify({ split_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 8);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Each KFP below has several questions and one shared option list. Assign EVERY option index to exactly one question it belongs to (the question it is a plausible answer or distractor for). Each correct index must go to the question it answers. Return JSON {"items":[{"n","groups":[[indices for Q1],[indices for Q2],...]}]}.\n${batch.map((e, n) => JSON.stringify({ n, questions: e.questions.map((q) => q.prompt), options: e.options.map((o, i) => `${i}: ${o}`), correct: e.correct_indices })).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = [];
+      for (const o of JSON.parse(textOf(r)).items ?? []) {
+        const e = batch[o.n]; const g = o.groups;
+        if (!e || !Array.isArray(g) || g.length !== e.questions.length) continue;
+        const flat = g.flat(); const ok = flat.length === e.options.length && new Set(flat).size === flat.length && flat.every((i) => Number.isInteger(i) && i >= 0 && i < e.options.length) && g.every((x) => x.length >= 2 && x.some((i) => e.correct_indices.includes(i)));
+        if (ok) rows.push({ key: kid(e), groups: g });
+      }
+      if (rows.length) writeFileSync(resolve(OUT, `kfp-split-${Date.now()}.json`), JSON.stringify({ kfp_split: rows }), { flag: 'wx' });
+      console.log(JSON.stringify({ split: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
       if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
       console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));

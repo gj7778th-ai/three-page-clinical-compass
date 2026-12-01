@@ -1,3 +1,4 @@
+import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
@@ -96,9 +97,12 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     const multi = fmt === "kfp";
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
-      <article className="sec blue p-4">{head}<p className="mt-2">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
-        <ul className="mt-3 space-y-1">{opts.map((o, i) => (
-          <li key={i}><button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{String.fromCharCode(65 + i)}. {o}</button></li>))}</ul>
+      <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
+        {(() => {
+          const btn = (i: number, letter: string) => <button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{letter}. {opts[i]}</button>;
+          const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;
+          return qs?.length ? <KfpQuestions questions={qs} opts={opts} renderOption={btn} /> : <ul className="mt-3 space-y-1">{opts.map((_, i) => <li key={i}>{btn(i, String.fromCharCode(65 + i))}</li>)}</ul>;
+        })()}
         <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => { setDone(true); recordAttempt(it, fmt, multi ? scoreKfpPick(picked, keyed) : picked[0] === keyed[0] ? 1 : 0); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
           : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {text(it["explanation"])} {text(it["answer_explanation_brief"])}</p>}</div>
       </article>);
