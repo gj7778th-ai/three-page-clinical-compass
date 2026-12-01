@@ -2,6 +2,7 @@ import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
+import { OriginalStation } from "@/components/studio/OriginalStation";
 import { readProgress, recordAttempt, toggleBookmark } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/exam-studio")({
       { name: "description", content: "Part 2 Exam Studio: postgraduate family-medicine exam practice in MCQ, EMQ, KFP, StAMPS, CCE and OSCE formats with difficulty levels." },
       { property: "og:title", content: "Exam Studio | GP Atlas" },
       { property: "og:description", content: "Practice MCQ, EMQ, KFP, StAMPS, CCE and OSCE cases for postgraduate GP exams worldwide." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Studio,
@@ -24,6 +27,7 @@ function Studio() {
   const [idx, setIdx] = useState<StudioIndex | null>(null);
   const [fmt, setFmt] = useState<Format>("mcq");
   const [items, setItems] = useState<Item[] | null>(null);
+  const [loadedFormat, setLoadedFormat] = useState<Format | null>(null);
   const [level, setLevel] = useState("all");
   const [q, setQ] = useState("");
   const [qtype, setQtype] = useState("all");
@@ -34,18 +38,22 @@ function Studio() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { loadStudioIndex().then(setIdx).catch(() => setError("Could not load the Exam Studio index.")); }, []);
   useEffect(() => {
-    if (!idx) return; setItems(null); setPage(0);
-    loadFormat(fmt, idx.formats[fmt].chunks).then(setItems).catch(() => setError("Could not load these questions."));
+    if (!idx) return; setItems(null); setPage(0); setError(null);
+    let cancelled = false;
+    loadFormat(fmt, idx.formats[fmt].chunks).then((next) => { if (!cancelled) { setItems(next); setLoadedFormat(fmt); } }).catch(() => { if (!cancelled) setError("Could not load these questions."); });
+    return () => { cancelled = true; };
   }, [idx, fmt]);
   const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level)
     && (qtype === "all" || i["question_type"] === qtype)
     && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
     && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, only, prog]);
-  const pageItems = shown.slice(page * PAGE, page * PAGE + PAGE);
+  const stationFormat = fmt === "cce" || fmt === "osce" || fmt === "stamps";
+  const pageSize = stationFormat ? 1 : PAGE;
+  const pageItems = loadedFormat === fmt ? shown.slice(page * pageSize, page * pageSize + pageSize) : [];
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
-      <h1 className="sheet-title text-3xl">Exam Studio</h1>
+      <h1 className="studio-heading font-display text-3xl font-bold">Exam Studio</h1>
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
       <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
@@ -72,12 +80,12 @@ function Studio() {
         </div>
         {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
         {items && !shown.length && <p className="mt-6 text-muted-foreground">No questions match.</p>}
-        <div className="mt-4 space-y-4">{pageItems.map((it) => <Card key={it.sid} it={it} fmt={fmt} />)}</div>
-        {shown.length > PAGE && (
+        <div className="mt-4 space-y-4">{pageItems.map((it) => stationFormat ? <OriginalStation key={it.sid} it={it} fmt={fmt} number={page + 1} total={shown.length} onPrev={() => setPage(Math.max(0, page - 1))} onNext={() => setPage(Math.min(shown.length - 1, page + 1))} /> : <Card key={it.sid} it={it} fmt={fmt} />)}</div>
+        {shown.length > pageSize && (
           <div className="mt-6 flex items-center justify-between">
             <button disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">← Previous</button>
-            <span className="text-sm">Page {page + 1} of {Math.ceil(shown.length / PAGE)} · {shown.length} items</span>
-            <button disabled={(page + 1) * PAGE >= shown.length} onClick={() => setPage(page + 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">Next →</button>
+            <span className="text-sm">Page {page + 1} of {Math.ceil(shown.length / pageSize)} · {shown.length} items</span>
+            <button disabled={(page + 1) * pageSize >= shown.length} onClick={() => setPage(page + 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">Next →</button>
           </div>)}
       </>)}
     </main>
@@ -98,6 +106,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
       <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
+        {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3"><img src={image.src} alt={image.caption} className="w-full h-auto" /><figcaption className="text-sm text-muted-foreground">{image.caption}</figcaption></figure>; })()}
         {(() => {
           const btn = (i: number, letter: string) => <button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{letter}. {opts[i]}</button>;
           const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;
@@ -105,6 +114,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
         })()}
         <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => { setDone(true); recordAttempt(it, fmt, multi ? scoreKfpPick(picked, keyed) : picked[0] === keyed[0] ? 1 : 0); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
           : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {text(it["explanation"])} {text(it["answer_explanation_brief"])}</p>}</div>
+        {done && Array.isArray(it['optionExplanations']) && <div className="mt-3 space-y-2">{(it['optionExplanations'] as string[]).map((explanation, i) => <p key={i}><b>{String.fromCharCode(65 + i)}.</b> {explanation}</p>)}<p className="text-destructive">{text(it['safetyNote'])}</p><p className="text-sm text-muted-foreground">{text(it['references'])}</p></div>}
       </article>);
   }
   if (fmt === "emq") {

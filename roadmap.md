@@ -72,3 +72,8 @@
 - [done] Pathways and Guidelines removed from Exam Studio (kept in Book Part 1)
 - KFP: questions clearly visible (not hidden in narrative); each question shows its own options
 - [done] KFP questions shown separately with own options (24 multi-question KFPs)
+
+## Original Exam Studio restoration
+- [x] Retrieve original GitHub players and all static exam content; preserve existing bank
+- [x] Restore 4–6 working boxes/tasks, missed-step prompts and full marking/model answers
+- [x] Verify CCE, OSCE and StAMPS on desktop/mobile

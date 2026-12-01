@@ -1,3 +1,4 @@
+import { loadOriginalFormat } from './originalStudio';
 // Static Exam Studio data in public/exam-studio (fetched on demand, never bundled).
 export const FORMATS = [
   { id: "mcq", label: "MCQ" }, { id: "emq", label: "EMQ" }, { id: "kfp", label: "KFP" },
@@ -12,14 +13,25 @@ export type StudioIndex = { formats: Record<Format, { count: number; cases: numb
 export type Item = Record<string, unknown> & { sid: string; title?: string; level: string };
 
 export async function loadStudioIndex(): Promise<StudioIndex> {
-  const r = await fetch("/exam-studio/index.json"); if (!r.ok) throw new Error("index"); return r.json();
+  const [r, o] = await Promise.all([fetch("/exam-studio/index.json"), fetch("/studio-original/index.json")]);
+  if (!r.ok || !o.ok) throw new Error("index");
+  const index: StudioIndex = await r.json();
+  const original: Record<Format, { count: number; cases: number; levels: Record<string, number> }> = await o.json();
+  for (const { id } of FORMATS) {
+    index.formats[id].count += original[id].count;
+    index.formats[id].cases += original[id].cases;
+    for (const [level, count] of Object.entries(original[id].levels)) index.formats[id].levels[level] = (index.formats[id].levels[level] ?? 0) + count;
+  }
+  return index;
 }
 const cache = new Map<string, Item[]>();
 export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const hit = cache.get(f); if (hit) return hit;
   const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
-  const all = parts.flatMap((p) => p.items); cache.set(f, all); return all;
+  const original = await loadOriginalFormat(f);
+  const originalIds = new Set(original.map((item) => item['id']));
+  const all = [...original, ...parts.flatMap((p) => p.items).filter((item) => !originalIds.has(item['id']))]; cache.set(f, all); return all;
 }
 /** Parse fields that older batches stored as Python-style list strings. */
 export function asList(v: unknown): string[] {
