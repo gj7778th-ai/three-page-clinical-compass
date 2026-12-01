@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { loadPresentation, builtNumbers } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
@@ -36,6 +37,12 @@ function Page() {
   const owner = useIsOwner();
   const { data: ov } = useOverride("presentation", String(base.number));
   const p = applyJsonOverride(base, ov);
+  const withdrawn = !!ov?.deleted && !owner;
+  const drafted = !!(p as { review?: string }).review;
+  useEffect(() => {
+    if (withdrawn) return;
+    window.__lovableEvents?.track?.("project.presentation_opened", { number: base.number, review: drafted ? "ai-drafted" : "reviewed" });
+  }, [base.number, withdrawn]); // eslint-disable-line react-hooks/exhaustive-deps
   if (ov?.deleted && !owner) return <Withdrawn />;
   const idx = order.findIndex((i) => i.n === p.number);
   const prev = order[idx - 1], next = order[idx + 1];
