@@ -46,3 +46,5 @@
 
 - Raise MCQs to 3,500 for now (owner 30 Nov), then 5,000 later; sources: uploaded books, RACGP check units, Nasir Shah (scanned, needs OCR), Imran MCQs
 - Guides and 200 pathways: writers running; /pathways page
+- [x] Erectile dysfunction, ejaculation and testicular topics moved to Men's Health
+- [x] FPS practice stations moved into the FPS chapter

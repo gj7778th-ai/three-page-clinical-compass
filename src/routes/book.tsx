@@ -118,6 +118,7 @@ function Index() {
                 {guides.map((g) => g.ref
                   ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 {g.name} <span className="font-mono text-muted-foreground">S{g.topics[0]?.seq}{g.topics.length > 1 ? `–S${g.topics.at(-1)?.seq}` : ""}</span></Link>
                   : <span key={g.name} className="rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground">📖 {g.name} (S{g.topics[0]?.seq}–S{g.topics.at(-1)?.seq})</span>)}
+                {guides.some((g) => g.name === "Focused Psychological Strategies") && <Link to="/exam-studio/fps" className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧠 FPS practice stations</Link>}
               </div>
             )}
             {isOpen && (
@@ -144,7 +145,7 @@ function Index() {
 
       <h2 id="exam-studio" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 2 – Exam Studio</h2>
       <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
-      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link><Link to="/exam-studio/fps" className="rounded-md border bg-card px-4 py-2 hover:border-primary">🧠 FPS practice stations</Link></div>
+      <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link></div>
 
       <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
       {conditionSystems.map((sys, si) => {

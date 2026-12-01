@@ -50,6 +50,11 @@ export function FitSheet({ children }: { children: ReactNode }) {
     highlight(el);
     fit();
     document.fonts?.ready.then(fit);
+    // Re-fit when content inside changes (e.g. a domains table is expanded), so the bottom is never clipped.
+    let raf = 0;
+    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { mo.disconnect(); fit(); mo.observe(el, { childList: true, subtree: true }); }); });
+    mo.observe(el, { childList: true, subtree: true });
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); };
   }, [children]);
   return <div ref={ref} className="sheet">{children}</div>;
 }
@@ -141,7 +146,7 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>}
           {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>
-              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td>{(() => { const xs = v.ddx.split(/\s*[;,]\s*/).filter(Boolean); return xs.length > 1 ? <ul className="ddx-dots">{xs.map((x, j) => <li key={j}><b>{x}</b></li>)}</ul> : <b>{v.ddx}</b>; })()}</td><td className="text-sec-red">{v.clue}</td></tr>)}
+              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
           {!nc && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
@@ -258,7 +263,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
             <div key={t as string} className="rounded-[2mm] border">
               <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className="crosses p-[1mm]">{(list as string[])?.map((x, i) => <li key={i}><span className={t === "Common / Likely" ? "font-semibold text-sec-green" : t === "Less Common" ? "font-semibold text-sec-orange" : "font-semibold text-sec-red"}>{x}</span></li>)}</ul>
+              <ul className={`ddx-dots p-[1mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}><span className={t === "Common / Likely" ? "font-semibold text-sec-green" : t === "Less Common" ? "font-semibold text-sec-orange" : "font-semibold text-sec-red"}>{x}</span></li>)}</ul>
             </div>
           ))}
         </div>
@@ -345,7 +350,26 @@ export function SheetFour({ p }: { p: Presentation }) {
       </div>
       <ConsultDomains p={p} />
       <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
-      <p className="text-[6pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
+      <p className="text-[7.5pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
     </FitSheet>
   );
+}
+
+const GROUPS = [["Common causes", "common", "text-sec-green", "dot-green"], ["Less common causes", "lessCommon", "text-sec-orange", "dot-orange"], ["Rare / must not miss", "rare", "text-sec-red", "dot-red"]] as const;
+/** Sort a variant's comma-separated causes under the sheet's own common / less common / rare lists. */
+export function groupByLikelihood(text: string, d?: { common?: string[]; lessCommon?: string[]; rare?: string[] }) {
+  const xs = text.split(/\s*[;,]\s*/).map((x) => x.trim()).filter(Boolean);
+  const out: { common: string[]; lessCommon: string[]; rare: string[]; other: string[] } = { common: [], lessCommon: [], rare: [], other: [] };
+  const kw = (t: string) => new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  for (const x of xs) {
+    const w = kw(x); let best: keyof typeof out = "other"; let score = 0;
+    for (const [, key] of GROUPS) for (const c of d?.[key] ?? []) { let n = 0; for (const k of kw(c)) if (w.has(k)) n++; if (n > score) { score = n; best = key; } }
+    out[best].push(x);
+  }
+  return out;
+}
+function DdxGroups({ text, d }: { text: string; d?: { common?: string[]; lessCommon?: string[]; rare?: string[] } }) {
+  const g = groupByLikelihood(text, d);
+  const rows = [...GROUPS.map(([label, key, c, dot]) => [label, g[key], c, dot] as const), ["Other causes", g["other"], "text-muted-foreground", "dot-grey"] as const].filter(([, l]) => l.length);
+  return <>{rows.map(([label, list, c, dot]) => <div key={label}><div className={`text-[0.85em] font-bold ${c}`}>{label}</div><ul className={`ddx-dots ${dot}`}>{list.map((x, j) => <li key={j}><b>{x}</b></li>)}</ul></div>)}</>;
 }

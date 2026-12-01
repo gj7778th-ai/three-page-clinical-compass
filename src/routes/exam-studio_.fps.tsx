@@ -4,7 +4,7 @@ import { StationWorkstation } from "@/components/StationWorkstation";
 import type { Item } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio_/fps")({
-  head: () => ({ meta: [{ title: "FPS Practice Stations – Exam Studio" }, { name: "description", content: "Five step-by-step Focused Psychological Strategies consultation stations with timer, patient prompts and marking checklist." }] }),
+  head: () => ({ meta: [{ title: "FPS Practice Stations – Focused Psychological Strategies" }, { name: "description", content: "Five step-by-step Focused Psychological Strategies consultation stations with timer, patient prompts and marking checklist." }] }),
   component: FpsStations,
 });
 
@@ -18,7 +18,7 @@ function FpsStations() {
   const s = list?.[sel];
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <Link to="/exam-studio" className="text-sm text-muted-foreground hover:underline">← Exam Studio</Link>
+      <Link to="/ref/$slug" params={{ slug: "fps" }} className="text-sm text-muted-foreground hover:underline">← Focused Psychological Strategies</Link>
       <h1 className="sheet-title mt-2 text-3xl">FPS Practice Stations</h1>
       <p className="mb-4 text-sm text-muted-foreground">Focused Psychological Strategies consultations in CCE / StAMPS style. Start the timer, reveal the patient's responses step by step, type your approach, then submit to see the checklist and model consultation. <b>AI-drafted, unreviewed.</b></p>
       {err && <p role="alert" className="text-destructive">Could not load the stations. Please reload.</p>}
