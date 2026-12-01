@@ -107,6 +107,9 @@ def main(dirs):
         if t and not it.get("lead_in"):
             it["lead_in"], it["question_type"] = t["lead_in"], t["question_type"]
             if t.get("mixed_options"): it["mixed_options"] = True
+        if it.get("lead_in") and not it.get("question_type"):  # uploaded sets already carry a lead-in
+            l = it["lead_in"].lower()
+            it["question_type"] = "diagnosis" if "diagnos" in l else "investigation" if "investig" in l or "test" in l else "treatment" if "drug" in l or "medic" in l or "treat" in l else "management"
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
