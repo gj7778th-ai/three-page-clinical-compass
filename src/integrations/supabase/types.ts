@@ -48,6 +48,46 @@ export type Database = {
         }
         Relationships: []
       }
+      emq_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          keys: NonNullable<Json>
+          picks: NonNullable<Json>
+          question_type: string
+          score: number
+          set_id: string
+          topic: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          keys?: NonNullable<Json>
+          picks?: NonNullable<Json>
+          question_type?: string
+          score?: number
+          set_id: string
+          topic?: string
+          total?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          keys?: NonNullable<Json>
+          picks?: NonNullable<Json>
+          question_type?: string
+          score?: number
+          set_id?: string
+          topic?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       presentation_review_log: {
         Row: {
           changes: string
