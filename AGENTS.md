@@ -54,4 +54,3 @@
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
 - MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
 
-- ENT/oral signs 0122–0171: scripts/build-ent-signs.py copies the uploaded atlas text into public/signs/ent-oral.json, fetched by /signs; image fields stay null until the archive arrives — why: deterministic, bundle-free, pictures attach in one place.
