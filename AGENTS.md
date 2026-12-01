@@ -54,5 +54,3 @@
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
 - MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
 
-- Original GitHub Exam Studio banks live byte-preserved in public/studio-original with source commit and hashes; fetch on demand, prefer original rows for matching IDs and retain all other existing rows — why: restore the owner’s source without losing content or inflating counts.
-- CCE/OSCE/StAMPS use the original StationPlayer working-pad and self-marking rubric; group adjacent stages into 4–6 answer boxes without deleting questions, keep StAMPS choice parts separately accessible — why: preserve original clinical content and format with bounded candidate workload.
