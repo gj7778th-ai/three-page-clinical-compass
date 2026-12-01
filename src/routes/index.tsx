@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { catalogueItems, conditions } from "@/lib/chapters";
+import { catalogueItems } from "@/lib/chapters";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
       { title: "GP Atlas – Reference for General Practitioners" },
       { name: "description", content: "GP Atlas: a reference resource for general practitioners, family physicians and other medical and nursing professionals." },
       { property: "og:title", content: "GP Atlas – Reference for General Practitioners" },
-      { property: "og:description", content: "Patient presentations and specialities & conditions for general practice, by Vita Clinical Education." },
+      { property: "og:description", content: "Patient presentations, guides and exam practice for general practice, by Vita Clinical Education." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,16 +32,15 @@ function Title() {
             <div className="mt-1 font-display text-2xl font-bold">Patient Presentations</div>
             <div className="mt-2 text-sm opacity-80">{catalogueItems.length.toLocaleString()} presentations, from first look to safety-netting</div>
           </Link>
-          <Link to="/book" hash="conditions" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
+          <Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 2</div>
-            <div className="mt-1 font-display text-2xl font-bold">Specialities & Conditions</div>
-            <div className="mt-2 text-sm opacity-80">{conditions.length.toLocaleString()} conditions by speciality and body system</div>
+            <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
+            <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
           </Link>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
           <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>
           <Link to="/book" className="underline text-muted-foreground">Full contents, skills & procedures</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
-          <Link to="/exam-studio" className="font-semibold underline text-navy">Part 2 — Exam Studio (MCQ, EMQ, KFP, StAMPS, CCE, OSCE)</Link>
           <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link>
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>

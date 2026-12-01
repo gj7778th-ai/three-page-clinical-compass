@@ -5,6 +5,7 @@ import { loadCondition } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
 import { findAllDrugs } from "@/lib/standardTx";
 import { conditions } from "@/lib/chapters";
+import { useShowConditions } from "@/lib/devPreview";
 
 const condOrder = [...conditions].map((c) => c.n).sort((a, b) => a - b);
 
@@ -63,6 +64,12 @@ function B({ label, text }: { label: string; text: string }) {
 const TABS = ["Short Notes", "Detailed Notes", "Questions"] as const;
 
 function Page() {
+  const show = useShowConditions();
+  if (!show) return <main className="mx-auto max-w-2xl px-4 py-16 text-center"><h1 className="text-2xl font-bold">Page not found</h1><Link to="/book" className="mt-4 inline-block underline">Back to contents</Link></main>;
+  return <ConditionPage />;
+}
+
+function ConditionPage() {
   const { c } = Route.useLoaderData();
   const s = c.short, l = c.long, mc = c.mc;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Short Notes");

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
+import { useShowConditions } from "@/lib/devPreview";
 import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
 
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
@@ -12,9 +13,9 @@ export const Route = createFileRoute("/book")({
   head: () => ({
     meta: [
       { title: "GP Atlas – Contents: Presentations, Conditions, Skills & Procedures" },
-      { name: "description", content: "Australian GP reference in three parts: clinical skills, numbered patient presentations, and conditions by body system." },
+      { name: "description", content: "Australian GP reference: patient presentations, skills and guides, Exam Studio, and procedures." },
       { property: "og:title", content: "GP Atlas – Contents: Presentations, Conditions, Skills & Procedures" },
-      { property: "og:description", content: "Clinical skills, patient presentations and conditions by system for Australian general practice." },
+      { property: "og:description", content: "Clinical skills, patient presentations, guides and exam practice for Australian general practice." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -54,6 +55,7 @@ function Index() {
   const [qp, setQp] = useState("");
   const [qc, setQc] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const showCond = useShowConditions();
 
   const toggle = (k: string) => setOpen(open === k ? null : k);
   const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
@@ -82,18 +84,18 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio · Part 3 {conditions.length} Conditions (coming soon) · Part 4 Procedures & Skin Surgery (coming soon)
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio · Part 3 Procedures & Skin Surgery (coming soon){showCond ? ` · Part 4 ${conditions.length} Conditions (in development)` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
-            Written so far: {builtNumbers.size} of {catalogueItems.length} presentations · {builtConditions.size} of {conditions.length} conditions
+            Written so far: {builtNumbers.size} of {catalogueItems.length} presentations{showCond ? ` · ${builtConditions.size} of ${conditions.length} conditions` : ""}
           </p>
         </div>
       </header>
       <div className="mb-6 grid gap-3 sm:grid-cols-2">
         <input value={qp} onChange={(e) => setQp(e.target.value)} placeholder="🔎 Search a presentation…" aria-label="Search a presentation"
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
-        <input value={qc} onChange={(e) => setQc(e.target.value)} placeholder="🔎 Search a condition…" aria-label="Search a condition"
-          className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
+        {showCond && <input value={qc} onChange={(e) => setQc(e.target.value)} placeholder="🔎 Search a condition…" aria-label="Search a condition"
+          className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />}
       </div>
 
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
@@ -149,7 +151,21 @@ function Index() {
       <Link to="/exam-studio" className="mb-3 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">🎓 Open Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice with Moderate, Difficult and Very difficult levels. Suitable for postgraduate family-medicine exams worldwide.</Link>
       <div className="mb-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md border bg-card px-4 py-2 hover:border-primary">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border bg-card px-4 py-2 hover:border-primary">📈 My progress</Link></div>
 
-      <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
+      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
+      {procedures.map((c, ci) => {
+        const k = "pr:" + c.name, isOpen = open === k;
+        return (
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
+            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
+              <span className="flex-1">{ci + 1}. {c.name}</span>
+              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
+            </button>
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
+          </section>
+        );
+      })}
+      {showCond && <>
+      <h2 id="conditions" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;
@@ -187,19 +203,7 @@ function Index() {
           </section>
         );
       })}
-      <h2 id="procedures" className="sheet-title mb-3 mt-8 scroll-mt-4 text-2xl">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">Coming soon</span></h2>
-      {procedures.map((c, ci) => {
-        const k = "pr:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
-            </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
-          </section>
-        );
-      })}
+      </>}
 
 
     </main>
