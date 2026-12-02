@@ -11,6 +11,8 @@ export const Route = createFileRoute("/exam-studio_/mock")({
 
 type Answer = { pick?: number[]; emq?: (number | undefined)[]; self?: number };
 
+const Facts = ({ f }: { f: unknown }) => Array.isArray(f) && f.length ? <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{(f as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul> : null;
+
 function Mock() {
   const [paper, setPaper] = useState<Paper | null>(null);
   const [items, setItems] = useState<Item[] | null>(null);
@@ -80,6 +82,7 @@ function Mock() {
         <p className="text-xs text-muted-foreground">{it.level}</p>
         <h2 className="font-display text-lg font-bold">{paper.format === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
         <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>
+        <Facts f={it["facts"]} />
         {paper.format === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {(paper.format === "mcq" || paper.format === "kfp") && (() => {
           const btn = (i: number, letter: string) => {
@@ -92,8 +95,8 @@ function Mock() {
         })()}
         {paper.format === "emq" && (<>
           <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
-          <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm">{((it["vignettes"] as { stem: string }[]) ?? []).map((v, n) => (
-            <li key={n}>{v.stem}<select aria-label={`Answer for case ${n + 1}`} value={a.emq?.[n] ?? ""} onChange={(e) => { const emq = [...(a.emq ?? [])]; emq[n] = e.target.value === "" ? undefined : Number(e.target.value); set({ emq }); }} className="mt-1 block rounded border bg-card px-2 py-1">
+          <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm">{((it["vignettes"] as { stem: string; facts?: string[] }[]) ?? []).map((v, n) => (
+            <li key={n}>{v.stem}<Facts f={v.facts} /><select aria-label={`Answer for case ${n + 1}`} value={a.emq?.[n] ?? ""} onChange={(e) => { const emq = [...(a.emq ?? [])]; emq[n] = e.target.value === "" ? undefined : Number(e.target.value); set({ emq }); }} className="mt-1 block rounded border bg-card px-2 py-1">
               <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o.slice(0, 60)}</option>)}</select></li>))}</ol>
         </>)}
         {caseFmt && (<>

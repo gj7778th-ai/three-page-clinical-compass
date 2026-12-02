@@ -57,3 +57,4 @@
 - Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
+- --refit: MCQ/EMQ stories 35–60 words, KFP 45–130; vitals/results/medicines in facts[]; applied last — why: owner 2 Dec 2026.

@@ -99,6 +99,8 @@ function Studio() {
   );
 }
 
+const Facts = ({ f }: { f: unknown }) => Array.isArray(f) && f.length ? <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{(f as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul> : null;
+
 function Card({ it, fmt }: { it: Item; fmt: Format }) {
   const [picked, setPicked] = useState<number[]>([]);
   const [done, setDone] = useState(false);
@@ -113,7 +115,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     const multi = fmt === "kfp";
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
-      <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line">{stem}</p>{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
+      <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3"><img src={image.src} alt={image.caption} className="w-full h-auto" /><figcaption className="text-sm text-muted-foreground">{image.caption}</figcaption></figure>; })()}
         {(() => {
           const btn = (i: number, letter: string) => <button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{letter}. {opts[i]}</button>;
@@ -133,7 +135,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
         <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Choose the best option for each case. Each option may be used once, more than once or not at all.</p>
         <ol className="mt-2 list-decimal space-y-3 pl-5 text-sm">{vs.map((v, n) => { const ok = emq[n] === v.answer_index; return (
-          <li key={n}>{v.stem}{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
+          <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} />{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
             <select aria-label={`Answer for case ${n + 1}`} disabled={done} value={emq[n] ?? ""} onChange={(e) => { const next = [...emq]; next[n] = e.target.value === "" ? undefined : Number(e.target.value); setEmq(next); }} className={`mt-1 block w-full max-w-md rounded border bg-card px-2 py-1 ${done ? (ok ? "border-green-600" : "border-destructive") : ""}`}>
               <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
               {opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}

@@ -238,6 +238,49 @@ if (process.argv.includes('--mcq-trim')) {
   }
   process.exit(0);
 }
+// --refit: MCQ/EMQ stories 35-60 words (aim ~45, 3-5 lines), KFP 45-130; vitals, BMI, results and medicines moved to facts[] dot points. Answers/options unchanged; tables/images skipped. Owner 2 Dec 2026.
+if (process.argv.includes('--refit')) {
+  const only = arg('--fmt', null);
+  const LIM = { mcq: [35, 60], emq: [35, 60], kfp: [45, 130] };
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const INLINE = /\b(BP|HR|RR|SpO2|BMI|temp(erature)?|pulse)\b[^.]{0,12}\d|\d+\s?(mg|mcg|mmol|g\/L|kg)\b/i;
+  const nums = (t) => (String(t).match(/\d+(?:\.\d+)?/g) ?? []);
+  const doneFile = resolve('drafts/ai-generated/refit-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  const idxAll = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats;
+  for (const f of Object.keys(LIM)) {
+    if (only && only !== f) continue;
+    for (let k = 1; k <= idxAll[f].chunks; k++) for (const e of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
+      const [lo, hi] = LIM[f];
+      const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out || INLINE.test(stem)) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: out ? 0 : 1 }); };
+      if (f === 'emq') { const key = e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160); e.vignettes?.forEach((v, i) => { if (!v.img) push(key, i, v.stem, e.options[v.answer_index]); }); }
+      else if (!e.img && !e.illustration && typeof e.scenario === 'string') push(String(e.id ?? e.title ?? e.sid), 0, e.scenario, f === 'mcq' ? (e.answer_text ?? e.options?.[e.correct_index]) : (e.correct_indices ?? []).map((j) => e.options?.[j]).join('; '));
+    }
+  }
+  todo.sort((a, b) => a.pri - b.pri);
+  console.log(JSON.stringify({ refit_todo: todo.length, out_of_range: todo.filter((x) => !x.pri).length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 15);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Each text is a GP exam case. Rewrite it as: "stem" = one story paragraph in the word range given (MCQ/EMQ aim for about 45 words, i.e. about 4 lines): age, sex, setting, presenting story, symptoms, signs, concerns, relevant background and home/work circumstances, ending with the original question sentence if one is present. "facts" = short dot points (no bullet characters) holding every vital sign, BMI, weight, other measurement, investigation result and current medicine from the original, each copied with its exact numbers, e.g. "BP 150/92 mmHg, HR 88/min, BMI 31" or "Medicines: metformin 1 g twice daily"; empty list if none. Do not put numbers for vitals, results or doses in the stem. Keep every clinical fact so the stated answer stays the single best answer. When lengthening, add only plausible non-numeric context (concerns, circumstances, timeline) that does not change the answer. Never invent numbers, never name or hint the answer or diagnosis, no interpretation of results. Return JSON {"items":[{"n","stem","facts":[]}]}.\n${batch.map((x, n) => `${n}. [${x.fmt.toUpperCase()} ${x.lo}-${x.hi} words; answer: ${x.answer}] ${JSON.stringify(x.stem)}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = [];
+      for (const o of JSON.parse(textOf(r)).items ?? []) {
+        const x = batch[o.n]; if (!x) continue;
+        const t = String(o.stem ?? '').trim(); const facts = (Array.isArray(o.facts) ? o.facts : []).map((s) => String(s).replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
+        const all = t + ' ' + facts.join(' '); const src = new Set(nums(x.stem));
+        const ans = String(x.answer ?? '').toLowerCase();
+        if (wc(t) >= x.lo && wc(t) <= x.hi && !/\n/.test(t) && facts.length <= 8 && facts.every((s) => wc(s) <= 25) && nums(all).every((n) => src.has(n)) && !giveaway(all, x.answer) && !(ans.length > 4 && all.toLowerCase().includes(ans))) rows.push({ fmt: x.fmt, key: x.key, i: x.i, stem: t, facts });
+      }
+      if (rows.length) writeFileSync(resolve(OUT, `refit-${Date.now()}.json`), JSON.stringify({ refit: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ refit: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --case-trim: shorten over-long KFP cases and CCE/OSCE/StAMPS openings (story text only; attached reports/tables are never cut). Owner 2 Dec 2026.
 if (process.argv.includes('--case-trim')) {
   const LIM = { kfp: [45, 130, 'scenario'], cce: [40, 110, 'brief'], osce: [40, 110, 'scenario'], stamps: [40, 110, 'scenario'] };
