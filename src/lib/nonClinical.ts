@@ -4,7 +4,8 @@ type Item = { n: number; t: string; s?: string };
 const items: Item[] = (Array.isArray(catalogue) ? catalogue : (catalogue as { items: Item[] }).items) as Item[];
 const chapterOf = new Map(items.map((i) => [i.n, i.s ?? ""]));
 
-const CHAPTER = /dilemma|ethic|certificat|work capacity|insurance|medicolegal/i;
+const CHAPTER = /dilemma|ethic|certificat|work capacity|insurance|medicolegal|consent, confidentiality|professional boundaries|family circumstances, custody|non-clinical|practice management/i;
+const NON_MEDICAL = /\b(consent|decision-making capacity|incapacity|substitute decision|confidential|disclos|professional boundar|medical records|clinical record|social media|legal authority|guardianship|power of attorney)\b/i;
 const CLINICAL = /injur|wound|pain|bleed|assault|accident|burn|exposure|exposed|pregnan|abuse|violence|unwell|symptom|fever|bite|sting|overdose|suicid/i;
 const TITLE = /\b(form|forms|certificate|cert|report|letter|paperwork|insurance|insurer|centrelink|workcover|work ?cover|compensation|complain|complaint|chat|ethic|ethical|employ|employer|employment|pre-employment|fitness for work|fit for work|return to work|licen[cs]e|medicolegal|medico-legal|court|coroner|subpoena|medicare investigation|professional review|confidentiality|advance directive|advance care|dnr|power of attorney|guardianship|disability support|ndis|malinger|impaired colleague|abusive patient|threatening)\b/i;
 
@@ -18,6 +19,7 @@ export const SAFEGUARDING = /violence|(?<!substance |drug |alcohol )abuse(?!ive 
 
 export function isNonClinical(n: number, title: string): boolean {
   if (SAFEGUARDING.test(title)) return true;
+  if (CHAPTER.test(chapterOf.get(n) ?? "") || NON_MEDICAL.test(title)) return true;
   if (STAY_CLINICAL.test(title)) return false;
   if (CLINICAL.test(title) && !/report|certificate|claim|form|evidence/i.test(title)) return false;
   return CHAPTER.test(chapterOf.get(n) ?? "") || TITLE.test(title);

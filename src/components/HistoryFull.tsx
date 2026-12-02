@@ -1,5 +1,6 @@
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
+import { mergeDiscriminatingQuestions } from "@/lib/discriminatingQuestions";
 
 const SOCRATES: [string, string][] = [
   ["Site / onset", "Where exactly, and when and how did it start (sudden or gradual)?"],
@@ -30,11 +31,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
           {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group>
-        {!nc && p.openingQuestions?.length ? <Group t="Clarify what the patient means">
-          {p.openingQuestions.map((q, i) => <Row key={i} label={`“${q.patientSays}”`} q={q.ask} a={q.pointsTo} />)}
-        </Group> : null}
-        {!nc && p.discriminators?.length ? <Group t="Discriminating questions (cause → ask → if yes → next probe)">
-          {p.discriminators.map((d, i) => <tr key={i}><td className="lbl">{d.cause}</td><td>{d.question}</td><td className="text-sec-red">If yes: {d.positive}{d.followUp ? <> → <i>then ask:</i> {d.followUp}</> : null}</td></tr>)}
+        {!nc ? <Group t="Discriminating questions (cause → ask → if yes → next probe)">
+          {mergeDiscriminatingQuestions(p).map((d, i) => <tr key={i}><td className="lbl">{d.cause}</td><td>{d.question}</td><td className="text-sec-red">If yes: {d.positive}{d.followUp ? <> → <i>then ask:</i> {d.followUp}</> : null}</td></tr>)}
         </Group> : null}
         {!nc && p.riskFactors?.length ? <Group t="Risk factors to ask specifically">
           {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2}>{r.detail}</td></tr>)}

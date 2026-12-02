@@ -22,6 +22,8 @@ export type Database = {
           kind: string
           review_note: string | null
           reviewed_at: string | null
+          reviewed_by: string | null
+          revised_by: string | null
           status: string
           updated_at: string
         }
@@ -33,6 +35,8 @@ export type Database = {
           kind: string
           review_note?: string | null
           reviewed_at?: string | null
+          reviewed_by?: string | null
+          revised_by?: string | null
           status?: string
           updated_at?: string
         }
@@ -43,6 +47,8 @@ export type Database = {
           kind?: string
           review_note?: string | null
           reviewed_at?: string | null
+          reviewed_by?: string | null
+          revised_by?: string | null
           status?: string
           updated_at?: string
         }
@@ -84,6 +90,34 @@ export type Database = {
           set_id?: string
           topic?: string
           total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      exemplar_station_attempts: {
+        Row: {
+          id: string
+          revision: number
+          state: NonNullable<Json>
+          station_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          revision?: number
+          state: NonNullable<Json>
+          station_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          revision?: number
+          state?: NonNullable<Json>
+          station_id?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: []

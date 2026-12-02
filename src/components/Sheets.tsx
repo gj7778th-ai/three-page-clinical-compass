@@ -43,7 +43,7 @@ import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
 import { ConsultDomains } from "@/components/ConsultDomains";
-import { atlasTags, familyPattern, adminWorkbook, keyQuestions } from "@/lib/gpAtlas";
+import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
 import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
 
@@ -130,13 +130,6 @@ export function SheetOne({ p }: { p: Presentation }) {
           {!nc && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
-          </Sec> : null; })()}
-          {!nc && (() => { const own = (p.discriminators ?? []).slice(0, 3).map((d) => [d.question, d.positive, d.cause + (d.followUp ? " – " + d.followUp : "")] as [string, string, string]);
-            const rows = [...own, ...keyQuestions(p.presentation, atlasTags(p.number)?.category)].slice(0, 7);
-            return rows.length ? <Sec className="flex-1 keyq" title="Key Discriminating Questions → Importance if Positive" color="purple">
-            <table className="grid-t"><thead><tr><th>Ask</th><th>Possible positive answer</th><th>Importance</th></tr></thead><tbody>
-              {rows.map(([q, a, s], i) => <tr key={i}><td className="lbl">{q}</td><td>{a}</td><td className="text-sec-red font-semibold">{s}</td></tr>)}
-            </tbody></table>
           </Sec> : null; })()}
           {nc && (() => { const w = adminWorkbook(p.presentation, p.subtitle ?? ""); return <Sec className="flex-1" title={`Consultation Workbook – ${w.group}`} color="blue">
             <table className="grid-t"><thead><tr><th>Step</th><th>Ask</th><th>Assess / act</th></tr></thead><tbody>

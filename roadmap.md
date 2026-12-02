@@ -90,3 +90,11 @@
 - [ ] Presentations: writer running in background (61 missing at start, 1 Dec)
 - [x] Book filter: AI-drafted vs reviewed presentation sheets
 - [x] Exam Studio topic filter (with existing difficulty filter) for EMQ sets and other formats
+
+## 2 Dec consultation and exemplar requests
+- [ ] Convert non-clinical presentations to narrated stepwise guides and merge duplicate clinical discriminating panels.
+- [ ] Integrate and test all six uploaded exemplar stations with exam-specific staged disclosure and self-assessment; no bank expansion until verified.
+
+- [ ] Ensure owner sheet Review/Edit/Delete/Save controls include revised-by attribution.
+
+- [ ] Incorporate uploaded Emergencies chapter into Part 1.
