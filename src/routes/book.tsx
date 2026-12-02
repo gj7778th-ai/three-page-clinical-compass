@@ -87,6 +87,7 @@ function Index() {
               <span className="flex-1">{num}. {c.name}</span>
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
+            {isOpen && c.name === "History Taking" && <Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Combined Pathology Test Selection Guide (full document)</Link>}
             {isOpen && altOf(c.ref?.slug) && <Link to={altOf(c.ref?.slug)!} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Open {c.name}</Link>}
             {isOpen && c.ref && !altOf(c.ref.slug) && (

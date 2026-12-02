@@ -1,6 +1,7 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
 export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "medical-pronunciation", title: "Medical Pronunciation Handbook – Difficult Terms, Eponyms & Patient Names", group: "History Taking" },
   { slug: "autism-spectrum", title: "Autism Spectrum Disorder in General Practice", group: "Paediatrics & Development" },
   { slug: "developmental-delay", title: "Developmental Delay – Assessment and Management", group: "Paediatrics & Development" },
   { slug: "cvs-examination", title: "Cardiovascular Examination – Step by Step", group: "Examination & Investigations" },

@@ -56,3 +56,4 @@
 - Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
+- Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.

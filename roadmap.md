@@ -139,3 +139,5 @@
 - [ ] 45 outline-only atlas sheets need full text
 - [ ] Exam questions: pictures for dermatology, stroke, Bell's palsy, X-ray/CT/MRI/US, fractures, genetic syndromes; charts for spirogram, audiogram, ECG, EEG, EMG
 - [ ] Dermoscopy pictures for skin-lesion questions (from uploaded dermoscopy PDFs)
+
+- Import and refine the new ChatGPT chapters the owner added to the GitHub atlas repo (gj7778th-ai/practical-procedure-atlas or main atlas repo).
