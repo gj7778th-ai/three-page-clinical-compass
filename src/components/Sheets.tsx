@@ -2,36 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { highlight } from "@/lib/highlight";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-/** Shrinks the sheet's font until no section overflows, so every sheet fits one printed page. */
+/** Screen sheets follow their content without shrinking text or reserving blank page space. */
 export function FitSheet({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const fit = () => {
-      let size = 9.6;
-      el.style.fontSize = size + "pt";
-      const over = () =>
-        el.scrollHeight > el.clientHeight + 1 ||
-        [...el.querySelectorAll<HTMLElement>(".sec-b")].some((b) => b.scrollHeight > b.clientHeight + 1);
-      el.classList.remove("sheet-grow");
-      while (over() && size > 7.6) {
-        size -= 0.15;
-        el.style.fontSize = size.toFixed(2) + "pt";
-      }
-      // Never shrink below a readable size: let the page grow instead.
-      if (over()) el.classList.add("sheet-grow");
-    };
     highlight(el);
-    fit();
-    document.fonts?.ready.then(fit);
-    // Re-fit when content inside changes (e.g. a domains table is expanded), so the bottom is never clipped.
-    let raf = 0;
-    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { mo.disconnect(); fit(); mo.observe(el, { childList: true, subtree: true }); }); });
-    mo.observe(el, { childList: true, subtree: true });
-    return () => { mo.disconnect(); cancelAnimationFrame(raf); };
   }, [children]);
   return <div ref={ref} className="sheet">{children}</div>;
 }
@@ -104,25 +83,24 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
 
 export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
-  const [tab, setTab] = useState<"well" | "unwell">("well");
   return (
     <>
     <FitSheet>
       <Header p={p} page={1} sub="Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" />
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_2.6fr] gap-[1.5mm]">
-        <div className="flex flex-col gap-[1.5mm] min-h-0">
+      <div className="sheet-triage grid grid-cols-[1fr_2.6fr] items-start gap-[1.5mm]">
           {!nc && <Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
-            <b className="text-navy">→ Go to Step 2</b> (complete history, right). Re-check if anything changes.
+            <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
           </Sec>}
           {!nc && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
             <span className="text-sec-red">Call for help / 000 · O₂ · IV access · monitor · transfer to ED.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
-              {p.triage.abcde.map((t, i) => <li key={i} className="truncate print:whitespace-normal" title={`${t.label}: ${t.detail}`}><span className="letter mr-1">{t.letter}</span><b>{t.label}:</b> {t.detail}</li>)}
+              {p.triage.abcde.map((t, i) => <li key={i}><span className="letter mr-1">{t.letter}</span><b>{t.label}:</b> {t.detail}</li>)}
             </ul> : null}
             {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
-          {!nc && p.variantDdx?.length ? <Sec className="flex-1" title="What It Can Mean – Differentials by Variant" color="orange">
+      </div>
+          {!nc && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t"><tbody>
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
@@ -131,17 +109,13 @@ export function SheetOne({ p }: { p: Presentation }) {
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
-          {nc && (() => { const w = adminWorkbook(p.presentation, p.subtitle ?? ""); return <Sec className="flex-1" title={`Consultation Workbook – ${w.group}`} color="blue">
+          {nc && (() => { const w = adminWorkbook(p.presentation, p.subtitle ?? ""); return <Sec title={`Consultation Workbook – ${w.group}`} color="blue">
             <table className="grid-t"><thead><tr><th>Step</th><th>Ask</th><th>Assess / act</th></tr></thead><tbody>
               {w.steps.map(([k, q, a], i) => <tr key={k}><td className="lbl">{i + 1}. {k}</td><td>{q}</td><td>{a}</td></tr>)}
             </tbody></table>
             <p className="text-[0.8em] text-muted-foreground">Legal and eligibility rules vary by jurisdiction and date – verify before certifying, disclosing or reporting. Escalate clinical emergencies before paperwork.</p>
           </Sec>; })()}
-        </div>
-        <div className="min-h-0 flex flex-col">
           <HistoryFull p={p} nc={nc} />
-        </div>
-      </div>
     </FitSheet>
     </>
   );
@@ -155,8 +129,7 @@ export function SheetExam({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
-      <div className="grid min-h-0 grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-[2mm]">
-        <div className="flex min-w-0 flex-col gap-[2mm] min-h-0">
+      <div className="sheet-exam-flow">
           <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
             <table className="grid-t"><tbody>
               {p.examination?.map((e, i) => { const m = bestMatch(e.area + " " + e.detail, f?.exam, (x) => x.sign + " " + x.suggests);
@@ -178,8 +151,6 @@ export function SheetExam({ p }: { p: Presentation }) {
               </div>
             </Sec>
           )}
-        </div>
-        <div className="flex min-w-0 flex-col gap-[2mm] min-h-0">
           <Sec n="5" title="Investigations (GP / Same Day)" color="green">
             <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-sec-red">{pos}</td></tr>; })}</tbody></table>
@@ -196,7 +167,6 @@ export function SheetExam({ p }: { p: Presentation }) {
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
           </Sec>}
-        </div>
       </div>
       {p.riskTool?.rows?.length ? <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] gap-[2mm]">
         <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">

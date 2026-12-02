@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Compact sheet template: content-aware heights, horizontal triage, full-width history and natural-height panels; verified on desktop and narrow screens.
 - [x] Block print, save, copy and right-click on all sheets
 - [x] Recovered chat guides (17 at /guide) + 47 MCQs loaded (Dec 1)
 - [ ] Recovered chat content not yet placed: FPS stations as playable Exam Studio stations, uncertainty presentation sheet, foreword page, CVS home preview, subscription $200/$500
