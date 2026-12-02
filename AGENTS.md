@@ -56,3 +56,4 @@
 - Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
 - Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
+- Illustrated procedures: see public/procedures/AGENTS.md.

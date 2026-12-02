@@ -1,0 +1,1 @@
+- Illustrated procedure pages: content public/procedures/<slug>.json, pictures (CDN pointers in src/assets/procedures, SVG in public/procedures) mapped in src/lib/procedurePages.ts, shown at /procedure/$slug behind PROCEDURES_PUBLIC — why: bundle-free; image models refuse genital anatomy so circumcision uses a drawn schematic.

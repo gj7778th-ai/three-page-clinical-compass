@@ -47,6 +47,7 @@ import { Route as PNumRouteImport } from './routes/p.$num'
 import { Route as PathwaysIndexRouteImport } from './routes/pathways.index'
 import { Route as PathwaysSlugRouteImport } from './routes/pathways.$slug'
 import { Route as PosterSystemRouteImport } from './routes/poster.$system'
+import { Route as ProcedureSlugRouteImport } from './routes/procedure.$slug'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 import { Route as TIdRouteImport } from './routes/t.$id'
 
@@ -240,6 +241,11 @@ const PosterSystemRoute = PosterSystemRouteImport.update({
   path: '/poster/$system',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProcedureSlugRoute = ProcedureSlugRouteImport.update({
+  id: '/procedure/$slug',
+  path: '/procedure/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefSlugRoute = RefSlugRouteImport.update({
   id: '/ref/$slug',
   path: '/ref/$slug',
@@ -285,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
+  '/procedure/$slug': typeof ProcedureSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
+  '/procedure/$slug': typeof ProcedureSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/p/$num': typeof PNumRoute
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
+  '/procedure/$slug': typeof ProcedureSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/p/$num'
     | '/pathways/$slug'
     | '/poster/$system'
+    | '/procedure/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/p/$num'
     | '/pathways/$slug'
     | '/poster/$system'
+    | '/procedure/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/p/$num'
     | '/pathways/$slug'
     | '/poster/$system'
+    | '/procedure/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
@@ -541,6 +553,7 @@ export interface RootRouteChildren {
   PNumRoute: typeof PNumRoute
   PathwaysSlugRoute: typeof PathwaysSlugRoute
   PosterSystemRoute: typeof PosterSystemRoute
+  ProcedureSlugRoute: typeof ProcedureSlugRoute
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
@@ -818,6 +831,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PosterSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/procedure/$slug': {
+      id: '/procedure/$slug'
+      path: '/procedure/$slug'
+      fullPath: '/procedure/$slug'
+      preLoaderRoute: typeof ProcedureSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ref/$slug': {
       id: '/ref/$slug'
       path: '/ref/$slug'
@@ -869,6 +889,7 @@ const rootRouteChildren: RootRouteChildren = {
   PNumRoute: PNumRoute,
   PathwaysSlugRoute: PathwaysSlugRoute,
   PosterSystemRoute: PosterSystemRoute,
+  ProcedureSlugRoute: ProcedureSlugRoute,
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,

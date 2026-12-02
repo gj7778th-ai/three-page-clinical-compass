@@ -1,4 +1,5 @@
 import { topicIds } from "@/lib/topics";
+import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -196,12 +197,12 @@ function Index() {
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${c.topics.some((t) => PROCEDURE_PAGES[t.t]) ? "" : "opacity-60 grayscale"}`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {c.name}</span>
               <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
             </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}>{PROCEDURE_PAGES[t.t] ? <Link to="/procedure/$slug" params={{ slug: PROCEDURE_PAGES[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">PR{t.seq}</span><span className="min-w-0 break-words">{t.t} 🖼</span></Link> : <Placeholder label={`PR${t.seq}`} t={t.t} />}</li>)}</ul>}
           </section>
         );
       })}

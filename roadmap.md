@@ -116,3 +116,5 @@
 - [x] ECG tracings in the Emergencies ECG module
 - [x] Book parts: Emergencies Part 2, Exam 3, Procedures 4, Conditions 5
 - [x] Renumber chapters within each part
+- [x] Specimen procedures with pictures: nail wedge resection + phenolisation; paediatric circumcision
+- [ ] Next illustrated procedure (waiting for owner's choice)
