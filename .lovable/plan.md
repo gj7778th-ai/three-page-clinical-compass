@@ -30,3 +30,18 @@ Length limits (story text only): MCQ and EMQ 35–50 words (3–5 lines); KFP 3�
 - Length gate shared in scripts/generate-exam-items.mjs (plausibleMcq and case-length checks); report/table text detected by labelled blocks (results, imaging, table) and excluded from the count.
 - Station scenarios: new --station-trim mode writing replacement files the importer merges, same "AI-drafted, unreviewed" flag; original rows untouched.
 - Development-time only; the published app makes no AI calls.
+
+# StAMPS: remove multiple-choice answers
+
+Some StAMPS stations show lettered choices (A, B, C…) to pick from, like an MCQ. Real StAMPS is a structured viva: the candidate speaks or writes their answer.
+
+## Change
+- Every StAMPS question shows a free answer box with dictation instead of lettered choices; exactly 3 questions per station, then "Anything else?".
+- The former correct choice and its explanation become part of the model answer and checklist, shown only after Submit; the other choices are not shown.
+- Examiner prompts work as in CCE/OSCE: shown only if a vital step is missed.
+- Scoring uses the checklist (self-marking pre-ticked from your words) instead of right/wrong choice.
+
+## Technical details
+- src/components/studio/StampsPlayer.tsx: replace the options list (and "Your choice"/"Best rural action" lines) with textarea + DictateButton; build checks from part.options[correctIndex] and its rationale.
+- Station data unchanged (bytes preserved); conversion happens at display time.
+- Update the StAMPS rule in src/components/studio/AGENTS.md.
