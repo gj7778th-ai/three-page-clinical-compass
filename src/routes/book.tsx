@@ -164,7 +164,7 @@ function Index() {
                 {guides.map((g) => g.ref
                   ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 {g.name} <span className="font-mono text-muted-foreground">S{g.topics[0]?.seq}{g.topics.length > 1 ? `–S${g.topics.at(-1)?.seq}` : ""}</span></Link>
                   : <span key={g.name} className="rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground">📖 {g.name} (S{g.topics[0]?.seq}–S{g.topics.at(-1)?.seq})</span>)}
-                {guides.some((g) => g.name === "Focused Psychological Strategies") && <Link to="/exam-studio/fps" className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧠 FPS practice stations</Link>}
+                {guides.some((g) => g.name === "Focused Psychological Strategies") && <Link to="/guide/$slug" params={{ slug: "fps-stations" }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧠 FPS example dialogues</Link>}
               </div>
             )}
             {isOpen && (
