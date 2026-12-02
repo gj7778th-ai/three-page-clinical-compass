@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { OwnerToolbar } from "@/components/OwnerToolbar";
+import { SheetLoadError } from "@/components/SheetLoadError";
 
 type Row = Record<string, string | boolean>;
 type Sheet = Record<string, unknown> & { id: string; title: string; category: string; review?: string };
@@ -21,10 +22,12 @@ export const Route = createFileRoute("/emergency/$id")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this sheet."}</p>,
+  errorComponent: (props: ErrorComponentProps) => <SheetLoadError {...props} back={{ to: "/emergencies", label: "Back to Emergencies" }} />,
   notFoundComponent: () => <p className="p-6">This emergency sheet has not been written yet. <Link to="/emergencies" className="underline">Back to Emergencies</Link></p>,
   component: EmergencySheet,
 });
+
+const empty = (v: unknown) => v == null || v === "" || (Array.isArray(v) && v.length === 0) || (typeof v === "object" && !Array.isArray(v) && Object.keys(v as object).length === 0);
 
 const TITLES: [string, string][] = [
   ["primarySurvey", "Primary survey – DRSABCD / ABCDE"], ["discriminatingQuestions", "Discriminating questions"], ["focusedHistory", "Focused history – SOCRATES, AMPLE, systems review"],
@@ -59,16 +62,16 @@ function EmergencySheet() {
       <Link to="/emergencies" className="text-sm text-muted-foreground hover:underline">← Emergencies in Primary Care</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{s.id} · {s.title}</h1>
       <p className="text-sm text-muted-foreground">{s.category}{s.review ? ` · ${s.review}` : ""}</p>
-      <p className="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 p-3 italic">{String(s["initialNotification"] ?? "")}</p>
+      {!empty(s["initialNotification"]) && <p className="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 p-3 italic">{String(s["initialNotification"])}</p>}
       <p className="mt-2 font-semibold text-destructive">{String(s["urgency"] ?? "")}</p>
       <section aria-label="Rapid view" className="mt-4 grid gap-3 md:grid-cols-3">
-        {([["first30Seconds", "First 30 seconds"], ["first5Minutes", "First 5 minutes"], ["teamDelegation", "Team roles"]] as const).map(([k, t]) => (
+        {([["first30Seconds", "First 30 seconds"], ["first5Minutes", "First 5 minutes"], ["teamDelegation", "Team roles"]] as const).filter(([k]) => !empty(s[k])).map(([k, t]) => (
           <div key={k} className="tab-1 rounded-md p-3 text-sm"><h2 className="tab-head mb-1 font-bold">{t}</h2><Value v={s[k]} /></div>
         ))}
       </section>
       {Array.isArray(s["similarPresentations"]) && <p className="mt-3 text-sm"><b>Similar presentations:</b> {(s["similarPresentations"] as string[]).join(" · ")}</p>}
-      {TITLES.map(([k, t]) => s[k] == null ? null : (
-        <section key={k} className={`mt-4 rounded-md border bg-card p-4 ${k === "references" ? "text-[11px] text-muted-foreground" : "text-sm"}`}>
+      {TITLES.map(([k, t]) => empty(s[k]) ? null : (
+        <section key={k} className={`mt-3 rounded-md border bg-card p-3 sm:p-4 ${k === "references" ? "text-[11px] text-muted-foreground" : "text-sm"}`}>
           <h2 className={`mb-2 font-bold ${k === "criticalErrors" ? "text-destructive" : "text-primary"} ${k === "references" ? "text-sm" : "text-lg"}`}>{t}</h2>
           <Value v={s[k]} />
         </section>

@@ -40,7 +40,7 @@ function Emergencies() {
       <h2 className="mt-8 text-xl font-bold">Urgent presentations by category</h2>
       <div className="mt-3 space-y-2">
         {cats.map((c, ci) => (
-          <details key={c.name} className="rounded-md border bg-card p-3">
+          <details key={c.name} open={emg.some((e) => e.category === c.name)} className="rounded-md border bg-card p-3">
             <summary className="cursor-pointer font-semibold">{EMERGENCY_MODULES.length + ci + 1}. {c.name} <span className="text-sm font-normal text-muted-foreground">({emg.filter((e) => e.category === c.name && e.written).length} emergency sheets · {c.items.length} related presentations)</span></summary>
             {emg.some((e) => e.category === c.name) && (
               <ul className="mt-2 space-y-1">

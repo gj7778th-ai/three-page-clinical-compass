@@ -1,6 +1,7 @@
 import { ReviewLog } from "@/components/ReviewLog";
 import { useEffect } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { SheetLoadError } from "@/components/SheetLoadError";
 import { loadPresentation, builtNumbers } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 
@@ -30,6 +31,8 @@ export const Route = createFileRoute("/p/$num")({
       ],
     };
   },
+  errorComponent: (props: ErrorComponentProps) => <SheetLoadError {...props} back={{ to: "/book", label: "Back to contents" }} />,
+  notFoundComponent: () => <p className="p-6">This presentation sheet does not exist. <Link to="/book" className="underline">Back to contents</Link></p>,
   component: Page,
 });
 
