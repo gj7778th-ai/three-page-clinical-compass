@@ -123,3 +123,4 @@
 - [x] GP Aids: MMSE and GPCOG tap-to-score, ABG interpreter, WHO growth charts — all flagged AI-drafted
 - [x] Autism Spectrum chapter + Autism and Developmental Delay clinical guides
 - Station prompts appear only when a vital checklist step is missed (toggle, on by default)
+- Case length fix: KFP/station case-trim and MCQ trim retry running; then rebuild Exam Studio with the upload pool (copy to /tmp/pool) and recheck lengths
