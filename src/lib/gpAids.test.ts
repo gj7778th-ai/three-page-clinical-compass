@@ -30,4 +30,6 @@ describe("GP Aids scoring", () => {
   it("GPCOG patient 5–8 needs informant, 9 intact", () => { expect(bandFor(a("gpcog"), 6)!.tone).toBe("warn"); expect(bandFor(a("gpcog"), 9)!.tone).toBe("ok"); expect(bandFor(a("gpcog-informant"), 3)!.tone).toBe("high"); });
   it("ABG: DKA-like gas with Winter's compensation and high gap", () => { const r = abgInterpret(7.2, 25, 12, 140, 100); expect(r[0]).toBe("Acidaemia"); expect(r.join()).toMatch(/expected PaCO2 24–28/); expect(r.join()).toMatch(/Appropriate/); expect(r.join()).toMatch(/Anion gap 28 \(high/); });
   it("ABG: acute respiratory acidosis", () => { expect(abgInterpret(7.25, 60, 26).join()).toMatch(/Respiratory acidosis; expected HCO3 acute 26/); });
+  it("AQ-10: agree items 1,7,8,10 and disagree items score; 6+ refers", () => { const A = a("aq-10"); expect(scoreItems(A, [0, 3, 3, 3, 3, 3, 0, 0, 3, 0])).toBe(10); expect(scoreItems(A, [3, 0, 0, 0, 0, 0, 3, 3, 0, 3])).toBe(0); expect(bandFor(A, 5)!.tone).toBe("ok"); expect(bandFor(A, 6)!.tone).toBe("high"); });
+  it("PROMPT: all five considered is complete", () => { expect(bandFor(a("murtagh-prompt"), 5)!.tone).toBe("ok"); expect(bandFor(a("murtagh-prompt"), 3)!.tone).toBe("high"); });
 });

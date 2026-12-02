@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { debriefHits } from "@/lib/stationDebrief";
 import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
@@ -65,7 +66,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const advance = () => {
     const cur = steps[step];
     if (!cur) return finish();
-    if (!promptOpen) {
+    if (!promptOpen && taskDraft["__prompts"] !== "off") {
       const prompt = cur.key === "wrap" ? null : stepPrompt(cur, taskDraft[cur.key] ?? "");
       if (prompt) { updateMany({ [`${cur.key}-prompted`]: "1" }); return; }
     }
@@ -234,6 +235,10 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <input type="checkbox" checked={taskDraft["__prompts"] !== "off"} onChange={(e) => updateMany({ __prompts: e.target.checked ? "on" : "off" })} />
+                  Examiner prompts (shown only if a vital step is missed)
+                </label>
                 <Button type="button" onClick={advance}>
                   {step >= steps.length - 1 ? "Submit station" : prompted ? "Continue" : "Next task"}
                   <ChevronRight className="h-4 w-4" />
@@ -283,6 +288,13 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               );
             })}
             <p className="text-xs text-muted-foreground">Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark.</p>
+          </section>
+          <section className="rounded-md border border-border bg-background p-4 space-y-2" aria-label="Consultation quality checks">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Consultation quality checks</h3>
+            <ul className="space-y-1 text-sm">
+              {debriefHits(allAnswers()).map((h) => <li key={h.area} className={h.hit ? "text-sec-green" : "text-muted-foreground"}>{h.hit ? "✓" : "○"} <span className="font-medium">{h.area}:</span> {h.ask}</li>)}
+            </ul>
+            <p className="text-xs text-muted-foreground">Based on Murtagh's PROMPT model, managing uncertainty, cultural safety, medicolegal and telehealth guidance. AI-drafted, unreviewed.</p>
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">

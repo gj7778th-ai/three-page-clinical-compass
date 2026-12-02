@@ -152,6 +152,7 @@ function Index() {
                 <h3 className="font-semibold">🧩 Autism Spectrum</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Link to="/guide/$slug" params={{ slug: "autism-spectrum" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Autism Spectrum Disorder in General Practice</Link>
+                  <Link to="/gp-aids/$slug" params={{ slug: "aq-10" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧮 AQ-10 adult autism screen</Link>
                   <Link to="/guide/$slug" params={{ slug: "developmental-delay" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Developmental Delay – Assessment and Management</Link>
                 </div>
                 <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{AUTISM_SHEETS.map((n) => { const it = catalogueItems.find((x) => x.n === n); return it ? <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline">{it.t}</Link></li> : null; })}</ul>
