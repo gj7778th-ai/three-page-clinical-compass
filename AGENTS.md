@@ -54,4 +54,4 @@
 - MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
 
 - Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
-- Emergencies in Primary Care: /emergencies (unnumbered Part 1 link after the lead chapters), modules as static HTML public/chat-guides/emergency-*.html, categories map existing P sheets by title keywords in src/lib/emergencies.ts; EMG-### sheets follow the 17-section emergency template as public/emergency/*.json written only by scripts/generate-emergency-sheets.mjs (topics in scripts/emergency-topics.json, checkEmergency gate, exclusive create, "AI-drafted, unreviewed"), shown at /emergency/$id — why: no renumbering, bundle-free, zero runtime AI.
+- Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
