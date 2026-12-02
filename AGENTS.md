@@ -58,3 +58,4 @@
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
 - --refit: MCQ/EMQ stories 35–60 words, KFP 45–130; vitals/results/medicines in facts[]; applied last — why: owner 2 Dec 2026.
+- MCQ writer topics: 40% catalogue presentations / 60% conditions.json, unused first, internal tag from=P#/C#; topic field = section, never the title — why: owner 2 Dec 2026; titles would reveal answers.

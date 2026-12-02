@@ -66,7 +66,7 @@ if (fromDraft) {
   const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   for (const ch of chunks) {
     if (done.has(ch.id)) continue;
-    if (CAP && JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq.count >= CAP) { console.log(JSON.stringify({ stopped: 'mcq cap', cap: CAP })); break; }
+    if (CAP && have() >= CAP) { console.log(JSON.stringify({ stopped: 'mcq cap', cap: CAP })); break; }
     const level = LEVEL_MIX[done.size % 5];
     const prompt = `Below is raw text (pages ${ch.pages.join('-')}) from the book "${title}". It contains exam questions (single best answer and/or extended matching sets), sometimes with answers. For EVERY complete question, write an ORIGINAL reworded item that tests the same clinical point: new patient name, age and setting (Australian general practice or ED where sensible), new wording, options re-ordered, generic medicine names, Australian units. Never copy sentences from the book. If the book's answer conflicts with current Australian guidance (Therapeutic Guidelines, AMH, RACGP), key the guideline answer and say so in the explanation. Single-best-answer questions become MCQs (shape ${SHAPE.mcq}, plus "question_type" one of diagnosis|management|investigation|treatment); MCQ and EMQ stems must be 3-5 lines (45-90 words), the length used in the book; options short (1-10 words) as in the book. Extended-matching sets become EMQs (shape ${SHAPE.emq}), adding cases to reach 8-10. Default level "${level}" unless the item is clearly easier or harder; add "level" field: Moderate|Difficult|Very difficult. Return JSON {"mcq":[...],"emq":[...]}.${ch.kind === 'case' ? ` This text is an evolving clinical case study, not a question list: build from it 2-4 case-based MCQs, one KFP (shape ${SHAPE.kfp}, 45-125 word case, 10-15 short options) and one CCE station (shape ${SHAPE.cce}); return JSON {"mcq":[...],"kfp":[...],"cce":[...]}.` : ''}\n\nRAW TEXT:\n${ch.text.slice(0, 14000)}`;
     let out = { mcq: [], emq: [], kfp: [], cce: [] };
@@ -391,9 +391,14 @@ if (process.argv.includes('--emq-leadin')) {
   process.exit(0);
 }
 
+const PRES_T = JSON.parse(readFileSync('src/data/catalogue.json', 'utf8')).map((x) => ({ id: 'P' + x.n, t: x.t, g: String(x.s ?? 'general practice').replace(/^@/, '') }));
+const COND_T = JSON.parse(readFileSync('src/data/conditions.json', 'utf8')).map((x) => ({ id: 'C' + x.n, t: x.t, g: x.sys ?? 'general practice' }));
+const USED_F = resolve('drafts/ai-generated/mcq-topics-used.json'); const USED = new Set(existsSync(USED_F) ? JSON.parse(readFileSync(USED_F, 'utf8')) : []);
 for (let c = 0; c < calls; c++) {
   if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
-  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
+  let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
   const qtype = MCQ_ROTATION[c % MCQ_ROTATION.length];
   let etype = EMQ_ROTATION[c % EMQ_ROTATION.length]; if (etype === 'other') { const ks = Object.keys(EMQ_OTHER); etype = ks[(Date.now() / 1000 | 0) % ks.length]; }
   const elead = EMQ_LEAD[etype] ?? EMQ_OTHER[etype];
@@ -403,7 +408,7 @@ for (let c = 0; c < calls; c++) {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
       input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
       text: { format: { type: 'json_object' } } });
-    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic, source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
+    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic: fromTag ? topic0 && (fromTag.startsWith('P') ? PRES_T : COND_T).find((x) => x.id === fromTag).g : topic, ...(fromTag ? { from: fromTag } : {}), source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
     console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
