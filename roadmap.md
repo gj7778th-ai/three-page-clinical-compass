@@ -137,3 +137,5 @@
 - [done] Merge practical-procedure-atlas repo + batches 6, 8, 9 into Part 4 (/procedures, 243 sheets)
 - [ ] Replace geometric procedure diagrams with realistic painted/book-style illustrations (painterly sketches for genital anatomy)
 - [ ] 45 outline-only atlas sheets need full text
+- [ ] Exam questions: pictures for dermatology, stroke, Bell's palsy, X-ray/CT/MRI/US, fractures, genetic syndromes; charts for spirogram, audiogram, ECG, EEG, EMG
+- [ ] Dermoscopy pictures for skin-lesion questions (from uploaded dermoscopy PDFs)

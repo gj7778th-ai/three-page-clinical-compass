@@ -6,7 +6,7 @@ export const FORMATS = [
 ] as const;
 export type Format = (typeof FORMATS)[number]["id"];
 export const LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;
-export const TARGETS: Record<Format, number> = { mcq: 5000, emq: 4000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 };
+export const TARGETS: Record<Format, number> = { mcq: 5000, emq: 5000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 };
 export const EXAMS_WORLDWIDE = "Suitable for postgraduate primary-care and family-medicine exams worldwide — RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS), AMC, MRCGP (AKT, SCA), CCFP, ABFM, RNZCGP, MCPS/FCPS, ICFP/MRCGP International and similar. Australian guidelines remain the reference standard.";
 
 export type StudioIndex = { formats: Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }> };

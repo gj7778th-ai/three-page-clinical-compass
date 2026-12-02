@@ -242,7 +242,7 @@ def main(dirs):
         for c, chunk in enumerate(chunks):
             json.dump({"format": fmt, "items": chunk}, open(f"{OUT}/{fmt}-{c+1:03d}.json", "w"), ensure_ascii=False, separators=(",", ":"))
         cases = sum(len(it.get("vignettes", [])) for it in items) if fmt == "emq" else n
-        index["formats"][fmt] = {"count": n, "cases": cases, "chunks": len(chunks), "levels": dict(zip(LEVELS, used))}
+        index["formats"][fmt] = {"count": n, "cases": cases, "chunks": len(chunks), "levels": {l: sum(1 for it in items if it.get("level") == l) for l in LEVELS}}
     json.dump(index, open(f"{OUT}/index.json", "w"), indent=1)
     print(json.dumps(index))
 
