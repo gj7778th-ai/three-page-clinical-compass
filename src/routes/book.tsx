@@ -103,7 +103,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Exam Studio{showCond ? ` · Part 3 ${conditions.length} Conditions (in development)` : ""}{showProc ? " · Part 4 Procedures & Skin Surgery (in development)" : ""}
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Emergencies · Part 3 Exam Studio{showProc ? " · Part 4 Procedures & Skin Surgery (in development)" : ""}{showCond ? ` · Part 5 ${conditions.length} Conditions (in development)` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations{showCond ? ` · ${builtConditions.size} of ${conditions.length} conditions` : ""}
@@ -130,7 +130,6 @@ function Index() {
         </div>
       </section>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
-      <Link to="/emergencies" className="tab-1 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">🚑 Emergencies in Primary Care</Link>
       {presentationChapters.map((c, ci0) => {
         const ci = ci0 + LEAD.length;
         const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));
@@ -179,15 +178,36 @@ function Index() {
       <Link to="/guide" className="tab-3 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guidelines</Link>
       <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 Clinical Decision Pathways</Link>
 
+      <section id="emergencies" className="part1-panel mb-3 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
+        <h2 className="mb-2 font-display text-3xl font-bold">Part 2 – Emergencies in Primary Care</h2>
+        <p className="mb-3 font-display text-lg font-semibold">Primary survey · Life support · Airway · Emergency drugs · ECG · Emergency sheets</p>
+        <Link to="/emergencies" className="tab-1 tab-head inline-block rounded-md px-6 py-3 text-lg font-bold shadow hover:opacity-90">🚑 Open Emergencies</Link>
+      </section>
+
       <section id="exam-studio" className="part1-panel mb-3 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
-        <h2 className="mb-2 font-display text-3xl font-bold">Part 2 – Exam Studio</h2>
+        <h2 className="mb-2 font-display text-3xl font-bold">Part 3 – Exam Studio</h2>
         <p className="mb-3 font-display text-lg font-semibold">MCQ · EMQ · KFP · StAMPS · CCE · OSCE</p>
         <Link to="/exam-studio" className="studio-btn inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🎓 Open Exam Studio</Link>
         <div className="mt-4 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="studio-chip rounded-md px-4 py-2">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="studio-chip rounded-md px-4 py-2">📈 My progress</Link></div>
       </section>
 
+      {showProc && <>
+      <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      {procedures.map((c, ci) => {
+        const k = "pr:" + c.name, isOpen = open === k;
+        return (
+          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
+            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
+              <span className="flex-1">{ci + 1}. {c.name}</span>
+              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
+            </button>
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
+          </section>
+        );
+      })}
+      </>}
       {showCond && <>
-      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 3 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;
@@ -222,21 +242,6 @@ function Index() {
                 ))}
               </div>
             )}
-          </section>
-        );
-      })}
-      </>}
-      {showProc && <>
-      <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
-      {procedures.map((c, ci) => {
-        const k = "pr:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 opacity-60 grayscale`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
-            </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}><Placeholder label={`PR${t.seq}`} t={t.t} /></li>)}</ul>}
           </section>
         );
       })}

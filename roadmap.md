@@ -111,3 +111,8 @@
 - [ ] Emergency template sheets (EMG-001…) in the 17-section template, priority 1–2 first; shown in the Emergencies chapter
 - [ ] Companion modules: ECG, paediatric doses, reception triage, drills/trolley, rural retrieval
 - Exam Studio: paused by owner (2 Dec 2026)
+- [ ] Write remaining emergency topics in a shorter crisp format
+- [x] Owner/editor 'Update the app' tab on home: yearly reference-update scan
+- [x] ECG tracings in the Emergencies ECG module
+- [x] Book parts: Emergencies Part 2, Exam 3, Procedures 4, Conditions 5
+- [x] Renumber chapters within each part

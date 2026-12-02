@@ -26,7 +26,8 @@ function Emergencies() {
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" className="text-sm text-muted-foreground hover:underline">← Contents</Link>
-      <h1 className="mt-2 font-display text-3xl font-bold">🚑 Emergencies in Primary Care</h1>
+      <p className="mt-2 font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p>
+      <h1 className="font-display text-3xl font-bold">🚑 Emergencies in Primary Care</h1>
       <p className="mt-2 text-muted-foreground">Start here when a patient is unwell: assess with the primary survey, resuscitate if needed, then open the matching presentation sheet. Unstable patients: ABCDE first; stable patients: history first.</p>
       <h2 className="mt-6 text-xl font-bold">Core modules</h2>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -38,9 +39,9 @@ function Emergencies() {
       </div>
       <h2 className="mt-8 text-xl font-bold">Urgent presentations by category</h2>
       <div className="mt-3 space-y-2">
-        {cats.map((c) => (
+        {cats.map((c, ci) => (
           <details key={c.name} className="rounded-md border bg-card p-3">
-            <summary className="cursor-pointer font-semibold">{c.name} <span className="text-sm font-normal text-muted-foreground">({emg.filter((e) => e.category === c.name && e.written).length} emergency sheets · {c.items.length} related presentations)</span></summary>
+            <summary className="cursor-pointer font-semibold">{EMERGENCY_MODULES.length + ci + 1}. {c.name} <span className="text-sm font-normal text-muted-foreground">({emg.filter((e) => e.category === c.name && e.written).length} emergency sheets · {c.items.length} related presentations)</span></summary>
             {emg.some((e) => e.category === c.name) && (
               <ul className="mt-2 space-y-1">
                 {emg.filter((e) => e.category === c.name).map((e) => (

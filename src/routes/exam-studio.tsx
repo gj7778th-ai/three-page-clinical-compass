@@ -10,7 +10,7 @@ export const Route = createFileRoute("/exam-studio")({
   head: () => ({
     meta: [
       { title: "Exam Studio – MCQ, EMQ, KFP, StAMPS, CCE & OSCE | GP Atlas" },
-      { name: "description", content: "Part 2 Exam Studio: postgraduate family-medicine exam practice in MCQ, EMQ, KFP, StAMPS, CCE and OSCE formats with difficulty levels." },
+      { name: "description", content: "Part 3 Exam Studio: postgraduate family-medicine exam practice in MCQ, EMQ, KFP, StAMPS, CCE and OSCE formats with difficulty levels." },
       { property: "og:title", content: "Exam Studio | GP Atlas" },
       { property: "og:description", content: "Practice MCQ, EMQ, KFP, StAMPS, CCE and OSCE cases for postgraduate GP exams worldwide." },
       { property: "og:type", content: "website" },
@@ -56,7 +56,7 @@ function Studio() {
   const pageItems = loadedFormat === fmt ? shown.slice(page * pageSize, page * pageSize + pageSize) : [];
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 2</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
+      <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 3</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
       <h1 className="studio-heading font-display text-3xl font-bold">Exam Studio</h1>
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
       <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>

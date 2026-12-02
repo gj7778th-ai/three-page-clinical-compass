@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
+import { useIsOwner } from "@/lib/owner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,9 +17,11 @@ export const Route = createFileRoute("/")({
 });
 
 function Title() {
+  const owner = useIsOwner();
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <nav className="flex justify-end gap-2 p-4">
+        {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
         <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
         <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
       </nav>
@@ -26,14 +29,19 @@ function Title() {
         <div className="mb-4 text-5xl text-destructive">❤</div>
         <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">A reference resource for general practitioners, family physicians and other medical and nursing professionals.</p>
-        <div className="mt-10 grid w-full gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
           <Link to="/book" hash="presentations" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 1</div>
             <div className="mt-1 font-display text-2xl font-bold">Patient Presentations</div>
             <div className="mt-2 text-sm opacity-80">{catalogueItems.length.toLocaleString()} presentations, from first look to safety-netting</div>
           </Link>
-          <Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
+          <Link to="/emergencies" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 2</div>
+            <div className="mt-1 font-display text-2xl font-bold">Emergencies</div>
+            <div className="mt-2 text-sm opacity-80">Primary survey, life support, airway, ECG and emergency sheets</div>
+          </Link>
+          <Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 3</div>
             <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
             <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
           </Link>

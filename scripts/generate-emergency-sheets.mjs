@@ -29,8 +29,23 @@ const SHAPE = `{
  "references": ["Publisher. Title. Year."]
 }`;
 
+// Short crisp format (owner, 2 Dec 2026) for topics after EMG-050: fewer sections, terse bullets.
+export const SHORT_SECTIONS = ['initialNotification','urgency','first30Seconds','first5Minutes','primarySurvey','discriminatingQuestions','investigations','differentials','management','medications','disposition','safetyNetting','criticalErrors','references'];
+const SHORT_SHAPE = `{
+ "initialNotification": "one-line call or message", "urgency": "Immediate life-threatening | Time-critical | Urgent — why",
+ "first30Seconds": ["≤4 items"], "first5Minutes": ["≤5 items"],
+ "primarySurvey": [{"step":"A/B/C/D/E…","assess":"...","act":"..."}],
+ "discriminatingQuestions": [{"question":"...","consider":"..."}],
+ "investigations": [{"test":"...","interpretation":"..."}],
+ "differentials": [{"diagnosis":"...","features":"...","notToMiss":true}],
+ "management": [{"step":"...","detail":"..."}],
+ "medications": [{"drug":"generic name","adult":"dose, route, repeat, max","child":"mg/kg, max"}],
+ "disposition": ["..."], "safetyNetting": ["..."], "criticalErrors": ["..."], "references": ["Publisher. Title. Year."]
+}`;
+export const isShort = (id) => Number(id.slice(4)) > 50;
+
 export function checkEmergency(s) {
-  const missing = SECTIONS.filter((k) => s[k] == null || (Array.isArray(s[k]) && !s[k].length) || s[k] === '');
+  const missing = (isShort(s.id) ? SHORT_SECTIONS : SECTIONS).filter((k) => s[k] == null || (Array.isArray(s[k]) && !s[k].length) || s[k] === '');
   if (missing.length) return `missing ${missing.join(',')}`;
   if (!Array.isArray(s.primarySurvey) || s.primarySurvey.length < 5) return 'primary survey too short';
   if (!Array.isArray(s.medications)) return 'medications not a list';
@@ -41,8 +56,8 @@ export function checkEmergency(s) {
 async function writeOne([id, title, category]) {
   const r = await generateResponse({
     model: MODEL,
-    instructions: `You write emergency sheets for Australian general practice (GP Atlas Emergency Template). Unstable patient: DRSABCD and ABCDE first, then discriminating questions, SOCRATES/AMPLE and systems review. Follow ANZCOR, ARC, ASCIA, Therapeutic Guidelines, AMH, RCH, RACGP (own words). Medicines: generic names only (no brands except vaccines), every relevant agent, adult and child doses with concentration, route, repeat and maximum. List all differentials including rare and not-to-be-missed. Practical, concise bullet text. Output JSON only, exactly the shape given.`,
-    input: [{ role: 'user', content: `Return JSON for emergency presentation "${title}" (category ${category}). Shape:\n${SHAPE}` }],
+    instructions: `You write emergency sheets for Australian general practice (GP Atlas Emergency Template). Unstable patient: DRSABCD and ABCDE first, then discriminating questions, SOCRATES/AMPLE and systems review. Follow ANZCOR, ARC, ASCIA, Therapeutic Guidelines, AMH, RCH, RACGP (own words). Medicines: generic names only (no brands except vaccines), every relevant agent, adult and child doses with concentration, route, repeat and maximum. List all differentials including rare and not-to-be-missed. Practical, concise bullet text.${isShort(id) ? ' SHORT CRISP FORMAT: each list at most 4-6 items, each item one line (under 20 words), no prose paragraphs.' : ''} Output JSON only, exactly the shape given.`,
+    input: [{ role: 'user', content: `Return JSON for emergency presentation "${title}" (category ${category}). Shape:\n${isShort(id) ? SHORT_SHAPE : SHAPE}` }],
     text: { format: { type: 'json_object' } },
   });
   const text = (r.output ?? []).flatMap((o) => o.content ?? []).filter((c) => c.type === 'output_text').map((c) => c.text).join('');

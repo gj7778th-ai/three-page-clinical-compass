@@ -23,6 +23,7 @@ import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as ReferenceUpdatesRouteImport } from './routes/reference-updates'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
@@ -117,6 +118,11 @@ const PanelsRoute = PanelsRouteImport.update({
 const PreviewRoute = PreviewRouteImport.update({
   id: '/preview',
   path: '/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferenceUpdatesRoute = ReferenceUpdatesRouteImport.update({
+  id: '/reference-updates',
+  path: '/reference-updates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/reference-updates': typeof ReferenceUpdatesRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByTo {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/reference-updates': typeof ReferenceUpdatesRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/reference-updates': typeof ReferenceUpdatesRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -386,6 +395,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/reference-updates'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/reference-updates'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -468,6 +479,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/reference-updates'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -510,6 +522,7 @@ export interface RootRouteChildren {
   OwnerRoute: typeof OwnerRoute
   PanelsRoute: typeof PanelsRoute
   PreviewRoute: typeof PreviewRoute
+  ReferenceUpdatesRoute: typeof ReferenceUpdatesRoute
   ReviewRoute: typeof ReviewRoute
   SignsRoute: typeof SignsRoute
   SubscribeRoute: typeof SubscribeRoute
@@ -635,6 +648,13 @@ declare module '@tanstack/react-router' {
       path: '/preview'
       fullPath: '/preview'
       preLoaderRoute: typeof PreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reference-updates': {
+      id: '/reference-updates'
+      path: '/reference-updates'
+      fullPath: '/reference-updates'
+      preLoaderRoute: typeof ReferenceUpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -830,6 +850,7 @@ const rootRouteChildren: RootRouteChildren = {
   OwnerRoute: OwnerRoute,
   PanelsRoute: PanelsRoute,
   PreviewRoute: PreviewRoute,
+  ReferenceUpdatesRoute: ReferenceUpdatesRoute,
   ReviewRoute: ReviewRoute,
   SignsRoute: SignsRoute,
   SubscribeRoute: SubscribeRoute,
