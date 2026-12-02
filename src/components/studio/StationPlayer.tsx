@@ -50,8 +50,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const startStation = () => { updateMany({ __started: "1", __intro: "0" }); setLeft(totalMin * 60); };
   const intro = Number(taskDraft["__intro"] ?? 0) || 0;
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
+  const promptShown = (key: string) => taskDraft[`${key}-promptShown`] === "1";
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
-  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
     setLeft(null);
@@ -116,7 +117,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const briefText = format === "cce" ? item.brief : item.scenario;
   const prompts = format === "cce" ? item.patientPrompts : item.actorPrompts;
   const tasks = format === "cce" ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
-  const cceModeLabel = format === "cce" ? (item.mode === "discussion" ? "Case-Based Discussion" : "Clinical Encounter") : null;
+  const cceModeLabel = isStamps ? "StAMPS viva" : format === "cce" ? (item.mode === "discussion" ? "Case-Based Discussion" : "Clinical Encounter") : null;
   const promptTotal = item.stages?.length ?? prompts.length;
   const checklistGroups = Array.from(new Set(item.checklist.map((criterion) => criterion.group ?? "Competency checklist")));
 
@@ -216,6 +217,16 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </figure>
       )}
 
+      {!submitted && (
+        <details open className="rounded-md border border-border bg-muted p-4 [&[open]>div]:mt-3">
+          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-primary">Patient information and case (tap to hide/show)</summary>
+          <div className="space-y-2">
+            {patientDetails(briefText).map((l, i) => <p key={i} className="text-sm text-foreground">{l}</p>)}
+            <p className="border-t border-border pt-2 text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
+          </div>
+        </details>
+      )}
+
       <section className="space-y-4 border-t border-border pt-4" aria-label="Station tasks">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -233,7 +244,6 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               <summary className="cursor-pointer text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)} <span className="text-xs font-normal text-muted-foreground group-open:hidden">(click to open)</span></summary>
               <div className="space-y-3">
               {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
-              {st.disclosure && <p className="text-sm text-muted-foreground whitespace-pre-line"><span className="font-medium text-foreground">Findings disclosed: </span>{st.disclosure}</p>}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -244,9 +254,15 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               />
               <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
               {prompted && (
-                <details open className="rounded-md border-l-4 border-primary bg-secondary p-3">
-                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-primary">Examiner prompt (tap to hide/show)</summary>
-                  <p role="status" className="my-2 text-sm font-medium text-foreground">{st.prompt}</p>
+                <div className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">The examiner has a prompt for this task</span>
+                    <Button type="button" size="sm" variant="outline" aria-pressed={promptShown(st.key)} onClick={() => updateMany({ [`${st.key}-promptShown`]: promptShown(st.key) ? "0" : "1" })}>
+                      {promptShown(st.key) ? "Hide examiner prompt" : "Show examiner prompt"}
+                    </Button>
+                  </div>
+                  {promptShown(st.key) && <>
+                  <p role="status" className="text-sm font-medium text-foreground">{st.prompt}</p>
                   <textarea
                     rows={4}
                     value={taskDraft[`${st.key}-prompt`] ?? ""}
@@ -255,13 +271,14 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                     aria-label={`Task ${idx + 1} follow-up`}
                     className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
                   />
-                </details>
+                  </>}
+                </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
-                <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <input type="checkbox" checked={taskDraft["__prompts"] !== "off"} onChange={(e) => updateMany({ __prompts: e.target.checked ? "on" : "off" })} />
-                  Examiner prompts (shown only if a vital step is missed)
-                </label>
+                <Button type="button" size="sm" variant={taskDraft["__prompts"] !== "off" ? "secondary" : "outline"} role="switch" aria-checked={taskDraft["__prompts"] !== "off"} onClick={() => updateMany({ __prompts: taskDraft["__prompts"] !== "off" ? "off" : "on" })}>
+                  Examiner prompts: {taskDraft["__prompts"] !== "off" ? "On" : "Off"}
+                </Button>
+                <span className="text-xs text-muted-foreground">A prompt is offered only if a vital step is missed.</span>
                 <Button type="button" onClick={advance}>
                   {step >= steps.length - 1 ? "Submit station" : prompted ? "Continue" : "Next task"}
                   <ChevronRight className="h-4 w-4" />
@@ -276,7 +293,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               {st.task && <p className="mt-2 text-muted-foreground whitespace-pre-line">{st.task}</p>}
               {submitted && st.disclosure && <p className="mt-1 text-muted-foreground whitespace-pre-line">Findings: {st.disclosure}</p>}
               <p className="mt-2 whitespace-pre-line text-foreground">{taskDraft[st.key] || "— no response —"}</p>
-              {prompted && <p className="mt-2 border-l-2 border-primary pl-3 italic text-muted-foreground">{st.prompt}</p>}
+              {submitted && prompted && <p className="mt-2 border-l-2 border-primary pl-3 italic text-muted-foreground">Examiner prompt: {st.prompt}</p>}
               {taskDraft[`${st.key}-prompt`] && <p className="mt-1 whitespace-pre-line text-foreground">{taskDraft[`${st.key}-prompt`]}</p>}
             </details>
           );

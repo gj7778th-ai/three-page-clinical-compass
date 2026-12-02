@@ -130,3 +130,4 @@
 - [ ] Grow MCQs to 5,000 — background writer running, then rebuild Exam Studio and check count
 - [x] Custom-length timed MCQ paper
 - [x] Station tasks as collapsed tabs: open to task, answer box (type/dictate), embedded prompt toggle
+- [x] Stations (CCE/OSCE/StAMPS): patient details and case shown on task pages; examiner findings and prompts hidden

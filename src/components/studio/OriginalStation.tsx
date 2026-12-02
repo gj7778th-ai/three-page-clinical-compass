@@ -23,7 +23,7 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
   const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord };
   if (fmt === 'stamps') {
     const viva = stampsAsViva(base);
-    const station = { ...base, brief: base['scenario'], candidateTasks: viva?.tasks ?? groupInto(asList(base['tasks'] ?? base['candidateTasks']), 3), patientPrompts: [], mode: 'discussion', durationMinutes: 15, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
+    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: viva?.tasks ?? groupInto(asList(base['tasks'] ?? base['candidateTasks']), 3), patientPrompts: [], mode: 'discussion', durationMinutes: 15, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
     return <>
       <h2 className="mb-3 text-xl font-bold text-sec-teal">StAMPS · Rural consultation</h2>
       <StationPlayer key={it.sid} format="cce" item={station} {...common} />
