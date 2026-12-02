@@ -40,6 +40,14 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [left, setLeft] = useState<number | null>(null);
   const WRAP = { key: "wrap", label: "Final task: Anything else?", task: "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)", prompt: "", disclosure: "", checks: [] };
   const steps = [...progressiveSteps(item), WRAP];
+  const fmt = String(format).toLowerCase();
+  const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
+  const readingMin = isStamps ? 5 : fmt === "osce" ? 2 : 4;
+  const consultMin = item.durationMinutes ?? (isStamps ? 10 : fmt === "osce" ? 8 : 15);
+  const totalMin = readingMin + consultMin;
+  const started = taskDraft["__started"] === "1";
+  const phase = left === null ? null : left > consultMin * 60 ? "Reading time" : "Consultation time";
+  const startStation = () => { updateMany({ __started: "1", __intro: "0" }); setLeft(totalMin * 60); };
   const intro = Number(taskDraft["__intro"] ?? 0) || 0;
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
@@ -148,8 +156,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <Button variant="outline" onClick={() => setLeft((item.durationMinutes ?? 10) * 60)} disabled={left !== null || submitted}>Start timer</Button>
-          {left !== null && <span role="timer" className="font-mono text-primary">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>}
+          {left !== null && !submitted && <span role="timer" className="font-mono text-primary">{phase} · {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>}
+          {started && !submitted && <Button type="button" variant="destructive" onClick={finish}>End &amp; submit</Button>}
+          {submitted && <Button type="button" onClick={() => document.getElementById(`results-${item.id}`)?.scrollIntoView({ behavior: "smooth" })}>View results &amp; comments</Button>}
           <Button variant="outline" type="button" onClick={onPrev} className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-muted cursor-pointer">
             <ChevronLeft className="h-3.5 w-3.5" /> Prev
           </Button>
@@ -159,7 +168,19 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </div>
       </header>
 
-      {!submitted && intro === 0 && (
+      {!submitted && !started && (
+        <section className="rounded-md border-2 border-primary/40 bg-background p-5 space-y-3" aria-label="Station timing">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Before you start</h3>
+          <dl className="grid grid-cols-3 gap-3 text-center">
+            <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Reading time</dt><dd className="text-xl font-semibold">{readingMin} min</dd></div>
+            <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">{isStamps ? "Viva time" : "Consultation time"}</dt><dd className="text-xl font-semibold">{consultMin} min</dd></div>
+            <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin} min</dd></div>
+          </dl>
+          <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
+          <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
+        </section>
+      )}
+      {!submitted && started && intro === 0 && (
         <section className="rounded-md border-2 border-primary/40 bg-background p-5 space-y-3" aria-label="Patient details">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Page 1 · Patient information</h3>
           {patientDetails(briefText).map((l, i) => <p key={i} className="text-base text-foreground">{l}</p>)}
@@ -167,7 +188,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <Button type="button" onClick={() => updateMany({ __intro: "1" })}>Proceed to case <ChevronRight className="h-4 w-4" /></Button>
         </section>
       )}
-      {!submitted && intro === 1 && (
+      {!submitted && started && intro === 1 && (
         <section className="rounded-md border-2 border-primary/40 bg-background p-5 space-y-3" aria-label="Case and tasks">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Page 2 · Case and your tasks</h3>
           <p className="text-base leading-relaxed whitespace-pre-line">{briefText}</p>
@@ -177,7 +198,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <Button type="button" onClick={() => updateMany({ __intro: "2" })}>Start task 1 <ChevronRight className="h-4 w-4" /></Button>
         </section>
       )}
-      {(submitted || intro >= 2) && <>
+      {(submitted || (started && intro >= 2)) && <>
       {submitted && <div className="rounded-md bg-muted p-4 border border-border space-y-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Patient Scenario</h3>
         <p className="text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
@@ -264,7 +285,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
       </>}
 
       {submitted && (
-        <div className="space-y-4 border-t border-border pt-4">
+        <div id={`results-${item.id}`} className="space-y-4 border-t border-border pt-4">
           <section className="rounded-md border border-border bg-background p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Task-by-task performance & what was required</h3>

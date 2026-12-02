@@ -8,3 +8,4 @@
 - Station debrief "Consultation quality checks" (PROMPT, uncertainty, cultural safety, medicolegal, telehealth) live in src/lib/stationDebrief.ts; examiner prompts fire only when a task misses a vital checklist step, toggle on by default — why: owner GPExams guidance, deterministic.
 - Patient scenario, picture and task findings stay hidden on task pages until final Submit (pages 1–2 show the case first) — why: owner.
 - Current station task renders as a collapsed tab (details); opening shows task, answer box, dictation and a toggleable embedded examiner prompt — why: owner 2 Dec 2026.
+- Stations open on a timing card (reading/consultation/total from format + durationMinutes); Start begins one countdown, End & submit available throughout, auto-submit at 0, "View results & comments" jumps to debrief — why: owner 2 Dec 2026.
