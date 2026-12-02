@@ -32,10 +32,6 @@ function FpsStations() {
           <h2 className="text-xl font-bold">Station {sel + 1}: {s.title}</h2>
           <p className="mt-2"><b>Brief:</b> {s.brief}</p>
           <StationWorkstation it={{ ...s, sid: s.id, level: "Difficult" } as Item} fmt="cce" />
-          <details className="mt-4 rounded-md border p-3">
-            <summary className="cursor-pointer font-semibold">Model consultation, stage by stage (open after you submit)</summary>
-            <div className="mt-2 whitespace-pre-line text-sm">{s.model_answer_brief}</div>
-          </details>
         </section>)}
     </main>
   );
