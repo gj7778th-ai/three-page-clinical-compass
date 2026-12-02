@@ -13,3 +13,16 @@
 - Add a small test: across the bank, every CCE/OSCE station has 4 or 5 tasks, roughly 50/50, and none has 6.
 - Update the rule in the root AGENTS.md ("max 5 tasks plus final Anything else? step") and src/components/studio/AGENTS.md.
 - Check one 4-task and one 5-task station in the preview.
+
+# Station times by exam type
+
+## What changes
+The "Before you start" card and the countdown use one fixed time per exam type, replacing the current estimates and any per-station times:
+- OSCE: 2 minutes reading + 8 minutes station = 10 minutes.
+- CCE: 15 minutes in total, with reading time counted inside the 15 minutes (shown as reading 4 min + consultation 11 min).
+- StAMPS: a longer time, 10 minutes reading + 20 minutes viva = 30 minutes, until you confirm the exact figures.
+The card shows reading, consultation (viva for StAMPS) and total time as now. Start, End & submit, auto-submit and View results are unchanged.
+
+## Technical details
+- src/components/studio/StationPlayer.tsx: a TIMES table per format replaces the readingMin/consultMin defaults and stops using item.durationMinutes for the countdown.
+- Update the timing rule in src/components/studio/AGENTS.md.
