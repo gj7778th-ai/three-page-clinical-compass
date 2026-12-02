@@ -38,12 +38,14 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [saved, setSaved] = useState(false);
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
   const [left, setLeft] = useState<number | null>(null);
-  const WRAP = { key: "wrap", label: "Final task: Anything else?", task: "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)", prompt: "", disclosure: "", checks: [] };
-  const steps = [...progressiveSteps(item), WRAP];
+  const WRAP_Q = "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)";
+  const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
   const fmt = String(format).toLowerCase();
   const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
-  const readingMin = isStamps ? 5 : fmt === "osce" ? 2 : 4;
-  const consultMin = item.durationMinutes ?? (isStamps ? 10 : fmt === "osce" ? 8 : 15);
+  // Fixed per-format times: OSCE 2+8, CCE 15 total (4 reading inside), StAMPS 10 reading/prep + 10 viva (owner uploads, 3 Dec 2026)
+  const TIMES = isStamps ? { reading: 10, consult: 10 } : fmt === "osce" ? { reading: 2, consult: 8 } : { reading: 4, consult: 11 };
+  const readingMin = TIMES.reading;
+  const consultMin = TIMES.consult;
   const totalMin = readingMin + consultMin;
   const started = taskDraft["__started"] === "1";
   const phase = left === null ? null : left > consultMin * 60 ? "Reading time" : "Consultation time";
@@ -152,7 +154,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <p className="text-xs text-muted-foreground">
             Aligned: {item.exams.join(" · ")}
             {format === "osce" && item.timing ? ` · ${item.timing}` : ""}
-            {format === "cce" && item.durationMinutes ? ` · ${item.durationMinutes} min case discussion` : ""}
+            {""}
           </p>
         </div>
 
@@ -339,10 +341,10 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Detailed Examiner Self-Marking Schedule
+              Marking schedule — auto-marked from your answers (tap a row to adjust)
             </span>
             <span className="font-mono text-xs text-foreground">
-              Practice {score.passed ? "PASS" : "FAIL"} · Self-mark: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
+              Practice {score.passed ? "PASS" : "FAIL"} · Auto-mark: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
             </span>
           </div>
 

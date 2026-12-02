@@ -3,22 +3,38 @@ import { coverage, MET } from "./stationScoring";
 
 export type WorkingTask = { key: string; label: string; task: string };
 const DEFAULTS = ["History & Patient Concerns (ICE)", "Examination & Investigations", "Clinical Reasoning & Differentials", "Management & Safety-Netting"];
-/** Combine adjacent stages rather than dropping any original task or disclosure. */
+const isStampsItem = (item: CceStation | OsceStation) => (item.exams ?? []).some((e) => /stamps/i.test(e));
+/** CCE/OSCE: 4 or 5 tasks, half each, chosen by a stable hash of the station id (owner 2 Dec 2026). */
+export function targetTaskCount(item: CceStation | OsceStation): number {
+  if (isStampsItem(item)) return 3;
+  let h = 0;
+  for (const ch of String(item.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % 2 === 0 ? 4 : 5;
+}
+const group = <T,>(xs: T[], count: number) => Array.from({ length: count }, (_, i) => xs.slice(Math.floor(i * xs.length / count), Math.floor((i + 1) * xs.length / count)));
+/** Combine adjacent stages rather than dropping any original task or disclosure; top up short stations with standard consultation steps. */
 export function workingTasks(item: CceStation | OsceStation): WorkingTask[] {
   const stages = item.stages ?? [];
-  if (stages.length >= 4) {
-    const count = Math.min(5, stages.length);
-    return Array.from({ length: count }, (_, i) => {
-      const group = stages.slice(Math.floor(i * stages.length / count), Math.floor((i + 1) * stages.length / count));
-      return { key: `stage-${i}`, label: `${i + 1}. ${group.map((s) => s.title).join(" & ")}`, task: group.map((s) => s.question).join("\n") };
-    });
+  const stamps = isStampsItem(item);
+  const target = targetTaskCount(item);
+  let base: WorkingTask[];
+  if (stages.length >= 4 || (stamps && stages.length >= 2)) {
+    const count = stamps ? Math.min(target, stages.length) : Math.min(target, stages.length);
+    base = group(stages, count).map((g, i) => ({ key: `stage-${i}`, label: `${i + 1}. ${g.map((s) => s.title).join(" & ")}`, task: g.map((s) => s.question).join("\n") }));
+  } else {
+    const tasks = "candidateTasks" in item ? item.candidateTasks : [];
+    if (tasks.length >= 2) {
+      base = group(tasks, Math.min(target, tasks.length)).map((g, i) => ({ key: `task-${i}`, label: `Task ${i + 1}`, task: g.join("\n") }));
+    } else base = [];
   }
-  const tasks = "candidateTasks" in item ? item.candidateTasks : [];
-  if (tasks.length >= 2) {
-    const count = Math.min(5, tasks.length);
-    return Array.from({ length: count }, (_, i) => ({ key: `task-${i}`, label: `Task ${i + 1}`, task: tasks.slice(Math.floor(i * tasks.length / count), Math.floor((i + 1) * tasks.length / count)).join("\n") }));
+  if (stamps && base.length) return base;
+  const pad = DEFAULTS.map((label) => ({ label, task: "" }));
+  while (base.length < target) {
+    const d = pad.find((p) => !base.some((b) => b.label.includes(p.label))) ?? { label: "Further management & follow-up", task: "" };
+    pad.splice(pad.indexOf(d as never), 1);
+    base.push({ key: `domain-${base.length}`, label: `${base.length + 1}. ${d.label}`, task: d.task });
   }
-  return DEFAULTS.map((label, i) => ({ key: `domain-${i}`, label: `${i + 1}. ${label}`, task: "" }));
+  return base;
 }
 
 /** A practice nudge only, not a clinical grading decision; final marking remains self-assessed. */
@@ -37,10 +53,12 @@ export function progressiveSteps(item: CceStation | OsceStation): ProgressiveSte
   const stages = item.stages ?? [];
   const actorPrompts = "patientPrompts" in item ? item.patientPrompts : item.actorPrompts;
   const n = tasks.length;
+  const sn = tasks.filter((t) => t.key.startsWith("stage-")).length || n;
   const byStep: RubricItem[][] = tasks.map(() => []);
-  if (stages.length >= 4) {
-    tasks.forEach((_, i) => {
-      for (const s of stages.slice(Math.floor(i * stages.length / n), Math.floor((i + 1) * stages.length / n))) byStep[i]!.push(...s.checklist);
+  if (sn < n || stages.length >= 4) {
+    tasks.forEach((t, i) => {
+      if (!t.key.startsWith("stage-")) return;
+      for (const s of stages.slice(Math.floor(i * stages.length / sn), Math.floor((i + 1) * stages.length / sn))) byStep[i]!.push(...s.checklist);
     });
   }
   if (byStep.every((c) => c.length === 0) && item.checklist.some((c) => /^Task \d+$/.test(c.group ?? ""))) {
@@ -54,7 +72,7 @@ export function progressiveSteps(item: CceStation | OsceStation): ProgressiveSte
     });
   }
   return tasks.map((t, i) => {
-    const group = stages.length >= 4 ? stages.slice(Math.floor(i * stages.length / n), Math.floor((i + 1) * stages.length / n)) : [];
+    const group = t.key.startsWith("stage-") ? stages.slice(Math.floor(i * stages.length / sn), Math.floor((i + 1) * stages.length / sn)) : [];
     const prompt = group.find((s) => s.prompt)?.prompt ?? actorPrompts[i] ?? GENERIC_PROMPT;
     return { ...t, prompt, disclosure: group.map((s) => s.disclosure).filter(Boolean).join("\n"), checks: byStep[i]! };
   });
@@ -75,5 +93,5 @@ export function stepPrompt(step: ProgressiveStep, answer: string): string | null
 
 /** Indices of whole-station checklist items detected in the candidate's answers (starting point for self-marking). */
 export function autoDetected(item: CceStation | OsceStation, answer: string): number[] {
-  return item.checklist.flatMap((c, i) => (coverage(c.criterion, answer) >= MET ? [i] : []));
+  return item.checklist.flatMap((c, i) => (coverage(c.criterion, answer) >= MET || coverage(`${c.criterion} ${c.detail ?? ""}`, answer) >= MET ? [i] : []));
 }
