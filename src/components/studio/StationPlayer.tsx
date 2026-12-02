@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
+import { stationMaterial } from "@/lib/stationMaterial";
 import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
@@ -42,19 +43,20 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
   const fmt = String(format).toLowerCase();
   const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
-  // Fixed per-format times: OSCE 2+8, CCE 15 total (4 reading inside), StAMPS 10 reading/prep + 10 viva (owner uploads, 3 Dec 2026)
-  const TIMES = isStamps ? { reading: 10, consult: 10 } : fmt === "osce" ? { reading: 2, consult: 8 } : { reading: 4, consult: 11 };
+  // Fixed per-format times: OSCE 2+8, CCE 15 total (4 reading inside), StAMPS 7 reading + 10 viva + 3 marking (ACRRM candidate instructions, owner upload 3 Dec 2026)
+  const TIMES = isStamps ? { reading: 7, consult: 10 } : fmt === "osce" ? { reading: 2, consult: 8 } : { reading: 4, consult: 11 };
   const readingMin = TIMES.reading;
   const consultMin = TIMES.consult;
   const totalMin = readingMin + consultMin;
   const started = taskDraft["__started"] === "1";
-  const phase = left === null ? null : left > consultMin * 60 ? "Reading time" : "Consultation time";
+  const phase = left === null ? null : left > consultMin * 60 ? "Reading time" : isStamps ? "Viva time" : "Consultation time";
+  const markingMin = isStamps ? 3 : 0;
   const startStation = () => { updateMany({ __started: "1", __intro: "0" }); setLeft(totalMin * 60); };
   const intro = Number(taskDraft["__intro"] ?? 0) || 0;
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
   const promptShown = (key: string) => taskDraft[`${key}-promptShown`] === "1";
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
-  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k)).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
     setLeft(null);
@@ -177,7 +179,8 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <dl className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Reading time</dt><dd className="text-xl font-semibold">{readingMin} min</dd></div>
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">{isStamps ? "Viva time" : "Consultation time"}</dt><dd className="text-xl font-semibold">{consultMin} min</dd></div>
-            <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin} min</dd></div>
+            {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Marking time (after the viva)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
+            <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin + markingMin} min</dd></div>
           </dl>
           <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
           <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
@@ -246,6 +249,17 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               <summary className="cursor-pointer text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)} <span className="text-xs font-normal text-muted-foreground group-open:hidden">(click to open)</span></summary>
               <div className="space-y-3">
               {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
+              {stationMaterial(st.disclosure).length > 0 && (
+                <div className="space-y-2 rounded-md border border-border bg-secondary p-3" aria-label="Material available for this task">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">Material available for this task — click to view</p>
+                  <div className="flex flex-wrap gap-2">
+                    {stationMaterial(st.disclosure).map((m, mi) => { const k = `${st.key}-mat-${mi}`; const open = taskDraft[k] === "1" || taskDraft[k] === "seen"; return (
+                      <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{open && taskDraft[k] !== "1" ? " ✓" : ""}</Button>
+                    ); })}
+                  </div>
+                  {stationMaterial(st.disclosure).map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                </div>
+              )}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -348,6 +362,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             </span>
           </div>
 
+          {steps.some((st) => stationMaterial(st.disclosure).length) && (
+            <p className="text-sm text-muted-foreground">Material viewed: {steps.flatMap((st) => stationMaterial(st.disclosure).map((m, mi) => `${m.label}${taskDraft[`${st.key}-mat-${mi}`] ? " ✓" : " (not opened)"}`)).join(" · ")}</p>
+          )}
           <ul className="grid gap-1 rounded-md border border-border bg-background p-3 text-sm sm:grid-cols-2" aria-label="Domain scores">
             {checklistGroups.map((g) => { const rows = item.checklist.map((c, i) => ({ c, i })).filter(({ c }) => (c.group ?? "Competency checklist") === g); const got = rows.filter(({ i }) => checked.includes(i)).reduce((a, { c }) => a + c.marks, 0); const tot = rows.reduce((a, { c }) => a + c.marks, 0); return <li key={g} className="flex justify-between gap-2"><span>{g}</span><span className="font-mono">{got}/{tot}</span></li>; })}
           </ul>
