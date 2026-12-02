@@ -55,5 +55,3 @@
 
 - Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
 - Emergencies in Primary Care: /emergencies (unnumbered Part 1 link after the lead chapters), modules as static HTML public/chat-guides/emergency-*.html, categories map existing P sheets by title keywords in src/lib/emergencies.ts — why: no renumbering, bundle-free, zero runtime AI.
-- CCE/OSCE stations open with Page 1 patient information and Page 2 case + task list, cap 5 tasks, then a final "Anything else?" step; debrief shows per-domain scores — why: owner GPExams-standard flow.
-- Owner Review/Edit/Save/Delete bar sits at the bottom of presentation sheets (owner only) — why: owner request.

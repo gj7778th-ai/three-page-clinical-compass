@@ -1,0 +1,1 @@
+- Owner tools bar sits at the bottom of presentation sheets (owner only) — why: owner request.
