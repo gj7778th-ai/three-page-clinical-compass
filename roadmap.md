@@ -127,3 +127,4 @@
 - [ ] Exam case refit (stories 3–5 lines, vitals/results/medicines as dot points) — background run, then rebuild Exam Studio
 - [ ] Audit MCQ/EMQ/KFP choices: drop absurd, unrelated or revealing options; keep plausible distractors
 - [ ] Exam items: show no question source; rename and reword borrowed items (names, wording, numbers)
+- [ ] Grow MCQs to 5,000 — background writer running, then rebuild Exam Studio and check count
