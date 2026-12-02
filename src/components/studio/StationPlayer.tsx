@@ -208,8 +208,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           const current = !submitted && idx === step;
           const prompted = taskDraft[`${st.key}-prompted`] === "1";
           return current ? (
-            <div key={st.key} className="rounded-md border-2 border-primary/50 bg-background p-4 space-y-3">
-              <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
+            <details key={st.key} className="group rounded-md border-2 border-primary/50 bg-background p-4 [&[open]>div]:mt-3">
+              <summary className="cursor-pointer text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)} <span className="text-xs font-normal text-muted-foreground group-open:hidden">(click to open)</span></summary>
+              <div className="space-y-3">
               {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
               {st.disclosure && <p className="text-sm text-muted-foreground whitespace-pre-line"><span className="font-medium text-foreground">Findings disclosed: </span>{st.disclosure}</p>}
               <textarea
@@ -222,8 +223,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               />
               <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
               {prompted && (
-                <div className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
-                  <p role="status" className="text-sm font-medium text-foreground">{st.prompt}</p>
+                <details open className="rounded-md border-l-4 border-primary bg-secondary p-3">
+                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-primary">Examiner prompt (tap to hide/show)</summary>
+                  <p role="status" className="my-2 text-sm font-medium text-foreground">{st.prompt}</p>
                   <textarea
                     rows={4}
                     value={taskDraft[`${st.key}-prompt`] ?? ""}
@@ -232,7 +234,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                     aria-label={`Task ${idx + 1} follow-up`}
                     className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
                   />
-                </div>
+                </details>
               )}
               <div className="flex flex-wrap items-center gap-3">
                 <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -245,7 +247,8 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 </Button>
                 <span className="text-xs text-muted-foreground">Model answer and marking appear after submitting</span>
               </div>
-            </div>
+              </div>
+            </details>
           ) : (
             <details key={st.key} className="rounded-md border border-border bg-muted p-3 text-sm">
               <summary className="cursor-pointer font-medium text-foreground">Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}</summary>

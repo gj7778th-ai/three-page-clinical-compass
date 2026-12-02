@@ -7,3 +7,4 @@
 - CCE/OSCE: Page 1 patient info, Page 2 case + task list, max 5 tasks plus final "Anything else?" step; debrief shows domain scores — why: owner GPExams flow.
 - Station debrief "Consultation quality checks" (PROMPT, uncertainty, cultural safety, medicolegal, telehealth) live in src/lib/stationDebrief.ts; examiner prompts fire only when a task misses a vital checklist step, toggle on by default — why: owner GPExams guidance, deterministic.
 - Patient scenario, picture and task findings stay hidden on task pages until final Submit (pages 1–2 show the case first) — why: owner.
+- Current station task renders as a collapsed tab (details); opening shows task, answer box, dictation and a toggleable embedded examiner prompt — why: owner 2 Dec 2026.
