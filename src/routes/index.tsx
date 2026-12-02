@@ -45,6 +45,16 @@ function Title() {
             <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
             <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
           </Link>
+          <Link to="/book" hash="procedures" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
+            <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
+            <div className="mt-2 text-sm opacity-80">Practical procedures, skin surgery and treatments</div>
+          </Link>
+          <Link to="/book" hash="conditions" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
+            <div className="mt-1 font-display text-2xl font-bold">Conditions</div>
+            <div className="mt-2 text-sm opacity-80">Conditions by body system</div>
+          </Link>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
           <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>

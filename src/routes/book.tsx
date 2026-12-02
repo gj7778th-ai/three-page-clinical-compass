@@ -105,7 +105,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Emergencies · Part 3 Exam Studio{showProc ? " · Part 4 Procedures & Skin Surgery (in development)" : ""}{showCond ? ` · Part 5 ${conditions.length} Conditions (in development)` : ""}
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Emergencies · Part 3 Exam Studio{showProc ? " · Part 4 Procedures & Skin Surgery" : ""}{showCond ? ` · Part 5 ${conditions.length} Conditions` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations{showCond ? ` · ${builtConditions.size} of ${conditions.length} conditions` : ""}
@@ -205,7 +205,7 @@ function Index() {
       </section>
 
       {showProc && <>
-      <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (
@@ -220,7 +220,7 @@ function Index() {
       })}
       </>}
       {showCond && <>
-      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by System <span className="ml-2 rounded bg-secondary px-2 py-0.5 align-middle text-sm font-normal">In development – hidden on the published site</span></h2>
+      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by System</h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;

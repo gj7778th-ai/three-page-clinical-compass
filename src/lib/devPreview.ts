@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
 /** Flip to true when Part 4 Conditions is complete and should show on the published site. */
-export const CONDITIONS_PUBLIC = false;
+export const CONDITIONS_PUBLIC = true;
 /** Flip to true when Part 3 Procedures & Skin Surgery is ready for the published site. */
-export const PROCEDURES_PUBLIC = false;
+export const PROCEDURES_PUBLIC = true;
 
 /** True on Lovable preview hosts and local development; false on the published site. Selects behaviour only, never authorises. */
 export function isDevPreviewHost(hostname: string): boolean {
