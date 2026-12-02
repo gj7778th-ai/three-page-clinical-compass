@@ -35,11 +35,11 @@
    {
     "letter": "E",
     "label": "Exposure",
-    "detail": "Core temperature over 40 \u00b0C with confusion = heat stroke: cool immediately (ice water immersion or evaporative cooling)"
+    "detail": "Core temperature over 40 °C with confusion = heat stroke: cool immediately (ice water immersion or evaporative cooling)"
    }
   ],
   "call000": [
-   "Temperature over 40 \u00b0C with confusion, collapse or seizures (heat stroke)",
+   "Temperature over 40 °C with confusion, collapse or seizures (heat stroke)",
    "Not passing urine, chest pain or breathlessness in a heatwave"
   ]
  },
@@ -54,7 +54,7 @@
    {
     "letter": "O",
     "label": "Onset",
-    "question": "When do symptoms start \u2014 during exertion, at night, indoors?"
+    "question": "When do symptoms start — during exertion, at night, indoors?"
    },
    {
     "letter": "C",
@@ -89,8 +89,8 @@
   ]
  },
  "discriminators": [
-  "Heat exhaustion: sweating, normal mental state, temperature under 40 \u00b0C",
-  "Heat stroke: confusion, temperature over 40 \u00b0C, may be dry or sweating",
+  "Heat exhaustion: sweating, normal mental state, temperature under 40 °C",
+  "Heat stroke: confusion, temperature over 40 °C, may be dry or sweating",
   "Medicine-related: diuretics, anticholinergics, antipsychotics, lithium",
   "Dehydration with acute kidney injury"
  ],
@@ -181,33 +181,92 @@
    "Sepsis (masquerade)"
   ]
  },
- "notToBeMissed": [],
+ "notToBeMissed": [
+  {
+   "condition": "Heat stroke",
+   "why": "A time-critical emergency causing brain injury, organ failure and death; sweating may still be present and a measured temperature above 40 °C is not required for suspicion.",
+   "ruleOut": "Suspect with heat exposure and confusion, collapse, seizure or coma. Call 000 and start active cooling immediately; use core temperature where available without delaying treatment or transfer."
+  },
+  {
+   "condition": "Acute kidney injury and rhabdomyolysis",
+   "why": "Severe dehydration or exertional heat illness can cause kidney failure, dangerous hyperkalaemia and arrhythmias.",
+   "ruleOut": "Assess urine output and muscle pain or weakness; check creatinine, electrolytes, urinalysis and creatine kinase. Urgent hospital assessment for oliguria, significant weakness or abnormal results."
+  },
+  {
+   "condition": "Severe electrolyte disturbance",
+   "why": "Hyponatraemia from excess water or sodium loss, and potassium abnormalities from kidney injury, can cause seizures or arrhythmias.",
+   "ruleOut": "Check glucose, electrolytes and ECG when indicated. Confusion, seizures or collapse require 000 and urgent hospital care."
+  },
+  {
+   "condition": "Hypoglycaemia or diabetic ketoacidosis",
+   "why": "Both can cause altered mental state; ketoacidosis can occur with near-normal glucose in people taking SGLT2 inhibitors.",
+   "ruleOut": "Check capillary glucose and, if diabetes with significant illness or SGLT2 inhibitor use, blood ketones. Urgent hospital assessment for raised ketones, vomiting, rapid breathing or altered consciousness."
+  },
+  {
+   "condition": "Sepsis or meningitis",
+   "why": "Fever, dehydration and confusion may be wrongly attributed to heat, delaying lifesaving treatment.",
+   "ruleOut": "Assess vital signs and infection source; look for neck stiffness, rash or focal infection. Arrange emergency transfer for suspected sepsis, meningitis or physiological instability."
+  },
+  {
+   "condition": "Acute coronary syndrome, arrhythmia or decompensated heart failure",
+   "why": "Heat and dehydration can precipitate cardiac events; breathlessness, collapse or chest pain must not be assumed to be uncomplicated heat exhaustion.",
+   "ruleOut": "Assess vital signs and ECG; call 000 for chest pain, severe breathlessness, syncope or instability."
+  },
+  {
+   "condition": "Stroke or intracranial haemorrhage",
+   "why": "Sudden confusion, collapse or neurological deficits may have a time-critical neurological cause.",
+   "ruleOut": "Assess glucose and FAST signs. Call 000 immediately for sudden focal weakness, facial droop, speech disturbance or unexplained reduced consciousness."
+  },
+  {
+   "condition": "Drug-induced hyperthermia or toxicity",
+   "why": "Neuroleptic malignant syndrome, serotonin toxicity, stimulant toxicity and lithium toxicity can mimic or compound heat illness.",
+   "ruleOut": "Review prescribed and recreational drugs and look for rigidity, clonus, agitation, autonomic instability or tremor. Arrange urgent emergency assessment; seek toxicology advice."
+  },
+  {
+   "condition": "Thyroid storm",
+   "why": "Severe thyrotoxicosis can cause hyperthermia, tachycardia and altered mental state and is potentially fatal.",
+   "ruleOut": "Consider with known thyroid disease, marked tachycardia or agitation; arrange emergency assessment and thyroid function testing."
+  },
+  {
+   "condition": "Multiorgan failure or disseminated intravascular coagulation",
+   "why": "Severe heat illness can cause delayed liver injury, bleeding and circulatory collapse even after cooling.",
+   "ruleOut": "Hospital assessment with serial renal and liver function, blood count, coagulation studies and other tests guided by severity."
+  }
+ ],
  "conditionMgmt": [
   {
    "condition": "Heat exhaustion",
    "medicines": "Oral rehydration solution; IV sodium chloride 0.9% if vomiting",
    "sideEffects": "Fluid overload in heart failure",
-   "contraindications": "\u2014",
+   "contraindications": "—",
    "monitoring": "UEC, urine output"
   },
   {
    "condition": "Sick-day medicine rules",
-   "medicines": "Temporarily withhold sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs, SGLT2 inhibitors when dehydrated; restart when eating and drinking for 24\u201348 h",
+   "medicines": "Temporarily withhold sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs, SGLT2 inhibitors when dehydrated; restart when eating and drinking for 24–48 h",
    "sideEffects": "Hyper/hypoglycaemia",
-   "contraindications": "\u2014",
+   "contraindications": "—",
    "monitoring": "Glucose, creatinine"
   }
  ],
- "chronicPrevention": [],
+ "chronicPrevention": [
+  "Prepare before summer: identify the coolest room or an accessible air-conditioned place, check cooling equipment and plan transport and power costs.",
+  "Follow local heatwave forecasts and health alerts; reduce exertion during the hottest periods and arrange shaded breaks.",
+  "Drink regularly according to thirst and the individual clinical plan; avoid forced excess water and seek tailored advice if fluid-restricted.",
+  "Use air conditioning where available, close blinds against sun, wet the skin and use a fan to aid evaporation. Do not rely on a fan alone in extreme heat.",
+  "Review medicines and provide written sick-day instructions before a heatwave. After a dehydration-related pause, seek advice on restarting once eating and drinking normally for 24–48 hours; some medicines require renal function or ketone checks first.",
+  "Arrange a buddy system and proactive check-ins for people living alone or needing assistance; involve carers and community services with consent.",
+  "Document the plan, confirm understanding with teach-back and update it after heat illness or changes in health, housing or medicines."
+ ],
  "drugs": [
   {
    "drug": "Oral rehydration salts",
    "class": "Electrolyte solution",
    "indication": "Dehydration",
-   "dose": "200\u2013400 mL after each loose stool or as needed; children 10 mL/kg",
+   "dose": "200–400 mL after each loose stool or as needed; children 10 mL/kg",
    "sideEffects": "Rare",
    "contraindications": "Fluid restriction",
-   "interactions": "\u2014",
+   "interactions": "—",
    "monitoring": "Urine output",
    "pbs": "OTC"
   },
@@ -215,16 +274,56 @@
    "drug": "Sodium chloride 0.9%",
    "class": "IV crystalloid",
    "indication": "Moderate dehydration",
-   "dose": "10\u201320 mL/kg bolus then reassess (child 10 mL/kg)",
+   "dose": "10–20 mL/kg bolus then reassess (child 10 mL/kg)",
    "sideEffects": "Overload",
    "contraindications": "Heart failure caution",
-   "interactions": "\u2014",
+   "interactions": "—",
    "monitoring": "UEC",
    "pbs": "Hospital"
   }
  ],
- "interactionAlerts": [],
- "specialPopulations": [],
+ "interactionAlerts": [
+  "ACE inhibitors or ARBs + diuretics + NSAIDs, including ibuprofen and naproxen: dehydration increases acute kidney injury risk; avoid NSAIDs where possible.",
+  "SGLT2 inhibitors + dehydration or reduced food intake: increased risk of acute kidney injury and euglycaemic diabetic ketoacidosis. Pause under the individual sick-day plan and seek advice about ketone testing and restart.",
+  "Metformin + significant dehydration or acute kidney injury: accumulation may cause lactic acidosis. Temporarily withhold during significant illness and seek advice before restarting.",
+  "Sulfonylureas or insulin + reduced food intake: hypoglycaemia risk. Check glucose more often; adjust treatment with the diabetes sick-day plan. Never routinely stop basal insulin.",
+  "Lithium + dehydration, NSAIDs, ACE inhibitors, ARBs or diuretics: lithium toxicity risk. Seek urgent clinical advice if vomiting, diarrhoea, tremor, unsteadiness or confusion; check lithium level and renal function.",
+  "Anticholinergics and antipsychotics: impaired sweating or thermoregulation can increase heat illness risk. Review the regimen before summer; do not abruptly stop prescribed psychotropic medicines without advice."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Older people and people with dementia or disability",
+   "advice": "Reduced thirst, impaired thermoregulation or dependence on carers increases risk. Arrange a cooling plan, medicine review, reliable check-ins and assistance accessing a cool place."
+  },
+  {
+   "group": "Infants and children",
+   "advice": "They heat up and dehydrate quickly. Keep them cool, offer age-appropriate frequent fluids or feeds, and never leave them in a parked car. Lethargy, reduced urine or inability to drink warrants urgent assessment."
+  },
+  {
+   "group": "Pregnancy",
+   "advice": "Avoid overheating, stay cool and drink regularly according to thirst and clinical advice. Seek urgent maternity assessment for reduced fetal movements, contractions, fainting, persistent vomiting or feeling significantly unwell."
+  },
+  {
+   "group": "Heart failure, kidney disease or prescribed fluid restriction",
+   "advice": "Agree an individual fluid and medicine plan; excess fluid can worsen heart failure and dehydration can worsen kidney function. Monitor weight, symptoms, urine output and renal function as clinically indicated."
+  },
+  {
+   "group": "Diabetes",
+   "advice": "Provide an individual sick-day plan, extra glucose monitoring and ketone testing instructions where appropriate. Do not routinely stop basal insulin; seek advice early if vomiting, ketones are raised or glucose is difficult to manage."
+  },
+  {
+   "group": "Outdoor workers, athletes and first responders",
+   "advice": "Use shaded rest breaks, appropriate clothing, accessible drinking water and a heat-adjusted work or exercise plan. Exertional heat stroke can develop rapidly in otherwise healthy people."
+  },
+  {
+   "group": "People experiencing homelessness, energy hardship or social isolation",
+   "advice": "Plan access to water, transport and a safe cool place; involve community services and arrange a buddy or outreach check. Ask about power costs and the safety of the home."
+  },
+  {
+   "group": "People taking medicines affecting thermoregulation or fluid balance",
+   "advice": "Review diuretics, ACE inhibitors, ARBs, SGLT2 inhibitors, lithium, anticholinergics, antipsychotics and other relevant medicines. Make changes individually rather than stopping medicines solely because hot weather is forecast."
+  }
+ ],
  "patientEducation": [
   "Stay in the coolest room, use fans and air conditioning, wet skin with water",
   "Drink regularly; check urine is pale",
@@ -250,9 +349,15 @@
    "when": "Energy hardship, unsafe housing"
   }
  ],
- "takeHome": [],
+ "takeHome": [
+  "Heat exposure with confusion, seizure or collapse is possible heat stroke: call 000 and begin active cooling immediately. Do not wait for a temperature reading.",
+  "Move the person to shade, remove excess clothing and cool with cold water or wet skin and vigorous fanning; use cold-water immersion for exertional heat stroke when feasible and safe. Do not delay transport.",
+  "Do not give oral fluids to a person with impaired consciousness; protect the airway while awaiting emergency assistance.",
+  "A personalised heat-health plan should address cooling, fluids, medicines, supports, warning signs and access to help.",
+  "Sick-day medicine changes apply to significant illness or dehydration, not automatically to every hot day. Agree how to monitor and when to restart with the treating clinician."
+ ],
  "safetyNet": [
-  "Confusion, fainting or temperature over 40 \u00b0C: call 000 now",
+  "Confusion, fainting or temperature over 40 °C: call 000 now",
   "Dizzy, vomiting or little urine for more than 12 hours: see a GP the same day",
   "If unwell after 24 hours of cooling and fluids: review within 24 hours"
  ],
@@ -260,12 +365,12 @@
   "Australian Government. Heatwaves and your health.",
   "State heat health plans (e.g. Victorian Heat Health Plan).",
   "RACGP. Climate change and human health position statement.",
-  "Therapeutic Guidelines: Toxicology and toxinology \u2014 hyperthermia.",
+  "Therapeutic Guidelines: Toxicology and toxinology — hyperthermia.",
   "Australian Diabetes Society. Sick-day management."
  ],
  "gpDomains": {
   "notes": [
-   "Health check: 75+ health assessment (MBS 701\u2013707) includes heat plan",
+   "Health check: 75+ health assessment (MBS 701–707) includes heat plan",
    "Care plan: GPCCMP (965) for chronic disease with heat action plan",
    "Immunisation: no specific vaccine; keep influenza and COVID up to date",
    "GP aid: practice heatwave register and recall"
@@ -297,7 +402,12 @@
   "referral",
   "safetyNet",
   "references",
-  "gpDomains.notes"
+  "gpDomains.notes",
+  "interactionAlerts",
+  "notToBeMissed",
+  "specialPopulations",
+  "takeHome",
+  "chronicPrevention"
  ],
  "review": "AI-drafted, unreviewed"
 }

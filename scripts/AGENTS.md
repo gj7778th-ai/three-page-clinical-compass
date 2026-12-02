@@ -1,0 +1,1 @@
+- fill-empty-panels.mjs writes only empty sheet keys, records them in aiDrafted[] and marks "AI-drafted, unreviewed" — why: existing wording is never overwritten.

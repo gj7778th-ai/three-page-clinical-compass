@@ -99,3 +99,4 @@
 - [ ] Ensure owner sheet Review/Edit/Delete/Save controls include revised-by attribution.
 
 - [ ] Incorporate uploaded Emergencies chapter into Part 1.
+- Show Procedures as Part 4 (hidden from public via PROCEDURES_PUBLIC); Conditions becomes Part 3

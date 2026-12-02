@@ -129,7 +129,63 @@
    "detail": "Only if respiratory symptoms are present (rule out migrating larvae/Löffler syndrome)."
   }
  ],
- "riskTool": null,
+ "riskTool": {
+  "name": "Creeping eruption clinical risk assessment — not a validated score",
+  "columns": [
+   "Feature",
+   "Lower risk",
+   "Higher risk or red flags"
+  ],
+  "rows": [
+   [
+    "Skin and systemic illness",
+    "Localised itchy track; otherwise well",
+    "Rapidly spreading redness, severe pain, fever, hypotension or confusion; disproportionate pain raises concern for necrotising infection"
+   ],
+   [
+    "Travel-associated fever",
+    "No fever or systemic symptoms",
+    "Fever during or after travel to a malaria-risk area, regardless of the rash"
+   ],
+   [
+    "Track behaviour and immunity",
+    "Slowly advancing track after sand or soil exposure",
+    "Rapidly moving or recurrent trunk/perianal track suggesting larva currens, especially with current or planned immunosuppression"
+   ],
+   [
+    "Breathing",
+    "No respiratory symptoms",
+    "New cough, wheeze, breathlessness or hypoxia; consider pulmonary disease and other diagnoses"
+   ],
+   [
+    "Treatment response or diagnostic uncertainty",
+    "Track progression stops and itch gradually improves",
+    "Continued migration, multiple new lesions, atypical appearance or failure to improve"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Uncomplicated localised eruption",
+    "action": "Manage clinically, assess for secondary infection and review within about one week. Seek earlier review if the track continues to advance after treatment."
+   },
+   {
+    "band": "Fever after malaria-risk travel",
+    "action": "Arrange urgent same-day assessment and malaria testing; do not attribute fever to CLM without evaluation."
+   },
+   {
+    "band": "Suspected Strongyloides with immunosuppression",
+    "action": "Seek urgent infectious diseases advice, arrange appropriate testing and assess for hyperinfection. Do not delay essential emergency treatment."
+   },
+   {
+    "band": "Severe systemic illness, rapidly progressive skin infection or respiratory distress",
+    "action": "Arrange emergency department assessment; call 000 for severe breathing difficulty, collapse, confusion or other signs of shock."
+   },
+   {
+    "band": "Persistent or atypical lesion",
+    "action": "Reassess the diagnosis and adherence, consider targeted testing and seek dermatology or infectious diseases advice."
+   }
+  ]
+ },
  "pathway": [
   "Confirm diagnosis based on classic serpiginous track and travel history.",
   "Assess for secondary bacterial infection (common due to intense scratching).",
@@ -358,7 +414,28 @@
   "Apply prescribed topical treatments exactly as directed",
   "Monitor for signs of infection (pus, warmth, increasing pain)"
  ],
- "procedures": [],
+ "procedures": [
+  {
+   "procedure": "Clinical photography and track mapping",
+   "indication": "With consent, photograph or mark the leading edge and record the date to assess whether migration continues after treatment."
+  },
+  {
+   "procedure": "Skin scraping for fungal microscopy and culture",
+   "indication": "Consider when a scaly lesion suggests tinea or the diagnosis is uncertain; not routinely required for a typical CLM track."
+  },
+  {
+   "procedure": "Skin swab for bacterial culture",
+   "indication": "Swab pus or exudate when secondary infection is purulent, severe or not responding to treatment; routine swabbing of intact skin is not useful."
+  },
+  {
+   "procedure": "Skin biopsy",
+   "indication": "Consider specialist-directed biopsy for an atypical or persistent lesion. It is not routinely recommended for CLM because the larva is often ahead of the visible track."
+  },
+  {
+   "procedure": "Incision and drainage",
+   "indication": "A clinically significant abscess may require drainage by an appropriately trained clinician, with culture and assessment for additional antibiotic treatment."
+  }
+ ],
  "gpDomains": {
   "healthChecks": [],
   "carePlan": [],
@@ -403,5 +480,37 @@
    "ruleOut": "CXR and clinical absence of respiratory distress/wheeze."
   }
  ],
- "drugSexHistory": []
+ "drugSexHistory": [
+  {
+   "topic": "Previous medicines and allergies",
+   "ask": "“Have you tried any creams, antiparasitic medicines or antibiotics? Do you have any medicine allergies?”",
+   "management": "Review response, adverse effects and possible interactions before prescribing. Topical steroids may mask an alternative diagnosis or infection."
+  },
+  {
+   "topic": "Immunosuppression",
+   "ask": "“Are you taking corticosteroids or other medicines that suppress your immune system, or are any planned?”",
+   "management": "Consider Strongyloides exposure and testing before immunosuppression where feasible; seek urgent infectious diseases advice if exposure is plausible. Do not delay essential emergency treatment."
+  },
+  {
+   "topic": "Pregnancy and breastfeeding",
+   "ask": "“Is there any chance you could be pregnant, or are you breastfeeding?”",
+   "management": "Discuss pregnancy testing if appropriate and use shared decision-making. Seek specialist or medicines-information advice before antiparasitic treatment; observation may be reasonable for mild, uncomplicated CLM."
+  },
+  {
+   "topic": "Travel and parasite-treatment risks",
+   "ask": "“Have you lived in or travelled through central or west Africa, and have you previously been treated for parasites?”",
+   "management": "Possible Loa loa exposure may affect the safety of antiparasitic treatment; seek infectious diseases advice before treatment if exposure is plausible."
+  },
+  {
+   "topic": "Sexual health and substance use",
+   "ask": "“Is there anything about sexual contact or substance use that you think is relevant to your health?” Ask more specifically only if clinically indicated, with consent and privacy.",
+   "management": "A typical CLM track does not require routine STI testing or an extensive sexual history. Address relevant risks and offer testing or support if indicated."
+  }
+ ],
+ "aiDrafted": [
+  "drugSexHistory",
+  "procedures",
+  "riskTool"
+ ],
+ "review": "AI-drafted, unreviewed"
 }
