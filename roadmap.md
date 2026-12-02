@@ -134,3 +134,6 @@
 - [x] Station domain rubric auto-marked from candidate responses
 - [x] Exam material tab on every station task (auto-on when material exists, availability note)
 - [ ] MCQ 40% step-on style; MCQ/EMQ 35–60 words, KFP ≥70 words
+- [done] Merge practical-procedure-atlas repo + batches 6, 8, 9 into Part 4 (/procedures, 243 sheets)
+- [ ] Replace geometric procedure diagrams with realistic painted/book-style illustrations (painterly sketches for genital anatomy)
+- [ ] 45 outline-only atlas sheets need full text

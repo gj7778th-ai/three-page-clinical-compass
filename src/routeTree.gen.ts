@@ -48,6 +48,8 @@ import { Route as PathwaysIndexRouteImport } from './routes/pathways.index'
 import { Route as PathwaysSlugRouteImport } from './routes/pathways.$slug'
 import { Route as PosterSystemRouteImport } from './routes/poster.$system'
 import { Route as ProcedureSlugRouteImport } from './routes/procedure.$slug'
+import { Route as ProceduresIndexRouteImport } from './routes/procedures.index'
+import { Route as ProceduresSlugRouteImport } from './routes/procedures.$slug'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
 import { Route as TIdRouteImport } from './routes/t.$id'
 
@@ -246,6 +248,16 @@ const ProcedureSlugRoute = ProcedureSlugRouteImport.update({
   path: '/procedure/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProceduresIndexRoute = ProceduresIndexRouteImport.update({
+  id: '/procedures/',
+  path: '/procedures/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProceduresSlugRoute = ProceduresSlugRouteImport.update({
+  id: '/procedures/$slug',
+  path: '/procedures/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefSlugRoute = RefSlugRouteImport.update({
   id: '/ref/$slug',
   path: '/ref/$slug',
@@ -292,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
   '/procedure/$slug': typeof ProcedureSlugRoute
+  '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
@@ -299,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
+  '/procedures/': typeof ProceduresIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -335,6 +349,7 @@ export interface FileRoutesByTo {
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
   '/procedure/$slug': typeof ProcedureSlugRoute
+  '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
@@ -342,6 +357,7 @@ export interface FileRoutesByTo {
   '/gp-aids': typeof GpAidsIndexRoute
   '/guide': typeof GuideIndexRoute
   '/pathways': typeof PathwaysIndexRoute
+  '/procedures': typeof ProceduresIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -379,6 +395,7 @@ export interface FileRoutesById {
   '/pathways/$slug': typeof PathwaysSlugRoute
   '/poster/$system': typeof PosterSystemRoute
   '/procedure/$slug': typeof ProcedureSlugRoute
+  '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
@@ -386,6 +403,7 @@ export interface FileRoutesById {
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
+  '/procedures/': typeof ProceduresIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -424,6 +442,7 @@ export interface FileRouteTypes {
     | '/pathways/$slug'
     | '/poster/$system'
     | '/procedure/$slug'
+    | '/procedures/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
@@ -431,6 +450,7 @@ export interface FileRouteTypes {
     | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
+    | '/procedures/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -467,6 +487,7 @@ export interface FileRouteTypes {
     | '/pathways/$slug'
     | '/poster/$system'
     | '/procedure/$slug'
+    | '/procedures/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan'
@@ -474,6 +495,7 @@ export interface FileRouteTypes {
     | '/gp-aids'
     | '/guide'
     | '/pathways'
+    | '/procedures'
   id:
     | '__root__'
     | '/'
@@ -510,6 +532,7 @@ export interface FileRouteTypes {
     | '/pathways/$slug'
     | '/poster/$system'
     | '/procedure/$slug'
+    | '/procedures/$slug'
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
@@ -517,6 +540,7 @@ export interface FileRouteTypes {
     | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
+    | '/procedures/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -554,6 +578,7 @@ export interface RootRouteChildren {
   PathwaysSlugRoute: typeof PathwaysSlugRoute
   PosterSystemRoute: typeof PosterSystemRoute
   ProcedureSlugRoute: typeof ProcedureSlugRoute
+  ProceduresSlugRoute: typeof ProceduresSlugRoute
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
@@ -561,6 +586,7 @@ export interface RootRouteChildren {
   GpAidsIndexRoute: typeof GpAidsIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
   PathwaysIndexRoute: typeof PathwaysIndexRoute
+  ProceduresIndexRoute: typeof ProceduresIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -838,6 +864,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProcedureSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/procedures/': {
+      id: '/procedures/'
+      path: '/procedures'
+      fullPath: '/procedures/'
+      preLoaderRoute: typeof ProceduresIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/procedures/$slug': {
+      id: '/procedures/$slug'
+      path: '/procedures/$slug'
+      fullPath: '/procedures/$slug'
+      preLoaderRoute: typeof ProceduresSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ref/$slug': {
       id: '/ref/$slug'
       path: '/ref/$slug'
@@ -890,6 +930,7 @@ const rootRouteChildren: RootRouteChildren = {
   PathwaysSlugRoute: PathwaysSlugRoute,
   PosterSystemRoute: PosterSystemRoute,
   ProcedureSlugRoute: ProcedureSlugRoute,
+  ProceduresSlugRoute: ProceduresSlugRoute,
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,
@@ -897,6 +938,7 @@ const rootRouteChildren: RootRouteChildren = {
   GpAidsIndexRoute: GpAidsIndexRoute,
   GuideIndexRoute: GuideIndexRoute,
   PathwaysIndexRoute: PathwaysIndexRoute,
+  ProceduresIndexRoute: ProceduresIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

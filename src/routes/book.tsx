@@ -206,6 +206,7 @@ function Index() {
 
       {showProc && <>
       <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
+      <Link to="/procedures" className="studio-btn mb-4 inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🩺 Open the Procedures & Skin Surgery Atlas (243 sheets)</Link>
       {procedures.map((c, ci) => {
         const k = "pr:" + c.name, isOpen = open === k;
         return (

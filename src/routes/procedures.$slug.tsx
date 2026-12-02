@@ -1,0 +1,46 @@
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
+
+export const Route = createFileRoute("/procedures/$slug")({
+  loader: async ({ params }) => {
+    if (!atlasSlugOk(params.slug)) throw notFound();
+    return fetchSheetAsset<AtlasSheet>(`/procedure-atlas/${params.slug}.json`);
+  },
+  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas" }, ...(loaderData ? [] : [{ name: "robots", content: "noindex" }])] }),
+  errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this procedure."}</p>,
+  notFoundComponent: () => <p className="p-6">Procedure not found.</p>,
+  component: Sheet,
+});
+
+function Sheet() {
+  const p = Route.useLoaderData();
+  const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
+  const [done, setDone] = useState<Record<number, boolean>>({});
+  return (
+    <main className="mx-auto max-w-4xl p-4 sm:p-6">
+      <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
+      <h1 className="font-display text-3xl font-bold">{p.title}</h1>
+      <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
+      {p.sections.map((s, i) => (
+        <section key={i} className={`tab-${(i % 6) + 1} mt-4 rounded-md p-4 text-sm`}>
+          <h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2>
+          <div className="atlas-md space-y-2 [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{s.md}</ReactMarkdown>
+          </div>
+        </section>
+      ))}
+      {p.plates.map((pl, i) => <img key={i} src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="mt-4 w-full rounded-md border bg-white" />)}
+      {p.checklist.length > 0 && (
+        <section className="mt-4 rounded-md border p-4 text-sm">
+          <h2 className="mb-2 text-lg font-bold">Procedure checklist <span className="text-xs font-normal text-muted-foreground">{Object.values(done).filter(Boolean).length}/{p.checklist.length}</span></h2>
+          <ul className="space-y-1">{p.checklist.map((c, i) => <li key={i}><label className="flex gap-2"><input type="checkbox" checked={!!done[i]} onChange={(e) => setDone({ ...done, [i]: e.target.checked })} /><span>{c}</span></label></li>)}</ul>
+        </section>
+      )}
+    </main>
+  );
+}
