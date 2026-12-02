@@ -2,7 +2,7 @@ import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, type Aid, type Band } from "@/lib/gpAids";
+import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, subscaleScore, subBand, type Aid, type Band } from "@/lib/gpAids";
 
 export const Route = createFileRoute("/gp-aids/$slug")({
   loader: ({ params }) => { const a = gpAid(params.slug); if (!a) throw notFound(); return { title: a.title }; },
@@ -31,7 +31,7 @@ function Items({ aid }: { aid: Aid }) {
               <input type="radio" className="sr-only" name={`q${i}`} checked={picks[i] === j} onChange={() => setPicks(picks.map((p, k) => (k === i ? j : p)))} />{o.l} ({o.p > 0 ? "+" : ""}{o.p})
             </label>))}</div>
         </fieldset></li>))}</ol>
-      <div className="px-3 pb-3">{done ? <Result aid={aid} score={scoreItems(aid, picks)} /> : <p className="text-sm text-muted-foreground">Answer every question to see the result.</p>}</div>
+      <div className="px-3 pb-3">{done ? (aid.subscales ? <div className="grid gap-2 sm:grid-cols-3">{aid.subscales.map((sub) => { const sc = subscaleScore(aid, sub, picks), b = subBand(sub, sc); return <div key={sub.name} role="status" className={`${b ? TONE[b.tone] : "sec blue"} p-3`}><p className="text-lg font-bold">{sub.name}: {sc}</p>{b && <p className="font-medium">{b.text}</p>}</div>; })}</div> : <Result aid={aid} score={scoreItems(aid, picks)} />) : <p className="text-sm text-muted-foreground">Answer every question to see the result.</p>}</div>
     </section>
   );
 }
