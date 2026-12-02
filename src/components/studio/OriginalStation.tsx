@@ -1,15 +1,11 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { StationPlayer } from "./StationPlayer";
-import { StampsPlayer } from "./StampsPlayer";
 import { saveAttempt } from "@/lib/exam-engine";
 import { buildStationRubric } from "@/lib/stationScoring";
 import { asList, text, type Format, type Item } from "@/lib/examStudio";
 import { recordAttempt } from "@/lib/examPractice";
-import type { CceStation, OsceStation, StampsStation, AttemptRecord } from "@/lib/exam-types";
+import type { CceStation, OsceStation, AttemptRecord } from "@/lib/exam-types";
 
 export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it: Item; fmt: Format; number: number; total: number; onPrev: () => void; onNext: () => void }) {
-  const [parts, setParts] = useState(false);
   const row = it['originalStation'] as Record<string, unknown> | undefined;
   const rubric = row ? null : buildStationRubric(it);
   const enriched = row ? enrichGenericRow(row, it['generatedSource'] as Record<string, unknown> | undefined) : null;
@@ -26,11 +22,11 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
   const onRecord = (record: AttemptRecord) => { saveAttempt(record); recordAttempt(it, fmt, record.criticalError ? 0 : record.earned / Math.max(1, record.possible)); };
   const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord };
   if (fmt === 'stamps') {
-    const station = { ...base, brief: base['scenario'], candidateTasks: base['tasks'] ?? [], patientPrompts: [], mode: 'discussion', durationMinutes: 15 } as unknown as CceStation;
+    const viva = stampsAsViva(base);
+    const station = { ...base, brief: base['scenario'], candidateTasks: viva?.tasks ?? groupInto(asList(base['tasks'] ?? base['candidateTasks']), 3), patientPrompts: [], mode: 'discussion', durationMinutes: 15, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
     return <>
       <h2 className="mb-3 text-xl font-bold text-sec-teal">StAMPS · Rural consultation</h2>
       <StationPlayer key={it.sid} format="cce" item={station} {...common} />
-      {Array.isArray(base['parts']) && base['parts'].length > 0 && <div className="mt-5"><Button variant="outline" onClick={() => setParts(!parts)}>{parts ? 'Close' : 'Open'} original multiple-choice parts</Button>{parts && <StampsPlayer item={base as unknown as StampsStation} {...common} />}</div>}
     </>;
   }
   return fmt === 'osce' ? <StationPlayer key={it.sid} format="osce" item={base as unknown as OsceStation} {...common} /> : <StationPlayer key={it.sid} format="cce" item={base as unknown as CceStation} {...common} />;
@@ -49,4 +45,22 @@ function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, un
   });
   if (!r.hasGuide) return row;
   return { ...row, checklist: [...r.checklist, ...list.map((c) => ({ ...c, group: 'Overall competency domains' }))], caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
+}
+
+/** Join adjacent questions so StAMPS always has 3 viva tasks; nothing is deleted. */
+function groupInto(list: string[], n: number): string[] {
+  if (list.length <= n) return list;
+  return Array.from({ length: n }, (_, i) => list.slice(Math.floor(i * list.length / n), Math.floor((i + 1) * list.length / n)).join("\n"));
+}
+
+/** Original multiple-choice StAMPS parts become free-answer viva questions; the best option and explanation become hidden marking points. */
+function stampsAsViva(base: Record<string, unknown>) {
+  const parts = base['parts'] as { partNumber?: number; prompt: string; options: string[]; correctIndex: number; explanation?: string }[] | undefined;
+  if (!Array.isArray(parts) || !parts.length) return null;
+  const n = Math.min(3, parts.length);
+  const groups = Array.from({ length: n }, (_, i) => parts.slice(Math.floor(i * parts.length / n), Math.floor((i + 1) * parts.length / n)));
+  return {
+    tasks: groups.map((g) => g.map((p) => p.prompt).join("\n")),
+    checklist: groups.flatMap((g, i) => g.map((p) => ({ criterion: p.options[p.correctIndex] ?? "", detail: p.explanation ?? "", marks: 2, group: `Task ${i + 1}` }))),
+  };
 }

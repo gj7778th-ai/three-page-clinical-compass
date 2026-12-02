@@ -178,7 +178,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </section>
       )}
       {(submitted || intro >= 2) && <>
-      <div className="rounded-md bg-muted p-4 border border-border space-y-2.5">
+      {submitted && <div className="rounded-md bg-muted p-4 border border-border space-y-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Patient Scenario</h3>
         <p className="text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
         {format === "osce" && item.patientOpening && (
@@ -186,9 +186,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             Simulated patient opening: “{item.patientOpening}”
           </p>
         )}
-      </div>
+      </div>}
 
-      {"illustration" in item && item.illustration && (
+      {submitted && "illustration" in item && item.illustration && (
         <figure className="rounded-md border border-border bg-background p-3 max-w-md">
           <img src={item.illustration.src} alt={submitted ? item.title : `Station ${itemNumber} image`} className="w-full rounded object-contain max-h-64" />
           <figcaption className="mt-2 text-xs text-muted-foreground">{item.illustration.caption}</figcaption>
@@ -250,7 +250,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             <details key={st.key} className="rounded-md border border-border bg-muted p-3 text-sm">
               <summary className="cursor-pointer font-medium text-foreground">Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}</summary>
               {st.task && <p className="mt-2 text-muted-foreground whitespace-pre-line">{st.task}</p>}
-              {st.disclosure && <p className="mt-1 text-muted-foreground whitespace-pre-line">Findings: {st.disclosure}</p>}
+              {submitted && st.disclosure && <p className="mt-1 text-muted-foreground whitespace-pre-line">Findings: {st.disclosure}</p>}
               <p className="mt-2 whitespace-pre-line text-foreground">{taskDraft[st.key] || "— no response —"}</p>
               {prompted && <p className="mt-2 border-l-2 border-primary pl-3 italic text-muted-foreground">{st.prompt}</p>}
               {taskDraft[`${st.key}-prompt`] && <p className="mt-1 whitespace-pre-line text-foreground">{taskDraft[`${st.key}-prompt`]}</p>}

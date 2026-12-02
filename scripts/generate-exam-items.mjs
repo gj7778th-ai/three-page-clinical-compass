@@ -220,7 +220,7 @@ if (process.argv.includes('--mcq-trim')) {
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const kid = (e) => String(e.id ?? e.sid);
   const wc = (t) => String(t).trim().split(/\s+/).length;
-  const doneFile = resolve('drafts/ai-generated/mcq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const doneFile = resolve('drafts/ai-generated/mcq-trim-done.json'); const done = new Set(existsSync(doneFile) && !process.env.TRIM_RETRY ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = []; for (const e of sets) { const v = { stem: e.scenario ?? '' }; const id = kid(e); if (wc(v.stem) > 50 && !e.img && !/\|.*\||\breport\b/i.test(v.stem) && !done.has(id)) todo.push({ key: id, i: 0, id, stem: v.stem, answer: e.answer_text ?? e.options[e.correct_index] }); }
   console.log(JSON.stringify({ trim_todo: todo.length }));
   for (let c = 0; c < calls && todo.length; c++) {
@@ -231,6 +231,36 @@ if (process.argv.includes('--mcq-trim')) {
       if (rows.length) writeFileSync(resolve(OUT, `mcq-trim-${Date.now()}.json`), JSON.stringify({ mcq_trim: rows }), { flag: 'wx' });
       batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ trim: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --case-trim: shorten over-long KFP cases and CCE/OSCE/StAMPS openings (story text only; attached reports/tables are never cut). Owner 2 Dec 2026.
+if (process.argv.includes('--case-trim')) {
+  const LIM = { kfp: [45, 130, 'scenario'], cce: [40, 110, 'brief'], osce: [40, 110, 'scenario'], stamps: [40, 110, 'scenario'] };
+  const REP = /\n?\s*(results?|investigations?|imaging|pathology|bloods?|ecg|x-?ray|ct|mri|ultrasound|table)\s*[:\-]|\|.*\|/i;
+  const wc = (t) => String(t).trim().split(/\s+/).length;
+  const doneFile = resolve('drafts/ai-generated/case-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  for (const [f, [lo, hi, field]] of Object.entries(LIM)) {
+    const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[f];
+    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
+      const t = st[field]; const key = `${f}|${st.id ?? st.title}|${field}`;
+      if (typeof t === 'string' && !REP.test(t) && wc(t) > hi && !done.has(key)) todo.push({ fmt: f, id: st.id ?? null, title: st.title ?? null, field, key, text: t, lo, hi });
+    }
+  }
+  console.log(JSON.stringify({ case_trim_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Each text is the opening narrative of a GP exam case. Shorten it to the word range given, as 3-6 short lines: patient age/sex first, then presenting story, relevant history, medicines and circumstances. Keep every clinical fact, number and finding the tasks depend on; keep any line breaks between sections. Do not add facts, do not name or hint the diagnosis, do not add interpretation of results. Return JSON {"items":[{"n","text"}]}.\n${batch.map((x, n) => `${n}. [${x.lo}-${x.hi} words] ${JSON.stringify(x.text)}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.text ?? '').trim(); if (x && wc(t) >= x.lo * 0.8 && wc(t) <= x.hi) rows.push({ fmt: x.fmt, id: x.id, title: x.title, field: x.field, text: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `case-trim-${Date.now()}.json`), JSON.stringify({ case_trim: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ case_trim: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
       if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
       console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));

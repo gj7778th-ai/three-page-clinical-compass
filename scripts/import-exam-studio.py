@@ -191,6 +191,11 @@ def main(dirs):
         for r in json.load(open(f)).get("station_unspoil", []):
             for it in pools.get(r["fmt"], {}).values():
                 if r.get("id") is not None and str(it.get("id")) == str(r["id"]) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
+    # Over-long case narratives shortened by --case-trim (story only; reports untouched), keyed by format + id or title + field.
+    for f in sorted(glob.glob("drafts/ai-generated/exam/case-trim-*.json")):
+        for r in json.load(open(f)).get("case_trim", []):
+            for it in pools.get(r["fmt"], {}).values():
+                if ((r.get("id") is not None and str(it.get("id")) == str(r["id"])) or (r.get("id") is None and it.get("title") == r.get("title"))) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
     # KFP: show each embedded question on its own with its own options (kfp-split-*.json groups, keyed by id/title).
     groups = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/kfp-split-*.json")):
