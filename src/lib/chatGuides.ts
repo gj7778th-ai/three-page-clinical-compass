@@ -31,5 +31,10 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-airway", title: "Airway Procedures & Devices", group: "Emergencies in Primary Care" },
   { slug: "emergency-drugs", title: "Emergency Medicines & Trolley", group: "Emergencies in Primary Care" },
   { slug: "emergency-handover", title: "Handover (ISBAR), Transfer, Retrieval & Documentation", group: "Emergencies in Primary Care" },
+  { slug: "emergency-ecg", title: "Emergency ECG Recognition", group: "Emergencies in Primary Care" },
+  { slug: "emergency-paeds-doses", title: "Paediatric Emergency Doses by Weight", group: "Emergencies in Primary Care" },
+  { slug: "emergency-reception-triage", title: "Reception & Telephone Triage Script", group: "Emergencies in Primary Care" },
+  { slug: "emergency-drills", title: "Practice Emergency Drills & Trolley Checklist", group: "Emergencies in Primary Care" },
+  { slug: "emergency-rural-retrieval", title: "Rural & Remote Emergencies and Retrieval", group: "Emergencies in Primary Care" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

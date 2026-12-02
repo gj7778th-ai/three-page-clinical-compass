@@ -108,3 +108,6 @@
 - [ ] Write new sheets for the empty emergency categories (abdominal, eye, diabetic)
 - [ ] StAMPS player: 3 detailed tasks with the same intro pages
 - [x] Small font for references at end of sheets
+- [ ] Emergency template sheets (EMG-001…) in the 17-section template, priority 1–2 first; shown in the Emergencies chapter
+- [ ] Companion modules: ECG, paediatric doses, reception triage, drills/trolley, rural retrieval
+- Exam Studio: paused by owner (2 Dec 2026)

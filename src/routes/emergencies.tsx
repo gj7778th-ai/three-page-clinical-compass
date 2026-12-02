@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { chatGuide } from "@/lib/chatGuides";
 import { builtNumbers } from "@/lib/presentations";
 import { EMERGENCY_MODULES, emergencyItems } from "@/lib/emergencies";
+import { useQuery } from "@tanstack/react-query";
+
+type EmgIndex = { id: string; title: string; category: string; written: boolean }[];
 
 export const Route = createFileRoute("/emergencies")({
   head: () => ({
@@ -19,6 +22,7 @@ export const Route = createFileRoute("/emergencies")({
 
 function Emergencies() {
   const cats = emergencyItems();
+  const { data: emg = [] } = useQuery({ queryKey: ["emergency-index"], queryFn: async () => { const r = await fetch("/emergency/index.json"); return r.ok ? (await r.json()) as EmgIndex : []; } });
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" className="text-sm text-muted-foreground hover:underline">← Contents</Link>
@@ -36,7 +40,16 @@ function Emergencies() {
       <div className="mt-3 space-y-2">
         {cats.map((c) => (
           <details key={c.name} className="rounded-md border bg-card p-3">
-            <summary className="cursor-pointer font-semibold">{c.name} <span className="text-sm font-normal text-muted-foreground">({c.items.length})</span></summary>
+            <summary className="cursor-pointer font-semibold">{c.name} <span className="text-sm font-normal text-muted-foreground">({emg.filter((e) => e.category === c.name && e.written).length} emergency sheets · {c.items.length} related presentations)</span></summary>
+            {emg.some((e) => e.category === c.name) && (
+              <ul className="mt-2 space-y-1">
+                {emg.filter((e) => e.category === c.name).map((e) => (
+                  <li key={e.id}>{e.written
+                    ? <Link to="/emergency/$id" params={{ id: e.id }} className="font-semibold text-destructive hover:underline">🚨 {e.id} {e.title}</Link>
+                    : <span className="text-muted-foreground">{e.id} {e.title} (being written)</span>}</li>
+                ))}
+              </ul>
+            )}
             {c.items.length ? (
               <ul className="mt-2 grid gap-1 sm:grid-cols-2">
                 {c.items.map((p) => (
@@ -47,7 +60,7 @@ function Emergencies() {
                   </li>
                 ))}
               </ul>
-            ) : <p className="mt-2 text-sm text-muted-foreground">Sheets for this category are being written.</p>}
+            ) : null}
           </details>
         ))}
       </div>

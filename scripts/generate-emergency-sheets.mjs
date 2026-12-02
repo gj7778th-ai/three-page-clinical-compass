@@ -1,0 +1,77 @@
+// DEVELOPMENT ONLY. Writes emergency sheets in the GP Atlas Emergency Template (17 sections) to public/emergency/<id>.json,
+// marked "AI-drafted, unreviewed". Never overwrites an existing sheet. Usage: bun scripts/generate-emergency-sheets.mjs [--limit N]
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@lovable.dev/ai-gateway';
+import { MODEL } from './generate-presentations.mjs';
+
+const DIR = resolve('public/emergency');
+const TOPICS = JSON.parse(readFileSync(resolve('scripts/emergency-topics.json'), 'utf8'));
+const BRANDS = /\b(Panadol|Nurofen|Ventolin|Seretide|Symbicort|Lipitor|Valium|Xanax|Augmentin|Keflex|Voltaren|Lasix|Nexium|Endone|Tramal|Narcan)\b/;
+export const SECTIONS = ['initialNotification','similarPresentations','urgency','first30Seconds','first5Minutes','teamDelegation','primarySurvey','discriminatingQuestions','focusedHistory','examination','investigations','differentials','management','medications','procedures','specialPopulations','reassessment','disposition','isbar','documentation','safetyNetting','criticalErrors','checklist','references'];
+const SHAPE = `{
+ "initialNotification": "realistic call or message that starts the scenario",
+ "similarPresentations": ["..."],
+ "urgency": "Immediate life-threatening | Time-critical | Urgent — one line why",
+ "first30Seconds": ["..."], "first5Minutes": ["..."], "teamDelegation": ["role: task"],
+ "primarySurvey": [{"step":"D/R/S/A/B/C/D/E…","assess":"...","positives":"...","act":"..."}],
+ "discriminatingQuestions": [{"question":"...","consider":"..."}],
+ "focusedHistory": ["SOCRATES / AMPLE / systems review items"],
+ "examination": ["..."], "investigations": [{"test":"...","interpretation":"..."}],
+ "differentials": [{"diagnosis":"...","features":"...","notToMiss":true}],
+ "management": [{"step":"...","detail":"..."}],
+ "medications": [{"drug":"generic name","indication":"...","adult":"dose, route, repeat, max","child":"mg/kg dose, max","notes":"contraindications, adverse effects, monitoring"}],
+ "procedures": ["equipment / procedure with competence note"],
+ "specialPopulations": [{"group":"...","advice":"..."}],
+ "reassessment": ["deterioration triggers"], "disposition": ["..."],
+ "isbar": {"I":"...","S":"...","B":"...","A":"...","R":"..."},
+ "documentation": ["..."], "safetyNetting": ["..."], "criticalErrors": ["..."], "checklist": ["..."],
+ "references": ["Publisher. Title. Year."]
+}`;
+
+export function checkEmergency(s) {
+  const missing = SECTIONS.filter((k) => s[k] == null || (Array.isArray(s[k]) && !s[k].length) || s[k] === '');
+  if (missing.length) return `missing ${missing.join(',')}`;
+  if (!Array.isArray(s.primarySurvey) || s.primarySurvey.length < 5) return 'primary survey too short';
+  if (!Array.isArray(s.medications)) return 'medications not a list';
+  if (BRANDS.test(JSON.stringify(s))) return 'brand name';
+  return null;
+}
+
+async function writeOne([id, title, category]) {
+  const r = await generateResponse({
+    model: MODEL,
+    instructions: `You write emergency sheets for Australian general practice (GP Atlas Emergency Template). Unstable patient: DRSABCD and ABCDE first, then discriminating questions, SOCRATES/AMPLE and systems review. Follow ANZCOR, ARC, ASCIA, Therapeutic Guidelines, AMH, RCH, RACGP (own words). Medicines: generic names only (no brands except vaccines), every relevant agent, adult and child doses with concentration, route, repeat and maximum. List all differentials including rare and not-to-be-missed. Practical, concise bullet text. Output JSON only, exactly the shape given.`,
+    input: [{ role: 'user', content: `Return JSON for emergency presentation "${title}" (category ${category}). Shape:\n${SHAPE}` }],
+    text: { format: { type: 'json_object' } },
+  });
+  const text = (r.output ?? []).flatMap((o) => o.content ?? []).filter((c) => c.type === 'output_text').map((c) => c.text).join('');
+  const s = { id, title, category, ...JSON.parse(text), review: 'AI-drafted, unreviewed', reviewDate: null, region: 'Australia' };
+  const bad = checkEmergency(s);
+  if (bad) throw new Error(bad);
+  writeFileSync(resolve(DIR, `${id}.json`), JSON.stringify(s, null, 1), { flag: 'wx' });
+}
+
+export function writeIndex() {
+  const have = new Set(readdirSync(DIR).filter((f) => /^EMG-\d+\.json$/.test(f)).map((f) => f.slice(0, -5)));
+  writeFileSync(resolve(DIR, 'index.json'), JSON.stringify(TOPICS.map(([id, title, category]) => ({ id, title, category, written: have.has(id) })), null, 1));
+}
+
+if (process.argv[1]?.endsWith('generate-emergency-sheets.mjs')) {
+  mkdirSync(DIR, { recursive: true });
+  const a = process.argv, limit = a.includes('--limit') ? Number(a[a.indexOf('--limit') + 1]) : Infinity;
+  const todo = TOPICS.filter(([id]) => !existsSync(resolve(DIR, `${id}.json`))).slice(0, limit);
+  const fail = [];
+  for (let i = 0; i < todo.length; i += 5) {
+    await Promise.all(todo.slice(i, i + 5).map(async (t) => {
+      for (let k = 0; k < 2; k++) {
+        try { await writeOne(t); console.log(t[0], 'ok'); return; }
+        catch (e) { if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) throw e; console.log(t[0], 'retry', e.message); }
+      }
+      fail.push(t[0]);
+    }));
+    writeIndex();
+  }
+  writeIndex();
+  console.log(JSON.stringify({ failed: fail }));
+}

@@ -32,6 +32,7 @@ import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
 import { Route as EcgSlugRouteImport } from './routes/ecg.$slug'
+import { Route as EmergencyIdRouteImport } from './routes/emergency.$id'
 import { Route as ExamStudioFpsRouteImport } from './routes/exam-studio_.fps'
 import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
@@ -163,6 +164,11 @@ const EcgSlugRoute = EcgSlugRouteImport.update({
   path: '/ecg/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmergencyIdRoute = EmergencyIdRouteImport.update({
+  id: '/emergency/$id',
+  path: '/emergency/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamStudioFpsRoute = ExamStudioFpsRouteImport.update({
   id: '/exam-studio_/fps',
   path: '/exam-studio/fps',
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
+  '/emergency/$id': typeof EmergencyIdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
+  '/emergency/$id': typeof EmergencyIdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
+  '/emergency/$id': typeof EmergencyIdRoute
   '/exam-studio_/fps': typeof ExamStudioFpsRoute
   '/exam-studio_/mock': typeof ExamStudioMockRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
@@ -385,6 +394,7 @@ export interface FileRouteTypes {
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
+    | '/emergency/$id'
     | '/exam-studio/fps'
     | '/exam-studio/mock'
     | '/exam-studio/progress'
@@ -425,6 +435,7 @@ export interface FileRouteTypes {
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
+    | '/emergency/$id'
     | '/exam-studio/fps'
     | '/exam-studio/mock'
     | '/exam-studio/progress'
@@ -465,6 +476,7 @@ export interface FileRouteTypes {
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
+    | '/emergency/$id'
     | '/exam-studio_/fps'
     | '/exam-studio_/mock'
     | '/exam-studio_/progress'
@@ -506,6 +518,7 @@ export interface RootRouteChildren {
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
   EcgSlugRoute: typeof EcgSlugRoute
+  EmergencyIdRoute: typeof EmergencyIdRoute
   ExamStudioFpsRoute: typeof ExamStudioFpsRoute
   ExamStudioMockRoute: typeof ExamStudioMockRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcgSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/emergency/$id': {
+      id: '/emergency/$id'
+      path: '/emergency/$id'
+      fullPath: '/emergency/$id'
+      preLoaderRoute: typeof EmergencyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam-studio_/fps': {
       id: '/exam-studio_/fps'
       path: '/exam-studio/fps'
@@ -818,6 +838,7 @@ const rootRouteChildren: RootRouteChildren = {
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,
   EcgSlugRoute: EcgSlugRoute,
+  EmergencyIdRoute: EmergencyIdRoute,
   ExamStudioFpsRoute: ExamStudioFpsRoute,
   ExamStudioMockRoute: ExamStudioMockRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
