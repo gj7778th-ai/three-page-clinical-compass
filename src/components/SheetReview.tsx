@@ -22,17 +22,17 @@ export function CitationList({ refs }: { refs?: string[] }) {
   if (!refs?.length) return null;
   const cites = refs.map((r) => parseCitation(String(r)));
   return (
-    <section className="no-print mx-auto mb-8 max-w-5xl rounded-lg border bg-card p-4" aria-labelledby="cites-h">
-      <h2 id="cites-h" className="font-display text-lg font-bold text-primary">Sources &amp; citations</h2>
+    <section className="no-print mx-auto mb-8 max-w-5xl rounded-lg border bg-card p-3" aria-labelledby="cites-h">
+      <h2 id="cites-h" className="font-display text-sm font-bold text-primary">Sources &amp; citations</h2>
       <p className="text-xs text-muted-foreground">Verify guidance at the source. Flags mark references with no year, an impossible year, or more than five years old.</p>
-      <ol className="mt-2 space-y-1.5 text-sm">
+      <ol className="mt-2 space-y-0.5 text-[11px] leading-snug text-muted-foreground">
         {cites.map((c, i) => (
           <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-1">
             <span className="font-mono text-muted-foreground">[{i + 1}]</span>
             <span className="min-w-0">
               {c.text}
               {c.url && <> · <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Check at {c.publisher}</a></>}
-              {c.flag && <span className={`ml-2 rounded px-1.5 py-0.5 text-xs font-semibold ${c.flag === "may-be-superseded" ? "bg-orange-100 text-orange-900" : "bg-red-100 text-red-900"}`}>{FLAG_LABEL[c.flag]}</span>}
+              {c.flag && <span className={`ml-2 rounded px-1 py-0 text-[10px] font-semibold ${c.flag === "may-be-superseded" ? "bg-orange-100 text-orange-900" : "bg-red-100 text-red-900"}`}>{FLAG_LABEL[c.flag]}</span>}
             </span>
           </li>
         ))}

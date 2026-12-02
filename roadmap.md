@@ -107,3 +107,4 @@
 - [x] Owner-only Edit/Review/Save/Delete bar at bottom of every sheet
 - [ ] Write new sheets for the empty emergency categories (abdominal, eye, diabetic)
 - [ ] StAMPS player: 3 detailed tasks with the same intro pages
+- [x] Small font for references at end of sheets
