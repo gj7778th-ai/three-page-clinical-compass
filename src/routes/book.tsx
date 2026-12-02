@@ -11,6 +11,7 @@ import { aidsForTopic } from "@/lib/gpAids";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
 
+const AUTISM_SHEETS = [1030, 1026, 1027, 1029, 1034, 1035, 1040, 1043, 1044];
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
 import { ECG_CHAPTER, ecgTopics, ecgSlug } from "@/lib/ecgTopics";
 export const Route = createFileRoute("/book")({
@@ -146,6 +147,16 @@ function Index() {
               <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>
             </button>
             {isOpen && LIFESTYLE_CHAPTERS.includes(c.name) && <Link to="/guide/$slug" params={{ slug: "lifestyle-diet-exercise" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🥗 Lifestyle, Diet &amp; Exercise chapter</Link>}
+            {isOpen && c.name === "Paediatrics & Adolescents" && (
+              <section className="mx-3 mt-3 rounded-md border bg-card p-3" aria-label="Autism Spectrum">
+                <h3 className="font-semibold">🧩 Autism Spectrum</h3>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Link to="/guide/$slug" params={{ slug: "autism-spectrum" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Autism Spectrum Disorder in General Practice</Link>
+                  <Link to="/guide/$slug" params={{ slug: "developmental-delay" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Developmental Delay – Assessment and Management</Link>
+                </div>
+                <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{AUTISM_SHEETS.map((n) => { const it = catalogueItems.find((x) => x.n === n); return it ? <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline">{it.t}</Link></li> : null; })}</ul>
+              </section>
+            )}
             {isOpen && guides.some((g) => g.name === CARE) && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Health assessments &amp; care plans – open all sheets</Link>}
             {isOpen && guides.length > 0 && (
               <div className="mx-3 mt-3 flex flex-wrap gap-2">

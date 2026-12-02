@@ -121,3 +121,4 @@
 - [x] GP Aids: STOP-BANG, Epworth, Mallampati, GCS/AVPU, IPSS, DASS-21, functional assessment (ADL/IADL/Barthel/TUG/clock)
 - [x] GP Aids: disability scores (WHODAS-12, Barthel, Lawton IADL, mRS, CFS, ECOG)
 - [x] GP Aids: MMSE and GPCOG tap-to-score, ABG interpreter, WHO growth charts — all flagged AI-drafted
+- [x] Autism Spectrum chapter + Autism and Developmental Delay clinical guides
