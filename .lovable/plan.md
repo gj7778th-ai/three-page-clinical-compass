@@ -20,7 +20,7 @@
 The "Before you start" card and the countdown use one fixed time per exam type, replacing the current estimates and any per-station times:
 - OSCE: 2 minutes reading + 8 minutes station = 10 minutes.
 - CCE: 15 minutes in total, with reading time counted inside the 15 minutes (shown as reading 4 min + consultation 11 min).
-- StAMPS: a longer time, 10 minutes reading + 20 minutes viva = 30 minutes, until you confirm the exact figures.
+- StAMPS: 10 minutes reading and preparation + 10 minutes viva = 20 minutes (3 questions, about 3 min 20 s each), from your StAMPS guides.
 The card shows reading, consultation (viva for StAMPS) and total time as now. Start, End & submit, auto-submit and View results are unchanged.
 
 ## Technical details
