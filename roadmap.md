@@ -132,3 +132,4 @@
 - [x] Station tasks as collapsed tabs: open to task, answer box (type/dictate), embedded prompt toggle
 - [x] Stations (CCE/OSCE/StAMPS): patient details and case shown on task pages; examiner findings and prompts hidden
 - [x] Station domain rubric auto-marked from candidate responses
+- [x] Exam material tab on every station task (auto-on when material exists, availability note)

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
-import { stationMaterial } from "@/lib/stationMaterial";
+import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
 import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
@@ -56,7 +56,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
   const promptShown = (key: string) => taskDraft[`${key}-promptShown`] === "1";
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
-  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k)).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
     setLeft(null);
@@ -119,6 +119,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   };
 
   const briefText = format === "cce" ? item.brief : item.scenario;
+  const materialFor = (st: { disclosure: string }, i: number) => { const m = stationMaterial(st.disclosure); return i === 0 ? [...caseMaterial(briefText, m), ...m] : m; };
   const prompts = format === "cce" ? item.patientPrompts : item.actorPrompts;
   const tasks = format === "cce" ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
   const cceModeLabel = isStamps ? "StAMPS viva" : format === "cce" ? (item.mode === "discussion" ? "Case-Based Discussion" : "Clinical Encounter") : null;
@@ -249,17 +250,21 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
               <summary className="cursor-pointer text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)} <span className="text-xs font-normal text-muted-foreground group-open:hidden">(click to open)</span></summary>
               <div className="space-y-3">
               {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
-              {stationMaterial(st.disclosure).length > 0 && (
-                <div className="space-y-2 rounded-md border border-border bg-secondary p-3" aria-label="Material available for this task">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">Material available for this task — click to view</p>
-                  <div className="flex flex-wrap gap-2">
-                    {stationMaterial(st.disclosure).map((m, mi) => { const k = `${st.key}-mat-${mi}`; const open = taskDraft[k] === "1" || taskDraft[k] === "seen"; return (
-                      <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{open && taskDraft[k] !== "1" ? " ✓" : ""}</Button>
-                    ); })}
+              {(() => { const mats = materialFor(st, idx); const mk = `${st.key}-matShown`; const on = taskDraft[mk] ? taskDraft[mk] === "1" : mats.length > 0; const promptsOn = taskDraft["__prompts"] !== "off"; return (
+                <div className="space-y-2 rounded-md border border-border bg-secondary p-3" aria-label="Exam material for this task">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">Exam material for this task</span>
+                    <Button type="button" size="sm" variant={on ? "secondary" : "outline"} role="switch" aria-checked={on} onClick={() => updateMany({ [mk]: on ? "0" : "1" })}>{on ? "Hide exam material" : "Show exam material"}</Button>
                   </div>
-                  {stationMaterial(st.disclosure).map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                  {(on || promptsOn) && <p className="text-xs text-muted-foreground">{[promptsOn && "Examiner prompt", on && mats.length > 0 && "exam material"].filter(Boolean).join(" and ").replace(/^e/, "E")} available for this task{promptsOn ? " (prompt appears only if a vital step is missed)" : ""}.</p>}
+                  {on && (mats.length ? <>
+                    <div className="flex flex-wrap gap-2">
+                      {mats.map((m, mi) => { const k = `${st.key}-mat-${mi}`; return <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{taskDraft[k] === "seen" ? " ✓" : ""}</Button>; })}
+                    </div>
+                    {mats.map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                  </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>)}
                 </div>
-              )}
+              ); })()}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -362,8 +367,8 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             </span>
           </div>
 
-          {steps.some((st) => stationMaterial(st.disclosure).length) && (
-            <p className="text-sm text-muted-foreground">Material viewed: {steps.flatMap((st) => stationMaterial(st.disclosure).map((m, mi) => `${m.label}${taskDraft[`${st.key}-mat-${mi}`] ? " ✓" : " (not opened)"}`)).join(" · ")}</p>
+          {steps.some((st, i) => materialFor(st, i).length) && (
+            <p className="text-sm text-muted-foreground">Material viewed: {steps.flatMap((st, i) => materialFor(st, i).map((m, mi) => `${m.label}${taskDraft[`${st.key}-mat-${mi}`] ? " ✓" : " (not opened)"}`)).join(" · ")}</p>
           )}
           <ul className="grid gap-1 rounded-md border border-border bg-background p-3 text-sm sm:grid-cols-2" aria-label="Domain scores">
             {checklistGroups.map((g) => { const rows = item.checklist.map((c, i) => ({ c, i })).filter(({ c }) => (c.group ?? "Competency checklist") === g); const got = rows.filter(({ i }) => checked.includes(i)).reduce((a, { c }) => a + c.marks, 0); const tot = rows.reduce((a, { c }) => a + c.marks, 0); return <li key={g} className="flex justify-between gap-2"><span>{g}</span><span className="font-mono">{got}/{tot}</span></li>; })}

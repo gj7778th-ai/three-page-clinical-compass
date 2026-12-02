@@ -27,3 +27,9 @@ export function stationMaterial(disclosure: string | undefined): Material[] {
   }
   return out;
 }
+
+/** Material in the station's case text (health summary, medicines, results, readings), offered on task 1. */
+export function caseMaterial(brief: string | undefined, stage: Material[] = []): Material[] {
+  const parts = (brief ?? "").split(/\n+|(?<=\.)\s+/).map((p) => p.trim()).filter(Boolean);
+  return stationMaterial(parts.join("\n")).filter((m) => !stage.some((x) => x.label === m.label && x.text === m.text));
+}

@@ -9,3 +9,10 @@ describe("station material", () => {
     expect(stationMaterial("Role-player: if asked about alcohol, admit 6 drinks a day")).toEqual([]);
   });
 });
+import { caseMaterial } from "@/lib/stationMaterial";
+describe("case material", () => {
+  it("offers medicines and results from the case text", () => {
+    const m = caseMaterial("Mr Lee, 64. Current medications: metformin 1 g bd. HbA1c 8.4% last month.");
+    expect(m.map((x) => x.label)).toEqual(expect.arrayContaining(["Medication list", "Results"]));
+  });
+});
