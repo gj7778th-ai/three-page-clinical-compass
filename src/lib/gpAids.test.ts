@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, subscaleScore, subBand } from "./gpAids";
+import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, subscaleScore, subBand, abgInterpret } from "./gpAids";
 const a = (s: string) => gpAid(s)!;
 describe("GP Aids scoring", () => {
   it("CHA2DS2-VA: age ≥75 alone scores 2 and recommends anticoagulation", () => {
@@ -22,4 +22,12 @@ describe("GP Aids scoring", () => {
   it("Mallampati class IV is high", () => { expect(bandFor(a("mallampati"), scoreItems(a("mallampati"), [3]))!.tone).toBe("high"); });
   it("IPSS: 8 moderate, 20 severe, max 35", () => { expect(bandFor(a("ipss"), 7)!.tone).toBe("ok"); expect(bandFor(a("ipss"), 8)!.tone).toBe("warn"); expect(bandFor(a("ipss"), 20)!.tone).toBe("high"); expect(scoreItems(a("ipss"), Array(7).fill(5))).toBe(35); });
   it("DASS-21 subscales are summed ×2", () => { const d = a("dass-21"); const picks = Array(21).fill(0); picks[2] = 3; picks[4] = 2; const dep = d.subscales![0]!; expect(subscaleScore(d, dep, picks)).toBe(10); expect(subBand(dep, 10)!.text).toMatch(/Mild/); expect(subscaleScore(d, d.subscales![1]!, picks)).toBe(0); });
+  it("WHODAS-12 max 48", () => { expect(scoreItems(a("whodas-12"), Array(12).fill(4))).toBe(48); });
+  it("Barthel bands 20/61/91/100", () => { const b = a("barthel"); expect(scoreItems(b, [2,1,1,2,2,2,2,3,3,2])).toBe(100); expect(bandFor(b, 19)!.text).toMatch(/^0–19/); expect(bandFor(b, 20)!.text).toMatch(/^20/); expect(bandFor(b, 61)!.text).toMatch(/^61/); expect(bandFor(b, 91)!.text).toMatch(/^91/); expect(bandFor(b, 100)!.text).toMatch(/^100/); });
+  it("CFS 5 is frail", () => { expect(bandFor(a("clinical-frailty"), scoreItems(a("clinical-frailty"), [4]))!.tone).toBe("high"); });
+  it("Rankin 3 needs help", () => { expect(bandFor(a("rankin"), 3)!.tone).toBe("warn"); });
+  it("MMSE max 30, 23 is mild", () => { expect(scoreItems(a("mmse"), [...Array(10).fill(1), 3, 5, 3, 2, 1, 3, 1, 1, 1])).toBe(30); expect(bandFor(a("mmse"), 23)!.text).toMatch(/^18–23/); });
+  it("GPCOG patient 5–8 needs informant, 9 intact", () => { expect(bandFor(a("gpcog"), 6)!.tone).toBe("warn"); expect(bandFor(a("gpcog"), 9)!.tone).toBe("ok"); expect(bandFor(a("gpcog-informant"), 3)!.tone).toBe("high"); });
+  it("ABG: DKA-like gas with Winter's compensation and high gap", () => { const r = abgInterpret(7.2, 25, 12, 140, 100); expect(r[0]).toBe("Acidaemia"); expect(r.join()).toMatch(/expected PaCO2 24–28/); expect(r.join()).toMatch(/Appropriate/); expect(r.join()).toMatch(/Anion gap 28 \(high/); });
+  it("ABG: acute respiratory acidosis", () => { expect(abgInterpret(7.25, 60, 26).join()).toMatch(/Respiratory acidosis; expected HCO3 acute 26/); });
 });

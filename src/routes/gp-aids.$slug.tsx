@@ -2,7 +2,7 @@ import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, subscaleScore, subBand, type Aid, type Band } from "@/lib/gpAids";
+import { gpAid, scoreItems, bandFor, bmi, cockcroftGault, pedsDose, subscaleScore, subBand, abgInterpret, type Aid, type Band } from "@/lib/gpAids";
 
 export const Route = createFileRoute("/gp-aids/$slug")({
   loader: ({ params }) => { const a = gpAid(params.slug); if (!a) throw notFound(); return { title: a.title }; },
@@ -41,17 +41,19 @@ function Num({ label, v, set }: { label: string; v: string; set: (s: string) => 
 }
 
 function Formula({ aid }: { aid: Aid }) {
-  const [a, setA] = useState(""), [b, setB] = useState(""), [c, setC] = useState(""), [male, setMale] = useState(true);
+  const [a, setA] = useState(""), [b, setB] = useState(""), [c, setC] = useState(""), [d, setD] = useState(""), [e, setE] = useState(""), [male, setMale] = useState(true);
   const n = (s: string) => Number(s), ok = (...s: string[]) => s.every((x) => x !== "" && n(x) > 0);
   return (
     <section className="sec blue mb-3"><h2 className="sec-h">Calculator</h2><div className="flex flex-wrap items-end gap-4 p-3">
       {aid.formula === "bmi" && <><Num label="Weight (kg)" v={a} set={setA} /><Num label="Height (cm)" v={b} set={setB} /></>}
       {aid.formula === "cg" && <><Num label="Age (years)" v={a} set={setA} /><Num label="Weight (kg)" v={b} set={setB} /><Num label="Creatinine (µmol/L)" v={c} set={setC} />
         <label className="text-sm font-medium"><input type="checkbox" checked={male} onChange={(e) => setMale(e.target.checked)} className="mr-1" />Male</label></>}
+      {aid.formula === "abg" && <><Num label="pH" v={a} set={setA} /><Num label="PaCO2 (mmHg)" v={b} set={setB} /><Num label="HCO3 (mmol/L)" v={c} set={setC} /><Num label="Na (optional)" v={d} set={setD} /><Num label="Cl (optional)" v={e} set={setE} /></>}
       {aid.formula === "peds" && <><Num label="Weight (kg)" v={a} set={setA} /><Num label="Dose (mg/kg)" v={b} set={setB} /><Num label="Adult maximum (mg)" v={c} set={setC} /></>}
     </div><div className="px-3 pb-3">
       {aid.formula === "bmi" && (ok(a, b) ? <Result aid={aid} score={bmi(n(a), n(b))} unit=" kg/m²" /> : <p className="text-sm text-muted-foreground">Enter weight and height.</p>)}
       {aid.formula === "cg" && (ok(a, b, c) ? <Result aid={aid} score={cockcroftGault(n(a), n(b), n(c), male)} unit=" mL/min" /> : <p className="text-sm text-muted-foreground">Enter age, weight and creatinine.</p>)}
+      {aid.formula === "abg" && (ok(a, b, c) ? <ul role="status" className="sec green list-disc space-y-1 p-3 pl-8 font-medium">{abgInterpret(n(a), n(b), n(c), ok(d, e) ? n(d) : undefined, ok(d, e) ? n(e) : undefined).map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="text-sm text-muted-foreground">Enter pH, PaCO2 and HCO3.</p>)}
       {aid.formula === "peds" && (ok(a, b, c) ? <p role="status" className="sec green p-3 text-xl font-bold">Dose: {Math.round(pedsDose(n(b), n(a), n(c)) * 10) / 10} mg{n(a) * n(b) > n(c) ? " (capped at adult maximum)" : ""}</p> : <p className="text-sm text-muted-foreground">Enter weight, mg/kg and adult maximum.</p>)}
     </div></section>
   );

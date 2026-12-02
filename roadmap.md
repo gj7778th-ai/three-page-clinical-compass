@@ -119,4 +119,5 @@
 - [x] Specimen procedures with pictures: nail wedge resection + phenolisation; paediatric circumcision
 - [ ] Next illustrated procedure (waiting for owner's choice)
 - [x] GP Aids: STOP-BANG, Epworth, Mallampati, GCS/AVPU, IPSS, DASS-21, functional assessment (ADL/IADL/Barthel/TUG/clock)
-- [ ] GP Aids: interactive ABG chart and WHO growth charts
+- [x] GP Aids: disability scores (WHODAS-12, Barthel, Lawton IADL, mRS, CFS, ECOG)
+- [x] GP Aids: MMSE and GPCOG tap-to-score, ABG interpreter, WHO growth charts — all flagged AI-drafted
