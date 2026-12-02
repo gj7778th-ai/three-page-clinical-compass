@@ -26,5 +26,10 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "telehealth-clinical-reference", title: "Telehealth Clinical Reference Handbook", group: "Teleconsultation", owner: true },
   { slug: "teleconsult-checklist-one-page", title: "Universal Teleconsultation Safety Checklist (one page)", group: "Teleconsultation", owner: true },
   { slug: "telehealth-workspace", title: "GP Telehealth Clinical Workspace (interactive)", group: "Teleconsultation", owner: true },
+  { slug: "emergency-primary-survey", title: "Recognising the Sick Patient – <C>ABCDEFG Primary Survey", group: "Emergencies in Primary Care" },
+  { slug: "emergency-life-support", title: "Adult, Paediatric & Newborn Life Support", group: "Emergencies in Primary Care" },
+  { slug: "emergency-airway", title: "Airway Procedures & Devices", group: "Emergencies in Primary Care" },
+  { slug: "emergency-drugs", title: "Emergency Medicines & Trolley", group: "Emergencies in Primary Care" },
+  { slug: "emergency-handover", title: "Handover (ISBAR), Transfer, Retrieval & Documentation", group: "Emergencies in Primary Care" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

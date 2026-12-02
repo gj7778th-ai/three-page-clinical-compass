@@ -14,6 +14,7 @@ import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CceStationsRouteImport } from './routes/cce-stations'
 import { Route as ContentsRouteImport } from './routes/contents'
+import { Route as EmergenciesRouteImport } from './routes/emergencies'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
 import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as ForewordRouteImport } from './routes/foreword'
@@ -70,6 +71,11 @@ const CceStationsRoute = CceStationsRouteImport.update({
 const ContentsRoute = ContentsRouteImport.update({
   id: '/contents',
   path: '/contents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergenciesRoute = EmergenciesRouteImport.update({
+  id: '/emergencies',
+  path: '/emergencies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamBankRoute = ExamBankRouteImport.update({
@@ -239,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
   '/contents': typeof ContentsRoute
+  '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
@@ -359,6 +368,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/cce-stations'
     | '/contents'
+    | '/emergencies'
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/cce-stations'
     | '/contents'
+    | '/emergencies'
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
@@ -437,6 +448,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/cce-stations'
     | '/contents'
+    | '/emergencies'
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
@@ -477,6 +489,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   CceStationsRoute: typeof CceStationsRoute
   ContentsRoute: typeof ContentsRoute
+  EmergenciesRoute: typeof EmergenciesRoute
   ExamBankRoute: typeof ExamBankRoute
   ExamStudioRoute: typeof ExamStudioRoute
   ForewordRoute: typeof ForewordRoute
@@ -546,6 +559,13 @@ declare module '@tanstack/react-router' {
       path: '/contents'
       fullPath: '/contents'
       preLoaderRoute: typeof ContentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergencies': {
+      id: '/emergencies'
+      path: '/emergencies'
+      fullPath: '/emergencies'
+      preLoaderRoute: typeof EmergenciesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam-bank': {
@@ -781,6 +801,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   CceStationsRoute: CceStationsRoute,
   ContentsRoute: ContentsRoute,
+  EmergenciesRoute: EmergenciesRoute,
   ExamBankRoute: ExamBankRoute,
   ExamStudioRoute: ExamStudioRoute,
   ForewordRoute: ForewordRoute,

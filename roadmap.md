@@ -100,3 +100,10 @@
 
 - [ ] Incorporate uploaded Emergencies chapter into Part 1.
 - Show Procedures as Part 4 (hidden from public via PROCEDURES_PUBLIC); Conditions becomes Part 3
+- [x] Retry P1388 five blank panels (mark AI-drafted, unreviewed)
+- [x] P1360 interaction warnings
+- [x] Medicines panels on P1369, P1370, P1542, P1556, P1574 only where clinically appropriate
+- [ ] Owner review queue: list AI-drafted sheets, approve/edit/track (builds on existing owner tools)
+- [x] Owner-only Edit/Review/Save/Delete bar at bottom of every sheet
+- [ ] Write new sheets for the empty emergency categories (abdominal, eye, diabetic)
+- [ ] StAMPS player: 3 detailed tasks with the same intro pages

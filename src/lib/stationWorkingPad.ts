@@ -7,7 +7,7 @@ const DEFAULTS = ["History & Patient Concerns (ICE)", "Examination & Investigati
 export function workingTasks(item: CceStation | OsceStation): WorkingTask[] {
   const stages = item.stages ?? [];
   if (stages.length >= 4) {
-    const count = Math.min(6, stages.length);
+    const count = Math.min(5, stages.length);
     return Array.from({ length: count }, (_, i) => {
       const group = stages.slice(Math.floor(i * stages.length / count), Math.floor((i + 1) * stages.length / count));
       return { key: `stage-${i}`, label: `${i + 1}. ${group.map((s) => s.title).join(" & ")}`, task: group.map((s) => s.question).join("\n") };
@@ -15,7 +15,7 @@ export function workingTasks(item: CceStation | OsceStation): WorkingTask[] {
   }
   const tasks = "candidateTasks" in item ? item.candidateTasks : [];
   if (tasks.length >= 2) {
-    const count = Math.min(6, tasks.length);
+    const count = Math.min(5, tasks.length);
     return Array.from({ length: count }, (_, i) => ({ key: `task-${i}`, label: `Task ${i + 1}`, task: tasks.slice(Math.floor(i * tasks.length / count), Math.floor((i + 1) * tasks.length / count)).join("\n") }));
   }
   return DEFAULTS.map((label, i) => ({ key: `domain-${i}`, label: `${i + 1}. ${label}`, task: "" }));

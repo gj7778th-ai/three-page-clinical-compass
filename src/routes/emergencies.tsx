@@ -1,0 +1,56 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { chatGuide } from "@/lib/chatGuides";
+import { builtNumbers } from "@/lib/presentations";
+import { EMERGENCY_MODULES, emergencyItems } from "@/lib/emergencies";
+
+export const Route = createFileRoute("/emergencies")({
+  head: () => ({
+    meta: [
+      { title: "Emergencies in Primary Care – GP Atlas" },
+      { name: "description", content: "Primary survey, life support, airway, emergency medicines, handover and urgent presentations for general practice." },
+      { property: "og:title", content: "Emergencies in Primary Care – GP Atlas" },
+      { property: "og:description", content: "Recognise and manage the sick adult and child in general practice." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Emergencies,
+});
+
+function Emergencies() {
+  const cats = emergencyItems();
+  return (
+    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+      <Link to="/book" className="text-sm text-muted-foreground hover:underline">← Contents</Link>
+      <h1 className="mt-2 font-display text-3xl font-bold">🚑 Emergencies in Primary Care</h1>
+      <p className="mt-2 text-muted-foreground">Start here when a patient is unwell: assess with the primary survey, resuscitate if needed, then open the matching presentation sheet. Unstable patients: ABCDE first; stable patients: history first.</p>
+      <h2 className="mt-6 text-xl font-bold">Core modules</h2>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {EMERGENCY_MODULES.map((slug, i) => (
+          <Link key={slug} to="/guide/$slug" params={{ slug }} className="tab-1 tab-head rounded-md p-3 font-semibold shadow hover:opacity-90">
+            {i + 1}. {chatGuide(slug)?.title ?? slug}
+          </Link>
+        ))}
+      </div>
+      <h2 className="mt-8 text-xl font-bold">Urgent presentations by category</h2>
+      <div className="mt-3 space-y-2">
+        {cats.map((c) => (
+          <details key={c.name} className="rounded-md border bg-card p-3">
+            <summary className="cursor-pointer font-semibold">{c.name} <span className="text-sm font-normal text-muted-foreground">({c.items.length})</span></summary>
+            {c.items.length ? (
+              <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+                {c.items.map((p) => (
+                  <li key={p.n}>
+                    {builtNumbers.has(p.n)
+                      ? <Link to="/p/$num" params={{ num: String(p.n) }} className="text-primary hover:underline">{p.t}</Link>
+                      : <span className="text-muted-foreground">{p.t} (not yet written)</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-2 text-sm text-muted-foreground">Sheets for this category are being written.</p>}
+          </details>
+        ))}
+      </div>
+    </main>
+  );
+}

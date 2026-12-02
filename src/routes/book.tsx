@@ -130,6 +130,7 @@ function Index() {
         </div>
       </section>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
+      <Link to="/emergencies" className="tab-1 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">🚑 Emergencies in Primary Care</Link>
       {presentationChapters.map((c, ci0) => {
         const ci = ci0 + LEAD.length;
         const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));

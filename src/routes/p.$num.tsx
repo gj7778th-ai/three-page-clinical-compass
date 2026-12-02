@@ -55,9 +55,6 @@ function Page() {
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}
       </nav>
-      <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
-      <ReviewBox num={base.number} />
-      <ReviewLog num={base.number} />
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
@@ -69,6 +66,9 @@ function Page() {
         })()}
       </div>
       <CitationList refs={p.references} />
+      <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
+      <ReviewBox num={base.number} />
+      <ReviewLog num={base.number} />
     </div>
   );
 }

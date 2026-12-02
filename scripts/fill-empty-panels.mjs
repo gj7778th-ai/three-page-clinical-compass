@@ -34,7 +34,7 @@ async function fillOne(sheet, keys) {
   const shapes = Object.fromEntries(keys.map((k) => [k, FILL_SHAPES[k]]));
   const r = await generateResponse({
     model: MODEL,
-    instructions: `You complete missing panels of an Australian GP presentation sheet. Return JSON with exactly the requested keys, each in the same shape as the example. Be detailed and accurate. Medicines: list ALL classes and agents, generic names only (no trade names except vaccines), adult/child/pregnancy doses. notToBeMissed: every critical cause. For administrative, ethical or mental health topics, use statutory, capacity, MSE and risk frameworks; procedures may list relevant processes. Output JSON only.`,
+    instructions: `You complete missing panels of an Australian GP presentation sheet. Return JSON with exactly the requested keys, each in the same shape as the example. Be detailed and accurate. Medicines: list ALL classes and agents, generic names only (no trade names except vaccines), adult/child/pregnancy doses. notToBeMissed: every critical cause. For administrative, ethical or mental health topics, use statutory, capacity, MSE and risk frameworks; procedures may list relevant processes. If a panel is genuinely not clinically applicable (e.g. no medicines are indicated), return an empty value for it rather than inventing content. Output JSON only.`,
     input: [{ role: 'user', content: `Return JSON. Presentation: "${sheet.presentation ?? sheet.title}".\nExisting sheet (for context):\n${JSON.stringify(sheet).slice(0, 14000)}\n\nWrite these keys, matching these example shapes:\n${JSON.stringify(shapes)}` }],
     text: { format: { type: 'json_object' } },
   });
@@ -42,9 +42,9 @@ async function fillOne(sheet, keys) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const a = process.argv, limit = a.includes('--limit') ? Number(a[a.indexOf('--limit') + 1]) : Infinity, dry = a.includes('--dry');
+  const a = process.argv, limit = a.includes('--limit') ? Number(a[a.indexOf('--limit') + 1]) : Infinity, dry = a.includes('--dry'), only = a.includes('--only') ? a[a.indexOf('--only') + 1].split(',') : null;
   const dir = resolve('src/data/pres');
-  const todo = readdirSync(dir).filter((f) => /^\d+\.json$/.test(f)).map((f) => ({ f, s: JSON.parse(readFileSync(resolve(dir, f), 'utf8')) })).filter((x) => emptyKeys(x.s).length).slice(0, limit);
+  const todo = readdirSync(dir).filter((f) => /^\d+\.json$/.test(f)).map((f) => ({ f, s: JSON.parse(readFileSync(resolve(dir, f), 'utf8')) })).filter((x) => emptyKeys(x.s).length).filter((x) => !only || only.includes(String(Number(x.f.slice(0, -5))))).slice(0, limit);
   console.log(`sheets with empty panels: ${todo.length}`);
   if (dry) { for (const x of todo) console.log(x.f, emptyKeys(x.s).join(',')); process.exit(0); }
   let ok = 0; const fail = [];
