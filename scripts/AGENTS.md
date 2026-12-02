@@ -1,4 +1,5 @@
 - fill-empty-panels.mjs writes only empty sheet keys, records them in aiDrafted[] and marks "AI-drafted, unreviewed" — why: existing wording is never overwritten.
-- --refit: MCQ/EMQ stories 35–60 words, KFP 45–130; vitals/results/medicines in facts[]; applied last — why: owner 2 Dec 2026.
+- --refit: MCQ/EMQ stories 35–60 words, KFP 70–130 (200 with appended material); vitals/results/medicines in facts[]; applied last — why: owner 2 Dec 2026.
 - MCQ writer topics: 40% catalogue presentations / 60% conditions.json, unused first, internal tag from=P#/C#; topic field = section, never the title — why: owner 2 Dec 2026; titles would reveal answers.
 - Exam bank targets: EMQ 5000 cases, KFP 1500 (TARGET in scripts/generate-exam-items.mjs) — why: owner 3 Dec 2026.
+- 40% of new MCQs are step-on items (STEP_ON: medicine→test, result→management, initial→further management; internal tag step_on) — why: owner 3 Dec 2026, RACGP/ACRRM sample style.

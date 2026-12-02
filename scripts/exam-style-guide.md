@@ -38,3 +38,9 @@ Sources (own words): NBME Item-Writing Guide 2024; Farmer & Page, Med Educ 2005 
 
 ## EMQ question types (owner 1 Dec 2026)
 Each EMQ set asks one thing, stated in its lead-in: mostly (about 85%) most likely diagnosis, next investigation or next management step; about 15% may use other domains (medicine choice, drug responsible, organism/cause, referral, legal/ethical action, prevention/screening). All options in a set are the same kind (all diagnoses, all tests or all management steps), 1–6 words each.
+
+## Step-on MCQs (40% of new MCQs, owner 3 Dec 2026)
+The story states a reasonable first step already taken (medicine started, test/imaging resulted, initial management given and response) and asks for the next step. The prior step must not reveal the diagnosis; options are 5 plausible next steps of one kind.
+
+## Story length
+MCQ/EMQ: 3–5 lines (35–60 words), longer only with dot-point facts or attached material. KFP: at least 5–6 lines (70+ words), longer when extra information is appended.

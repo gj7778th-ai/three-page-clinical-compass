@@ -196,7 +196,7 @@ def main(dirs):
         for r in json.load(open(f)).get("case_trim", []):
             for it in pools.get(r["fmt"], {}).values():
                 if ((r.get("id") is not None and str(it.get("id")) == str(r["id"])) or (r.get("id") is None and it.get("title") == r.get("title"))) and isinstance(it.get(r["field"]), str): it[r["field"]] = r["text"]
-    # Story refits (--refit): MCQ/EMQ 35-60 words, KFP 45-130, vitals/results/medicines as facts[] dot points. Applied last; answers untouched.
+    # Story refits (--refit): MCQ/EMQ 35-60 words, KFP 70-130 (200 with appended material), vitals/results/medicines as facts[] dot points. Applied last; answers untouched.
     rf = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/refit-*.json")):
         for r in json.load(open(f)).get("refit", []): rf[(r["fmt"], str(r["key"]), r["i"])] = r
@@ -204,7 +204,7 @@ def main(dirs):
         for i, v in enumerate(it.get("vignettes", [])):
             r = rf.get(("emq", str(it.get("tk")), i))
             if r and 35 <= len(r["stem"].split()) <= 60: v["stem"] = r["stem"]; v["facts"] = r["facts"]
-    for fmt, lo, hi in (("mcq", 35, 60), ("kfp", 45, 130)):
+    for fmt, lo, hi in (("mcq", 35, 60), ("kfp", 70, 200)):
         for it in pools[fmt].values():
             r = rf.get((fmt, str(it.get("id") or it.get("title")), 0))
             if r and lo <= len(r["stem"].split()) <= hi: it["scenario"] = r["stem"]; it["facts"] = r["facts"]

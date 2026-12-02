@@ -133,3 +133,4 @@
 - [x] Stations (CCE/OSCE/StAMPS): patient details and case shown on task pages; examiner findings and prompts hidden
 - [x] Station domain rubric auto-marked from candidate responses
 - [x] Exam material tab on every station task (auto-on when material exists, availability note)
+- [ ] MCQ 40% step-on style; MCQ/EMQ 35–60 words, KFP ≥70 words
