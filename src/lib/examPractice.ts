@@ -4,7 +4,7 @@ import { text, type Format, type Item } from "./examStudio";
 export const topicOf = (it: Item) => text(it["topic"] ?? it["domain"] ?? it["theme"] ?? it.title ?? "General").slice(0, 80) || "General";
 export const domainOf = (it: Item) => text(it["domain"] ?? it["examiner_domains"] ?? "").split(/[;,]/)[0]?.trim().slice(0, 60) || "Not tagged";
 
-export type Paper = { id: string; label: string; format: Format; count: number; minutes: number; note: string };
+export type Paper = { id: string; label: string; format: Format; count: number; minutes: number; note: string; area?: string | undefined };
 export const PAPERS: Paper[] = [
   { id: "akt", label: "AKT – full paper", format: "mcq", count: 150, minutes: 210, note: "150 MCQs, 3.5 hours" },
   { id: "akt-short", label: "AKT – practice", format: "mcq", count: 30, minutes: 42, note: "30 MCQs, 42 minutes" },
@@ -17,6 +17,20 @@ export const PAPERS: Paper[] = [
   { id: "stamps", label: "StAMPS – scenario set", format: "stamps", count: 8, minutes: 96, note: "8 rural scenarios, 12 minutes each" },
   { id: "osce", label: "OSCE – circuit", format: "osce", count: 10, minutes: 100, note: "10 stations, 10 minutes each" },
 ];
+
+export const CUSTOM_COUNTS = [10, 20, 30, 50, 75, 100, 150];
+/** Custom MCQ paper: 1.4 minutes per question, as in the real AKT. */
+export function customPaper(count: number, area?: string): Paper {
+  const minutes = Math.round(count * 1.4);
+  return { id: `custom-${count}-${area ?? "all"}`, label: `Custom MCQ paper${area ? ` – ${area}` : ""}`, format: "mcq", count, minutes, note: `${count} MCQs, ${minutes} minutes`, area };
+}
+/** Items in one subject area (all items when no area). */
+export const inArea = (items: Item[], area?: string) => (area ? items.filter((i) => topicOf(i) === area) : items);
+/** Subject areas with at least `min` items, largest first. */
+export function areasOf(items: Item[], min = 10): string[] {
+  const n = new Map<string, number>(); for (const i of items) n.set(topicOf(i), (n.get(topicOf(i)) ?? 0) + 1);
+  return [...n].filter(([, c]) => c >= min).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+}
 
 /** Small seeded PRNG (mulberry32) so a paper can be redrawn identically from its seed. */
 export function rng(seed: number) {

@@ -2,7 +2,7 @@ import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Item } from "@/lib/examStudio";
-import { PAPERS, drawPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, topicOf, domainOf, type Paper } from "@/lib/examPractice";
+import { PAPERS, CUSTOM_COUNTS, customPaper, inArea, areasOf, drawPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, topicOf, domainOf, type Paper } from "@/lib/examPractice";
 
 export const Route = createFileRoute("/exam-studio_/mock")({
   head: () => ({ meta: [{ title: "Mock Exams – Exam Studio | GP Atlas" }, { name: "description", content: "Timed AKT, EMQ, KFP, CCE, StAMPS and OSCE mock papers with score reports by topic, difficulty and domain." }] }),
@@ -22,13 +22,15 @@ function Mock() {
   const [started, setStarted] = useState(0);
   const [now, setNow] = useState(0);
   const [submitted, setSubmitted] = useState<number | null>(null);
+  const [short, setShort] = useState<number | null>(null);
 
   const start = async (p: Paper) => {
-    setPaper(p); setItems(null); setError(null); setAnswers({}); setAt(0); setSubmitted(null);
+    setPaper(p); setShort(null); setItems(null); setError(null); setAnswers({}); setAt(0); setSubmitted(null);
     try {
       const idx = await loadStudioIndex();
-      const all = await loadFormat(p.format, idx.formats[p.format].chunks);
-      setItems(drawPaper(all, p.count, Date.now() & 0xffffffff)); setStarted(Date.now()); setNow(Date.now());
+      const all = inArea(await loadFormat(p.format, idx.formats[p.format].chunks), p.area);
+      setItems(drawPaper(all, Math.min(p.count, all.length), Date.now() & 0xffffffff));
+      if (all.length < p.count) setShort(all.length); setStarted(Date.now()); setNow(Date.now());
     } catch { setError("Could not load questions for this paper. Check your connection and try again."); }
   };
   useEffect(() => { if (!items || submitted) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [items, submitted]);
@@ -59,6 +61,7 @@ function Mock() {
       <p className="mt-2 text-sm text-muted-foreground">Each paper is drawn fresh from the bank with 40% Moderate, 40% Difficult and 20% Very difficult items and a spread of topics. Answers stay hidden until you submit.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">{PAPERS.map((p) => (
         <li key={p.id}><button onClick={() => start(p)} className="w-full rounded-lg border bg-card p-4 text-left hover:border-primary hover:bg-secondary"><span className="block font-display font-bold">{p.label}</span><span className="text-sm text-muted-foreground">{p.note}</span></button></li>))}</ul>
+      <CustomCard onStart={start} />
       <Link to="/exam-studio/progress" className="mt-6 inline-block underline">My progress and past mock scores →</Link>
     </main>
   );
@@ -73,6 +76,7 @@ function Mock() {
   const opts = asList(it["options"]);
   const answered = items.filter((x) => answers[x.sid]).length;
   return (
+    <>{short != null && <p role="status" className="mx-auto max-w-5xl px-4 pt-3 text-sm text-muted-foreground">This area has {short} questions, so the paper uses all of them.</p>}
     <main className="mx-auto max-w-4xl px-4 py-6">
       <div className="sticky top-0 z-10 mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border bg-card p-3">
         <span className="min-w-0 truncate font-semibold">{paper.label} · Question {at + 1} of {items.length} · {answered} answered</span>
@@ -109,7 +113,26 @@ function Mock() {
         <button disabled={at === items.length - 1} onClick={() => setAt(at + 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">Next →</button>
         <button onClick={submit} className="ml-auto rounded-md bg-primary px-4 py-2 text-primary-foreground">Submit paper</button>
       </div>
-    </main>
+    </main></>
+  );
+}
+
+function CustomCard({ onStart }: { onStart: (p: Paper) => void }) {
+  const [count, setCount] = useState(30);
+  const [area, setArea] = useState("");
+  const [areas, setAreas] = useState<string[]>([]);
+  useEffect(() => { loadStudioIndex().then((idx) => loadFormat("mcq", idx.formats.mcq.chunks)).then((all) => setAreas(areasOf(all))).catch(() => setAreas([])); }, []);
+  const p = customPaper(count, area || undefined);
+  return (
+    <section className="sec green mt-4 p-4" aria-labelledby="custom-h">
+      <h2 id="custom-h" className="font-display font-bold">Custom MCQ paper</h2>
+      <div className="mt-2 flex flex-wrap items-end gap-3 text-sm">
+        <label className="grid gap-1">Questions<select value={count} onChange={(e) => setCount(Number(e.target.value))} className="rounded border bg-card px-2 py-1">{CUSTOM_COUNTS.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
+        <label className="grid min-w-0 gap-1">Subject area<select value={area} onChange={(e) => setArea(e.target.value)} className="max-w-xs rounded border bg-card px-2 py-1"><option value="">All areas</option>{areas.map((a) => <option key={a} value={a}>{a}</option>)}</select></label>
+        <span className="text-muted-foreground">Time: {p.minutes} minutes</span>
+        <button onClick={() => onStart(p)} className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Start custom paper</button>
+      </div>
+    </section>
   );
 }
 
