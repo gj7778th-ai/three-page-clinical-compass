@@ -148,4 +148,5 @@
 - [ ] Physical Signs Atlas: search + filter by body system, condition, imaging modality
 - [ ] Procedure sheets from the South African manual: rewrite as dot points under headings/steps, picture space, remove author/book names and references
 - [ ] Add aesthetic procedures category and sheets; fill remaining missing/outline procedure sheets
-- [ ] Add more KFPs
+- [x] Import the completed 96-KFP batch; verify answer keys and 1,443 distinct KFPs in the combined original/new bank.
+- [ ] Continue KFP expansion from 1,443 to the 1,500 target (57 remaining; no writer currently running).

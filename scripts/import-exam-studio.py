@@ -225,9 +225,14 @@ def main(dirs):
         items = [pools[fmt][k] for k in sorted(pools[fmt])]
         random.Random(fmt).shuffle(items)
         n = len(items); quota = [round(n * .4), round(n * .4)]; quota.append(n - sum(quota)); used = [0, 0, 0]
-        # honour source hints first, then fill remaining quotas in order
-        for it in items:
+        # Reserve hard-item levels before ordinary hints, without reordering IDs.
+        for it in sorted(items, key=lambda row: not bool(row.get("hard"))):
+            # Imported level fields are not new quota allocations. Clear them
+            # so every ordinary item is counted once on each rebuild.
+            previous_level = it.pop("level", None)
             h = hint(it)
+            if it.get("hard") and h is None and previous_level in LEVELS:
+                h = LEVELS.index(previous_level)
             if h is not None and it.get("hard"): it["level"] = LEVELS[h]; used[h] += 1; continue  # owner-requested hard batch keeps its level
             if h is not None and used[h] < quota[h]: it["level"] = LEVELS[h]; used[h] += 1
         for it in items:
