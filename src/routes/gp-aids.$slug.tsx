@@ -65,7 +65,8 @@ function AidPage() {
   const { data: ov } = useOverride("gp-aid", slug);
   const base = gpAid(slug)!;
   const aid = applyJsonOverride(base, ov);
-  if (ov?.deleted && !owner) return <Withdrawn />;
+  // A withdrawn aid is stripped to a stub in the published build (scripts/withdrawn-assets.mjs).
+  if ((ov?.deleted && !owner) || (base as { withdrawn?: boolean }).withdrawn) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
       <Link to="/gp-aids" className="text-sm underline">← All GP Aids</Link>

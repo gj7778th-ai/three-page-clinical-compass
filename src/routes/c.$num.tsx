@@ -4,11 +4,10 @@ import { useState } from "react";
 import { loadCondition, builtConditions, type ConditionSheet } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
 import { findAllDrugs } from "@/lib/standardTx";
-import { conditions } from "@/lib/chapters";
+import { useConditionCatalog } from "@/lib/conditionCatalog";
 import { useShowConditions } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 
-const condOrder = [...conditions].map((c) => c.n).sort((a, b) => a - b);
 
 /** Teaching pictures for any classic physical sign named in these findings. */
 function SignPics({ texts }: { texts: string[] }) {
@@ -78,6 +77,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
   const owner = useIsOwner();
   const { data: ov } = useOverride("condition", String(base.n));
   const c = applyJsonOverride(base, ov);
+  const conditions = useConditionCatalog();
   const s = c.short, l = c.long, mc = c.mc;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Short Notes");
   const definition = mc?.definition || l.definition || s.summary;
@@ -90,7 +90,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
       <OwnerToolbar kind="condition" id={String(base.n)} source={base} />
       <nav className="no-print mb-4 flex gap-4">
         <Link to="/book" className="underline">← Back to book</Link>
-        {(() => { const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">
+        {(() => { const condOrder = conditions.map((x) => x.n).sort((a, b) => a - b); const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">
           {prev != null && <Link to="/c/$num" params={{ num: String(prev) }} className="rounded border px-3 py-1 font-semibold">‹ Previous</Link>}
           {next != null && <Link to="/c/$num" params={{ num: String(next) }} className="rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next ›</Link>}
         </span>); })()}

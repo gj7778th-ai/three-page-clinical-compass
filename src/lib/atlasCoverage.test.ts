@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { atlasCoverage, buildCoverage, filterCoverage, type CoverageRow } from "@/lib/atlasCoverage";
+import { atlasCoverage, buildCoverage, conditionCoverage, filterCoverage, type CoverageRow } from "@/lib/atlasCoverage";
+import conditionsList from "@/data/conditions.json";
 
 const records: Omit<CoverageRow, "available">[] = [
   { id: 1339, label: "P1339", title: "Living and deceased donation", chapter: "Organ donation", kind: "presentations" },
@@ -22,7 +23,7 @@ describe("deterministic atlas coverage", () => {
     expect(filterCoverage(rows, "donation", "Digestive System", "all")).toEqual([]);
   });
   it("has unique canonical records within each catalogue", () => {
-    const keys = atlasCoverage.map((row) => `${row.kind}:${row.id}`);
+    const keys = [...atlasCoverage, ...conditionCoverage(conditionsList)].map((row) => `${row.kind}:${row.id}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
 });

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Search, RotateCcw, BookOpen } from "lucide-react";
-import { atlasCoverage, filterCoverage } from "@/lib/atlasCoverage";
+import { atlasCoverage, conditionCoverage, filterCoverage } from "@/lib/atlasCoverage";
+import { useConditionCatalog } from "@/lib/conditionCatalog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -27,7 +28,8 @@ function Dashboard() {
   const [chapter, setChapter] = useState("all");
   const [status, setStatus] = useState("missing");
   const [page, setPage] = useState(0);
-  const rows = useMemo(() => atlasCoverage.filter((row) => row.kind === kind), [kind]);
+  const conditions = useConditionCatalog(kind === "conditions");
+  const rows = useMemo(() => kind === "conditions" ? conditionCoverage(conditions) : atlasCoverage, [kind, conditions]);
   const chapterNames = useMemo(() => [...new Set(rows.map((row) => row.chapter))].sort(), [rows]);
   const filtered = useMemo(() => filterCoverage(rows, query, chapter, status), [rows, query, chapter, status]);
   const available = rows.filter((row) => row.available).length;

@@ -1,6 +1,5 @@
 import catalogue from "@/data/catalogue.json";
 import presentationNumbers from "@/data/presentation-numbers.json";
-import conditionsData from "@/data/conditions.json";
 import { appendStandaloneChapters } from "@/lib/guideChapters";
 
 /** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
@@ -96,19 +95,7 @@ export const presentationChapters = (() => {
   return chapters.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, seq: numbers[String(i.n)] ?? ++seq })).sort((a, b) => a.seq - b.seq) }));
 })();
 
-/** Part 3: conditions system-wise (MEDCOMPENDS layout), numbered C1… continuously. */
-export type Condition = { n: number; t: string; sys: string; sub: string; src?: string };
-export const conditions = conditionsData as Condition[];
-export const conditionSystems = (() => {
-  const map = new Map<string, Map<string, Condition[]>>();
-  for (const c of conditions) {
-    if (!map.has(c.sys)) map.set(c.sys, new Map());
-    const subs = map.get(c.sys)!;
-    if (!subs.has(c.sub)) subs.set(c.sub, []);
-    subs.get(c.sub)!.push(c);
-  }
-  return [...map].map(([name, subs]) => ({ name, subs: [...subs].map(([name, items]) => ({ name, items })) }));
-})();
+export type { Condition } from "./conditionCatalog";
 
 /** Part 1: clinical skills (history, exam, pathology, imaging, ECG, GP aids), numbered S1…. */
 export const SKILLS: { name: string; topics: string[]; ref?: { slug: string; label: string } }[] = [

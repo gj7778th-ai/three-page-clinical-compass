@@ -3,14 +3,15 @@ import { topicIds } from "@/lib/topics";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAllOverrides } from "@/lib/owner";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
+import { useConditionCatalog, groupConditions } from "@/lib/conditionCatalog";
 import { aidsForTopic } from "@/lib/gpAids";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
-import { presentationChapters, conditionSystems, conditions, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME, chapterLabel } from "@/lib/chapters";
+import { presentationChapters, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME, chapterLabel } from "@/lib/chapters";
 
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
 import { ECG_CHAPTER, ecgTopics, ecgSlug } from "@/lib/ecgTopics";
@@ -74,6 +75,8 @@ function Index() {
   const [open, setOpen] = useState<string | null>(null);
   const showCond = useShowConditions();
   const showProc = useShowProcedures();
+  const conditions = useConditionCatalog(showCond);
+  const conditionSystems = useMemo(() => groupConditions(conditions), [conditions]);
 
   const toggle = (k: string) => {
     // Keep the clicked chapter header where it is, so the chapter opens downwards like a dropdown.

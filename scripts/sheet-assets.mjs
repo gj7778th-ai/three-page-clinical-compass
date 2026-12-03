@@ -38,14 +38,28 @@ export function syncSheetAssets(root = process.cwd()) {
   return { count, bytes };
 }
 
+/** Reference pages are served as static files (not bundled) so a withdrawn page can be left out of the build. */
+export function syncRefAssets(root = process.cwd()) {
+  const files = JSON.parse(readFileSync(resolve(root, 'src/data/refs/ref-files.json'), 'utf8'));
+  const output = resolve(root, 'public/refs');
+  mkdirSync(output, { recursive: true });
+  for (const file of new Set(Object.values(files))) {
+    const text = readFileSync(resolve(root, 'src/data/refs', file), 'utf8');
+    let current;
+    try { current = readFileSync(resolve(output, file), 'utf8'); } catch { /* New asset. */ }
+    if (current !== text) writeFileSync(resolve(output, file), text);
+  }
+}
+
 export function sheetAssetsPlugin() {
   let root;
   return {
     name: 'gp-atlas-static-sheets',
-    configResolved(config) { root = config.root; syncSheetAssets(root); },
+    configResolved(config) { root = config.root; syncSheetAssets(root); syncRefAssets(root); },
     configureServer(server) {
       server.watcher.on('all', (_event, file) => {
         if (/[\\/]src[\\/]data[\\/](cardio|pres|cond)[\\/]\d+\.json$/.test(file)) syncSheetAssets(root);
+        if (/[\\/]src[\\/]data[\\/]refs[\\/][\w-]+\.html$/.test(file)) syncRefAssets(root);
       });
     },
   };
