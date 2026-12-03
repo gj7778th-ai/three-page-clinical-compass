@@ -2,7 +2,7 @@
 export type AtlasEntry = { slug: string; code: string; num: number; title: string; section: string; summary: string; stub: boolean };
 export type AtlasSheet = {
   slug: string; code: string; title: string; section: string; source?: string | null; difficulty?: string | null;
-  sections: { heading: string; md: string }[]; checklist: string[]; plates: { url: string; unverified?: boolean }[];
+  sections: { heading: string; md: string }[]; checklist: string[]; plates: { url: string; unverified?: boolean; caption?: string }[];
 };
 export const ATLAS_SECTIONS: { id: string; label: string; blurb: string }[] = [
   { id: "fundamentals", label: "Skin surgery fundamentals", blurb: "Instruments, tension lines, anaesthesia, biopsy, margins, wound care" },

@@ -48,7 +48,7 @@ function SheetInner() {
       {p.plates.map((pl, i) => (
         <figure key={i} className="mt-4">
           <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
-          {pl.unverified && <figcaption className="mt-1 text-xs text-muted-foreground">Illustration unverified — check before clinical use.</figcaption>}
+          {(pl.caption || pl.unverified) && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}{pl.unverified ? "Illustration unverified — check before clinical use." : null}</figcaption>}
         </figure>
       ))}
       {p.checklist.length > 0 && (

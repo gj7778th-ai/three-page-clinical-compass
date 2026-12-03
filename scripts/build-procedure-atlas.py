@@ -80,9 +80,10 @@ for b in ["b6", "b8", "b9", "b10", "b11"]:
     for p in glob.glob(f"{d}/sheets/*.json"): bodies[os.path.basename(p)[:-5]] = json.load(open(p))  # later batch replaces
     for p in glob.glob(f"{d}/diagrams/*.svg"): shutil.copy(p, f"{O}/diagrams/")
 PLATE = {"08": "cricothyroidotomy_plate.png"}
+CAPS = json.load(open(f"{S}/captions.json")) if os.path.exists(f"{S}/captions.json") else {}
 POSTERS = {}  # owner poster illustrations (unverified), pointer files in src/assets/procedure-atlas
 for f, slug in sorted(json.load(open(f"{S}/posters.json")).items()):
-    POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True})
+    POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True, **({"caption": CAPS[f]} if f in CAPS else {})})
 index = []
 for c in cat:
     body = bodies.get(c["slug"])
