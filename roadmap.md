@@ -156,3 +156,4 @@
 - [~] (writer running) Write remaining 57 KFPs and rebuild bank to 1,500
 - [x] Implant sheet: removal tips + more accurate pictures
 - [ ] Implant sheet pictures: waiting for owner's accurate pictures (AI ones removed)
+- [ ] Write missing mental-health presentations (AI-drafted, unreviewed)
