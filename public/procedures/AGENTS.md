@@ -5,3 +5,4 @@
 - Procedures 032–061 come only from scripts/extract-vol2-procedures.py (owner Volume 2 chat PDF → batch b10); posters picked from that PDF, flagged unverified — why: deterministic, owner's own drafts.
 - build-procedure-atlas.py tidy(): drops reference sections and book/author names, turns long prose into dot points; sheets without pictures show a "Picture to come" space — why: owner 3 Dec 2026.
 - Long procedure sections get automatic sub-headings in build-procedure-atlas.py structure(): steps grouped in sixes, other dot points by topic, book source prefixes and page headers removed — why: owner 3 Dec 2026, readable sheets without editing source text.
+- Procedure sheets show a Contents box (h2 sections + ### sub-headings, ids s<i> / s<i>-<slug>) built in procedures.$slug.tsx from sheet data — why: jump links without changing sheet JSON.

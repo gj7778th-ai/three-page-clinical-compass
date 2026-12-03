@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
@@ -33,14 +33,15 @@ function SheetInner() {
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
+      <Contents sections={p.sections} />
       {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
-        <section key={i} className={`tab-${(i % 6) + 1} mt-4 rounded-md p-4 text-sm`}>
-          <h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2>
+        <section key={i} id={`s${i}`} className={`tab-${(i % 6) + 1} scroll-mt-20 mt-4 rounded-md p-4 text-sm`}>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2"><h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2><a href="#contents" className="text-xs text-muted-foreground hover:underline">↑ Contents</a></div>
           <div className="atlas-md space-y-2 [&_h3]:mt-4 [&_h3]:border-b [&_h3]:pb-1 [&_h3]:text-base [&_h3]:font-bold [&_h4]:mt-3 [&_h4]:font-semibold [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{s.md}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h3: ({ children }) => { const id = `s${i}-${subId(String(children))}`; return <h3 id={id} className="scroll-mt-20">{children}</h3>; } }}>{s.md}</ReactMarkdown>
           </div>
         </section>
       ))}
@@ -57,5 +58,33 @@ function SheetInner() {
         </section>
       )}
     </main>
+  );
+}
+
+function subId(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function Contents({ sections }: { sections: { heading: string; md: string }[] }) {
+  const items = sections.map((s, i) => ({ i, heading: s.heading, subs: [...new Set([...s.md.matchAll(/^### (.+)$/gm)].map((m) => m[1].trim()))] }));
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => { if (ref.current && window.innerWidth >= 640) ref.current.open = true; }, []);
+  if (items.length <= 2 && items.every((x) => x.subs.length === 0)) return null;
+  return (
+    <details ref={ref} id="contents" className="mt-4 scroll-mt-20 rounded-md border bg-card p-3 text-sm [&:not([open])]:pb-3">
+      <summary className="cursor-pointer font-bold">Contents</summary>
+      <ol className="mt-2 list-decimal space-y-1 pl-5">
+        {items.map((x) => (
+          <li key={x.i}>
+            <a href={`#s${x.i}`} className="hover:underline">{x.heading}</a>
+            {x.subs.length > 0 && (
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                {x.subs.map((h) => <li key={h}><a href={`#s${x.i}-${subId(h)}`} className="hover:underline">{h}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }
