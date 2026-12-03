@@ -1,3 +1,4 @@
+import { ZoomImage } from "./ZoomImage";
 import { Link } from "@tanstack/react-router";
 import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
@@ -100,8 +101,9 @@ export function SheetOne({ p }: { p: Presentation }) {
             {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
       </div>
+          {!nc && <HistoryFull p={p} nc={nc} />}
           {!nc && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
-            <table className="grid-t"><tbody>
+            <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
@@ -115,7 +117,7 @@ export function SheetOne({ p }: { p: Presentation }) {
             </tbody></table>
             <p className="text-[0.8em] text-muted-foreground">Legal and eligibility rules vary by jurisdiction and date – verify before certifying, disclosing or reporting. Escalate clinical emergencies before paperwork.</p>
           </Sec>; })()}
-          <HistoryFull p={p} nc={nc} />
+          {nc && <HistoryFull p={p} nc={nc} />}
     </FitSheet>
     </>
   );
@@ -141,14 +143,10 @@ export function SheetExam({ p }: { p: Presentation }) {
           </Sec> : null}
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
-              <div className="grid gap-[1.5mm]">
-                {signPics.map((s) => (
-                  <figure key={s.src} className="w-full">
-                    <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto w-full rounded-[1.5mm] border object-contain" />
-                    <figcaption className="text-[7pt] leading-[1.2]">{s.caption}</figcaption>
-                  </figure>
-                ))}
+              <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">
+                {signPics.map((s) => <ZoomImage key={s.src} src={s.src} alt={s.sign} caption={s.caption} />)}
               </div>
+              <p className="text-[6.5pt] text-muted-foreground print:hidden">Double-click a picture to enlarge.</p>
             </Sec>
           )}
           <Sec n="5" title="Investigations (GP / Same Day)" color="green">
