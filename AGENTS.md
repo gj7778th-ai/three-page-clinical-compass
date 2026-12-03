@@ -62,4 +62,3 @@
 
 - CBD cases: see src/components/studio/AGENTS.md.
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
-- Withdrawn pages: scripts/withdrawn-assets.mjs drops their static files from the client build (presentation/pathway/exam/guide/ecg); takes effect on republish; bundled GP aids/reference pages are not covered — why: static hosting has no per-request check.

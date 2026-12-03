@@ -7,3 +7,4 @@
 - Medical Statistics chapter: build-medical-statistics.py → public/chat-guides (own words, inline SVG) — why: deterministic.
 - Picture browser: scripts/build-picture-browser.py (drafts/picture-browser registers → public/picture-browser.html, iframed into clinical-picture-atlas guide) — why: scripts in guide HTML don't run; live search stays client-side, zero runtime AI.
 - Dermoscopy chapter: build-dermoscopy-guide.py → public/chat-guides/dermoscopy.html (own words after dermoscopedia, schematic SVG + real-picture links) — why: deterministic.
+- Withdrawn pages: scripts/withdrawn-assets.mjs drops their static files from the client build on publish; bundled GP aids/reference pages not covered — why: static hosting has no per-request check.
