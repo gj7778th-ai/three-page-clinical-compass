@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { clinicalQuickLook, stepwiseQuickLook } from "./quickLook";
+import { clinicalQuickLook, isMentalHealth, mentalHealthQuickLook, stepwiseQuickLook } from "./quickLook";
 
 describe("quick look", () => {
   it("clinical card lists common and rarer causes, questions and tests", () => {
@@ -13,5 +13,10 @@ describe("quick look", () => {
   });
   it("non-clinical card gives numbered steps", () => {
     expect(stepwiseQuickLook("certificate").steps.length).toBeGreaterThan(2);
+  });
+  it("mental-health card gives questions, risk indicators and assessments", () => {
+    expect(isMentalHealth(99999, "Low mood")).toBe(true);
+    expect(isMentalHealth(99999, "Knee pain")).toBe(false);
+    expect(mentalHealthQuickLook({}).map((r) => r.title)).toEqual(["Key questions to ask", "Risk indicators", "Must-do assessments"]);
   });
 });

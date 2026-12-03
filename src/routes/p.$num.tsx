@@ -56,7 +56,7 @@ function Page() {
       <nav className="no-print sticky top-0 z-10 flex items-center gap-3 bg-navy px-4 py-2 text-primary-foreground">
         <Link to="/book" className="font-display text-lg font-bold">← All presentations</Link>
         <span className="flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
-        <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} />
+        <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} num={p.number} />
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}
       </nav>

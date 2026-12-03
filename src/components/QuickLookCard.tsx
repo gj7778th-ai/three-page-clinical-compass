@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { clinicalQuickLook, stepwiseQuickLook } from "@/lib/quickLook";
+import { clinicalQuickLook, isMentalHealth, mentalHealthQuickLook, stepwiseQuickLook } from "@/lib/quickLook";
 import type { AdminKind } from "@/lib/nonClinical";
 
 const TONE: Record<string, string> = {
@@ -8,17 +8,18 @@ const TONE: Record<string, string> = {
   red: "border-red-600", green: "border-green-700", orange: "border-orange-600",
 };
 
-export function QuickLookCard({ p, kind, title }: { p: Record<string, unknown>; kind: AdminKind | null; title: string }) {
+export function QuickLookCard({ p, kind, title, num }: { p: Record<string, unknown>; kind: AdminKind | null; title: string; num: number }) {
   const [open, setOpen] = useState(false);
   const review = typeof p["review"] === "string" ? (p["review"] as string) : "";
   const steps = kind ? stepwiseQuickLook(kind) : null;
-  const rows = kind ? [] : clinicalQuickLook(p);
+  const mh = !kind && isMentalHealth(num, title);
+  const rows = kind ? [] : mh ? mentalHealthQuickLook(p) : clinicalQuickLook(p);
   return (
     <>
       <button onClick={() => setOpen(true)} className="rounded bg-white/15 px-3 py-1 font-semibold">⚡ Quick look</button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
-          <DialogHeader><DialogTitle>Quick look: {title}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>Quick look: {title}</DialogTitle>{mh && <p className="text-xs text-muted-foreground">Mental-health format</p>}</DialogHeader>
           {review && <p className="rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">{review}</p>}
           {steps ? (
             <section>
