@@ -29,6 +29,19 @@ The app works and costs nothing in AI to run, but it cannot take payments, lacks
 8. You claim the Stripe account and finish the go-live steps (only you can do this).
 9. You do the clinical review of the content before you launch it commercially.
 
+
+## Exam Studio growth (your request)
+- StAMPS: write 330 new stations to reach 1,000, each with 3 tasks, in the existing staged format.
+- CCE and OSCE: raise each to 670 (about 65 new CCE and 64 new OSCE). Each new station is adapted from a CBD, StAMPS or KFP case on a topic not already covered. Ages, names and numbers are changed, and the CCE/OSCE format stays the same (4 or 5 tasks, patient information, prompts, exam material, marking). Original stations stay unchanged.
+- MCQs: write 1,000 new single-best-answer (SBA) items. Each has a 3–5 line stem with results, one best answer and four plausible options of similar length, and avoids "all/none of the above". All must pass the existing quality gate.
+- Same-topic CCE, OSCE and StAMPS stations share no more than 20%.
+- All new items are marked "AI-drafted, unreviewed". Totals are recounted after the import.
+
+## Technical details (exam growth)
+- New writer mode in scripts/generate-exam-items.mjs: --from-cases cce|osce reads CBD/StAMPS/KFP source cases, skips topics already in that format, and writes drafts/ai-generated/exam/cce-adapt-*.json and osce-adapt-*.json; overlap check against same-topic stations.
+- StAMPS and SBA MCQs use the existing writer loop (scripts/run-exam-batches.sh) with new targets (StAMPS 1,000; MCQ +1,000 tagged sba); rebuild with scripts/import-exam-studio.py using the uploads pool.
+- Update the Exam Studio count test to the new totals.
+
 ## Running costs after launch
 Hosting and database only; reading, searching and exam scoring use no AI and no development credits.
 
