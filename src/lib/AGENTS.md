@@ -1,1 +1,2 @@
 - Payments in payments.functions.ts + api/public/payments/webhook.ts → public.subscriptions; signs filters in signFilter.ts are keyword rules — why: deterministic.
+- Brief EBM chapters: src/lib/ebmAids.ts, appended to GP_AIDS last (cards/quiz/guide fields) — why: owner; numbers stable.

@@ -13,12 +13,12 @@ def fetch(s):
     f = s["file"]
     if f in A: return A[f]
     if not re.search(r"\.(jpe?g|png|gif)$", f, re.I): return None
-    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(f.replace(" ", "_")) + "?width=800"
+    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(f.replace(" ", "_")) + "?width=330"
     tmp = "/tmp/rad_" + re.sub(r"[^A-Za-z0-9.]", "_", f)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "GPAtlas-build/1.0 (education)"})
         for k in range(4):  # polite pacing + retry: Commons rate-limits bulk fetches
-            time.sleep(2 + 6 * k)
+            time.sleep(5 + 15 * k)
             try: open(tmp, "wb").write(urllib.request.urlopen(req, timeout=40).read()); break
             except Exception as ex:
                 if k == 3: raise ex

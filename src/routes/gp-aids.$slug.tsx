@@ -76,7 +76,10 @@ function AidPage() {
       {aid.items && <Items key={slug} aid={aid} />}
       {aid.formula && <Formula key={slug} aid={aid} />}
       {aid.bands && <section className="sec purple mb-3"><h2 className="sec-h">Thresholds and actions</h2><ul className="list-disc space-y-1 p-3 pl-8">{aid.bands.map((b, i) => <li key={i}>{b.text}</li>)}</ul></section>}
-      <section className="sec red mb-3"><h2 className="sec-h">Pitfalls</h2><ul className="list-disc space-y-1 p-3 pl-8">{aid.pitfalls.map((h, i) => <li key={i}>{h}</li>)}</ul></section>
+      {aid.cards?.length ? <section className="sec purple mb-3"><h2 className="sec-h">Formula cards</h2><div className="grid gap-2 p-3 sm:grid-cols-2">{aid.cards.map((c, i) => <div key={i} className="rounded-md border border-l-4 bg-card p-2"><b>{c.t}</b><div className="my-1 rounded border border-dashed bg-background px-2 py-1 font-serif">{c.f}</div><p className="text-sm"><b>GP example:</b> {c.ex}</p></div>)}</div></section> : null}
+      {aid.pitfalls.length ? <section className="sec red mb-3"><h2 className="sec-h">Pitfalls</h2><ul className="list-disc space-y-1 p-3 pl-8">{aid.pitfalls.map((h, i) => <li key={i}>{h}</li>)}</ul></section> : null}
+      {aid.quiz?.length ? <section className="sec green mb-3"><h2 className="sec-h">Quick self-check</h2><ol className="list-decimal space-y-1 p-3 pl-8">{aid.quiz.map((q, i) => <li key={i}>{q.q} <details className="inline"><summary className="cursor-pointer text-sm underline">Show answer</summary><span className="font-semibold">{q.a}</span></details></li>)}</ol></section> : null}
+      {aid.guide ? <p className="mb-3"><Link to="/guide/$slug" params={{ slug: aid.guide }} className="underline">Diagrams and all formula cards: Medical Statistics &amp; Evidence-Based Medicine →</Link></p> : null}
       <section className="sec blue mb-3"><h2 className="sec-h">References</h2><ul className="list-disc space-y-1 p-3 pl-8 text-sm">{aid.refs.map((h, i) => <li key={i}>{h}</li>)}</ul></section>
       <p className="text-xs text-muted-foreground">AI-drafted, unreviewed. Check against current guidelines before clinical use.</p>
     </main>

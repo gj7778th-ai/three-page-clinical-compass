@@ -1,4 +1,5 @@
 /** GP Aids chapter: calculators, questionnaires and scores (static, browser-only arithmetic, no AI). Topic strings match chapters.ts. */
+import { EBM_AIDS } from "./ebmAids";
 export type Opt = { l: string; p: number };
 export type Item = { label: string; options: Opt[] };
 export type Band = { min: number; text: string; tone: "ok" | "warn" | "high" };
@@ -6,6 +7,7 @@ export type Subscale = { name: string; idx: number[]; bands: Band[] };
 export type Aid = {
   slug: string; topic: string; title: string; what: string; how: string[];
   items?: Item[]; formula?: "bmi" | "cg" | "peds" | "abg"; bands?: Band[]; subscales?: Subscale[]; pitfalls: string[]; refs: string[];
+  cards?: { t: string; f: string; ex: string }[]; quiz?: { q: string; a: string }[]; guide?: string;
 };
 const yes = (label: string, p = 1): Item => ({ label, options: [{ l: "No", p: 0 }, { l: "Yes", p }] });
 const q4 = (label: string): Item => ({ label, options: [{ l: "Not at all", p: 0 }, { l: "Several days", p: 1 }, { l: "More than half the days", p: 2 }, { l: "Nearly every day", p: 3 }] });
@@ -276,6 +278,7 @@ export const GP_AIDS: Aid[] = [
     refs: ["Murtagh J, Rosenblatt J, Coleman J, Murtagh C. Murtagh's General Practice, 8th ed. McGraw Hill, 2021.", "RACGP. Managing uncertainty in general practice (clinical reasoning resources)."] },
 ];
 
+GP_AIDS.push(...EBM_AIDS); // brief EBM chapters appended last so earlier numbers stay
 export const gpAid = (slug: string) => GP_AIDS.find((a) => a.slug === slug);
 export const aidsForTopic = (topic: string) => GP_AIDS.filter((a) => a.topic === topic);
 export function scoreItems(aid: Aid, picks: (number | undefined)[]): number {
