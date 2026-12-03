@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { EducationNotice } from "@/components/EducationNotice";
-import { CBD_CATEGORIES, cbdBand, cbdScore, loadCbdCase, loadCbdIndex, pointCovered, readCbdProgress, recordCbd, type CbdCase, type CbdIndex } from "@/lib/cbd";
+import { CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, loadCbdIndex, pointCovered, readCbdProgress, recordCbd, type CbdCase, type CbdIndex } from "@/lib/cbd";
 
 export const Route = createFileRoute("/exam-studio_/cbd")({
   head: () => ({ meta: [
@@ -79,7 +79,7 @@ function CbdPlayer({ id, onExit }: { id: string; onExit: () => void }) {
     if (!c) return;
     const auto: Record<string, boolean> = {};
     c.tasks.forEach((t, i) => t.points.forEach((p, k) => { auto[`${i}-${k}`] = pointCovered(p, answers[i] ?? ""); }));
-    setTicks(auto); setStage("results"); setLeft(null); window.scrollTo({ top: 0 });
+    setTicks(auto); setRatings(suggestRatings(c.tasks, auto)); setStage("results"); setLeft(null); window.scrollTo({ top: 0 });
   };
   const totalPoints = c ? c.tasks.reduce((n, t) => n + t.points.length, 0) : 0;
   const ticked = Object.values(ticks).filter(Boolean).length;
@@ -150,9 +150,10 @@ function CbdPlayer({ id, onExit }: { id: string; onExit: () => void }) {
             <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} (ticked automatically from your answers; adjust any tick below). Score = 60% marking points + 40% your category ratings.</p>
           </section>
           <section className="sec purple mt-3 p-4">
-            <h2 className="font-bold">Rate yourself on the five categories (1 = well below, 5 = well above standard)</h2>
+            <h2 className="font-bold">Examiner categories (1 = well below, 5 = well above standard)</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Ratings are suggested from the marking points you covered in each category; adjust them against the examiner criteria. <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="underline">Full marking guide</Link></p>
             <div className="mt-2 grid gap-2">{CBD_CATEGORIES.map((cat, i) => (
-              <div key={cat} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm"><span className="min-w-0">{cat}</span>
+              <div key={cat} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm"><span className="min-w-0"><b>{cat}</b><span className="block text-xs text-muted-foreground">At standard: {CBD_CRITERIA[cat].standard}</span></span>
                 <span className="flex shrink-0 gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-label={`${cat} ${n}`} onClick={() => setRatings((r) => r.map((v, j) => (j === i ? n : v)))} className={`h-7 w-7 rounded border text-xs font-bold ${ratings[i] === n ? "bg-primary text-primary-foreground" : "bg-card"}`}>{n}</button>)}</span></div>
             ))}</div>
             {c.fail_gate && <label className="mt-3 flex items-start gap-2 rounded border border-destructive/40 bg-destructive/5 p-2 text-sm"><input type="checkbox" checked={failHit} onChange={(e) => setFailHit(e.target.checked)} className="mt-1" /><span><b>Critical error (fail gate):</b> {c.fail_gate} <i>Tick if your answers made this error.</i></span></label>}

@@ -65,3 +65,33 @@ export function recordCbd(id: string, score: number) {
   const p = readCbdProgress(); p[id] = { id, score, at: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage full or blocked */ }
 }
+
+/** Examiner criteria per category (own words after the ACRRM CBD public report): what "at standard" looks like. */
+export const CBD_CRITERIA: Record<(typeof CBD_CATEGORIES)[number], { standard: string; below: string }> = {
+  "Clinical reasoning": { standard: "Prioritised problem list, safe differentials including the not-to-be-missed, investigations chosen for what they change.", below: "Unfocused or unsafe differentials; misses the dangerous diagnosis; tests ordered without purpose." },
+  "Management planning": { standard: "Correct immediate actions, doses and thresholds; clear follow-up, safety-net and escalation plan.", below: "Wrong or missing treatment, dose or threshold; no follow-up or safety-net." },
+  "Rural and remote context": { standard: "Uses local resources and point-of-care tests, calls retrieval and telehealth early, plans transport and community supports.", below: "Plans as if in a city hospital; delays retrieval; ignores distance, weather or staffing." },
+  "Doctor–patient relationship": { standard: "Patient-centred, culturally safe, uses interpreters or Aboriginal Health Practitioners, shares decisions, explains clearly.", below: "Paternalistic or dismissive; ignores the patient's ideas, culture or family." },
+  "Professionalism and systems": { standard: "Consent, capacity, documentation, notification and legal duties; works with the team; reflects on limits of scope.", below: "Misses mandatory reporting, consent or documentation; works beyond scope without support." },
+};
+
+const CAT_WORDS: RegExp[] = [
+  /differential|diagnos|reason|likely|cause|investigat|test|exam|assess|risk|interpret|ecg|x-ray|ultrasound|bloods?\b/i,
+  /manage|treat|dose|mg|start|stop|withhold|prescri|plan|follow|review|safety.?net|admit|refer|monitor/i,
+  /rural|remote|retriev|rfds|telehealth|transfer|flight|distance|mmm|clinic|local|community|road|aeromedical/i,
+  /patient|family|carer|explain|cultur|aboriginal|interpreter|shared|concern|empath|communicat|consent to|wishes/i,
+  /consent|capacity|document|notif|report|legal|mandatory|ahpra|team|handover|isbar|scope|debrief|governance|privacy/i,
+];
+/** Category a marking point evidences: the first category whose key words it uses; task wording breaks ties; default Clinical reasoning. */
+export function pointCategory(point: string, taskQ = ""): number {
+  const i = CAT_WORDS.findIndex((re) => re.test(point));
+  if (i >= 0) return i;
+  const j = CAT_WORDS.findIndex((re) => re.test(taskQ));
+  return j >= 0 ? j : 0;
+}
+/** Suggested 1–5 rating per category from the share of that category's marking points covered; 0 when a category has no points. */
+export function suggestRatings(tasks: Pick<CbdTask, "q" | "points">[], ticks: Record<string, boolean>): number[] {
+  const tot = [0, 0, 0, 0, 0], got = [0, 0, 0, 0, 0];
+  tasks.forEach((t, i) => t.points.forEach((p, k) => { const c = pointCategory(p, t.q); tot[c]!++; if (ticks[`${i}-${k}`]) got[c]!++; }));
+  return tot.map((n, c) => (n ? 1 + Math.min(4, Math.floor((got[c]! / n) * 5)) : 0));
+}

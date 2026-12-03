@@ -1,6 +1,7 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
 export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "art-of-consultation", title: "The Art of Consultation in Medicine", group: "The Art of Consultation" },
   { slug: "medical-pronunciation", title: "Medical Pronunciation Handbook – Difficult Terms, Eponyms & Patient Names", group: "History Taking" },
   { slug: "autism-spectrum", title: "Autism Spectrum Disorder in General Practice", group: "GP Aids & Developmental Assessment" },
   { slug: "developmental-delay", title: "Developmental Delay – Assessment and Management", group: "GP Aids & Developmental Assessment" },
@@ -45,5 +46,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-reception-triage", title: "Reception & Telephone Triage Script", group: "Emergencies in Primary Care" },
   { slug: "emergency-drills", title: "Practice Emergency Drills & Trolley Checklist", group: "Emergencies in Primary Care" },
   { slug: "emergency-rural-retrieval", title: "Rural & Remote Emergencies and Retrieval", group: "Emergencies in Primary Care" },
+  { slug: "rural-remote-medicine", title: "Rural & Remote Medicine – Reading Chapter (170 cases, 17 areas)", group: "Rural & Remote Medicine" },
+  { slug: "genetic-counselling", title: "Genetics, Genomics & Genetic Counselling in General Practice", group: "Genetics, Genomics & Genetic Counselling" },
+  { slug: "cbd-marking-guide", title: "CBD Marking Guide – Examiner Criteria", group: "Exam Preparation" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

@@ -189,3 +189,11 @@
 ## 3 Dec 2026 requests
 - [x] Presentation one-page summary redesign: Calibri, coloured section headers, purple opening words, green key terms (not CBD)
 - [x] 170 CBD cases into Exam Studio as 30-minute playable cases (raw chat copies saved in drafts/chat-extracts/cbd/raw)
+
+## Open (3 Dec 2026)
+- [ ] CBD marking guide with examiner criteria; align auto-ticked checklist with it.
+- [ ] Review CBD 1–170 for incorrect doses, thresholds, model answers (report for owner).
+- [ ] Exam Studio quality scan: short MCQ/EMQ stems, KFP < 8 lines, giveaways; rewrite to standard.
+- [ ] StAMPS player: per-task answer, dictate, prompt and material tabs check.
+- [ ] Merge owner's GitHub Exam Studio cases with GP Atlas bank (check what is already merged).
+- [ ] Blend uploads: GT-Atlas-main, gp-exam-atlas-main_1, PF/ECP chapters pack, Drug Overdose & Antidotes, Exam Studio Lovable Instructions.

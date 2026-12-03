@@ -96,6 +96,7 @@ function Index() {
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
             {isOpen && c.name === "History Taking" && <Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link>}
+            {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <Link to="/guide/$slug" params={{ slug: "genetic-counselling" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧬 Genetics, Genomics &amp; Genetic Counselling chapter (full reading)</Link>}
             {isOpen && c.name === "Physical Examination" && <Link to="/guide/$slug" params={{ slug: "cvs-examination" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">Cardiovascular examination – step by step</Link>}
             {isOpen && nestedGuides.map((g) => g.ref ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{g.name} · S{g.topics[0]?.seq}</Link> : null)}
             {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t}</Link> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
@@ -147,6 +148,7 @@ function Index() {
           {["Presentations", "History Taking", "Physical Examination", "GP Aids", "Clinical Guidelines", "Decision Pathways", "Care Plans", "and more"].map((t) => <span key={t} className="part1-chip rounded-md px-3 py-1.5 font-semibold">{t}</span>)}
         </div>
       </section>
+      <Link to="/guide/$slug" params={{ slug: "art-of-consultation" }} className="mb-3 block rounded-md border-2 border-sec-purple bg-card p-4 text-sec-purple text-lg font-semibold hover:border-primary hover:bg-secondary">Opening chapter · The Art of Consultation in Medicine</Link>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
         if (skills.some((s) => s.name === c.name && !GUIDE_HOME[s.name])) return null;
@@ -164,6 +166,7 @@ function Index() {
               <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>
             </button>
             {isOpen && c.name === "Local Anaesthesia & Procedures" && <Link to="/guide/$slug" params={{ slug: "local-anaesthesia" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">💉 Local, Regional &amp; Topical Anaesthesia chapter (field and nerve blocks, Bier's block, EMLA, sucrose)</Link>}
+            {isOpen && c.name === "Rural & Remote Medicine" && <Link to="/guide/$slug" params={{ slug: "rural-remote-medicine" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚁 Rural &amp; Remote Medicine reading chapter (17 areas, 170 cases)</Link>}
             {isOpen && LIFESTYLE_CHAPTERS.includes(c.name) && <Link to="/guide/$slug" params={{ slug: "lifestyle-diet-exercise" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🥗 Lifestyle, Diet &amp; Exercise chapter</Link>}
             {isOpen && guides.some((g) => g.name === CARE) && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Health assessments &amp; care plans – open all sheets</Link>}
             {isOpen && guides.length > 0 && (
