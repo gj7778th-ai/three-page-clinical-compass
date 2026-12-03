@@ -11,7 +11,7 @@ let db: PGlite;
 
 async function as(uid: string | null, sql: string, role = "authenticated") {
   await db.exec(`reset role; select set_config('test.uid', '${uid ?? ""}', false); set role ${role};`);
-  try { return (await db.query<{ v: boolean }>(sql)).rows[0].v; } finally { await db.exec("reset role;"); }
+  try { return (await db.query<{ v: boolean }>(sql)).rows[0]?.v; } finally { await db.exec("reset role;"); }
 }
 
 beforeAll(async () => {
