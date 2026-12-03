@@ -20,12 +20,15 @@ const list = (x: unknown): string[] => (Array.isArray(x) ? x.map(txt).filter(Boo
 export function clinicalQuickLook(p: Any): QuickRow[] {
   const d = (p["differentials"] ?? {}) as Any;
   const inv = Array.isArray(p["investigations"]) ? (p["investigations"] as Any[]) : [];
+  const disc = (Array.isArray(p["discriminators"]) ? (p["discriminators"] as Any[]) : []).map((q) => String(q["question"] ?? "")).filter(Boolean);
+  const opening = (Array.isArray(p["openingQuestions"]) ? (p["openingQuestions"] as Any[]) : []).map((q) => String(q["ask"] ?? "")).filter(Boolean);
   const rows: QuickRow[] = [
+    // Key questions always come first (owner: questions before differentials).
+    { title: "Key questions to ask", tone: "green", items: disc.length ? disc : opening.slice(0, 6) },
     { title: "Common causes", tone: "blue", items: list(d["common"]) },
     { title: "Rarer causes", tone: "teal", items: [...list(d["lessCommon"]), ...list(d["rare"])] },
     { title: "Masquerades", tone: "purple", items: list(p["masquerades"]) },
     { title: "Not to be missed", tone: "red", items: list(p["notToBeMissed"]) },
-    { title: "Key questions to ask", tone: "green", items: (Array.isArray(p["discriminators"]) ? (p["discriminators"] as Any[]) : []).map((q) => String(q["question"] ?? "")).filter(Boolean) },
     { title: "Must-do investigations", tone: "orange", items: inv.slice(0, 6).map((i) => [i["test"], i["detail"]].filter((v) => typeof v === "string" && v).join(": ")).filter(Boolean) },
   ];
   return rows.filter((r) => r.items.length);

@@ -2,7 +2,7 @@
 """Radiology Album: drafts/radiology-album/*.json -> public/chat-guides/radiology-album.html.
 Deterministic; pictures fetched once from Wikimedia Commons, re-hosted via lovable-assets
 (pointers cached in drafts/radiology-album/assets.json). Zero runtime AI, no hotlinking."""
-import json, os, subprocess, urllib.parse, urllib.request, html, re, collections
+import json, os, subprocess, urllib.parse, urllib.request, html, re, collections, time
 D = "drafts/radiology-album"; OUT = "public/chat-guides/radiology-album.html"
 T = json.load(open(f"{D}/clinical_targets.json")); S = json.load(open(f"{D}/source_candidates.json"))
 AP = f"{D}/assets.json"; A = json.load(open(AP)) if os.path.exists(AP) else {}
@@ -17,7 +17,11 @@ def fetch(s):
     tmp = "/tmp/rad_" + re.sub(r"[^A-Za-z0-9.]", "_", f)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "GPAtlas-build/1.0 (education)"})
-        open(tmp, "wb").write(urllib.request.urlopen(req, timeout=40).read())
+        for k in range(4):  # polite pacing + retry: Commons rate-limits bulk fetches
+            time.sleep(2 + 6 * k)
+            try: open(tmp, "wb").write(urllib.request.urlopen(req, timeout=40).read()); break
+            except Exception as ex:
+                if k == 3: raise ex
         name = "radiology-" + re.sub(r"[^a-z0-9.]+", "-", f.lower())
         out = subprocess.run(["lovable-assets", "create", "--file", tmp, "--filename", name], capture_output=True, text=True, check=True).stdout
         A[f] = {"url": json.loads(out)["url"], "source": url.split("?")[0]}
@@ -30,13 +34,13 @@ def tile(s, info):
     pic = f'<img loading="lazy" src="{info["url"]}" alt="{e(s["topic"])} – {e(s["modality"])}">' if info else '<div class="ra-empty">Picture to come</div>'
     cap = f'<small>Source: <a href="{e(src)}" target="_blank" rel="noopener">Wikimedia Commons – {e(s["file"])}</a> · {e(s["license"])}</small>' if info else ""
     return f'<figure class="ra-tile" data-mod="{e(s["modality"])}" data-t="{e(s["topic"].lower())}">{pic}<figcaption><b>{e(s["topic"])}</b> <span class="ra-mod">{e(s["modality"])}</span><em>Illustration unverified</em>{cap}</figcaption></figure>'
+st = "".join(tile(s, fetch(s)) for s in strip)  # anatomy strip first
 have = {(s["region"], s["topic"].lower()) for s in clin}
 by = collections.defaultdict(list)
 for s in clin: by[s["region"]].append(tile(s, fetch(s)))
 for t in T:
     if (t["region"], t["topic"].lower()) in have: continue
     by[t["region"]].append(tile(t, None))
-st = "".join(tile(s, fetch(s)) for s in strip)
 mods = sorted({t["modality"] for t in T} | {s["modality"] for s in clin})
 css = """<style>.ra-bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:inherit;padding:8px 0;z-index:2}.ra-bar input,.ra-bar select{padding:6px 10px;border:1px solid #9bb;border-radius:6px}
 .ra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.ra-strip{display:flex;gap:10px;overflow-x:auto}.ra-strip .ra-tile{min-width:200px}

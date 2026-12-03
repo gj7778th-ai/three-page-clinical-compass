@@ -161,3 +161,4 @@
 - [x] Picture editor for owner/editors (per-picture instructions, listed on owner dashboard)
 
 - One-page 1–2 minute summary per Part 1 presentation (wording, key questions, common/rare/very rare causes table, investigations, not-to-miss, management/disposal tips; non-clinical: steps + tips)
+- [ ] Dec 3: one-page summary key questions first on every sheet type; Step 2 directly after Step 1 (variant differentials moved to differentials page); rash sheet CUL DVA EVIE; Radiology Album pictures; Medical Statistics & EBM chapter (needs the 80-page PDF)

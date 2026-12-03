@@ -107,15 +107,6 @@ export function SheetOne({ p }: { p: Presentation }) {
               {m.items.map(([l, a, b], i) => <tr key={i}><td className="lbl">{l.length <= 2 ? <span className="letter mr-1">{l}</span> : <b>{l}</b>}</td><td><b>{a}</b></td><td>{b}</td></tr>)}
             </tbody></table>)}</div>
           </Sec> : null}
-          {!nc && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
-            <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
-              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
-            </tbody></table>
-          </Sec> : null}
-          {!nc && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
-            <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
-            <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
-          </Sec> : null; })()}
           {nc && (() => { const w = adminWorkbook(p.presentation, p.subtitle ?? ""); return <Sec title={`Consultation Workbook – ${w.group}`} color="blue">
             <table className="grid-t"><thead><tr><th>Step</th><th>Ask</th><th>Assess / act</th></tr></thead><tbody>
               {w.steps.map(([k, q, a], i) => <tr key={k}><td className="lbl">{i + 1}. {k}</td><td>{q}</td><td>{a}</td></tr>)}
@@ -203,6 +194,15 @@ export function SheetTwo({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
+          {!isNonClinical(p.number, p.presentation) && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
+            <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
+              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
+            </tbody></table>
+          </Sec> : null}
+          {!isNonClinical(p.number, p.presentation) && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
+            <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
+            <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
+          </Sec> : null; })()}
       <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid grid-cols-3 gap-[1.5mm]">
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
