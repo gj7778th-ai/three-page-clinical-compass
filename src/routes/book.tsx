@@ -217,6 +217,8 @@ function Index() {
         ))}
       </div>
       </>}
+      {!showProc && <SoonPart id="procedures" title="Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice" />}
+      {!showCond && <SoonPart id="conditions" title="Part 5 – Conditions by Specialty" />}
       {showCond && <>
       <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by Specialty</h2>
       {conditionSystems.map((sys, si) => {
@@ -260,5 +262,14 @@ function Index() {
 
 
     </main>
+  );
+}
+
+function SoonPart({ id, title }: { id: string; title: string }) {
+  return (
+    <section id={id} aria-disabled="true" className="part1-panel mb-4 mt-8 scroll-mt-4 cursor-not-allowed rounded-lg p-5 opacity-60 grayscale shadow-md">
+      <h2 className="font-display text-3xl font-bold">{title}</h2>
+      <span className="mt-2 inline-block rounded bg-secondary px-2 py-1 text-xs font-semibold uppercase tracking-widest">Coming soon</span>
+    </section>
   );
 }

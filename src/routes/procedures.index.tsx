@@ -1,4 +1,6 @@
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { useShowProcedures } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
 import { useState } from "react";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { groupAtlas, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
@@ -14,6 +16,11 @@ export const Route = createFileRoute("/procedures/")({
 });
 
 function Atlas() {
+  const show = useShowProcedures();
+  return show ? <AtlasInner /> : <ComingSoon part="Part 4 – Procedures" />;
+}
+
+function AtlasInner() {
   const all = Route.useLoaderData();
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();

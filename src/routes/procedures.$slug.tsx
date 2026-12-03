@@ -1,4 +1,6 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { useShowProcedures } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -17,6 +19,11 @@ export const Route = createFileRoute("/procedures/$slug")({
 });
 
 function Sheet() {
+  const show = useShowProcedures();
+  return show ? <SheetInner /> : <ComingSoon part="Part 4 – Procedures" />;
+}
+
+function SheetInner() {
   const p = Route.useLoaderData();
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});

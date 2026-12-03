@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
 import { useIsOwner } from "@/lib/owner";
+import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Title() {
+  const showProc = useShowProcedures();
+  const showCond = useShowConditions();
   const owner = useIsOwner();
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -46,16 +49,26 @@ function Title() {
             <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
             <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
           </Link>
-          <Link to="/book" hash="procedures" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+          {showProc ? (<Link to="/book" hash="procedures" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
             <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
             <div className="mt-2 text-sm opacity-80">Practical procedures, skin surgery and treatments</div>
-          </Link>
-          <Link to="/book" hash="conditions" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+          </Link>) : (<div aria-disabled="true" className="cursor-not-allowed opacity-60 grayscale rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
+            <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Coming soon</div>
+            <div className="mt-2 text-sm opacity-80">Practical procedures, skin surgery and treatments</div>
+          </div>)}
+          {showCond ? (<Link to="/book" hash="conditions" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
             <div className="mt-1 font-display text-2xl font-bold">Conditions by Specialty</div>
             <div className="mt-2 text-sm opacity-80">Conditions grouped by medical specialty</div>
-          </Link>
+          </Link>) : (<div aria-disabled="true" className="cursor-not-allowed opacity-60 grayscale rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
+            <div className="mt-1 font-display text-2xl font-bold">Conditions by Specialty</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Coming soon</div>
+            <div className="mt-2 text-sm opacity-80">Conditions grouped by medical specialty</div>
+          </div>)}
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
           <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>

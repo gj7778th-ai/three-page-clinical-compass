@@ -26,7 +26,7 @@
 - GP domains on presentation sheets are two-tier: the `essential` list in src/data/refs/gpatlas.json names the always-shown Essential rows; all other domains are Preferable, flagged ★ when triggered by category overrides — why: keeps every consult safe without cluttering sheets.
 - Specialty guide chapters display inside their Part 1 chapter via GUIDE_HOME in src/lib/chapters.ts and are hidden from the skill chapter list; S numbers are still computed from the full skills list — why: guides sit with their specialty without renumbering links.
 - Book parts: 1 Presentations, 2 Emergencies, 3 Exam Studio, 4 Procedures, 5 Conditions (order in src/routes/book.tsx); S/P/C/PR unchanged — why: owner (2 Dec 2026).
-- Conditions (Part 5) and Procedures (Part 4) are public: CONDITIONS_PUBLIC and PROCEDURES_PUBLIC true in src/lib/devPreview.ts — why: owner unhid them 3 Dec 2026.
+- Parts 4–5 "Coming soon" publicly (flags in src/lib/devPreview.ts); owner/editors see all — why: owner 3 Dec 2026.
 - Examination picture plates are CDN asset pointers in src/assets/exam-plates, mapped to posters via PLATES in src/data/posters/extra.ts — why: images stay out of the repo and bundle; one place to attach new plates.
 - Physical examination sheets: recovered chat modules in drafts/chat-extracts/exam-modules → scripts/build-exam-modules.py (deterministic, with a FIXES list for checked corrections) → public/exam-modules/*.html, fetched by /exam/$slug; module list, plates and findings in src/lib/examModules.ts — why: static, bundle-free, one place to map pictures; owner wants no review flag on these sheets.
 - Run import-exam-studio.py with a directory holding uploads-pool.json (e.g. copy to /tmp/pool) — why: without it the bank rebuilds from drafts only and shrinks.

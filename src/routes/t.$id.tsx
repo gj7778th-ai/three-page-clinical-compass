@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { topicFiles, topicMeta } from "@/lib/topics";
 import { useShowProcedures } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
 
 export const Route = createFileRoute("/t/$id")({
   loader: async ({ params }) => {
@@ -27,7 +28,7 @@ function TopicPage() {
   const { id } = Route.useParams();
   const showProc = useShowProcedures();
   if (id.startsWith("PR") && !showProc) return (
-    <main className="mx-auto max-w-5xl px-4 py-8"><Link to="/book" className="text-sm underline">← Back to book</Link><p className="mt-4">Practical Procedures &amp; Skin Surgery is coming soon.</p></main>
+    <ComingSoon part="Part 4 – Procedures" />
   );
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">

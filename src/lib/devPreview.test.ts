@@ -12,5 +12,5 @@ describe("isDevPreviewHost", () => {
 });
 import { PROCEDURES_PUBLIC } from "./devPreview";
 describe("Part 3 visibility", () => {
-  it("Procedures are public (owner 3 Dec 2026)", () => { expect(PROCEDURES_PUBLIC).toBe(true); });
+  it("Procedures are coming soon for the public (owner 3 Dec 2026)", () => { expect(PROCEDURES_PUBLIC).toBe(false); });
 });

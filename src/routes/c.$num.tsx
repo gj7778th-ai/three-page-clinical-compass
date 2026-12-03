@@ -6,6 +6,7 @@ import { findSignImagesFor } from "@/lib/signs";
 import { findAllDrugs } from "@/lib/standardTx";
 import { conditions } from "@/lib/chapters";
 import { useShowConditions } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
 
 const condOrder = [...conditions].map((c) => c.n).sort((a, b) => a - b);
 
@@ -67,7 +68,7 @@ const TABS = ["Short Notes", "Detailed Notes", "Questions"] as const;
 
 function Page() {
   const show = useShowConditions();
-  if (!show) return <main className="mx-auto max-w-2xl px-4 py-16 text-center"><h1 className="text-2xl font-bold">Page not found</h1><Link to="/book" className="mt-4 inline-block underline">Back to contents</Link></main>;
+  if (!show) return <ComingSoon part="Part 5 – Conditions by Specialty" />;
   return <ConditionPage />;
 }
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { useShowProcedures } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
 
 export const Route = createFileRoute("/procedure/$slug")({
   loader: async ({ params }) => {
@@ -22,7 +23,7 @@ const Box = ({ title, tab, children }: { title: string; tab: number; children: R
 function Procedure() {
   const p = Route.useLoaderData();
   const show = useShowProcedures();
-  if (!show) return <p className="p-6">This part is coming soon.</p>;
+  if (!show) return <ComingSoon part="Part 4 – Procedures" />;
   const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption></figure> : null; };
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
