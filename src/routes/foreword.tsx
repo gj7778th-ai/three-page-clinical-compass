@@ -71,6 +71,10 @@ function Foreword() {
         <p className="text-right text-lg font-semibold italic text-primary">— The Clinical Team of GP Atlas</p>
         </div>
         <h2 id="notices" className="pt-6 text-3xl font-bold text-primary">Important notices</h2>
+        <section className="rounded-xl border-l-4 border-sec-red bg-card p-5 shadow-sm">
+          <h3 className="text-xl font-bold text-sec-red">A work in progress — use your clinical judgement</h3>
+          <p className="mt-2">GP Atlas is designed as a one-stop shop for general practitioners, family practitioners and hospital doctors. The app is continuously being developed: content is regularly changed, updated, revised and improved. Every effort is being made to include only accurate and verified material, but AI-generated material can be inaccurate. Always use your best clinical judgement in patient care.</p>
+        </section>
         <section className="rounded-xl border-l-4 border-sec-orange bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-orange">Currency of evidence</h3>
           <p className="mt-2">Medical knowledge, guidelines, medicine availability, PBS listings and MBS items change continually. Although care has been taken to reflect evidence current at the time of writing, some content may be out of date by the time you read it. Many sheets are marked <b>“AI-drafted, unreviewed”</b>; these have not yet had full clinical review and must be checked against current primary sources before use.</p>

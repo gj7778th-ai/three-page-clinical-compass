@@ -57,3 +57,4 @@
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
 - Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
+- PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.

@@ -40,6 +40,9 @@ function Page() {
         </div>
       </header>
 
+      <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
+        🖼️ Disease pictures: Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (head to toe, 340+ pictures) ›
+      </Link>
       <div className="grid gap-6">
         {SIGN_IMAGES.map((s) => (
           <figure key={s.src} className="sec teal">

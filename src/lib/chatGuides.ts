@@ -8,6 +8,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "clinical-pathways", title: "Clinical Decision Pathways", group: "Examination & Investigations", hidden: true },
   { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Examination & Investigations" },
   { slug: "pathology-test-selection", title: "Combined Pathology Test Selection Guide", group: "Examination & Investigations", owner: true },
+  { slug: "diagnostic-imaging", title: "Diagnostic Imaging and Interpretation – X-ray, CT, MRI, Ultrasound, Doppler, Echo & POCUS", group: "Examination & Investigations" },
+  { slug: "clinical-picture-atlas", title: "Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (pictures)", group: "Examination & Investigations" },
   { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },
   { slug: "prescribing-safety", title: "Prescribing Safety & Organ Toxicity", group: "Prescribing" },

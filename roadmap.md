@@ -141,3 +141,5 @@
 - [ ] Dermoscopy pictures for skin-lesion questions (from uploaded dermoscopy PDFs)
 
 - Import and refine the new ChatGPT chapters the owner added to the GitHub atlas repo (gj7778th-ai/practical-procedure-atlas or main atlas repo).
+
+
