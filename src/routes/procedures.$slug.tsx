@@ -39,7 +39,7 @@ function SheetInner() {
       {p.sections.map((s, i) => (
         <section key={i} className={`tab-${(i % 6) + 1} mt-4 rounded-md p-4 text-sm`}>
           <h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2>
-          <div className="atlas-md space-y-2 [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
+          <div className="atlas-md space-y-2 [&_h3]:mt-4 [&_h3]:border-b [&_h3]:pb-1 [&_h3]:text-base [&_h3]:font-bold [&_h4]:mt-3 [&_h4]:font-semibold [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{s.md}</ReactMarkdown>
           </div>
         </section>

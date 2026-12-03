@@ -27,6 +27,48 @@ def tidy(md: str) -> str:
             b = "\n".join("- " + x for x in sents)
         out.append(b)
     return "\n\n".join(out)
+
+# Owner (3 Dec 2026): long sections need sub-headings; group dot points by topic, keep their order.
+TOPICS = [("Indications", r"\bindicat|\bwhen to\b|\bsuitable\b"), ("Contraindications and cautions", r"contraindicat|\bavoid\b|\bcaution|\bdo not\b"),
+  ("Equipment", r"equipment|\byou will need|\bsyringe|\bneedle|\bforceps|\bscalpel|\bgloves|\btray\b|\bkit\b"),
+  ("Preparation and consent", r"consent|explain|prepar|position|clean|antisep|drape|anaesthe"),
+  ("Aftercare and follow-up", r"aftercare|follow[- ]up|review|discharge|advise the|dressing|return if|sutures? out"),
+  ("Complications", r"complicat|infection|bleed|haemat|risk of|adverse|fail")]
+def topic(line):
+    for name, rx in TOPICS:
+        if re.search(rx, line, re.I): return name
+    return None
+PAGEJUNK = re.compile(r"\s*\d+\s+SEC\s?T\s?ION\s+\d+(?:\s+[A-Z]{1,}(?=\s|$))+")
+def structure(md: str, heading: str = "") -> str:
+    md = PAGEJUNK.sub("", md)
+    if re.search(r"procedure|technique|method|steps|how to", heading, re.I) and len(md) >= 1500 and not re.search(r"^#{2,4} ", md, re.M):
+        out, n = [], 0
+        for ln in md.split("\n"):
+            if re.match(r"^\s*([-*]|\d+[.)])\s", ln):
+                if n % 6 == 0: out.append(f"\n### Steps {n+1}–{n+6}\n")
+                n += 1; ln = re.sub(r"^\s*([-*]|\d+[.)])\s", f"{n}. ", ln)
+            out.append(ln)
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    if len(md) < 1500 or re.search(r"^#{2,4} ", md, re.M): return md
+    lines = md.split("\n"); out = []; cur = None; steps = False; since = 0
+    for ln in lines:
+        t = ln.strip()
+        m = re.match(r"^[-*]\s+(.{3,60}):\s*$", t) or re.match(r"^([A-Z][^.!?|]{2,55}):?$", t) if t and not t.startswith(("|", "!", ">")) else None
+        if m and len(m.group(1).split()) <= 8:
+            out.append(f"\n### {m.group(1).strip()}\n"); cur = m.group(1); continue
+        if re.match(r"^\d+[.)]\s", t):
+            if not steps: out.append("\n### Steps\n"); steps = True; cur = "Steps"
+            out.append(ln); continue
+        steps = False
+        if t.startswith(("- ", "* ")):
+            k = topic(t)
+            since = since + 1 if cur else 0
+            if k and k != cur and (cur is None or since >= 3): since = 0; out.append(f"\n### {k}\n"); cur = k
+            elif not k and cur is None: out.append("\n### Key points\n"); cur = "Key points"
+        out.append(ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+def clean_head(h: str) -> str:
+    return re.sub(r"^(FPM text|Earlier handbook text|Handbook text|Source text)\s*[—-]\s*", "", h).strip() or h
 cat = json.load(open(f"{S}/base/catalog.json"))
 bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/base/procedures/*.json")}
 shutil.rmtree(O, ignore_errors=True); os.makedirs(f"{O}/diagrams")
@@ -45,7 +87,7 @@ index = []
 for c in cat:
     body = bodies.get(c["slug"])
     if not body: continue
-    secs = [{"heading": s["heading"], "md": tidy(fix(s["md"]))} for s in body.get("sections", []) if s.get("md", "").strip() and not DROP_HEAD.match(s["heading"].strip())]
+    secs = [{"heading": clean_head(s["heading"]), "md": structure(tidy(fix(s["md"])), s["heading"])} for s in body.get("sections", []) if s.get("md", "").strip() and not DROP_HEAD.match(s["heading"].strip())]
     secs = [x for x in secs if x["md"].strip() and not (x["heading"] == "Status" and NAMES.search(x["md"]))]
     words = sum(len(s["md"].split()) for s in secs)
     plates = [{"url": urls[PLATE.get(n, f"skin_plate_{n}.webp")]} for n in c.get("plates", []) if PLATE.get(n, f"skin_plate_{n}.webp") in urls]
