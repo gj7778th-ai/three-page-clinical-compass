@@ -26,4 +26,15 @@ export const ATLAS_SECTIONS: { id: string; label: string; blurb: string }[] = [
 export function groupAtlas(list: AtlasEntry[]) {
   return ATLAS_SECTIONS.map((s) => ({ ...s, items: list.filter((e) => e.section === s.id).sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true })) })).filter((s) => s.items.length);
 }
+/** Top-level Part 4 categories (owner, 3 Dec 2026): each groups atlas sections and the earlier PR chapters (by name) without renumbering. */
+export const PROCEDURE_CATEGORIES: { id: string; label: string; blurb: string; sections: string[]; prChapters: string[] }[] = [
+  { id: "office", label: "Office procedures in clinic", blurb: "Injections, IV access, spirometry, ear, nose and eye work done in the consulting room", sections: ["adult", "ent", "eye-ent", "paediatrics"], prChapters: ["Injections, IV & Phlebotomy"] },
+  { id: "minor-surgery", label: "Minor surgery procedures", blurb: "Cysts, nails, abscesses, vasectomy, circumcision, catheters, nerve blocks", sections: ["minor-surgery", "surgery-gp", "derm-minor"], prChapters: ["Wounds & Minor Surgery"] },
+  { id: "skin-surgery", label: "Skin surgery procedures", blurb: "Fundamentals, flaps, special sites, grafts and complex closures", sections: ["fundamentals", "advancement", "rotation", "transposition", "special-sites", "grafts"], prChapters: [] },
+  { id: "emergency", label: "Emergency procedures", blurb: "Airway, resuscitation, lines, chest drain, sedation, reductions", sections: ["emergency", "anaesthetics"], prChapters: ["Reductions & Relocations"] },
+  { id: "orthopaedic", label: "Orthopaedic procedures, splints & joint injections", blurb: "Joint injections, casts, splints and slings", sections: ["orthopaedics"], prChapters: ["Splints, Casts & Plasters"] },
+  { id: "obgyn", label: "Gynaecology & obstetric procedures", blurb: "Delivery, repair, cervical screening, pessaries, contraception", sections: ["obgyn"], prChapters: ["Women's Health Procedures"] },
+  { id: "diagnostic", label: "Diagnostic procedures", blurb: "ECG, spirometry, ABI, dermoscopy, biopsies, slit lamp, tonometry", sections: [], prChapters: ["Cardiorespiratory Tests", "Skin Diagnostics & Biopsies", "Eye Procedures"] },
+  { id: "assessment", label: "Assessment procedures", blurb: "Developmental milestones, growth charts, child health and screening checks", sections: [], prChapters: ["Child Health Procedures"] },
+];
 export const atlasSlugOk = (s: string) => /^[a-z0-9-]+$/.test(s);

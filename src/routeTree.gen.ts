@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CceStationsRouteImport } from './routes/cce-stations'
@@ -24,6 +25,8 @@ import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as ReferenceUpdatesRouteImport } from './routes/reference-updates'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
@@ -56,6 +59,11 @@ import { Route as TIdRouteImport } from './routes/t.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtlasDashboardRoute = AtlasDashboardRouteImport.update({
@@ -126,6 +134,16 @@ const PreviewRoute = PreviewRouteImport.update({
 const ReferenceUpdatesRoute = ReferenceUpdatesRouteImport.update({
   id: '/reference-updates',
   path: '/reference-updates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -271,6 +289,7 @@ const TIdRoute = TIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
@@ -285,6 +304,8 @@ export interface FileRoutesByFullPath {
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -316,6 +337,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
@@ -330,6 +352,8 @@ export interface FileRoutesByTo {
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -362,6 +386,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
@@ -376,6 +401,8 @@ export interface FileRoutesById {
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
   '/subscribe': typeof SubscribeRoute
@@ -409,6 +436,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
@@ -423,6 +451,8 @@ export interface FileRouteTypes {
     | '/panels'
     | '/preview'
     | '/reference-updates'
+    | '/refund-policy'
+    | '/reset-password'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -454,6 +484,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
@@ -468,6 +499,8 @@ export interface FileRouteTypes {
     | '/panels'
     | '/preview'
     | '/reference-updates'
+    | '/refund-policy'
+    | '/reset-password'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -499,6 +532,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
@@ -513,6 +547,8 @@ export interface FileRouteTypes {
     | '/panels'
     | '/preview'
     | '/reference-updates'
+    | '/refund-policy'
+    | '/reset-password'
     | '/review'
     | '/signs'
     | '/subscribe'
@@ -545,6 +581,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
   CceStationsRoute: typeof CceStationsRoute
@@ -559,6 +596,8 @@ export interface RootRouteChildren {
   PanelsRoute: typeof PanelsRoute
   PreviewRoute: typeof PreviewRoute
   ReferenceUpdatesRoute: typeof ReferenceUpdatesRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewRoute: typeof ReviewRoute
   SignsRoute: typeof SignsRoute
   SubscribeRoute: typeof SubscribeRoute
@@ -596,6 +635,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atlas-dashboard': {
@@ -694,6 +740,20 @@ declare module '@tanstack/react-router' {
       path: '/reference-updates'
       fullPath: '/reference-updates'
       preLoaderRoute: typeof ReferenceUpdatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -897,6 +957,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,
   CceStationsRoute: CceStationsRoute,
@@ -911,6 +972,8 @@ const rootRouteChildren: RootRouteChildren = {
   PanelsRoute: PanelsRoute,
   PreviewRoute: PreviewRoute,
   ReferenceUpdatesRoute: ReferenceUpdatesRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ReviewRoute: ReviewRoute,
   SignsRoute: SignsRoute,
   SubscribeRoute: SubscribeRoute,

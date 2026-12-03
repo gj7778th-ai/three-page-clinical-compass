@@ -1,5 +1,5 @@
 import { topicIds } from "@/lib/topics";
-import { PROCEDURE_PAGES } from "@/lib/procedurePages";
+import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -9,7 +9,7 @@ import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
 import { aidsForTopic } from "@/lib/gpAids";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
-import { presentationChapters, conditionSystems, conditions, skills, procedures, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
 
 const AUTISM_SHEETS = [1030, 1026, 1027, 1029, 1034, 1035, 1040, 1043, 1044];
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
@@ -106,7 +106,7 @@ function Index() {
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
-            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Emergencies · Part 3 Exam Studio{showProc ? " · Part 4 Procedures & Skin Surgery" : ""}{showCond ? ` · Part 5 ${conditions.length} Conditions` : ""}
+            Part 1 {catalogueItems.length} Presentations, Skills & Tools · Part 2 Emergencies · Part 3 Exam Studio{showProc ? " · Part 4 Procedures & Skin Surgery" : ""}{showCond ? ` · Part 5 ${conditions.length} Conditions by Specialty` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
             Written so far: {builtNumbers.size} of {catalogueItems.length} presentations{showCond ? ` · ${builtConditions.size} of ${conditions.length} conditions` : ""}
@@ -208,21 +208,17 @@ function Index() {
       {showProc && <>
       <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
       <Link to="/procedures" className="studio-btn mb-4 inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🩺 Open the Procedures & Skin Surgery Atlas (243 sheets)</Link>
-      {procedures.map((c, ci) => {
-        const k = "pr:" + c.name, isOpen = open === k;
-        return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${c.topics.some((t) => PROCEDURE_PAGES[t.t]) ? "" : "opacity-60 grayscale"}`}>
-            <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
-              <span className="text-sm font-normal"><span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span>PR{c.topics[0]?.seq}–PR{c.topics.at(-1)?.seq}</span>
-            </button>
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{c.topics.map((t) => <li key={t.seq}>{PROCEDURE_PAGES[t.t] ? <Link to="/procedure/$slug" params={{ slug: PROCEDURE_PAGES[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">PR{t.seq}</span><span className="min-w-0 break-words">{t.t} 🖼</span></Link> : <Placeholder label={`PR${t.seq}`} t={t.t} />}</li>)}</ul>}
-          </section>
-        );
-      })}
+      <div className="grid gap-2 sm:grid-cols-2">
+        {PROCEDURE_CATEGORIES.map((c, ci) => (
+          <Link key={c.id} to="/procedures" hash={`cat-${c.id}`} className={`sec ${COLORS[ci % 6]} block hover:opacity-90`}>
+            <div className="sec-h text-lg">{ci + 1}. {c.label}</div>
+            <p className="p-3 text-sm">{c.blurb}</p>
+          </Link>
+        ))}
+      </div>
       </>}
       {showCond && <>
-      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by System</h2>
+      <h2 id="conditions" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 5 – Conditions by Specialty</h2>
       {conditionSystems.map((sys, si) => {
         const subs = sys.subs.map((s) => ({ ...s, items: s.items.filter((c) => has(c.t, qc)) })).filter((s) => s.items.length);
         if (qc && !subs.length) return null;

@@ -42,7 +42,8 @@ function Subscribe() {
             <p className="mt-1"><span className="text-4xl font-bold">${p.price}</span> <span className="text-muted-foreground">AUD / year</span></p>
             <p className="mt-1 text-sm text-muted-foreground">{p.when}</p>
             <ul className="ticks mt-4 text-sm">{p.extra.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
-            <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">{i === 0 ? "Checkout opening soon" : "Available after completion"}</button>
+            {i === 0 ? <Link to="/account" className="mt-5 block w-full rounded-md bg-destructive px-4 py-2 text-center font-semibold text-destructive-foreground hover:opacity-90">Create account to subscribe</Link> : <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">Available after completion</button>}
+            {i === 0 && <p className="mt-2 text-center text-xs text-muted-foreground">Card checkout opens soon.</p>}
           </section>
         ))}
       </div>
@@ -50,6 +51,11 @@ function Subscribe() {
       <section className="mt-8 rounded-xl border bg-card p-6">
         <h2 className="text-xl font-bold">Included in both plans</h2>
         <ul className="ticks mt-3 grid gap-1 text-sm sm:grid-cols-2">{CORE.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
+      </section>
+      <section className="mt-8 rounded-xl border bg-card p-6">
+        <h2 className="text-xl font-bold">How to subscribe</h2>
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm"><li>Create your free account.</li><li>Choose a plan and pay by credit or debit card.</li><li>Your access starts straight away.</li></ol>
+        <p className="mt-3 text-sm">Refunds are available, less a 10% administrative fee. See the <Link to="/refund-policy" className="underline">refund policy</Link>.</p>
       </section>
       <p className="mt-6 text-xs text-muted-foreground">Prices in Australian dollars. GP Atlas is an educational reference and does not replace clinical judgement. See the <Link to="/foreword" className="underline">foreword</Link> for clinical and copyright notices.</p>
     </main>

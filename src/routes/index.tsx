@@ -23,6 +23,7 @@ function Title() {
       <nav className="flex justify-end gap-2 p-4">
         {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
         <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
+        <Link to={owner ? "/owner" : "/account"} className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">{owner ? "Owner dashboard" : "My account"}</Link>
         <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
       </nav>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
@@ -52,8 +53,8 @@ function Title() {
           </Link>
           <Link to="/book" hash="conditions" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
-            <div className="mt-1 font-display text-2xl font-bold">Conditions</div>
-            <div className="mt-2 text-sm opacity-80">Conditions by body system</div>
+            <div className="mt-1 font-display text-2xl font-bold">Conditions by Specialty</div>
+            <div className="mt-2 text-sm opacity-80">Conditions grouped by medical specialty</div>
           </Link>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
@@ -64,7 +65,7 @@ function Title() {
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
         </div>
       </main>
-      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved.</footer>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
     </div>
   );
 }

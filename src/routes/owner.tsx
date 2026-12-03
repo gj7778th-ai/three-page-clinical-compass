@@ -27,7 +27,7 @@ function OwnerPage() {
   };
   return (
     <main className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="mb-4 font-display text-3xl font-bold">Owner &amp; editor sign-in</h1>
+      <h1 className="mb-4 font-display text-3xl font-bold">{owner ? "Owner dashboard" : "Owner & editor sign-in"}</h1>
       {!email && <><p className="mb-4">Sign in with your Lovable account to review, edit, save or delete pages.</p>
         <Button type="button" variant="outline" onClick={signIn}><LovableMark />Continue with Lovable</Button></>}
       {email && <><p className="mb-2">Signed in as <b>{email}</b>.</p>
@@ -35,7 +35,17 @@ function OwnerPage() {
         <div className="flex gap-2"><Link to="/book" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Go to the Book</Link>
         <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button></div></>}
       {err && <p className="mt-3 text-red-700">{err}</p>}
-      {owner && <ReviewStatus />}
+      {owner && (
+        <section aria-label="Owner dashboard" className="mt-8">
+          <h2 className="mb-3 font-display text-2xl font-bold">Owner dashboard</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {([["/book", "📖 The Book – open any sheet to review, edit, save or delete"], ["/review", "📥 Review queue – approve recovered drafts"], ["/reference-updates", "🔄 Reference updates – yearly source check"], ["/atlas-dashboard", "📊 Sheet coverage – written and missing sheets"], ["/procedures", "🩺 Procedures atlas"], ["/exam-studio", "🎓 Exam Studio"]] as const).map(([to, label]) => (
+              <Link key={to} to={to} className="rounded-lg border bg-card p-4 font-semibold hover:border-primary hover:bg-secondary">{label}</Link>
+            ))}
+          </div>
+          <div className="mt-6"><ReviewStatus /></div>
+        </section>
+      )}
     </main>
   );
 }

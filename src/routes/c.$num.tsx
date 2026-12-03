@@ -206,18 +206,10 @@ function ConditionPage() {
             {findAllDrugs(c.title) ? <p className="mt-2"><b>All drug options:</b> {findAllDrugs(c.title)}</p> : null}
           </Box>
         </div>
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Box title="10. Referral" color="orange"><L items={l.referral} /></Box>
           <Box title="11. Follow-up & safety-netting" color="blue"><L items={l.followUp} /></Box>
           <Box title="12. Patient education" color="teal"><L items={l.patientEducation} /></Box>
-          <Box title="13. GP domains" color="purple">
-            <b>Screening</b><L items={l.gpDomains.screening} />
-            <b>Care plan</b><L items={l.gpDomains.carePlan} />
-            <b>Immunisation</b><L items={l.gpDomains.immunisation} />
-            {l.gpDomains.populationHealth?.length ? (<><b>Population health</b><L items={l.gpDomains.populationHealth} /></>) : null}
-            {l.gpDomains.depressionScreening?.length ? (<><b>Depression screening</b><L items={l.gpDomains.depressionScreening} /></>) : null}
-          </Box>
-          <Box title="14. Consultation script" color="blue"><p className="italic">{l.consultScript}</p></Box>
           <Box title="References" color="red"><L items={l.references} /></Box>
         </div>
       </div>

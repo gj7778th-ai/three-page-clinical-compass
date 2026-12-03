@@ -1,7 +1,9 @@
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useState } from "react";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
-import { groupAtlas, type AtlasEntry } from "@/lib/procedureAtlas";
+import { groupAtlas, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
+import { procedures } from "@/lib/chapters";
+import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 
 export const Route = createFileRoute("/procedures/")({
   loader: () => fetchSheetAsset<AtlasEntry[]>("/procedure-atlas/index.json"),
@@ -20,25 +22,54 @@ function Atlas() {
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Practical Procedures & Skin Surgery Atlas</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{all.length} procedure sheets in {groupAtlas(all).length} sections. Teaching drafts — verify doses and protocols against local guidance.</p>
+      <p className="mt-1 text-sm text-muted-foreground">{all.length} procedure sheets in {PROCEDURE_CATEGORIES.length} categories, plus the earlier PR topics. Teaching drafts — verify doses and protocols against local guidance.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search procedures…" aria-label="Search procedures" className="mt-4 w-full rounded-md border bg-background px-3 py-2" />
-      {groups.map((g) => (
-        <section key={g.id} className="mt-6">
-          <h2 className="font-display text-xl font-bold">{g.label} <span className="text-sm font-normal text-muted-foreground">· {g.items.length}</span></h2>
-          <p className="text-xs text-muted-foreground">{g.blurb}</p>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-            {g.items.map((e) => (
-              <li key={e.slug}>
-                <Link to="/procedures/$slug" params={{ slug: e.slug }} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary ${e.stub ? "opacity-60" : ""}`}>
-                  <span className="shrink-0 font-mono text-xs">{e.code}</span>
-                  <span className="min-w-0 break-words">{e.title}{e.stub && <span className="ml-1 text-xs text-muted-foreground">(outline)</span>}</span>
-                </Link>
-              </li>
+      <nav aria-label="Procedure categories" className="mt-4 flex flex-wrap gap-2">
+        {PROCEDURE_CATEGORIES.map((c) => <a key={c.id} href={`#cat-${c.id}`} className="rounded-md border bg-card px-3 py-1 text-sm hover:bg-secondary">{c.label}</a>)}
+      </nav>
+      {PROCEDURE_CATEGORIES.map((cat, ci) => {
+        const sub = groups.filter((g) => cat.sections.includes(g.id));
+        const pr = procedures.filter((c) => cat.prChapters.includes(c.name)).map((c) => ({ ...c, topics: c.topics.filter((t) => !ql || t.t.toLowerCase().includes(ql)) })).filter((c) => c.topics.length);
+        if (!sub.length && !pr.length) return null;
+        return (
+          <section key={cat.id} id={`cat-${cat.id}`} className="mt-8 scroll-mt-4">
+            <h2 className="rounded-md bg-navy px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{ci + 1}. {cat.label}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{cat.blurb}</p>
+            {sub.map((g) => (
+              <div key={g.id} className="mt-4">
+                <h3 className="font-display text-lg font-bold">{g.label} <span className="text-sm font-normal text-muted-foreground">· {g.items.length}</span></h3>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {g.items.map((e) => (
+                    <li key={e.slug}>
+                      <Link to="/procedures/$slug" params={{ slug: e.slug }} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary ${e.stub ? "opacity-60" : ""}`}>
+                        <span className="shrink-0 font-mono text-xs">{e.code}</span>
+                        <span className="min-w-0 break-words">{e.title}{e.stub && <span className="ml-1 text-xs text-muted-foreground">(outline)</span>}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-        </section>
-      ))}
-      {!groups.length && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
+            {pr.map((c) => (
+              <div key={c.name} className="mt-4">
+                <h3 className="font-display text-lg font-bold">{c.name} <span className="text-sm font-normal text-muted-foreground">· {c.topics.length}</span></h3>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {c.topics.map((t) => (
+                    <li key={t.seq}>
+                      {PROCEDURE_PAGES[t.t] ? (
+                        <Link to="/procedure/$slug" params={{ slug: PROCEDURE_PAGES[t.t]! }} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="shrink-0 font-mono text-xs">PR{t.seq}</span><span className="min-w-0 break-words">{t.t} 🖼</span></Link>
+                      ) : (
+                        <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 opacity-60"><span className="shrink-0 font-mono text-xs">PR{t.seq}</span><span className="min-w-0 break-words">{t.t} <span className="text-xs text-muted-foreground">(coming soon)</span></span></div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        );
+      })}
+      {!groups.length && !ql && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
     </main>
   );
 }
