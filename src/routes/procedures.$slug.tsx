@@ -34,7 +34,12 @@ function Sheet() {
           </div>
         </section>
       ))}
-      {p.plates.map((pl, i) => <img key={i} src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="mt-4 w-full rounded-md border bg-white" />)}
+      {p.plates.map((pl, i) => (
+        <figure key={i} className="mt-4">
+          <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
+          {pl.unverified && <figcaption className="mt-1 text-xs text-muted-foreground">Illustration unverified — check before clinical use.</figcaption>}
+        </figure>
+      ))}
       {p.checklist.length > 0 && (
         <section className="mt-4 rounded-md border p-4 text-sm">
           <h2 className="mb-2 text-lg font-bold">Procedure checklist <span className="text-xs font-normal text-muted-foreground">{Object.values(done).filter(Boolean).length}/{p.checklist.length}</span></h2>

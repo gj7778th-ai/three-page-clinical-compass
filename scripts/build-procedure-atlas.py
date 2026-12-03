@@ -19,6 +19,9 @@ for b in ["b6", "b8", "b9"]:
     for p in glob.glob(f"{d}/sheets/*.json"): bodies[os.path.basename(p)[:-5]] = json.load(open(p))  # later batch replaces
     for p in glob.glob(f"{d}/diagrams/*.svg"): shutil.copy(p, f"{O}/diagrams/")
 PLATE = {"08": "cricothyroidotomy_plate.png"}
+POSTERS = {}  # owner poster illustrations (unverified), pointer files in src/assets/procedure-atlas
+for f, slug in sorted(json.load(open(f"{S}/posters.json")).items()):
+    POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True})
 index = []
 for c in cat:
     body = bodies.get(c["slug"])
@@ -28,7 +31,7 @@ for c in cat:
     plates = [{"url": urls[PLATE.get(n, f"skin_plate_{n}.webp")]} for n in c.get("plates", []) if PLATE.get(n, f"skin_plate_{n}.webp") in urls]
     summary = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", c.get("summary") or "").strip()[:220]
     json.dump({"slug": c["slug"], "code": c["code"], "title": c["title"], "section": c["section"], "source": c.get("source"),
-               "difficulty": c.get("difficulty"), "sections": secs, "checklist": body.get("checklist", []), "plates": plates},
+               "difficulty": c.get("difficulty"), "sections": secs, "checklist": body.get("checklist", []), "plates": POSTERS.get(c["slug"], []) + plates},
               open(f"{O}/{c['slug']}.json", "w"), ensure_ascii=False)
     index.append({"slug": c["slug"], "code": c["code"], "num": c["num"], "title": c["title"], "section": c["section"],
                   "summary": summary, "stub": words < 120})
