@@ -64,7 +64,7 @@ function Title() {
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
         </div>
       </main>
-      <footer className="border-t p-4 text-center text-sm text-muted-foreground">A service by Vita Clinical Education. All rights reserved. © 2026</footer>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved.</footer>
     </div>
   );
 }

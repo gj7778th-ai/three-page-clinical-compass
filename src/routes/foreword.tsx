@@ -89,7 +89,7 @@ function Foreword() {
         </section>
         <section className="rounded-xl border-l-4 border-sec-green bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-green">Copyright</h3>
-          <p className="mt-2">© GP Atlas. All rights reserved. The text, sheet layouts, structures, clinical templates, question banks and design patterns in this work are protected. No part may be reproduced, copied, adapted, stored or transmitted in any form, and its patterns and formats may not be imitated, without prior written permission from the GP Atlas team.</p>
+          <p className="mt-2">© 2026 Vita Clinical Education. All rights reserved. The text, sheet layouts, structures, clinical templates, question banks and design patterns in this work are protected. No part may be reproduced, copied, adapted, stored or transmitted in any form, and its patterns and formats may not be imitated, without prior written permission from Vita Clinical Education.</p>
         </section>
       </article>
     </main>
