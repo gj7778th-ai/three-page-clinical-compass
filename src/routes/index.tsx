@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
+import logoAsset from "@/assets/vita-clinical-education-logo.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 
@@ -30,7 +31,16 @@ function Title() {
         <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
       </nav>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
-        <div className="mb-4 text-5xl text-destructive">❤</div>
+        <div className="mb-6 flex justify-center">
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-border/70 sm:p-5">
+            <img
+              src={logoAsset.url}
+              alt="Vita Clinical Education"
+              className="h-36 w-36 object-contain sm:h-44 sm:w-44"
+              draggable={false}
+            />
+          </div>
+        </div>
         <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">A reference resource for general practitioners, family physicians and other medical and nursing professionals.</p>
         <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
