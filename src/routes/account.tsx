@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsOwner } from "@/lib/owner";
-import { useSubscription, isActiveSub } from "@/lib/subscription";
+import { useSubscription } from "@/lib/subscription";
+import { SubscriberDashboard } from "@/components/SubscriberDashboard";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [{ title: "My account – GP Atlas" }, { name: "description", content: "Create a GP Atlas account or sign in to subscribe." }, { name: "robots", content: "noindex" }] }),
@@ -18,7 +19,6 @@ function Account() {
   const [email, setEmail] = useState<string | null>(null);
   const [uid, setUid] = useState<string | null>(null);
   const { data: sub } = useSubscription(uid);
-  const active = isActiveSub(sub);
   const [mode, setMode] = useState<"signup" | "signin" | "forgot">("signup");
   const [form, setForm] = useState({ email: "", password: "" });
   const [msg, setMsg] = useState<string | null>(null);
@@ -47,15 +47,13 @@ function Account() {
     if (r.error) setMsg("Sign-in did not complete. Please try again.");
   };
   return (
-    <main className="mx-auto max-w-md px-4 py-12">
+    <main className="mx-auto max-w-xl px-4 py-12">
       <Link to="/" className="text-sm underline">← GP Atlas</Link>
       {email ? (
         <section className="mt-6 space-y-4">
           <h1 className="font-display text-3xl font-bold">My account</h1>
           <p>Signed in as <b>{email}</b>.</p>
-          <div className="rounded-lg border bg-card p-4"><p className="font-semibold">Subscription</p>{active ? <p className="text-sm">✔ Introductory plan active{sub?.current_period_end ? ` until ${new Date(sub.current_period_end).toLocaleDateString("en-AU")}` : ""}.</p> : <><p className="text-sm text-muted-foreground">No active subscription yet. If you have just paid, it can take a minute to show.</p>
-            <Link to="/subscribe" className="mt-3 inline-block rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground">Choose a plan</Link></>}
-            <p className="mt-2 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – 10% administrative fee.</p></div>
+          <SubscriberDashboard sub={sub} />
           {owner && <Link to="/owner" className="block rounded-md bg-navy px-4 py-2 text-center font-semibold text-primary-foreground">Open owner dashboard</Link>}
           <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button>
         </section>

@@ -150,3 +150,6 @@
 - [ ] Add aesthetic procedures category and sheets; fill remaining missing/outline procedure sheets
 - [x] Import the completed 96-KFP batch; verify answer keys and 1,443 distinct KFPs in the combined original/new bank.
 - [ ] Continue KFP expansion from 1,443 to the 1,500 target (57 remaining; no writer currently running).
+
+- [x] KFP practice quiz page (/exam-studio/kfp) over all 1,443 KFPs
+- [x] Subscriber dashboard (needs a test payment to verify): status, payment history, renew/cancel (Stripe portal)

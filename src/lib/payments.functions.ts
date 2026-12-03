@@ -57,3 +57,33 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
+const envOk = (e: StripeEnv) => { if (e !== "sandbox" && e !== "live") throw new Error("Invalid environment"); };
+
+/** Stripe-hosted billing page to renew, cancel or change card. */
+export const createPortalSession = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { returnUrl: string; environment: StripeEnv }) => { envOk(data.environment); return data; })
+  .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
+    const { data: sub } = await context.supabase.from("subscriptions").select("stripe_customer_id").eq("user_id", context.userId).eq("environment", data.environment).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (!sub?.stripe_customer_id) return { error: "No subscription found yet." };
+    try {
+      const portal = await createStripeClient(data.environment).billingPortal.sessions.create({ customer: sub.stripe_customer_id, return_url: data.returnUrl });
+      return { url: portal.url };
+    } catch (error) { return { error: getStripeErrorMessage(error) }; }
+  });
+
+export type InvoiceRow = { id: string; status: string | null; amount: number; currency: string; created: string | null; url: string | null };
+
+/** Payment history for the signed-in user's own customer record. */
+export const getPaymentHistory = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { environment: StripeEnv }) => { envOk(data.environment); return data; })
+  .handler(async ({ data, context }): Promise<{ invoices: InvoiceRow[] } | { error: string }> => {
+    const { data: sub } = await context.supabase.from("subscriptions").select("stripe_customer_id").eq("user_id", context.userId).eq("environment", data.environment).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (!sub?.stripe_customer_id) return { invoices: [] };
+    try {
+      const list = await createStripeClient(data.environment).invoices.list({ customer: sub.stripe_customer_id, limit: 50 });
+      return { invoices: list.data.map((i) => ({ id: i.id ?? "", status: i.status ?? null, amount: (i.amount_paid ?? 0) / 100, currency: i.currency, created: i.created ? new Date(i.created * 1000).toISOString() : null, url: i.hosted_invoice_url ?? null })) };
+    } catch (error) { return { error: getStripeErrorMessage(error) }; }
+  });
