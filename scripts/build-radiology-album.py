@@ -55,3 +55,5 @@ body = f"""<h1>Radiology Album – Family Medicine Imaging</h1>
 {css}<div class="ra-bar"><input id="ra-q" placeholder="Search topic…" aria-label="Search topic"><select id="ra-m" aria-label="Modality"><option value="">All modalities</option>{"".join(f'<option>{e(x)}</option>' for x in mods)}</select></div>
 <section><h2>Normal CT – anatomy strip (one study)</h2><div class="ra-strip">{st}</div></section>{secs}{js}"""
 open(OUT, "w").write(body); print("wrote", OUT, "pictures", n, "strip", sum(1 for s in strip if A.get(s['file'])))
+if os.path.exists(f"{D}/sourced-images.json"):
+    subprocess.run(["python3", "-B", "scripts/attach-sourced-radiology.py"], check=True)

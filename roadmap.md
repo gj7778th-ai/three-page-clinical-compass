@@ -1,7 +1,8 @@
 # Roadmap
 ## Chapter corrections — 4 Dec 2026
+- [x] Source, re-host and verify nine real licensed Radiology Album scans; retain attribution and exact clinical target matching (41 pictures now displayed).
 - [x] Investigate imaging atlas: all 8 omitted diagnostic PDF pictures restored; representative pictures load in all three atlases.
-- [ ] Radiology Album remaining 346 picture slots — uploaded album/reel/acquisition packs and radiology DOCX files contain registers/links, not image files; 24 clinical sources plus 8 anatomy pictures are present. Additional clinically matched licensed images still need sourcing.
+- [ ] Radiology Album remaining 337 picture slots — uploaded packs contain registers/links, not image files; further sourcing is blocked by Wikimedia rate limits (332 searches refused). Discovery progress is saved; retry tooling stops on refusal instead of sending further requests.
 - [x] Add the newly uploaded complete exam-attempt chapter at the top of Exam Studio.
 - [x] Place the CBD marking guide in Exam Studio, preserving its existing address and full text.
 - [x] Record standing project instruction: never cut or trim supplied chapter text or pictures; remove only the owner’s prompts to ChatGPT.
