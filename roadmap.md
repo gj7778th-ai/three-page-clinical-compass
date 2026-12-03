@@ -106,7 +106,7 @@
 - [ ] Owner review queue: list AI-drafted sheets, approve/edit/track (builds on existing owner tools)
 - [x] Owner-only Edit/Review/Save/Delete bar at bottom of every sheet
 - [ ] Write new sheets for the empty emergency categories (abdominal, eye, diabetic)
-- [ ] StAMPS player: 3 detailed tasks with the same intro pages
+- [x] StAMPS uses the shared per-task player.
 - [x] Small font for references at end of sheets
 - [ ] Emergency template sheets (EMG-001…) in the 17-section template, priority 1–2 first; shown in the Emergencies chapter
 - [ ] Companion modules: ECG, paediatric doses, reception triage, drills/trolley, rural retrieval
@@ -191,9 +191,12 @@
 - [x] 170 CBD cases into Exam Studio as 30-minute playable cases (raw chat copies saved in drafts/chat-extracts/cbd/raw)
 
 ## Open (3 Dec 2026)
-- [ ] CBD marking guide with examiner criteria; align auto-ticked checklist with it.
-- [ ] Review CBD 1–170 for incorrect doses, thresholds, model answers (report for owner).
+- [x] CBD marking guide and category ratings.
+- [x] CBD dose review report (owner to edit).
 - [ ] Exam Studio quality scan: short MCQ/EMQ stems, KFP < 8 lines, giveaways; rewrite to standard.
-- [ ] StAMPS player: per-task answer, dictate, prompt and material tabs check.
-- [ ] Merge owner's GitHub Exam Studio cases with GP Atlas bank (check what is already merged).
+- [x] StAMPS uses the shared per-task player.
+- [x] GitHub Exam Studio bank already merged (identical files).
 - [ ] Blend uploads: GT-Atlas-main, gp-exam-atlas-main_1, PF/ECP chapters pack, Drug Overdose & Antidotes, Exam Studio Lovable Instructions.
+- [ ] Rewrite below-standard items from the quality scan (1,731 short MCQ stems, 1,462 uneven options, 800 AI KFPs under 8 lines, 2,079 short EMQ cases); owner's 1,000 original KFPs kept unchanged unless owner approves.
+- [ ] Write original-wording procedure sheets for the 218 Pfenninger/ECP chapters not yet in the atlas (register in drafts/chat-extracts/raw/pf-ecp-chapters-register.csv).
+- [ ] Review the Exam Studio build spec (drafts/exam-studio-spec) against the current Exam Studio.

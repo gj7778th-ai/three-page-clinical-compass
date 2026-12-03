@@ -1,0 +1,858 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gp-atlas:exam-studio:authoring-draft:v1",
+  "title": "Proposed GP Atlas exam item authoring contract",
+  "description": "Draft import contract. Cross-field rules, source validation and reviewer approvals required separately. Never use to enable runtime generation or scoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "examId",
+    "blueprintVersion",
+    "candidateLevel",
+    "jurisdiction",
+    "formatId",
+    "questionFormat",
+    "clinicalDomain",
+    "difficulty",
+    "caseStem",
+    "expectedResponse",
+    "answerKey",
+    "explanation",
+    "safetyCriticalErrors",
+    "sourceLinks",
+    "reviewStatus",
+    "officialEndorsement",
+    "practiceOnly",
+    "tasks",
+    "mapping"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "examId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blueprintVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateLevel": {
+      "enum": [
+        "undergraduate",
+        "postgraduate",
+        "custom"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formatId": {
+      "enum": [
+        "MCQ",
+        "EMQ",
+        "KFP",
+        "MSQ",
+        "SAQ",
+        "VSAQ",
+        "CCE-encounter",
+        "CCE-discussion",
+        "OSCE",
+        "StAMPS",
+        "CBD",
+        "SCA",
+        "CSA",
+        "Viva",
+        "VCE"
+      ]
+    },
+    "questionFormat": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clinicalDomain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty": {
+      "enum": [
+        "foundation",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "setting": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseStem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateInstructions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedResponse": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "one",
+            "one-per-stem",
+            "fixed",
+            "all",
+            "constructed",
+            "performance",
+            "oral",
+            "retrospective"
+          ]
+        },
+        "requiredCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "reuseAllowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "timeSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "answerKey": {
+      "type": "object",
+      "required": [
+        "modelAnswer"
+      ],
+      "properties": {
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correctOptionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "acceptedAlternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "requiredUnits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "practiceTotalMarks": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "correct",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "emqStems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "stem",
+          "correctOptionId",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correctOptionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nearestDistractors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "instruction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "instruction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stageId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "taskId",
+          "domain",
+          "behavior",
+          "acceptedAlternatives",
+          "critical"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "behavior": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptedAlternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "practiceMarks": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reveal",
+          "examinerQuestion",
+          "modelAnswer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reveal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "examinerQuestion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modelAnswer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "neutralCue": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "actorScript": {
+      "type": "object",
+      "required": [
+        "openingLine",
+        "factsOnRequest",
+        "concerns"
+      ],
+      "properties": {
+        "openingLine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "factsOnRequest": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "intent",
+              "response"
+            ],
+            "properties": {
+              "intent": {
+                "type": "string",
+                "minLength": 1
+              },
+              "response": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "concerns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "volunteeredFacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "longitudinalRecords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "encounterLabel",
+          "record"
+        ],
+        "properties": {
+          "encounterLabel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "fictionalRetrospectiveRecord": {
+      "type": "boolean"
+    },
+    "resourceContext": {
+      "type": "string",
+      "minLength": 1
+    },
+    "investigations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "result"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "referenceInterval": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timepoint": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "safetyCriticalErrors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "taskId",
+          "trigger",
+          "harm",
+          "saferAction"
+        ],
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "harm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "saferAction": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "sourceLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "locator",
+          "reviewStatus"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "gp-atlas",
+              "clinical-guideline",
+              "official-blueprint",
+              "prep-advice",
+              "image"
+            ]
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editionOrDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verifiedOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "reviewStatus": {
+            "enum": [
+              "pending",
+              "verified"
+            ]
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "mapping": {
+      "type": "object",
+      "required": [
+        "gpAtlasPaths"
+      ],
+      "properties": {
+        "gpAtlasPaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "presentationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "conditionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviewStatus": {
+      "const": "draft-clinical-review-required"
+    },
+    "officialEndorsement": {
+      "const": false
+    },
+    "practiceOnly": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "MCQ"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "EMQ"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "options",
+          "emqStems"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "KFP"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "MSQ"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "CCE-encounter"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "actorScript",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "CCE-discussion"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "stages",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "OSCE"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "StAMPS"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "resourceContext",
+          "stages",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "CBD"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "longitudinalRecords",
+          "fictionalRetrospectiveRecord",
+          "stages",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "SCA"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "actorScript",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "CSA"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "required": [
+          "actorScript",
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "formatId": {
+            "const": "CBD"
+          }
+        },
+        "required": [
+          "formatId"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fictionalRetrospectiveRecord": {
+            "const": true
+          },
+          "longitudinalRecords": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}
