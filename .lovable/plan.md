@@ -15,3 +15,17 @@ Bring the 170 ACRRM-style case-based discussions from our chat into Exam Studio 
 - Files: drafts/chat-extracts/cbd/*.md are converted to public/exam-studio/cbd-*.json chunks by a deterministic script (scripts/import-cbd.mjs) that checks the whole batch and creates files only when they don't exist yet. It also adds a cbd count to index.json.
 - Player: reuse StationPlayer with a new "cbd" kind (30 min, 3–4 tasks). Progress is stored in the existing progress record. No AI runs while the app is in use.
 - Cases the chat never fully wrote are listed as missing and are not invented.
+
+# One-page summary redesign
+
+Make every one-page summary look polished and easy to scan.
+
+## Steps
+1. Set the whole summary in Calibri, falling back to Carlito and Arial when Calibri isn't available.
+2. Give each section a coloured header: questions, causes, examination, investigations, red flags and management.
+3. Show the patient's opening words in purple. Show key words, test names, management options (physio, paracetamol, surgery, refer) and medicines in green. Show topic headings in their section colour.
+4. Use clean cards with soft borders, tight spacing and no empty gaps. Lay it out in two columns on desktop and one column on mobile.
+5. Check it in the browser on P241 (rash) and P271 (earache), on desktop and mobile.
+
+## Technical details
+- Keep the styling in the shared Quick Look renderer and src/styles.css tokens. The content logic doesn't change.
