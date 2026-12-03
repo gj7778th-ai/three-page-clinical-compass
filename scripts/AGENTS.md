@@ -3,3 +3,4 @@
 - MCQ writer topics: 40% catalogue presentations / 60% conditions.json, unused first, internal tag from=P#/C#; topic field = section, never the title — why: owner 2 Dec 2026; titles would reveal answers.
 - Exam bank targets: EMQ 5000 cases, KFP 1500 (TARGET in scripts/generate-exam-items.mjs) — why: owner 3 Dec 2026.
 - 40% of new MCQs are step-on items (STEP_ON: medicine→test, result→management, initial→further management; internal tag step_on) — why: owner 3 Dec 2026, RACGP/ACRRM sample style.
+- Radiology Album: scripts/build-radiology-album.py (drafts/radiology-album → public/chat-guides/radiology-album.html; Wikimedia pictures re-hosted once, pointers cached in assets.json; rerun to fill skipped ones) — why: bundle-free, no hotlinking.

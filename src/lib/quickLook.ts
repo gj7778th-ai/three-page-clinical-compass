@@ -88,3 +88,15 @@ export function mentalHealthQuickLook(p: Record<string, unknown>): QuickRow[] {
     { title: "Must-do assessments", tone: "orange", items: MH_ASSESS },
   ];
 }
+
+const strs = (x: unknown): string[] =>
+  Array.isArray(x) ? x.map((v) => (typeof v === "string" ? v : v && typeof v === "object" ? Object.values(v as Any).filter((s) => typeof s === "string").join(" — ") : "")).filter(Boolean) : [];
+
+/** One-page 1–2 minute summary extras: patient wording, causes table columns, management/disposal tips. */
+export function onePageSummary(p: Any) {
+  const d = (p["differentials"] ?? {}) as Any;
+  const wording = [p["presentation"], p["subtitle"]].filter((v): v is string => typeof v === "string" && !!v);
+  const causes = { common: list(d["common"]), rare: list(d["lessCommon"]), veryRare: list(d["rare"]) };
+  const tips = [...strs(p["takeHome"]).slice(0, 4), ...strs(p["referral"]).slice(0, 3).map((r) => `Refer/dispose: ${r}`), ...strs(p["safetyNet"]).slice(0, 2).map((s) => `Safety-net: ${s}`)];
+  return { wording, causes, tips };
+}

@@ -159,3 +159,5 @@
 - [ ] Write missing mental-health presentations (AI-drafted, unreviewed)
 - [ ] Label all remaining Part 4 pictures (A, B, C… with captions), section by section
 - [x] Picture editor for owner/editors (per-picture instructions, listed on owner dashboard)
+
+- One-page 1–2 minute summary per Part 1 presentation (wording, key questions, common/rare/very rare causes table, investigations, not-to-miss, management/disposal tips; non-clinical: steps + tips)
