@@ -153,3 +153,6 @@
 
 - [x] KFP practice quiz page (/exam-studio/kfp) over all 1,443 KFPs
 - [x] Subscriber dashboard (needs a test payment to verify): status, payment history, renew/cancel (Stripe portal)
+- [~] (writer running) Write remaining 57 KFPs and rebuild bank to 1,500
+- [x] Implant sheet: removal tips + more accurate pictures
+- [ ] Implant sheet pictures: waiting for owner's accurate pictures (AI ones removed)

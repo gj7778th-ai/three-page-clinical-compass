@@ -30,7 +30,7 @@ def tidy(md: str) -> str:
 cat = json.load(open(f"{S}/base/catalog.json"))
 bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/base/procedures/*.json")}
 shutil.rmtree(O, ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10"]:
+for b in ["b6", "b8", "b9", "b10", "b11"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}
