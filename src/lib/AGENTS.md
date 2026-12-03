@@ -2,3 +2,4 @@
 - Brief EBM chapters: src/lib/ebmAids.ts, appended to GP_AIDS last (cards/quiz/guide fields) — why: owner; numbers stable.
 - Parts 4–5 sheets are not static files: they sit in the private hidden-sheets bucket (pack with scripts/upload-hidden-sheets.py, upload the 3 bundles) and load via getHiddenSheet (owner/editor or public flag in src/lib/publicFlags.ts); pages are ssr:false — why: direct URLs must not expose unfinished content.
 - Reading guides art-of-consultation, genetic-counselling, rural-remote-medicine (scripts/build-rural-chapter.py); CBD ratings suggested per examiner category (cbd.ts); quality/dose scans are read-only reports — why: static, owner edits from reports.
+- Role-check SQL is tested in roleChecks.test.ts against the migration file in in-memory Postgres (pglite) — why: the sandbox cannot act as signed-in users on the live database.
