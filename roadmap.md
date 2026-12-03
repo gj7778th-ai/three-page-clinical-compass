@@ -200,3 +200,4 @@
 - [ ] Rewrite below-standard items from the quality scan (1,731 short MCQ stems, 1,462 uneven options, 800 AI KFPs under 8 lines, 2,079 short EMQ cases); owner's 1,000 original KFPs kept unchanged unless owner approves.
 - [ ] Write original-wording procedure sheets for the 218 Pfenninger/ECP chapters not yet in the atlas (register in drafts/chat-extracts/raw/pf-ecp-chapters-register.csv).
 - [ ] Review the Exam Studio build spec (drafts/exam-studio-spec) against the current Exam Studio.
+- [ ] Unfinished parts (Procedures, Conditions, unwritten sheets) hidden from public, including direct links and sheet files.

@@ -88,7 +88,7 @@ function Title() {
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
         </div>
       </main>
-      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
     </div>
   );
 }

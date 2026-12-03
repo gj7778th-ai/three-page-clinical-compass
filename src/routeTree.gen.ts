@@ -24,6 +24,7 @@ import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
 import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferenceUpdatesRouteImport } from './routes/reference-updates'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -32,6 +33,7 @@ import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as TelehealthNoteRouteImport } from './routes/telehealth-note'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
@@ -134,6 +136,11 @@ const PreviewRoute = PreviewRouteImport.update({
   path: '/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReferenceUpdatesRoute = ReferenceUpdatesRouteImport.update({
   id: '/reference-updates',
   path: '/reference-updates',
@@ -172,6 +179,11 @@ const SymptomsRoute = SymptomsRouteImport.update({
 const TelehealthNoteRoute = TelehealthNoteRouteImport.update({
   id: '/telehealth-note',
   path: '/telehealth-note',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CNumRoute = CNumRouteImport.update({
@@ -322,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -330,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -373,6 +387,7 @@ export interface FileRoutesByTo {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -381,6 +396,7 @@ export interface FileRoutesByTo {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -425,6 +441,7 @@ export interface FileRoutesById {
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -433,6 +450,7 @@ export interface FileRoutesById {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
@@ -478,6 +496,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -486,6 +505,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -529,6 +549,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -537,6 +558,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -580,6 +602,7 @@ export interface FileRouteTypes {
     | '/owner'
     | '/panels'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -588,6 +611,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
@@ -632,6 +656,7 @@ export interface RootRouteChildren {
   OwnerRoute: typeof OwnerRoute
   PanelsRoute: typeof PanelsRoute
   PreviewRoute: typeof PreviewRoute
+  PrivacyRoute: typeof PrivacyRoute
   ReferenceUpdatesRoute: typeof ReferenceUpdatesRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -640,6 +665,7 @@ export interface RootRouteChildren {
   SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
   TelehealthNoteRoute: typeof TelehealthNoteRoute
+  TermsRoute: typeof TermsRoute
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
   EcgSlugRoute: typeof EcgSlugRoute
@@ -775,6 +801,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reference-updates': {
       id: '/reference-updates'
       path: '/reference-updates'
@@ -829,6 +862,13 @@ declare module '@tanstack/react-router' {
       path: '/telehealth-note'
       fullPath: '/telehealth-note'
       preLoaderRoute: typeof TelehealthNoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/c/$num': {
@@ -1032,6 +1072,7 @@ const rootRouteChildren: RootRouteChildren = {
   OwnerRoute: OwnerRoute,
   PanelsRoute: PanelsRoute,
   PreviewRoute: PreviewRoute,
+  PrivacyRoute: PrivacyRoute,
   ReferenceUpdatesRoute: ReferenceUpdatesRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -1040,6 +1081,7 @@ const rootRouteChildren: RootRouteChildren = {
   SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
   TelehealthNoteRoute: TelehealthNoteRoute,
+  TermsRoute: TermsRoute,
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,
   EcgSlugRoute: EcgSlugRoute,

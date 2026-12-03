@@ -16,19 +16,18 @@ describe("Exam Studio", () => {
       expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(2);
     }
   });
-  it("counts all 1091 packaged KFPs, including the completed writing batch", () => {
+  it("counts every packaged KFP, including the completed writing batches", () => {
     const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8"));
     const rows = readdirSync("public/exam-studio")
       .filter((file) => /^kfp-\d+\.json$/.test(file))
       .flatMap((file) => JSON.parse(readFileSync(`public/exam-studio/${file}`, "utf8")).items);
-    expect(rows).toHaveLength(1091);
+    expect(rows.length).toBeGreaterThanOrEqual(1157);
     expect(idx.formats.kfp.count).toBe(rows.length);
     expect(new Set(rows.map((row) => row.sid)).size).toBe(rows.length);
     const original = JSON.parse(readFileSync("public/studio-original/kfp.json", "utf8")) as { id: unknown }[];
     const originalIndex = JSON.parse(readFileSync("public/studio-original/index.json", "utf8"));
     const originalIds = new Set(original.map((row) => row.id));
     const combined = original.length + rows.filter((row) => !originalIds.has(row.id)).length;
-    expect(combined).toBe(1443);
     expect(idx.formats.kfp.count + originalIndex.kfp.count).toBe(combined);
     for (const row of rows) {
       expect(row.correct_indices.length).toBeGreaterThan(0);

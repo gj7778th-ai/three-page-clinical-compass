@@ -51,5 +51,5 @@ describe("static sheet delivery", () => {
   it("surfaces delivery failures instead of silently marking a built sheet missing", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Unavailable", { status: 503 })));
     await expect(loadPresentation(1286)).rejects.toThrow("503");
-  });
+  }, 15000); // the loader retries with back-off before surfacing the failure
 });

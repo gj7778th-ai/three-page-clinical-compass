@@ -70,7 +70,7 @@ function Subscribe() {
       <section className="mt-8 rounded-xl border bg-card p-6">
         <h2 className="text-xl font-bold">How to subscribe</h2>
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm"><li>Create your free account.</li><li>Choose a plan and pay by credit or debit card.</li><li>Your access starts straight away.</li></ol>
-        <p className="mt-3 text-sm">Refunds are available, less a 10% administrative fee. See the <Link to="/refund-policy" className="underline">refund policy</Link>.</p>
+        <p className="mt-3 text-sm">Refunds are available, less a 10% administrative fee. See the <Link to="/refund-policy" className="underline">refund policy</Link>, <Link to="/terms" className="underline">terms of use</Link> and <Link to="/privacy" className="underline">privacy policy</Link>.</p>
       </section>
       <p className="mt-6 text-xs text-muted-foreground">Prices in Australian dollars. GP Atlas is an educational reference and does not replace clinical judgement. See the <Link to="/foreword" className="underline">foreword</Link> for clinical and copyright notices.</p>
     </main></>

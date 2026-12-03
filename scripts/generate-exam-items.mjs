@@ -1,13 +1,13 @@
 // DEVELOPMENT ONLY. Writes missing Exam Studio items with AI (owner approved, 29 Nov 2026), marked
 // "AI-drafted, unreviewed", into drafts/ai-generated/exam/; then rebuild with scripts/import-exam-studio.py.
 // The published app makes no AI calls. Usage: bun scripts/generate-exam-items.mjs --format mcq --calls 10 --per 20
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync as readDir } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@lovable.dev/ai-gateway';
 
 export const MODEL = 'openai/gpt-6.1-terra';
-const TARGET = { mcq: 5000, emq: 5000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (target counts cases)
+const TARGET = { mcq: Number(process.env.MCQ_TARGET ?? 5000), emq: 5000, kfp: 1500, stamps: 1000, cce: 670, osce: 670 }; // owner 3 Dec 2026: CCE/OSCE 670; MCQ_TARGET for SBA top-ups // emq = sets of 8–10 cases (target counts cases)
 const SHAPE = {
   mcq: '{"title","scenario" (AKT-style vignette of 2-4 lines, 35-50 words of symptoms, signs, concerns, ongoing conditions and home/work circumstances, with results allowed only if none on its own gives the diagnosis away (up to 120 only when it includes a lab table, chart or pathology report), like Oxford/Nasir Shah books: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"facts":[dot points holding every vital sign, BMI, measurement, test result and current medicine, with exact numbers; keep these numbers out of the scenario paragraph, which is about 45 words / 4 lines],"question_type","options":[5 short strings, each 1-10 words, realistic and homogeneous, all plausible, relevant distractors a good candidate might pick; never absurd, unrelated or answer-revealing; no source, book or exam named; invented patient names],,"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
   emq: '{"theme","question_type","lead_in","options":[12-15 strings, all of the question_type kind, 1-6 words each],"vignettes":[8-10 x {"stem","answer_index","answer_text","brief_explanation"}]}',
@@ -399,9 +399,14 @@ if (process.argv.includes('--emq-leadin')) {
 const PRES_T = JSON.parse(readFileSync('src/data/catalogue.json', 'utf8')).map((x) => ({ id: 'P' + x.n, t: x.t, g: String(x.s ?? 'general practice').replace(/^@/, '') }));
 const COND_T = JSON.parse(readFileSync('src/data/conditions.json', 'utf8')).map((x) => ({ id: 'C' + x.n, t: x.t, g: x.sys ?? 'general practice' }));
 const USED_F = resolve('drafts/ai-generated/mcq-topics-used.json'); const USED = new Set(existsSync(USED_F) ? JSON.parse(readFileSync(USED_F, 'utf8')) : []);
+// --from-cases (CCE/OSCE): topics are CBD, StAMPS and KFP case titles, adapted with new names, ages and numbers (owner 3 Dec 2026).
+const FROM_CASES = process.argv.includes('--from-cases');
+const CASE_T = FROM_CASES ? [...readDir('public/exam-studio/cbd').filter((f) => f.startsWith('CBD-')).map((f) => JSON.parse(readFileSync('public/exam-studio/cbd/' + f, 'utf8')).title),
+  ...['stamps', 'kfp'].flatMap((k) => JSON.parse(readFileSync(`public/studio-original/${k}.json`, 'utf8')).map((r) => r.title).filter(Boolean))] : [];
+const SBA = process.argv.includes('--sba');
 for (let c = 0; c < calls; c++) {
   if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
-  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = FROM_CASES && CASE_T.length ? `a station adapted from this case (change names, ages, numbers and setting; keep the ${fmt.toUpperCase()} format): ${CASE_T[Math.floor(Math.random() * CASE_T.length)]}` : TOPICS[Math.floor(Math.random() * TOPICS.length)];
   // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
   let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
   // 40% "step already taken → next step" MCQs (owner 3 Dec 2026, from RACGP/ACRRM samples); internal tag step_on only.
@@ -413,7 +418,7 @@ for (let c = 0; c < calls; c++) {
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
-      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
+      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}${SBA && fmt === 'mcq' ? ' Single-best-answer (SBA) pattern: one best answer and four plausible, homogeneous options of similar length; never all/none of the above.' : ''}` }],
       text: { format: { type: 'json_object' } } });
     items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype, ...(stepOn ? { step_on: stepOn.key } : {}) } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic: fromTag ? topic0 && (fromTag.startsWith('P') ? PRES_T : COND_T).find((x) => x.id === fromTag).g : topic, ...(fromTag ? { from: fromTag } : {}), source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
