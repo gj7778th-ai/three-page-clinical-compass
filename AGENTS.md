@@ -60,3 +60,4 @@
 - PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
 - Page 1: Step 1 then Step 2; variant ddx on ddx page — why: owner.
 
+- FACRRM-style CBD cases (/exam-studio/cbd): chat drafts kept verbatim in drafts/chat-extracts/cbd/raw → scripts/import-cbd.mjs (dry-run default, first occurrence of a case number wins, exclusive create) → public/exam-studio/cbd/*.json; dedicated CbdPlayer (30 min, task tabs, prompt/material buttons, auto-ticked checklist 60% + five self-rated ACRRM categories 40%, fail gate, summary) with marking rules in src/lib/cbd.ts (tested); progress in localStorage gp-atlas-cbd-progress-v1 — why: CBD flow differs from CCE/OSCE StationPlayer; static, zero runtime AI.

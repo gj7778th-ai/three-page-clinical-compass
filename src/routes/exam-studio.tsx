@@ -61,7 +61,7 @@ function Studio() {
       <h1 className="studio-heading font-display text-3xl font-bold">Exam Studio</h1>
       <EducationNotice />
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/kfp" className="rounded-md border px-4 py-2">🔑 KFP practice quiz</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
+      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/kfp" className="rounded-md border px-4 py-2">🔑 KFP practice quiz</Link><Link to="/exam-studio/cbd" className="rounded-md border px-4 py-2">🩺 CBD cases (170)</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && (<>

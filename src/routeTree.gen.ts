@@ -37,6 +37,7 @@ import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
 import { Route as EcgSlugRouteImport } from './routes/ecg.$slug'
 import { Route as EmergencyIdRouteImport } from './routes/emergency.$id'
+import { Route as ExamStudioCbdRouteImport } from './routes/exam-studio_.cbd'
 import { Route as ExamStudioFpsRouteImport } from './routes/exam-studio_.fps'
 import { Route as ExamStudioKfpRouteImport } from './routes/exam-studio_.kfp'
 import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
@@ -198,6 +199,11 @@ const EmergencyIdRoute = EmergencyIdRouteImport.update({
   path: '/emergency/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamStudioCbdRoute = ExamStudioCbdRouteImport.update({
+  id: '/exam-studio_/cbd',
+  path: '/exam-studio/cbd',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamStudioFpsRoute = ExamStudioFpsRouteImport.update({
   id: '/exam-studio_/fps',
   path: '/exam-studio/fps',
@@ -328,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio/cbd': typeof ExamStudioCbdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
@@ -378,6 +385,7 @@ export interface FileRoutesByTo {
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio/cbd': typeof ExamStudioCbdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
@@ -429,6 +437,7 @@ export interface FileRoutesById {
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio_/cbd': typeof ExamStudioCbdRoute
   '/exam-studio_/fps': typeof ExamStudioFpsRoute
   '/exam-studio_/kfp': typeof ExamStudioKfpRoute
   '/exam-studio_/mock': typeof ExamStudioMockRoute
@@ -481,6 +490,7 @@ export interface FileRouteTypes {
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio/cbd'
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
@@ -531,6 +541,7 @@ export interface FileRouteTypes {
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio/cbd'
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
@@ -581,6 +592,7 @@ export interface FileRouteTypes {
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio_/cbd'
     | '/exam-studio_/fps'
     | '/exam-studio_/kfp'
     | '/exam-studio_/mock'
@@ -632,6 +644,7 @@ export interface RootRouteChildren {
   CarePlanSlugRoute: typeof CarePlanSlugRoute
   EcgSlugRoute: typeof EcgSlugRoute
   EmergencyIdRoute: typeof EmergencyIdRoute
+  ExamStudioCbdRoute: typeof ExamStudioCbdRoute
   ExamStudioFpsRoute: typeof ExamStudioFpsRoute
   ExamStudioKfpRoute: typeof ExamStudioKfpRoute
   ExamStudioMockRoute: typeof ExamStudioMockRoute
@@ -853,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmergencyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exam-studio_/cbd': {
+      id: '/exam-studio_/cbd'
+      path: '/exam-studio/cbd'
+      fullPath: '/exam-studio/cbd'
+      preLoaderRoute: typeof ExamStudioCbdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam-studio_/fps': {
       id: '/exam-studio_/fps'
       path: '/exam-studio/fps'
@@ -1024,6 +1044,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarePlanSlugRoute: CarePlanSlugRoute,
   EcgSlugRoute: EcgSlugRoute,
   EmergencyIdRoute: EmergencyIdRoute,
+  ExamStudioCbdRoute: ExamStudioCbdRoute,
   ExamStudioFpsRoute: ExamStudioFpsRoute,
   ExamStudioKfpRoute: ExamStudioKfpRoute,
   ExamStudioMockRoute: ExamStudioMockRoute,
