@@ -22,3 +22,12 @@
 - Static HTML in public/chat-guides (art-of-consultation, rural-remote-medicine, genetic-counselling), listed in src/lib/chatGuides.ts, homed via GUIDE_HOME in src/lib/chapters.ts; S numbers computed from full list, appended to keep existing identifiers.
 - Genetics sheets as guide sections, not new P numbers, unless a catalogue entry already exists.
 - Browser check of each page and a StAMPS task; add roadmap items.
+
+## 4. Exam quality review (CBD 1–170 and all of Exam Studio)
+- CBD cases 1–170: read every case and list each dose, threshold or model answer that looks wrong or out of date against Australian guidance (TG, AMH, RACGP, ACRRM), with the case number, the current wording and the suggested correction, in a review report you can edit from. Nothing in the cases is changed until you approve.
+- Whole bank scan against your saved exam rules: MCQ and EMQ stems shorter than 3 lines (35 words), KFP cases shorter than 8 lines, giveaway words in stems, options that are absurd, revealing or very different in length, and titles that name the diagnosis.
+- Items that fail are rewritten to the standard (longer stems with results, plausible similar options, harder next-step questions) and keep their IDs and "AI-drafted, unreviewed" flag; a count of items found and fixed is reported per format.
+
+## Technical details (review)
+- Scan script over public/exam-studio chunks and public/exam-studio/cbd; report written to /mnt/documents/exam-quality-review.md.
+- Rewrites through the existing generate-exam-items.mjs trim/fix modes and import-exam-studio.py gates; KFP minimum raised to 8 lines in the gate.
