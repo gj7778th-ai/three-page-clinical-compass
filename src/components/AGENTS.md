@@ -5,3 +5,4 @@
 
 - Editors: user_roles 'moderator' = editor; is_editor() RLS lets editors edit/review/log, while delete/restore (trigger guard_override_delete) and editor management (add_editor/list_editors/remove_editor RPCs) stay owner-only; UI via useRole/useIsOwner (owner or editor) and useIsOwnerOnly in src/lib/owner.ts — why: owner shares review work without losing control.
 - KFP practice /exam-studio/kfp uses loadFormat; SubscriberDashboard on /account: renew/cancel via Stripe portal, history via getPaymentHistory — why: one loader; Stripe hosts card changes.
+- Presentation Quick look card: src/components/QuickLookCard.tsx with data from src/lib/quickLook.ts (existing sheet fields; admin-format steps for non-clinical) — why: zero new content, zero runtime AI.
