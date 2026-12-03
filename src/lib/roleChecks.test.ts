@@ -50,3 +50,58 @@ describe("is_editor", () => {
   it("owner checking an editor's account is true", async () => expect(await as(OWNER, isEd(EDITOR))).toBe(true));
   it("visitors cannot run it", async () => expect(as(null, isEd(EDITOR), "anon")).rejects.toThrow(/permission denied/));
 });
+
+const GHOST = "00000000-0000-0000-0000-0000000000ff";
+const val = (uid: string | null, sql: string) => as(uid, sql);
+
+describe("missing accounts", () => {
+  it("owner checking an account that does not exist gets false", async () => {
+    expect(await val(OWNER, hasAdmin(GHOST))).toBe(false);
+    expect(await val(OWNER, isEd(GHOST))).toBe(false);
+  });
+  it("a signed-in account with no roles checking itself gets false", async () => {
+    expect(await val(GHOST, hasAdmin(GHOST))).toBe(false);
+    expect(await val(GHOST, isEd(GHOST))).toBe(false);
+  });
+  it("an account with no roles cannot learn about the owner", async () =>
+    expect(await val(GHOST, hasAdmin(OWNER))).toBe(false));
+});
+
+describe("malformed inputs", () => {
+  it("a non-uuid account id is rejected", async () => {
+    await expect(val(OWNER, `select public.has_role('not-a-uuid', 'admin') as v`)).rejects.toThrow(/uuid/);
+    await expect(val(OWNER, `select public.is_editor('123') as v`)).rejects.toThrow(/uuid/);
+  });
+  it("an unknown role name is rejected", async () =>
+    expect(val(OWNER, `select public.has_role('${OWNER}', 'superuser') as v`)).rejects.toThrow(/app_role/));
+  it("an empty account id never says yes", async () => {
+    expect(await val(OWNER, `select public.has_role(null, 'admin') as v`)).not.toBe(true);
+    expect(await val(USER, `select public.is_editor(null) as v`)).not.toBe(true);
+  });
+  it("an injection-style role value is rejected", async () =>
+    expect(val(USER, `select public.has_role('${USER}', 'admin'' or ''1''=''1') as v`)).rejects.toThrow());
+});
+
+describe("role changes", () => {
+  const grant = (id: string, role: string) => db.exec(`reset role; insert into public.user_roles (user_id, role) values ('${id}','${role}')`);
+  const revoke = (id: string, role: string) => db.exec(`reset role; delete from public.user_roles where user_id='${id}' and role='${role}'`);
+
+  it("a user made editor sees it on their own account, then loses it when removed", async () => {
+    await grant(USER, "moderator");
+    try {
+      expect(await val(USER, isEd(USER))).toBe(true);
+      expect(await val(OWNER, isEd(USER))).toBe(true);
+    } finally { await revoke(USER, "moderator"); }
+    expect(await val(USER, isEd(USER))).toBe(false);
+    expect(await val(OWNER, isEd(USER))).toBe(false);
+  });
+  it("becoming an editor does not let you check other accounts", async () => {
+    await grant(USER, "moderator");
+    try { expect(await val(USER, hasAdmin(OWNER))).toBe(false); } finally { await revoke(USER, "moderator"); }
+  });
+  it("a new owner can check others; a removed owner no longer can", async () => {
+    await grant(USER, "admin");
+    try { expect(await val(USER, isEd(EDITOR))).toBe(true); } finally { await revoke(USER, "admin"); }
+    expect(await val(USER, isEd(EDITOR))).toBe(false);
+  });
+});
