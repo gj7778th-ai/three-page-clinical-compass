@@ -110,6 +110,11 @@ describe("account data", () => {
     expect(await as(OWNER, "select * from public.emq_attempts")).toHaveLength(0);
     await expect(as(EDITOR, `insert into public.emq_attempts (user_id, set_id) values ('${USER}','s2')`)).rejects.toThrow(/row-level security/);
   });
+  it("impossible practice scores are refused", async () => {
+    await expect(as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys) values ('${USER}','s3', 9, 2, '["A","B"]')`)).rejects.toThrow(/score_bounds/);
+    await expect(as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys) values ('${USER}','s4', 1, 5, '["A"]')`)).rejects.toThrow(/score_bounds/);
+    await as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys, picks) values ('${USER}','s5', 1, 2, '["A","B"]', '["A","C"]')`);
+  });
   it("subscriptions are visible only to their account and not writable by users", async () => {
     await admin(`insert into public.subscriptions (user_id, stripe_subscription_id, stripe_customer_id, product_id, price_id) values ('${USER}','s','c','p','pr')`);
     expect(await as(USER, "select * from public.subscriptions")).toHaveLength(1);
