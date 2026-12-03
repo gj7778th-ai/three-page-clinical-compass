@@ -174,6 +174,7 @@ export const PROCEDURES: { name: string; topics: string[] }[] = [
   { name: "Women's Health Procedures", topics: ["Cervical screening test (clinician- and self-collected)", "Speculum examination and swabs", "Pessary fitting", "Breast examination technique"] },
   { name: "Eye Procedures", topics: ["Slit lamp examination", "Tonometry (Goldmann, iCare, non-contact)", "Perimetry (visual fields: confrontation and automated)", "Fluorescein staining", "Corneal foreign body removal and rust ring", "Eversion of the eyelid"] },
   { name: "Child Health Procedures", topics: ["Assessing developmental milestones (0–5 years)", "Plotting paediatric growth charts (WHO/CDC)", "Head circumference and percentile tracking", "Healthy Kids Check (4-year-old)", "Hearing and vision screening in children"] },
+  { name: "Aesthetic Procedures", topics: ["Aesthetic consultation, consent and patient selection", "Botulinum toxin injection for facial lines", "Dermal filler injection and vascular occlusion emergency", "Chemical peels", "Microneedling", "Laser and intense pulsed light (IPL) basics", "Sclerotherapy for spider veins", "Removal of skin tags, seborrhoeic keratoses and milia", "Tattoo removal principles", "Management of aesthetic complications"] },
 ];
 /** Part 5: standalone specialty domains (now empty: adolescent health incl. gender dysphoria moved into Part 3). */
 export const SPECIALTIES: { name: string; topics: string[] }[] = [

@@ -35,6 +35,7 @@ export const PROCEDURE_CATEGORIES: { id: string; label: string; blurb: string; s
   { id: "orthopaedic", label: "Orthopaedic procedures, splints & joint injections", blurb: "Joint injections, casts, splints and slings", sections: ["orthopaedics"], prChapters: ["Splints, Casts & Plasters"] },
   { id: "obgyn", label: "Gynaecology & obstetric procedures", blurb: "Delivery, repair, cervical screening, pessaries, contraception", sections: ["obgyn"], prChapters: ["Women's Health Procedures"] },
   { id: "diagnostic", label: "Diagnostic procedures", blurb: "ECG, spirometry, ABI, dermoscopy, biopsies, slit lamp, tonometry", sections: [], prChapters: ["Cardiorespiratory Tests", "Skin Diagnostics & Biopsies", "Eye Procedures"] },
+  { id: "aesthetic", label: "Aesthetic procedures", blurb: "Botulinum toxin, fillers, peels, microneedling, lasers, sclerotherapy and complications", sections: [], prChapters: ["Aesthetic Procedures"] },
   { id: "assessment", label: "Assessment procedures", blurb: "Developmental milestones, growth charts, child health and screening checks", sections: [], prChapters: ["Child Health Procedures"] },
 ];
 export const atlasSlugOk = (s: string) => /^[a-z0-9-]+$/.test(s);

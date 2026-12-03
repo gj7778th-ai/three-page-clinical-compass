@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SIGN_IMAGES } from "@/lib/signs";
+import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
 
 export const Route = createFileRoute("/signs")({
   head: () => {
@@ -21,6 +22,12 @@ export const Route = createFileRoute("/signs")({
 });
 
 function Page() {
+  const [q, setQ] = useState(""); const [system, setSystem] = useState(""); const [modality, setModality] = useState("");
+  const [ent, setEnt] = useState<SignItem[]>([]);
+  useEffect(() => { fetch("/signs/ent-oral.json").then((r) => (r.ok ? r.json() : null)).then((d: Ent | null) => d && setEnt(d.sections.flatMap((s) => s.entries.map((e) => ({ key: "ent-" + (e.num ?? e.title), title: e.title, text: s.title + " " + e.findings.join(" "), image: e.image, num: e.num, alerts: e.alerts }))))).catch(() => {}); }, []);
+  const all: SignItem[] = [...SIGN_IMAGES.map((s) => ({ key: s.src, title: s.sign, text: s.caption, image: s.src })), ...ent];
+  const filtering = !!(q.trim() || system || modality);
+  const hits = filtering ? filterSigns(all, q, system, modality) : [];
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <nav className="no-print mb-4 flex gap-4">
@@ -43,7 +50,24 @@ function Page() {
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
         🖼️ Disease pictures: Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (head to toe, 340+ pictures) ›
       </Link>
-      <div className="grid gap-6">
+      <section aria-label="Find a sign" className="mb-6 grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-3">
+        <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search signs or conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>
+        <div><label htmlFor="sign-sys" className="text-sm font-medium">Body system</label><select id="sign-sys" value={system} onChange={(e) => setSystem(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All systems</option>{SYSTEMS.map(([n]) => <option key={n}>{n}</option>)}</select></div>
+        <div><label htmlFor="sign-mod" className="text-sm font-medium">Imaging / modality</label><select id="sign-mod" value={modality} onChange={(e) => setModality(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All modalities</option>{MODALITIES.map(([n]) => <option key={n}>{n}</option>)}</select></div>
+        <div className="flex items-end gap-2">{filtering && <button onClick={() => { setQ(""); setSystem(""); setModality(""); }} className="rounded-md border px-3 py-2 text-sm">Clear filters</button>}<Link to="/guide/$slug" params={{ slug: "diagnostic-imaging" }} className="text-sm underline">X-ray, CT, MRI &amp; ultrasound pictures ›</Link></div>
+      </section>
+      {filtering && (
+        <section aria-label="Search results" className="mb-8">
+          <p className="mb-3 font-semibold">{hits.length} sign{hits.length === 1 ? "" : "s"} found</p>
+          {!hits.length && <p className="text-sm text-muted-foreground">No signs match. Try another word, or open the disease pictures and imaging guides above.</p>}
+          <div className="grid gap-4 sm:grid-cols-2">{hits.map((h) => (
+            <figure key={h.key} className="sec teal">
+              {h.image ? <img src={h.image} alt={h.title} loading="lazy" className="h-auto w-full rounded-md object-contain" /> : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+              <figcaption className="p-3 text-sm"><span className="font-semibold">{h.num ? `${h.num} · ` : ""}{h.title}</span><span className="block text-muted-foreground">{h.text}</span>{h.alerts?.map((a) => <span key={a} className="mt-1 block font-semibold text-destructive">⚠ {a}</span>)}</figcaption>
+            </figure>))}</div>
+        </section>
+      )}
+      <div className={filtering ? "hidden" : "grid gap-6"}>
         {SIGN_IMAGES.map((s) => (
           <figure key={s.src} className="sec teal">
             <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto w-full rounded-md object-contain" />
@@ -54,7 +78,7 @@ function Page() {
           </figure>
         ))}
       </div>
-      <EntAtlas />
+      {!filtering && <EntAtlas />}
     </main>
   );
 }

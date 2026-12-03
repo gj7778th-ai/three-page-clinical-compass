@@ -1,4 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { useSubscription, isActiveSub } from "@/lib/subscription";
 
 export const Route = createFileRoute("/subscribe")({
   head: () => ({
@@ -28,7 +33,17 @@ const PLANS = [
 ];
 
 function Subscribe() {
+  const [uid, setUid] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setUid(s?.user?.id ?? null));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  const { data: sub } = useSubscription(uid);
+  const active = isActiveSub(sub);
   return (
+    <><PaymentTestModeBanner />
     <main className="mx-auto max-w-5xl px-4 py-10">
       <Link to="/" className="text-sm underline">← GP Atlas</Link>
       <h1 className="mt-4 font-display text-4xl font-bold text-navy">Subscribe to GP Atlas</h1>
@@ -42,8 +57,7 @@ function Subscribe() {
             <p className="mt-1"><span className="text-4xl font-bold">${p.price}</span> <span className="text-muted-foreground">AUD / year</span></p>
             <p className="mt-1 text-sm text-muted-foreground">{p.when}</p>
             <ul className="ticks mt-4 text-sm">{p.extra.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
-            {i === 0 ? <Link to="/account" className="mt-5 block w-full rounded-md bg-destructive px-4 py-2 text-center font-semibold text-destructive-foreground hover:opacity-90">Create account to subscribe</Link> : <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">Available after completion</button>}
-            {i === 0 && <p className="mt-2 text-center text-xs text-muted-foreground">Card checkout opens soon.</p>}
+            {i === 0 ? (active ? <p className="mt-5 rounded-md bg-secondary px-4 py-2 text-center font-semibold">✔ You are subscribed</p> : uid ? <button onClick={() => setOpen(true)} className="mt-5 w-full rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe – pay by card</button> : <Link to="/account" className="mt-5 block w-full rounded-md bg-destructive px-4 py-2 text-center font-semibold text-destructive-foreground hover:opacity-90">Create account to subscribe</Link>) : <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">Available after completion</button>}
           </section>
         ))}
       </div>
@@ -52,12 +66,13 @@ function Subscribe() {
         <h2 className="text-xl font-bold">Included in both plans</h2>
         <ul className="ticks mt-3 grid gap-1 text-sm sm:grid-cols-2">{CORE.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
       </section>
+      {open && uid && !active && <section aria-label="Card payment" className="mt-8 rounded-xl border bg-card p-4"><StripeEmbeddedCheckout priceId="introductory_yearly" returnUrl={`${typeof window !== "undefined" ? window.location.origin : ""}/account?checkout=done&session_id={CHECKOUT_SESSION_ID}`} /></section>}
       <section className="mt-8 rounded-xl border bg-card p-6">
         <h2 className="text-xl font-bold">How to subscribe</h2>
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm"><li>Create your free account.</li><li>Choose a plan and pay by credit or debit card.</li><li>Your access starts straight away.</li></ol>
         <p className="mt-3 text-sm">Refunds are available, less a 10% administrative fee. See the <Link to="/refund-policy" className="underline">refund policy</Link>.</p>
       </section>
       <p className="mt-6 text-xs text-muted-foreground">Prices in Australian dollars. GP Atlas is an educational reference and does not replace clinical judgement. See the <Link to="/foreword" className="underline">foreword</Link> for clinical and copyright notices.</p>
-    </main>
+    </main></>
   );
 }

@@ -1,0 +1,1 @@
+- Payments in payments.functions.ts + api/public/payments/webhook.ts → public.subscriptions; signs filters in signFilter.ts are keyword rules — why: deterministic.

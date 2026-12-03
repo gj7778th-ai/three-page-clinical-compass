@@ -26,6 +26,9 @@ function Sheet() {
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
+      {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
+        <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
+      )}
       {p.sections.map((s, i) => (
         <section key={i} className={`tab-${(i % 6) + 1} mt-4 rounded-md p-4 text-sm`}>
           <h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2>

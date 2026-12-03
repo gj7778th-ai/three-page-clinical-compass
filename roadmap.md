@@ -143,3 +143,9 @@
 - Import and refine the new ChatGPT chapters the owner added to the GitHub atlas repo (gj7778th-ai/practical-procedure-atlas or main atlas repo).
 
 
+- [ ] Build procedure sheets 031–061 with posters from the owner's PDFs (needs the source files; last backup said they were missing)
+- [ ] Card payments live: owner completes go-live in the Payments tab
+- [ ] Physical Signs Atlas: search + filter by body system, condition, imaging modality
+- [ ] Procedure sheets from the South African manual: rewrite as dot points under headings/steps, picture space, remove author/book names and references
+- [ ] Add aesthetic procedures category and sheets; fill remaining missing/outline procedure sheets
+- [ ] Add more KFPs
