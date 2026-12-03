@@ -124,6 +124,7 @@ export type Database = {
       }
       presentation_review_log: {
         Row: {
+          author_id: string | null
           changes: string
           created_at: string
           follow_up: string
@@ -135,6 +136,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          author_id?: string | null
           changes?: string
           created_at?: string
           follow_up?: string
@@ -145,6 +147,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          author_id?: string | null
           changes?: string
           created_at?: string
           follow_up?: string
@@ -229,6 +232,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_editor: { Args: { _email: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -236,6 +240,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_editor: { Args: { _uid: string }; Returns: boolean }
+      list_editors: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          user_id: string
+        }[]
+      }
+      remove_editor: { Args: { _uid: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

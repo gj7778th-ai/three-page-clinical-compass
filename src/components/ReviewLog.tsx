@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useIsOwner } from "@/lib/owner";
+import { useIsOwner, useIsOwnerOnly } from "@/lib/owner";
 import { useReviewLog, useSaveReview, isFollowUpDue, type ReviewInput } from "@/lib/reviewLog";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -9,6 +9,7 @@ const blank = (): ReviewInput => ({ reviewed_on: today(), changes: "", follow_up
 /** Owner-only dated review history with clinical changes and follow-up checks. */
 export function ReviewLog({ num }: { num: number }) {
   const owner = useIsOwner();
+  const realOwner = useIsOwnerOnly();
   const key = String(num);
   const log = useReviewLog(key, owner);
   const { save, remove } = useSaveReview(key);
@@ -46,7 +47,7 @@ export function ReviewLog({ num }: { num: number }) {
               <p className="min-w-0 font-semibold">Reviewed {fmt(e.reviewed_on)}{e.follow_up_due && <span className={`ml-2 rounded px-1.5 py-0.5 text-xs ${isFollowUpDue(e.follow_up_due) ? "bg-red-100 text-red-900" : "bg-secondary"}`}>Follow-up {fmt(e.follow_up_due)}</span>}</p>
               <span className="flex shrink-0 gap-2">
                 <button className="underline" onClick={() => { setForm({ id: e.id, reviewed_on: e.reviewed_on, changes: e.changes, follow_up: e.follow_up, follow_up_due: e.follow_up_due }); setMark(false); }}>Edit</button>
-                <button className="text-destructive underline" onClick={() => { if (confirm("Delete this review entry?")) remove.mutate(e.id); }}>Delete</button>
+                {realOwner && <button className="text-destructive underline" onClick={() => { if (confirm("Delete this review entry?")) remove.mutate(e.id); }}>Delete</button>}
               </span>
             </div>
             {e.changes && <p className="mt-1 whitespace-pre-line"><b>Changes:</b> {e.changes}</p>}

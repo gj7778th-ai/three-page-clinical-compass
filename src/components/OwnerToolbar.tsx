@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useIsOwner, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
+import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
 
 /** Owner-only Review / Edit / Save / Delete bar. Visitors see only a withdrawn notice or a reviewed badge. */
 export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: OverrideKind; id: string; source: unknown; format?: "json" | "html" }) {
   const owner = useIsOwner();
+  const realOwner = useIsOwnerOnly();
   const { data: o } = useOverride(kind, id);
   const save = useSaveOverride(kind, id);
   const [editing, setEditing] = useState(false);
@@ -25,14 +26,14 @@ export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: Over
   return (
     <div className="no-print mx-auto my-3 max-w-5xl rounded-lg border-2 border-[oklch(0.42_0.1_160)] bg-card p-3" data-testid="owner-toolbar">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">Owner tools</span>
+        <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">{realOwner ? "Owner tools" : "Editor tools"}</span>
         <span className="rounded bg-secondary px-2 py-0.5 text-xs">Status: {o?.deleted ? "deleted" : o?.status ?? "unreviewed"}{o?.body ? " · edited" : ""}</span>
         <button className={`${btn} bg-emerald-700 text-white`} onClick={() => save.mutate({ status: "reviewed", reviewed_at: new Date().toISOString() })}>✔ Mark reviewed</button>
         <button className={`${btn} bg-orange-700 text-white`} onClick={() => save.mutate({ status: "needs-work" })}>⚑ Needs work</button>
         <button className={`${btn} border bg-background`} onClick={openEdit}>✎ Edit</button>
-        {o?.deleted
+        {realOwner && (o?.deleted
           ? <button className={`${btn} border bg-background`} onClick={() => save.mutate({ deleted: false })}>↺ Restore</button>
-          : <button className={`${btn} bg-red-700 text-white`} onClick={() => { if (confirm("Delete this page for visitors? You can restore it later.")) save.mutate({ deleted: true }); }}>🗑 Delete</button>}
+          : <button className={`${btn} bg-red-700 text-white`} onClick={() => { if (confirm("Delete this page for visitors? You can restore it later.")) save.mutate({ deleted: true }); }}>🗑 Delete</button>)}
         {o?.body && <button className={`${btn} border bg-background`} onClick={() => save.mutate({ body: null })}>Revert to original</button>}
       </div>
       {o?.review_note && !editing && <p className="mt-2 text-sm"><b>Note:</b> {o.review_note}</p>}

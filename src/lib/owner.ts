@@ -5,8 +5,17 @@ import { supabase } from "@/integrations/supabase/client";
 export type OverrideKind = "presentation" | "condition" | "reference" | "guide" | "pathway" | "gp-aid" | "exam" | "history";
 export type Override = { kind: string; key: string; status: string; review_note: string | null; body: string | null; deleted: boolean; updated_at: string; reviewed_at?: string | null };
 
-/** True only when the signed-in user holds the admin (owner) role in user_roles. Hides UI; the database enforces writes. */
-export function useIsOwner(): boolean {
+export type Role = "owner" | "editor" | null;
+
+/** Picks the strongest role from user_roles rows: admin = owner, moderator = editor. */
+export function pickRole(roles: readonly string[]): Role {
+  if (roles.includes("admin")) return "owner";
+  if (roles.includes("moderator")) return "editor";
+  return null;
+}
+
+/** Signed-in user's role from user_roles. Hides UI only; the database enforces writes. */
+export function useRole(): Role {
   const [uid, setUid] = useState<string | null>(null);
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
@@ -14,15 +23,21 @@ export function useIsOwner(): boolean {
     return () => data.subscription.unsubscribe();
   }, []);
   const q = useQuery({
-    queryKey: ["is-owner", uid],
+    queryKey: ["role", uid],
     enabled: !!uid,
     queryFn: async () => {
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid!).eq("role", "admin").maybeSingle();
-      return !!data;
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid!);
+      return pickRole((data ?? []).map((r) => r.role));
     },
   });
-  return !!uid && !!q.data;
+  return uid ? q.data ?? null : null;
 }
+
+/** True for the owner and editors: shows review/edit tools. */
+export function useIsOwner(): boolean { return useRole() !== null; }
+
+/** True only for the owner: delete/restore, editor management. */
+export function useIsOwnerOnly(): boolean { return useRole() === "owner"; }
 
 export function useOverride(kind: OverrideKind, key: string) {
   return useQuery({
