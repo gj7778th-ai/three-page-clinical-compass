@@ -10,9 +10,8 @@ import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
 import { aidsForTopic } from "@/lib/gpAids";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
-import { presentationChapters, conditionSystems, conditions, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME } from "@/lib/chapters";
+import { presentationChapters, conditionSystems, conditions, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME, chapterLabel } from "@/lib/chapters";
 
-const AUTISM_SHEETS = [1030, 1026, 1027, 1029, 1034, 1035, 1040, 1043, 1044];
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
 import { ECG_CHAPTER, ecgTopics, ecgSlug } from "@/lib/ecgTopics";
 export const Route = createFileRoute("/book")({
@@ -35,7 +34,7 @@ const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculators, Questionnaires & Scores"];
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
-const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)!).filter(Boolean);
+const LEAD = skills.filter((c) => LEAD_NAMES.includes(c.name));
 // The 30 consultation domains guide stays reachable at /ref/consult-domains but is left out of the Domains chapters list (owner, 1 Dec 2026).
 const HIDDEN_SKILLS = ["30 Domains of a GP Consultation"];
 // Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
@@ -87,14 +86,23 @@ function Index() {
 
   const renderSkill = (c: (typeof skills)[number], num: number) => {
         const items = c.topics;
+        const relatedPresentations = presentationChapters.find((chapter) => chapter.name === c.name)?.items ?? [];
+        const nestedGuides = guidesByChapter(c.name);
         const k = "s:" + c.name, isOpen = open === k;
         return (
           <section key={k} className={`sec ${COLORS[num % 6]} mb-3`}>
             <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
-              <span className="flex-1">{num}. {c.name}</span>
+              <span className="flex-1">{num}. {chapterLabel(c.name)}</span>
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
             {isOpen && c.name === "History Taking" && <Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link>}
+            {isOpen && c.name === "Physical Examination" && <Link to="/guide/$slug" params={{ slug: "cvs-examination" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">Cardiovascular examination – step by step</Link>}
+            {isOpen && nestedGuides.map((g) => g.ref ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{g.name} · S{g.topics[0]?.seq}</Link> : null)}
+            {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t}</Link> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
+            {isOpen && c.name === "Choosing & Interpreting Pathology" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Combined pathology tables: ranges and interpretation</Link>}
+            {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : "Radiology Album"}</Link>)}</div>}
+            {isOpen && c.ref?.slug === "physical-signs" && <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Grand Illustrated Atlas – clinical signs, symptoms and pathology</Link>}
+            {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay", "medical-statistics"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧪 Combined Pathology Test Selection Guide (full document)</Link>}
             {isOpen && altOf(c.ref?.slug) && <Link to={altOf(c.ref?.slug)!} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Open {c.name}</Link>}
             {isOpen && c.ref && !altOf(c.ref.slug) && (
@@ -141,6 +149,7 @@ function Index() {
       </section>
       {LEAD.map((c, i) => renderSkill(c, i + 1))}
       {presentationChapters.map((c, ci0) => {
+        if (skills.some((s) => s.name === c.name && !GUIDE_HOME[s.name])) return null;
         const ci = ci0 + LEAD.length;
         const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));
         const guides = guidesByChapter(c.name);
@@ -151,22 +160,11 @@ function Index() {
         return (
           <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${done === 0 && !guides.length ? "opacity-60 grayscale" : ""}`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
-              <span className="flex-1">{ci + 1}. {c.name}</span>
+              <span className="flex-1">{ci + 1}. {chapterLabel(c.name)}</span>
               <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>
             </button>
             {isOpen && c.name === "Local Anaesthesia & Procedures" && <Link to="/guide/$slug" params={{ slug: "local-anaesthesia" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">💉 Local, Regional &amp; Topical Anaesthesia chapter (field and nerve blocks, Bier's block, EMLA, sucrose)</Link>}
             {isOpen && LIFESTYLE_CHAPTERS.includes(c.name) && <Link to="/guide/$slug" params={{ slug: "lifestyle-diet-exercise" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🥗 Lifestyle, Diet &amp; Exercise chapter</Link>}
-            {isOpen && c.name === "Paediatrics & Adolescents" && (
-              <section className="mx-3 mt-3 rounded-md border bg-card p-3" aria-label="Autism Spectrum">
-                <h3 className="font-semibold">🧩 Autism Spectrum</h3>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <Link to="/guide/$slug" params={{ slug: "autism-spectrum" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Autism Spectrum Disorder in General Practice</Link>
-                  <Link to="/gp-aids/$slug" params={{ slug: "aq-10" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧮 AQ-10 adult autism screen</Link>
-                  <Link to="/guide/$slug" params={{ slug: "developmental-delay" }} className="rounded-md border px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">📖 Developmental Delay – Assessment and Management</Link>
-                </div>
-                <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{AUTISM_SHEETS.map((n) => { const it = catalogueItems.find((x) => x.n === n); return it ? <li key={n}><Link to="/p/$num" params={{ num: String(n) }} className="underline">{it.t}</Link></li> : null; })}</ul>
-              </section>
-            )}
             {isOpen && guides.some((g) => g.name === CARE) && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Health assessments &amp; care plans – open all sheets</Link>}
             {isOpen && guides.length > 0 && (
               <div className="mx-3 mt-3 flex flex-wrap gap-2">

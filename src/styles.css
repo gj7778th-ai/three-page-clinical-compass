@@ -259,3 +259,27 @@
 /* Compact differentials-by-variant table on page 1 */
 .grid-t.ddx-compact { font-size: 0.9em; line-height: 1.2; }
 .grid-t.ddx-compact td { padding: 0.15mm 0.6mm; }
+
+/* Clinical plate layouts retain the whole image; captions never float over it. */
+.summary-opening { background: color-mix(in oklch, var(--sec-purple) 12%, var(--card)); color: var(--sec-purple); border-left: 4px solid var(--sec-purple); }
+.atlas-content { min-width: 0; overflow-wrap: anywhere; }
+.atlas-content .atlas-pair, .atlas-content .ra-grid, .atlas-content .ra-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  overflow: visible; margin: 1rem 0; align-items: start;
+}
+.atlas-content figure, .atlas-content .ra-strip .ra-tile { min-width: 0; margin: 0; }
+.atlas-content img, .atlas-thumbnail {
+  display: block; width: 100%; height: 220px; max-width: 100%; object-fit: contain;
+  background: var(--muted); border-radius: 6px; cursor: zoom-in;
+}
+.atlas-content .atlas-caption { grid-column: 1 / -1; font-size: 0.875rem; }
+.atlas-content figcaption { position: static; margin-top: 0.5rem; font-size: 0.875rem; }
+.atlas-content table { display: block; max-width: 100%; overflow-x: auto; }
+.atlas-content h1 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.atlas-content h2 { font-size: 1.125rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.atlas-content p { margin: 0.4rem 0; }
+.atlas-content iframe { max-width: 100%; }
+@media (max-width: 480px) {
+  .atlas-content .atlas-pair, .atlas-content .ra-grid, .atlas-content .ra-strip { gap: 0.5rem; }
+  .atlas-content img, .atlas-thumbnail { height: 150px; }
+}

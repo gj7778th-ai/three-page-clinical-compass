@@ -166,6 +166,10 @@
 - [x] Live Wikimedia/Open-i picture browser with all 1,000 targets in the Grand Illustrated Atlas (Dec 3)
 
 ## Dec 3 requests
+- [ ] Reconcile earlier chat orders with delivered features, recover missing source material, and execute remaining requests after atlas/chapter fixes.
+- [x] Atlas cleanup: bounded two-column pictures, enlargement, imaging layout repairs, chapter labels and confirmed misplaced-topic corrections; desktop/mobile and 55 regression tests checked.
+- [ ] Atlas clinical caption/image correspondence audit: combined PDF labels and source plate ordering require verification; layout repair does not certify clinical accuracy.
+- [x] Exam Studio and procedure education/competency notices; purple/green one-page summary emphasis and focused physical examination.
 - [ ] Vita emblem (real file) on home, Book header, browser tab; publish
 - [ ] Local anaesthesia chapter (infiltration, field, digital/facial/haematoma, Bier's block, topical EMLA/AMETOP, sucrose, devices, LAST)
 - [ ] EBM chapter: cover every topic of the 80-page notes, brief, with figure/table/graph details and medical examples

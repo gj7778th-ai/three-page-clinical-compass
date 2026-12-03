@@ -56,6 +56,9 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Everyday Non-Clinical Scenarios", sections: ["Certificates, Centrelink, work capacity and insurance requests", "Practice access, continuity, referrals and difficult consultations", "Practice systems, clinical governance and health technology"] },
   { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
   { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
+  { name: "History Taking", match: /^$/ },
+  { name: "Physical Examination", match: /^$/ },
+  { name: "Choosing & Interpreting Pathology", match: /^$/ },
 ];
 
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
@@ -63,8 +66,15 @@ const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) =>
 
 /** Explicit textbook tags and catalogue sections outrank title-keyword fallback. */
 const chapterNames = new Set(CHAPTERS.map((c) => c.name));
+const CHAPTER_ALIASES: Record<string, string> = {
+  "Blood Diseases": "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)",
+  "Choosing Pathology Tests": "Choosing & Interpreting Pathology",
+};
 export function chapterFor(i: CatItem): string {
-  if (i.s.startsWith("@")) return chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated";
+  if (i.s.startsWith("@")) {
+    const name = CHAPTER_ALIASES[i.s.slice(1)] ?? i.s.slice(1);
+    return chapterNames.has(name) ? name : "General & Undifferentiated";
+  }
   const section = CHAPTERS.find((c) => c.sections?.includes(i.s));
   if (section) return section.name;
   // An official section without a consolidated chapter still owns its topics.
@@ -160,7 +170,23 @@ export const GUIDE_HOME: Record<string, string> = {
   "Teleconsultation": "Telehealth Consultations",
   "Dermatology Consultation Scheme": "Skin",
   "Health Assessments & Care Plans": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
+  "Latest Drug Releases & New Protocols": "Prescribing & Medication Requests",
+  "Occupational Medicine Essentials": "Occupational Medicine",
+  "Therapeutics": "Prescribing & Medication Requests",
+  "System History & Examination Posters": "Physical Examination",
+  "Diagnostic Panels & Investigation Stewardship": "Choosing & Interpreting Pathology",
 };
+/** Display-only names preserve all existing S identifiers and reference URLs. */
+export function chapterLabel(name: string): string {
+  const labels: Record<string, string> = {
+    "Choosing & Interpreting Pathology": "Combined Pathology Test Selection & Interpretation",
+    "Choosing & Interpreting Imaging": "Diagnostic Imaging & Interpretation",
+    "Genes, Chromosomes & Patterns of Inheritance": "Genetics, Genomics & Genetic Counselling",
+    "Physical Signs: Recognition & Interpretation": "Illustrated Atlas of Clinical Signs, Symptoms & Pathology",
+    "Miscellaneous": "Public Health, Professional Practice & Forensic Medicine",
+  };
+  return labels[name] ?? name;
+}
 export const guidesByChapter = (name: string) => skills.filter((c) => GUIDE_HOME[c.name] === name);
 
 /** Part 3: practical procedures and practice-based topics, numbered PR1…. */

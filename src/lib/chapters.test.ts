@@ -18,6 +18,9 @@ describe("presentation placement regressions", () => {
     [773, "Bites & Stings"], [677, "Diving Medicine"], [963, "STIs & Sexual Health"],
     [968, "STIs & Sexual Health"], [1263, "Gynaecology & Obstetrics"],
     [2828, "Digestive System"], [2864, "Digestive System"],
+    [2014, "Physical Examination"], [2126, "Physical Examination"],
+    [1957, "History Taking"], [1980, "Choosing & Interpreting Pathology"],
+    [2053, "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)"],
   ];
   it.each(placements)("keeps catalogue #%i in %s", (n, expected) => {
     const item = catalogueItems.find((i) => i.n === n);

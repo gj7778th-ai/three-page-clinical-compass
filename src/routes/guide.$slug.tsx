@@ -6,6 +6,7 @@ import { highlight } from "@/lib/highlight";
 import { tabFor } from "@/lib/tabColors";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { chatGuide } from "@/lib/chatGuides";
+import { AtlasViewer } from "@/components/AtlasViewer";
 
 export const Route = createFileRoute("/guide/$slug")({
   loader: ({ params }) => {
@@ -13,7 +14,11 @@ export const Route = createFileRoute("/guide/$slug")({
     if (!p) throw notFound();
     return { title: p.title };
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.title ?? "Clinical guide"} – GP Atlas` }, { name: "description", content: "Australian GP clinical guide." }] }),
+  head: ({ loaderData }) => {
+    const title = `${loaderData?.title ?? "Clinical guide"} – GP Atlas`;
+    const description = `${loaderData?.title ?? "Clinical guide"}: an Australian general practice reference.`;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+  },
   notFoundComponent: () => <main className="p-6">Guide not found. <Link to="/guide" className="underline">All clinical guides</Link></main>,
   errorComponent: () => <main className="p-6">This sheet could not be shown. <Link to="/guide" className="underline">All clinical guides</Link></main>,
   component: GuideSheet,
@@ -23,7 +28,7 @@ function GuideSheet() {
   const { slug } = Route.useParams();
   const owner = useIsOwner();
   const { data: ov } = useOverride("guide", slug);
-  const p = chatGuide(slug)!;
+  const p = chatGuide(slug);
   const [html, setHtml] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "missing" | "failed" | "ok">("loading");
   useEffect(() => {
@@ -37,7 +42,9 @@ function GuideSheet() {
   }, [slug]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (html && ref.current) highlight(ref.current); }, [html]);
+  if (!p) return null;
   const groups = [...new Set(CHAT_GUIDES.map((g) => g.group))], gi = groups.indexOf(p.group), gn = CHAT_GUIDES.indexOf(p) + 1;
+  const atlas = ["clinical-picture-atlas", "diagnostic-imaging", "radiology-album"].includes(slug);
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
@@ -47,13 +54,13 @@ function GuideSheet() {
         <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.group} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
       </div>
-      {state === "ok" && !p.owner && <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
+      {state === "ok" && !p.owner && <p className="mb-3 rounded border border-sec-orange bg-muted px-3 py-2 text-sm text-sec-orange">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
         <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This guide is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {(ov?.body ?? html) && <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />}
+          {(ov?.body ?? html) && (atlas ? <AtlasViewer html={ov?.body ?? html ?? ""} /> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />)}
         </div>
       </section>
     </main>

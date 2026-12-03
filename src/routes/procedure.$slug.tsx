@@ -4,13 +4,18 @@ import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
+import { EducationNotice } from "@/components/EducationNotice";
 
 export const Route = createFileRoute("/procedure/$slug")({
   loader: async ({ params }) => {
     if (!/^[a-z0-9-]+$/.test(params.slug)) throw notFound();
     return fetchSheetAsset<ProcedurePage>(`/procedures/${params.slug}.json`);
   },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.title} – GP Atlas` : "Procedure – GP Atlas" }, { name: "robots", content: "noindex" }] }),
+  head: ({ loaderData }) => {
+    const title = `${loaderData?.title ?? "Procedure"} – GP Atlas`;
+    const description = `Educational guide to ${loaderData?.title ?? "procedures"}; appropriate training and competence are required.`;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] };
+  },
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this procedure."}</p>,
   notFoundComponent: () => <p className="p-6">Procedure not found.</p>,
   component: Procedure,
@@ -30,6 +35,7 @@ function Procedure() {
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
+      <EducationNotice procedures />
       <p className="mt-1 text-sm text-muted-foreground">Also known as: {p.synonyms.join(" · ")}</p>
       {p.review && <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">{p.review}</p>}
       <p className="mt-3">{p.overview}</p>

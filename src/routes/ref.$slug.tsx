@@ -152,10 +152,10 @@ function RefPage() {
       {r.pics.length > 0 && (
         <section className="sec blue mb-6">
           <div className="sec-h">Picture examples (illustrative teaching images, AI-generated – not real patient images)</div>
-          <div className="grid gap-4 p-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 p-3">
             {r.pics.map((p) => (
               <figure key={p.title} className="rounded-md border bg-card p-2">
-                <img src={p.src} alt={p.title} loading="lazy" width={816} height={816} className="aspect-square w-full rounded object-cover" />
+                <img src={p.src} alt={p.title} loading="lazy" width={816} height={816} className="atlas-thumbnail" />
                 <figcaption className="mt-2 text-sm"><b>{p.title}</b><br />{p.findings}</figcaption>
               </figure>
             ))}

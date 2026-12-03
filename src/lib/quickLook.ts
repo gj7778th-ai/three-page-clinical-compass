@@ -25,6 +25,7 @@ export function clinicalQuickLook(p: Any): QuickRow[] {
   const rows: QuickRow[] = [
     // Key questions always come first (owner: questions before differentials).
     { title: "Key questions to ask", tone: "green", items: disc.length ? disc : opening.slice(0, 6) },
+    { title: "Focused physical examination", tone: "teal", items: (Array.isArray(p["examination"]) ? p["examination"] as Any[] : []).slice(0, 6).map((e) => [e["area"], e["detail"]].filter((v) => typeof v === "string").join(": ")).filter(Boolean) },
     { title: "Common causes", tone: "blue", items: list(d["common"]) },
     { title: "Rarer causes", tone: "teal", items: [...list(d["lessCommon"]), ...list(d["rare"])] },
     { title: "Masquerades", tone: "purple", items: list(p["masquerades"]) },

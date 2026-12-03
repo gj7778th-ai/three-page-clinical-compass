@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
+import { EducationNotice } from "@/components/EducationNotice";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
 
@@ -13,7 +14,11 @@ export const Route = createFileRoute("/procedures/$slug")({
     if (!atlasSlugOk(params.slug)) throw notFound();
     return fetchSheetAsset<AtlasSheet>(`/procedure-atlas/${params.slug}.json`);
   },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas" }, ...(loaderData ? [] : [{ name: "robots", content: "noindex" }])] }),
+  head: ({ loaderData }) => {
+    const title = loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas";
+    const description = `Educational procedure guide: ${loaderData?.title ?? "practical procedures"}. Training and competence are required.`;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+  },
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this procedure."}</p>,
   notFoundComponent: () => <p className="p-6">Procedure not found.</p>,
   component: Sheet,
@@ -33,6 +38,7 @@ function SheetInner() {
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
+      <EducationNotice procedures />
       <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
       <Contents sections={p.sections} />
       {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (

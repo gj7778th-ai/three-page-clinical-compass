@@ -1,0 +1,5 @@
+export function EducationNotice({ procedures = false }: { procedures?: boolean }) {
+  return <aside className="my-3 border-l-4 border-sec-green bg-muted px-3 py-2 text-sm leading-relaxed">
+    {procedures ? <><strong>Education and procedural competence.</strong> These guides are for educational purposes and to help clinicians explain procedures and what patients can expect. Performing a procedure requires appropriate accredited training, credentialing or training under an expert’s supervision. Attempt a procedure only after attaining the necessary competence, within your authorised scope of practice and with appropriate facilities and support.</> : <><strong>Exam guidance and format notice.</strong> These practice cases and exam scenarios have been drafted in the light of medical college and council curricula, guidelines and published advice, including AMC, GMC, RACGP, ACRRM and others. They are independent educational materials, not official or endorsed examination cases, and may not resemble, or may differ in format, pattern, timing and conduct from, real examinations.</>}
+  </aside>;
+}

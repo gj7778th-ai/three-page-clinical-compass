@@ -6,10 +6,11 @@ import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { groupAtlas, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
 import { procedures } from "@/lib/chapters";
 import { PROCEDURE_PAGES } from "@/lib/procedurePages";
+import { EducationNotice } from "@/components/EducationNotice";
 
 export const Route = createFileRoute("/procedures/")({
   loader: () => fetchSheetAsset<AtlasEntry[]>("/procedure-atlas/index.json"),
-  head: () => ({ meta: [{ title: "Practical Procedures & Skin Surgery Atlas – GP Atlas" }, { name: "description", content: "Step-by-step practical procedures, skin surgery, flaps, emergency and orthopaedic procedures for general practice." }] }),
+  head: () => ({ meta: [{ title: "Practical Procedures & Skin Surgery Atlas – GP Atlas" }, { name: "description", content: "Educational practical procedures and skin surgery reference for general practice." }, { property: "og:title", content: "Practical Procedures & Skin Surgery Atlas – GP Atlas" }, { property: "og:description", content: "Educational practical procedures and skin surgery reference for general practice." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load procedures."}</p>,
   notFoundComponent: () => <p className="p-6">Not found.</p>,
   component: Atlas,
@@ -29,6 +30,7 @@ function AtlasInner() {
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Practical Procedures & Skin Surgery Atlas</h1>
+      <EducationNotice procedures />
       <p className="mt-1 text-sm text-muted-foreground">{all.length} procedure sheets in {PROCEDURE_CATEGORIES.length} categories, plus the earlier PR topics. Teaching drafts — verify doses and protocols against local guidance.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search procedures…" aria-label="Search procedures" className="mt-4 w-full rounded-md border bg-background px-3 py-2" />
       <nav aria-label="Procedure categories" className="mt-4 flex flex-wrap gap-2">
