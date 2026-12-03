@@ -203,3 +203,6 @@
 - [x] Unfinished parts hidden from public.
 - [x] Parts 4–5 sheets moved to locked storage.
 - [ ] Security left: withdrawn pages stay readable as files (none withdrawn now); condition titles list in the Book code; role-check and practice-score warnings.
+
+- [x] Integration tests: role checks through table rules on full test database
+- [x] Audit every endpoint exposing account/role info; add tests for gaps

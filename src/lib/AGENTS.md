@@ -3,3 +3,4 @@
 - Parts 4–5 sheets are not static files: they sit in the private hidden-sheets bucket (pack with scripts/upload-hidden-sheets.py, upload the 3 bundles) and load via getHiddenSheet (owner/editor or public flag in src/lib/publicFlags.ts); pages are ssr:false — why: direct URLs must not expose unfinished content.
 - Reading guides art-of-consultation, genetic-counselling, rural-remote-medicine (scripts/build-rural-chapter.py); CBD ratings suggested per examiner category (cbd.ts); quality/dose scans are read-only reports — why: static, owner edits from reports.
 - Role-check SQL is tested in roleChecks.test.ts against the migration file in in-memory Postgres (pglite) — why: the sandbox cannot act as signed-in users on the live database.
+- Account/role access is tested end-to-end in src/test/roleAccess.integration.test.ts by applying every drizzle migration to pglite — why: isolated, catches policy regressions; add a case for each new role-guarded table or function.
