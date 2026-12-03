@@ -185,3 +185,7 @@
 - [ ] Duplicate/misplaced chapters and presentations at the end of the Book
 - [ ] Book chapters open downwards without page jump
 - [ ] Grand Illustrated Atlas: attach confirmed real images (waits on owner confirming pictures)
+
+## 3 Dec 2026 requests
+- [ ] Presentation one-page summary redesign: Calibri, coloured section headers, purple opening words, green key terms (not CBD)
+- [ ] 170 CBD cases into Exam Studio as 30-minute playable cases (raw chat copies saved in drafts/chat-extracts/cbd/raw)

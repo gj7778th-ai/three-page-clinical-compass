@@ -5,11 +5,6 @@ import type { AdminKind } from "@/lib/nonClinical";
 import { TEST_TERMS } from "@/lib/highlight";
 import { Button } from "@/components/ui/button";
 
-const TONE: Record<string, string> = {
-  blue: "border-sec-blue", teal: "border-sec-teal", purple: "border-sec-purple",
-  red: "border-sec-red", green: "border-sec-green", orange: "border-sec-orange",
-};
-
 export function QuickLookCard({ p, kind, title, num }: { p: Record<string, unknown>; kind: AdminKind | null; title: string; num: number }) {
   const [open, setOpen] = useState(false);
   const review = typeof p["review"] === "string" ? (p["review"] as string) : "";
@@ -26,46 +21,45 @@ export function QuickLookCard({ p, kind, title, num }: { p: Record<string, unkno
     return typeof drug === "string" ? [drug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")] : [];
   });
   const terms = new RegExp(`\\b(${[...TEST_TERMS, ...medicines, "physio(?:therapy)?", "paracetamol", "surgery", "refer(?:ral)?", "safety[- ]net", "follow[- ]up", "monitor(?:ing)?", "reassur(?:ance|e)", "counsell?ing", "treatment", "management", "screening"].join("|")})\\b`, "gi");
-  const marked = (text: string) => text.split(terms).map((part, i) => i % 2 ? <strong key={i} className="text-sec-green">{part}</strong> : part);
+  const marked = (text: string) => text.split(terms).map((part, i) => i % 2 ? <span key={i} className="ql-kw">{part}</span> : part);
+  const Sec = ({ title: t, tone, items, wide }: { title: string; tone: string; items: string[]; wide?: boolean }) => (
+    <section className={`ql-sec ${tone}${wide ? " md:col-span-2" : ""}`}>
+      <h3>{t}</h3>
+      <div className="ql-body"><ul>{items.map((i, k) => <li key={k}>{marked(i)}</li>)}</ul></div>
+    </section>
+  );
+  const keyQ = rows.filter((r) => r.title === "Key questions to ask");
+  const rest = rows.filter((r) => r.title !== "Key questions to ask");
   return (
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>⚡ One-page summary</Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
-          <DialogHeader><DialogTitle>Quick look: {title}</DialogTitle>{mh && <p className="text-xs text-muted-foreground">Mental-health format</p>}</DialogHeader>
-          {one.wording.length > 0 && <p className="summary-opening rounded px-3 py-2 text-sm italic">{one.wording.map((w, i) => <span key={i} className="block">{i === 0 ? `“${w}”` : w}</span>)}</p>}
+        <DialogContent className="quick-look max-h-[88vh] max-w-4xl overflow-y-auto">
+          <DialogHeader><DialogTitle className="ql-title">{title}</DialogTitle><p className="text-xs text-muted-foreground">One-page summary{mh ? " · mental-health format" : ""}</p></DialogHeader>
+          {one.wording.length > 0 && <p className="summary-opening rounded-lg px-3 py-2 text-base font-semibold italic">{one.wording.map((w, i) => <span key={i} className="block">{i === 0 ? `“${w}”` : w}</span>)}</p>}
           {review && <p className="rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">{review}</p>}
+          <div className="grid gap-2 md:grid-cols-2">
           {steps ? (
-            <section>
-              <h3 className="font-bold">Stepwise approach{steps.label ? ` — ${steps.label}` : ""}</h3>
-              <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
-                {steps.steps.map((s) => <li key={s.title}><b>{s.title}.</b> {marked(s.first)}</li>)}
-              </ol>
+            <section className="ql-sec teal md:col-span-2">
+              <h3>Stepwise approach{steps.label ? ` — ${steps.label}` : ""}</h3>
+              <div className="ql-body"><ol className="list-decimal space-y-1 pl-5">
+                {steps.steps.map((s) => <li key={s.title} className="!pl-0 before:!hidden"><b>{s.title}.</b> {marked(s.first)}</li>)}
+              </ol></div>
             </section>
-          ) : rows.length || table ? <>{rows.filter((r) => r.title === "Key questions to ask").map((r) => (
-            <section key={r.title} className={`border-l-4 pl-3 ${TONE[r.tone] ?? ""}`}>
-              <h3 className="font-bold">{r.title}</h3>
-              <ul className="mt-1 list-disc pl-5 text-sm">{r.items.map((i, k) => <li key={k}>{marked(i)}</li>)}</ul>
-            </section>
-          ))}{table && (
-            <section className="border-l-4 border-sec-blue pl-3">
-              <h3 className="font-bold">Differential diagnosis</h3>
-              <div className="mt-1 overflow-x-auto"><table className="w-full border-collapse text-sm">
-                <thead><tr className="bg-muted text-left"><th className="border p-1">Common</th><th className="border p-1">Rare</th><th className="border p-1">Very rare</th></tr></thead>
-                <tbody>{Array.from({ length: maxN }, (_, i) => <tr key={i}>{[one.causes.common, one.causes.rare, one.causes.veryRare].map((c, j) => <td key={j} className="border p-1 align-top">{c[i] ?? ""}</td>)}</tr>)}</tbody>
-              </table></div>
-            </section>)}{rows.filter((r) => r.title !== "Key questions to ask").map((r) => (
-            <section key={r.title} className={`border-l-4 pl-3 ${TONE[r.tone] ?? ""}`}>
-              <h3 className="font-bold">{r.title}</h3>
-              <ul className="mt-1 list-disc pl-5 text-sm">{r.items.map((i, k) => <li key={k}>{marked(i)}</li>)}</ul>
-            </section>
-          ))}</> : <p className="text-sm">No summary available for this sheet yet.</p>}
-          {one.tips.length > 0 && (
-            <section className="border-l-4 border-sec-green pl-3">
-              <h3 className="font-bold">{kind ? "Important tips and management advice" : "Management and disposal tips"}</h3>
-              <ul className="mt-1 list-disc pl-5 text-sm">{one.tips.map((t, k) => <li key={k}>{marked(t)}</li>)}</ul>
-            </section>
-          )}
+          ) : rows.length || table ? <>
+            {keyQ.map((r) => <Sec key={r.title} title={r.title} tone={r.tone} items={r.items} wide />)}
+            {table && (
+              <section className="ql-sec blue md:col-span-2">
+                <h3>Differential diagnosis</h3>
+                <div className="overflow-x-auto"><table className="ql-ddx w-full border-collapse">
+                  <thead><tr><th className="c1">Common</th><th className="c2">Rare</th><th className="c3">Very rare</th></tr></thead>
+                  <tbody>{Array.from({ length: maxN }, (_, i) => <tr key={i}>{[one.causes.common, one.causes.rare, one.causes.veryRare].map((c, j) => <td key={j}>{c[i] ?? ""}</td>)}</tr>)}</tbody>
+                </table></div>
+              </section>)}
+            {rest.map((r, i) => <Sec key={r.title} title={r.title} tone={r.tone} items={r.items} wide={rest.length % 2 === 1 && i === rest.length - 1} />)}
+          </> : <p className="text-sm">No summary available for this sheet yet.</p>}
+          {one.tips.length > 0 && <Sec title={kind ? "Important tips and management advice" : "Management and disposal tips"} tone="green" items={one.tips} wide />}
+          </div>
         </DialogContent>
       </Dialog>
     </>
