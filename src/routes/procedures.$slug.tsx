@@ -6,14 +6,15 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
 import { EducationNotice } from "@/components/EducationNotice";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
 
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
     if (!atlasSlugOk(params.slug)) throw notFound();
-    return fetchSheetAsset<AtlasSheet>(`/procedure-atlas/${params.slug}.json`);
+    return (await hiddenSheet<AtlasSheet>("procedure-atlas", params.slug)) ?? null;
   },
+  ssr: false, // released only to the owner and editors until Part 4 is public
   head: ({ loaderData }) => {
     const title = loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas";
     const description = `Educational procedure guide: ${loaderData?.title ?? "practical procedures"}. Training and competence are required.`;
@@ -26,11 +27,11 @@ export const Route = createFileRoute("/procedures/$slug")({
 
 function Sheet() {
   const show = useShowProcedures();
-  return show ? <SheetInner /> : <ComingSoon part="Part 4 – Procedures" />;
+  const p = Route.useLoaderData();
+  return show && p ? <SheetInner p={p} /> : <ComingSoon part="Part 4 – Procedures" />;
 }
 
-function SheetInner() {
-  const p = Route.useLoaderData();
+function SheetInner({ p }: { p: AtlasSheet }) {
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
   return (

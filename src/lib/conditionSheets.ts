@@ -1,5 +1,5 @@
 import manifest from "@/data/sheet-manifest.json";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 
 /** Condition write-up in the MEDCOMPEND sheet layout: Short Notes / Detailed Notes / Questions. */
 export type Drug = { drug: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string };
@@ -71,5 +71,5 @@ export const builtConditions = new Set(Object.keys(paths).map(Number));
 export async function loadCondition(n: number) {
   if (!Number.isSafeInteger(n) || n < 1) return undefined;
   const path = paths[String(n)];
-  return path ? fetchSheetAsset<ConditionSheet>(path) : undefined;
+  return path ? (await hiddenSheet<ConditionSheet>("conditions", String(n))) ?? undefined : undefined;
 }

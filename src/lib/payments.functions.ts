@@ -4,6 +4,16 @@ import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
 
+/** Only same-site return links (published, preview or local) may be handed to Stripe. */
+function safeReturnUrl(u: unknown): string {
+  if (typeof u !== "string") throw new Error("Invalid returnUrl");
+  const url = new URL(u);
+  const h = url.hostname;
+  const ok = (url.protocol === "https:" && (h === "three-page-clinical-compass.lovable.app" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com"))) || h === "localhost";
+  if (!ok) throw new Error("Invalid returnUrl");
+  return u; // keep Stripe's {CHECKOUT_SESSION_ID} placeholder unencoded
+}
+
 async function resolveOrCreateCustomer(stripe: ReturnType<typeof createStripeClient>, options: { email?: string | undefined; userId?: string | undefined }): Promise<string> {
   if (options.userId && !/^[a-zA-Z0-9_-]+$/.test(options.userId)) throw new Error("Invalid userId");
   if (options.userId) {
@@ -14,10 +24,12 @@ async function resolveOrCreateCustomer(stripe: ReturnType<typeof createStripeCli
     const existing = await stripe.customers.list({ email: options.email, limit: 1 });
     if (existing.data.length) {
       const customer = existing.data[0]!;
-      if (options.userId && customer.metadata?.["userId"] !== options.userId) {
-        await stripe.customers.update(customer.id, { metadata: { ...customer.metadata, userId: options.userId } });
+      const owner = customer.metadata?.["userId"];
+      // Never take over a customer that already belongs to another account.
+      if (!owner || owner === options.userId) {
+        if (options.userId && !owner) await stripe.customers.update(customer.id, { metadata: { ...customer.metadata, userId: options.userId } });
+        return customer.id;
       }
-      return customer.id;
     }
   }
   const created = await stripe.customers.create({ ...(options.email && { email: options.email }), ...(options.userId && { metadata: { userId: options.userId } }) });
@@ -30,7 +42,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .inputValidator((data: { priceId: string; returnUrl: string; environment: StripeEnv }) => {
     if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
     if (data.environment !== "sandbox" && data.environment !== "live") throw new Error("Invalid environment");
-    return data;
+    return { ...data, returnUrl: safeReturnUrl(data.returnUrl) };
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
@@ -40,7 +52,8 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
       if (!prices.data.length) throw new Error("Price not found");
       const stripePrice = prices.data[0]!;
-      const customerId = await resolveOrCreateCustomer(stripe, { email: user?.email ?? undefined, userId });
+      // Email matching only for confirmed addresses, so an unverified sign-in cannot reach another person's billing.
+      const customerId = await resolveOrCreateCustomer(stripe, { email: user?.email_confirmed_at ? user.email ?? undefined : undefined, userId });
       const session = await stripe.checkout.sessions.create({
         line_items: [{ price: stripePrice.id, quantity: 1 }],
         mode: "subscription",
@@ -63,7 +76,7 @@ const envOk = (e: StripeEnv) => { if (e !== "sandbox" && e !== "live") throw new
 /** Stripe-hosted billing page to renew, cancel or change card. */
 export const createPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { returnUrl: string; environment: StripeEnv }) => { envOk(data.environment); return data; })
+  .inputValidator((data: { returnUrl: string; environment: StripeEnv }) => { envOk(data.environment); return { ...data, returnUrl: safeReturnUrl(data.returnUrl) }; })
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     const { data: sub } = await context.supabase.from("subscriptions").select("stripe_customer_id").eq("user_id", context.userId).eq("environment", data.environment).order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (!sub?.stripe_customer_id) return { error: "No subscription found yet." };

@@ -1,2 +1,4 @@
 - Payments in payments.functions.ts + api/public/payments/webhook.ts → public.subscriptions; signs filters in signFilter.ts are keyword rules — why: deterministic.
 - Brief EBM chapters: src/lib/ebmAids.ts, appended to GP_AIDS last (cards/quiz/guide fields) — why: owner; numbers stable.
+- Parts 4–5 sheets are not static files: they sit in the private hidden-sheets bucket (pack with scripts/upload-hidden-sheets.py, upload the 3 bundles) and load via getHiddenSheet (owner/editor or public flag in src/lib/publicFlags.ts); pages are ssr:false — why: direct URLs must not expose unfinished content.
+- Reading guides art-of-consultation, genetic-counselling, rural-remote-medicine (scripts/build-rural-chapter.py); CBD ratings suggested per examiner category (cbd.ts); quality/dose scans are read-only reports — why: static, owner edits from reports.

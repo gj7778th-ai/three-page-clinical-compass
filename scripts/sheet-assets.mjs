@@ -10,13 +10,16 @@ export function syncSheetAssets(root = process.cwd()) {
   for (const [directory, kind] of [['cardio', 'presentations'], ['pres', 'presentations'], ['cond', 'conditions']]) {
     const source = resolve(root, 'src/data', directory);
     const output = resolve(root, 'public/data', directory);
-    mkdirSync(output, { recursive: true });
+    // Conditions (Part 5) are unfinished: never published as static files; they live in the private hidden-sheets bundle (scripts/upload-hidden-sheets.py).
+    const hidden = directory === 'cond';
+    if (!hidden) mkdirSync(output, { recursive: true });
     for (const file of readdirSync(source).sort()) {
       if (!/^\d+\.json$/.test(file)) continue;
       const text = readFileSync(resolve(source, file), 'utf8');
       JSON.parse(text); // Invalid files fail packaging rather than silently disappearing.
       const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
-      manifest[kind][Number(file.slice(0, -5))] = `/data/${directory}/${file}?v=${hash}`;
+      manifest[kind][Number(file.slice(0, -5))] = hidden ? `hidden:${hash}` : `/data/${directory}/${file}?v=${hash}`;
+      if (hidden) { count++; continue; }
       const destination = resolve(output, file);
       let current;
       try { current = readFileSync(destination, 'utf8'); } catch { /* New asset. */ }

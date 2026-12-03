@@ -39,12 +39,20 @@ export function useIsOwner(): boolean { return useRole() !== null; }
 /** True only for the owner: delete/restore, editor management. */
 export function useIsOwnerOnly(): boolean { return useRole() === "owner"; }
 
+/** Editor-saved HTML is cleaned before visitors see it, so saved markup can never run scripts. On the server it is withheld until the browser cleans it. */
+async function cleanHtml(html: string): Promise<string | null> {
+  if (typeof window === "undefined") return null;
+  const { default: DOMPurify } = await import("dompurify");
+  return DOMPurify.sanitize(html, { FORCE_BODY: true, ADD_TAGS: ["style"], FORBID_TAGS: ["script", "iframe", "object", "embed", "form"] });
+}
+
 export function useOverride(kind: OverrideKind, key: string) {
   return useQuery({
     queryKey: ["override", kind, key],
     queryFn: async () => {
       const { data } = await supabase.from("content_overrides").select("*").eq("kind", kind).eq("key", key).maybeSingle();
-      return (data as Override | null) ?? null;
+      const o = (data as Override | null) ?? null;
+      return o?.body && o.body.trimStart().startsWith("<") ? { ...o, body: await cleanHtml(o.body) } : o;
     },
     staleTime: 60_000,
   });

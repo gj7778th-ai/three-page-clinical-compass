@@ -2,14 +2,15 @@ import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { useState } from "react";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 import { groupAtlas, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
 import { procedures } from "@/lib/chapters";
 import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 import { EducationNotice } from "@/components/EducationNotice";
 
 export const Route = createFileRoute("/procedures/")({
-  loader: () => fetchSheetAsset<AtlasEntry[]>("/procedure-atlas/index.json"),
+  loader: async () => (await hiddenSheet<AtlasEntry[]>("procedure-atlas", "index")) ?? null,
+  ssr: false, // released only to the owner and editors until Part 4 is public
   head: () => ({ meta: [{ title: "Practical Procedures & Skin Surgery Atlas – GP Atlas" }, { name: "description", content: "Educational practical procedures and skin surgery reference for general practice." }, { property: "og:title", content: "Practical Procedures & Skin Surgery Atlas – GP Atlas" }, { property: "og:description", content: "Educational practical procedures and skin surgery reference for general practice." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load procedures."}</p>,
   notFoundComponent: () => <p className="p-6">Not found.</p>,
@@ -18,11 +19,11 @@ export const Route = createFileRoute("/procedures/")({
 
 function Atlas() {
   const show = useShowProcedures();
-  return show ? <AtlasInner /> : <ComingSoon part="Part 4 – Procedures" />;
+  const all = Route.useLoaderData();
+  return show && all ? <AtlasInner all={all} /> : <ComingSoon part="Part 4 – Procedures" />;
 }
 
-function AtlasInner() {
-  const all = Route.useLoaderData();
+function AtlasInner({ all }: { all: AtlasEntry[] }) {
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();
   const groups = groupAtlas(ql ? all.filter((e) => (e.title + " " + e.code + " " + e.summary).toLowerCase().includes(ql)) : all);

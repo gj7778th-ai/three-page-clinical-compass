@@ -61,4 +61,4 @@
 - Page 1: Step 1 then Step 2; variant ddx on ddx page — why: owner.
 
 - CBD cases: see src/components/studio/AGENTS.md.
-- New reading guides (art-of-consultation, genetic-counselling, rural-remote-medicine via scripts/build-rural-chapter.py), CBD ratings suggested per examiner category (src/lib/cbd.ts), quality/dose scans are read-only reports — why: static, owner edits from reports.
+- New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.

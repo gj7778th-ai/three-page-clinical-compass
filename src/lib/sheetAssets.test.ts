@@ -29,17 +29,10 @@ describe("static sheet delivery", () => {
     expect(await loadPresentation(1286)).toEqual(source);
     expect(fetcher).toHaveBeenCalledWith(new URL(manifest.presentations["1286"], "http://localhost:8080").href);
   });
-  it("loads a condition through the same delivery path", async () => {
-    const n = [...builtConditions][0];
-    if (n === undefined) throw new Error("Expected existing conditions in the manifest.");
+  it("never publishes condition sheets as static files while Part 5 is unfinished", () => {
     const paths: Record<string, string> = manifest.conditions;
-    const source = { n, title: "Existing condition" };
-    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
-    vi.stubGlobal("fetch", fetcher);
-    expect(await loadCondition(n)).toEqual(source);
-    const path = paths[String(n)];
-    if (!path) throw new Error("Expected a static path for the condition.");
-    expect(fetcher).toHaveBeenCalledWith(new URL(path, "http://localhost:8080").href);
+    expect(Object.values(paths).length).toBeGreaterThan(0);
+    for (const p of Object.values(paths)) expect(p.startsWith("hidden:")).toBe(true);
   });
   it("does not fetch absent or invalid identifiers", async () => {
     const fetcher = vi.fn();

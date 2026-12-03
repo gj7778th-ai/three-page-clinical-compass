@@ -1,7 +1,7 @@
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { loadCondition } from "@/lib/conditionSheets";
+import { loadCondition, builtConditions, type ConditionSheet } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
 import { findAllDrugs } from "@/lib/standardTx";
 import { conditions } from "@/lib/chapters";
@@ -30,13 +30,14 @@ import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 export const Route = createFileRoute("/c/$num")({
   loader: async ({ params }) => {
-    const c = await loadCondition(Number(params.num));
-    if (!c) throw notFound();
-    return { c };
+    const n = Number(params.num);
+    if (!builtConditions.has(n)) throw notFound();
+    return { c: (await loadCondition(n)) ?? null };
   },
+  ssr: false, // the sheet is released only to the signed-in owner and editors until Part 5 is public
   head: ({ loaderData }) => {
-    const t = loaderData ? `C${loaderData.c.n} ${loaderData.c.title} – GP Reference` : "Condition – GP Reference";
-    const d = loaderData?.c.mc?.definition ?? loaderData?.c.short.summary ?? "";
+    const t = loaderData?.c ? `C${loaderData.c.n} ${loaderData.c.title} – GP Reference` : "Condition – GP Reference";
+    const d = loaderData?.c?.mc?.definition ?? loaderData?.c?.short.summary ?? "";
     return {
       meta: [
         { title: t }, { name: "description", content: d },
@@ -68,12 +69,12 @@ const TABS = ["Short Notes", "Detailed Notes", "Questions"] as const;
 
 function Page() {
   const show = useShowConditions();
-  if (!show) return <ComingSoon part="Part 5 – Conditions by Specialty" />;
-  return <ConditionPage />;
+  const { c } = Route.useLoaderData();
+  if (!show || !c) return <ComingSoon part="Part 5 – Conditions by Specialty" />;
+  return <ConditionPage base={c} />;
 }
 
-function ConditionPage() {
-  const { c: base } = Route.useLoaderData();
+function ConditionPage({ base }: { base: ConditionSheet }) {
   const owner = useIsOwner();
   const { data: ov } = useOverride("condition", String(base.n));
   const c = applyJsonOverride(base, ov);

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { PictureEditor } from "@/components/PictureEditor";
 import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { EducationNotice } from "@/components/EducationNotice";
@@ -9,8 +9,9 @@ import { EducationNotice } from "@/components/EducationNotice";
 export const Route = createFileRoute("/procedure/$slug")({
   loader: async ({ params }) => {
     if (!/^[a-z0-9-]+$/.test(params.slug)) throw notFound();
-    return fetchSheetAsset<ProcedurePage>(`/procedures/${params.slug}.json`);
+    return (await hiddenSheet<ProcedurePage>("procedures", params.slug)) ?? null;
   },
+  ssr: false, // released only to the owner and editors until Part 4 is public
   head: ({ loaderData }) => {
     const title = `${loaderData?.title ?? "Procedure"} – GP Atlas`;
     const description = `Educational guide to ${loaderData?.title ?? "procedures"}; appropriate training and competence are required.`;
@@ -29,7 +30,7 @@ const Box = ({ title, tab, children }: { title: string; tab: number; children: R
 function Procedure() {
   const p = Route.useLoaderData();
   const show = useShowProcedures();
-  if (!show) return <ComingSoon part="Part 4 – Procedures" />;
+  if (!show || !p) return <ComingSoon part="Part 4 – Procedures" />;
   const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption><PictureEditor url={i.src} page={`/procedure/${p.slug}`} /></figure> : null; };
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
