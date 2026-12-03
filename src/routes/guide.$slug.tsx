@@ -42,6 +42,11 @@ function GuideSheet() {
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <Link to="/guide" className="text-sm underline">← All clinical guides</Link>
+      {(slug === "clinical-picture-atlas" || slug === "diagnostic-imaging") && (
+        <a href="/signs/radiology-album.html" className="my-3 block rounded-md border bg-card p-3 text-sm font-semibold">
+          Family Medicine Radiology Album — 352 image targets (online source-linked edition) ›
+        </a>
+      )}
       <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.group} · G{gn}</p>
