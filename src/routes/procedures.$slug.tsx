@@ -66,7 +66,7 @@ function subId(text: string) {
 }
 
 function Contents({ sections }: { sections: { heading: string; md: string }[] }) {
-  const items = sections.map((s, i) => ({ i, heading: s.heading, subs: [...new Set([...s.md.matchAll(/^### (.+)$/gm)].map((m) => m[1].trim()))] }));
+  const items = sections.map((s, i) => ({ i, heading: s.heading, subs: [...new Set([...s.md.matchAll(/^### (.+)$/gm)].map((m) => (m[1] ?? "").trim()))] }));
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => { if (ref.current && window.innerWidth >= 640) ref.current.open = true; }, []);
   if (items.length <= 2 && items.every((x) => x.subs.length === 0)) return null;
