@@ -5,6 +5,9 @@
 - 40% of new MCQs are step-on items (STEP_ON: medicine→test, result→management, initial→further management; internal tag step_on) — why: owner 3 Dec 2026, RACGP/ACRRM sample style.
 - Radiology Album: scripts/build-radiology-album.py (drafts/radiology-album → public/chat-guides/radiology-album.html; Wikimedia pictures re-hosted once, pointers cached in assets.json; rerun to fill skipped ones) — why: bundle-free, no hotlinking.
 - Medical Statistics chapter: build-medical-statistics.py → public/chat-guides (own words, inline SVG) — why: deterministic.
+- Complete owner chapters: build-consultation-chapter.py and build-exam-masterclass.py render sources in drafts/chapter-sources through owner_text.py; build-rural-chapter.py renders full first-occurrence raw cases — why: source-preserving imports never inherit short summaries.
+- PDF picture layouts use chapter_layout.py; recover-small-chapter-pictures.py restores formerly filtered pictures without rewriting text, and build-pdf-chapter.py refuses missing uploads — why: every original picture survives rebuilding.
+- scripts/test_owner_chapters.py checks complete original consultation/masterclass tokens, all 170 rural bodies and every mapped lifestyle/imaging picture — why: no-trimming regressions must fail before delivery.
 - Picture browser: scripts/build-picture-browser.py (drafts/picture-browser registers → public/picture-browser.html, iframed into clinical-picture-atlas guide) — why: scripts in guide HTML don't run; live search stays client-side, zero runtime AI.
 - Dermoscopy chapter: build-dermoscopy-guide.py → public/chat-guides/dermoscopy.html (own words after dermoscopedia, schematic SVG + real-picture links) — why: deterministic.
 - Withdrawn pages: scripts/withdrawn-assets.mjs drops their static files from the client build on publish; bundled GP aids/reference pages not covered — why: static hosting has no per-request check.

@@ -1,10 +1,29 @@
 #!/usr/bin/env python3
-"""Build public/chat-guides/rural-remote-medicine.html from the 170 CBD cases (deterministic: copies case titles and summaries)
-plus a fixed per-area reading frame. Re-run after CBD cases change."""
+"""Build the rural reading chapter with complete first-occurrence owner chat cases.
+Keep summaries and reading frames; never shorten original case text."""
 import json, glob, html, collections
+import re
+from pathlib import Path
+import markdown
+raw_cases = {}
+for source in sorted(Path('drafts/chat-extracts/cbd/raw').glob('message-*.md'), key=lambda p: int(p.name.split('-')[1])):
+    text = source.read_text()
+    body = text.split('\nContent:\n', 1)[-1]
+    marks = list(re.finditer(r'^(# Curriculum Area[^\n]*|### Case (\d{3}):\s*(.+))$', body, re.M))
+    for j, mark in enumerate(marks):
+        if mark.group(2) is None:
+            continue
+        number = int(mark.group(2))
+        end = marks[j + 1].start() if j + 1 < len(marks) else len(body)
+        full = body[mark.start():end].strip()
+        full = re.split(r'\n---\s*\n\s*(?:###? (?:Progress|Complete)|## )', full)[0].strip()
+        raw_cases.setdefault(number, full)
+missing = sorted(set(range(1, 171)) - set(raw_cases))
+if missing:
+    raise ValueError(f'Missing full source cases: {missing}; refusing abridged output')
 cases = collections.OrderedDict()
 for f in sorted(glob.glob("public/exam-studio/cbd/CBD-*.json")):
-    d = json.load(open(f)); cases.setdefault(d["area"], []).append(d)
+    d = json.loads(Path(f).read_text()); cases.setdefault(d["area"], []).append(d)
 
 FRAME = {
  "Aboriginal and Torres Strait Islander Health": ("Work with the Aboriginal Health Practitioner or Worker from the first minute; ask who the patient wants present; use Item 715 health checks and CTG scripts.", "ARF/RHD, chronic kidney disease, diabetes complications, otitis media with perforation, trachoma, skin sores and scabies, crusted scabies, HTLV-1.", "Point-of-care HbA1c, ACR and INR; ECG; urine dipstick; telehealth specialist review; echocardiography by visiting service.", "Suspected ARF with carditis, sepsis, diabetic foot infection with spreading cellulitis, eclampsia."),
@@ -27,7 +46,7 @@ FRAME = {
 }
 esc = html.escape
 out = ["<h1>Rural &amp; Remote Medicine – Reading Chapter (17 curriculum areas, 170 cases)</h1>",
- "<p><b>AI-drafted, unreviewed.</b> Built from the 170 ACRRM-style case-based discussions in Exam Studio. Read each area's frame, then the case summaries. Practise each case as a 30-minute CBD in Exam Studio. Sources: ACRRM Rural Generalist Curriculum, RFDS and state retrieval guidance, Primary Clinical Care Manual (own words).</p>",
+ "<p><b>AI-drafted, unreviewed.</b> Full original chat text for all 170 cases is retained below each area's existing summaries. These recovered drafts are not verified treatment protocols: check doses, contraindications and retrieval decisions against current Australian guidance before clinical use. Sources for the reading frames: ACRRM Rural Generalist Curriculum, RFDS and state retrieval guidance, Primary Clinical Care Manual (own words).</p>",
  "<style>.rr-box{border-left:5px solid #2f6b3a;background:#f3f8f2;padding:6px 10px;margin:8px 0;border-radius:6px}.rr-red{border-left-color:#a33a24;background:#fbf1ee}.rr-t{border-collapse:collapse;font-size:14px;margin:6px 0;width:100%}.rr-t td,.rr-t th{border:1px solid #b9c9b5;padding:4px 8px;vertical-align:top}.rr-t th{background:#e6efe3;text-align:left}</style>",
  "<h2>Contents</h2><ol>" + "".join(f'<li><a href="#a{i}">{esc(a)}</a> ({len(v)} cases)</li>' for i, (a, v) in enumerate(cases.items(), 1)) + "</ol>",
  "<h2>How to approach any rural case</h2><ul><li><b>Define the problem and the risk</b> in one sentence, including distance and MMM classification.</li><li><b>Stabilise with what you have</b>: staff, equipment, medicines, blood products, POC tests.</li><li><b>Call early</b>: retrieval coordination, specialist telehealth, Poisons Information Centre 13 11 26.</li><li><b>Culturally safe care</b>: Aboriginal Health Practitioner, interpreter, family and community roles.</li><li><b>Plan the disposition</b>: stay locally with support, transfer by road, or aeromedical retrieval.</li><li><b>Look after the team</b>: fatigue, debrief, documentation and handover (ISBAR).</li></ul>",
@@ -39,6 +58,10 @@ for i, (area, lst) in enumerate(cases.items(), 1):
     out.append("<h3>Cases in this area</h3><ul>")
     for d in lst:
         out.append(f'<li><b>CBD {d["num"]}: {esc(d["title"])}.</b> {esc(d["summary"])}</li>')
-    out.append('</ul><p><a href="/exam-studio/cbd">Practise these cases in Exam Studio →</a> · <a href="/guide/emergency-rural-retrieval">Rural emergencies and retrieval →</a></p>')
-open("public/chat-guides/rural-remote-medicine.html", "w").write("\n".join(out) + "\n")
+    out.append('</ul><h3>Full original case text</h3><ol>' + ''.join(f'<li><a href="#cbd-{d["num"]:03d}">CBD {d["num"]:03d}: {esc(d["title"])}</a></li>' for d in lst) + '</ol>')
+    for d in lst:
+        rendered = markdown.markdown(raw_cases[d['num']], extensions=['tables', 'sane_lists'])
+        out.append(f'<article class="rr-case" id="cbd-{d["num"]:03d}">{rendered}</article>')
+    out.append('<p><a href="/exam-studio/cbd">Practise these cases in Exam Studio →</a> · <a href="/guide/emergency-rural-retrieval">Rural emergencies and retrieval →</a></p>')
+Path("public/chat-guides/rural-remote-medicine.html").write_text("\n".join(out) + "\n")
 print("areas", len(cases), "cases", sum(map(len, cases.values())))

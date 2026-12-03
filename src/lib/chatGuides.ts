@@ -10,7 +10,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Exam Preparation", hidden: true },
   { slug: "pathology-test-selection", title: "Combined Pathology Test Selection Guide", group: "Combined Pathology Test Selection & Interpretation", owner: true },
   { slug: "diagnostic-imaging", title: "Diagnostic Imaging and Interpretation – X-ray, CT, MRI, Ultrasound, Doppler, Echo & POCUS", group: "Diagnostic Imaging & Interpretation" },
-  { slug: "medical-statistics", title: "Medical Statistics & Evidence-Based Medicine – Formula Cards & Diagrams", group: "GP Aids & Evidence-Based Medicine" },
+  { slug: "medical-statistics", title: "Medical Statistics & Evidence-Based Medicine – Explanations, Worked Examples & Diagrams", group: "GP Aids & Evidence-Based Medicine" },
   { slug: "dermoscopy", title: "Dermoscopy, Trichoscopy & Inflammoscopy – Algorithms, Lesion Atlas & Pictures", group: "Dermatology" },
   { slug: "radiology-album", title: "Radiology Album – Family Medicine Imaging (pictures)", group: "Diagnostic Imaging & Interpretation" },
   { slug: "clinical-picture-atlas", title: "Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (pictures)", group: "Illustrated Atlas of Clinical Signs, Symptoms & Pathology" },
@@ -50,5 +50,6 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "rural-remote-medicine", title: "Rural & Remote Medicine – Reading Chapter (170 cases, 17 areas)", group: "Rural & Remote Medicine" },
   { slug: "genetic-counselling", title: "Genetics, Genomics & Genetic Counselling in General Practice", group: "Genetics, Genomics & Genetic Counselling" },
   { slug: "cbd-marking-guide", title: "CBD Marking Guide – Examiner Criteria", group: "Exam Preparation" },
+  { slug: "exam-masterclass", title: "Medical Examination Masterclass – MCQ, EMQ, KFP, CCE, OSCE, StAMPS, MSQ, SAQ & CBD", group: "Exam Preparation", owner: true, hidden: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

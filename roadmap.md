@@ -1,4 +1,16 @@
 # Roadmap
+## Chapter corrections — 4 Dec 2026
+- [x] Investigate imaging atlas: all 8 omitted diagnostic PDF pictures restored; representative pictures load in all three atlases.
+- [ ] Radiology Album remaining 346 picture slots — uploaded album/reel/acquisition packs and radiology DOCX files contain registers/links, not image files; 24 clinical sources plus 8 anatomy pictures are present. Additional clinically matched licensed images still need sourcing.
+- [x] Add the newly uploaded complete exam-attempt chapter at the top of Exam Studio.
+- [x] Place the CBD marking guide in Exam Studio, preserving its existing address and full text.
+- [x] Record standing project instruction: never cut or trim supplied chapter text or pictures; remove only the owner’s prompts to ChatGPT.
+- [x] Audit recent chapters: restore all 43 original consultation sections; retain all 170 rural cases and 140 lifestyle + 283 imaging raster pictures; mapped atlas pictures all present.
+- [ ] Full-source comparison for Genetics and the Grand Illustrated Atlas — original owner Genetics text not located; matching source version for the atlas’s 347 pictures not established (existing text/pictures retained).
+- [x] Restore Chapter 13 healthy food plate and correct guide picture alignment.
+- [x] Expand Medical Statistics & EBM with explanatory text and worked examples.
+- [x] Restore full rural/remote chat case text in the reading chapter, retaining existing summaries.
+
 - [x] Compact sheet template: content-aware heights, horizontal triage, full-width history and natural-height panels; verified on desktop and narrow screens.
 - [x] Block print, save, copy and right-click on all sheets
 - [x] Recovered chat guides (17 at /guide) + 47 MCQs loaded (Dec 1)

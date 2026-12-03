@@ -48,10 +48,10 @@ function GuideSheet() {
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
-      <Link to="/guide" className="text-sm underline">← All clinical guides</Link>
+      {["cbd-marking-guide", "exam-masterclass"].includes(slug) ? <Link to="/exam-studio" className="text-sm underline">← Exam Studio</Link> : <Link to="/guide" className="text-sm underline">← All clinical guides</Link>}
       <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
-        <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.group} · G{gn}</p>
+        <p className="tab-head px-4 pt-2 text-sm font-semibold">{["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Part 3. Exam Studio" : `Chapter ${gi + 1}. ${p.group}`} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
       </div>
       {state === "ok" && !p.owner && <p className="mb-3 rounded border border-sec-orange bg-muted px-3 py-2 text-sm text-sec-orange">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}

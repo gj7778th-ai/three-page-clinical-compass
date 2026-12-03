@@ -59,9 +59,11 @@ function Studio() {
     <main className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 3</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
       <h1 className="studio-heading font-display text-3xl font-bold">Exam Studio</h1>
+      <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="mt-2 inline-block font-semibold text-primary underline">Medical Examination Masterclass – how to attempt every exam format →</Link>
       <EducationNotice />
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
       <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/kfp" className="rounded-md border px-4 py-2">🔑 KFP practice quiz</Link><Link to="/exam-studio/cbd" className="rounded-md border px-4 py-2">🩺 CBD cases (170)</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
+      <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="mt-3 inline-block text-sm underline">CBD marking guide – examiner criteria →</Link>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && (<>

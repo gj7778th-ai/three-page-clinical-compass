@@ -2,6 +2,8 @@
 """Medical Statistics & EBM chapter -> public/chat-guides/medical-statistics.html.
 Deterministic, own-words text, inline SVG diagrams, zero runtime AI. Re-run after editing."""
 import html
+import re
+from pathlib import Path
 OUT = "public/chat-guides/medical-statistics.html"
 e = html.escape
 CSS = """<style>.ms-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.ms-card{border:1px solid #b9d3da;border-left:5px solid #176579;border-radius:8px;padding:8px 10px;background:#f7fbfc}
@@ -73,7 +75,7 @@ def svg_funnel():
         y = 25 + random.random() * 150; spread = (y - 15) / 165 * 85
         x = 120 + (random.random() - .2) * spread * 1.1
         out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="#176579"/>'
-    return out + '<text x="120" y="196" text-anchor="middle">effect size → (gap bottom-left = publication bias)</text><text x="10" y="100" transform="rotate(-90 10 100)" text-anchor="middle">precision</text></svg>'
+    return out + '<text x="120" y="196" text-anchor="middle">Effect estimate</text><text x="10" y="100" transform="rotate(-90 10 100)" text-anchor="middle">Standard error</text></svg>'
 def svg_km():
     def step(pts, c):
         d = "M30 20"; x0, y0 = 30, 20
@@ -82,11 +84,14 @@ def svg_km():
     out = '<svg width="260" height="210" font-size="11" font-family="sans-serif"><line x1="30" y1="180" x2="250" y2="180" stroke="#333"/><line x1="30" y1="180" x2="30" y2="15" stroke="#333"/>'
     out += step([(70, 35), (110, 50), (150, 62), (200, 72), (240, 80)], "#176579") + step([(60, 45), (90, 75), (130, 100), (170, 120), (240, 135)], "#a0522d")
     return out + '<text x="140" y="198" text-anchor="middle">time</text><text x="12" y="100" transform="rotate(-90 12 100)" text-anchor="middle">proportion surviving</text><text x="170" y="66" fill="#176579">treatment</text><text x="170" y="150" fill="#a0522d">control</text></svg>'
-FIGS = [(svg_2x2(), "2×2 table – the basis of every diagnostic formula"), (svg_pyramid(), "Evidence hierarchy"), (svg_roc(), "ROC curve"), (svg_forest(), "Forest plot (meta-analysis)"), (svg_funnel(), "Funnel plot"), (svg_km(), "Kaplan–Meier survival curve")]
+FIGS = [(svg_2x2(), "2×2 table – the basis of every diagnostic formula"), (svg_pyramid(), "Evidence hierarchy"), (svg_roc(), "ROC curve"), (svg_forest(), "Forest plot (meta-analysis)"), (svg_funnel(), "Funnel plot: a gap among smaller studies may suggest publication bias, but asymmetry has other causes."), (svg_km(), "Kaplan–Meier survival curve")]
+FIGS = [(re.sub(r'<svg width="(\d+)" height="(\d+)"', lambda m: m[0] + f' viewBox="0 0 {m[1]} {m[2]}"', svg), caption) for svg, caption in FIGS]
 body = f"""<h1>Medical Statistics &amp; Evidence-Based Medicine</h1>
 <p><b>AI-drafted, unreviewed.</b> A GP-oriented summary for reading papers, explaining risk to patients and the AKT. Written in our own words; sources: NHMRC, GRADE, CONSORT/PRISMA/STARD, Cochrane Handbook, BMJ “Statistics at Square One”, Oxford CEBM.</p>
 {CSS}
+{Path('drafts/chapter-sources/medical-statistics-explanations.html').read_text()}
 <h2>Diagrams</h2><div class="ms-fig">{"".join(f'<figure>{s}<figcaption>{e(c)}</figcaption></figure>' for s, c in FIGS)}</div>
+{Path('drafts/chapter-sources/medical-statistics-topic-cards.html').read_text()}
 <h2>Formula cards</h2><div class="ms-cards">{"".join(card(*c) for c in CARDS)}</div>
 {"".join(f'<h2>{e(t)}</h2>{h}' for t, h in SECTIONS)}
 <h2>Explaining risk to patients</h2><ul><li>Use absolute numbers and natural frequencies: “out of 100 people like you, 4 have a stroke in 5 years without the tablet and 3 with it”.</li><li>Give NNT and NNH together; use the same denominator and time frame; pictographs (100-person icon arrays) help.</li><li>Australian CVD risk calculator (AusCVDRisk) reports 5-year absolute risk.</li></ul>"""
