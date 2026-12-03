@@ -58,4 +58,3 @@
 - Illustrated procedures: see public/procedures/AGENTS.md.
 - Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
 - PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
-- KFP practice: /exam-studio/kfp (src/routes/exam-studio_.kfp.tsx) reads all KFPs via loadFormat; subscriber dashboard: src/components/SubscriberDashboard.tsx on /account, renew/cancel via Stripe billing portal (createPortalSession), history via getPaymentHistory — why: reuse one bank loader; Stripe hosts card changes.

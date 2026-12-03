@@ -4,3 +4,4 @@
 - Presentation review log: dated entries (changes, follow-up, due date) in public.presentation_review_log, admin-only RLS, UI in src/components/ReviewLog.tsx; follow-ups due within 30 days listed on /owner — why: private clinical audit trail separate from public review status.
 
 - Editors: user_roles 'moderator' = editor; is_editor() RLS lets editors edit/review/log, while delete/restore (trigger guard_override_delete) and editor management (add_editor/list_editors/remove_editor RPCs) stay owner-only; UI via useRole/useIsOwner (owner or editor) and useIsOwnerOnly in src/lib/owner.ts — why: owner shares review work without losing control.
+- KFP practice /exam-studio/kfp uses loadFormat; SubscriberDashboard on /account: renew/cancel via Stripe portal, history via getPaymentHistory — why: one loader; Stripe hosts card changes.
