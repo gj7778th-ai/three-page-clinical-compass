@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { ExamPreparationGuides } from "../components/ExamPreparationGuides";
 import { EXAMS, SPECIALTIES, selectSources, examGuidance, type College, type Exam } from "../lib/examStudio";
 export const Route=createFileRoute("/exams")({component:ExamStudio});
 function ExamStudio(){
@@ -22,6 +23,7 @@ function ExamStudio(){
    <div className="md:col-span-2 flex flex-wrap gap-3"><button className="rounded bg-primary text-primary-foreground px-4 py-2" onClick={()=>{setSeed(s=>s+1);setGenerated(true)}}>Build source blueprint</button><button className="rounded border px-4 py-2 disabled:opacity-50" disabled={!generated} onClick={exportPlan}>Export blueprint JSON</button></div>
   </div>
   <section className="rounded-xl border p-5 space-y-3"><h2 className="font-semibold">Format guidance</h2><p>{examGuidance(exam)}</p><p className="text-sm text-muted-foreground">This first module selects source topics. It does not yet generate medically validated questions or call an AI service. Index entries alone are not sufficient evidence for model answers.</p></section>
+  <ExamPreparationGuides />
   {generated&&<section className="rounded-xl border p-5 space-y-3"><h2 className="font-semibold">Selected clinical sources ({rows.length})</h2><ol className="list-decimal pl-6 space-y-2">{rows.map((x,i)=><li key={i}><span className="font-medium">{x.title}</span><span className="text-sm text-muted-foreground"> — {x.kind} #{x.id}, {x.specialty}</span></li>)}</ol></section>}
  </main>;
 }
