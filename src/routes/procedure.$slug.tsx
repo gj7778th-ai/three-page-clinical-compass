@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { PictureEditor } from "@/components/PictureEditor";
 import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { useShowProcedures } from "@/lib/devPreview";
@@ -24,7 +25,7 @@ function Procedure() {
   const p = Route.useLoaderData();
   const show = useShowProcedures();
   if (!show) return <ComingSoon part="Part 4 – Procedures" />;
-  const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption></figure> : null; };
+  const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption><PictureEditor url={i.src} page={`/procedure/${p.slug}`} /></figure> : null; };
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>

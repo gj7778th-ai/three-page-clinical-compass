@@ -122,6 +122,43 @@ export type Database = {
         }
         Relationships: []
       }
+      picture_edit_requests: {
+        Row: {
+          aspects: string[]
+          created_at: string
+          created_by: string
+          id: string
+          instruction: string
+          page_path: string
+          picture_url: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          aspects?: string[]
+          created_at?: string
+          created_by?: string
+          id?: string
+          instruction: string
+          page_path: string
+          picture_url: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          aspects?: string[]
+          created_at?: string
+          created_by?: string
+          id?: string
+          instruction?: string
+          page_path?: string
+          picture_url?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       presentation_review_log: {
         Row: {
           author_id: string | null

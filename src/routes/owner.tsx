@@ -6,6 +6,7 @@ import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { useRole } from "@/lib/owner";
 import { EditorsPanel } from "@/components/EditorsPanel";
+import { PictureRequestsList } from "@/components/PictureEditor";
 import { ReviewStatus } from "@/components/ReviewStatus";
 
 export const Route = createFileRoute("/owner")({
@@ -46,6 +47,7 @@ function OwnerPage() {
             ))}
           </div>
           <div className="mt-6"><ReviewStatus /></div>
+          <PictureRequestsList />
           {role === "owner" && <EditorsPanel />}
         </section>
       )}

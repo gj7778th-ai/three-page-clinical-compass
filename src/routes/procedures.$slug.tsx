@@ -4,6 +4,7 @@ import { ComingSoon } from "@/components/ComingSoon";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { PictureEditor } from "@/components/PictureEditor";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
 
@@ -41,14 +42,14 @@ function SheetInner() {
         <section key={i} id={`s${i}`} className={`tab-${(i % 6) + 1} scroll-mt-20 mt-4 rounded-md p-4 text-sm`}>
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2"><h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2><a href="#contents" className="text-xs text-muted-foreground hover:underline">↑ Contents</a></div>
           <div className="atlas-md space-y-2 [&_h3]:mt-4 [&_h3]:border-b [&_h3]:pb-1 [&_h3]:text-base [&_h3]:font-bold [&_h4]:mt-3 [&_h4]:font-semibold [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h3: ({ children }) => { const id = `s${i}-${subId(String(children))}`; return <h3 id={id} className="scroll-mt-20">{children}</h3>; } }}>{s.md}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ img: ({ src, alt }) => <><img src={String(src ?? "")} alt={alt ?? ""} />{src ? <PictureEditor url={String(src)} page={`/procedures/${p.slug}`} /> : null}</>, h3: ({ children }) => { const id = `s${i}-${subId(String(children))}`; return <h3 id={id} className="scroll-mt-20">{children}</h3>; } }}>{s.md}</ReactMarkdown>
           </div>
         </section>
       ))}
       {p.plates.map((pl, i) => (
         <figure key={i} className="mt-4">
           <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
-          {(pl.caption || pl.unverified) && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}{pl.unverified ? "Illustration unverified — check before clinical use." : null}</figcaption>}
+          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{(pl.caption || pl.unverified) && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}{pl.unverified ? "Illustration unverified — check before clinical use." : null}</figcaption>}
         </figure>
       ))}
       {p.checklist.length > 0 && (

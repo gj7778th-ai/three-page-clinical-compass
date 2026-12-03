@@ -157,3 +157,5 @@
 - [x] Implant sheet: removal tips + more accurate pictures
 - [ ] Implant sheet pictures: waiting for owner's accurate pictures (AI ones removed)
 - [ ] Write missing mental-health presentations (AI-drafted, unreviewed)
+- [ ] Label all remaining Part 4 pictures (A, B, C… with captions), section by section
+- [x] Picture editor for owner/editors (per-picture instructions, listed on owner dashboard)
