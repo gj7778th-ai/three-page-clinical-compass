@@ -164,3 +164,20 @@
 - [ ] Dec 3: one-page summary key questions first on every sheet type; Step 2 directly after Step 1 (variant differentials moved to differentials page); rash sheet CUL DVA EVIE; Radiology Album pictures; Medical Statistics & EBM chapter (needs the 80-page PDF)
 - [ ] Dec 3: 12 brief EBM & Biostatistics chapters in GP Aids (src/lib/ebmAids.ts)
 - [x] Live Wikimedia/Open-i picture browser with all 1,000 targets in the Grand Illustrated Atlas (Dec 3)
+
+## Dec 3 requests
+- [ ] Vita emblem (real file) on home, Book header, browser tab; publish
+- [ ] Local anaesthesia chapter (infiltration, field, digital/facial/haematoma, Bier's block, topical EMLA/AMETOP, sucrose, devices, LAST)
+- [ ] EBM chapter: cover every topic of the 80-page notes, brief, with figure/table/graph details and medical examples
+- [ ] Physical Exam chapter: move 3 system poster articles in; add Remote (telehealth) physical examination
+- [ ] Teleconsult chapter: improve from uploaded telehealth documents
+- [ ] Pathology guide: include interpretation data word for word from upload
+- [ ] ECG strips: resolve prose patterns to distinct waveforms (P26 etc.)
+- [ ] Burns & scalds (P1869) → Emergencies; remove empty Local Anaesthesia presentation chapter
+- [ ] Microsleep in P2873 and sleep guide
+- [ ] Photophobia "light hurts my eyes"; patient-voice titles for bare clinical titles
+- [ ] Rural & remote emergencies and retrieval: expand with Australian sources
+- [ ] Remove stray < > symbols; reformat South African procedure sheets
+- [ ] Duplicate/misplaced chapters and presentations at the end of the Book
+- [ ] Book chapters open downwards without page jump
+- [ ] Grand Illustrated Atlas: attach confirmed real images (waits on owner confirming pictures)

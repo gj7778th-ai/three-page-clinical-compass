@@ -1,3 +1,4 @@
+import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
 import { Link } from "@tanstack/react-router";
 import { evidenceFor } from "@/lib/evidence";
@@ -122,7 +123,7 @@ export function SheetOne({ p }: { p: Presentation }) {
 /** Page 3: examination, positive signs, tests and their interpretation, risk score, pathway to working diagnosis. */
 export function SheetExam({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
-  const ecg = ["normal", ...(p.ecgPatterns ?? []).filter((k) => k !== "normal")];
+  const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
   const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
   return (
     <FitSheet>

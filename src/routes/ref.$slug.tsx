@@ -108,7 +108,7 @@ const REFS: Record<string, { title: string; intro: string; html: string; pics: P
   "indigenous-health": { title: "Aboriginal & Torres Strait Islander Health", intro: "Cultural safety, MBS 715, key conditions and presentations, preventive extras.", html: r_indigenous_health, pics: [] },
   "care-plans": { title: "Health Assessments & Care Plans", intro: "Health assessments by age/group, chronic condition plans, mental health plans and FPS worked examples.", html: r_care_plans, pics: [] },
   "rural-medicine": { title: "Rural & Remote Medicine", intro: "Constraints, typical presentations, retrieval and packaging of casualties.", html: r_rural_medicine, pics: [] },
-  "trauma": { title: "Trauma & Initial Management", intro: "<C>ABCDE, secondary survey, specific injuries, tetanus prophylaxis and transfer.", html: r_trauma, pics: [] },
+  "trauma": { title: "Trauma & Initial Management", intro: "(C)ABCDE, secondary survey, specific injuries, tetanus prophylaxis and transfer.", html: r_trauma, pics: [] },
   "abuse": { title: "Domestic Violence, Child & Elder Abuse", intro: "Recognition, asking, safety planning, mandatory reporting and workplace abuse.", html: r_abuse, pics: [] },
   "sleep-medicine": { title: "Sleep Medicine", intro: "OSA, insomnia, microsleeps, narcolepsy, parasomnias, restless legs and paediatric sleep.", html: r_sleep_medicine, pics: [] },
   "older-adults": { title: "Older Adults, Capacity & Palliative Care", intro: "Geriatric presentations, memory testing, capacity, advance directives, DNR, palliative care, driving over 70.", html: r_older_adults, pics: [] },

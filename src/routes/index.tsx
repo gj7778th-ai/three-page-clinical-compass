@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
-import logoAsset from "@/assets/vita-clinical-education-logo.png.asset.json";
+import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 

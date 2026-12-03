@@ -1,3 +1,4 @@
+import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
 import { EXAM_TOPIC } from "@/lib/examModules";
@@ -75,7 +76,13 @@ function Index() {
   const showCond = useShowConditions();
   const showProc = useShowProcedures();
 
-  const toggle = (k: string) => setOpen(open === k ? null : k);
+  const toggle = (k: string) => {
+    // Keep the clicked chapter header where it is, so the chapter opens downwards like a dropdown.
+    const el = document.activeElement as HTMLElement | null;
+    const before = el?.getBoundingClientRect().top ?? 0;
+    setOpen(open === k ? null : k);
+    requestAnimationFrame(() => { if (el) window.scrollBy(0, el.getBoundingClientRect().top - before); });
+  };
   const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
 
   const renderSkill = (c: (typeof skills)[number], num: number) => {
@@ -102,7 +109,7 @@ function Index() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <header className="sheet-header mb-6">
-        <span className="text-4xl">❤</span>
+        <img src={emblem.url} alt="Vita Clinical Education" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" draggable={false} />
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
@@ -147,6 +154,7 @@ function Index() {
               <span className="flex-1">{ci + 1}. {c.name}</span>
               <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>
             </button>
+            {isOpen && c.name === "Local Anaesthesia & Procedures" && <Link to="/guide/$slug" params={{ slug: "local-anaesthesia" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">💉 Local, Regional &amp; Topical Anaesthesia chapter (field and nerve blocks, Bier's block, EMLA, sucrose)</Link>}
             {isOpen && LIFESTYLE_CHAPTERS.includes(c.name) && <Link to="/guide/$slug" params={{ slug: "lifestyle-diet-exercise" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🥗 Lifestyle, Diet &amp; Exercise chapter</Link>}
             {isOpen && c.name === "Paediatrics & Adolescents" && (
               <section className="mx-3 mt-3 rounded-md border bg-card p-3" aria-label="Autism Spectrum">
