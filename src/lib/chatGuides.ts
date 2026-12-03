@@ -10,6 +10,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "pathology-test-selection", title: "Combined Pathology Test Selection Guide", group: "Examination & Investigations", owner: true },
   { slug: "diagnostic-imaging", title: "Diagnostic Imaging and Interpretation – X-ray, CT, MRI, Ultrasound, Doppler, Echo & POCUS", group: "Examination & Investigations" },
   { slug: "medical-statistics", title: "Medical Statistics & Evidence-Based Medicine – Formula Cards & Diagrams", group: "Examination & Investigations" },
+  { slug: "dermoscopy", title: "Dermoscopy, Trichoscopy & Inflammoscopy – Algorithms, Lesion Atlas & Pictures", group: "Examination & Investigations" },
   { slug: "radiology-album", title: "Radiology Album – Family Medicine Imaging (pictures)", group: "Examination & Investigations" },
   { slug: "clinical-picture-atlas", title: "Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (pictures)", group: "Examination & Investigations" },
   { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },

@@ -59,3 +59,4 @@
 - Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
 - PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
 - Page 1: Step 1 then Step 2; variant ddx on ddx page — why: owner.
+
