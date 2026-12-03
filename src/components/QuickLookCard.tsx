@@ -33,14 +33,19 @@ export function QuickLookCard({ p, kind, title, num }: { p: Record<string, unkno
                 {steps.steps.map((s) => <li key={s.title}><b>{s.title}.</b> {s.first}</li>)}
               </ol>
             </section>
-          ) : rows.length || table ? <>{table && (
+          ) : rows.length || table ? <>{rows.filter((r) => r.title === "Key questions to ask").map((r) => (
+            <section key={r.title} className={`border-l-4 pl-3 ${TONE[r.tone] ?? ""}`}>
+              <h3 className="font-bold">{r.title}</h3>
+              <ul className="mt-1 list-disc pl-5 text-sm">{r.items.map((i, k) => <li key={k}>{i}</li>)}</ul>
+            </section>
+          ))}{table && (
             <section className="border-l-4 border-blue-600 pl-3">
               <h3 className="font-bold">Differential diagnosis</h3>
               <div className="mt-1 overflow-x-auto"><table className="w-full border-collapse text-sm">
                 <thead><tr className="bg-muted text-left"><th className="border p-1">Common</th><th className="border p-1">Rare</th><th className="border p-1">Very rare</th></tr></thead>
                 <tbody>{Array.from({ length: maxN }, (_, i) => <tr key={i}>{[one.causes.common, one.causes.rare, one.causes.veryRare].map((c, j) => <td key={j} className="border p-1 align-top">{c[i] ?? ""}</td>)}</tr>)}</tbody>
               </table></div>
-            </section>)}{rows.map((r) => (
+            </section>)}{rows.filter((r) => r.title !== "Key questions to ask").map((r) => (
             <section key={r.title} className={`border-l-4 pl-3 ${TONE[r.tone] ?? ""}`}>
               <h3 className="font-bold">{r.title}</h3>
               <ul className="mt-1 list-disc pl-5 text-sm">{r.items.map((i, k) => <li key={k}>{i}</li>)}</ul>

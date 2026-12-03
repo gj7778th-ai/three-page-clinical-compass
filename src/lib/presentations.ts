@@ -35,6 +35,8 @@ export interface Presentation {
   closingQuestions?: string[];
   /** Differentials by presentation variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
   variantDdx?: { variant: string; ddx: string; clue: string }[];
+  /** Optional description mnemonics (e.g. PMSPETAL for rashes): [letter, label, detail]. */
+  lesionMnemonics?: { name: string; items: [string, string, string][] }[];
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {

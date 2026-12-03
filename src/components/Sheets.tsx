@@ -102,6 +102,11 @@ export function SheetOne({ p }: { p: Presentation }) {
           </Sec>}
       </div>
           {!nc && <HistoryFull p={p} nc={nc} />}
+          {!nc && p.lesionMnemonics?.length ? <Sec title="Describe the Rash – Mnemonics" color="teal">
+            <div className="grid grid-cols-2 gap-[1.5mm]">{p.lesionMnemonics.map((m) => <table key={m.name} className="grid-t ddx-compact"><colgroup><col className="w-[16%]" /><col className="w-[34%]" /><col /></colgroup><thead><tr><th colSpan={3}>{m.name}</th></tr></thead><tbody>
+              {m.items.map(([l, a, b], i) => <tr key={i}><td className="lbl">{l.length <= 2 ? <span className="letter mr-1">{l}</span> : <b>{l}</b>}</td><td><b>{a}</b></td><td>{b}</td></tr>)}
+            </tbody></table>)}</div>
+          </Sec> : null}
           {!nc && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
               {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
@@ -298,8 +303,19 @@ export function SheetFour({ p }: { p: Presentation }) {
 const GROUPS = [["Common causes", "common", "bg-sec-green", "dot-green"], ["Less common causes", "lessCommon", "bg-sec-orange", "dot-orange"], ["⚠ Rare / must not miss", "rare", "bg-sec-red", "dot-red"]] as const;
 /** Sort a variant's comma-separated causes under the sheet's own common / less common / rare lists. */
 export function groupByLikelihood(text: string, d?: { common?: string[]; lessCommon?: string[]; rare?: string[] }) {
-  const xs = text.split(/\s*[;,]\s*/).map((x) => x.trim()).filter(Boolean);
   const out: { common: string[]; lessCommon: string[]; rare: string[]; other: string[] } = { common: [], lessCommon: [], rare: [], other: [] };
+  // Explicitly labelled text ("Common: a; b · Less common: c · Rare: d") keeps the author's grouping.
+  const LABEL = /^(common|less common|uncommon|rare|very rare)\s*:\s*/i;
+  const parts = text.split(/\s*·\s*/);
+  if (parts.some((x) => LABEL.test(x))) {
+    for (const part of parts) {
+      const m = part.match(LABEL); const lab = m?.[1]?.toLowerCase();
+      const key: keyof typeof out = !lab ? "other" : lab === "common" ? "common" : lab.includes("rare") ? "rare" : "lessCommon";
+      out[key].push(...part.replace(LABEL, "").split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean));
+    }
+    return out;
+  }
+  const xs = text.split(/\s*[;,]\s*/).map((x) => x.trim()).filter(Boolean);
   const kw = (t: string) => new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
   for (const x of xs) {
     const w = kw(x); let best: keyof typeof out = "other"; let score = 0;
