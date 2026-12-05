@@ -13,3 +13,4 @@
 - Picture browser: scripts/build-picture-browser.py (drafts/picture-browser registers → public/picture-browser.html, iframed into clinical-picture-atlas guide) — why: scripts in guide HTML don't run; live search stays client-side, zero runtime AI.
 - Dermoscopy chapter: build-dermoscopy-guide.py → public/chat-guides/dermoscopy.html (own words after dermoscopedia, schematic SVG + real-picture links) — why: deterministic.
 - Withdrawn pages: scripts/withdrawn-assets.mjs drops their static files from the client build on publish; bundled GP aids/reference pages not covered — why: static hosting has no per-request check.
+- GP Aids guides (dyads/triads, not-to-be-missed clues): scripts/build-gp-aid-guides.py from drafts/chat-extracts/raw/2026-12-05-gp-aids; refuses to write if any kept source word differs — why: owner text kept in full, only prompts/ChatGPT chrome dropped.

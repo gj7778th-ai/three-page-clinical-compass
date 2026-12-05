@@ -31,6 +31,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "psychiatric-assessment", title: "Psychiatric Assessment Algorithm", group: "Mental health" },
   { slug: "cbt-fps", title: "CBT & Focused Psychological Strategies – Step by Step", group: "Mental health" },
   { slug: "fps-stations", title: "FPS Example Dialogues (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
+  { slug: "clinical-dyads-triads", title: "Common Clinical Dyads, Triads, Tetrads, Pentads and Hexads in Medicine", group: "GP Aids – Diagnostic Clues", owner: true },
+  { slug: "not-to-be-missed-clues", title: "Not-to-Be-Missed Clinical Clues to Serious Diseases", group: "GP Aids – Diagnostic Clues", owner: true },
   { slug: "teleconsultation", title: "Teleconsultation – Conducting, History, Remote Examination & Suitable Consultations", group: "Teleconsultation", owner: true },
   { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true },
   { slug: "teleconsult-shortcuts", title: "Teleconsultation Shortcuts", group: "Teleconsultation", owner: true },
