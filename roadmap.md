@@ -219,3 +219,10 @@
 
 - [x] Integration tests: role checks through table rules on full test database
 - [x] Audit every endpoint exposing account/role info; add tests for gaps
+
+## Book fixes (5 Dec 2026)
+- [ ] Merge step-by-step cardiovascular exam into S15 sheet
+- [ ] Chapters 63/64: confirm which two items to combine
+- [ ] Chapter 65 grand atlas completion + merge physical signs articles
+- [ ] Chapter 56 missing article
+- [ ] Past-48h chat requests sweep

@@ -1,9 +1,9 @@
 import { ReviewLog } from "@/components/ReviewLog";
 import { useEffect } from "react";
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
 import { SheetLoadError } from "@/components/SheetLoadError";
 import { loadPresentation, builtNumbers } from "@/lib/presentations";
-import { presentationChapters } from "@/lib/chapters";
+import { presentationChapters, MERGED_INTO } from "@/lib/chapters";
 
 const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
@@ -17,6 +17,8 @@ import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/componen
 
 export const Route = createFileRoute("/p/$num")({
   loader: async ({ params }) => {
+    const into = MERGED_INTO[Number(params.num)];
+    if (into) throw redirect({ to: "/p/$num", params: { num: String(into) }, statusCode: 301 });
     const p = await loadPresentation(Number(params.num));
     if (!p) throw notFound();
     return { p };

@@ -80,8 +80,10 @@ export function chapterFor(i: CatItem): string {
   if (i.s.trim()) return i.s;
   return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "General & Undifferentiated";
 }
+/** Merged presentations: the old catalogue ID opens the sheet it was merged into (numbers kept). */
+export const MERGED_INTO: Record<number, number> = { 1980: 2029 };
 const home = new Map<number, string>();
-for (const i of catalogueItems) home.set(i.n, chapterFor(i));
+for (const i of catalogueItems) if (!MERGED_INTO[i.n]) home.set(i.n, chapterFor(i));
 
 export const chapters = [
   ...CHAPTERS.map((c) => ({ name: c.name, items: catalogueItems.filter((i) => home.get(i.n) === c.name) })),
@@ -166,8 +168,8 @@ export const GUIDE_HOME: Record<string, string> = {
 /** Display-only names preserve all existing S identifiers and reference URLs. */
 export function chapterLabel(name: string): string {
   const labels: Record<string, string> = {
-    "Choosing & Interpreting Pathology": "Combined Pathology Test Selection & Interpretation",
-    "Choosing & Interpreting Imaging": "Diagnostic Imaging & Interpretation",
+    "Choosing & Interpreting Pathology": "Combined Pathology and Imaging – Test Selection & Interpretation",
+    "Choosing & Interpreting Imaging": "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation",
     "Genes, Chromosomes & Patterns of Inheritance": "Genetics, Genomics & Genetic Counselling",
     "Physical Signs: Recognition & Interpretation": "Illustrated Atlas of Clinical Signs, Symptoms & Pathology",
     "Miscellaneous": "Public Health, Professional Practice & Forensic Medicine",

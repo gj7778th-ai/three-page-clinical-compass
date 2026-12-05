@@ -3,7 +3,7 @@ import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { tabFor } from "@/lib/tabColors";
 
 export const Route = createFileRoute("/guide/")({
-  head: () => ({ meta: [{ title: "Clinical Guides – GP Atlas" }, { name: "description", content: "Prescribing safety, mental health, pathways and examination guides for Australian GPs." }] }),
+  head: () => ({ meta: [{ title: "Clinical Guides and Resources – GP Atlas" }, { name: "description", content: "Prescribing safety, mental health, pathways and examination guides for Australian GPs." }] }),
   component: GuideIndex,
 });
 
@@ -13,7 +13,7 @@ function GuideIndex() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
-      <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Guides</h1>
+      <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Guides and Resources</h1>
       <nav aria-label="Guide chapters" className="mb-4 flex flex-wrap gap-2">{groups.map((g, i) => (
         <a key={g} href={`#gch-${i + 1}`} className={`${tabFor(i)} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{i + 1}. {g}</a>
       ))}</nav>

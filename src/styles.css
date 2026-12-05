@@ -327,3 +327,10 @@
 .quick-look .ql-ddx td:nth-child(1) { color: var(--sec-blue); font-weight: 600; }
 .quick-look .ql-ddx td:nth-child(2) { color: var(--sec-orange); font-weight: 600; }
 .quick-look .ql-ddx td:nth-child(3) { color: var(--sec-red); font-weight: 600; }
+
+/* Pathway decision charts: centred arrow between each step. */
+.pathway-cascade ol.flow { list-style: none; padding-left: 0; counter-reset: flow; }
+.pathway-cascade ol.flow > li { counter-increment: flow; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; background: var(--card); }
+.pathway-cascade ol.flow > li::before { content: counter(flow); display: block; width: fit-content; margin: 0 auto 0.25rem; padding: 0 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; background: var(--tab-c, var(--primary)); color: #fff; }
+.pathway-cascade ol.flow > li + li { margin-top: 2rem; position: relative; }
+.pathway-cascade ol.flow > li + li::after { content: "⬇"; position: absolute; top: -1.85rem; left: 50%; transform: translateX(-50%); font-size: 1.4rem; line-height: 1.6rem; color: var(--tab-c, var(--primary)); }

@@ -73,9 +73,9 @@ function Cascade({ html }: { html: string }) {
     <ol ref={ref} className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:[color:var(--tab-c)]">
       {parts.map((h, i) => (
         <li key={i}>
-          {i > 0 && <div aria-hidden className={`${tone(h, i)} py-1 text-center text-2xl leading-none [color:var(--tab-c)]`}>⬇</div>}
+          {i > 0 && <div aria-hidden className={`${tone(h, i)} flex justify-center py-2 text-3xl leading-none [color:var(--tab-c)]`}>⬇</div>}
           <div className={`${tone(h, i)} tab-card pathway-step rounded-md border bg-card p-3 shadow-sm`}>
-            <span className="tab-head mb-1 inline-block rounded px-2 py-0.5 text-xs font-bold">Step {i + 1}</span>
+            <div className="mb-2 text-center"><span className="tab-head inline-block rounded-full px-4 py-1 text-sm font-bold">Step {i + 1}</span></div>
             <div dangerouslySetInnerHTML={{ __html: h }} />
           </div>
         </li>
