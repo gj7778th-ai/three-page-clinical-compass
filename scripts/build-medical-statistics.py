@@ -3,13 +3,25 @@
 Deterministic, own-words text, inline SVG diagrams, zero runtime AI. Re-run after editing."""
 import html
 import re
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent / "ms_content"))
+from boxes_a import BOXES_A  # noqa: E402
+from boxes_b import BOXES_B  # noqa: E402
+from new_sections import NEW  # noqa: E402
 OUT = "public/chat-guides/medical-statistics.html"
 e = html.escape
 CSS = """<style>.ms-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.ms-card{border:1px solid #b9d3da;border-left:5px solid #176579;border-radius:8px;padding:8px 10px;background:#f7fbfc}
 .ms-card h4{margin:0 0 4px;color:#0f4c5c}.ms-f{font-family:Georgia,serif;font-size:15px;background:#fff;border:1px dashed #9bb;padding:4px 6px;border-radius:5px;margin:4px 0}.ms-card small{color:#456}
 .ms-fig{display:flex;flex-wrap:wrap;gap:14px}.ms-fig figure{margin:0;border:1px solid #cfdde4;border-radius:8px;padding:8px;background:#fff}.ms-fig figcaption{font-size:12px;color:#456;text-align:center}
-table.ms{border-collapse:collapse;font-size:14px}table.ms td,table.ms th{border:1px solid #9bb;padding:4px 8px}table.ms th{background:#e3f0f3}</style>"""
+table.ms{border-collapse:collapse;font-size:14px}table.ms td,table.ms th{border:1px solid #9bb;padding:4px 8px}table.ms th{background:#e3f0f3}
+.ms-box{border:1px solid #cfdde4;border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--b)}
+.ms-box>h4{margin:0 0 6px;color:var(--c);font-weight:800;font-size:15px}.ms-box b{color:var(--c)}
+.ms-box.key{--c:#0f6070;--b:#eef8fa}.ms-box.calc{--c:#1e4f9a;--b:#eef3fc}.ms-box.pearl{--c:#1d6b3a;--b:#eef8f1}
+.ms-box.trap{--c:#a0442a;--b:#fbf0eb}.ms-box.exam{--c:#6a3d9a;--b:#f5effb}.ms-box.check{--c:#334;--b:#f6f7f9}
+.ms-box details{margin:4px 0}.ms-box summary{cursor:pointer;font-weight:600}.ms-scroll{overflow-x:auto}.ms-scroll table{min-width:520px}
+.ms-box td,.ms-box th{word-break:normal}.ms-refs{font-size:12px;color:#456}.ms-gl dt{font-weight:800;color:#0f6070}.ms-gl dd{margin:0 0 4px 12px}
+.ms-deep{border-top:2px dashed #b9d3da;margin-top:8px;padding-top:4px}</style>"""
 def card(t, f, ex, note=""):
     return f'<div class="ms-card"><h4>{e(t)}</h4><div class="ms-f">{f}</div><small><b>GP example:</b> {e(ex)}{(" · " + e(note)) if note else ""}</small></div>'
 CARDS = [
@@ -84,12 +96,63 @@ def svg_km():
     out = '<svg width="260" height="210" font-size="11" font-family="sans-serif"><line x1="30" y1="180" x2="250" y2="180" stroke="#333"/><line x1="30" y1="180" x2="30" y2="15" stroke="#333"/>'
     out += step([(70, 35), (110, 50), (150, 62), (200, 72), (240, 80)], "#176579") + step([(60, 45), (90, 75), (130, 100), (170, 120), (240, 135)], "#a0522d")
     return out + '<text x="140" y="198" text-anchor="middle">time</text><text x="12" y="100" transform="rotate(-90 12 100)" text-anchor="middle">proportion surviving</text><text x="170" y="66" fill="#176579">treatment</text><text x="170" y="150" fill="#a0522d">control</text></svg>'
+def svg_icons():
+    out = '<svg width="260" height="290" font-size="11" font-family="sans-serif">'
+    for i in range(100):
+        x = 15 + (i % 10) * 24; y = 15 + (i // 10) * 24
+        c = "#a0442a" if i < 5 else ("#1d6b3a" if i < 8 else "#9bb")
+        out += f'<circle cx="{x+8}" cy="{y+5}" r="4" fill="{c}"/><rect x="{x+3}" y="{y+10}" width="10" height="9" rx="3" fill="{c}"/>'
+    return out + '<text x="10" y="268" fill="#a0442a">■ 5 fracture despite treatment</text><text x="10" y="282" fill="#1d6b3a">■ 3 avoid fracture · grey: 92 unaffected</text></svg>'
+def svg_pdsa():
+    out = '<svg width="240" height="240" font-size="14" font-family="sans-serif" font-weight="bold">'
+    for (t, x, y, c) in [("PLAN", 60, 60, "#0f6070"), ("DO", 180, 60, "#1e4f9a"), ("STUDY", 180, 180, "#6a3d9a"), ("ACT", 60, 180, "#1d6b3a")]:
+        out += f'<circle cx="{x}" cy="{y}" r="52" fill="{c}"/><text x="{x}" y="{y+5}" fill="#fff" text-anchor="middle">{t}</text>'
+    return out + "</svg>"
+def svg_fagan():
+    out = '<svg width="260" height="230" font-size="11" font-family="sans-serif">'
+    for x, lab in [(40, "Pre-test %"), (130, "LR"), (220, "Post-test %")]:
+        out += f'<line x1="{x}" y1="20" x2="{x}" y2="200" stroke="#333"/><text x="{x}" y="215" text-anchor="middle">{lab}</text>'
+    out += '<text x="46" y="140">15</text><text x="136" y="70">20</text><text x="226" y="45">78</text><line x1="40" y1="137" x2="220" y2="42" stroke="#a0442a" stroke-width="2.5"/>'
+    return out + '<text x="130" y="12" text-anchor="middle">Fagan nomogram (sketch)</text></svg>'
 FIGS = [(svg_2x2(), "2×2 table – the basis of every diagnostic formula"), (svg_pyramid(), "Evidence hierarchy"), (svg_roc(), "ROC curve"), (svg_forest(), "Forest plot (meta-analysis)"), (svg_funnel(), "Funnel plot: a gap among smaller studies may suggest publication bias, but asymmetry has other causes."), (svg_km(), "Kaplan–Meier survival curve")]
+FIGS += [(svg_icons(), "Icon array: 100 people, 10-year fracture risk with and without treatment"), (svg_pdsa(), "PDSA cycle for quality improvement"), (svg_fagan(), "Fagan nomogram: pre-test 15% × LR 20 → post-test ≈ 78%")]
 FIGS = [(re.sub(r'<svg width="(\d+)" height="(\d+)"', lambda m: m[0] + f' viewBox="0 0 {m[1]} {m[2]}"', svg), caption) for svg, caption in FIGS]
+def wrap(h):
+    return re.sub(r"<table class='ms'>.*?</table>", lambda m: f'<div class="ms-scroll">{m[0]}</div>', h, flags=re.S)
+def box(kind, title, h):
+    return f'<div class="ms-box {kind}"><h4>{e(title)}</h4>{wrap(h)}</div>'
+def checks(qs):
+    if not qs:
+        return ""
+    return box("check", "Check yourself", "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in qs))
+LABELS = [("key", "Key idea"), ("calc", "How to calculate — worked GP example"), ("pearl", "Clinical pearl"), ("trap", "Common trap"), ("exam", "Exam tip")]
+DEEP = {**BOXES_A, **BOXES_B}
+def deep_html(n):
+    d = DEEP[n]
+    return '<div class="ms-deep">' + "".join(box(k, t, d[k]) for k, t in LABELS) + checks(d["checks"]) + "</div>"
+def new_html():
+    out = ""
+    for title, intro, boxes, qs, refs in NEW:
+        out += f"<h3>{e(title)}</h3>{intro}" + "".join(box(k, t, h) for k, t, h in boxes) + checks(qs) + f'<p class="ms-refs"><b>Sources:</b> {e(refs)}</p>'
+    return out
+def deepen(src):
+    parts = re.split(r"(?=<h3>)", src)
+    out = []
+    for part in parts:
+        m = re.match(r"<h3>(\d+)\.", part)
+        if m and int(m[1]) in DEEP:
+            n = int(m[1])
+            out.append(part.rstrip() + deep_html(n) + "\n")
+        elif part.startswith("<h3>Further reading"):
+            out.append(new_html() + part)
+        else:
+            out.append(part)
+    assert len(DEEP) == 25
+    return "".join(out)
 body = f"""<h1>Medical Statistics &amp; Evidence-Based Medicine</h1>
 <p><b>AI-drafted, unreviewed.</b> A GP-oriented summary for reading papers, explaining risk to patients and the AKT. Written in our own words; sources: NHMRC, GRADE, CONSORT/PRISMA/STARD, Cochrane Handbook, BMJ “Statistics at Square One”, Oxford CEBM.</p>
 {CSS}
-{Path('drafts/chapter-sources/medical-statistics-explanations.html').read_text()}
+{deepen(Path('drafts/chapter-sources/medical-statistics-explanations.html').read_text())}
 <h2>Diagrams</h2><div class="ms-fig">{"".join(f'<figure>{s}<figcaption>{e(c)}</figcaption></figure>' for s, c in FIGS)}</div>
 {Path('drafts/chapter-sources/medical-statistics-topic-cards.html').read_text()}
 <h2>Formula cards</h2><div class="ms-cards">{"".join(card(*c) for c in CARDS)}</div>
