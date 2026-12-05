@@ -4,3 +4,4 @@
 - Reading guides art-of-consultation, genetic-counselling, rural-remote-medicine (scripts/build-rural-chapter.py); CBD ratings suggested per examiner category (cbd.ts); quality/dose scans are read-only reports — why: static, owner edits from reports.
 - Role-check SQL is tested in roleChecks.test.ts against the migration file in in-memory Postgres (pglite) — why: the sandbox cannot act as signed-in users on the live database.
 - Account/role access is tested end-to-end in src/test/roleAccess.integration.test.ts by applying every drizzle migration to pglite — why: isolated, catches policy regressions; add a case for each new role-guarded table or function.
+- Merged presentations: MERGED_INTO in chapters.ts hides the old ID; /p/<old> redirects — why: links and numbers keep working.

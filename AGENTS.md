@@ -62,4 +62,3 @@
 
 - CBD cases: see src/components/studio/AGENTS.md.
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
-- Merged presentations: MERGED_INTO in src/lib/chapters.ts hides the old catalogue ID from the Book and /p/<old> redirects to the merged sheet — why: merges keep every link and number working.
