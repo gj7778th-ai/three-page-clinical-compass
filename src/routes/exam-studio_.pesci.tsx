@@ -7,9 +7,9 @@ import { CbdPlayer } from "@/components/studio/CbdPlayer";
 export const Route = createFileRoute("/exam-studio_/pesci")({
   head: () => ({ meta: [
     { title: "PESCI practice interviews – GP Atlas Exam Studio" },
-    { name: "description", content: "100 PESCI practice scenarios for IMGs: 3 minutes reading, 10 minutes interview, examiner prompts, model answers and marking." },
+    { name: "description", content: "99 PESCI practice scenarios for IMGs: 3 minutes reading, 10 minutes interview, examiner prompts, model answers and marking." },
     { property: "og:title", content: "PESCI practice interviews – GP Atlas Exam Studio" },
-    { property: "og:description", content: "100 PESCI practice scenarios with examiner prompts and marking." },
+    { property: "og:description", content: "99 PESCI practice scenarios with examiner prompts and marking." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

@@ -19,10 +19,14 @@ for (let i = 0; i < files.length; i += 8) await Promise.all(files.slice(i, i + 8
   const n = f.match(/message-(\d+)/)[1], out = `${OUT}/chatrec-${n}.json`;
   if (existsSync(out)) return;
   const md = readFileSync(`${SRC}/${f}`, 'utf8'); const body = md.slice(Math.max(0, md.indexOf('Content:')));
+  const one = async (part) => { const r = await generateResponse({ model: MODEL, instructions: RULES, text: { format: { type: 'json_object' } },
+      input: [{ role: 'user', content: `Return JSON.\n${EXAMPLES}\n\nCHAT REPLY:\n${part}` }] }); return JSON.parse(textOf(r)); };
+  // Long replies overflow one answer: split on item headings into chunks of ~3 items and merge.
+  const parts = body.split(/\n(?=#{3,5} (?:Item|Question|Part|Section|Batch|OSCE|CCE|StAMPS|Theme|Group|KFP|EMQ)|#### \d+\.)/);
+  const chunks = []; for (let j = 0; j < parts.length; j += 3) chunks.push(parts.slice(j, j + 3).join('\n'));
   try {
-    const r = await generateResponse({ model: MODEL, instructions: RULES, text: { format: { type: 'json_object' } },
-      input: [{ role: 'user', content: `Return JSON.\n${EXAMPLES}\n\nCHAT REPLY:\n${body.slice(0, 120000)}` }] });
-    const d = JSON.parse(textOf(r));
+    const d = {};
+    for (const c of (process.argv.includes('--split') ? chunks : [body.slice(0, 120000)])) for (const [k, v] of Object.entries(await one(c).catch(() => one(c)).catch(() => ({})))) if (Array.isArray(v)) (d[k] ??= []).push(...v);
     writeFileSync(out, JSON.stringify(d), { flag: 'wx' });
     res.push([n, Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Array.isArray(v) ? v.length : 0]))]);
   } catch (e) { res.push([n, 'failed: ' + e.message]); }
