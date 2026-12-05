@@ -14,6 +14,8 @@ import { adminKind } from "@/lib/nonClinical";
 import { QuickLookCard } from "@/components/QuickLookCard";
 import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
+import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
+import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presentationClassification";
 
 export const Route = createFileRoute("/p/$num")({
   loader: async ({ params }) => {
@@ -25,7 +27,7 @@ export const Route = createFileRoute("/p/$num")({
   },
   head: ({ loaderData }) => {
     const t = loaderData ? `${loaderData.p.presentation} – GP Reference` : "GP Reference";
-    const d = loaderData ? `GP approach, differentials, drugs and doses for “${loaderData.p.presentation}”.` : "";
+    const d = loaderData ? `Presentation-specific assessment, advice and follow-up for “${loaderData.p.presentation}” in GP Atlas.` : "Australian general practice presentation reference.";
     return {
       meta: [
         { title: t }, { name: "description", content: d },
@@ -67,9 +69,10 @@ function Page() {
       )}
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
         {(() => {
-          const kind = adminKind(p.number, p.presentation);
-          if (kind) return <AdminSheets p={p} kind={kind} />;
-          return <><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} /><SheetThree p={p} /><SheetFour p={p} /></>;
+          const category = classifyPresentation(p);
+          if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
+          if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
+          return <><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && <SheetThree p={p} />}<SheetFour p={p} /></>;
         })()}
       </div>
       <CitationList refs={p.references} />

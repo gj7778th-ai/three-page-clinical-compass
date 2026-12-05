@@ -27,6 +27,7 @@ import { ConsultDomains } from "@/components/ConsultDomains";
 import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
 import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
+import { presentationModules } from "@/lib/presentationClassification";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
@@ -85,16 +86,17 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
 
 export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
+  const triage = presentationModules(p).includes("triage");
   return (
     <>
     <FitSheet>
-      <Header p={p} page={1} sub="Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" />
+      <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="sheet-triage grid grid-cols-[1fr_2.6fr] items-start gap-[1.5mm]">
-          {!nc && <Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
+          {!nc && triage && <Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
             <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
           </Sec>}
-          {!nc && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
+          {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
             <span className="text-sec-red">Call for help / 000 · O₂ · IV access · monitor · transfer to ED.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
               {p.triage.abcde.map((t, i) => <li key={i}><span className="letter mr-1">{t.letter}</span><b>{t.label}:</b> {t.detail}</li>)}

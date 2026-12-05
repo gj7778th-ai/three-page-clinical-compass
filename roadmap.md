@@ -1,4 +1,9 @@
 # Roadmap
+## Mandatory presentation authoring — 5 Dec 2026
+- [ ] Genetics: import uploaded 50-topic list, write patient-issue clinical consultation guides, complete S76–S93 coverage, add a genetic-testing article and verify chapter links.
+- [ ] Preserve uploaded instructions; classify all presentations and produce an auditable completion register.
+- [ ] Apply conditional Type A/B/C presentation formats and test representative clinical, semi-clinical and non-clinical flows.
+- [ ] Individual clinical/legal correction and authoritative reference verification of every flagged sheet — requires qualified editorial review; automated classification is provisional, not clinical approval.
 ## Chapter corrections — 4 Dec 2026
 - [x] Source, re-host and verify nine real licensed Radiology Album scans; retain attribution and exact clinical target matching (41 pictures now displayed).
 - [x] Investigate imaging atlas: all 8 omitted diagnostic PDF pictures restored; representative pictures load in all three atlases.

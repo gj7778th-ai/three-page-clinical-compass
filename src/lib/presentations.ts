@@ -1,5 +1,6 @@
 import manifest from "@/data/sheet-manifest.json";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { classifyPresentation, type PresentationCategory, type PresentationModule } from "@/lib/presentationClassification";
 
 export type Row = Record<string, string>;
 export interface Presentation {
@@ -8,6 +9,12 @@ export interface Presentation {
   presentation: string;
   title: string;
   shortTitle: string;
+  /** A clinical, B semi-clinical, C non-clinical; individual author/owner choice wins. */
+  presentationCategory?: PresentationCategory;
+  activatedModules?: PresentationModule[];
+  clinicalEmergency?: boolean;
+  professionalSections?: { title: string; items: string[] }[];
+  completionChecklist?: string[];
   subtitle: string;
   objectives: string[];
   triage: { abcde: { letter: string; label: string; detail: string }[]; call000: string[] };
@@ -78,5 +85,7 @@ export const sortedBuilt = [...builtNumbers].sort((a, b) => a - b);
 export async function loadPresentation(n: number): Promise<Presentation | undefined> {
   if (!Number.isSafeInteger(n) || n < 1) return undefined;
   const path = paths[String(n)];
-  return path ? fetchSheetAsset<Presentation>(path) : undefined;
+  if (!path) return undefined;
+  const p = await fetchSheetAsset<Presentation>(path);
+  return { ...p, presentationCategory: classifyPresentation(p) };
 }

@@ -8,24 +8,26 @@ import { generateResponse, GatewayError, PaymentRequiredError, PermissionDeniedE
 import { buildWorklist } from './presentation-worklist.mjs';
 import { inspectImport, applyImport } from './import-presentations.mjs';
 import { syncSheetAssets } from './sheet-assets.mjs';
+import { classifyPresentation, presentationModules } from '../src/lib/presentationClassification.ts';
 
 export const MODEL = 'openai/gpt-6.1-terra'; // owner asked for no Astra models
 const OUT = 'drafts/ai-generated/pres', HELD = 'drafts/ai-generated/held.json', REVIEW = 'drafts/ai-generated/review-points.json';
 const BRANDS = /\b(Panadol|Nurofen|Ventolin|Lipitor|Crestor|Zoloft|Lexapro|Endone|OxyContin|Valium|Xanax|Augmentin|Keflex|Voltaren|Celebrex|Lyrica|Ozempic|Mounjaro|Wegovy|Saxenda|Duromine|Contrave|Xenical|Eliquis|Xarelto|Pradaxa|Lasix|Nexium|Somac|Seroquel|Zyprexa|Risperdal|Tramal|Targin|Palexia)\b/;
 
 const RULES = `You write one Australian general practice presentation sheet as JSON for a desktop GP reference.
-Follow exactly the JSON shape of the EXAMPLE (same keys and row fields); every list must be non-empty and detailed.
+Use the JSON shape of the EXAMPLE (same keys and row fields), but leave irrelevant arrays empty; never fill them merely to satisfy the example.
 Mandatory rules:
-- history.mnemonic is SOCRATES first (then any topic mnemonic); history.items covers it, then "discriminators" (questions separating causes), then "systemsReview".
+- Classify before writing: presentationCategory A (clinical), B (semi-clinical), C (non-clinical). Specify activatedModules and a presentation-specific completionChecklist. For B/C use substantive professionalSections [{title,items}] with purpose, targeted assessment, consent, practical decisions and documentation; examples, jurisdictional law and escalation where appropriate. Never simply relabel irrelevant clinical content.
+- Clinical symptom history: SOCRATES only where appropriate, followed by discriminators and relevant systems review. B/C: clarify purpose and use targeted functional, ethical, legal or counselling questions, not automatic SOCRATES or full systems review.
 - Stable patient: history first. Unstable: triage.abcde first. For administrative, ethical, paperwork or mental-health topics do NOT use ABCDE or disease templates: use statutory, capacity, MSE, risk and psychosocial frameworks in the triage and history rows instead.
-- differentials: list ALL causes (common, lessCommon, rare) plus "masquerades" and "notToBeMissed" arrays. Include all synonyms and eponyms.
-- drugs: list ALL medicine classes and agents, generic names only (no trade names except vaccines), adult dose, child dose, pregnancy, IV where relevant, side effects, interactions, monitoring and PBS status.
+- Clinical differentials where relevant: list ALL causes (common, lessCommon, rare) plus masquerades and notToBeMissed. Include all synonyms and eponyms. Do not invent disease lists for B/C.
+- If medicine treatment is indicated, list ALL relevant classes and agents, generic names only (no trade names except vaccines), adult dose, child dose, pregnancy, IV where relevant, side effects, interactions, monitoring and PBS status. Otherwise drugs and conditionMgmt must be empty.
 - Include relevant normal ranges, thresholds and classifications in investigations.
 - gpDomains: health checks, GPCCMP (965/967) care plans, immunisation, screening, GP aids. Age-appropriate preventive, social and immunisation history; sensitive questions asked privately with permission and confidentiality limits; teach-back.
 - safetyNet: explicit, time-bound ("return within 24 hours if...").
 - references: Australian sources first (RACGP Red Book, AJGP, Therapeutic Guidelines, AMH, Australian Immunisation Handbook, state guidelines), then BMJ Best Practice, Geeky Medics, FPnotebook. Real, citable titles only.
 - "reviewPoints": array of short items a clinician should double-check (doses, PBS, MBS items).
-Output JSON only.`;
+Output JSON only.\n` + readFileSync(resolve(process.cwd(), 'docs/presentation-authoring-rules.md'), 'utf8');
 
 const textOf = (r) => (r.output ?? []).flatMap((o) => o.content ?? []).filter((c) => c.type === 'output_text').map((c) => c.text).join('');
 
@@ -33,8 +35,17 @@ const textOf = (r) => (r.output ?? []).flatMap((o) => o.content ?? []).filter((c
 export function checkSheet(doc, item) {
   const p = [];
   if (doc.number !== item.n) p.push('number mismatch');
-  if (!/SOCRATES/i.test(doc.history?.mnemonic ?? '')) p.push('history must start with SOCRATES');
-  for (const k of ['discriminators', 'masquerades', 'notToBeMissed', 'gpDomains']) if (!doc[k] || (Array.isArray(doc[k]) && !doc[k].length)) p.push(`missing ${k}`);
+  const category = classifyPresentation({ ...doc, number: item.n });
+  const modules = presentationModules({ ...doc, number: item.n });
+  if (category === 'A') {
+    if ((!doc.presentation || /pain|ache|discomfort/i.test(doc.presentation)) && !/SOCRATES/i.test(doc.history?.mnemonic ?? '')) p.push('history must start with SOCRATES');
+    for (const k of ['discriminators', 'masquerades', 'notToBeMissed', 'gpDomains']) if (!doc[k] || (Array.isArray(doc[k]) && !doc[k].length)) p.push(`missing ${k}`);
+  } else {
+    if (!doc.professionalSections?.length) p.push('needs presentation-specific professional sections');
+    if (!doc.completionChecklist?.length) p.push('needs presentation-specific completion checklist');
+    for (const [field, module] of [['drugs', 'medicines'], ['conditionMgmt', 'medicines'], ['examination', 'examination'], ['investigations', 'investigations']]) if (doc[field]?.length && !modules.includes(module)) p.push(`${field} requires an explicitly activated ${module} module`);
+    if (doc.triage?.abcde?.length && !modules.includes('triage')) p.push('ABCDE requires explicitly justified triage');
+  }
   const brand = JSON.stringify(doc.drugs ?? '').match(BRANDS); if (brand) p.push(`brand name ${brand[1]}`);
   if (!(doc.references?.length >= 3)) p.push('needs at least 3 references');
   return p;

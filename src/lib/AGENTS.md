@@ -6,3 +6,4 @@
 - Account/role access is tested end-to-end in src/test/roleAccess.integration.test.ts by applying every drizzle migration to pglite — why: isolated, catches policy regressions; add a case for each new role-guarded table or function.
 - Merged presentations: MERGED_INTO in chapters.ts hides the old ID; /p/<old> redirects — why: links and numbers keep working.
 - Part 4 groups: PROCEDURE_CATEGORIES + title rules in procedureCategory() (src/lib/procedureAtlas.ts, tested); dedupeAtlas hides same-topic twins from other sources, keeping the written sheet — why: owner sections (5 Dec 2026) without renumbering or deleting files.
+- Presentation classification uses presentationClassification.ts; explicit presentationCategory/activatedModules override provisional title rules, B/C use selected clinical modules only, clinicalEmergency prioritises assessment — why: apply docs/presentation-authoring-rules.md without rewriting or renumbering source sheets.
