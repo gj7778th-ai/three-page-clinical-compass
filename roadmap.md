@@ -233,7 +233,7 @@
 - [ ] Wide tables never wrap one word per line (horizontal scroll, min widths)
 - [ ] Unified search (titles, symptoms, diagnoses, synonyms, P/C/S numbers) with example prompt
 - [ ] Logo on every page + copyright notice (Vita Clinical Education)
-- [ ] CCE/OSCE/StAMPS: task-to-task progression, Prompt + Exam Material tabs under every answer, Continue button placement
+- [x] CCE/OSCE/StAMPS: task-to-task progression, Prompt + Exam Material tabs under every answer, Continue button placement
 - [ ] Exam Studio ECG strips (PE, pericarditis, Brugada 1/2, K/Ca disorders, sick sinus, Takotsubo) on matching items
 - [ ] PESCI section (105 scenarios, CBD pattern)
 - [ ] Subscribe page: five career-stage tiers and prices

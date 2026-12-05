@@ -81,11 +81,13 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     if (!cur) return finish();
     if (!promptOpen && taskDraft["__prompts"] !== "off") {
       const prompt = cur.key === "wrap" ? null : stepPrompt(cur, taskDraft[cur.key] ?? "");
-      if (prompt) { updateMany({ [`${cur.key}-prompted`]: "1" }); return; }
+      if (prompt && step < steps.length - 1) { updateMany({ [`${cur.key}-prompted`]: "1", __step: String(step + 1) }); return; }
+      if (prompt) { updateMany({ [`${cur.key}-prompted`]: "1" }); return finish(); }
     }
     if (step >= steps.length - 1) return finish();
     updateMany({ __step: String(step + 1) });
   };
+  useEffect(() => { if (started && step > 0) document.getElementById(`task-${item.id}-${step}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
   const restart = () => { window.__lovableEvents?.track?.("project.station_retried", { format, station_id: item.id }); setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
 
   useEffect(() => {
@@ -242,29 +244,18 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             <Save className="h-3.5 w-3.5" /> Saves automatically as you type
           </span>
         </div>
+        {!submitted && steps.length > 1 && (
+          <nav aria-label="Tasks" className="flex flex-wrap gap-2">
+            {steps.map((st, i) => <Button key={st.key} type="button" size="sm" variant={i === step ? "default" : "outline"} aria-current={i === step ? "step" : undefined} onClick={() => updateMany({ __step: String(i) })}>Task {i + 1}</Button>)}
+          </nav>
+        )}
         {steps.slice(0, submitted ? steps.length : step + 1).map((st, idx) => {
           const current = !submitted && idx === step;
           const prompted = taskDraft[`${st.key}-prompted`] === "1";
           return current ? (
-            <details key={st.key} className="group rounded-md border-2 border-primary/50 bg-background p-4 [&[open]>div]:mt-3">
-              <summary className="cursor-pointer text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)} <span className="text-xs font-normal text-muted-foreground group-open:hidden">(click to open)</span></summary>
-              <div className="space-y-3">
+            <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
+              <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
               {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
-              {(() => { const mats = materialFor(st, idx); const mk = `${st.key}-matShown`; const on = taskDraft[mk] ? taskDraft[mk] === "1" : mats.length > 0; const promptsOn = taskDraft["__prompts"] !== "off"; return (
-                <div className="space-y-2 rounded-md border border-border bg-secondary p-3" aria-label="Exam material for this task">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">Exam material for this task</span>
-                    <Button type="button" size="sm" variant={on ? "secondary" : "outline"} role="switch" aria-checked={on} onClick={() => updateMany({ [mk]: on ? "0" : "1" })}>{on ? "Hide exam material" : "Show exam material"}</Button>
-                  </div>
-                  {(on || promptsOn) && <p className="text-xs text-muted-foreground">{[promptsOn && "Examiner prompt", on && mats.length > 0 && "exam material"].filter(Boolean).join(" and ").replace(/^e/, "E")} available for this task{promptsOn ? " (prompt appears only if a vital step is missed)" : ""}.</p>}
-                  {on && (mats.length ? <>
-                    <div className="flex flex-wrap gap-2">
-                      {mats.map((m, mi) => { const k = `${st.key}-mat-${mi}`; return <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{taskDraft[k] === "seen" ? " ✓" : ""}</Button>; })}
-                    </div>
-                    {mats.map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
-                  </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>)}
-                </div>
-              ); })()}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -274,40 +265,46 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 className="w-full min-h-40 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
               />
               <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
-              {prompted && (
-                <div className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">The examiner has a prompt for this task</span>
-                    <Button type="button" size="sm" variant="outline" aria-pressed={promptShown(st.key)} onClick={() => updateMany({ [`${st.key}-promptShown`]: promptShown(st.key) ? "0" : "1" })}>
-                      {promptShown(st.key) ? "Hide examiner prompt" : "Show examiner prompt"}
-                    </Button>
+              {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}) }); return (
+                <div className="space-y-2">
+                  <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
+                    <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
+                    <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material{mats.length ? ` (${mats.length})` : ""}</Button>
                   </div>
-                  {promptShown(st.key) && <>
-                  <p role="status" className="text-sm font-medium text-foreground">{st.prompt}</p>
-                  <textarea
-                    rows={4}
-                    value={taskDraft[`${st.key}-prompt`] ?? ""}
-                    onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)}
-                    placeholder="Your follow-up answer or further questions…"
-                    aria-label={`Task ${idx + 1} follow-up`}
-                    className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
-                  />
-                  </>}
+                  {tab === "prompt" && (
+                    <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
+                      {st.prompt ? <>
+                        <p className="text-sm font-medium text-foreground">{st.prompt}</p>
+                        <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
+                      </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
+                    </div>
+                  )}
+                  {tab === "material" && (
+                    <div role="tabpanel" className="space-y-2 rounded-md border border-border bg-secondary p-3">
+                      {mats.length ? <>
+                        <div className="flex flex-wrap gap-2">
+                          {mats.map((m, mi) => { const k = `${st.key}-mat-${mi}`; return <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{taskDraft[k] === "seen" ? " ✓" : ""}</Button>; })}
+                        </div>
+                        {mats.map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                      </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>}
+                    </div>
+                  )}
                 </div>
-              )}
-              <div className="flex flex-wrap items-center gap-3">
+              ); })()}
+              {prompted && <p role="status" className="text-xs text-muted-foreground">A vital step may be missing — the examiner has a prompt waiting in the Prompt tab.</p>}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
                 <Button type="button" size="sm" variant={taskDraft["__prompts"] !== "off" ? "secondary" : "outline"} role="switch" aria-checked={taskDraft["__prompts"] !== "off"} onClick={() => updateMany({ __prompts: taskDraft["__prompts"] !== "off" ? "off" : "on" })}>
                   Examiner prompts: {taskDraft["__prompts"] !== "off" ? "On" : "Off"}
                 </Button>
-                <span className="text-xs text-muted-foreground">A prompt is offered only if a vital step is missed.</span>
-                <Button type="button" onClick={advance}>
-                  {step >= steps.length - 1 ? "Submit station" : prompted ? "Continue" : "Next task"}
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-                <span className="text-xs text-muted-foreground">Model answer and marking appear after submitting</span>
+                <div className="ml-auto flex gap-2">
+                  {step > 0 && <Button type="button" variant="outline" onClick={() => updateMany({ __step: String(step - 1) })}><ChevronLeft className="h-4 w-4" /> Back</Button>}
+                  <Button type="button" onClick={advance}>
+                    {step >= steps.length - 1 ? "Submit station" : "Next task"}
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
-              </div>
-            </details>
+            </section>
           ) : (
             <details key={st.key} className="rounded-md border border-border bg-muted p-3 text-sm">
               <summary className="cursor-pointer font-medium text-foreground">Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}</summary>

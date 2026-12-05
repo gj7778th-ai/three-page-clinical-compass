@@ -74,9 +74,9 @@ function Studio() {
             </button>); })}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto_auto]">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
-          <select aria-label="Topic" value={topic} onChange={(e) => { setTopic(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2 capitalize">
+          <select aria-label="Topic" value={topic} onChange={(e) => { setTopic(e.target.value); setPage(0); }} className="w-full min-w-0 rounded-lg border bg-card px-3 py-2 capitalize">
             <option value="all">All topics</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
           <select aria-label="Difficulty level" value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="rounded-lg border bg-card px-3 py-2">
