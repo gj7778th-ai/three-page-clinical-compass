@@ -7,9 +7,9 @@ import { CbdPlayer } from "@/components/studio/CbdPlayer";
 export const Route = createFileRoute("/exam-studio_/pesci")({
   head: () => ({ meta: [
     { title: "PESCI practice interviews – GP Atlas Exam Studio" },
-    { name: "description", content: "99 PESCI practice scenarios for IMGs: 3 minutes reading, 10 minutes interview, examiner prompts, model answers and marking." },
+    { name: "description", content: "100 PESCI practice scenarios for IMGs: 3 minutes reading, 10 minutes interview, examiner prompts, model answers and marking." },
     { property: "og:title", content: "PESCI practice interviews – GP Atlas Exam Studio" },
-    { property: "og:description", content: "99 PESCI practice scenarios with examiner prompts and marking." },
+    { property: "og:description", content: "100 PESCI practice scenarios with examiner prompts and marking." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -44,7 +44,7 @@ function PesciPage() {
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {list.map((i) => (
             <li key={i.id}><button onClick={() => setOpen(i.id)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border bg-card p-3 text-left hover:border-primary">
-              <span className="min-w-0"><b>PESCI {String(i.num).padStart(3, "0")}</b><span className="block truncate text-xs text-muted-foreground">{i.area} · {i.tasks} questions · 13 min</span></span>
+              <span className="min-w-0"><b>PESCI {String(i.num).padStart(3, "0")}</b><span className="block truncate text-xs text-muted-foreground">{i.area} · {i.tasks} questions · {i.tasks >= 6 ? 15 : 13} min</span></span>
               {done[i.id] ? <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold">{done[i.id]!.score}%</span> : <span className="shrink-0 text-xs text-muted-foreground">Start →</span>}
             </button></li>
           ))}
