@@ -251,3 +251,6 @@
 - [ ] Chapter 56 missing article, chapter 65 atlas merge
 - [x] Sweep last 72 hours: remaining promised items are procedure work (GPAP renumbering, 107 SAFPM cleanup, 700 chat procedures) — held because owner said build Part 1 and guides only
 - [done] Improve the health-check blood test presentation (owner 5 Dec 2026)
+- [done] PESCI section in Exam Studio (99 of 100 cases; case 98 could not be written by the AI writer)
+- Import chat-written exam items from 3–4 Dec into Exam Studio (in progress)
+- 700-procedure chat compendium saved in drafts (list in Files); Part 4 import waits for owner go-ahead

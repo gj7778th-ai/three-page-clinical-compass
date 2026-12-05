@@ -43,6 +43,7 @@ import { Route as ExamStudioCbdRouteImport } from './routes/exam-studio_.cbd'
 import { Route as ExamStudioFpsRouteImport } from './routes/exam-studio_.fps'
 import { Route as ExamStudioKfpRouteImport } from './routes/exam-studio_.kfp'
 import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
+import { Route as ExamStudioPesciRouteImport } from './routes/exam-studio_.pesci'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
 import { Route as ExamSlugRouteImport } from './routes/exam.$slug'
@@ -231,6 +232,11 @@ const ExamStudioMockRoute = ExamStudioMockRouteImport.update({
   path: '/exam-studio/mock',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamStudioPesciRoute = ExamStudioPesciRouteImport.update({
+  id: '/exam-studio_/pesci',
+  path: '/exam-studio/pesci',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamStudioProgressRoute = ExamStudioProgressRouteImport.update({
   id: '/exam-studio_/progress',
   path: '/exam-studio/progress',
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
+  '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -405,6 +412,7 @@ export interface FileRoutesByTo {
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
+  '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -459,6 +467,7 @@ export interface FileRoutesById {
   '/exam-studio_/fps': typeof ExamStudioFpsRoute
   '/exam-studio_/kfp': typeof ExamStudioKfpRoute
   '/exam-studio_/mock': typeof ExamStudioMockRoute
+  '/exam-studio_/pesci': typeof ExamStudioPesciRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -514,6 +523,7 @@ export interface FileRouteTypes {
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
+    | '/exam-studio/pesci'
     | '/exam-studio/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -567,6 +577,7 @@ export interface FileRouteTypes {
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
+    | '/exam-studio/pesci'
     | '/exam-studio/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -620,6 +631,7 @@ export interface FileRouteTypes {
     | '/exam-studio_/fps'
     | '/exam-studio_/kfp'
     | '/exam-studio_/mock'
+    | '/exam-studio_/pesci'
     | '/exam-studio_/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -674,6 +686,7 @@ export interface RootRouteChildren {
   ExamStudioFpsRoute: typeof ExamStudioFpsRoute
   ExamStudioKfpRoute: typeof ExamStudioKfpRoute
   ExamStudioMockRoute: typeof ExamStudioMockRoute
+  ExamStudioPesciRoute: typeof ExamStudioPesciRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
   ExamSlugRoute: typeof ExamSlugRoute
   GpAidsSlugRoute: typeof GpAidsSlugRoute
@@ -934,6 +947,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamStudioMockRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exam-studio_/pesci': {
+      id: '/exam-studio_/pesci'
+      path: '/exam-studio/pesci'
+      fullPath: '/exam-studio/pesci'
+      preLoaderRoute: typeof ExamStudioPesciRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam-studio_/progress': {
       id: '/exam-studio_/progress'
       path: '/exam-studio/progress'
@@ -1090,6 +1110,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamStudioFpsRoute: ExamStudioFpsRoute,
   ExamStudioKfpRoute: ExamStudioKfpRoute,
   ExamStudioMockRoute: ExamStudioMockRoute,
+  ExamStudioPesciRoute: ExamStudioPesciRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
   ExamSlugRoute: ExamSlugRoute,
   GpAidsSlugRoute: GpAidsSlugRoute,

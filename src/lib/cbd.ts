@@ -15,14 +15,21 @@ export const CBD_CATEGORIES = [
   "Professionalism and systems",
 ] as const;
 
-export async function loadCbdIndex(): Promise<CbdIndex> {
-  const r = await fetch("/exam-studio/cbd/index.json");
+/** Case banks sharing the CBD player: CBD (30 min) and PESCI practice interviews (3 min reading + 10 min). */
+export const CASE_BANKS = {
+  cbd: { dir: "cbd", re: /^CBD-\d{3}$/, label: "CBD", plural: "CBD cases" },
+  pesci: { dir: "pesci", re: /^PESCI-\d{3}$/, label: "PESCI", plural: "PESCI cases" },
+} as const;
+export type CaseBank = keyof typeof CASE_BANKS;
+
+export async function loadCbdIndex(bank: CaseBank = "cbd"): Promise<CbdIndex> {
+  const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/index.json`);
   if (!r.ok) throw new Error("CBD index unavailable");
   return r.json() as Promise<CbdIndex>;
 }
-export async function loadCbdCase(id: string): Promise<CbdCase> {
-  if (!/^CBD-\d{3}$/.test(id)) throw new Error("Bad case id");
-  const r = await fetch(`/exam-studio/cbd/${id}.json`);
+export async function loadCbdCase(id: string, bank: CaseBank = "cbd"): Promise<CbdCase> {
+  if (!CASE_BANKS[bank].re.test(id)) throw new Error("Bad case id");
+  const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/${id}.json`);
   if (!r.ok) throw new Error("Case unavailable");
   return r.json() as Promise<CbdCase>;
 }

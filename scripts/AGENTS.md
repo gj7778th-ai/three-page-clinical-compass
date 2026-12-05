@@ -15,3 +15,4 @@
 - Withdrawn pages: scripts/withdrawn-assets.mjs drops their static files from the client build on publish; bundled GP aids/reference pages not covered — why: static hosting has no per-request check.
 - GP Aids guides (dyads/triads, not-to-be-missed clues): scripts/build-gp-aid-guides.py from drafts/chat-extracts/raw/2026-12-05-gp-aids; refuses to write if any kept source word differs — why: owner text kept in full, only prompts/ChatGPT chrome dropped.
 - enrich-presentations.mjs: append-only enrichment of existing sheets, backups in drafts/ai-generated/enrich-backup, keys in aiDrafted[] — why: existing wording never removed.
+- convert-chat-exam.mjs: chat-written exam replies (drafts/chat-extracts/raw/2026-12-04-exam-drafts) → drafts/ai-generated/exam/chatrec-*.json, then import-exam-studio.py gates them — why: chat drafts reach Exam Studio without bypassing quality gates.
