@@ -35,7 +35,7 @@ def build(lines):
             while k < n:
                 row = []; m = k
                 for c in range(nc):
-                    if m >= n or (c == 0 and heading(m)) or (c == 0 and nc == 3 and not re.fullmatch(r"\d+", lines[m].strip())): break
+                    if m >= n or (c == 0 and heading(m)) or (nc == 2 and re.match(r"\d+\. [A-Z]", lines[m].strip())) or (c == 0 and nc == 3 and not re.fullmatch(r"\d+", lines[m].strip())): break
                     row.append(lines[m].strip()); m = nxt(m + 1)
                 if len(row) < nc: break
                 rows.append(row); k = m
@@ -45,7 +45,7 @@ def build(lines):
             i = k; continue
         if re.fullmatch(r"\d{2}\.", t):
             k = nxt(i + 1); out.append(f'<p class="alarm"><strong>{e(t)}</strong> {e(lines[k].strip())}</p>'); i = k + 1; continue
-        if heading(i) or i == 0:
+        if heading(i) or i == 0 or re.match(r"\d+\. [A-Z]", t):
             if re.match(r"(Part [A-Z] –|PART [IVX]+:)", t): out.append(f'<h2 class="part">{e(t)}</h2>')
             elif re.match(r"\d+\. ", t) or i == 0:
                 a = f"s{len(toc) + 1}"; toc.append((a, t)); out.append(f'<h2 id="{a}">{e(t)}</h2>')
