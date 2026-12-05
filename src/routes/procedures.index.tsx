@@ -3,7 +3,7 @@ import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { useState } from "react";
 import { hiddenSheet } from "@/lib/hiddenSheets";
-import { groupAtlas, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
+import { dedupeAtlas, procedureCategory, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
 import { procedures } from "@/lib/chapters";
 import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 import { EducationNotice } from "@/components/EducationNotice";
@@ -26,19 +26,21 @@ function Atlas() {
 function AtlasInner({ all }: { all: AtlasEntry[] }) {
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();
-  const groups = groupAtlas(ql ? all.filter((e) => (e.title + " " + e.code + " " + e.summary).toLowerCase().includes(ql)) : all);
+  const unique = dedupeAtlas(all);
+  const shown = (ql ? unique.filter((e) => (e.title + " " + e.code + " " + e.summary).toLowerCase().includes(ql)) : unique).sort((a, b) => a.title.localeCompare(b.title));
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Practical Procedures & Skin Surgery Atlas</h1>
       <EducationNotice procedures />
-      <p className="mt-1 text-sm text-muted-foreground">{all.length} procedure sheets in {PROCEDURE_CATEGORIES.length} categories, plus the earlier PR topics. Teaching drafts — verify doses and protocols against local guidance.</p>
+      <p className="mt-1 text-sm text-muted-foreground">{unique.length} procedure sheets in {PROCEDURE_CATEGORIES.length} categories, plus the earlier PR topics. Teaching drafts — verify doses and protocols against local guidance.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search procedures…" aria-label="Search procedures" className="mt-4 w-full rounded-md border bg-background px-3 py-2" />
       <nav aria-label="Procedure categories" className="mt-4 flex flex-wrap gap-2">
         {PROCEDURE_CATEGORIES.map((c) => <a key={c.id} href={`#cat-${c.id}`} className="rounded-md border bg-card px-3 py-1 text-sm hover:bg-secondary">{c.label}</a>)}
       </nav>
       {PROCEDURE_CATEGORIES.map((cat, ci) => {
-        const sub = groups.filter((g) => cat.sections.includes(g.id));
+        const items = shown.filter((e) => procedureCategory(e) === cat.id);
+        const sub = items.length ? [{ id: cat.id, label: "Procedure sheets", items }] : [];
         const pr = procedures.filter((c) => cat.prChapters.includes(c.name)).map((c) => ({ ...c, topics: c.topics.filter((t) => !ql || t.t.toLowerCase().includes(ql)) })).filter((c) => c.topics.length);
         if (!sub.length && !pr.length) return null;
         return (
@@ -79,7 +81,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
           </section>
         );
       })}
-      {!groups.length && !ql && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
+      {!shown.length && ql && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
     </main>
   );
 }

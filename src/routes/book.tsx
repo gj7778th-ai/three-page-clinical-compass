@@ -222,7 +222,7 @@ function Index() {
 
       {showProc && <>
       <h2 id="procedures" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 font-display text-3xl font-bold shadow-md">Part 4 – Practical Procedures and Skin Surgery and Treatments in General Family Practice</h2>
-      <Link to="/procedures" className="studio-btn mb-4 inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🩺 Open the Procedures & Skin Surgery Atlas (243 sheets)</Link>
+      <Link to="/procedures" className="studio-btn mb-4 inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🩺 Open the Procedures & Skin Surgery Atlas</Link>
       <div className="grid gap-2 sm:grid-cols-2">
         {PROCEDURE_CATEGORIES.map((c, ci) => (
           <Link key={c.id} to="/procedures" hash={`cat-${c.id}`} className={`sec ${COLORS[ci % 6]} block hover:opacity-90`}>
