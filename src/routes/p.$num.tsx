@@ -55,12 +55,12 @@ function Page() {
   const prev = order[idx - 1], next = order[idx + 1];
   return (
     <div>
-      <nav className="no-print sticky top-0 z-10 flex items-center gap-3 bg-navy px-4 py-2 text-primary-foreground">
-        <Link to="/book" className="font-display text-lg font-bold">← All presentations</Link>
-        <span className="flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
+      <nav className="no-print sticky top-0 z-10 flex items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
+        <Link to="/book" className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">All presentations</span><span className="sm:hidden">Book</span></Link>
+        <span className="min-w-0 flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
         <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} num={p.number} />
-        {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="px-2">‹ Prev</Link>}
-        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}
+        {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="shrink-0 px-1 sm:px-2">‹ Prev</Link>}
+        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-sec-red px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
       </nav>
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
