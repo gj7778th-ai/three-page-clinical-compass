@@ -66,6 +66,7 @@ const RULES: [string, RegExp][] = [
 ];
 /** Pure: the owner's Part 4 category for a sheet, from its title (section as fallback). */
 export function procedureCategory(e: Pick<AtlasEntry, "title" | "section">): string {
+  if (e.section === "aesthetic") return "aesthetic";
   for (const [id, re] of RULES) if (re.test(e.title)) return id;
   return e.section === "emergency" || e.section === "anaesthetics" ? "field" : e.section === "obgyn" ? "female" : "office";
 }

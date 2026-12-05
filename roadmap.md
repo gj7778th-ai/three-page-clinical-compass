@@ -254,4 +254,4 @@
 - [done] PESCI section in Exam Studio (99 of 100 cases; case 98 could not be written by the AI writer)
 - Import chat-written exam items from 3–4 Dec into Exam Studio (in progress)
 - 700-procedure chat compendium saved in drafts (list in Files); Part 4 import waits for owner go-ahead
-- Regroup Part 4 into owner sections (GP office, emergency, minor/skin surgery, dermoscopy, ENT, eye, skin emergency, ortho/MSK, male, female, obstetric, ultrasound, aesthetic, ED, field/clinic/rural emergencies); remove duplicates; add missing aesthetic procedures from chats (owner 5 Dec 2026)
+- [done] Part 4 regrouped; 95 aesthetic pages added (P142–236). Remaining: owner review of aesthetic pages; pictures for them.
