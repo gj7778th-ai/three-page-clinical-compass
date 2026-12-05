@@ -91,3 +91,4 @@ export function dedupeAtlas(list: AtlasEntry[]): AtlasEntry[] {
   const keep = new Set(groups.map((g) => g.best));
   return list.filter((e) => keep.has(e));
 }
+export const atlasSlugOk = (s: string) => /^[a-z0-9-]+$/.test(s);
