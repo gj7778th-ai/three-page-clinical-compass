@@ -243,6 +243,8 @@ def main(dirs):
             it["review"] = "AI-drafted, unreviewed"
             if fmt == "mcq": shuffle_opts(it, "correct_index")
             if fmt == "kfp": shuffle_opts(it, "correct_indices", multi=True)
+        if fmt in ("cce", "osce", "stamps"):  # concealment rewrites (scripts/apply-concealment.py)
+            import importlib.util as _u; _s = _u.spec_from_file_location("ac", "scripts/apply-concealment.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.apply_items(fmt, items)
         chunks = [items[i:i + CHUNK] for i in range(0, n, CHUNK)]
         for c, chunk in enumerate(chunks):
             json.dump({"format": fmt, "items": chunk}, open(f"{OUT}/{fmt}-{c+1:03d}.json", "w"), ensure_ascii=False, separators=(",", ":"))

@@ -62,3 +62,5 @@
 
 - CBD cases: see src/components/studio/AGENTS.md.
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
+- Concealment: conceal-station-briefs.mjs → conceal-*.json → apply-concealment.py (keeps original_*) — why: owner standard, IDs/marking unchanged.
+- Procedure delete: owner soft delete, content_overrides kind "procedure" — why: restorable, no renumbering.

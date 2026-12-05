@@ -44,3 +44,6 @@ The story states a reasonable first step already taken (medicine started, test/i
 
 ## Story length
 MCQ/EMQ: 3–5 lines (35–60 words), longer only with dot-point facts or attached material. KFP: at least 5–6 lines (70+ words), longer when extra information is appended.
+
+## Candidate instructions and diagnostic concealment (owner 5 Dec 2026; CCE, OSCE, StAMPS, CBD, PESCI)
+Candidate-facing text gives only role, setting, patient age/gender/occupation, a neutral reason for attending, observable tasks and time. It never names the diagnosis, lists expected differentials, says which red flags to find or tests to order, names a treatment destination or reveals marking. Allowed: review of an already-disclosed chronic illness, supplied results to discuss, a named practical procedure. Titles stay neutral and hidden until submit; role-player script, examiner prompts, model answers, checklists and fail gates show only after submit.

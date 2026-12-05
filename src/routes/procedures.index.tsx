@@ -7,6 +7,7 @@ import { dedupeAtlas, procedureCategory, PROCEDURE_CATEGORIES, type AtlasEntry }
 import { procedures } from "@/lib/chapters";
 import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 import { EducationNotice } from "@/components/EducationNotice";
+import { useAllOverrides, useIsOwnerOnly, useSaveOverride } from "@/lib/owner";
 
 export const Route = createFileRoute("/procedures/")({
   loader: async () => (await hiddenSheet<AtlasEntry[]>("procedure-atlas", "index")) ?? null,
@@ -26,7 +27,9 @@ function Atlas() {
 function AtlasInner({ all }: { all: AtlasEntry[] }) {
   const [q, setQ] = useState("");
   const ql = q.trim().toLowerCase();
-  const unique = dedupeAtlas(all);
+  const isOwner = useIsOwnerOnly();
+  const removed = new Set((useAllOverrides("procedure").data ?? []).filter((o) => o.deleted).map((o) => o.key));
+  const unique = dedupeAtlas(all).filter((e) => isOwner || !removed.has(e.slug));
   const shown = (ql ? unique.filter((e) => (e.title + " " + e.code + " " + e.summary).toLowerCase().includes(ql)) : unique).sort((a, b) => a.title.localeCompare(b.title));
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
@@ -52,11 +55,12 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
                 <h3 className="font-display text-lg font-bold">{g.label} <span className="text-sm font-normal text-muted-foreground">· {g.items.length}</span></h3>
                 <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                   {g.items.map((e) => (
-                    <li key={e.slug}>
-                      <Link to="/procedures/$slug" params={{ slug: e.slug }} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary ${e.stub ? "opacity-60" : ""}`}>
+                    <li key={e.slug} className={isOwner ? "grid grid-cols-[minmax(0,1fr)_auto] items-stretch gap-1" : ""}>
+                      <Link to="/procedures/$slug" params={{ slug: e.slug }} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary ${e.stub || removed.has(e.slug) ? "opacity-60" : ""} ${removed.has(e.slug) ? "line-through" : ""}`}>
                         <span className="shrink-0 font-mono text-xs">{e.code}</span>
                         <span className="min-w-0 break-words">{e.title}{e.stub && <span className="ml-1 text-xs text-muted-foreground">(outline)</span>}</span>
                       </Link>
+                      {isOwner && <DeleteToggle slug={e.slug} title={e.title} removed={removed.has(e.slug)} />}
                     </li>
                   ))}
                 </ul>
@@ -83,5 +87,17 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
       })}
       {!shown.length && ql && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
     </main>
+  );
+}
+
+/** Owner only: removes a procedure from the list (soft delete, restorable; the sheet and its number are kept). */
+function DeleteToggle({ slug, title, removed }: { slug: string; title: string; removed: boolean }) {
+  const save = useSaveOverride("procedure", slug);
+  return (
+    <button type="button" disabled={save.isPending} aria-label={removed ? `Restore ${title}` : `Delete ${title}`}
+      onClick={() => { if (removed || window.confirm(`Delete "${title}" from the procedures list? You can restore it later.`)) save.mutate({ deleted: !removed }); }}
+      className={`shrink-0 rounded-md border px-2 text-xs font-semibold ${removed ? "bg-secondary" : "text-destructive hover:bg-destructive/10"}`}>
+      {removed ? "Restore" : "Delete"}
+    </button>
   );
 }

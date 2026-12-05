@@ -255,3 +255,5 @@
 - Import chat-written exam items from 3–4 Dec into Exam Studio (in progress)
 - 700-procedure chat compendium saved in drafts (list in Files); Part 4 import waits for owner go-ahead
 - [done] Part 4 regrouped; 95 aesthetic pages added (P142–236). Remaining: owner review of aesthetic pages; pictures for them.
+
+- [x] Part 4: delete button beside each procedure in the list (owner only), so unwanted ones can be removed
