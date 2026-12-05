@@ -5,3 +5,4 @@
 - Role-check SQL is tested in roleChecks.test.ts against the migration file in in-memory Postgres (pglite) — why: the sandbox cannot act as signed-in users on the live database.
 - Account/role access is tested end-to-end in src/test/roleAccess.integration.test.ts by applying every drizzle migration to pglite — why: isolated, catches policy regressions; add a case for each new role-guarded table or function.
 - Merged presentations: MERGED_INTO in chapters.ts hides the old ID; /p/<old> redirects — why: links and numbers keep working.
+- Part 4 groups: PROCEDURE_CATEGORIES + title rules in procedureCategory() (src/lib/procedureAtlas.ts, tested); dedupeAtlas hides same-topic twins from other sources, keeping the written sheet — why: owner sections (5 Dec 2026) without renumbering or deleting files.

@@ -62,4 +62,3 @@
 
 - CBD cases: see src/components/studio/AGENTS.md.
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
-- Part 4 groups: PROCEDURE_CATEGORIES + title rules in procedureCategory() (src/lib/procedureAtlas.ts, tested); dedupeAtlas hides same-topic twins from other sources, keeping the written sheet — why: owner sections (5 Dec 2026) without renumbering or deleting files.
