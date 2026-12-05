@@ -250,3 +250,4 @@
 - [x] Clinical guides: pathology/imaging split, cannabis guide out of radiology, anti-doping + blood-alcohol guides, S15 CVS merge, AUSDRISK calculator, table wrapping, coloured headings
 - [ ] Chapter 56 missing article, chapter 65 atlas merge
 - [x] Sweep last 72 hours: remaining promised items are procedure work (GPAP renumbering, 107 SAFPM cleanup, 700 chat procedures) — held because owner said build Part 1 and guides only
+- [done] Improve the health-check blood test presentation (owner 5 Dec 2026)
