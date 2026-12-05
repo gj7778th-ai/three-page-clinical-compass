@@ -243,3 +243,10 @@
 - [ ] Ingrown toenail picture: electrode tip in lateral groove pointing to matrix apex
 - [ ] Procedure Atlas pack integration (52 sheets, bedside tools)
 - [ ] Chat-drafted MCQ/EMQ/KFP/stations into Exam Studio via importers (flagged unreviewed)
+
+## 5 Dec 2026 — Part 1 + guides (Part 3 on hold)
+- [running] 11 new presentations (PNS ×10, police blood-alcohol test) P2197–P2207
+- [ ] Enrich P1846, sciatica, MS, concussion, P1568 anti-doping, P2160 mastalgia
+- [x] Clinical guides: pathology/imaging split, cannabis guide out of radiology, anti-doping + blood-alcohol guides, S15 CVS merge, AUSDRISK calculator, table wrapping, coloured headings
+- [ ] Chapter 56 missing article, chapter 65 atlas merge
+- [x] Sweep last 72 hours: remaining promised items are procedure work (GPAP renumbering, 107 SAFPM cleanup, 700 chat procedures) — held because owner said build Part 1 and guides only

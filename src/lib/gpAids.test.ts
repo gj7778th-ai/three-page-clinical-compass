@@ -6,6 +6,11 @@ describe("GP Aids scoring", () => {
     const s = scoreItems(a("cha2ds2-va"), [0, 0, 1, 0, 0, 0, 0]);
     expect(s).toBe(2); expect(bandFor(a("cha2ds2-va"), s)!.tone).toBe("high");
   });
+  it("AUSDRISK: 55–64 male with high glucose history scores 15, high risk", () => {
+    const s = scoreItems(a("ausdrisk"), [3, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]);
+    expect(s).toBe(15); expect(bandFor(a("ausdrisk"), s)!.tone).toBe("high");
+  });
+  it("AUSDRISK: maximum score is 38", () => { expect(scoreItems(a("ausdrisk"), [4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2])).toBe(38); });
   it("Wells DVT: alternative diagnosis subtracts 2", () => { expect(scoreItems(a("wells-dvt"), [1, 0, 0, 0, 0, 0, 0, 0, 0, 1])).toBe(-1); });
   it("Wells PE: >4 is PE likely", () => { expect(bandFor(a("wells-pe"), 4.5)!.tone).toBe("high"); expect(bandFor(a("wells-pe"), 4)!.tone).toBe("ok"); });
   it("CURB-65: 2 is moderate", () => { expect(bandFor(a("curb-65"), 2)!.tone).toBe("warn"); });

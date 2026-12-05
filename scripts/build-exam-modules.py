@@ -41,5 +41,8 @@ for f in sorted(SRC.glob("message-*.md")):
     if trailer:
         th = markdown.markdown(trailer, extensions=["tables"])
         for slug in SLUGS[mid]: (OUT / f"{slug}.html").open("a").write("<hr/>" + th)
+# owner 4 Dec 2026: merge the step-by-step cardiovascular guide into S15 (guide URL kept)
+STEP = pathlib.Path("public/chat-guides/cvs-examination.html")
+if STEP.exists(): (OUT / "cvs.html").open("a").write('<hr/><h2 id="step-by-step">Cardiovascular examination – step by step</h2>' + STEP.read_text())
 (OUT / "index.json").write_text(json.dumps(index, indent=1))
 print(len(index), "modules")
