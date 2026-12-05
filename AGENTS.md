@@ -62,4 +62,3 @@
 
 - CBD cases: see src/components/studio/AGENTS.md.
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
-- Existing presentation sheets are enriched only by scripts/enrich-presentations.mjs (append-only merge, backups in drafts/ai-generated/enrich-backup, keys recorded in aiDrafted[]) — why: owner wording is never removed or rewritten.
