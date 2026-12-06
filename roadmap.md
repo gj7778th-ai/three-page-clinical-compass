@@ -29,3 +29,6 @@ New request: editor picture upload with automatic chapter/slot matching and a re
 
 New request: disable Select All and right-click on reading content while keeping editing fields usable.
 - [done] Every index topic shows coloured key words (owner 6 Dec)
+
+Active approved request: comprehensive Genetics rewrite (50 consultations, 18 core topics and testing directory), preserve available original text; owner-only Edit/Delete on Genetics sheets; genes/test names in condition consultations; Delete/Restore top/bottom and Book/Guides curation for built content. Verify preview and role rules; do not publish.
+New request: owner-only Delete/Restore for every atlas picture; enlarge imaging pictures for clear viewing, preserve originals/access/routes.

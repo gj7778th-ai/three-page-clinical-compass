@@ -100,6 +100,16 @@ describe("tables guarded by roles", () => {
     await expect(as(EDITOR, `update public.content_overrides set deleted=true where key='1'`)).rejects.toThrow(/Only the owner/);
     await as(OWNER, `update public.content_overrides set deleted=true where key='1'`);
   });
+  it("owner can delete/restore guides and atlas pictures; editors and readers cannot", async () => {
+    for (const kind of ['guide', 'presentation', 'reference', 'pathway', 'atlas-picture']) {
+      await as(OWNER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','curation-test',true)`);
+      expect(await as(USER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([{ deleted: true }]);
+      await expect(as(EDITOR, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`)).rejects.toThrow(/Only the owner/);
+      await expect(as(USER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','user-delete',true)`)).rejects.toThrow();
+      await as(OWNER, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`);
+      expect(await as(OWNER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([{ deleted: false }]);
+    }
+  });
   it("review log and picture requests are editor-only", async () => {
     expect(await as(USER, "select * from public.presentation_review_log")).toHaveLength(0);
     expect((await as(EDITOR, "select * from public.presentation_review_log")).length).toBeGreaterThan(0);

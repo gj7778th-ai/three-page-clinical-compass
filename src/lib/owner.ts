@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type OverrideKind = "presentation" | "condition" | "reference" | "guide" | "pathway" | "gp-aid" | "exam" | "history" | "procedure";
+export type OverrideKind = "presentation" | "condition" | "reference" | "guide" | "pathway" | "gp-aid" | "exam" | "history" | "procedure" | "atlas-picture";
 export type Override = { kind: string; key: string; status: string; review_note: string | null; body: string | null; deleted: boolean; updated_at: string; reviewed_at?: string | null };
 
 export type Role = "owner" | "editor" | null;

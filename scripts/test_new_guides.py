@@ -2,6 +2,21 @@ import unittest,json,re
 from pathlib import Path
 from bs4 import BeautifulSoup
 class NewGuideTests(unittest.TestCase):
+ def test_genetics_consultation_rules(self):
+  for x in json.loads(Path('drafts/genetics/consultations.json').read_text()):
+   soup=BeautifulSoup(Path(f'public/chat-guides/genetics-consultation-{x["number"]:02}.html').read_text(),'html.parser')
+   text=soup.get_text(' ',strip=True)
+   self.assertNotIn('ABCDE',text)
+   self.assertIn('Genes and assays relevant to this consultation',text)
+   self.assertEqual(len(soup.select('.genetics-step')),6)
+ def test_genes_and_test_directory(self):
+  s=BeautifulSoup(Path('public/chat-guides/genetic-testing.html').read_text(),'html.parser').get_text(' ',strip=True)
+  for name in ['CFTR','SMN1','FMR1','BRCA1','BRCA2','MLH1','HFE','HBA1','HBB','FBN1','HTT','CYP2C19','DPYD','TPMT','NUDT15']:self.assertIn(name,s)
+  self.assertIn('8 October 2026',s)
+ def test_earlier_chapter_words_preserved(self):
+  old=BeautifulSoup(Path('scripts/genetics/earlier-chapter.html').read_text(),'html.parser').get_text(' ',strip=True)
+  new=BeautifulSoup(Path('public/chat-guides/genetic-counselling.html').read_text(),'html.parser').get_text(' ',strip=True)
+  self.assertIn(old,new)
  def test_all_50_original_consultation_fields_preserved(self):
   for x in json.loads(Path('drafts/genetics/consultations.json').read_text()):
    s=BeautifulSoup(Path(f'public/chat-guides/genetics-consultation-{x["number"]:02}.html').read_text(),'html.parser').get_text(' ',strip=True)

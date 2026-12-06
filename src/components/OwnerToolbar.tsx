@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
 
 /** Owner-only Review / Edit / Save / Delete bar. Visitors see only a withdrawn notice or a reviewed badge. */
-export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: OverrideKind; id: string; source: unknown; format?: "json" | "html" }) {
+export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = false }: { kind: OverrideKind; id: string; source: unknown; format?: "json" | "html"; ownerOnly?: boolean }) {
   const owner = useIsOwner();
   const realOwner = useIsOwnerOnly();
   const { data: o } = useOverride(kind, id);
@@ -12,6 +12,7 @@ export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: Over
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
 
+  if (ownerOnly && !realOwner) return null;
   if (!owner) {
     if (o?.status === "reviewed") return <p className="no-print mx-auto my-2 max-w-5xl rounded-md border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900">✔ Reviewed by the GP Atlas clinical team</p>;
     return null;
@@ -25,6 +26,7 @@ export function OwnerToolbar({ kind, id, source, format = "json" }: { kind: Over
   const btn = "rounded-md px-3 py-1.5 text-sm font-semibold shadow-sm";
   return (
     <div className="no-print mx-auto my-3 max-w-5xl rounded-lg border-2 border-[oklch(0.42_0.1_160)] bg-card p-3" data-testid="owner-toolbar">
+      {save.error && <p role="alert" className="text-destructive">Could not save: {save.error.message}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">{realOwner ? "Owner tools" : "Editor tools"}</span>
         <span className="rounded bg-secondary px-2 py-0.5 text-xs">Status: {o?.deleted ? "deleted" : o?.status ?? "unreviewed"}{o?.body ? " · edited" : ""}</span>

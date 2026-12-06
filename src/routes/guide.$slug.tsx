@@ -53,7 +53,7 @@ function GuideSheet() {
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "/emergencies" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "Emergencies" : "Clinical Guides"} />
-      <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" />
+      <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">{["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Part 3. Exam Studio" : `Chapter ${gi + 1}. ${p.group}`} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
@@ -64,10 +64,11 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This guide is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {(ov?.body ?? html) && (atlas ? <AtlasViewer html={ov?.body ?? html ?? ""} /> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />)}
+          {(ov?.body ?? html) && (atlas ? <AtlasViewer slug={slug} html={ov?.body ?? html ?? ""} /> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />)}
         </div>
       </section>
       {state === "ok" && <GuidePictureSlots slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
+      <OwnerToolbar kind="guide" id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />
       <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "/emergencies" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "Emergencies" : "Clinical Guides"} />
     </main>
   );

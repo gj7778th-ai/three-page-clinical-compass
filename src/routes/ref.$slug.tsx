@@ -155,6 +155,7 @@ function RefPage() {
         </Link>
       )}
       {ov?.body || html ? <article className="ref-doc" dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} /> : <p className="text-muted-foreground">{failed ? "This page could not be loaded. Please try again." : "Loading…"}</p>}
+      <OwnerToolbar kind="reference" id={slug} source={html ?? ""} format="html" />
       <SheetNav items={NAV_R} slug={slug} route="/ref/$slug" back="/book" backLabel="Back to Book" />
     </main>
   );

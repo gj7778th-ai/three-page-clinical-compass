@@ -14,7 +14,7 @@ export const Route = createFileRoute("/pathways/$slug")({
     if (!p) throw notFound();
     return { title: p.title };
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.title ?? "Clinical pathway"} – GP Atlas` }, { name: "description", content: "Australian GP decision pathway." }] }),
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.title ?? "Clinical pathway"} – GP Atlas` }, { name: "description", content: "Australian GP decision pathway." }, { property: "og:title", content: `${loaderData?.title ?? "Clinical pathway"} – GP Atlas` }, { property: "og:description", content: "Australian GP decision pathway." }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] }),
   notFoundComponent: () => <main className="p-6">Guide not found. <Link to="/pathways" className="underline">All pathways</Link></main>,
   errorComponent: () => <main className="p-6">This sheet could not be shown. <Link to="/pathways" className="underline">All pathways</Link></main>,
   component: GuideSheet,
@@ -54,6 +54,7 @@ function GuideSheet() {
           {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} />}
         </div>
       </section>
+      <OwnerToolbar kind="pathway" id={slug} source={html ?? ""} format="html" />
       <SheetNav items={NAV_P} slug={slug} route="/pathways/$slug" back="/pathways" backLabel="All pathways" />
     </main>
   );

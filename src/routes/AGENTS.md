@@ -1,2 +1,2 @@
-- Owner tools bar sits at the bottom of presentation sheets (owner only) — why: owner request.
+- Owner tools appear top/bottom on built presentations, guides, pathways and references; Genetics tools are owner-only, other editing keeps existing editor access; ContentListItem adds owner-only soft-delete/restore to Book/Guides links — why: owner curation without changing sources or identifiers.
 - Old chapters 61/62 (symptom-navigation, presentation-index): Book renders P cards from contents.json via NavChapter; /symptoms and /contents use NavPageBar — why: presentation-chapter look, S numbers unchanged.
