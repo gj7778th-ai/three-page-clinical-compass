@@ -54,7 +54,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
         {left !== null && stage === "tasks" && <span className={`rounded-full px-3 py-1 font-mono text-sm font-bold ${left < 300 ? "bg-destructive/15 text-destructive" : "bg-secondary"}`} aria-label="Time left">⏱ {fmtTime(left)}</span>}
       </div>
       <h1 className="studio-heading mt-3 font-display text-2xl font-bold">{B.label} {num}{stage === "results" ? `: ${c.title}` : ""}</h1>
-      <p className="text-xs text-muted-foreground">{c.area} · {c.minutes} minutes · <span className="font-semibold text-destructive">{c.review}</span></p>
+      <p className="text-xs text-muted-foreground">{c.area} · {c.minutes} minutes</p>
 
       {stage === "intro" && (
         <section className="sec teal mt-4 p-4">

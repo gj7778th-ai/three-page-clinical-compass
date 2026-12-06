@@ -101,7 +101,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
         <div>
           <p className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{c.system}</p>
           <h1 className="sheet-title text-3xl">{c.title}</h1>
-          {(c as any).review ? <p className="text-xs font-bold text-red-700">⚠ {(c as any).review} — check before clinical use</p> : null}
+          
           {(c as any).mergedInto ? <p className="text-sm font-bold">This topic is merged into <Link to="/c/$num" params={{ num: String((c as any).mergedInto) }} className="underline">C{(c as any).mergedInto}</Link>. Use that sheet; this copy is kept only so old links work.</p> : null}
         </div>
       </header>

@@ -19,6 +19,7 @@ import { Route as EmergenciesRouteImport } from './routes/emergencies'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
 import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as ForewordRouteImport } from './routes/foreword'
+import { Route as FreebiesRouteImport } from './routes/freebies'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OwnerRouteImport } from './routes/owner'
@@ -110,6 +111,11 @@ const ExamStudioRoute = ExamStudioRouteImport.update({
 const ForewordRoute = ForewordRouteImport.update({
   id: '/foreword',
   path: '/foreword',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreebiesRoute = FreebiesRouteImport.update({
+  id: '/freebies',
+  path: '/freebies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GpDomainsRoute = GpDomainsRouteImport.update({
@@ -335,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
@@ -444,6 +452,7 @@ export interface FileRoutesById {
   '/exam-bank': typeof ExamBankRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
@@ -500,6 +509,7 @@ export interface FileRouteTypes {
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
@@ -554,6 +564,7 @@ export interface FileRouteTypes {
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
@@ -608,6 +619,7 @@ export interface FileRouteTypes {
     | '/exam-bank'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
@@ -663,6 +675,7 @@ export interface RootRouteChildren {
   ExamBankRoute: typeof ExamBankRoute
   ExamStudioRoute: typeof ExamStudioRoute
   ForewordRoute: typeof ForewordRoute
+  FreebiesRoute: typeof FreebiesRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   OwnerRoute: typeof OwnerRoute
@@ -777,6 +790,13 @@ declare module '@tanstack/react-router' {
       path: '/foreword'
       fullPath: '/foreword'
       preLoaderRoute: typeof ForewordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freebies': {
+      id: '/freebies'
+      path: '/freebies'
+      fullPath: '/freebies'
+      preLoaderRoute: typeof FreebiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gp-domains': {
@@ -1087,6 +1107,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamBankRoute: ExamBankRoute,
   ExamStudioRoute: ExamStudioRoute,
   ForewordRoute: ForewordRoute,
+  FreebiesRoute: FreebiesRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   OwnerRoute: OwnerRoute,

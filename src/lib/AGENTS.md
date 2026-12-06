@@ -9,3 +9,4 @@
 - Presentation classification uses presentationClassification.ts; explicit presentationCategory/activatedModules override provisional title rules, B/C use selected clinical modules only, clinicalEmergency prioritises assessment — why: apply docs/presentation-authoring-rules.md without rewriting or renumbering source sheets.
 - Type A/B/C badges: src/data/refs/presentation-types.json from scripts/audit-presentation-classification.ts; guides B, admin/ethical C — why: owner, stable map.
 - Routine mental health ABCDE suppression: isRoutineMentalHealth in nonClinical.ts (chapter + crisis exclusion), tested; EMQ option top-ups via drafts/ai-generated/exam/emq-extend-*.json, importer trims KFP to ≤10 options keeping keys — why: owner 6 Dec 2026, IDs stable.
+- Freebies list: src/lib/freebies.ts (/freebies) — why: static, one file.

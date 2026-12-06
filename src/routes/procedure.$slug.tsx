@@ -38,7 +38,7 @@ function Procedure() {
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
       <p className="mt-1 text-sm text-muted-foreground">Also known as: {p.synonyms.join(" · ")}</p>
-      {p.review && <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">{p.review}</p>}
+      
       <p className="mt-3">{p.overview}</p>
       <p className="mt-1 text-sm"><b>Time:</b> {p.time}</p>
       <div className="grid gap-x-4 md:grid-cols-2">

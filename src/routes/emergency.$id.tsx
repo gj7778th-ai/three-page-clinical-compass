@@ -61,7 +61,7 @@ function EmergencySheet() {
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/emergencies" className="text-sm text-muted-foreground hover:underline">← Emergencies in Primary Care</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{s.id} · {s.title}</h1>
-      <p className="text-sm text-muted-foreground">{s.category}{s.review ? ` · ${s.review}` : ""}</p>
+      <p className="text-sm text-muted-foreground">{s.category}</p>
       {!empty(s["initialNotification"]) && <p className="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 p-3 italic">{String(s["initialNotification"])}</p>}
       <p className="mt-2 font-semibold text-destructive">{String(s["urgency"] ?? "")}</p>
       <section aria-label="Rapid view" className="mt-4 grid gap-3 md:grid-cols-3">

@@ -53,7 +53,6 @@ function Page() {
         {err && <p className="mt-4 text-red-700">This topic could not be loaded. Please refresh the page.</p>}
         {!t && !err && <p className="mt-4 text-muted-foreground">Loading…</p>}
         {t && <>
-          <p className="mt-1 text-sm font-bold text-red-700">⚠ {t.review} — check before clinical use</p>
           <p className="mt-3 text-lg leading-relaxed">{highlight(t.intro)}</p>
           {t.steps.length > 0 && <section className="mt-6" aria-labelledby="steps-h">
             <h2 id="steps-h" className="font-display text-2xl font-bold">Systematic reading in 10 steps</h2>

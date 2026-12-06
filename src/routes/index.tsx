@@ -86,6 +86,7 @@ function Title() {
           <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link>
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
+          <Link to="/freebies" className="font-semibold underline text-navy">🎁 Freebies — free supplementary apps</Link>
         </div>
       </main>
       <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>

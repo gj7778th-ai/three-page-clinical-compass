@@ -243,7 +243,7 @@ function Index() {
         <h2 className="mb-2 font-display text-3xl font-bold">Part 3 – Exam Studio</h2>
         <p className="mb-3 font-display text-lg font-semibold">MCQ · EMQ · KFP · StAMPS · CCE · OSCE</p>
         <Link to="/exam-studio" className="studio-btn inline-block rounded-md px-6 py-3 text-lg font-bold shadow">🎓 Open Exam Studio</Link>
-        <div className="mt-4 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="studio-chip rounded-md px-4 py-2">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="studio-chip rounded-md px-4 py-2">📈 My progress</Link></div>
+        <div className="mt-4 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="studio-chip rounded-md px-4 py-2">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="studio-chip rounded-md px-4 py-2">📈 My progress</Link><Link to="/freebies" className="studio-chip rounded-md px-4 py-2">🎁 Freebies</Link></div>
       </section>
 
       {showProc && <>
