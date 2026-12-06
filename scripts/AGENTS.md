@@ -17,3 +17,4 @@
 - enrich-presentations.mjs: append-only enrichment of existing sheets, backups in drafts/ai-generated/enrich-backup, keys in aiDrafted[] — why: existing wording never removed.
 - convert-chat-exam.mjs: chat-written exam replies (drafts/chat-extracts/raw/2026-12-04-exam-drafts) → drafts/ai-generated/exam/chatrec-*.json, then import-exam-studio.py gates them — why: chat drafts reach Exam Studio without bypassing quality gates.
 - Follow docs/presentation-authoring-rules.md for all presentation writing; audit-presentation-classification.ts creates drafts/presentation-review/completion-register.json without modifying sources or certifying references — why: track individual corrections, not just labels.
+- Dermatology posters: scripts/add-derm-posters.py inserts owner originals (src/assets/derm-posters pointers) under 17 Dermatology in clinical-picture-atlas — why: unchanged originals, idempotent marker block.
