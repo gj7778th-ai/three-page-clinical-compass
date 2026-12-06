@@ -7,6 +7,8 @@ Done 6 Dec: AI-drafted notices hidden, Back/Book/Prev/Next on guide/pathway/care
 Done 6 Dec: "How to use GP Atlas" section in Foreword.
 Done: joint exam sheets renamed "Doctor, I have pain in my…" and moved to Musculoskeletal; Preview page samples for Emergencies and Exam Studio.
 Owner (6 Dec): execute App Change Orders List.pdf in full — items 1, 2, 4, 6 below cover it.
+Owner (6 Dec): leave Parts 4 (Procedures) and 5 (Conditions) unbuilt for now — items 9 and 11 on hold.
+Done 6 Dec: Freebies page; teaching-draft notices hidden; old 61/62 in presentation layout; 25 single-answer KFP moved to MCQ.
 Open (from chats, in order):
 1. Back to chapter on guides/pathways/care plans/skill pages; BP Premier wording (not found in change list — confirm).
 2. Chapter moves remaining: 66 sub-chapters (chapter 17 and 18 moves), atlas picture upload tab.
@@ -20,4 +22,4 @@ Open (from chats, in order):
 10. Owner add/delete topics and yearly update trigger.
 11. Procedures delete/restore and merged headings (waits on owner OK for Part 4).
 12. Unwritten Part 1 presentations, then guides.
-13. KFP cases with a single keyed answer (25) need a second key written; EMQ 16-option sets need 11–12 cases.
+13. EMQ 16-option sets need 11–12 cases.

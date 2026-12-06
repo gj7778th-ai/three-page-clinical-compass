@@ -239,6 +239,16 @@ def main(dirs):
         g = groups.get(str(it.get("id") or it.get("title")))
         if it.get("questions") and g and len(g) == len(it["questions"]):
             for q, gi in zip(it["questions"], g): q["options"] = gi
+    _moved = {x["id"] for x in json.load(open("public/studio-original/mcq.json")) if x.get("fromKfp")}
+    for k in [k for k, it in pools["kfp"].items() if it.get("id") in _moved]: pools["kfp"].pop(k)  # their original became an MCQ
+    # Owner (6 Dec 2026): single-answer KFP cases are MCQs; move them (stem = case + task, 5 options keeping the key).
+    for k in [k for k, it in pools["kfp"].items() if not it.get("questions") and len(it.get("correct_indices") or []) == 1]:
+        it = pools["kfp"].pop(k); ci = it["correct_indices"][0]; opts = it["options"]
+        keep = [ci] + [i for i in range(len(opts)) if i != ci][:4]; keep.sort()
+        m = {kk: v for kk, v in it.items() if kk not in ("options", "correct_indices", "task")}
+        m["scenario"] = f"{it.get('scenario', '').strip()} {re.sub(r'(?i)select the one', 'What is the', it.get('task', '')).strip()}".strip()
+        m["options"] = [opts[i] for i in keep]; m["correct_index"] = keep.index(ci); m["from_kfp"] = True
+        pools["mcq"]["fromkfp:" + k] = m
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}
