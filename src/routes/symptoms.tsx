@@ -24,7 +24,7 @@ const SYMPTOMS = (data as unknown as Group[])
   .sort((a, b) => a.t.localeCompare(b.t));
 
 export const Route = createFileRoute("/symptoms")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string | undefined } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   head: () => ({
     meta: [
       { title: "Symptoms Panel – GP Desktop Reference" },

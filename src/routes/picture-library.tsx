@@ -6,7 +6,7 @@ import { useIsOwner } from '@/lib/owner';
 import { slotCatalogue } from '@/components/GuidePictureSlots';
 import { matchPictureSlots, validPicture } from '@/lib/pictureSlots';
 export const Route=createFileRoute('/picture-library')({
-  validateSearch:(s:Record<string,unknown>)=>({slot:typeof s['slot']==='string'?s['slot']:undefined}),
+  validateSearch:(s:Record<string,unknown>): {slot?:string} => (typeof s['slot']==='string'?{slot:s['slot']}:{}),
   head:()=>({meta:[{title:'Picture uploads and named slots – GP Atlas'},{name:'description',content:'Owner and editor teaching-picture uploads with chapter and heading matching.'},{property:'og:title',content:'Picture uploads – GP Atlas'},{property:'og:description',content:'Match licensed teaching pictures to named chapter slots.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}), component:PictureLibrary,
 });
 function PictureLibrary(){

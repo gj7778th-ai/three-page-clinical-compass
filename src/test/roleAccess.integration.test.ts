@@ -25,6 +25,12 @@ beforeAll(async () => {
     create schema auth; grant usage on schema auth to anon, authenticated, service_role;
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
     create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
+    create schema storage;
+    grant usage on schema storage to anon, authenticated, service_role;
+    create table storage.objects (bucket_id text, name text, owner_id text);
+    grant select, insert, delete on storage.objects to anon, authenticated, service_role;
+    alter table storage.objects enable row level security;
+    create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'),1)-1] $$;
   `);
   for (const f of readdirSync("drizzle/migrations").filter((f) => f.endsWith(".sql")).sort())
     await db.exec(readFileSync(`drizzle/migrations/${f}`, "utf8").replace(/--> statement-breakpoint/g, ""));

@@ -22,7 +22,7 @@ import { presentationChapters, skills, catalogueItems, guideFor, guidesByChapter
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
 import { ECG_CHAPTER, ecgTopics, ecgSlug } from "@/lib/ecgTopics";
 export const Route = createFileRoute("/book")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string | undefined } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   head: () => ({
     meta: [
       { title: "GP Atlas – Contents: Presentations, Conditions, Skills & Procedures" },

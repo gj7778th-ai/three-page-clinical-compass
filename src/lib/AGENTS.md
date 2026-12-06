@@ -11,3 +11,4 @@
 - Routine mental health ABCDE suppression: isRoutineMentalHealth in nonClinical.ts (chapter + crisis exclusion), tested; EMQ option top-ups via drafts/ai-generated/exam/emq-extend-*.json, importer trims KFP to ≤10 options keeping keys — why: owner 6 Dec 2026, IDs stable.
 - Freebies list: src/lib/freebies.ts (/freebies) — why: static, one file.
 - Single-answer KFP cases are moved to MCQ by import-exam-studio.py (from_kfp) — why: owner 6 Dec 2026.
+- Guide picture storage reads are uploader-bound; guidePictures.functions.ts signs only editor-attached records read through public RLS — why: readers see published teaching images, never unattached uploads.

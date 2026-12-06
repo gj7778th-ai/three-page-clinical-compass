@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useServerFn } from '@tanstack/react-start';
+import { getAttachedGuidePictures } from '@/lib/guidePictures.functions';
 import { useIsOwner } from '@/lib/owner';
 import type { PictureSlot } from '@/lib/pictureSlots';
 export const slotCatalogue = async (): Promise<PictureSlot[]> => {
@@ -10,12 +11,9 @@ export const slotCatalogue = async (): Promise<PictureSlot[]> => {
 };
 export function GuidePictureSlots({ slug, root, html }: { slug: string; root: HTMLDivElement | null; html: string }) {
   const editor = useIsOwner();
+  const getPictures = useServerFn(getAttachedGuidePictures);
   const slots = useQuery({ queryKey:['picture-slot-catalogue'], queryFn:slotCatalogue, staleTime:60_000 });
-  const pictures = useQuery({ queryKey:['guide-pictures',slug], queryFn:async () => {
-    const { data,error }=await supabase.from('guide_pictures').select('slot_id,object_path,caption,attribution').eq('guide_slug',slug);
-    if(error) throw error;
-    return Promise.all((data ?? []).map(async (x) => { const {data:d,error:e}=await supabase.storage.from('guide-pictures').createSignedUrl(x.object_path,3600); if(e) throw e; return {...x,url:d.signedUrl}; }));
-  }, staleTime:1_800_000 });
+  const pictures = useQuery({ queryKey:['guide-pictures',slug], queryFn: () => getPictures({data:{guide:slug}}), staleTime:300_000, refetchInterval:300_000 });
   const [targets,setTargets]=useState<{slot:PictureSlot; node:HTMLDivElement}[]>([]);
   useEffect(() => {
     if(!root || !slots.data) return;
