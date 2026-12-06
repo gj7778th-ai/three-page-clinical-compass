@@ -1,6 +1,8 @@
+import { SearchSuggestions } from "@/components/SearchSuggestions";
+import { matchesSearch } from "@/lib/searchSuggestions";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { builtNumbers } from "@/lib/presentations";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import data from "@/data/refs/contents.json";
 import { presentationChapters } from "@/lib/chapters";
 import { NavPageBar } from "@/components/NavPageBar";
@@ -22,6 +24,7 @@ const SYMPTOMS = (data as unknown as Group[])
   .sort((a, b) => a.t.localeCompare(b.t));
 
 export const Route = createFileRoute("/symptoms")({
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
   head: () => ({
     meta: [
       { title: "Symptoms Panel – GP Desktop Reference" },
@@ -36,12 +39,15 @@ export const Route = createFileRoute("/symptoms")({
 });
 
 function Symptoms() {
-  const [q, setQ] = useState("");
+  const search = Route.useSearch();
+  const q = search.q ?? "";
+  const navigate = Route.useNavigate();
+  const setQ = (value: string) => { void navigate({ search: (prev) => ({ ...prev, q: value || undefined }), replace: true }); };
   const nav = useNavigate();
   const hits = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return SYMPTOMS;
-    return SYMPTOMS.filter((x) => (x.t + " " + x.ch + " " + x.more.map((m) => m[1]).join(" ")).toLowerCase().includes(s))
+    return SYMPTOMS.filter((x) => matchesSearch(x.t + " " + x.ch + " " + x.more.map((m) => m[1]).join(" "), s))
       .sort((a, b) => Number(!a.t.toLowerCase().startsWith(s)) - Number(!b.t.toLowerCase().startsWith(s)));
   }, [q]);
   const open = (n: number) => nav({ to: "/p/$num", params: { num: String(n) } });
@@ -54,6 +60,7 @@ function Symptoms() {
         <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 e.g. chest pain, cough, rash…" aria-label="Search symptoms"
           className="w-full rounded-md border bg-card p-3 text-lg" />
       </form>
+      <SearchSuggestions onChoose={setQ} />
       {q && hits[0] && (
         <button onClick={() => { const n = hits[0]?.n; if (n != null) open(n); }} className="mt-2 w-full rounded-md border border-primary bg-secondary p-3 text-left">
           Open: <b>{hits[0].t}</b> → P{hits[0].seq} · {hits[0].ch}

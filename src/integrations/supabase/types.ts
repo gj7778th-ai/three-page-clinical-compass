@@ -122,6 +122,40 @@ export type Database = {
         }
         Relationships: []
       }
+      guide_pictures: {
+        Row: {
+          attribution: string
+          caption: string
+          guide_slug: string
+          heading: string
+          object_path: string
+          slot_id: string
+          updated_at: string
+          uploaded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          attribution: string
+          caption: string
+          guide_slug: string
+          heading: string
+          object_path: string
+          slot_id: string
+          updated_at?: string
+          uploaded_by?: string
+        }
+        Update: {
+          attribution?: string
+          caption?: string
+          guide_slug?: string
+          heading?: string
+          object_path?: string
+          slot_id?: string
+          updated_at?: string
+          uploaded_by?: string
+        }
+        Relationships: []
+      }
       picture_edit_requests: {
         Row: {
           aspects: string[]

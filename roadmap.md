@@ -23,3 +23,8 @@ Open (from chats, in order):
 11. Procedures delete/restore and merged headings (waits on owner OK for Part 4).
 12. Unwritten Part 1 presentations, then guides.
 13. EMQ 16-option sets need 11–12 cases.
+
+Current request (6 Dec): complete Chapter 66, search suggestions, existing picture layout fixes (not food plate), Genetics 50 guides + core topics + testing article, downloadable supplied templates; Aesthetic Medicine remains on hold.
+New request: editor picture upload with automatic chapter/slot matching and a reviewable match before attachment.
+
+New request: disable Select All and right-click on reading content while keeping editing fields usable.

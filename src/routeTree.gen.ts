@@ -24,6 +24,7 @@ import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
+import { Route as PictureLibraryRouteImport } from './routes/picture-library'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferenceUpdatesRouteImport } from './routes/reference-updates'
@@ -34,6 +35,7 @@ import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as TelehealthNoteRouteImport } from './routes/telehealth-note'
+import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
@@ -138,6 +140,11 @@ const PanelsRoute = PanelsRouteImport.update({
   path: '/panels',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PictureLibraryRoute = PictureLibraryRouteImport.update({
+  id: '/picture-library',
+  path: '/picture-library',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreviewRoute = PreviewRouteImport.update({
   id: '/preview',
   path: '/preview',
@@ -186,6 +193,11 @@ const SymptomsRoute = SymptomsRouteImport.update({
 const TelehealthNoteRoute = TelehealthNoteRouteImport.update({
   id: '/telehealth-note',
   path: '/telehealth-note',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemplatesRoute = TemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -346,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
@@ -356,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
   '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
@@ -401,6 +415,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
@@ -411,6 +426,7 @@ export interface FileRoutesByTo {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
   '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
@@ -457,6 +473,7 @@ export interface FileRoutesById {
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
@@ -467,6 +484,7 @@ export interface FileRoutesById {
   '/subscribe': typeof SubscribeRoute
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
   '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
@@ -514,6 +532,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
     | '/privacy'
     | '/reference-updates'
@@ -524,6 +543,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
     | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
@@ -569,6 +589,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
     | '/privacy'
     | '/reference-updates'
@@ -579,6 +600,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
     | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
@@ -624,6 +646,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
     | '/privacy'
     | '/reference-updates'
@@ -634,6 +657,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
     | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
@@ -680,6 +704,7 @@ export interface RootRouteChildren {
   LibraryRoute: typeof LibraryRoute
   OwnerRoute: typeof OwnerRoute
   PanelsRoute: typeof PanelsRoute
+  PictureLibraryRoute: typeof PictureLibraryRoute
   PreviewRoute: typeof PreviewRoute
   PrivacyRoute: typeof PrivacyRoute
   ReferenceUpdatesRoute: typeof ReferenceUpdatesRoute
@@ -690,6 +715,7 @@ export interface RootRouteChildren {
   SubscribeRoute: typeof SubscribeRoute
   SymptomsRoute: typeof SymptomsRoute
   TelehealthNoteRoute: typeof TelehealthNoteRoute
+  TemplatesRoute: typeof TemplatesRoute
   TermsRoute: typeof TermsRoute
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
@@ -827,6 +853,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/picture-library': {
+      id: '/picture-library'
+      path: '/picture-library'
+      fullPath: '/picture-library'
+      preLoaderRoute: typeof PictureLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preview': {
       id: '/preview'
       path: '/preview'
@@ -895,6 +928,13 @@ declare module '@tanstack/react-router' {
       path: '/telehealth-note'
       fullPath: '/telehealth-note'
       preLoaderRoute: typeof TelehealthNoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates': {
+      id: '/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof TemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1112,6 +1152,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryRoute: LibraryRoute,
   OwnerRoute: OwnerRoute,
   PanelsRoute: PanelsRoute,
+  PictureLibraryRoute: PictureLibraryRoute,
   PreviewRoute: PreviewRoute,
   PrivacyRoute: PrivacyRoute,
   ReferenceUpdatesRoute: ReferenceUpdatesRoute,
@@ -1122,6 +1163,7 @@ const rootRouteChildren: RootRouteChildren = {
   SubscribeRoute: SubscribeRoute,
   SymptomsRoute: SymptomsRoute,
   TelehealthNoteRoute: TelehealthNoteRoute,
+  TemplatesRoute: TemplatesRoute,
   TermsRoute: TermsRoute,
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,

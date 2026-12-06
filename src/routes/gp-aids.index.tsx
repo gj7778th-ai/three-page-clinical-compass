@@ -19,6 +19,7 @@ function AidsIndex() {
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">GP Aids: Calculators, Questionnaires &amp; Scores</h1>
       <p className="mb-3 text-sm text-muted-foreground">🧮 marks a calculator that works on this page. Check every result with clinical judgement.</p>
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Guides</h2>
+      <div className="mb-3 grid gap-2 sm:grid-cols-2">{["autism-spectrum","developmental-delay"].map(slug=><Link key={slug} to="/guide/$slug" params={{slug}} className="rounded border bg-card p-3 font-semibold">{slug === "autism-spectrum" ? "Autism Spectrum: assessment guide" : "Developmental Delay: assessment guide"}</Link>)}</div>
       <ul className="mb-5 grid gap-2 sm:grid-cols-2">{AID_GUIDES.map((g) => (
         <li key={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
           <span className="font-medium">📖 {g.title}</span><span className="block text-xs text-muted-foreground">{g.what}</span>

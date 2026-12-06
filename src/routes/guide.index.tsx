@@ -3,14 +3,14 @@ import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { tabFor } from "@/lib/tabColors";
 
 export const Route = createFileRoute("/guide/")({
-  head: () => ({ meta: [{ title: "Clinical Guides and Resources – GP Atlas" }, { name: "description", content: "Prescribing safety, mental health, pathways and examination guides for Australian GPs." }] }),
+  head: () => ({ meta: [{ title: "Clinical Guides and Resources – GP Atlas" }, { name: "description", content: "Structured general and specialty clinical guides, Genetics consultations and downloadable report templates." }, {property:"og:title",content:"Clinical Guides and Resources – GP Atlas"},{property:"og:description",content:"General and specialty guides with Genetics, clinical resources and editable templates."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}] }),
   component: GuideIndex,
 });
 
-const GENERAL = /Art of Consultation|History Taking|Physical Examination|Examination & Investigations|Pathology|Prescribing|Teleconsultation|GP Aids|Exam Preparation|Atlas/;
+const GENERAL = /Medical Writing|Occupational|Statutory|Insurance|Art of Consultation|History Taking|Physical Examination|Examination & Investigations|Pathology|Prescribing|Teleconsultation|GP Aids|Exam Preparation|Atlas/;
 
 function GuideIndex() {
-  const LIST = CHAT_GUIDES.filter((g) => !g.hidden);
+  const LIST = CHAT_GUIDES.filter((g) => !g.hidden && g.group !== "Emergencies in Primary Care" && g.slug !== "rural-remote-medicine" && !g.group.startsWith("GP Aids"));
   const all = [...new Set(LIST.map((g) => g.group))];
   // General guides first, then specialty guides (owner change order, 6 Dec 2026); G numbers keep list order.
   const groups = [...all.filter((g) => GENERAL.test(g)), ...all.filter((g) => !GENERAL.test(g))];
@@ -19,6 +19,7 @@ function GuideIndex() {
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Clinical Guides and Resources</h1>
+      <nav aria-label="Relocated resources" className="my-4 grid gap-2 sm:grid-cols-3"><Link to="/gp-aids" className="rounded border bg-card p-3 font-bold text-primary">GP Aids and diagnostic clues</Link><Link to="/emergencies" className="rounded border bg-card p-3 font-bold text-destructive">Emergency and rural retrieval guides</Link><Link to="/templates" className="rounded border bg-card p-3 font-bold text-primary">Downloadable letters and reports</Link></nav>
       <nav aria-label="Guide chapters" className="mb-4 flex flex-wrap gap-2">{groups.map((g, i) => (
         <a key={g} href={`#gch-${i + 1}`} className={`${tabFor(i)} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{i + 1}. {g}</a>
       ))}</nav>

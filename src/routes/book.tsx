@@ -1,3 +1,5 @@
+import { SearchSuggestions } from "@/components/SearchSuggestions";
+import { matchesSearch } from "@/lib/searchSuggestions";
 import NAV_DATA from "@/data/refs/contents.json";
 import TYPES from "@/data/refs/presentation-types.json";
 import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
@@ -20,6 +22,7 @@ import { presentationChapters, skills, catalogueItems, guideFor, guidesByChapter
 const LIFESTYLE_CHAPTERS = ["Preventive Care: Health Checks, Care Plans, Immunisation & Screening", "Musculoskeletal System & Spine"];
 import { ECG_CHAPTER, ecgTopics, ecgSlug } from "@/lib/ecgTopics";
 export const Route = createFileRoute("/book")({
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
   head: () => ({
     meta: [
       { title: "GP Atlas – Contents: Presentations, Conditions, Skills & Procedures" },
@@ -71,7 +74,10 @@ function Placeholder({ label, t }: { label: string; t: string }) {
 }
 
 function Index() {
-  const [qp, setQp] = useState("");
+  const { q } = Route.useSearch();
+  const qp = q ?? "";
+  const navigate = Route.useNavigate();
+  const setQp = (value: string) => { void navigate({ search: (prev) => ({ ...prev, q: value || undefined }), replace: true }); };
   const [qc, setQc] = useState("");
   const [rv, setRv] = useState<"all" | "ai" | "reviewed">("all");
   const [drafted, setDrafted] = useState<Set<number>>(new Set());
@@ -116,7 +122,7 @@ function Index() {
             </Button>
             {isOpen && c.name === "History Taking" && <Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link>}
             {isOpen && c.name.startsWith("Adolescent Health") && <Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧑 Adolescent Health and Gender Dysphoria – full guide</Link>}
-            {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <Link to="/guide/$slug" params={{ slug: "genetic-counselling" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧬 Genetics, Genomics &amp; Genetic Counselling chapter (full reading)</Link>}
+            {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <Link to="/guide/$slug" params={{ slug: "genetics-consultations" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧬 Genetics, Genomics &amp; Genetic Counselling chapter (full reading)</Link>}
             {isOpen && nestedGuides.map((g) => g.ref && altOf(g.ref.slug) ? <Link key={g.name} to={altOf(g.ref.slug)!} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 {g.name} · S{g.topics[0]?.seq}</Link> : g.ref ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{g.name} · S{g.topics[0]?.seq}</Link> : null)}
             {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t} <TypeBadge n={p.n} /></Link> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
             {isOpen && c.name === "Choosing & Interpreting Pathology" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Pathology test selection &amp; interpretation guide</Link>}
@@ -134,7 +140,7 @@ function Index() {
             )}
             {isOpen && c.name.startsWith("GP Aids") && <Link to="/gp-aids" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 Open all GP Aids calculators and scores</Link>}
             {isOpen && c.name === CARE && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Open all care plan and health assessment sheets</Link>}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{(c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name === ECG_CHAPTER && ecgTopics.some((e) => e.t === t.t)) ? <Link to="/ecg/$slug" params={{ slug: ecgSlug(t.t) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name.startsWith("Adolescent Health") ? <Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : altOf(c.ref?.slug) ? <Link to={altOf(c.ref?.slug)!} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}{c.topics.length === 1 ? " – full guide" : ""}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{c.name === "Genes, Chromosomes & Patterns of Inheritance" ? <Link to="/guide/$slug" params={{ slug: `genetics-core-${String(items.indexOf(t) + 1).padStart(2, "0")}` }} className="flex gap-3 rounded-md border bg-card p-3 hover:bg-secondary"><span className="letter">S{t.seq}</span><span>{t.t}</span></Link> : (c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name === ECG_CHAPTER && ecgTopics.some((e) => e.t === t.t)) ? <Link to="/ecg/$slug" params={{ slug: ecgSlug(t.t) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name.startsWith("Adolescent Health") ? <Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : altOf(c.ref?.slug) ? <Link to={altOf(c.ref?.slug)!} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}{c.topics.length === 1 ? " – full guide" : ""}</span></Link> : c.ref ? <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
           </section>
         );
   };
@@ -165,6 +171,7 @@ function Index() {
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />}
       </div>
 
+      <SearchSuggestions onChoose={setQp} />
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
       <section id="presentations" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
         <h2 className="font-display text-3xl font-bold">Part 1 – Patient Presentations &amp; Clinical Aids</h2>
@@ -176,7 +183,7 @@ function Index() {
       {LEAD.map((c) => renderSkill(c, ++no))}
       {presentationChapters.map((c) => {
         if (skills.some((s) => s.name === c.name && !GUIDE_HOME[s.name])) return null;
-        const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));
+        const items = c.items.filter((p) => matchesSearch(`${p.t} P${p.seq} ${c.name}`, qp) && reviewOk(p.n));
         const guides = guidesByChapter(c.name);
         if ((qp || rv !== "all") && !items.length) return null;
         if (!c.items.length && !guides.length) return null;

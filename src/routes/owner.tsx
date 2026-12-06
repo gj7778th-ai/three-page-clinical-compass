@@ -47,6 +47,7 @@ function OwnerPage() {
             ))}
           </div>
           <div className="mt-6"><ReviewStatus /></div>
+          <Link to="/picture-library" className="mt-4 block rounded border bg-card p-3 font-bold text-primary">🖼 Add pictures to chapter slots</Link>
           <PictureRequestsList />
           {role === "owner" && <EditorsPanel />}
         </section>

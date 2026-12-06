@@ -259,7 +259,9 @@
 .chat-guide figcaption { position: static; margin-top: 0.5rem; color: var(--muted-foreground); }
 .chat-guide .guide-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
 .chat-guide .guide-image-grid figure { margin: 0; }
-.chat-guide .guide-image-grid img { width: 100%; max-height: 340px; object-fit: contain; }
+.chat-guide .guide-image-grid img { width: auto; max-width: 100%; max-height: none; object-fit: contain; }
+.chat-guide .guide-image-grid { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.chat-guide figure:not(.eating-plate) { position: relative; float: none; clear: both; overflow: hidden; padding: 0.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); }
 .chat-guide table { display: block; max-width: 100%; overflow-x: auto; }
 .chat-guide .ms-fig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chat-guide .ms-cards { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
@@ -270,6 +272,8 @@
 }
 
 /* Printing, selecting and saving sheet content is disabled (content protection). */
+body { user-select: none; }
+input, textarea, [contenteditable="true"] { user-select: text; }
 .sheet, .exam-module, .chat-guide { user-select: none; -webkit-touch-callout: none; }
 @media print {
   body { display: none !important; }

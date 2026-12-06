@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { blockReadingShortcut, isEditingTarget } from "@/lib/readingProtection";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -116,7 +118,7 @@ function RootComponent() {
     const noMenu = (e: MouseEvent) => e.preventDefault();
     const noKeys = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) e.preventDefault();
+      if (blockReadingShortcut(k, e.ctrlKey || e.metaKey, isEditingTarget(e.target))) e.preventDefault();
     };
     const noCopy = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.("input,textarea,[contenteditable]")) e.preventDefault(); };
     document.addEventListener("contextmenu", noMenu);
