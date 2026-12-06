@@ -5,24 +5,43 @@ export const topicOf = (it: Item) => text(it["topic"] ?? it["domain"] ?? it["the
 export const domainOf = (it: Item) => text(it["domain"] ?? it["examiner_domains"] ?? "").split(/[;,]/)[0]?.trim().slice(0, 60) || "Not tagged";
 
 export type Paper = { id: string; label: string; format: Format; count: number; minutes: number; note: string; area?: string | undefined };
-export const PAPERS: Paper[] = [
-  { id: "akt", label: "AKT – full paper", format: "mcq", count: 150, minutes: 210, note: "150 MCQs, 3.5 hours" },
-  { id: "akt-short", label: "AKT – practice", format: "mcq", count: 30, minutes: 42, note: "30 MCQs, 42 minutes" },
-  { id: "emq", label: "EMQ – paper", format: "emq", count: 10, minutes: 90, note: "10 sets of 8–10 cases" },
-  { id: "emq-short", label: "EMQ – practice", format: "emq", count: 3, minutes: 27, note: "3 sets" },
-  { id: "kfp", label: "KFP – full paper", format: "kfp", count: 26, minutes: 180, note: "26 cases, 3 hours" },
-  { id: "kfp-short", label: "KFP – practice", format: "kfp", count: 6, minutes: 42, note: "6 cases" },
-  { id: "cce", label: "CCE – station run", format: "cce", count: 9, minutes: 135, note: "9 stations, 15 minutes each with reading time" },
-  { id: "cce-short", label: "CCE – practice", format: "cce", count: 3, minutes: 45, note: "3 stations" },
-  { id: "stamps", label: "StAMPS – scenario set", format: "stamps", count: 8, minutes: 96, note: "8 rural scenarios, 12 minutes each" },
-  { id: "osce", label: "OSCE – circuit", format: "osce", count: 10, minutes: 100, note: "10 stations, 10 minutes each" },
-];
+/** The only mock exam (owner 6 Dec 2026): one short mixed paper. */
+export const MIXED = { mcq: 10, kfp: 5, emqCases: 7, clinical: 2 } as const;
+export const MIXED_PAPER: Paper = { id: "mixed", label: "Mock exam – short mixed paper", format: "mcq", count: 24, minutes: 60, note: "10 MCQs, 5 KFP cases, 7 EMQ cases and 2 clinical cases · 60 minutes" };
+export const MIXED_SECTIONS = [
+  { fmt: "mcq", label: "MCQs", minutes: 14 }, { fmt: "kfp", label: "KFP cases", minutes: 20 },
+  { fmt: "emq", label: "EMQ cases", minutes: 10 }, { fmt: "clinical", label: "Clinical cases", minutes: 16 },
+] as const;
+export type MixedItem = Item & { _fmt: Format };
+export const CLINICAL: Format[] = ["cce", "osce", "stamps"] as Format[];
 
-export const CUSTOM_COUNTS = [10, 20, 30, 50, 75, 100, 150];
-/** Custom MCQ paper: 1.4 minutes per question, as in the real AKT. */
-export function customPaper(count: number, area?: string): Paper {
-  const minutes = Math.round(count * 1.4);
-  return { id: `custom-${count}-${area ?? "all"}`, label: `Custom MCQ paper${area ? ` – ${area}` : ""}`, format: "mcq", count, minutes, note: `${count} MCQs, ${minutes} minutes`, area };
+/** Build the mixed paper: MCQ, KFP, 7 single EMQ cases from at most 2 sets, 2 clinical cases of different formats and topics. */
+export function drawMixedPaper(banks: Partial<Record<Format, Item[]>>, seed: number): MixedItem[] {
+  const r = rng(seed);
+  const tag = (f: Format) => (it: Item): MixedItem => ({ ...it, _fmt: f });
+  const out: MixedItem[] = [
+    ...drawPaper(banks["mcq" as Format] ?? [], MIXED.mcq, seed).map(tag("mcq" as Format)),
+    ...drawPaper(banks["kfp" as Format] ?? [], MIXED.kfp, seed + 1).map(tag("kfp" as Format)),
+  ];
+  // EMQ: whole sets drawn, then split so each case is its own one-mark item sharing the set's options.
+  const sets = drawPaper((banks["emq" as Format] ?? []).filter((s) => Array.isArray(s["vignettes"]) && (s["vignettes"] as unknown[]).length), 20, seed + 2);
+  const cases: MixedItem[] = [];
+  for (const set of sets.slice(0, 2)) {
+    const vs = set["vignettes"] as unknown[];
+    const room = MIXED.emqCases - cases.length; if (room <= 0) break;
+    const take = Math.min(room, vs.length);
+    vs.slice(0, take).forEach((v, i) => cases.push({ ...set, sid: `${set.sid}#${i}`, vignettes: [v], _fmt: "emq" as Format }));
+  }
+  out.push(...cases.slice(0, MIXED.emqCases));
+  // Clinical: different formats, different topics.
+  const fmts = [...CLINICAL].sort(() => r() - 0.5);
+  const seen = new Set<string>();
+  for (const f of fmts) {
+    if (out.filter((x) => CLINICAL.includes(x._fmt)).length >= MIXED.clinical) break;
+    const pick = drawPaper(banks[f] ?? [], 10, seed + 3).find((it) => !seen.has(topicOf(it).toLowerCase()));
+    if (pick) { seen.add(topicOf(pick).toLowerCase()); out.push(tag(f)(pick)); }
+  }
+  return out;
 }
 /** Items in one subject area (all items when no area). */
 export const inArea = (items: Item[], area?: string) => (area ? items.filter((i) => topicOf(i) === area) : items);
@@ -79,7 +98,9 @@ export function recordAttempt(it: Item, format: Format, score: number) {
   write(p);
 }
 export function toggleBookmark(sid: string) { const p = readProgress(); p.bookmarks = p.bookmarks.includes(sid) ? p.bookmarks.filter((s) => s !== sid) : [...p.bookmarks, sid]; write(p); return p.bookmarks.includes(sid); }
-export function recordMock(m: MockResult) { const p = readProgress(); p.mocks = [m, ...p.mocks].slice(0, 100); write(p); }
+export function recordMock(m: MockResult) { const p = readProgress(); p.mocks = [m, ...p.mocks.filter((x) => x.at !== m.at)].slice(0, 100); write(p); }
+/** Update a saved mock's score in place (after self-rating clinical cases). */
+export function updateMock(at: number, score: number) { const p = readProgress(); const m = p.mocks.find((x) => x.at === at); if (m) { m.score = score; write(p); } }
 export function resetProgress() { write(empty()); }
 
 /** Topic summary, weakest first (topics with at least one attempt). */
