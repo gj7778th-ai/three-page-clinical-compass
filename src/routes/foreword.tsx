@@ -59,6 +59,7 @@ function Foreword() {
         <a href="#about-gp-atlas" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">About GP Atlas</a>
         <a href="#foreword" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Foreword</a>
         <a href="#how-to-use" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">How to use</a>
+        <a href="#why-book" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Why this style</a>
         <a href="#notices" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Notices</a>
       </nav>
       <section id="how-to-use" className="mb-6 scroll-mt-4 rounded-xl border-l-4 border-sec-teal bg-card p-5 shadow-sm">
@@ -71,6 +72,18 @@ function Foreword() {
           <li><b className="text-primary">Practise for exams.</b> Exam Studio has MCQs, EMQs, KFPs, CCE, OSCE and StAMPS stations, plus a short timed mock exam.</li>
           <li><b className="text-primary">Move around easily.</b> Every sheet has Back to chapter, Book and Previous/Next buttons at the top and bottom.</li>
         </ol>
+      </section>
+      <section id="why-book" className="mb-6 scroll-mt-4 rounded-xl border-l-4 border-sec-purple bg-card p-5 shadow-sm">
+        <h2 className="text-2xl font-bold text-sec-purple">How and why this book style helps you learn</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-6">
+          <li><b className="text-primary">It follows the consultation.</b> Every sheet runs in the order you see a patient: is the patient unwell, history, examination, differentials, tests, management and safety-netting. Studying in this order trains the steps you use at work.</li>
+          <li><b className="text-primary">Same layout, every page.</b> Because each sheet looks alike, you always know where to look, so your effort goes into the medicine.</li>
+          <li><b className="text-primary">Starts from the patient's words.</b> Titles such as "I have a cough" teach you to reason from symptoms to causes, as real patients present.</li>
+          <li><b className="text-primary">Coloured key words.</b> Bold colours mark symptoms, tests, medicines and warnings so you can scan fast and remember the key points.</li>
+          <li><b className="text-primary">Short dot points and tables.</b> Small chunks are easier to read, revise and recall than long paragraphs.</li>
+          <li><b className="text-primary">Learn, then test yourself.</b> Read a chapter, then practise in Exam Studio. Recalling answers fixes knowledge far better than re-reading.</li>
+          <li><b className="text-primary">Linked like a real book.</b> Chapters with Back, Previous and Next buttons let you read straight through or jump between related topics.</li>
+        </ul>
       </section>
       <Blurb />
       <div className="my-12 flex items-center gap-4 text-primary/50" aria-hidden="true"><span className="h-px flex-1 bg-current" />✦<span className="h-px flex-1 bg-current" /></div>

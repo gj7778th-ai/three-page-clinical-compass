@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 import { presentationChapters } from "@/lib/chapters";
 import { NavPageBar } from "@/components/NavPageBar";
+import { titleKeyword } from "@/lib/highlight";
+
+function KW({ t }: { t: string }) { const [a, k, b] = titleKeyword(t); return k ? <>{a}<strong className="font-bold text-sec-teal">{k}</strong>{b}</> : <>{t}</>; }
 
 type Group = { sys: string; items: { t: string; p: [number, string][] }[] };
 const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { ch: c.name, seq: i.seq }] as const)));
@@ -59,7 +62,7 @@ function Symptoms() {
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
         {hits.map((x) => (
           <li key={x.sys + x.t} className="rounded-md border bg-card p-3">
-            <span className="mr-2 font-bold text-navy">P{x.seq}</span>{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary">{x.t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
+            <span className="mr-2 font-bold text-navy">P{x.seq}</span>{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary"><KW t={x.t} /></Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
                 {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => builtNumbers.has(Number(n)) ? <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline">{t}</Link> : <span key={n} className="mr-2 text-muted-foreground opacity-60">{t}</span>)}</span> : null}
             <span className="block text-xs text-muted-foreground">{x.ch}</span>
           </li>
