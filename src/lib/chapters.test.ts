@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueItems, chapterFor, guideFor, presentationChapters } from "./chapters";
+import { MERGED_INTO, catalogueItems, chapterFor, guideFor, presentationChapters } from "./chapters";
 
 describe("presentation placement regressions", () => {
   const placements: [number, string][] = [
@@ -16,7 +16,7 @@ describe("presentation placement regressions", () => {
     [644, "Aviation Medicine"], [661, "Aviation Medicine"], [683, "Diving Medicine"],
     [1122, "Oncology & Palliative Care"], [1238, "Older Persons & Disability"],
     [773, "Bites & Stings"], [677, "Diving Medicine"], [963, "STIs & Sexual Health"],
-    [968, "STIs & Sexual Health"], [1263, "Gynaecology & Obstetrics"],
+    [968, "STIs & Sexual Health"], [1263, "Men's Health"], [11, "Cardiovascular System"], [12, "Cardiovascular System"], [13, "Cardiovascular System"], [1867, "Trauma & Initial Management"], [2007, "Oncology & Palliative Care"], [2776, "Paediatrics & Adolescents"], [2824, "Sleep Medicine"], [2827, "Sleep Medicine"],
     [2828, "Digestive System"], [2864, "Digestive System"],
     [2014, "Physical Examination"], [2126, "Physical Examination"],
     [1957, "History Taking"], [1980, "Choosing & Interpreting Pathology"],
@@ -40,7 +40,7 @@ describe("presentation placement regressions", () => {
     const items = presentationChapters.flatMap((c) => c.items);
     expect(items.find((i) => i.n === 2828)?.seq).toBe(132);
     expect(items.find((i) => i.n === 2864)?.seq).toBe(135);
-    expect(items).toHaveLength(catalogueItems.length);
+    expect(items).toHaveLength(catalogueItems.filter((i) => !MERGED_INTO[i.n]).length);
     expect(new Set(items.map((i) => i.n)).size).toBe(items.length);
     expect(new Set(items.map((i) => i.seq)).size).toBe(items.length);
   });

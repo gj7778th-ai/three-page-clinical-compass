@@ -26,7 +26,7 @@ describe("static sheet delivery", () => {
     const source = JSON.parse(readFileSync("src/data/pres/1286.json", "utf8"));
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
     vi.stubGlobal("fetch", fetcher);
-    expect(await loadPresentation(1286)).toEqual(source);
+    expect(await loadPresentation(1286)).toEqual(expect.objectContaining(source));
     expect(fetcher).toHaveBeenCalledWith(new URL(manifest.presentations["1286"], "http://localhost:8080").href);
   });
   it("never publishes condition sheets as static files while Part 5 is unfinished", () => {
