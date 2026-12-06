@@ -13,3 +13,9 @@ describe('owner requested content rules',()=>{
  it('blocks Select All on reading pages',()=>expect(blockReadingShortcut('a',true,false)).toBe(true));
  it('allows Select All inside editing fields',()=>expect(blockReadingShortcut('a',true,true)).toBe(false));
 });
+
+import { titleKeyword } from "@/lib/highlight";
+describe("index key words", () => {
+  it("colours the symptom and body part", () => { expect(titleKeyword("Painful tongue")[1]).toBe("Painful tongue"); });
+  it("gives every topic a coloured word", () => { expect(titleKeyword("Request for a medical certificate")[1]).not.toBe(""); });
+});

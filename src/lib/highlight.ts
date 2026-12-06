@@ -35,9 +35,26 @@ export function highlight(root: HTMLElement) {
 }
 
 /** Symptom or sign keyword in a presentation title, for bold colour in chapter indexes. Returns [before, keyword, after]; keyword "" when none. */
-const SYMPTOM = /\b(?:chest pain|pain|ache|aches|aching|headaches?|migraine|cough(?:ing)?|short of breath|breathless(?:ness)?|wheez\w*|noisy breathing|breathing very fast|vomit\w*|nausea|diarrhoea|constipat\w*|bloat\w*|dizz\w*|vertigo|faint\w*|blackouts?|collapse\w*|bleed\w*|blood in \w+|discharge|swollen|swelling|lumps?|rash\w*|itch\w*|fevers?|temperature|tired\w*|fatigue|exhaust\w*|night sweats|sweat\w*|appetite|weight loss|losing weight|weight gain|hearing|deaf\w*|tinnitus|memory loss|confusion|confused|forgetful\w*|flashes of light|floaters|blurred vision|vision|red eyes?|palpitations|heart racing|numb\w*|tingl\w*|pins and needles|weak\w*|tremor|shak\w*|seizures?|fits?|cramps?|stiff\w*|limp\w*|bruis\w*|jaundice|yellow skin|hoarse\w*|sore throat|ulcers?|sores?|hair loss|insomnia|can't sleep|snor\w*|anxious|anxiety|low mood|depress\w*|panic|hallucinat\w*|incontinen\w*|urinat\w*|wee\w*|burning|period\w*|lump|nosebleeds?|blocked nose|earache|stroke|TIA|wounds?|burns?|bites?|stings?|high blood pressure|blood pressure|blood sugar|cholesterol|withdrawal symptoms|psychological distress|autism|dependence)\b/i;
+const SYMPTOM = /\b(?:chest pain|painful|pain|ache|aches|aching|headaches?|migraine|cough(?:ing)?|short of breath|breathless(?:ness)?|wheez\w*|noisy breathing|breathing very fast|vomit\w*|nausea|diarrhoea|constipat\w*|bloat\w*|dizz\w*|vertigo|faint\w*|blackouts?|collapse\w*|bleed\w*|blood in \w+|discharge|swollen|swelling|lumps?|rash\w*|itch\w*|fevers?|temperature|tired\w*|fatigue|exhaust\w*|night sweats|sweat\w*|appetite|weight loss|losing weight|weight gain|hearing|deaf\w*|tinnitus|memory loss|confusion|confused|forgetful\w*|flashes of light|floaters|blurred vision|vision|red eyes?|palpitations|heart racing|numb\w*|tingl\w*|pins and needles|weak\w*|tremor|shak\w*|seizures?|fits?|cramps?|stiff\w*|limp\w*|bruis\w*|jaundice|yellow skin|hoarse\w*|sore throat|ulcers?|sores?|hair loss|insomnia|can't sleep|snor\w*|anxious|anxiety|low mood|depress\w*|panic|hallucinat\w*|incontinen\w*|urinat\w*|wee\w*|burning|period\w*|lump|nosebleeds?|blocked nose|earache|stroke|TIA|wounds?|burns?|bites?|stings?|high blood pressure|blood pressure|blood sugar|cholesterol|withdrawal symptoms|psychological distress|autism|dependence)\b/i;
 export function titleKeyword(title: string): [string, string, string] {
   const m = SYMPTOM.exec(title);
-  if (m) return [title.slice(0, m.index), m[0], title.slice(m.index + m[0].length)];
-  return [title, "", ""];
+  if (m) {
+    let end = m.index + m[0].length;
+    // An adjective keyword ("painful", "swollen") takes the body part after it: "painful tongue".
+    const next = /^(?:painful|swollen|sore|itch\w*|numb|weak|stiff\w*|red|burning|bleeding|blocked)$/i.test(m[0]) ? /^\s+(?:my |the |a |an )?([A-Za-z][A-Za-z'’-]+)/.exec(title.slice(end)) : null;
+    if (next && !STOP.has(next[1]!.toLowerCase())) end += next[0].length;
+    return [title.slice(0, m.index), title.slice(m.index, end), title.slice(end)];
+  }
+  // Fallback: the first run of up to three meaningful words, so every topic shows a coloured key word.
+  const re = /[A-Za-z][A-Za-z'’-]*/g; let r: RegExpExecArray | null; let start = -1; let end = -1; let n = 0;
+  while ((r = re.exec(title))) {
+    if (STOP.has(r[0].toLowerCase())) { if (start >= 0) break; continue; }
+    if (start < 0) start = r.index;
+    end = r.index + r[0].length;
+    if (++n === 3) break;
+  }
+  if (start < 0) return [title, "", ""];
+  return [title.slice(0, start), title.slice(start, end), title.slice(end)];
 }
+
+const STOP = new Set("doctor dr i i'm im i’m my me mine we our us he she his her him they their them it its it's this that these those a an the and or of in on at to for with without from about after before by is am are was were be been being have has had having do does did can can't cannot could will would should may might must not no so very really just keep keeps kept getting get gets got feel feels feeling felt think thinks worried worry concerned need needs want wants like some something any all much many more since when what why how who which there here baby child son daughter mum mother dad father husband wife partner patient person man woman boy girl year years old new again still too also".split(" "));

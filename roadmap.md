@@ -28,3 +28,4 @@ Current request (6 Dec): complete Chapter 66, search suggestions, existing pictu
 New request: editor picture upload with automatic chapter/slot matching and a reviewable match before attachment.
 
 New request: disable Select All and right-click on reading content while keeping editing fields usable.
+- [done] Every index topic shows coloured key words (owner 6 Dec)
