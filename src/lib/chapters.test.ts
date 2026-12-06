@@ -18,7 +18,7 @@ describe("presentation placement regressions", () => {
     [773, "Bites & Stings"], [677, "Diving Medicine"], [963, "STIs & Sexual Health"],
     [968, "STIs & Sexual Health"], [1263, "Men's Health"], [11, "Cardiovascular System"], [12, "Cardiovascular System"], [13, "Cardiovascular System"], [1867, "Trauma & Initial Management"], [2007, "Oncology & Palliative Care"], [2776, "Paediatrics & Adolescents"], [2824, "Sleep Medicine"], [2827, "Sleep Medicine"],
     [2828, "Digestive System"], [2864, "Digestive System"],
-    [2014, "Physical Examination"], [2126, "Physical Examination"],
+    [2014, "Physical Examination"], [2126, "Musculoskeletal System & Spine"],
     [1957, "History Taking"], [1980, "Choosing & Interpreting Pathology"],
     [2053, "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)"],
   ];
