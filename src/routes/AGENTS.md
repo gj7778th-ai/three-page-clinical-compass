@@ -1,1 +1,2 @@
 - Owner tools bar sits at the bottom of presentation sheets (owner only) — why: owner request.
+- Old chapters 61/62 (symptom-navigation, presentation-index): Book renders P cards from contents.json via NavChapter; /symptoms and /contents use NavPageBar — why: presentation-chapter look, S numbers unchanged.

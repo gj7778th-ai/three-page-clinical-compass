@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
+import { NavPageBar } from "@/components/NavPageBar";
 
 type Group = { sys: string; items: { t: string; p: [number, string][]; x?: [string, string, string][] }[] };
 const all = data as unknown as Group[];
@@ -31,8 +32,8 @@ function Contents() {
   }, [q]);
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
-      <h1 className="mt-2 font-display text-3xl font-bold text-primary">Presentations Index by Body System</h1>
+      <NavPageBar at={1} />
+      <h1 className="mt-2 font-display text-3xl font-bold text-navy">Presentations Index by Body System</h1>
       <p className="mb-2 text-muted-foreground">300 core presentations in 30 groups. Open a symptom to jump to its sheets.</p>
       <p className="mb-4 rounded-md border p-2 text-sm">For each symptom, think through these angles: {VARIANTS.join(" · ")}.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 Search a symptom…" className="mb-4 w-full rounded-md border bg-card p-2" />
@@ -47,9 +48,9 @@ function Contents() {
               <details key={i.t} className="rounded-md border bg-card p-3" open={!!q}>
                 <summary className="cursor-pointer font-medium">{i.t} <span className="text-xs text-muted-foreground">({i.p.length} sheets)</span></summary>
                 {i.x?.length ? (
-                  <table className="mt-2 w-full text-sm"><thead><tr className="text-left"><th className="pr-2">Positive exam finding</th><th className="pr-2">What it means</th><th>Sn/Sp/LR</th></tr></thead><tbody>
+                  <div className="overflow-x-auto"><table className="mt-2 w-full min-w-[28rem] text-sm"><thead><tr className="text-left"><th className="pr-2">Positive exam finding</th><th className="pr-2">What it means</th><th>Sn/Sp/LR</th></tr></thead><tbody>
                     {i.x.map(([s, m, d]) => <tr key={s} className="border-t align-top"><td className="py-1 pr-2 font-medium">{s}</td><td className="py-1 pr-2">{m}</td><td className="py-1 text-xs text-muted-foreground">{d}</td></tr>)}
-                  </tbody></table>
+                  </tbody></table></div>
                 ) : null}
                 {i.p.length ? (
                   <ul className="mt-2 list-disc pl-5 text-sm">
@@ -61,6 +62,7 @@ function Contents() {
           </div>
         </section>
       ))}
+      <NavPageBar at={1} />
     </main>
   );
 }

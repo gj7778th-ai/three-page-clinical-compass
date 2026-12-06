@@ -1,3 +1,4 @@
+import NAV_DATA from "@/data/refs/contents.json";
 import TYPES from "@/data/refs/presentation-types.json";
 import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
@@ -108,7 +109,7 @@ function Index() {
         const nestedGuides = guidesByChapter(c.name);
         const k = "s:" + c.name, isOpen = open === k;
         return (
-          <section key={k} className={`sec ${COLORS[num % 6]} ${sub ? "mx-3 mb-3" : "mb-3"}`}>
+          <section key={k} id={sub ? undefined : `chapter-${chapterSlug(c.name)}`} className={`scroll-mt-4 sec ${COLORS[num % 6]} ${sub ? "mx-3 mb-3" : "mb-3"}`}>
             <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
               <span className="flex-1">{sub ? "" : `${num}. `}{sub ? (c.name === PATHOLOGY ? "A. Pathology" : "B. Radiology & Imaging") : chapterLabel(c.name)}</span>
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
@@ -126,6 +127,7 @@ function Index() {
             {isOpen && c.ref?.slug === "physical-signs" && <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Grand Illustrated Atlas – clinical signs, symptoms and pathology</Link>}
             {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "imaging-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩻 Imaging Test Selection &amp; Interpretation Guide</Link>}
+            {isOpen && (c.ref?.slug === "symptom-navigation" || c.ref?.slug === "presentation-index") && <NavChapter mode={c.ref.slug === "symptom-navigation" ? "az" : "sys"} />}
             {isOpen && altOf(c.ref?.slug) && c.topics.length > 1 && <Link to={altOf(c.ref?.slug)!} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Open {c.name}</Link>}
             {isOpen && c.ref && !altOf(c.ref.slug) && (
               <Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 {c.ref.label}</Link>
@@ -316,6 +318,22 @@ function SoonPart({ id, title }: { id: string; title: string }) {
 }
 
 const TYPE_STYLE: Record<string, string> = { A: "bg-emerald-700", B: "bg-sky-700", C: "bg-purple-700" };
+type NavGroup = { sys: string; items: { t: string; p: [number, string][] }[] };
+const SEQ = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
+/** Old chapters 61/62 shown as presentation-chapter cards from contents.json (no new text, S/P numbers unchanged). */
+function NavChapter({ mode }: { mode: "az" | "sys" }) {
+  const groups = NAV_DATA as unknown as NavGroup[];
+  const card = (n: number, t: string, sub?: string) => built.has(n)
+    ? <Link to="/p/$num" params={{ num: String(n) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">P{SEQ.get(n) ?? n}</span><span className="min-w-0 break-words font-medium"><KeywordTitle t={t} />{sub ? <span className="block text-xs font-normal text-muted-foreground">{sub}</span> : null}</span><span className="ml-auto shrink-0 self-start"><TypeBadge n={n} /></span></Link>
+    : <span className="flex gap-3 rounded-md border bg-card p-3 opacity-60" title="Coming soon"><span className="letter">P{SEQ.get(n) ?? n}</span><span className="min-w-0 break-words">{t}<span className="block text-xs">Coming soon</span></span></span>;
+  if (mode === "az") {
+    const rows = groups.flatMap((g) => g.items.filter((i) => i.p[0]).map((i) => ({ t: i.t, n: i.p[0]![0], sys: g.sys }))).sort((a, b) => a.t.localeCompare(b.t));
+    const letters = [...new Set(rows.map((r) => r.t[0]!.toUpperCase()))];
+    return <div className="p-3">{letters.map((L) => <div key={L} className="mb-3"><h3 className="mb-2 font-display text-lg font-bold text-primary">{L}</h3><ul className="grid gap-2 sm:grid-cols-2">{rows.filter((r) => r.t[0]!.toUpperCase() === L).map((r) => <li key={r.sys + r.t}>{card(r.n, r.t, r.sys)}</li>)}</ul></div>)}</div>;
+  }
+  return <div className="p-3">{groups.map((g) => <div key={g.sys} className="mb-3"><h3 className="mb-2 font-display text-lg font-bold text-primary">{g.sys}</h3><ul className="grid gap-2 sm:grid-cols-2">{g.items.flatMap((i) => i.p.map(([n, t]) => <li key={g.sys + i.t + n}>{card(n, t, i.t)}</li>))}</ul></div>)}</div>;
+}
+
 function KeywordTitle({ t }: { t: string }) {
   const [a, k, b] = titleKeyword(t);
   return k ? <>{a}<strong className="font-bold text-(--c)">{k}</strong>{b}</> : <>{t}</>;

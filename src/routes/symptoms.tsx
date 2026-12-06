@@ -3,6 +3,7 @@ import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
 import data from "@/data/refs/contents.json";
 import { presentationChapters } from "@/lib/chapters";
+import { NavPageBar } from "@/components/NavPageBar";
 
 type Group = { sys: string; items: { t: string; p: [number, string][] }[] };
 const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { ch: c.name, seq: i.seq }] as const)));
@@ -43,8 +44,8 @@ function Symptoms() {
   const open = (n: number) => nav({ to: "/p/$num", params: { num: String(n) } });
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
-      <h1 className="mt-2 font-display text-3xl font-bold text-primary">Symptoms Panel</h1>
+      <NavPageBar at={0} />
+      <h1 className="mt-2 font-display text-3xl font-bold text-navy">Symptoms Panel</h1>
       <p className="mb-4 text-muted-foreground">{SYMPTOMS.length} symptoms. Type and press Enter to open the best-matching presentation.</p>
       <form onSubmit={(e) => { e.preventDefault(); const n = hits[0]?.n; if (n != null) open(n); }}>
         <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 e.g. chest pain, cough, rash…" aria-label="Search symptoms"
@@ -55,20 +56,16 @@ function Symptoms() {
           Open: <b>{hits[0].t}</b> → P{hits[0].seq} · {hits[0].ch}
         </button>
       )}
-      <table className="mt-6 w-full text-sm">
-        <thead><tr className="border-b text-left"><th className="py-1">Symptom</th><th>Chapter</th><th>Sheet</th></tr></thead>
-        <tbody>
-          {hits.map((x) => (
-            <tr key={x.sys + x.t} className="border-b align-top">
-              <td className="py-1 pr-2">{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary">{x.t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
+      <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+        {hits.map((x) => (
+          <li key={x.sys + x.t} className="rounded-md border bg-card p-3">
+            <span className="mr-2 font-bold text-navy">P{x.seq}</span>{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary">{x.t}</Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
                 {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => builtNumbers.has(Number(n)) ? <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline">{t}</Link> : <span key={n} className="mr-2 text-muted-foreground opacity-60">{t}</span>)}</span> : null}
-              </td>
-              <td className="pr-2 text-muted-foreground">{x.ch}</td>
-              <td className="whitespace-nowrap">P{x.seq}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            <span className="block text-xs text-muted-foreground">{x.ch}</span>
+          </li>
+        ))}
+      </ul>
+      <NavPageBar at={0} />
     </main>
   );
 }
