@@ -1,3 +1,5 @@
+import { chapterContext } from "@/lib/chapterNav";
+import { ChapterNav } from "@/components/ChapterNav";
 import { ReviewLog } from "@/components/ReviewLog";
 import { useEffect } from "react";
 import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
@@ -5,7 +7,6 @@ import { SheetLoadError } from "@/components/SheetLoadError";
 import { loadPresentation, builtNumbers } from "@/lib/presentations";
 import { presentationChapters, MERGED_INTO } from "@/lib/chapters";
 
-const order = presentationChapters.flatMap((c) => c.items).filter((i) => builtNumbers.has(i.n));
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
@@ -53,17 +54,19 @@ function Page() {
     window.__lovableEvents?.track?.("project.presentation_opened", { number: base.number, review: drafted ? "ai-drafted" : "reviewed" });
   }, [base.number, withdrawn]); // eslint-disable-line react-hooks/exhaustive-deps
   if (ov?.deleted && !owner) return <Withdrawn />;
-  const idx = order.findIndex((i) => i.n === p.number);
-  const prev = order[idx - 1], next = order[idx + 1];
+  const ctx = chapterContext(p.number, (n) => builtNumbers.has(n));
+  const prev = ctx?.prev, next = ctx?.next;
+  const cnav = ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} />;
   return (
     <div>
       <nav className="no-print sticky top-0 z-10 flex items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
-        <Link to="/book" className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">All presentations</span><span className="sm:hidden">Book</span></Link>
+        <Link to="/book" hash={ctx ? `chapter-${ctx.slug}` : ""} className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">Back to chapter</span><span className="sm:hidden">Chapter</span></Link>
         <span className="min-w-0 flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
         <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} num={p.number} />
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="shrink-0 px-1 sm:px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-sec-red px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
       </nav>
+      {ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
@@ -75,6 +78,7 @@ function Page() {
           return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && <SheetThree p={p} />}<SheetFour p={p} /></>;
         })()}
       </div>
+      {cnav}
       <CitationList refs={p.references} />
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
       <ReviewBox num={base.number} />

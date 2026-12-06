@@ -5,6 +5,7 @@ import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { chapterSlug } from "@/lib/chapterNav";
 import { useAllOverrides } from "@/lib/owner";
 import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
@@ -74,6 +75,14 @@ function Index() {
   // AI-drafted = carries the unreviewed flag and not yet marked reviewed by the owner.
   const reviewOk = (n: number) => rv === "all" || (built.has(n) && (rv === "reviewed" ? reviewedSet.has(n) : drafted.has(n) && !reviewedSet.has(n)));
   const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => {
+    const h = decodeURIComponent(window.location.hash.slice(1));
+    if (!h.startsWith("chapter-")) return;
+    const c = presentationChapters.find((x) => chapterSlug(x.name) === h.slice(8));
+    if (!c) return;
+    setOpen("p:" + c.name);
+    requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
+  }, []);
   const showCond = useShowConditions();
   const showProc = useShowProcedures();
   const conditions = useConditionCatalog(showCond);
@@ -167,7 +176,7 @@ function Index() {
         const k = "p:" + c.name, isOpen = !!qp || rv !== "all" || open === k;
         const done = c.items.filter((p) => built.has(p.n)).length;
         return (
-          <section key={k} className={`sec ${COLORS[ci % 6]} mb-3 ${done === 0 && !guides.length ? "opacity-60 grayscale" : ""}`}>
+          <section key={k} id={`chapter-${chapterSlug(c.name)}`} className={`scroll-mt-4 sec ${COLORS[ci % 6]} mb-3 ${done === 0 && !guides.length ? "opacity-60 grayscale" : ""}`}>
             <button onClick={() => toggle(k)} className="sec-h w-full text-left text-lg">
               <span className="flex-1">{ci + 1}. {chapterLabel(c.name)}</span>
               <span className="text-sm font-normal">{done === 0 && !guides.length ? <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs">Coming soon</span> : null}{done} / {c.items.length} written</span>

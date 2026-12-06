@@ -2,7 +2,7 @@ import { loadOriginalFormat } from './originalStudio';
 // Static Exam Studio data in public/exam-studio (fetched on demand, never bundled).
 export const FORMATS = [
   { id: "mcq", label: "MCQ" }, { id: "emq", label: "EMQ" }, { id: "kfp", label: "KFP" },
-  { id: "stamps", label: "StAMPS" }, { id: "cce", label: "CCE" }, { id: "osce", label: "OSCE" },
+  { id: "cce", label: "CCE" }, { id: "osce", label: "OSCE" }, { id: "stamps", label: "StAMPS" },
 ] as const;
 export type Format = (typeof FORMATS)[number]["id"];
 export const LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;

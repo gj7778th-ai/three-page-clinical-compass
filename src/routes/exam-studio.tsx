@@ -62,7 +62,7 @@ function Studio() {
       <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="mt-2 inline-block font-semibold text-primary underline">Medical Examination Masterclass – how to attempt every exam format →</Link>
       <EducationNotice />
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/kfp" className="rounded-md border px-4 py-2">🔑 KFP practice quiz</Link><Link to="/exam-studio/cbd" className="rounded-md border px-4 py-2">🩺 CBD cases (170)</Link><Link to="/exam-studio/pesci" className="rounded-md border px-4 py-2">🎙 PESCI interviews (100)</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
+      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/cbd" className="rounded-md border px-4 py-2">🩺 CBD cases (170)</Link><Link to="/exam-studio/pesci" className="rounded-md border px-4 py-2">🎙 PESCI interviews (100)</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
       <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="mt-3 inline-block text-sm underline">CBD marking guide – examiner criteria →</Link>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
@@ -73,6 +73,7 @@ function Studio() {
               <div className="font-display font-bold">{f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
             </button>); })}
         </div>
+        {fmt === "kfp" && <Link to="/exam-studio/kfp" className="mt-3 inline-block rounded-md border border-primary px-4 py-2 font-semibold text-primary">🔑 KFP practice quiz (marked, case by case)</Link>}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
@@ -119,7 +120,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     const multi = fmt === "kfp";
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
-      <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
+      <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line text-[1.08rem] leading-relaxed">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3"><img src={image.src} alt={image.caption} className="w-full h-auto" /><figcaption className="text-sm text-muted-foreground">{image.caption}</figcaption></figure>; })()}
         {(() => {
           const btn = (i: number, letter: string) => <button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{letter}. {opts[i]}</button>;
@@ -136,9 +137,9 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
     return (
       <article className="sec green p-4">{head}
         {typeof it["lead_in"] === "string" && <p className="mt-2 text-sm font-semibold text-primary">{it["lead_in"] as string}</p>}
-        <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
+        <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2 sm:text-base">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Choose the best option for each case. Each option may be used once, more than once or not at all.</p>
-        <ol className="mt-2 list-decimal space-y-3 pl-5 text-sm">{vs.map((v, n) => { const ok = emq[n] === v.answer_index; return (
+        <ol className="mt-2 list-decimal space-y-3 pl-5 text-base leading-relaxed">{caseOrder(String(it.sid), vs.length).map((n) => { const v = vs[n]!; const ok = emq[n] === v.answer_index; return (
           <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} />{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
             <select aria-label={`Answer for case ${n + 1}`} disabled={done} value={emq[n] ?? ""} onChange={(e) => { const next = [...emq]; next[n] = e.target.value === "" ? undefined : Number(e.target.value); setEmq(next); }} className={`mt-1 block w-full max-w-md rounded border bg-card px-2 py-1 ${done ? (ok ? "border-green-600" : "border-destructive") : ""}`}>
               <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
@@ -158,4 +159,12 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
       <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide model answer" : "Show model answer & marking"}</button>
       {done && <div className="mt-3 space-y-2 text-sm">{CASE_ANSWER.filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</div>}
     </article>);
+}
+
+/** Stable shuffled case order per EMQ set, so cases appear in random order without changing answers. */
+function caseOrder(sid: string, n: number): number[] {
+  let h = 0; for (const c of sid) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const o = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j]!, o[i]!]; }
+  return o;
 }
