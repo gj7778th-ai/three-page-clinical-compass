@@ -19,3 +19,6 @@ describe("index key words", () => {
   it("colours the symptom and body part", () => { expect(titleKeyword("Painful tongue")[1]).toBe("Painful tongue"); });
   it("gives every topic a coloured word", () => { expect(titleKeyword("Request for a medical certificate")[1]).not.toBe(""); });
 });
+describe("index key words: terms over filler", () => {
+  it("picks the medical term, not 'Request'", () => { expect(titleKeyword("Request for a medical certificate")[1]).toBe("medical certificate"); });
+});
