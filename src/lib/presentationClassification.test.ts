@@ -2,14 +2,21 @@ import { describe, expect, it } from "vitest";
 import { classifyPresentation, presentationModules, substantive } from "./presentationClassification";
 
 describe("mandatory presentation categories", () => {
+  it("makes clinical guides Type B", () => {
+    expect(classifyPresentation({ number: 0, title: "Clinical guide: approach to dizziness" })).toBe("B");
+  });
+  it("makes complaints and missed diagnosis Type C", () => {
+    expect(classifyPresentation({ number: 0, title: "A patient complains about a delayed diagnosis" })).toBe("C");
+    expect(classifyPresentation({ number: 0, title: "I need a WorkCover certificate" })).toBe("C");
+  });
   it("classifies symptoms requiring diagnosis and treatment as Type A", () => {
     expect(classifyPresentation({ number: 26, presentation: "I have chest pain." })).toBe("A");
   });
   it("classifies preventive health-check blood tests as Type B", () => {
     expect(classifyPresentation({ number: 2029, title: "Doctor, I need a blood test for a health check." })).toBe("B");
   });
-  it("classifies functional certification as Type B", () => {
-    expect(classifyPresentation({ number: 1406, presentation: "I need a fitness-for-work certificate after illness." })).toBe("B");
+  it("classifies certification paperwork as Type C", () => {
+    expect(classifyPresentation({ number: 1406, presentation: "I need a fitness-for-work certificate after illness." })).toBe("C");
   });
   it("classifies confidentiality as Type C", () => {
     expect(classifyPresentation({ number: 1358, presentation: "An employer requests a patient's diagnosis without consent." })).toBe("C");

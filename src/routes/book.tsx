@@ -1,3 +1,4 @@
+import TYPES from "@/data/refs/presentation-types.json";
 import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
@@ -102,7 +103,7 @@ function Index() {
             {isOpen && c.name.startsWith("Adolescent Health") && <Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧑 Adolescent Health and Gender Dysphoria – full guide</Link>}
             {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <Link to="/guide/$slug" params={{ slug: "genetic-counselling" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧬 Genetics, Genomics &amp; Genetic Counselling chapter (full reading)</Link>}
             {isOpen && nestedGuides.map((g) => g.ref && altOf(g.ref.slug) ? <Link key={g.name} to={altOf(g.ref.slug)!} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 {g.name} · S{g.topics[0]?.seq}</Link> : g.ref ? <Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{g.name} · S{g.topics[0]?.seq}</Link> : null)}
-            {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t}</Link> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
+            {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t} <TypeBadge n={p.n} /></Link> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
             {isOpen && c.name === "Choosing & Interpreting Pathology" && <Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Pathology test selection &amp; interpretation guide</Link>}
             {isOpen && /Sports Medicine/.test(c.name) && <Link to="/guide/$slug" params={{ slug: "anti-doping-drug-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🏅 Anti-doping, drug testing &amp; therapeutic use exemptions guide</Link>}
             {isOpen && /Forensic|^Miscellaneous$/.test(c.name) && <Link to="/guide/$slug" params={{ slug: "police-blood-alcohol-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚔 Police and patient-requested blood alcohol testing guide</Link>}
@@ -189,7 +190,7 @@ function Index() {
                   <li key={p.n}>
                     {built.has(p.n) ? (
                       <Link to="/p/$num" params={{ num: String(p.n) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary">
-                        <span className="letter">P{p.seq}</span><span className="font-medium">{p.t}</span>
+                        <span className="letter">P{p.seq}</span><span className="font-medium">{p.t}</span><span className="shrink-0 self-start"><TypeBadge n={p.n} /></span>
                         {drafted.has(p.n) && !reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-orange-100 px-1.5 py-0.5 text-xs text-orange-900">AI-drafted</span>}
                         {reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-900">Reviewed</span>}
                       </Link>
@@ -287,4 +288,10 @@ function SoonPart({ id, title }: { id: string; title: string }) {
       <span className="mt-2 inline-block rounded bg-secondary px-2 py-1 text-xs font-semibold uppercase tracking-widest">Coming soon</span>
     </section>
   );
+}
+
+const TYPE_STYLE: Record<string, string> = { A: "bg-emerald-700", B: "bg-sky-700", C: "bg-purple-700" };
+function TypeBadge({ n }: { n: number }) {
+  const t = (TYPES as Record<string, string>)[String(n)];
+  return t ? <span className={`ml-1 inline-block rounded px-1.5 text-xs font-bold text-white ${TYPE_STYLE[t]}`}>Type {t}</span> : null;
 }

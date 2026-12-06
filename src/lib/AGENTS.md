@@ -7,3 +7,4 @@
 - Merged presentations: MERGED_INTO in chapters.ts hides the old ID; /p/<old> redirects — why: links and numbers keep working.
 - Part 4 groups: PROCEDURE_CATEGORIES + title rules in procedureCategory() (src/lib/procedureAtlas.ts, tested); dedupeAtlas hides same-topic twins from other sources, keeping the written sheet — why: owner sections (5 Dec 2026) without renumbering or deleting files.
 - Presentation classification uses presentationClassification.ts; explicit presentationCategory/activatedModules override provisional title rules, B/C use selected clinical modules only, clinicalEmergency prioritises assessment — why: apply docs/presentation-authoring-rules.md without rewriting or renumbering source sheets.
+- Type A/B/C badges: src/data/refs/presentation-types.json from scripts/audit-presentation-classification.ts; guides B, admin/ethical C — why: owner, stable map.

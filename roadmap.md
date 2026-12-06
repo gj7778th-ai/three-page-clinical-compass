@@ -262,3 +262,4 @@
 - [done] Part 4 regrouped; 95 aesthetic pages added (P142–236). Remaining: owner review of aesthetic pages; pictures for them.
 
 - [x] Part 4: delete button beside each procedure in the list (owner only), so unwanted ones can be removed
+- Fix missing Adolescent Health gender dysphoria guide/presentation (check /guide/adolescent-gender-health)
