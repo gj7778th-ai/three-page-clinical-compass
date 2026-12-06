@@ -24,3 +24,8 @@ Owner can swap any item later.
 - List in a static file `src/lib/freebies.ts` (name, url, category, description, platforms); no database, no AI.
 - New route `src/routes/freebies.tsx` with SheetNav; link added in header nav and `/book`.
 - Record in AGENTS.md: supplementary apps list lives in src/lib/freebies.ts.
+
+# Remove "Teaching draft, unreviewed" from Chapter 58 pages
+- Hide the red review line on the remaining sheet pages that still show it (ECG, emergency, condition and illustrated procedure sheets, and the CBD case header), matching the earlier removal on presentations and guides.
+- Review flags stay in the underlying records so the owner can still track what is reviewed.
+- Check one Chapter 58 page in the browser to confirm the notice is gone.
