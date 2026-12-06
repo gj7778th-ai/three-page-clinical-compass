@@ -1,4 +1,4 @@
-import { isNonClinical, SAFEGUARDING } from "./nonClinical";
+import { isNonClinical, MH_CRISIS, SAFEGUARDING } from "./nonClinical";
 
 export type PresentationCategory = "A" | "B" | "C";
 export const PRESENTATION_MODULES = ["clinical", "triage", "history", "examination", "investigations", "differentials", "medicines", "ethical", "legal", "safeguarding", "functional", "certification", "counselling", "prevention"] as const;
@@ -36,7 +36,7 @@ export function presentationModules(p: ClassificationInput): PresentationModule[
   const category = classifyPresentation(p);
   const title = p.presentation || p.title || "";
   const defaults: PresentationModule[] = category === "A"
-    ? ["clinical", "history", "examination", "investigations", "differentials", "medicines", ...(MENTAL.test(title) ? [] : ["triage" as const])]
+    ? ["clinical", "history", "examination", "investigations", "differentials", "medicines", ...(MENTAL.test(title) && !MH_CRISIS.test(title) ? [] : ["triage" as const])]
     : category === "B" ? ["counselling", "functional", "prevention"] : ["ethical", "legal"];
   if (category === "B" && /certificate|report|clearance|centrelink|insurance|\bndis\b/i.test(title)) defaults.push("certification", "legal");
   if (SAFEGUARDING.test(title)) defaults.push("safeguarding", "legal");

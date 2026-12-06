@@ -19,7 +19,7 @@ export function FitSheet({ children }: { children: ReactNode }) {
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical, needsEcg } from "@/lib/nonClinical";
+import { isNonClinical, isRoutineMentalHealth, needsEcg } from "@/lib/nonClinical";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
@@ -86,7 +86,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
 
 export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
-  const triage = presentationModules(p).includes("triage");
+  const triage = presentationModules(p).includes("triage") && !isRoutineMentalHealth(p.number, p.presentation);
   return (
     <>
     <FitSheet>

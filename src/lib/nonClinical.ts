@@ -53,3 +53,11 @@ export function adminKind(n: number, title: string): AdminKind | null {
   if (!isNonClinical(n, title)) return null;
   return KINDS.find(([, re]) => re.test(title))?.[0] ?? "ethical";
 }
+
+const MH_CHAPTER = /mental health|psychological presentations|bereavement/i;
+export const MH_CRISIS = /suicid|self-?harm|overdos|poison|delirium|confus|catatoni|aggress|agitat|violent|psychosis|psychotic|hallucinat|neuroleptic|serotonin|withdrawal|intoxicat|eating disorder|anorexia/i;
+
+/** Routine mental health presentations open with history and MSE, not ABCDE; crisis topics keep ABCDE. */
+export function isRoutineMentalHealth(n: number, title: string): boolean {
+  return MH_CHAPTER.test(chapterOf.get(n) ?? "") && !MH_CRISIS.test(title);
+}

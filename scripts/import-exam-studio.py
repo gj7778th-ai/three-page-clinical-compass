@@ -76,6 +76,18 @@ def shuffle_opts(it, idx_field, multi=False):
     obo = it.get("option_by_option_v4")
     if isinstance(obo, list) and len(obo) == len(order): it["option_by_option_v4"] = [obo[i] for i in order]
 
+def trim_kfp(it, cap=10):
+    """KFP cases offer at most 10 choices: drop surplus distractors (last first), keep keyed answers."""
+    opts, keyed = it.get("options"), set(it.get("correct_indices") or [])
+    if not isinstance(opts, list) or len(opts) <= cap or len(keyed) >= cap: return
+    drop = [i for i in reversed(range(len(opts))) if i not in keyed][:len(opts) - cap]
+    keep = [i for i in range(len(opts)) if i not in drop]
+    new = {o: n for n, o in enumerate(keep)}
+    it["options"] = [opts[i] for i in keep]
+    it["correct_indices"] = sorted(new[i] for i in keyed if i in new)
+    obo = it.get("option_by_option_v4")
+    if isinstance(obo, list) and len(obo) == len(opts): it["option_by_option_v4"] = [obo[i] for i in keep]
+
 def valid(fmt, it):
     if fmt == "mcq": return isinstance(it.get("options"), list) and len(it["options"]) >= 3 and isinstance(it.get("correct_index"), int) and 0 <= it["correct_index"] < len(it["options"])
     if fmt == "kfp": return isinstance(it.get("options"), list) and it.get("correct_indices") and all(0 <= i < len(it["options"]) for i in it["correct_indices"])
@@ -154,6 +166,15 @@ def main(dirs):
         fx = fixes.get((str(it.get("theme", "")) + "|" + str((it.get("vignettes") or [{}])[0].get("stem", "")))[:160])
         if fx:
             it.update({x: fx[x] for x in ("question_type", "lead_in", "options", "vignettes")}); it.pop("mixed_options", None); it["fixed"] = True
+    # EMQ option extension (8-15 choices): append same-type options; answer_index stays valid.
+    ext = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/emq-extend-*.json")):
+        for r in json.load(open(f)).get("emq_extend", []): ext[(r["theme"], r["first"])] = r["add"]
+    for it in pools["emq"].values():
+        add = ext.get((str(it.get("theme", "")), str((it.get("options") or [""])[0])))
+        if add and len(it["options"]) < 8:
+            have = {o.lower() for o in it["options"]}
+            it["options"] = it["options"] + [o for o in add if o.lower() not in have][:15 - len(it["options"])]
     tags = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/emq-leadin-*.json")):
         if f.endswith("done.json"): continue
@@ -242,7 +263,7 @@ def main(dirs):
             it["sid"] = f"{fmt.upper()}-{i+1:05d}"
             it["review"] = "AI-drafted, unreviewed"
             if fmt == "mcq": shuffle_opts(it, "correct_index")
-            if fmt == "kfp": shuffle_opts(it, "correct_indices", multi=True)
+            if fmt == "kfp": trim_kfp(it); shuffle_opts(it, "correct_indices", multi=True)
         if fmt in ("cce", "osce", "stamps"):  # concealment rewrites (scripts/apply-concealment.py)
             import importlib.util as _u; _s = _u.spec_from_file_location("ac", "scripts/apply-concealment.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.apply_items(fmt, items)
         chunks = [items[i:i + CHUNK] for i in range(0, n, CHUNK)]
