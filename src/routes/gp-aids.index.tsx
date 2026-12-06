@@ -25,11 +25,12 @@ function AidsIndex() {
         </Link></li>
       ))}</ul>
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Calculators, questionnaires &amp; scores</h2>
-      <ul className="grid gap-2 sm:grid-cols-2">{GP_AIDS.map((a, i) => (
+      <ul className="grid gap-2 sm:grid-cols-2">{GP_AIDS.filter((a) => !a.slug.startsWith("ebm-")).map((a, i) => (
         <li key={a.slug} className={tabFor(i)}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
           <span className="font-medium">{a.items || a.formula ? "🧮 " : "📋 "}{a.title}</span><span className="block text-xs text-muted-foreground">{a.what}</span>
         </Link></li>
       ))}</ul>
+      <p className="mt-4 text-sm">EBM 1–12 now sit in the <Link to="/book" hash="chapter-evidence-based-medicine" className="underline">Medical Statistics &amp; Evidence-Based Medicine chapter</Link>.</p>
     </main>
   );
 }

@@ -73,7 +73,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
       <div>
         <div className="sheet-title">“{(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
-        {(p as any).review ? <div className="text-[7pt] font-bold text-red-700">⚠ {(p as any).review} — check before clinical use</div> : null}
+        {/* AI-drafted notice hidden: owner reviews each sheet (6 Dec 2026) */}
         {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
       </div>
       <div className="sheet-badge">

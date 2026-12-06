@@ -1,3 +1,5 @@
+import { SheetNav } from "@/components/SheetNav";
+import { CHAT_GUIDES as NAV_G } from "@/lib/chatGuides";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -48,13 +50,12 @@ function GuideSheet() {
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
-      {["cbd-marking-guide", "exam-masterclass"].includes(slug) ? <Link to="/exam-studio" className="text-sm underline">← Exam Studio</Link> : <Link to="/guide" className="text-sm underline">← All clinical guides</Link>}
+      <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : "Clinical Guides"} />
       <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">{["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Part 3. Exam Studio" : `Chapter ${gi + 1}. ${p.group}`} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
       </div>
-      {state === "ok" && !p.owner && <p className="mb-3 rounded border border-sec-orange bg-muted px-3 py-2 text-sm text-sec-orange">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
         <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
@@ -63,6 +64,7 @@ function GuideSheet() {
           {(ov?.body ?? html) && (atlas ? <AtlasViewer html={ov?.body ?? html ?? ""} /> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />)}
         </div>
       </section>
+      <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : "Clinical Guides"} />
     </main>
   );
 }

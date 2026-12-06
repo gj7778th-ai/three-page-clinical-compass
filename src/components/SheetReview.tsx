@@ -12,7 +12,7 @@ export function ReviewBox({ num, kind = "presentation", id }: { num?: number; ki
   return (
     <div className={`no-print mx-auto mt-3 max-w-5xl rounded-md border px-3 py-2 text-sm ${tone}`} data-testid="review-box">
       {at ? <><b>Last reviewed:</b> {fmt(at)} · <b>Reviewed by:</b> GP Atlas clinical team · <b>Next review due:</b> {fmt(nextReviewDue(at))}{state === "overdue" && " — overdue"}</>
-        : <><b>Not yet reviewed</b> by the GP Atlas clinical team. Check the citations below against current guidance before clinical use.</>}
+        : <>Check the citations below against current guidance before clinical use.</>}
     </div>
   );
 }

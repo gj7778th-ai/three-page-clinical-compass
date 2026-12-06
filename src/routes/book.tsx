@@ -1,6 +1,7 @@
 import TYPES from "@/data/refs/presentation-types.json";
 import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
+import { titleKeyword } from "@/lib/highlight";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
 import { EXAM_TOPIC } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -11,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { builtNumbers } from "@/lib/presentations";
 import { builtConditions } from "@/lib/conditionSheets";
 import { useConditionCatalog, groupConditions } from "@/lib/conditionCatalog";
-import { aidsForTopic } from "@/lib/gpAids";
+import { aidsForTopic, GP_AIDS } from "@/lib/gpAids";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 import { presentationChapters, skills, catalogueItems, guideFor, guidesByChapter, GUIDE_HOME, chapterLabel } from "@/lib/chapters";
 
@@ -34,16 +35,20 @@ export const Route = createFileRoute("/book")({
 const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 // Part 1 = presentations plus the former Part 4 skill chapters: these lead, care plans close, the rest follow presentations.
-const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculators, Questionnaires & Scores"];
+const LEAD_NAMES = ["History Taking", "Physical Examination", "Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index", "GP Aids: Calculators, Questionnaires & Scores"];
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
-const LEAD = skills.filter((c) => LEAD_NAMES.includes(c.name));
+const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)).filter((c): c is (typeof skills)[number] => !!c);
 // The 30 consultation domains guide stays reachable at /ref/consult-domains but is left out of the Domains chapters list (owner, 1 Dec 2026).
-const HIDDEN_SKILLS = ["30 Domains of a GP Consultation"];
+// Specialty Quick Guides now sit in Clinical Guides (owner change order, 6 Dec 2026).
+const HIDDEN_SKILLS = ["30 Domains of a GP Consultation", "Specialty Quick Guides"];
+// Imaging is shown inside the Pathology chapter (pathology first, radiology second).
+const IMAGING = "Choosing & Interpreting Imaging", PATHOLOGY = "Choosing & Interpreting Pathology";
 // Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
 const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/panels" } as const;
 const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
-const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name));
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
+const EBM = GP_AIDS.filter((a) => a.slug.startsWith("ebm-"));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
   if (topicIds.has(label)) return (
@@ -97,15 +102,15 @@ function Index() {
   };
   const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
 
-  const renderSkill = (c: (typeof skills)[number], num: number) => {
+  const renderSkill = (c: (typeof skills)[number], num: number, sub?: boolean) => {
         const items = c.topics;
         const relatedPresentations = presentationChapters.find((chapter) => chapter.name === c.name)?.items ?? [];
         const nestedGuides = guidesByChapter(c.name);
         const k = "s:" + c.name, isOpen = open === k;
         return (
-          <section key={k} className={`sec ${COLORS[num % 6]} mb-3`}>
+          <section key={k} className={`sec ${COLORS[num % 6]} ${sub ? "mx-3 mb-3" : "mb-3"}`}>
             <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary">
-              <span className="flex-1">{num}. {chapterLabel(c.name)}</span>
+              <span className="flex-1">{sub ? "" : `${num}. `}{sub ? (c.name === PATHOLOGY ? "A. Pathology" : "B. Radiology & Imaging") : chapterLabel(c.name)}</span>
               <span className="shrink-0 text-sm font-normal">S{c.topics[0]?.seq}{c.topics.length > 1 ? `–S${c.topics.at(-1)?.seq}` : ""}</span>
             </Button>
             {isOpen && c.name === "History Taking" && <Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link>}
@@ -119,7 +124,7 @@ function Index() {
             {isOpen && c.name === "Cannabis Medicine" && <Link to="/guide/$slug" params={{ slug: "cannabis-medicine" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🌿 Cannabis Medicine guide – plants, products and prescribing</Link>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : "Radiology Album"}</Link>)}</div>}
             {isOpen && c.ref?.slug === "physical-signs" && <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Grand Illustrated Atlas – clinical signs, symptoms and pathology</Link>}
-            {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay", "medical-statistics"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
+            {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <Link to="/guide/$slug" params={{ slug: "imaging-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩻 Imaging Test Selection &amp; Interpretation Guide</Link>}
             {isOpen && altOf(c.ref?.slug) && c.topics.length > 1 && <Link to={altOf(c.ref?.slug)!} className="mx-3 mt-3 flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Open {c.name}</Link>}
             {isOpen && c.ref && !altOf(c.ref.slug) && (
@@ -131,6 +136,7 @@ function Index() {
           </section>
         );
   };
+  let no = 0; // chapter numbers follow what is shown, with no gaps
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <header className="sheet-header mb-6">
@@ -165,14 +171,14 @@ function Index() {
         </div>
       </section>
       <Link to="/guide/$slug" params={{ slug: "art-of-consultation" }} className="mb-3 block rounded-md border-2 border-sec-purple bg-card p-4 text-sec-purple text-lg font-semibold hover:border-primary hover:bg-secondary">Opening chapter · The Art of Consultation in Medicine</Link>
-      {LEAD.map((c, i) => renderSkill(c, i + 1))}
-      {presentationChapters.map((c, ci0) => {
+      {LEAD.map((c) => renderSkill(c, ++no))}
+      {presentationChapters.map((c) => {
         if (skills.some((s) => s.name === c.name && !GUIDE_HOME[s.name])) return null;
-        const ci = ci0 + LEAD.length;
         const items = c.items.filter((p) => has(p.t, qp) && reviewOk(p.n));
         const guides = guidesByChapter(c.name);
         if ((qp || rv !== "all") && !items.length) return null;
         if (!c.items.length && !guides.length) return null;
+        const ci = no++;
         const k = "p:" + c.name, isOpen = !!qp || rv !== "all" || open === k;
         const done = c.items.filter((p) => built.has(p.n)).length;
         return (
@@ -199,8 +205,8 @@ function Index() {
                   <li key={p.n}>
                     {built.has(p.n) ? (
                       <Link to="/p/$num" params={{ num: String(p.n) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary">
-                        <span className="letter">P{p.seq}</span><span className="font-medium">{p.t}</span><span className="shrink-0 self-start"><TypeBadge n={p.n} /></span>
-                        {drafted.has(p.n) && !reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-orange-100 px-1.5 py-0.5 text-xs text-orange-900">AI-drafted</span>}
+                        <span className="letter">P{p.seq}</span><span className="font-medium"><KeywordTitle t={p.t} /></span><span className="shrink-0 self-start"><TypeBadge n={p.n} /></span>
+                        
                         {reviewedSet.has(p.n) && <span className="ml-auto shrink-0 self-start rounded bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-900">Reviewed</span>}
                       </Link>
                     ) : <Placeholder label={`P${p.seq}`} t={p.t} />}
@@ -212,10 +218,20 @@ function Index() {
         );
       })}
 
-      {TAIL.map((c, i) => renderSkill(c, LEAD.length + presentationChapters.length + i + 1))}
+      {TAIL.map((c) => c.name !== PATHOLOGY ? renderSkill(c, ++no) : (() => { const n = ++no; const img = skills.find((x) => x.name === IMAGING); return (
+        <section key="merged-path-img" id="chapter-pathology-imaging" className={`sec ${COLORS[n % 6]} mb-3 scroll-mt-4`}>
+          <div className="sec-h text-lg"><span className="flex-1">{n}. Pathology and Imaging – Test Selection &amp; Interpretation</span></div>
+          <div className="pt-3">{renderSkill(c, n, true)}{img && renderSkill(img, n + 1, true)}</div>
+        </section>); })())}
+      {(() => { const n = ++no; const k = "ebm", isOpen = open === k; return (
+        <section key={k} id="chapter-evidence-based-medicine" className={`sec ${COLORS[n % 6]} mb-3 scroll-mt-4`}>
+          <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary"><span className="flex-1">{n}. Medical Statistics &amp; Evidence-Based Medicine</span><span className="shrink-0 text-sm font-normal">EBM 1–{EBM.length}</span></Button>
+          {isOpen && <Link to="/guide/$slug" params={{ slug: "medical-statistics" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📊 Medical Statistics &amp; Evidence-Based Medicine – full chapter with diagrams</Link>}
+          {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{EBM.map((a) => <li key={a.slug}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{a.title}</Link></li>)}</ul>}
+        </section>); })()}
 
-      <Link to="/guide" className="tab-3 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 1}. 📖 Clinical Guides and Resources</Link>
-      <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{LEAD.length + presentationChapters.length + TAIL.length + 2}. 🧭 Clinical Decision Pathways</Link>
+      <Link to="/guide" className="tab-3 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{++no}. 📖 Clinical Guides and Resources</Link>
+      <Link to="/pathways" className="tab-8 tab-head mb-3 block rounded-md p-4 text-lg font-bold shadow hover:opacity-90">{++no}. 🧭 Clinical Decision Pathways</Link>
 
       <section id="emergencies" className="part1-panel mb-3 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
         <h2 className="mb-2 font-display text-3xl font-bold">Part 2 – Emergencies in Primary Care</h2>
@@ -300,6 +316,11 @@ function SoonPart({ id, title }: { id: string; title: string }) {
 }
 
 const TYPE_STYLE: Record<string, string> = { A: "bg-emerald-700", B: "bg-sky-700", C: "bg-purple-700" };
+function KeywordTitle({ t }: { t: string }) {
+  const [a, k, b] = titleKeyword(t);
+  return k ? <>{a}<strong className="font-bold text-(--c)">{k}</strong>{b}</> : <>{t}</>;
+}
+
 function TypeBadge({ n }: { n: number }) {
   const t = (TYPES as Record<string, string>)[String(n)];
   return t ? <span className={`ml-1 inline-block rounded px-1.5 text-xs font-bold text-white ${TYPE_STYLE[t]}`}>Type {t}</span> : null;

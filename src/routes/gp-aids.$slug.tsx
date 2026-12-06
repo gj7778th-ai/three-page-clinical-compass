@@ -1,3 +1,5 @@
+import { SheetNav } from "@/components/SheetNav";
+import { GP_AIDS as NAV_A } from "@/lib/gpAids";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -69,7 +71,7 @@ function AidPage() {
   if ((ov?.deleted && !owner) || (base as { withdrawn?: boolean }).withdrawn) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
-      <Link to="/gp-aids" className="text-sm underline">← All GP Aids</Link>
+      <SheetNav items={NAV_A} slug={slug} route="/gp-aids/$slug" back={slug.startsWith("ebm-") ? "/book#chapter-evidence-based-medicine" : "/gp-aids"} backLabel={slug.startsWith("ebm-") ? "EBM chapter" : "All GP Aids"} />
       <OwnerToolbar kind="gp-aid" id={slug} source={base} />
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{aid.title}</h1>
       <p className="mb-3 text-lg">{aid.what}</p>
@@ -82,7 +84,7 @@ function AidPage() {
       {aid.quiz?.length ? <section className="sec green mb-3"><h2 className="sec-h">Quick self-check</h2><ol className="list-decimal space-y-1 p-3 pl-8">{aid.quiz.map((q, i) => <li key={i}>{q.q} <details className="inline"><summary className="cursor-pointer text-sm underline">Show answer</summary><span className="font-semibold">{q.a}</span></details></li>)}</ol></section> : null}
       {aid.guide ? <p className="mb-3"><Link to="/guide/$slug" params={{ slug: aid.guide }} className="underline">Diagrams and all formula cards: Medical Statistics &amp; Evidence-Based Medicine →</Link></p> : null}
       <section className="sec blue mb-3"><h2 className="sec-h">References</h2><ul className="list-disc space-y-1 p-3 pl-8 text-sm">{aid.refs.map((h, i) => <li key={i}>{h}</li>)}</ul></section>
-      <p className="text-xs text-muted-foreground">AI-drafted, unreviewed. Check against current guidelines before clinical use.</p>
+      <SheetNav items={NAV_A} slug={slug} route="/gp-aids/$slug" back={slug.startsWith("ebm-") ? "/book#chapter-evidence-based-medicine" : "/gp-aids"} backLabel={slug.startsWith("ebm-") ? "EBM chapter" : "All GP Aids"} />
     </main>
   );
 }

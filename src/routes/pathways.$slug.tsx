@@ -1,3 +1,5 @@
+import { SheetNav } from "@/components/SheetNav";
+import { PATHWAYS as NAV_P } from "@/lib/pathways";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -37,14 +39,13 @@ function GuideSheet() {
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
-      <Link to="/pathways" className="text-sm underline">← All pathways</Link>
+      <SheetNav items={NAV_P} slug={slug} route="/pathways/$slug" back="/pathways" backLabel="All pathways" />
       <OwnerToolbar kind={"pathway"} id={slug} source={html ?? ""} format="html" />
       {(() => { const sys = [...new Set(PATHWAYS.map((x) => x.system))]; const gi = sys.indexOf(p.system); return (
         <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
           <p className="tab-head px-4 pt-2 text-sm font-semibold">Chapter {gi + 1}. {p.system} · PW{sys.flatMap((s) => PATHWAYS.filter((x) => x.system === s)).findIndex((x) => x.slug === p.slug) + 1}</p>
           <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
         </div>); })()}
-      {state === "ok" && <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Check doses, PBS status and current guidelines before clinical use.</p>}
       <section className="mb-3">
         <div className="exam-module chat-guide p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
@@ -53,6 +54,7 @@ function GuideSheet() {
           {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} />}
         </div>
       </section>
+      <SheetNav items={NAV_P} slug={slug} route="/pathways/$slug" back="/pathways" backLabel="All pathways" />
     </main>
   );
 }

@@ -1,3 +1,6 @@
+import { SheetNav } from "@/components/SheetNav";
+import { skills as NAV_S } from "@/lib/chapters";
+const NAV_R = NAV_S.flatMap((c) => (c.ref ? [{ slug: c.ref.slug, title: c.name }] : []));
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -122,7 +125,7 @@ function RefPage() {
   if (blocked) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
+      <SheetNav items={NAV_R} slug={slug} route="/ref/$slug" back="/book" backLabel="Back to Book" />
       <OwnerToolbar kind="reference" id={slug} source={html ?? ""} format="html" />
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">{r.title}</h1>
       <p className="mb-6 text-muted-foreground">{r.intro}</p>
@@ -152,6 +155,7 @@ function RefPage() {
         </Link>
       )}
       {ov?.body || html ? <article className="ref-doc" dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} /> : <p className="text-muted-foreground">{failed ? "This page could not be loaded. Please try again." : "Loading…"}</p>}
+      <SheetNav items={NAV_R} slug={slug} route="/ref/$slug" back="/book" backLabel="Back to Book" />
     </main>
   );
 }

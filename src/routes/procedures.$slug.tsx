@@ -40,7 +40,6 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
-      <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
       <Contents sections={p.sections} />
       {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>

@@ -64,3 +64,5 @@
 - New guides/CBD ratings/quality scans: see src/lib/AGENTS.md.
 - Concealment: conceal-station-briefs.mjs → conceal-*.json → apply-concealment.py (keeps original_*) — why: owner standard, IDs/marking unchanged.
 - Procedure delete: owner soft delete, content_overrides kind "procedure" — why: restorable, no renumbering.
+- Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
+- Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.

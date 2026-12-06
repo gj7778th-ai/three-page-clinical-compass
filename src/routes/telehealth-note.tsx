@@ -61,7 +61,7 @@ function NotePage() {
     <main className="mx-auto max-w-4xl px-4 py-6">
       <Link to="/guide" className="text-sm underline">← Clinical Guides</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Teleconsultation Note Template</h1>
-      <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">AI-drafted, unreviewed. Nothing you type is saved or sent; it stays on this page until you leave.</p>
+      <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">Nothing you type is saved or sent; it stays on this page until you leave.</p>
       {SECTIONS.map((s) => (
         <fieldset key={s.title} className="mb-4 rounded-md border bg-card p-3">
           <legend className="px-1 font-display text-lg font-bold text-primary">{s.title}</legend>

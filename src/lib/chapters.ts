@@ -171,7 +171,7 @@ export function chapterLabel(name: string): string {
     "Choosing & Interpreting Pathology": "Combined Pathology and Imaging – Test Selection & Interpretation",
     "Choosing & Interpreting Imaging": "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation",
     "Genes, Chromosomes & Patterns of Inheritance": "Genetics, Genomics & Genetic Counselling",
-    "Physical Signs: Recognition & Interpretation": "Illustrated Atlas of Clinical Signs, Symptoms & Pathology",
+    "Physical Signs: Recognition & Interpretation": "Grand Illustrated Atlas of Clinical Signs, Symptoms & Pathology",
     "Miscellaneous": "Public Health, Professional Practice & Forensic Medicine",
   };
   return labels[name] ?? name;

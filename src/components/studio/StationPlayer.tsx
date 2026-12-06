@@ -353,7 +353,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             <ul className="space-y-1 text-sm">
               {debriefHits(allAnswers()).map((h) => <li key={h.area} className={h.hit ? "text-sec-green" : "text-muted-foreground"}>{h.hit ? "✓" : "○"} <span className="font-medium">{h.area}:</span> {h.ask}</li>)}
             </ul>
-            <p className="text-xs text-muted-foreground">Based on Murtagh's PROMPT model, managing uncertainty, cultural safety, medicolegal and telehealth guidance. AI-drafted, unreviewed.</p>
+            <p className="text-xs text-muted-foreground">Based on Murtagh's PROMPT model, managing uncertainty, cultural safety, medicolegal and telehealth guidance.</p>
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">

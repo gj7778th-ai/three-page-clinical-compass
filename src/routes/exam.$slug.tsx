@@ -1,3 +1,5 @@
+import { SheetNav } from "@/components/SheetNav";
+import { EXAM_MODULES as NAV_E } from "@/lib/examModules";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -40,7 +42,7 @@ function ExamSheet() {
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
-      <Link to="/exam" className="text-sm underline">← All examination sheets</Link>
+      <SheetNav items={NAV_E} slug={slug} route="/exam/$slug" back="/exam" backLabel="All examination sheets" />
       <OwnerToolbar kind={(slug === "history" ? "history" : "exam")} id={slug} source={html ?? ""} format="html" />
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{m.title} – Examination Sheet</h1>
       <section className="sec blue mb-3"><h2 className="sec-h">{slug === "history" ? "History frameworks" : "How to examine – step by step"}</h2>
@@ -73,6 +75,7 @@ function ExamSheet() {
           <section className="sec purple md:col-span-2 p-2"><Link to="/poster/$system" params={{ system: m.poster! }} className="underline">Open the {poster.title} history & examination poster →</Link></section>
         </div>
       )}
+      <SheetNav items={NAV_E} slug={slug} route="/exam/$slug" back="/exam" backLabel="All examination sheets" />
     </main>
   );
 }

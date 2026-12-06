@@ -7,9 +7,14 @@ export const Route = createFileRoute("/guide/")({
   component: GuideIndex,
 });
 
+const GENERAL = /Art of Consultation|History Taking|Physical Examination|Examination & Investigations|Pathology|Prescribing|Teleconsultation|GP Aids|Exam Preparation|Atlas/;
+
 function GuideIndex() {
   const LIST = CHAT_GUIDES.filter((g) => !g.hidden);
-  const groups = [...new Set(LIST.map((g) => g.group))];
+  const all = [...new Set(LIST.map((g) => g.group))];
+  // General guides first, then specialty guides (owner change order, 6 Dec 2026); G numbers keep list order.
+  const groups = [...all.filter((g) => GENERAL.test(g)), ...all.filter((g) => !GENERAL.test(g))];
+  const firstSpecialty = groups.findIndex((g) => !GENERAL.test(g));
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
@@ -17,13 +22,15 @@ function GuideIndex() {
       <nav aria-label="Guide chapters" className="mb-4 flex flex-wrap gap-2">{groups.map((g, i) => (
         <a key={g} href={`#gch-${i + 1}`} className={`${tabFor(i)} tab-chip rounded-full px-3 py-1 text-sm font-semibold`}>{i + 1}. {g}</a>
       ))}</nav>
-      {groups.map((g, gi) => (
-        <section key={g} id={`gch-${gi + 1}`} className={`${tabFor(gi)} mb-4 scroll-mt-4 overflow-hidden rounded-lg border`}><h2 className="tab-head px-4 py-2 font-display text-lg font-bold">Chapter {gi + 1}. {g}</h2>
+      {groups.map((g, gi) => (<div key={g}>
+        {gi === 0 && <h2 className="mb-2 mt-4 font-display text-xl font-bold text-primary">General guides</h2>}
+        {gi === firstSpecialty && <><h2 className="mb-2 mt-6 font-display text-xl font-bold text-primary">Specialty guides</h2><Link to="/ref/$slug" params={{ slug: "specialties" }} className="mb-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📖 Specialty Quick Guides: military, diving, altitude, aviation, marine, HIV/BBV, regenerative, functional, metabolic, dietetics, sports, allergy</Link></>}
+        <section id={`gch-${gi + 1}`} className={`${tabFor(gi)} mb-4 scroll-mt-4 overflow-hidden rounded-lg border`}><h2 className="tab-head px-4 py-2 font-display text-lg font-bold">Chapter {gi + 1}. {g}</h2>
           <ul className="grid gap-2 p-3 sm:grid-cols-2">{LIST.filter((x) => x.group === g).map((x) => (
             <li key={x.slug}><Link to="/guide/$slug" params={{ slug: x.slug }} className="tab-card block rounded-md border bg-card p-3 font-medium hover:bg-secondary"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">G{LIST.indexOf(x) + 1}</span>{x.title}</Link></li>
           ))}{g === "Teleconsultation" && <li><Link to="/telehealth-note" className="tab-card block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Teleconsultation Note Template (fill in &amp; copy)</Link></li>}</ul>
         </section>
-      ))}
+      </div>))}
     </main>
   );
 }

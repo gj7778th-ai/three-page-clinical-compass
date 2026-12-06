@@ -150,7 +150,7 @@ def deepen(src):
     assert len(DEEP) == 25
     return "".join(out)
 body = f"""<h1>Medical Statistics &amp; Evidence-Based Medicine</h1>
-<p><b>AI-drafted, unreviewed.</b> A GP-oriented summary for reading papers, explaining risk to patients and the AKT. Written in our own words; sources: NHMRC, GRADE, CONSORT/PRISMA/STARD, Cochrane Handbook, BMJ “Statistics at Square One”, Oxford CEBM.</p>
+<p>A GP-oriented summary for reading papers, explaining risk to patients and the AKT. Written in our own words; sources: NHMRC, GRADE, CONSORT/PRISMA/STARD, Cochrane Handbook, BMJ “Statistics at Square One”, Oxford CEBM.</p>
 {CSS}
 {deepen(Path('drafts/chapter-sources/medical-statistics-explanations.html').read_text())}
 <h2>Diagrams</h2><div class="ms-fig">{"".join(f'<figure>{s}<figcaption>{e(c)}</figcaption></figure>' for s, c in FIGS)}</div>
