@@ -18,3 +18,4 @@
 - convert-chat-exam.mjs: chat-written exam replies (drafts/chat-extracts/raw/2026-12-04-exam-drafts) → drafts/ai-generated/exam/chatrec-*.json, then import-exam-studio.py gates them — why: chat drafts reach Exam Studio without bypassing quality gates.
 - Follow docs/presentation-authoring-rules.md for all presentation writing; audit-presentation-classification.ts creates drafts/presentation-review/completion-register.json without modifying sources or certifying references — why: track individual corrections, not just labels.
 - Dermatology posters: scripts/add-derm-posters.py inserts owner originals (src/assets/derm-posters pointers) under 17 Dermatology in clinical-picture-atlas — why: unchanged originals, idempotent marker block.
+- Exam masterclass styling: build-exam-masterclass.py post-pass turns numbered subheadings into coloured h3 and bolds trigger/clue words, words unchanged — why: owner wants coloured subheadings without trimming.

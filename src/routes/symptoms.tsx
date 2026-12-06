@@ -69,8 +69,8 @@ function Symptoms() {
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
         {hits.map((x) => (
           <li key={x.sys + x.t} className="rounded-md border bg-card p-3">
-            <span className="mr-2 font-bold text-navy">P{x.seq}</span>{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary"><KW t={x.t} /></Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{x.t}</span>}
-                {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => builtNumbers.has(Number(n)) ? <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline">{t}</Link> : <span key={n} className="mr-2 text-muted-foreground opacity-60">{t}</span>)}</span> : null}
+            <span className="mr-2 font-bold text-navy">P{x.seq}</span>{builtNumbers.has(Number(x.n)) ? <Link to="/p/$num" params={{ num: String(x.n) }} className="font-medium underline hover:text-primary"><KW t={x.t} /></Link> : <span className="text-muted-foreground opacity-60" title="Coming soon"><KW t={x.t} /></span>}
+                {x.more.length ? <span className="block text-xs text-muted-foreground">also: {x.more.map(([n, t]) => builtNumbers.has(Number(n)) ? <Link key={n} to="/p/$num" params={{ num: String(n) }} className="mr-2 underline"><KW t={t} /></Link> : <span key={n} className="mr-2 text-muted-foreground opacity-60"><KW t={t} /></span>)}</span> : null}
             <span className="block text-xs text-muted-foreground">{x.ch}</span>
           </li>
         ))}

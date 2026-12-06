@@ -57,7 +57,7 @@ function Contents() {
                 ) : null}
                 {i.p.length ? (
                   <ul className="mt-2 list-disc pl-5 text-sm">
-                    {i.p.map(([n, t]) => <li key={n}>{builtNumbers.has(n) ? <Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary"><KW t={t} /></Link> : <span className="text-muted-foreground opacity-60" title="Coming soon">{t}</span>}</li>)}
+                    {i.p.map(([n, t]) => <li key={n}>{builtNumbers.has(n) ? <Link to="/p/$num" params={{ num: String(n) }} className="underline hover:text-primary"><KW t={t} /></Link> : <span className="text-muted-foreground opacity-60" title="Coming soon"><KW t={t} /></span>}</li>)}
                   </ul>
                 ) : <p className="mt-2 text-sm text-muted-foreground">No dedicated sheet yet. Use search on the front page.</p>}
               </details>
