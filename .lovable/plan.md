@@ -19,3 +19,19 @@
 - Palette tokens in src/styles.css (oklch), mapped in existing section colour helpers (src/lib/tabColors.ts).
 - EMQ/KFP changes via generate-exam-items.mjs fix passes into new merge files, rebuilt with import-exam-studio.py (pool copied to /tmp/pool); KFP marking update in examPractice.ts with tests.
 - Record rules in memory (non-clinical rule update, exam option counts) and AGENTS.md.
+
+## 4. Other unfinished requests from earlier chats (done in this order after 1–3)
+1. App Change Orders (PDF): Back to Chapter at top and bottom, Previous/Next within the chapter, breadcrumbs, remove the BP Premier autofill claim; tables and cards that fit on phones.
+2. Chapter moves from the change orders: pain presentations, pathology/imaging (54–55), clinical guides (58), 61–62, image atlas (65), internal modules (66).
+3. Search: one search box across titles, symptoms, other names and numbers, with suggestions such as cough, asthma, tiredness, fever.
+4. Exam Studio order MCQ → EMQ → KFP → MSQ → SAQ → CCE → OSCE → CBD → PESCI → StAMPS; KFP quiz moved inside KFP; larger question text; EMQ cases shown in random order.
+5. ECG strips for pulmonary embolism and pericarditis added to matching Exam Studio questions.
+6. Lifestyle chapter food plate restored; overlapping and misaligned pictures fixed; Rural and Remote Medicine chapter given the full chat text.
+7. Genetics: link the 50 drafted patient consultation guides, finish S76–S93, add the genetic testing article.
+8. Uploaded work, legal and report files added in full as guides with downloadable letter, report and assessment templates.
+9. Aesthetic Medicine guide from the 37-section document, plus its individual sheets.
+10. Owner tools: add and delete topics (with restore), and the yearly reference update trigger.
+11. Procedures (only once you say Part 4 may be built): Delete/Restore on unwritten topics and merged headings such as Eye Procedures and Minor Surgery.
+12. Remaining unwritten Part 1 presentations, then clinical guides, in batches.
+
+Each item gets checked in the running app on desktop and phone before moving to the next; anything needing your files or answers stays listed as open.
