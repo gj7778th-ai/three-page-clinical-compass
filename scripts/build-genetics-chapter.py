@@ -37,6 +37,7 @@ for i,x in enumerate(core,1):
  body=f'<h1>{E(x[0])}</h1>'+''.join(f'<h2>{label}</h2><p>{E(text)}</p>' for label,text in zip(['Key concepts','Interpreting the clinical problem','Practical GP actions'],x[1:]))+safety+refs
  linked=[1,43,45,4,30,35,34,14,44,23,1,7,14,2,41,16,50,48][i-1]
  body=STYLE+'<article class="genetics-guide" data-review="AI-drafted, unreviewed">'+body+step(4,'Applying this concept in a GP consultation',consult_body(consult[linked-1]))+'</article>'
+ if i==11: body=body.replace('</article>',Path('scripts/genetics/pedigree-reference.html').read_text()+'</article>')
  out.joinpath(slug+'.html').write_text(body); entries.append({'slug':slug,'title':x[0],'group':GROUP})
 # Detailed testing article adds decision tables without replacing any existing text.
 slug='genetic-testing'; body='<h1>Genetic testing in general practice – choosing, consenting and interpreting</h1><h2>Start with a clinical question</h2><p>Distinguish diagnostic testing in a symptomatic patient, predictive testing for a familial disorder, reproductive carrier screening and pharmacogenomics. Ask what the result would change. Obtain the original familial report and consider an affected relative first.</p><h2>Choose the assay, not the largest panel</h2><table><tr><th>Clinical question</th><th>Test and limits</th></tr>'
