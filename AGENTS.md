@@ -66,3 +66,4 @@
 - Procedure delete: owner soft delete, content_overrides kind "procedure" — why: restorable, no renumbering.
 - Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
+- Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
