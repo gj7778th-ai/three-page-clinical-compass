@@ -32,3 +32,5 @@ New request: disable Select All and right-click on reading content while keeping
 
 Active approved request: comprehensive Genetics rewrite (50 consultations, 18 core topics and testing directory), preserve available original text; owner-only Edit/Delete on Genetics sheets; genes/test names in condition consultations; Delete/Restore top/bottom and Book/Guides curation for built content. Verify preview and role rules; do not publish.
 New request: owner-only Delete/Restore for every atlas picture; enlarge imaging pictures for clear viewing, preserve originals/access/routes.
+Current request (8 Dec): EMQs allow up to 16 options with 8–12 matches; KFPs require ticking 2–6 answers according to each case, with consistent instructions and scoring.
+Current request (8 Dec): major KFP overhaul — move practice KFPs into the main KFP bank and keep one consolidated practice experience.
