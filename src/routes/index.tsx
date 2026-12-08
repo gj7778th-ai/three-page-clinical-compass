@@ -85,6 +85,7 @@ function Title() {
           <Link to="/book" className="underline text-muted-foreground">Full contents &amp; skills</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
           <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link>
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
+          <Link to="/signs" hash="volume-vi" className="font-semibold underline text-navy">Grand Illustrated Medical Atlas of Signs — Volume VI</Link>
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
           <Link to="/freebies" className="font-semibold underline text-navy">🎁 Freebies — free supplementary apps</Link>
         </div>
