@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
@@ -21,16 +22,20 @@ const Group = ({ t, children }: { t: string; children: React.ReactNode }) => (
 
 /** Complete GP history: HPI with discriminating questions, then PMH, meds, FH, social, occupational, mental health, ROS, ICE. */
 export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (
     <section className="sec green step">
-      <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
-      <div className="sec-b columns-2 gap-[2mm]">
-        <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
-          {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
-          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+      <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
+      <div className={`sec-b columns-2 gap-[2mm] ${open ? "" : "hidden print:block"}`}>
+        <Group t="1. Presenting complaint – SOCRATES (ask first)">
+          {SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
         </Group>
+        {p.history?.items?.length ? <Group t={`Supplementary probes – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
+          {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+        </Group> : null}
         {!nc ? (() => {
           const rows = mergeDiscriminatingQuestions(p);
           const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);
