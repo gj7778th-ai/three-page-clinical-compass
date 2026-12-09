@@ -6,3 +6,4 @@
 
 - [ ] Adapt MCQs from uploaded MCPS MCQ PDF (Nasir Shah 1-3): OCR running, then reword via --from-draft mcps-nasir-shah
 - [ ] Reword remaining check booklet chunks (duplicates skipped) via --from-draft check-units: running
+- [ ] Reword AKT MCQ-3 upload via --from-draft akt-mcq-3: running
