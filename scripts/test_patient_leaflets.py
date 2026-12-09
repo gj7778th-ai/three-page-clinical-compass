@@ -44,6 +44,8 @@ def main():
     assert ".sheet p{white-space:pre-line" in page, "bullet lines will not print on separate lines"
     topics = json.loads(TOPICS.read_text())
     have = {d["name"] for d in leaflets}
+    stale = [n for n in json.loads((ROOT / "scripts/patient-leaflet-replace.json").read_text()) if n not in have]
+    assert not stale, f"replace list names leaflets that are not in the app: {stale}"
     missing = [t["name"] for t in topics if t["name"] not in have]
     print(f"ok {len(leaflets)} leaflets; {len(missing)} of {len(topics)} planned topics still to write")
     if missing: print("missing:", ", ".join(missing[:10]))

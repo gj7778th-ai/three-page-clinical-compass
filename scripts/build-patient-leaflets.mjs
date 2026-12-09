@@ -21,15 +21,18 @@ export function normalise(doc) {
   return out;
 }
 
-export function merge(existing, drafts) {
+export function merge(existing, drafts, replace = []) {
   const byKey = new Map();
   for (const e of existing) { const n = normalise(e); if (n) byKey.set(`${n.system}|${n.name}`.toLowerCase(), n); }
-  const added = [];
+  // Names listed for rewriting: a finished draft replaces the thin original once, then leaves the list.
+  const wanted = new Set(replace.map((n) => String(n).toLowerCase()));
+  const added = []; const replaced = [];
   for (const d of drafts) {
     const n = normalise(d.doc);
     if (!n) continue;
     const k = `${n.system}|${n.name}`.toLowerCase();
-    if (byKey.has(k)) continue; // existing wording wins; drafts never overwrite
+    if (byKey.has(k) && !wanted.has(n.name.toLowerCase())) continue; // existing wording wins; drafts never overwrite
+    if (byKey.has(k)) replaced.push(n.name);
     byKey.set(k, n); added.push(k);
   }
   const order = [];
@@ -38,7 +41,7 @@ export function merge(existing, drafts) {
   const list = [...byKey.values()].sort((a, b) =>
     (order.indexOf(a.system) - order.indexOf(b.system)) ||
     a.problem.localeCompare(b.problem) || a.name.localeCompare(b.name));
-  return { list, added: added.length };
+  return { list, added: added.length, replaced };
 }
 
 /** Rebuild the inline DATA array and the index count inside the offline app page. */
@@ -66,7 +69,13 @@ export function build({ root = ROOT, check = false } = {}) {
   const drafts = existsSync(dir)
     ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ file: f, doc: JSON.parse(readFileSync(join(dir, f), 'utf8')) }))
     : [];
-  const { list, added } = merge(existing, drafts);
+  const replacePath = resolve(root, 'scripts', 'patient-leaflet-replace.json');
+  const replace = existsSync(replacePath) ? JSON.parse(readFileSync(replacePath, 'utf8')) : [];
+  const { list, added, replaced } = merge(existing, drafts, replace);
+  if (!check && replaced.length) {
+    const left = replace.filter((n) => !replaced.includes(n));
+    writeFileSync(replacePath, JSON.stringify(left, null, 1) + '\n');
+  }
   const html = readFileSync(pagePath, 'utf8');
   const next = rewritePage(html, list);
   if (check) return { count: list.length, added, changed: next !== html };
