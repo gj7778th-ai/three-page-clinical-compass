@@ -27,3 +27,6 @@
 - Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
 - PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
 - Atlas page: run scripts/trim-picture-atlas.py last after tidy-picture-atlas.py/add-derm-posters.py (pictures, names and captions only; title "Atlas") — why: owner 9 Dec 2026.
+- Cannabis chapters: build-cannabis-chapter.py (ten indications, from drafts/chat-extracts/cannabis/ten-indications-source.md) and build-cannabis-pharmacology.py (parsed PDF) → public/chat-guides; words kept, brands → generic, owner pictures re-placed, checked by test_cannabis_chapter.py — why: PDF line-per-heading imports were unreadable.
+- Pedigree pages genetics-master-01/-03: build-pedigree-pages.py crops boxed diagrams from the owner's PDF (CDN pointers cached in drafts/chat-extracts/pedigree-assets.json) — why: diagrams were lost as label headings.
+- Statistics upload pictures: add-stats-upload-pictures.py, run after build-ebm-chapter.py — why: idempotent placement under matching sections.

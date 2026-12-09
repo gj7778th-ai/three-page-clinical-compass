@@ -14,3 +14,4 @@
 - Guide picture storage reads are uploader-bound; guidePictures.functions.ts signs only editor-attached records read through public RLS — why: readers see published teaching images, never unattached uploads.
 - Genetics source supplements live in scripts/genetics and render statically through build-genetics-chapter.py alongside intact available source text; no ABCDE or runtime AI — why: comprehensive owner-reviewable content without bundling long text.
 - Exam patients are named at load time by src/lib/patientNames.ts (seeded by item ID, display-only; stored items, IDs and keys unchanged; titles and already-named patients untouched) — why: owner 9 Dec 2026 wants names, not "a man/woman".
+- Goodies apps: owner offline apps unchanged in public/tools/<slug>/, listed once in src/lib/goodies.ts (GoodiesGrid on home and GP Aids) — why: zero runtime AI, one list.
