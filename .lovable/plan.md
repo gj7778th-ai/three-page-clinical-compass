@@ -19,3 +19,8 @@
 - The display check covers src/routes/exam-studio.tsx, src/routes/exam-studio_.mock.tsx and the older exam unit pages.
 - KFP merge: the quiz moves from src/routes/exam-studio_.kfp.tsx into the KFP view, and /exam-studio/kfp becomes a redirect.
 - The test goes in scripts/ beside the existing exam tests.
+
+## Exam links behind the subscription
+- The two Exam Studio links on the front page (the big Exam Studio tile and the text link beneath it) show as locked for visitors without an active subscription. They lead to the subscription page instead. Subscribers, the owner and editors still get the working links.
+- Signed-out visitors who open the Exam Studio pages directly, the mock exam included, see the subscription prompt instead of the questions.
+- Uses the existing subscription check in src/lib/subscription.ts.
