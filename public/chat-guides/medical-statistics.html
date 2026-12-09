@@ -360,4 +360,3205 @@ table.ms{border-collapse:collapse;font-size:14px}table.ms td,table.ms th{border:
 
 <h2>Formula cards</h2><div class="ms-cards"><div class="ms-card"><h4>Sensitivity</h4><div class="ms-f">TP / (TP + FN)</div><small><b>GP example:</b> D-dimer sensitivity ~95% for PE: a negative result in low-risk patients helps rule out (SnNOut).</small></div><div class="ms-card"><h4>Specificity</h4><div class="ms-f">TN / (TN + FP)</div><small><b>GP example:</b> Positive Murphy sign with high specificity helps rule in cholecystitis (SpPIn).</small></div><div class="ms-card"><h4>Positive predictive value</h4><div class="ms-f">TP / (TP + FP)</div><small><b>GP example:</b> Rises with prevalence – the same test means more in a specialist clinic than in general practice.</small></div><div class="ms-card"><h4>Negative predictive value</h4><div class="ms-f">TN / (TN + FN)</div><small><b>GP example:</b> High NPV of a normal troponin at 3 h in low-risk chest pain.</small></div><div class="ms-card"><h4>Positive likelihood ratio</h4><div class="ms-f">LR+ = Sens / (1 − Spec)</div><small><b>GP example:</b> &gt;10 strongly rules in; 5–10 moderate; 2–5 small.</small></div><div class="ms-card"><h4>Negative likelihood ratio</h4><div class="ms-f">LR− = (1 − Sens) / Spec</div><small><b>GP example:</b> &lt;0.1 strongly rules out; 0.1–0.2 moderate.</small></div><div class="ms-card"><h4>Pre- and post-test odds</h4><div class="ms-f">odds = p / (1 − p) · post-odds = pre-odds × LR · p = odds / (1 + odds)</div><small><b>GP example:</b> Pre-test 20% (odds 0.25) × LR 8 = odds 2 → post-test 67%. · Use the Fagan nomogram for a quick visual</small></div><div class="ms-card"><h4>Prevalence</h4><div class="ms-f">existing cases / population at a time point</div><small><b>GP example:</b> Diabetes prevalence in a practice list on 1 July.</small></div><div class="ms-card"><h4>Incidence</h4><div class="ms-f">new cases / population at risk over time</div><small><b>GP example:</b> New dementia diagnoses per 1000 person-years.</small></div><div class="ms-card"><h4>Relative risk (RR)</h4><div class="ms-f">[a/(a+b)] / [c/(c+d)]</div><small><b>GP example:</b> Cohort studies and RCTs; RR 0.75 = 25% lower risk.</small></div><div class="ms-card"><h4>Odds ratio (OR)</h4><div class="ms-f">(a × d) / (b × c)</div><small><b>GP example:</b> Case–control studies; approximates RR when the outcome is rare (&lt;10%).</small></div><div class="ms-card"><h4>Absolute risk reduction (ARR)</h4><div class="ms-f">CER − EER</div><small><b>GP example:</b> Stroke 4% control vs 3% treated → ARR 1%.</small></div><div class="ms-card"><h4>Relative risk reduction (RRR)</h4><div class="ms-f">(CER − EER) / CER = 1 − RR</div><small><b>GP example:</b> Same trial: RRR 25% – sounds bigger than ARR 1%.</small></div><div class="ms-card"><h4>NNT / NNH</h4><div class="ms-f">NNT = 1 / ARR · NNH = 1 / ARI</div><small><b>GP example:</b> ARR 1% → NNT 100 over the trial duration; always state the time frame.</small></div><div class="ms-card"><h4>Standard error &amp; 95% CI</h4><div class="ms-f">SE = SD / √n · 95% CI = mean ± 1.96 × SE</div><small><b>GP example:</b> CI for a ratio crossing 1 (or a difference crossing 0) = not statistically significant.</small></div><div class="ms-card"><h4>Cohen&#x27;s kappa</h4><div class="ms-f">κ = (Po − Pe) / (1 − Pe)</div><small><b>GP example:</b> Agreement between two GPs reading the same ECGs beyond chance; &gt;0.8 very good.</small></div><div class="ms-card"><h4>Accuracy</h4><div class="ms-f">(TP + TN) / all</div><small><b>GP example:</b> Misleading when prevalence is very low or high.</small></div><div class="ms-card"><h4>Youden index</h4><div class="ms-f">Sens + Spec − 1</div><small><b>GP example:</b> Picks the best cut-off point on an ROC curve.</small></div></div>
 <h2>Types of data</h2><ul><li><b>Categorical:</b> nominal (blood group), ordinal (pain mild/moderate/severe).</li><li><b>Numerical:</b> discrete (number of admissions), continuous – interval (temperature °C) or ratio (weight, true zero).</li><li>The data type decides the summary statistic, the graph and the test.</li></ul><h2>Describing data</h2><ul><li><b>Centre:</b> mean (symmetrical data), median (skewed data, outliers), mode (categories).</li><li><b>Spread:</b> SD with the mean; interquartile range with the median; range.</li><li><b>Normal distribution:</b> mean ± 1 SD ≈ 68%, ± 2 SD ≈ 95%, ± 3 SD ≈ 99.7%. Positive skew: mean > median (e.g. length of stay).</li></ul><h2>Hypothesis testing</h2><ul><li>Null hypothesis (H₀): no difference. The p-value is the probability of results at least this extreme <i>if H₀ were true</i> – not the probability H₀ is true.</li><li><b>Type I error (α):</b> false positive, usually 0.05. <b>Type II error (β):</b> false negative. <b>Power</b> = 1 − β (aim ≥ 80%); rises with sample size and effect size.</li><li>Statistical significance ≠ clinical importance – look at the size of the effect and its CI.</li><li>Multiple comparisons inflate false positives (Bonferroni: α / number of tests).</li></ul><h2>Choosing a statistical test</h2><table class='ms'><tr><th>Comparing</th><th>Normal (parametric)</th><th>Not normal / ordinal</th></tr><tr><td>2 independent groups</td><td>Unpaired t-test</td><td>Mann–Whitney U</td></tr><tr><td>2 paired measurements</td><td>Paired t-test</td><td>Wilcoxon signed-rank</td></tr><tr><td>≥3 groups</td><td>One-way ANOVA</td><td>Kruskal–Wallis</td></tr><tr><td>Two categorical variables</td><td colspan=2>Chi-squared (Fisher exact if expected count &lt;5); McNemar if paired</td></tr><tr><td>Association of two numeric variables</td><td>Pearson r</td><td>Spearman ρ</td></tr><tr><td>Predicting an outcome</td><td colspan=2>Linear regression (numeric), logistic regression (yes/no), Cox regression (time to event)</td></tr></table><h2>Study designs &amp; the evidence hierarchy</h2><ul><li><b>Systematic review / meta-analysis</b> of RCTs → <b>RCT</b> → <b>cohort</b> (prospective, gives incidence and RR) → <b>case–control</b> (rare diseases, gives OR) → <b>cross-sectional</b> (prevalence) → <b>case series / reports</b> → expert opinion.</li><li>NHMRC levels I–IV and GRADE (high, moderate, low, very low certainty) are used in Australian guidelines.</li><li>Diagnostic accuracy studies: compare the index test with a reference standard in a representative spectrum of patients.</li></ul><h2>Bias and confounding</h2><ul><li><b>Selection bias</b> (healthy-worker effect, volunteer bias), <b>information bias</b> (recall bias in case–control studies, observer bias), <b>lead-time and length-time bias</b> in screening, <b>publication bias</b> (funnel plot asymmetry), <b>attrition bias</b>.</li><li><b>Confounder:</b> linked to both exposure and outcome, not on the causal path (smoking confounds coffee and lung cancer). Control by randomisation, restriction, matching, stratification or multivariable analysis.</li><li>Bradford Hill criteria for causation: strength, consistency, specificity, temporality, dose–response, plausibility, coherence, experiment, analogy.</li></ul><h2>Appraising a trial</h2><ul><li><b>PICO:</b> population, intervention, comparison, outcome.</li><li>Randomisation with concealed allocation, blinding, similar baseline groups, complete follow-up, <b>intention-to-treat</b> analysis (per-protocol overstates benefit).</li><li>Patient-oriented outcomes over surrogates; composite end points can hide which part changed.</li><li>Tools: CONSORT (trials), PRISMA (reviews), STARD (diagnostic), CASP checklists.</li></ul><h2>Screening</h2><ul><li>Wilson–Jungner criteria: important problem, known natural history with a latent phase, acceptable test and treatment, cost-effective, continuing process.</li><li>Australian programs: bowel (iFOBT 45–74), breast (mammography 50–74), cervical (HPV self-collection 25–74).</li><li>Overdiagnosis and false positives are harms; lead-time bias makes survival look longer without changing death date.</li></ul>
-<h2>Explaining risk to patients</h2><ul><li>Use absolute numbers and natural frequencies: “out of 100 people like you, 4 have a stroke in 5 years without the tablet and 3 with it”.</li><li>Give NNT and NNH together; use the same denominator and time frame; pictographs (100-person icon arrays) help.</li><li>Australian CVD risk calculator (AusCVDRisk) reports 5-year absolute risk.</li></ul>
+<h2>Explaining risk to patients</h2><ul><li>Use absolute numbers and natural frequencies: “out of 100 people like you, 4 have a stroke in 5 years without the tablet and 3 with it”.</li><li>Give NNT and NNH together; use the same denominator and time frame; pictographs (100-person icon arrays) help.</li><li>Australian CVD risk calculator (AusCVDRisk) reports 5-year absolute risk.</li></ul><!--owner-full-chapter--><hr/><section id="full-chapter"><h2>Full chapter: Medical Statistics and Evidence-Based Medicine</h2><p><a href="/tools/ebm-atlas.html" target="_blank" rel="noopener">🧮 Open EBM &amp; Statistics Atlas — calculators (2×2 table, likelihood ratios, NNT/NNH, pre/post-test probability)</a></p><div class="ms-scroll"><h2>Medical Statistics and Evidence-Based Medicine</h2>
+<h2>GP Atlas – Principles, Interpretation and Clinical Application</h2>
+<p>Medical statistics and evidence-based medicine (EBM) form the scientific foundation of modern clinical practice. They enable clinicians to interpret investigations, estimate the probability of disease, select appropriate treatments, assess prognosis, communicate risk and distinguish effective interventions from ineffective or potentially harmful ones.</p>
+<p>A good clinician should not only know <strong>what treatment is recommended but also why it is recommended, how strong the supporting evidence is, how much benefit is expected and whether that evidence applies to the individual patient.</strong></p>
+<hr />
+<h2>Part I – Foundations of evidence-based medicine</h2>
+<h2>1. What is evidence-based medicine?</h2>
+<p>Evidence-based medicine is the integration of the best available research evidence with clinical expertise, individual patient preferences and the circumstances in which healthcare is delivered.</p>
+<p>Best research evidence • Clinical expertise • Patient values, preferences and circumstances → Evidence-based medicine</p>
+<p><em>The three central components of evidence-based clinical decision-making.</em></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Clinical meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research evidence</td>
+<td>What scientific studies demonstrate</td>
+</tr>
+<tr>
+<td>Clinical expertise</td>
+<td>The clinician's ability to diagnose, interpret and manage</td>
+</tr>
+<tr>
+<td>Patient preferences</td>
+<td>Individual beliefs, expectations, priorities and willingness to accept risk</td>
+</tr>
+<tr>
+<td>Clinical circumstances</td>
+<td>Comorbidities, frailty, pregnancy, resources, affordability and access to care</td>
+</tr>
+</tbody>
+</table>
+<h3>Example: A patient with type 2 diabetes</h3>
+<p>Research may support the use of an SGLT2 inhibitor in an appropriate patient with chronic kidney disease or heart failure.</p>
+<p>However, the GP must also consider renal function, adverse effects, dehydration risk, previous ketoacidosis, concurrent medications, affordability and the patient's preferences.</p>
+<p>EBM is therefore not simply following guidelines. It is the intelligent application of evidence to individual clinical circumstances.</p>
+<h2>2. The five steps of evidence-based medicine</h2>
+<ol>
+<li><strong>ASK</strong> — Convert the clinical problem into an answerable question.</li>
+<li><strong>ACQUIRE</strong> — Find the best available research and guidelines.</li>
+<li><strong>APPRAISE</strong> — Assess validity, statistical results and relevance.</li>
+<li><strong>APPLY</strong> — Integrate the evidence with patient circumstances.</li>
+<li><strong>ASSESS</strong> — Evaluate clinical outcomes and improve practice.</li>
+</ol>
+<h2>3. Formulating clinical questions – PICO and PICOT</h2>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Patient or population</td>
+<td>Adults with hypertension</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Intervention</td>
+<td>ACE inhibitor</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Comparison</td>
+<td>Calcium channel blocker</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Outcome</td>
+<td>Stroke, mortality and adverse effects</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Time</td>
+<td>Five years</td>
+</tr>
+</tbody>
+</table>
+<p>A properly formulated question would be:</p>
+<p><em>In adults with hypertension, does treatment with an ACE inhibitor, compared with a calcium channel blocker, reduce cardiovascular events over five years?</em></p>
+<h3>Examples of clinical questions</h3>
+<table>
+<thead>
+<tr>
+<th>Presentation</th>
+<th>Evidence-based question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acute otitis media</td>
+<td>Do antibiotics improve pain sufficiently to justify adverse effects?</td>
+</tr>
+<tr>
+<td>Acute low back pain</td>
+<td>Does routine early MRI improve recovery in patients without red flags?</td>
+</tr>
+<tr>
+<td>Hyperlipidaemia</td>
+<td>How much does statin therapy reduce absolute cardiovascular risk?</td>
+</tr>
+<tr>
+<td>Suspected DVT</td>
+<td>Can a negative D-dimer safely exclude DVT in a low-risk patient?</td>
+</tr>
+<tr>
+<td>Depression</td>
+<td>How does psychological therapy compare with antidepressant treatment?</td>
+</tr>
+<tr>
+<td>Osteoporosis</td>
+<td>How many fractures are prevented by bisphosphonate therapy?</td>
+</tr>
+<tr>
+<td>Prostate cancer screening</td>
+<td>Does PSA testing reduce prostate cancer mortality, and at what cost in overdiagnosis?</td>
+</tr>
+<tr>
+<td>Atrial fibrillation</td>
+<td>Does anticoagulation provide greater stroke prevention benefit than bleeding harm?</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Hierarchy of medical evidence</h2>
+<p>SR/MA → Randomised controlled trials → Cohort studies → Case-control studies → Cross-sectional studies → Case reports, case series, expert and mechanistic evidence</p>
+<p><em>Conventional hierarchy for questions about treatment effectiveness. SR/MA = systematic review and meta-analysis.</em></p>
+<p>This hierarchy is not absolute. The most appropriate design depends on whether the question concerns treatment, diagnosis, prognosis, prevalence or adverse effects. A poorly conducted randomised trial may provide less reliable information than a well-conducted observational study.</p>
+<h2>5. Types of medical research</h2>
+<table>
+<thead>
+<tr>
+<th>Study design</th>
+<th>Method</th>
+<th>Typical clinical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case report</td>
+<td>Description of one patient</td>
+<td>Recognition of a rare adverse effect</td>
+</tr>
+<tr>
+<td>Case series</td>
+<td>Description of several patients</td>
+<td>Emerging diseases and unusual presentations</td>
+</tr>
+<tr>
+<td>Cross-sectional study</td>
+<td>Examination at one point in time</td>
+<td>Disease prevalence</td>
+</tr>
+<tr>
+<td>Case-control study</td>
+<td>Compares patients with and without disease</td>
+<td>Identifying risk factors for rare diseases</td>
+</tr>
+<tr>
+<td>Prospective cohort</td>
+<td>Follows exposed and unexposed groups</td>
+<td>Incidence, prognosis and risk factors</td>
+</tr>
+<tr>
+<td>Retrospective cohort</td>
+<td>Uses historical records</td>
+<td>Treatment outcomes and drug safety</td>
+</tr>
+<tr>
+<td>Randomised controlled trial (RCT)</td>
+<td>Randomly allocates interventions</td>
+<td>Treatment effectiveness</td>
+</tr>
+<tr>
+<td>Crossover trial</td>
+<td>Participants receive interventions sequentially</td>
+<td>Stable chronic conditions</td>
+</tr>
+<tr>
+<td>Cluster randomised trial</td>
+<td>Randomises groups or practices</td>
+<td>Healthcare delivery interventions</td>
+</tr>
+<tr>
+<td>Diagnostic accuracy study</td>
+<td>Compares a test with a reference standard</td>
+<td>Sensitivity and specificity</td>
+</tr>
+<tr>
+<td>Systematic review</td>
+<td>Structured synthesis of relevant studies</td>
+<td>Overall evidence assessment</td>
+</tr>
+<tr>
+<td>Meta-analysis</td>
+<td>Statistical pooling of study results</td>
+<td>Combined treatment effect</td>
+</tr>
+<tr>
+<td>Qualitative study</td>
+<td>Interviews and observations</td>
+<td>Patient experiences and barriers to care</td>
+</tr>
+<tr>
+<td>Economic evaluation</td>
+<td>Compares costs and health outcomes</td>
+<td>Healthcare resource allocation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cohort study</strong> — Population → Exposed / Unexposed → Time → Disease outcomes. Exposure → Outcome.</p>
+<p><strong>Case-control study</strong> — Cases (Disease) / Controls (No disease) → Look back → Previous exposure? Outcome → Previous exposure.</p>
+<h3>Important principles of randomised trials</h3>
+<p>Randomisation helps balance known and unknown confounding factors. Allocation concealment prevents recruiters from knowing the upcoming treatment allocation. Blinding reduces bias after participants have been allocated.</p>
+<p>A placebo-controlled trial compares active treatment with an inactive comparator, whereas an active-controlled trial compares two or more genuine therapeutic interventions.</p>
+<p>Intention-to-treat analysis generally evaluates participants according to their original allocation, preserving the benefits of randomisation, subject to appropriate handling of missing data.</p>
+<hr />
+<h2>Part II – Medical statistics</h2>
+<h2>6. Types of statistical data</h2>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Description</th>
+<th>Medical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal</td>
+<td>Unordered categories</td>
+<td>Blood group</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>Two categories</td>
+<td>Disease present or absent</td>
+</tr>
+<tr>
+<td>Ordinal</td>
+<td>Ordered categories</td>
+<td>NYHA functional class</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>Countable numerical values</td>
+<td>Number of asthma exacerbations</td>
+</tr>
+<tr>
+<td>Continuous</td>
+<td>Measurements along a numerical scale</td>
+<td>Blood pressure, weight, HbA1c</td>
+</tr>
+<tr>
+<td>Time-to-event</td>
+<td>Time until an outcome</td>
+<td>Survival after cancer diagnosis</td>
+</tr>
+</tbody>
+</table>
+<p>The type of data determines the most appropriate statistical analysis.</p>
+<h2>7. Measures of central tendency</h2>
+<p>Consider the following systolic blood pressure measurements:</p>
+<p>110, 120, 125, 130, 135, 140, 185 mmHg.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Meaning</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>Sum divided by number of observations</td>
+<td style="text-align: right;">135 mmHg</td>
+</tr>
+<tr>
+<td>Median</td>
+<td>Middle observation</td>
+<td style="text-align: right;">130 mmHg</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Most frequent observation</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Maximum minus minimum</td>
+<td style="text-align: right;">75 mmHg</td>
+</tr>
+</tbody>
+</table>
+<p>The mean is influenced by extreme values. The median is often a better description of skewed data such as hospital length of stay, income or certain biomarker concentrations.</p>
+<h2>8. Measures of variability</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard deviation (SD)</td>
+<td>Dispersion of observations around their mean</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td>Square of the standard deviation</td>
+</tr>
+<tr>
+<td>Interquartile range (IQR)</td>
+<td>Distance between the 25th and 75th percentiles</td>
+</tr>
+<tr>
+<td>Standard error (SE)</td>
+<td>Precision of an estimated statistic</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Difference between the highest and lowest values</td>
+</tr>
+<tr>
+<td>Coefficient of variation</td>
+<td>SD divided by mean, expressed as a percentage</td>
+</tr>
+</tbody>
+</table>
+<p>For a sample mean with independent observations:</p>
+<p>[SE=\frac{SD}{\sqrt{n}}]</p>
+<p>A larger sample generally improves the precision of the estimated mean.</p>
+<p><strong>Standard deviation describes variability among patients; standard error describes uncertainty in an estimated mean.</strong></p>
+<h2>9. Normal distribution</h2>
+<p>68.3% within 1 SD; 95.4% within 2 SD.</p>
+<p><em>Approximately 99.7% of normally distributed observations lie within three standard deviations of the mean.</em></p>
+<h3>Clinical example: Laboratory reference ranges</h3>
+<p>If a hypothetical laboratory parameter has a mean of 100 and SD of 10, approximately 95% of normally distributed healthy reference individuals would have values between 80 and 120.</p>
+<p>This also means that about 5% of healthy people could have results outside that interval.</p>
+<p>An abnormal laboratory result does not automatically indicate disease. Reference intervals must also be distinguished from diagnostic and treatment thresholds.</p>
+<h2>10. Incidence and prevalence</h2>
+<p><strong>Incidence</strong> describes the occurrence of new disease.</p>
+<p>[\text{Cumulative incidence}=\frac{\text{New cases during a period}}{\text{Population initially at risk}}]</p>
+<p><strong>Prevalence</strong> describes how much disease exists at a particular time or over a specified period.</p>
+<p>[\text{Prevalence}=\frac{\text{Existing cases}}{\text{Total population}}]</p>
+<h3>Example</h3>
+<p>A general practice has 10,000 registered patients. At the beginning of the year, 500 have diabetes. During the year, another 100 patients develop diabetes.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Calculation</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial prevalence</td>
+<td>500 ÷ 10,000</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td>Annual cumulative incidence</td>
+<td>100 ÷ 9,500</td>
+<td style="text-align: right;">1.05%</td>
+</tr>
+<tr>
+<td>End-of-year prevalence</td>
+<td>600 ÷ 10,000</td>
+<td style="text-align: right;">6%</td>
+</tr>
+</tbody>
+</table>
+<p>This simplified example assumes no deaths, migration or loss to follow-up.</p>
+<p>An incidence rate instead uses person-time, such as new cases per 1,000 person-years.</p>
+<h2>11. Other important epidemiological measurements</h2>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mortality rate</td>
+<td>Deaths in a population per unit of time</td>
+</tr>
+<tr>
+<td>Case fatality proportion</td>
+<td>Proportion of affected individuals who die from the disease within a specified period</td>
+</tr>
+<tr>
+<td>Morbidity</td>
+<td>Burden of illness, disability or complications</td>
+</tr>
+<tr>
+<td>Attack rate</td>
+<td>Proportion of an at-risk population developing illness during an outbreak</td>
+</tr>
+<tr>
+<td>Survival probability</td>
+<td>Probability of remaining alive beyond a given time</td>
+</tr>
+<tr>
+<td>DALY</td>
+<td>Disability-adjusted life year</td>
+</tr>
+<tr>
+<td>QALY</td>
+<td>Quality-adjusted life year</td>
+</tr>
+<tr>
+<td>Age-standardised rate</td>
+<td>Rate adjusted to facilitate comparison between populations with different age structures</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Part III – Measuring treatment effects</h2>
+<h2>12. Absolute risk and relative risk</h2>
+<p>Suppose a randomised trial examines whether a new medication prevents myocardial infarction over five years.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Treatment group</th>
+<th style="text-align: right;">Control group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Myocardial infarction</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>No myocardial infarction</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>Total participants</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>Event risk</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Myocardial infarctions per 1,000 patients</strong> — Without treatment: 100; With treatment: 60. Relative risk reduction: 40%; Absolute risk reduction: 4%; Number needed to treat: 25.</p>
+<h3>12.1 Control event rate (CER)</h3>
+<p>[CER=\frac{100}{1000}=0.10]</p>
+<h3>12.2 Experimental event rate (EER)</h3>
+<p>[EER=\frac{60}{1000}=0.06]</p>
+<h3>12.3 Relative risk (RR)</h3>
+<p>[RR=\frac{EER}{CER}=\frac{0.06}{0.10}=0.60]</p>
+<p>Patients receiving treatment have 60% of the event risk of untreated patients.</p>
+<table>
+<thead>
+<tr>
+<th>Relative risk</th>
+<th>Interpretation for an adverse outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR = 1</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td>RR below 1</td>
+<td>Reduced risk</td>
+</tr>
+<tr>
+<td>RR above 1</td>
+<td>Increased risk</td>
+</tr>
+</tbody>
+</table>
+<h3>12.4 Relative risk reduction (RRR)</h3>
+<p>[RRR=1-RR=1-0.60=40\%]</p>
+<h3>12.5 Absolute risk reduction (ARR)</h3>
+<p>[ARR=CER-EER=10\%-6\%=4\%]</p>
+<h3>12.6 Number needed to treat (NNT)</h3>
+<p>[NNT=\frac{1}{ARR}=\frac{1}{0.04}=25]</p>
+<p>Twenty-five comparable patients would need to receive treatment for five years to prevent one additional myocardial infarction, on average.</p>
+<p>Always specify the outcome, comparator, population and duration when communicating an NNT.</p>
+<h2>13. Why absolute risk matters more to individual patients</h2>
+<p>Two medications can produce the same relative risk reduction but very different absolute benefits depending on the patient's initial risk.</p>
+<p>Assuming a treatment reduces relative risk by 30%:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Baseline risk</th>
+<th style="text-align: right;">Treated risk</th>
+<th style="text-align: right;">Absolute reduction</th>
+<th style="text-align: right;">NNT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">21%</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">0.3%</td>
+<td style="text-align: right;">334</td>
+</tr>
+</tbody>
+</table>
+<p>This is one of the most important principles in preventive medicine. The same intervention may provide substantial benefit to a high-risk patient and very little benefit to a low-risk patient.</p>
+<h3>Interactive absolute risk and treatment benefit calculator</h3>
+<p>Baseline risk: 20%. Relative risk reduction: 30%. Risk with treatment: 14.0%. Absolute reduction: 6.0%. NNT: 17.</p>
+<p>Events despite treatment • Events prevented • No event without treatment.</p>
+<p>Approximately 60 additional events prevented per 1,000 patients over the specified treatment period.</p>
+<p><em>Educational calculator: assumes a constant relative treatment effect. The pictogram is rounded to whole people.</em></p>
+<h2>14. Number needed to harm (NNH)</h2>
+<p>Suppose a medication causes gastrointestinal bleeding in 3% of treated patients compared with 1% of untreated patients.</p>
+<p>[ARI=3\%-1\%=2\%]</p>
+<p>[NNH=\frac{1}{0.02}=50]</p>
+<p>One additional gastrointestinal bleeding event would be expected for every 50 comparable patients treated over the study period.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Clinical interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NNT of 10</td>
+<td>One additional beneficial outcome per 10 patients treated</td>
+</tr>
+<tr>
+<td>NNT of 100</td>
+<td>One additional beneficial outcome per 100 patients treated</td>
+</tr>
+<tr>
+<td>NNH of 10</td>
+<td>One additional harmful outcome per 10 patients treated</td>
+</tr>
+<tr>
+<td>NNH of 1,000</td>
+<td>One additional harmful outcome per 1,000 patients treated</td>
+</tr>
+</tbody>
+</table>
+<p>Benefit and harm must also be judged according to their severity. Preventing a disabling stroke is not equivalent to causing transient nausea.</p>
+<h2>15. Odds ratio (OR)</h2>
+<p>Odds are different from probability.</p>
+<p>[\text{Odds}=\frac{p}{1-p}]</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Odds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">1:9</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">1:4</td>
+</tr>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">1:1</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">4:1</td>
+</tr>
+</tbody>
+</table>
+<p>Consider a hypothetical case-control study investigating smoking and lung cancer.</p>
+<table>
+<thead>
+<tr>
+<th>Exposure</th>
+<th style="text-align: right;">Lung cancer</th>
+<th style="text-align: right;">Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smokers</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Non-smokers</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+<p>[OR=\frac{80\times60}{40\times20}=6]</p>
+<p>The odds of previous smoking are six times higher among lung cancer cases than controls.</p>
+<p>The odds ratio is commonly used in case-control studies and logistic regression. It approximates the risk ratio in appropriate settings when the outcome is rare, but should not routinely be interpreted as relative risk.</p>
+<h2>16. Hazard ratio (HR)</h2>
+<p>The hazard ratio compares instantaneous event rates over time among individuals still at risk.</p>
+<p>It is frequently used in cancer studies, cardiovascular trials and survival analysis.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Hazard ratio</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td>Equal hazards</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.75</td>
+<td>25% lower hazard</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td>50% lower hazard</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.50</td>
+<td>50% higher hazard</td>
+</tr>
+</tbody>
+</table>
+<p>An HR of 0.75 does not necessarily mean that 25% fewer patients will die over a particular period. Absolute survival probabilities and the proportional hazards assumption must also be considered.</p>
+<h2>17. Attributable risk</h2>
+<p>Attributable risk measures the excess risk associated with an exposure.</p>
+<p>For example, if disease occurs in 15% of exposed patients and 5% of unexposed patients:</p>
+<p>[AR=15\%-5\%=10\%]</p>
+<p>The attributable fraction among exposed individuals is:</p>
+<p>[AF_e=\frac{15\%-5\%}{15\%}=66.7\%]</p>
+<p>A causal interpretation requires sufficient evidence that the exposure causes the outcome and that important confounding has been addressed.</p>
+<hr />
+<h2>Part IV – Statistical significance and uncertainty</h2>
+<h2>18. Null and alternative hypotheses</h2>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Null hypothesis (H₀)</td>
+<td>No true difference or association</td>
+</tr>
+<tr>
+<td>Alternative hypothesis (H₁)</td>
+<td>A difference or association exists</td>
+</tr>
+</tbody>
+</table>
+<p>For a trial comparing two antihypertensive drugs, the null hypothesis might state that their mean effects on systolic blood pressure are equal.</p>
+<h2>19. P-values</h2>
+<p>A p-value is the probability, assuming the null hypothesis and statistical model assumptions are true, of obtaining results at least as extreme as those observed.</p>
+<table>
+<thead>
+<tr>
+<th>P-value</th>
+<th>Interpretation using a prespecified 0.05 threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.20</td>
+<td>Not statistically significant</td>
+</tr>
+<tr>
+<td>0.07</td>
+<td>Not statistically significant</td>
+</tr>
+<tr>
+<td>0.049</td>
+<td>Statistically significant</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>Statistically significant</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>Greater evidence against the null hypothesis</td>
+</tr>
+</tbody>
+</table>
+<p>A p-value does not tell us the probability that the treatment works, the probability that the null hypothesis is true, the clinical importance of an effect or the quality of the study.</p>
+<h3>Statistical versus clinical significance</h3>
+<p>Suppose a large clinical trial finds that a new antihypertensive medication lowers systolic blood pressure by an additional 0.8 mmHg compared with an existing drug, with p = 0.001.</p>
+<p>The result is statistically significant, but the magnitude of benefit may be too small to justify additional cost, adverse effects or treatment burden for an individual patient.</p>
+<p>Conversely, a small study may find a potentially important treatment benefit without achieving statistical significance because of insufficient sample size.</p>
+<h2>20. Confidence intervals (CI)</h2>
+<p>A confidence interval expresses the precision of an estimated effect.</p>
+<p>A 95% confidence interval is constructed using a method that would capture the true parameter in approximately 95% of repeated comparable studies, assuming the statistical model is valid.</p>
+<p><strong>Interpreting 95% confidence intervals</strong> — Clear benefit; Uncertain effect; Clear harm; Imprecise result. Favours treatment / Favours control.</p>
+<p><em>Illustrative risk ratios for an undesirable clinical outcome. The vertical line at RR = 1 represents no effect.</em></p>
+<table>
+<thead>
+<tr>
+<th>Study result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR 0.70; CI 0.60–0.85</td>
+<td>Statistically significant reduction in risk</td>
+</tr>
+<tr>
+<td>RR 0.80; CI 0.50–1.20</td>
+<td>Benefit is possible, but so is harm</td>
+</tr>
+<tr>
+<td>RR 1.40; CI 1.10–1.80</td>
+<td>Statistically significant increase in risk</td>
+</tr>
+<tr>
+<td>Mean difference −5; CI −8 to −2</td>
+<td>Statistically significant reduction in the measured outcome</td>
+</tr>
+<tr>
+<td>Mean difference −5; CI −12 to +2</td>
+<td>Uncertain difference</td>
+</tr>
+</tbody>
+</table>
+<p>The null value is 1 for ratio measures and 0 for difference measures.</p>
+<p>A confidence interval describes sampling uncertainty under the specified model; it does not account automatically for bias, confounding or poor study design.</p>
+<h2>21. Type I and Type II errors</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Null hypothesis actually true</th>
+<th>Null hypothesis actually false</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reject null hypothesis</td>
+<td>Type I error</td>
+<td>Correct detection</td>
+</tr>
+<tr>
+<td>Do not reject null hypothesis</td>
+<td>Correct decision</td>
+<td>Type II error</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type I error (α)</td>
+<td>False-positive research conclusion</td>
+</tr>
+<tr>
+<td>Type II error (β)</td>
+<td>Failure to detect a real effect</td>
+</tr>
+<tr>
+<td>Statistical power</td>
+<td>Probability of detecting a specified true effect</td>
+</tr>
+<tr>
+<td>Power = 1 − β</td>
+<td>Commonly planned at 80% or 90%</td>
+</tr>
+</tbody>
+</table>
+<p>A trial with 80% power has a 20% chance of failing to detect the specified effect under its planning assumptions.</p>
+<h2>22. Sample size</h2>
+<p>Sample size requirements depend on the expected effect size, variability, event frequency, acceptable Type I error, desired statistical power and anticipated dropout.</p>
+<p>Rare outcomes generally require larger studies. A study of 100 patients might detect a substantial reduction in blood pressure but be far too small to assess whether a drug reduces cardiovascular mortality.</p>
+<h2>23. Common statistical tests</h2>
+<table>
+<thead>
+<tr>
+<th>Statistical test</th>
+<th>Used for</th>
+<th>Clinical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent t-test</td>
+<td>Comparing means in two independent groups</td>
+<td>BP with drug A versus drug B</td>
+</tr>
+<tr>
+<td>Paired t-test</td>
+<td>Comparing paired measurements</td>
+<td>HbA1c before and after treatment</td>
+</tr>
+<tr>
+<td>ANOVA</td>
+<td>Comparing means across multiple groups</td>
+<td>Three antihypertensive drugs</td>
+</tr>
+<tr>
+<td>Chi-square test</td>
+<td>Association between categorical variables</td>
+<td>Smoking status and COPD</td>
+</tr>
+<tr>
+<td>Fisher exact test</td>
+<td>Categorical data with small cell counts</td>
+<td>Rare adverse drug reactions</td>
+</tr>
+<tr>
+<td>Mann–Whitney U</td>
+<td>Rank-based comparison of independent groups</td>
+<td>Skewed length of hospital stay</td>
+</tr>
+<tr>
+<td>Wilcoxon signed-rank</td>
+<td>Rank-based paired comparison</td>
+<td>Paired symptom scores</td>
+</tr>
+<tr>
+<td>Kruskal–Wallis</td>
+<td>Rank-based comparison of multiple independent groups</td>
+<td>Pain scores across three interventions</td>
+</tr>
+<tr>
+<td>Pearson correlation</td>
+<td>Linear relationship between continuous variables</td>
+<td>Height and lung volume</td>
+</tr>
+<tr>
+<td>Spearman correlation</td>
+<td>Monotonic relationship</td>
+<td>Disease severity rank and functional impairment</td>
+</tr>
+<tr>
+<td>Linear regression</td>
+<td>Modelling a continuous outcome</td>
+<td>Predicting systolic BP</td>
+</tr>
+<tr>
+<td>Logistic regression</td>
+<td>Modelling a binary outcome</td>
+<td>Predicting diabetes</td>
+</tr>
+<tr>
+<td>Poisson regression</td>
+<td>Modelling counts or event rates</td>
+<td>Asthma exacerbation rates</td>
+</tr>
+<tr>
+<td>Cox regression</td>
+<td>Modelling time-to-event outcomes</td>
+<td>Survival after myocardial infarction</td>
+</tr>
+<tr>
+<td>Log-rank test</td>
+<td>Comparing survival curves</td>
+<td>Survival with two cancer therapies</td>
+</tr>
+<tr>
+<td>Cohen's kappa</td>
+<td>Categorical interobserver agreement beyond chance</td>
+<td>Agreement between radiologists</td>
+</tr>
+<tr>
+<td>Bland–Altman analysis</td>
+<td>Agreement between measurement methods</td>
+<td>Comparing two BP monitoring devices</td>
+</tr>
+</tbody>
+</table>
+<p>Each test has assumptions concerning the data, independence, distributions or underlying relationships that must be checked.</p>
+<h2>24. Correlation and causation</h2>
+<p>The correlation coefficient ranges from −1 to +1.</p>
+<p>Positive (r ≈ +0.9) • No clear linear relationship (r ≈ 0) • Negative (r ≈ −0.9).</p>
+<p>Correlation does not establish causation.</p>
+<p>For example, an observational study may find that coffee consumption is associated with lung cancer. Smoking may explain the apparent association if smokers consume more coffee.</p>
+<p>When evaluating causation, consider the Bradford Hill viewpoints, including temporality, consistency, strength of association, dose-response, biological plausibility and experimental evidence. These support causal reasoning but are not a definitive checklist proving causation.</p>
+<hr />
+<h2>Part V – Diagnostic statistics and interpretation of investigations</h2>
+<h2>25. Sensitivity, specificity and predictive values</h2>
+<p>These measurements help clinicians determine whether a diagnostic test is useful for excluding or confirming disease.</p>
+<p>Consider a hypothetical diagnostic test performed in 1,000 patients, of whom 100 have the disease according to an appropriate reference standard.</p>
+<p><strong>The diagnostic 2 × 2 table</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Disease present</th>
+<th style="text-align: right;">Disease absent</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive test</td>
+<td style="text-align: right;">90 True positive TP</td>
+<td style="text-align: right;">90 False positive FP</td>
+<td style="text-align: right;">180</td>
+</tr>
+<tr>
+<td>Negative test</td>
+<td style="text-align: right;">10 False negative FN</td>
+<td style="text-align: right;">810 True negative TN</td>
+<td style="text-align: right;">820</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+</tbody>
+</table>
+<p>Sensitivity: 90%. Specificity: 90%. Positive predictive value: 50%. Negative predictive value: 98.8%.</p>
+<h3>25.1 Sensitivity</h3>
+<p>The proportion of patients with disease who have a positive test.</p>
+<p>[Sensitivity=\frac{TP}{TP+FN}]</p>
+<p>[=\frac{90}{100}=90\%]</p>
+<p>A highly sensitive test produces relatively few false-negative results.</p>
+<h3>25.2 Specificity</h3>
+<p>The proportion of patients without disease who have a negative test.</p>
+<p>[Specificity=\frac{TN}{TN+FP}]</p>
+<p>[=\frac{810}{900}=90\%]</p>
+<p>A highly specific test produces relatively few false-positive results.</p>
+<h3>25.3 Positive predictive value (PPV)</h3>
+<p>The probability that a patient with a positive result actually has the disease.</p>
+<p>[PPV=\frac{TP}{TP+FP}]</p>
+<p>[=\frac{90}{180}=50\%]</p>
+<h3>25.4 Negative predictive value (NPV)</h3>
+<p>The probability that a patient with a negative result does not have the disease.</p>
+<p>[NPV=\frac{TN}{TN+FN}]</p>
+<p>[=\frac{810}{820}=98.8\%]</p>
+<h3>25.5 Other diagnostic measurements</h3>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Formula</th>
+<th style="text-align: right;">Result in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False-positive rate</td>
+<td>1 − Specificity</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td>False-negative rate</td>
+<td>1 − Sensitivity</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr>
+<td>Overall accuracy</td>
+<td>(TP + TN) ÷ Total</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr>
+<td>Disease prevalence</td>
+<td>(TP + FN) ÷ Total</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table>
+<h2>26. SnNout and SpPin</h2>
+<p>Two useful clinical mnemonics are:</p>
+<ul>
+<li><strong>SnNout:</strong> A highly sensitive test, when negative, may help rule out disease.</li>
+<li><strong>SpPin:</strong> A highly specific test, when positive, may help rule in disease.</li>
+</ul>
+<p>These are shortcuts, not universal rules. Whether a result reliably excludes or confirms disease depends on the likelihood ratio, pre-test probability, test characteristics and the consequences of diagnostic error.</p>
+<table>
+<thead>
+<tr>
+<th>Investigation</th>
+<th>Typical clinical role</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-dimer</td>
+<td>Excluding VTE in appropriate low-risk pathways</td>
+<td>Positive result is non-specific</td>
+</tr>
+<tr>
+<td>ANA</td>
+<td>Supporting evaluation for autoimmune disease</td>
+<td>Positive in some healthy individuals</td>
+</tr>
+<tr>
+<td>Anti-CCP antibodies</td>
+<td>Supporting rheumatoid arthritis diagnosis</td>
+<td>Negative result does not exclude RA</td>
+</tr>
+<tr>
+<td>Anti-dsDNA antibodies</td>
+<td>Supporting SLE diagnosis in appropriate settings</td>
+<td>Accuracy varies with assay</td>
+</tr>
+<tr>
+<td>High-sensitivity troponin</td>
+<td>Assessing myocardial injury and possible ACS</td>
+<td>Elevation is not synonymous with myocardial infarction</td>
+</tr>
+<tr>
+<td>Faecal calprotectin</td>
+<td>Helping assess intestinal inflammation</td>
+<td>Can be elevated for reasons other than IBD</td>
+</tr>
+<tr>
+<td>PSA</td>
+<td>Prostate disease assessment and selected screening</td>
+<td>Can be elevated in benign disease</td>
+</tr>
+<tr>
+<td>BNP or NT-proBNP</td>
+<td>Supporting assessment for heart failure</td>
+<td>Influenced by age, obesity, renal function and rhythm</td>
+</tr>
+</tbody>
+</table>
+<h2>27. The effect of disease prevalence on diagnostic accuracy in practice</h2>
+<p>Predictive values change substantially with disease prevalence or pre-test probability.</p>
+<p>A test with 95% sensitivity and 95% specificity may appear excellent. However, consider its performance when screening 10,000 people in a population where disease prevalence is 1%.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th style="text-align: right;">Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People with disease</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>People without disease</td>
+<td style="text-align: right;">9,900</td>
+</tr>
+<tr>
+<td>True positives</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr>
+<td>False negatives</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>False positives</td>
+<td style="text-align: right;">495</td>
+</tr>
+<tr>
+<td>True negatives</td>
+<td style="text-align: right;">9,405</td>
+</tr>
+<tr>
+<td>Total positive tests</td>
+<td style="text-align: right;">590</td>
+</tr>
+<tr>
+<td>Positive predictive value</td>
+<td style="text-align: right;">16.1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Among the 590 positive results</strong> — 95 True positive: 16.1%; 495 False positive: 83.9%.</p>
+<p>This illustrates why indiscriminate investigations in asymptomatic, low-risk patients can produce misleading results, anxiety, unnecessary referrals and further investigations.</p>
+<h2>28. Likelihood ratios</h2>
+<p>Likelihood ratios quantify how much a particular test result changes the probability of disease.</p>
+<h3>Positive likelihood ratio (LR+)</h3>
+<p>[LR+=\frac{Sensitivity}{1-Specificity}]</p>
+<h3>Negative likelihood ratio (LR−)</h3>
+<p>[LR-=\frac{1-Sensitivity}{Specificity}]</p>
+<p>For a test with 90% sensitivity and 90% specificity:</p>
+<p>[LR+=\frac{0.90}{0.10}=9]</p>
+<p>[LR-=\frac{0.10}{0.90}=0.111]</p>
+<table>
+<thead>
+<tr>
+<th>Likelihood ratio</th>
+<th>Approximate diagnostic impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LR+ above 10</td>
+<td>Large increase in disease probability</td>
+</tr>
+<tr>
+<td>LR+ 5–10</td>
+<td>Moderate increase</td>
+</tr>
+<tr>
+<td>LR+ 2–5</td>
+<td>Small increase</td>
+</tr>
+<tr>
+<td>LR of 1</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>LR− 0.2–0.5</td>
+<td>Small decrease</td>
+</tr>
+<tr>
+<td>LR− 0.1–0.2</td>
+<td>Moderate decrease</td>
+</tr>
+<tr>
+<td>LR− below 0.1</td>
+<td>Large decrease</td>
+</tr>
+</tbody>
+</table>
+<p>Likelihood ratios can be combined with clinical estimates of disease probability to calculate post-test probabilities.</p>
+<h2>29. Bayes' theorem in clinical medicine</h2>
+<p>Bayesian reasoning is the process of updating an initial estimate of disease probability when new clinical information becomes available.</p>
+<p>[\text{Pre-test odds}=\frac{p}{1-p}]</p>
+<p>[\text{Post-test odds}=\text{Pre-test odds}\times LR]</p>
+<p>[\text{Post-test probability}=\frac{\text{Post-test odds}}{1+\text{Post-test odds}}]</p>
+<h3>Example</h3>
+<p>A patient's clinical history and examination suggest a 20% probability of a particular disease. A diagnostic test has an LR+ of 9.</p>
+<p>Pre-test odds:</p>
+<p>[\frac{0.20}{0.80}=0.25]</p>
+<p>Post-test odds:</p>
+<p>[0.25\times9=2.25]</p>
+<p>Post-test probability:</p>
+<p>[\frac{2.25}{3.25}=69.2\%]</p>
+<p>A positive result increases disease probability from 20% to 69.2%.</p>
+<p>A negative result, using an LR− of 0.111, reduces it to approximately 2.7%.</p>
+<h3>Interactive diagnostic test and Bayesian probability calculator</h3>
+<p>Pre-test probability: 20%. Sensitivity: 90%. Specificity: 90%. Hypothetical population: 100 / 1,000 / 10,000. LR positive: 9.00; LR negative: 0.111.</p>
+<p>Before investigation: 20.0%; After positive test: 69.2%; After negative test: 2.7%.</p>
+<p>True positives: 180.0; False positives: 80.0; True negatives: 720.0; False negatives: 20.0.</p>
+<p><em>Expected counts may be fractional because these are calculated population averages. This is an educational calculator, not a validated disease-specific clinical decision rule.</em></p>
+<h2>30. Testing and treatment thresholds</h2>
+<p>Clinical decisions can often be understood using two probability thresholds.</p>
+<p>No further testing → Testing threshold → Investigate further → Treatment threshold → Treat or act urgently as appropriate. Probability of disease → 0% to 100%.</p>
+<p><em>Conceptual model. Actual thresholds differ between diseases, tests and treatments.</em></p>
+<p>For a dangerous disease such as bacterial meningitis, the threshold for urgent intervention is relatively low because the consequences of delayed treatment are severe.</p>
+<p>For an invasive, high-risk treatment, a much higher degree of diagnostic confidence may be necessary.</p>
+<h2>31. ROC curves and area under the curve</h2>
+<p>A receiver operating characteristic (ROC) curve illustrates how the sensitivity and false-positive rate of a test change as its diagnostic cut-off changes.</p>
+<p>Sensitivity versus False-positive rate (1 − specificity). Better discrimination / Chance.</p>
+<p><em>Illustrative ROC curves: curves closer to the upper-left corner generally show better discrimination.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">AUC</th>
+<th>Broad interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td>Chance-level discrimination</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.60–0.69</td>
+<td>Limited discrimination</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.70–0.79</td>
+<td>Moderate discrimination</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.80–0.89</td>
+<td>Good discrimination</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.90–1.00</td>
+<td>Excellent to perfect discrimination</td>
+</tr>
+</tbody>
+</table>
+<p>These descriptions are approximate. A high AUC does not guarantee that a test is clinically useful.</p>
+<p><strong>Discrimination</strong> refers to distinguishing patients with and without an outcome. <strong>Calibration</strong> refers to whether predicted probabilities agree with observed outcomes.</p>
+<p>Both are important when assessing clinical prediction tools and artificial intelligence diagnostic systems.</p>
+<hr />
+<h2>Part VI – Systematic reviews, meta-analysis and quality of evidence</h2>
+<h2>32. Systematic reviews and meta-analyses</h2>
+<p>A systematic review uses a predefined, reproducible methodology to identify, assess and synthesise relevant research.</p>
+<p>A meta-analysis statistically combines results from sufficiently comparable studies to estimate an overall effect.</p>
+<p>Not every systematic review contains a meta-analysis, and not every meta-analysis provides reliable evidence.</p>
+<h3>Stages of a systematic review</h3>
+<ol>
+<li>Define a focused research question.</li>
+<li>Register or publish a review protocol.</li>
+<li>Establish inclusion and exclusion criteria.</li>
+<li>Conduct a comprehensive literature search.</li>
+<li>Screen eligible research articles.</li>
+<li>Extract relevant clinical and statistical data.</li>
+<li>Assess risk of bias.</li>
+<li>Pool results where clinically and statistically appropriate.</li>
+<li>Assess heterogeneity and certainty of evidence.</li>
+<li>Interpret results and implications for clinical practice.</li>
+</ol>
+<h2>33. How to read a forest plot</h2>
+<p><strong>Meta-analysis of a hypothetical treatment</strong></p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>RR (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Study A</td>
+<td>0.72 (0.50–1.04)</td>
+</tr>
+<tr>
+<td>Study B</td>
+<td>0.79 (0.61–1.02)</td>
+</tr>
+<tr>
+<td>Study C</td>
+<td>0.68 (0.45–1.03)</td>
+</tr>
+<tr>
+<td>Study D</td>
+<td>0.82 (0.67–1.00)</td>
+</tr>
+<tr>
+<td>Study E</td>
+<td>1.02 (0.80–1.30)</td>
+</tr>
+<tr>
+<td>Pooled effect</td>
+<td>0.82 (0.74–0.91)</td>
+</tr>
+</tbody>
+</table>
+<p>Favours treatment / Favours control.</p>
+<p><em>Simulated forest plot for teaching purposes; not results from an actual meta-analysis.</em></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertical line</td>
+<td>Line of no effect</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>Individual study's estimated treatment effect</td>
+</tr>
+<tr>
+<td>Square size</td>
+<td>Relative statistical weight of the study</td>
+</tr>
+<tr>
+<td>Horizontal line</td>
+<td>Confidence interval</td>
+</tr>
+<tr>
+<td>Diamond</td>
+<td>Pooled treatment effect</td>
+</tr>
+<tr>
+<td>Diamond width</td>
+<td>Confidence interval of pooled estimate</td>
+</tr>
+</tbody>
+</table>
+<p>In the example above, the hypothetical pooled RR is 0.82, suggesting an 18% relative reduction in the adverse outcome.</p>
+<p>The pooled confidence interval excludes 1, making the combined result statistically significant at the conventional level.</p>
+<h2>34. Heterogeneity</h2>
+<p>Heterogeneity refers to differences between studies.</p>
+<p>Clinical heterogeneity includes differences in populations, interventions, comparators and outcomes. Methodological heterogeneity arises from differences in research design. Statistical heterogeneity describes variation in estimated effects beyond that expected from sampling error.</p>
+<h3>I² statistic</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">I²</th>
+<th>Approximate interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0–40%</td>
+<td>May be unimportant</td>
+</tr>
+<tr>
+<td style="text-align: right;">30–60%</td>
+<td>May represent moderate heterogeneity</td>
+</tr>
+<tr>
+<td style="text-align: right;">50–90%</td>
+<td>May represent substantial heterogeneity</td>
+</tr>
+<tr>
+<td style="text-align: right;">75–100%</td>
+<td>May represent considerable heterogeneity</td>
+</tr>
+</tbody>
+</table>
+<p>The ranges deliberately overlap. Interpretation depends on the magnitude and direction of effects, precision and clinical circumstances.</p>
+<p>A fixed-effect model generally assumes a common underlying effect. A random-effects model allows true effects to vary between studies. A prediction interval may help estimate the range of effects expected in another comparable setting.</p>
+<p>Random-effects modelling does not automatically resolve clinical heterogeneity or poor study quality.</p>
+<h2>35. Funnel plots and publication bias</h2>
+<p><strong>Approximately symmetrical</strong> — Treatment effect. No obvious asymmetry.</p>
+<p><strong>Asymmetrical</strong> — Treatment effect. Possible missing small studies.</p>
+<p>Funnel plot asymmetry may suggest publication bias, selective reporting, small-study effects or genuine differences between studies. It is not proof of publication bias.</p>
+<h2>36. Kaplan–Meier survival curves</h2>
+<p>Kaplan–Meier analysis estimates the probability of remaining free from an event over time while accounting for censored observations.</p>
+<p>Treatment / Control. Follow-up (years).</p>
+<p><em>Hypothetical survival curves. Small cross marks illustrate censored observations.</em></p>
+<p>Censoring occurs when a participant's final event status is not observed, for example when the study ends before the participant experiences the event.</p>
+<p>The clinician should examine the survival probabilities, hazard ratio, duration of follow-up, numbers remaining at risk and whether censoring could be informative.</p>
+<h2>37. GRADE system</h2>
+<p>GRADE stands for Grading of Recommendations, Assessment, Development and Evaluation.</p>
+<p>It assesses how confidently clinicians can rely on the evidence for a particular clinical outcome.</p>
+<table>
+<thead>
+<tr>
+<th>Certainty</th>
+<th>Clinical meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⊕⊕⊕⊕ High</td>
+<td>Very confident in the estimated effect</td>
+</tr>
+<tr>
+<td>⊕⊕⊕○ Moderate</td>
+<td>Effect probably close to the estimate, but meaningful differences are possible</td>
+</tr>
+<tr>
+<td>⊕⊕○○ Low</td>
+<td>Limited confidence in the estimated effect</td>
+</tr>
+<tr>
+<td>⊕○○○ Very low</td>
+<td>Considerable uncertainty about the true effect</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence certainty may be downgraded because of risk of bias, inconsistent results, indirect evidence, imprecision or publication bias. Certain observational findings may warrant upgrading, for example when there is a very large effect or convincing dose-response relationship.</p>
+<h3>Certainty of evidence versus strength of recommendation</h3>
+<p>These are separate concepts.</p>
+<table>
+<thead>
+<tr>
+<th>Recommendation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong recommendation</td>
+<td>The intervention is appropriate for most eligible patients</td>
+</tr>
+<tr>
+<td>Conditional recommendation</td>
+<td>Different choices may be appropriate for different patients</td>
+</tr>
+<tr>
+<td>Consensus recommendation</td>
+<td>Expert agreement informs practice where direct evidence is limited or unavailable</td>
+</tr>
+</tbody>
+</table>
+<p>A recommendation also considers the balance of benefit and harm, patient preferences, feasibility, equity, resources and costs.</p>
+<hr />
+<h2>Part VII – Bias, confounding and critical appraisal</h2>
+<h2>38. Common biases in medical research</h2>
+<table>
+<thead>
+<tr>
+<th>Bias</th>
+<th>Explanation</th>
+<th>Clinical example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection bias</td>
+<td>Participants differ systematically from the target population</td>
+<td>Drug trial excludes older, frail patients</td>
+</tr>
+<tr>
+<td>Recall bias</td>
+<td>Previous exposures are remembered differently</td>
+<td>Cancer cases recall past exposures more extensively</td>
+</tr>
+<tr>
+<td>Observer bias</td>
+<td>Investigator expectations influence observations</td>
+<td>Unblinded assessment of pain improvement</td>
+</tr>
+<tr>
+<td>Detection bias</td>
+<td>Outcomes are identified differently between groups</td>
+<td>One group undergoes more frequent imaging</td>
+</tr>
+<tr>
+<td>Attrition bias</td>
+<td>Loss to follow-up distorts results</td>
+<td>Patients with adverse effects withdraw disproportionately</td>
+</tr>
+<tr>
+<td>Performance bias</td>
+<td>Participants receive different additional care</td>
+<td>One treatment group receives more counselling</td>
+</tr>
+<tr>
+<td>Publication bias</td>
+<td>Positive results are more likely to be published</td>
+<td>Negative drug trials remain unpublished</td>
+</tr>
+<tr>
+<td>Reporting bias</td>
+<td>Selected outcomes are preferentially reported</td>
+<td>Only favourable trial endpoints are published</td>
+</tr>
+<tr>
+<td>Verification bias</td>
+<td>Reference testing depends on the initial test result</td>
+<td>Only patients with a positive test undergo biopsy</td>
+</tr>
+<tr>
+<td>Spectrum bias</td>
+<td>Test performance varies with the clinical population</td>
+<td>Diagnostic test evaluated only in severe disease</td>
+</tr>
+<tr>
+<td>Lead-time bias</td>
+<td>Earlier diagnosis appears to prolong survival without delaying death</td>
+<td>Cancer detected by screening</td>
+</tr>
+<tr>
+<td>Length-time bias</td>
+<td>Screening preferentially detects slowly progressing disease</td>
+<td>Detection of indolent tumours</td>
+</tr>
+<tr>
+<td>Immortal-time bias</td>
+<td>Participants must survive a period to enter an exposure group</td>
+<td>Retrospective treatment survival comparison</td>
+</tr>
+<tr>
+<td>Confounding by indication</td>
+<td>Reasons for prescribing treatment affect the outcome</td>
+<td>Sicker patients preferentially receive a medication</td>
+</tr>
+<tr>
+<td>Healthy-user bias</td>
+<td>Treatment users have other healthier behaviours</td>
+<td>Preventive medication users exercise more</td>
+</tr>
+<tr>
+<td>Social desirability bias</td>
+<td>Participants report socially acceptable behaviours</td>
+<td>Underreporting alcohol consumption</td>
+</tr>
+</tbody>
+</table>
+<h2>39. Confounding</h2>
+<p>A confounder is a factor that influences both the exposure and the outcome, without being an intermediate step in the causal pathway under investigation.</p>
+<p>Smoking (Confounder) → Coffee intake (Exposure); Smoking (Confounder) → Lung cancer (Outcome). Coffee intake — Apparent association — Lung cancer.</p>
+<p>Methods to control confounding include randomisation, restriction, matching, stratification, multivariable regression, propensity scores and appropriate weighting methods.</p>
+<p>Observational studies may retain residual confounding even after statistical adjustment.</p>
+<h2>40. Other statistical traps</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Clinical significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regression to the mean</td>
+<td>Extreme measurements tend to be followed by less extreme measurements even without treatment</td>
+</tr>
+<tr>
+<td>Placebo effect</td>
+<td>Expectations and therapeutic context may influence outcomes</td>
+</tr>
+<tr>
+<td>Nocebo effect</td>
+<td>Negative expectations may contribute to symptoms or perceived adverse effects</td>
+</tr>
+<tr>
+<td>Hawthorne effect</td>
+<td>Behaviour changes because participants know they are being observed</td>
+</tr>
+<tr>
+<td>Multiple comparisons</td>
+<td>Repeated statistical testing increases the likelihood of false-positive findings</td>
+</tr>
+<tr>
+<td>P-hacking</td>
+<td>Analytical choices are manipulated to obtain statistical significance</td>
+</tr>
+<tr>
+<td>HARKing</td>
+<td>A hypothesis developed after results are known is presented as prespecified</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>A predictive model performs well in development data but poorly in new patients</td>
+</tr>
+<tr>
+<td>Simpson's paradox</td>
+<td>An overall association may reverse when data are divided into relevant subgroups</td>
+</tr>
+<tr>
+<td>Ecological fallacy</td>
+<td>Population-level associations are incorrectly applied to individuals</td>
+</tr>
+<tr>
+<td>Surrogate endpoint</td>
+<td>A biomarker may improve without meaningful improvement in patient outcomes</td>
+</tr>
+</tbody>
+</table>
+<h3>Regression to the mean in general practice</h3>
+<p>A patient presents with a systolic blood pressure of 170 mmHg during a stressful consultation.</p>
+<p>One week later, without any medication adjustment, the reading is 148 mmHg.</p>
+<p>The reduction may reflect natural variability, improved measurement circumstances or regression to the mean rather than a therapeutic effect.</p>
+<p>This is one reason why repeated measurements and appropriate home or ambulatory monitoring are important.</p>
+<h2>41. Critical appraisal of a research article</h2>
+<p>A clinician should ask three fundamental questions:</p>
+<p><strong>Is the study valid? What are the results? Are the results applicable to my patient?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Questions to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research question</td>
+<td>Is it clearly defined and clinically relevant?</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Were participants representative of my patients?</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>Was the treatment adequately described?</td>
+</tr>
+<tr>
+<td>Comparator</td>
+<td>Was it placebo, usual care or an appropriate active treatment?</td>
+</tr>
+<tr>
+<td>Randomisation</td>
+<td>Was the allocation sequence genuinely random?</td>
+</tr>
+<tr>
+<td>Concealment</td>
+<td>Could investigators predict allocation?</td>
+</tr>
+<tr>
+<td>Blinding</td>
+<td>Could expectations influence assessment or care?</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Was follow-up adequate for the outcome being assessed?</td>
+</tr>
+<tr>
+<td>Missing data</td>
+<td>Were missing observations handled appropriately?</td>
+</tr>
+<tr>
+<td>Outcomes</td>
+<td>Were important patient outcomes measured?</td>
+</tr>
+<tr>
+<td>Statistics</td>
+<td>Were suitable analyses performed?</td>
+</tr>
+<tr>
+<td>Effect size</td>
+<td>Is the effect clinically meaningful?</td>
+</tr>
+<tr>
+<td>Confidence interval</td>
+<td>Is the estimated effect sufficiently precise?</td>
+</tr>
+<tr>
+<td>Harms</td>
+<td>Were adverse effects adequately measured?</td>
+</tr>
+<tr>
+<td>Subgroups</td>
+<td>Were analyses prespecified and interaction tests performed?</td>
+</tr>
+<tr>
+<td>Funding</td>
+<td>Are there significant conflicts of interest?</td>
+</tr>
+<tr>
+<td>Applicability</td>
+<td>Would this result change clinical management?</td>
+</tr>
+</tbody>
+</table>
+<h3>Internal and external validity</h3>
+<p>Internal validity describes how trustworthy the findings are within the study population.</p>
+<p>External validity describes whether the findings can reasonably be generalised to other populations and clinical settings.</p>
+<p>A medication may perform well in a trial involving relatively healthy adults aged 40–65 years, yet have less certain benefit in a frail 90-year-old with multimorbidity and polypharmacy.</p>
+<hr />
+<h2>Part VIII – Screening and preventive medicine</h2>
+<h2>42. Principles of a good screening programme</h2>
+<p>A successful screening programme should address an important health condition, detect clinically meaningful disease at a stage when intervention is beneficial, use an acceptable and sufficiently accurate test, and provide an effective pathway for confirmation, treatment and follow-up.</p>
+<p>Its overall benefits should outweigh harms and costs.</p>
+<p>Examples include bowel cancer screening, cervical screening, breast cancer screening and newborn screening.</p>
+<h2>43. Lead-time bias</h2>
+<p>Without screening: Diagnosis → 5 years → Death.</p>
+<p>With screening: Earlier diagnosis → 8 years → Death.</p>
+<p>Longer measured survival, but no extension of life.</p>
+<p>Earlier diagnosis increases the measured time from diagnosis to death even if the actual date of death remains unchanged.</p>
+<p>This is why screening programmes must be assessed using clinically meaningful outcomes, not merely improvements in five-year survival after diagnosis.</p>
+<h2>44. Overdiagnosis and overtreatment</h2>
+<p>Overdiagnosis occurs when a genuine abnormality or disease is detected that would never have caused symptoms or harm during the patient's lifetime.</p>
+<p>It is different from a false-positive test.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False-positive result</td>
+<td>Positive screening result in someone who does not have the disease</td>
+</tr>
+<tr>
+<td>Overdiagnosis</td>
+<td>A genuine indolent cancer that would never cause clinical problems</td>
+</tr>
+<tr>
+<td>Overtreatment</td>
+<td>Unnecessary treatment of an abnormality unlikely to cause harm</td>
+</tr>
+<tr>
+<td>Incidentaloma</td>
+<td>Unexpected abnormality found during unrelated imaging</td>
+</tr>
+</tbody>
+</table>
+<p>Examples include some prostate cancers, small thyroid cancers and incidental radiological abnormalities.</p>
+<hr />
+<h2>Part IX – Application of evidence-based medicine in clinical practice</h2>
+<p>The following cases demonstrate how statistics and evidence can be translated into everyday general practice. Numerical treatment effects are illustrative unless attributed to a published source.</p>
+<h2>45. Clinical case 1 – Statin therapy in cardiovascular prevention</h2>
+<p><strong>Presentation:</strong> A 60-year-old man with hypertension, elevated LDL cholesterol and a smoking history asks whether he should commence a statin.</p>
+<h3>Step 1: Define the clinical question</h3>
+<p>Will lipid-lowering treatment reduce his likelihood of myocardial infarction, stroke or another cardiovascular event sufficiently to justify the treatment burden?</p>
+<h3>Step 2: Estimate baseline risk</h3>
+<p>In Australia, the Aus CVD Risk Calculator is used for eligible primary prevention patients.</p>
+<p>The 2023 Australian guideline uses five-year cardiovascular risk categories:</p>
+<table>
+<thead>
+<tr>
+<th>Five-year risk</th>
+<th>Risk category</th>
+<th>General pharmacological approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 5%</td>
+<td>Low</td>
+<td>Lifestyle management; pharmacotherapy not routinely indicated solely on calculated risk</td>
+</tr>
+<tr>
+<td>5% to below 10%</td>
+<td>Intermediate</td>
+<td>Consider pharmacotherapy after discussing benefits and harms</td>
+</tr>
+<tr>
+<td>10% or greater</td>
+<td>High</td>
+<td>Offer lipid-modifying and BP-lowering treatment where clinically appropriate</td>
+</tr>
+</tbody>
+</table>
+<p>Certain patients, including those with familial hypercholesterolaemia or moderate-to-severe CKD, may be classified as high risk without using the calculator. Established cardiovascular disease requires a secondary prevention approach.</p>
+<h3>Step 3: Explain absolute benefit</h3>
+<p>Assume his estimated five-year risk is 20%, and that a hypothetical treatment reduces the relative risk of the same cardiovascular endpoint by 25%.</p>
+<p>Without treatment: 20 in 100. With treatment: 15 in 100.</p>
+<p>Absolute risk reduction: 5%. Five-year NNT: 20.</p>
+<h3>Step 4: Shared decision-making</h3>
+<p>The GP could explain:</p>
+<blockquote>
+<p>Out of 100 people with a risk similar to yours, approximately 20 might experience a cardiovascular event over five years. If the medication reduced that risk by a quarter, approximately 15 would experience an event instead. That means about five additional people would avoid an event.</p>
+</blockquote>
+<h3>Step 5: Apply evidence and review</h3>
+<p>Assess lipid profile, blood pressure, comorbidities, medication interactions and patient preferences. Address smoking cessation, nutrition, physical activity and adherence. Select appropriate pharmacotherapy and arrange monitoring.</p>
+<p>The assumed 25% relative reduction is used here to demonstrate calculation rather than to predict the precise effect of a particular statin regimen.</p>
+<p>Official resource: <a href="https://www.cvdcheck.org.au/calculator">Australian Cardiovascular Disease Risk Calculator</a>.</p>
+<hr />
+<h2>46. Clinical case 2 – D-dimer in suspected pulmonary embolism</h2>
+<p><strong>Presentation:</strong> A clinically stable adult presents with pleuritic chest pain and shortness of breath.</p>
+<h3>Application of EBM</h3>
+<p>The clinician first assesses stability, oxygen saturation, heart rate, blood pressure, VTE risk factors and alternative diagnoses.</p>
+<p>An unstable patient or a patient with serious suspected PE requires urgent emergency assessment.</p>
+<p>In stable patients, validated clinical decision rules and an appropriate local diagnostic pathway can determine whether D-dimer testing or immediate imaging is indicated.</p>
+<p><strong>Suspected pulmonary embolism</strong> → Assess stability and clinical probability</p>
+<table>
+<thead>
+<tr>
+<th>Appropriate non-high probability</th>
+<th>High clinical probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use validated PERC or D-dimer pathway where applicable.</td>
+<td>Do not rely on D-dimer to exclude PE.</td>
+</tr>
+<tr>
+<td>Negative D-dimer: PE may be excluded if all pathway criteria are satisfied.</td>
+<td>Urgent hospital assessment and definitive investigation.</td>
+</tr>
+<tr>
+<td>Positive D-dimer: Proceed to appropriate imaging.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>Simplified educational pathway for non-pregnant adults. Use validated criteria, assay-specific thresholds and local protocols.</em></p>
+<p>Australian VTE guidance supports the combination of non-high pre-test probability and an appropriately negative D-dimer to exclude VTE in selected patients. A positive D-dimer alone does not diagnose PE.</p>
+<p><strong>Statistical principles:</strong> Sensitivity, negative likelihood ratio, pre-test probability, post-test probability and diagnostic thresholds.</p>
+<hr />
+<h2>47. Clinical case 3 – Antibiotics for acute otitis media</h2>
+<p><strong>Presentation:</strong> A four-year-old child has mild unilateral acute otitis media, is systemically well and has no concerning complications.</p>
+<p>The parent requests antibiotics.</p>
+<h3>Review the actual evidence</h3>
+<p>A 2023 Cochrane review of antibiotics compared with placebo reported:</p>
+<p>Additional pain benefit at 2–3 days — NNT 20. One additional child benefits for every 20 treated.</p>
+<p>Additional adverse effects — NNH 14. One additional child develops an adverse effect for every 14 treated.</p>
+<p>The review found no convincing reduction in pain at 24 hours, with a modest benefit at two to three days. Adverse effects included vomiting, diarrhoea and rash.</p>
+<h3>Translate the evidence into management</h3>
+<p>For an appropriately selected low-risk child, observation, adequate analgesia and clear follow-up instructions may be preferable to immediate antibiotics.</p>
+<p>Different considerations apply to young infants, systemically unwell children, perforation, high-risk populations, immunocompromised children or suspected complications.</p>
+<h3>Patient communication</h3>
+<blockquote>
+<p>Most children with a mild middle ear infection improve without antibiotics. Antibiotics can help some children recover a little sooner, but they also frequently cause side effects. We should manage the pain, monitor recovery and reassess if your child becomes more unwell.</p>
+</blockquote>
+<p><strong>Statistical principles:</strong> NNT, NNH, spontaneous recovery, absolute benefit and shared decision-making.</p>
+<hr />
+<h2>48. Clinical case 4 – MRI in acute low back pain</h2>
+<p><strong>Presentation:</strong> A 42-year-old man develops low back pain after lifting furniture. He has no progressive neurological deficit, systemic illness or other concerning clinical features.</p>
+<p>He requests an MRI.</p>
+<h3>Evidence-based approach</h3>
+<p>Routine early imaging is unlikely to provide clinical benefit in uncomplicated low back pain. Imaging may identify age-related abnormalities unrelated to the symptoms and lead to unnecessary interventions.</p>
+<p>The Australian Low Back Pain Clinical Care Standard recommends reserving diagnostic imaging for suspected serious pathology or other appropriate indications.</p>
+<h3>Clinical application</h3>
+<table>
+<thead>
+<tr>
+<th>Clinical assessment</th>
+<th>Management implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No concerning features</td>
+<td>Initial conservative management</td>
+</tr>
+<tr>
+<td>Progressive motor weakness</td>
+<td>Urgent assessment and appropriate imaging</td>
+</tr>
+<tr>
+<td>Suspected cauda equina syndrome</td>
+<td>Emergency referral</td>
+</tr>
+<tr>
+<td>Suspected infection or malignancy</td>
+<td>Urgent targeted investigation</td>
+</tr>
+<tr>
+<td>Persistent disabling radicular symptoms</td>
+<td>Consider imaging if results would change treatment</td>
+</tr>
+</tbody>
+</table>
+<p>Provide education, appropriate symptom relief, encouragement of activity and clear safety-netting.</p>
+<p><strong>Statistical principles:</strong> Pre-test probability, incidental findings, overdiagnosis and the clinical utility of investigations.</p>
+<hr />
+<h2>49. Clinical case 5 – Anticoagulation in atrial fibrillation</h2>
+<p><strong>Presentation:</strong> A 76-year-old patient with atrial fibrillation, hypertension and diabetes is concerned about bleeding from anticoagulants.</p>
+<p>The GP estimates thromboembolic risk using a guideline-appropriate validated risk tool, evaluates bleeding factors and discusses anticoagulation.</p>
+<p>For illustration, assume:</p>
+<table>
+<thead>
+<tr>
+<th>Annual outcome</th>
+<th style="text-align: right;">Without anticoagulation</th>
+<th style="text-align: right;">With anticoagulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stroke</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">2%</td>
+</tr>
+<tr>
+<td>Major bleeding</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">2%</td>
+</tr>
+</tbody>
+</table>
+<p>The hypothetical absolute stroke reduction is 3%, giving an NNT of 34 over one year.</p>
+<p>The hypothetical increase in major bleeding is 1%, giving an NNH of 100 over one year.</p>
+<h3>Clinical considerations</h3>
+<p>Stroke and bleeding risks must be considered separately, including their severity. Assess renal function, previous bleeding, anaemia, uncontrolled hypertension, interacting medications, falls and adherence.</p>
+<p>A bleeding risk score should help identify modifiable risk factors rather than automatically exclude anticoagulation.</p>
+<p><strong>Statistical principles:</strong> Absolute benefit, absolute harm, competing outcomes, individual risk stratification and net clinical benefit.</p>
+<hr />
+<h2>50. Clinical case 6 – PSA testing and prostate cancer screening</h2>
+<p><strong>Presentation:</strong> An asymptomatic man requests PSA testing because a friend has been diagnosed with prostate cancer.</p>
+<p>The clinical question is not simply whether PSA can detect prostate cancer. It is whether screening offers sufficient benefit to justify its potential harms for this individual.</p>
+<p>The GP considers age, family history, life expectancy, previous PSA results, relevant ancestry, patient preferences and applicable Australian screening guidance.</p>
+<table>
+<thead>
+<tr>
+<th>Potential benefit</th>
+<th>Potential harm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier detection of clinically important cancer</td>
+<td>False-positive results</td>
+</tr>
+<tr>
+<td>Potential reduction in prostate cancer mortality</td>
+<td>Anxiety and further investigations</td>
+</tr>
+<tr>
+<td>Earlier opportunity for treatment</td>
+<td>Biopsy complications</td>
+</tr>
+<tr>
+<td>Improved risk stratification</td>
+<td>Overdiagnosis and overtreatment</td>
+</tr>
+<tr>
+<td></td>
+<td>Urinary and sexual adverse effects from treatment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Statistical principles:</strong> Predictive values, screening effectiveness, lead-time bias, overdiagnosis and informed consent.</p>
+<hr />
+<h2>51. Clinical case 7 – Diabetes medication selection</h2>
+<p><strong>Presentation:</strong> A 62-year-old patient with type 2 diabetes, CKD and obesity has an HbA1c of 7.8%.</p>
+<p>A purely glucose-centred approach might focus only on which medication produces the greatest reduction in HbA1c.</p>
+<p>Evidence-based management also considers cardiovascular and renal outcomes, hypoglycaemia, weight, mortality, treatment burden and patient preferences.</p>
+<table>
+<thead>
+<tr>
+<th>Medication class</th>
+<th>Evidence-informed considerations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metformin</td>
+<td>Glycaemic efficacy, affordability, gastrointestinal effects and renal suitability</td>
+</tr>
+<tr>
+<td>SGLT2 inhibitors</td>
+<td>Cardiorenal benefits for appropriate indications, genital infections and ketoacidosis risk</td>
+</tr>
+<tr>
+<td>GLP-1 receptor agonists</td>
+<td>Glycaemic and weight benefits; cardiovascular benefits with selected agents</td>
+</tr>
+<tr>
+<td>DPP-4 inhibitors</td>
+<td>Generally low hypoglycaemia risk when used alone, modest efficacy</td>
+</tr>
+<tr>
+<td>Sulfonylureas</td>
+<td>Glycaemic efficacy, affordability, hypoglycaemia and weight gain</td>
+</tr>
+<tr>
+<td>Insulin</td>
+<td>High glucose-lowering efficacy; hypoglycaemia, weight gain and injection burden</td>
+</tr>
+</tbody>
+</table>
+<p>The choice of treatment depends on the specific medication, approved indication, renal function, comorbidities, Australian prescribing guidance, PBS eligibility and patient priorities.</p>
+<p><strong>Statistical principles:</strong> Surrogate versus patient-important endpoints, subgroup evidence, comparative effectiveness and absolute risk reduction.</p>
+<hr />
+<h2>52. Clinical case 8 – Depression and clinical rating scales</h2>
+<p><strong>Presentation:</strong> A 35-year-old patient presents with depressive symptoms and a PHQ-9 score of 17.</p>
+<p>After an agreed treatment programme, the score reduces to 9.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline score</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Follow-up score</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Absolute improvement</td>
+<td style="text-align: right;">8 points</td>
+</tr>
+<tr>
+<td>Relative improvement</td>
+<td style="text-align: right;">47.1%</td>
+</tr>
+</tbody>
+</table>
+<p>This represents substantial symptom improvement, but it does not necessarily indicate remission or full functional recovery.</p>
+<p>The clinician should also assess suicide risk, work and social functioning, adverse effects, sleep, patient-defined goals, bipolar features and ongoing psychosocial problems.</p>
+<p>A questionnaire score does not establish a psychiatric diagnosis on its own.</p>
+<p><strong>Statistical principles:</strong> Outcome measurement, response, remission, minimally important differences and monitoring treatment effectiveness.</p>
+<hr />
+<h2>53. Clinical case 9 – Multiple blood tests and false-positive results</h2>
+<p>A healthy patient requests an extensive blood test panel containing 20 unrelated parameters, each with a central 95% reference interval.</p>
+<p>If the tests were independent and the patient matched the healthy reference population:</p>
+<p>[P(\text{all normal})=0.95^{20}=35.8\%]</p>
+<p>[P(\text{at least one abnormal})=64.2\%]</p>
+<p>Number of tests: 20.</p>
+<p>Probability of at least one result outside the reference interval: 64.2%.</p>
+<p>At least one abnormal / All normal.</p>
+<p><em>Assumes independent tests, each with a 5% probability of falling outside its reference range. Real laboratory results are often correlated.</em></p>
+<p>The clinical lesson is to request investigations that address a clinical question rather than indiscriminately ordering large panels.</p>
+<hr />
+<h2>Part X – Clinical prediction rules and decision-support tools</h2>
+<h2>54. Common evidence-based clinical scores</h2>
+<table>
+<thead>
+<tr>
+<th>Clinical tool</th>
+<th>Application</th>
+<th>What it helps determine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aus CVD Risk Calculator</td>
+<td>Primary cardiovascular prevention</td>
+<td>Five-year CVD risk</td>
+</tr>
+<tr>
+<td>CHA₂DS₂-VA</td>
+<td>Atrial fibrillation</td>
+<td>Thromboembolic risk</td>
+</tr>
+<tr>
+<td>CHA₂DS₂-VASc</td>
+<td>Atrial fibrillation in applicable pathways</td>
+<td>Thromboembolic risk</td>
+</tr>
+<tr>
+<td>HAS-BLED</td>
+<td>Anticoagulation assessment</td>
+<td>Bleeding risk factors</td>
+</tr>
+<tr>
+<td>Wells score</td>
+<td>Suspected DVT or PE</td>
+<td>Pre-test probability</td>
+</tr>
+<tr>
+<td>PERC</td>
+<td>Selected very-low-risk PE patients</td>
+<td>Whether further PE testing can be avoided</td>
+</tr>
+<tr>
+<td>YEARS</td>
+<td>Suspected PE</td>
+<td>Investigation strategy</td>
+</tr>
+<tr>
+<td>Ottawa ankle rules</td>
+<td>Ankle trauma</td>
+<td>Need for radiography</td>
+</tr>
+<tr>
+<td>Canadian C-spine rule</td>
+<td>Selected trauma patients</td>
+<td>Need for cervical spine imaging</td>
+</tr>
+<tr>
+<td>Centor/McIsaac</td>
+<td>Acute sore throat</td>
+<td>Probability of streptococcal infection</td>
+</tr>
+<tr>
+<td>CRB-65</td>
+<td>Community-acquired pneumonia</td>
+<td>Severity and referral considerations</td>
+</tr>
+<tr>
+<td>CURB-65</td>
+<td>Pneumonia</td>
+<td>Mortality risk and severity</td>
+</tr>
+<tr>
+<td>Glasgow-Blatchford score</td>
+<td>Upper gastrointestinal bleeding</td>
+<td>Risk and intervention requirements</td>
+</tr>
+<tr>
+<td>Glasgow Coma Scale</td>
+<td>Neurological impairment</td>
+<td>Consciousness level</td>
+</tr>
+<tr>
+<td>STOP-BANG</td>
+<td>Obstructive sleep apnoea</td>
+<td>Screening risk</td>
+</tr>
+<tr>
+<td>Epworth Sleepiness Scale</td>
+<td>Daytime sleepiness</td>
+<td>Symptom burden</td>
+</tr>
+<tr>
+<td>PHQ-9</td>
+<td>Depression</td>
+<td>Symptom severity and treatment monitoring</td>
+</tr>
+<tr>
+<td>GAD-7</td>
+<td>Anxiety</td>
+<td>Symptom severity</td>
+</tr>
+<tr>
+<td>AUDIT-C</td>
+<td>Alcohol consumption</td>
+<td>Risky alcohol use</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>Psychological distress</td>
+<td>Distress severity</td>
+</tr>
+<tr>
+<td>FRAX</td>
+<td>Osteoporosis</td>
+<td>Ten-year fracture probability</td>
+</tr>
+<tr>
+<td>Garvan calculator</td>
+<td>Osteoporosis</td>
+<td>Fracture risk</td>
+</tr>
+<tr>
+<td>AUSDRISK</td>
+<td>Diabetes prevention</td>
+<td>Future type 2 diabetes risk</td>
+</tr>
+<tr>
+<td>4AT</td>
+<td>Suspected delirium</td>
+<td>Delirium screening</td>
+</tr>
+<tr>
+<td>GPCOG</td>
+<td>Cognitive impairment</td>
+<td>Cognitive screening</td>
+</tr>
+<tr>
+<td>Rockall score</td>
+<td>Upper gastrointestinal bleeding</td>
+<td>Adverse outcome risk</td>
+</tr>
+<tr>
+<td>MELD</td>
+<td>Advanced liver disease</td>
+<td>Prognosis</td>
+</tr>
+<tr>
+<td>Child-Pugh</td>
+<td>Cirrhosis</td>
+<td>Severity and prognostic classification</td>
+</tr>
+</tbody>
+</table>
+<p>Clinical scores are only reliable when applied to appropriate populations and according to their validated purpose.</p>
+<hr />
+<h2>Part XI – Advanced clinical statistics</h2>
+<h2>55. Superiority, non-inferiority and equivalence trials</h2>
+<table>
+<thead>
+<tr>
+<th>Trial type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superiority</td>
+<td>Demonstrate that one treatment is better than another</td>
+</tr>
+<tr>
+<td>Non-inferiority</td>
+<td>Demonstrate that a new treatment is not worse than the comparator beyond an acceptable margin</td>
+</tr>
+<tr>
+<td>Equivalence</td>
+<td>Demonstrate that differences fall within prespecified acceptable margins</td>
+</tr>
+</tbody>
+</table>
+<p>Superior / Non-inferior / Equivalent. −Δ, 0, +Δ. Favours control / Favours new treatment.</p>
+<p><em>Illustrative confidence intervals. Δ represents a prespecified clinically acceptable margin.</em></p>
+<p>Failure to demonstrate superiority is not proof of equivalence or non-inferiority.</p>
+<h2>56. Clinical outcome measurements</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary endpoint</td>
+<td>Main outcome prespecified in a study</td>
+</tr>
+<tr>
+<td>Secondary endpoint</td>
+<td>Additional outcome of interest</td>
+</tr>
+<tr>
+<td>Composite endpoint</td>
+<td>Combines multiple outcomes into one measure</td>
+</tr>
+<tr>
+<td>Surrogate endpoint</td>
+<td>Substitute marker for a clinically meaningful outcome</td>
+</tr>
+<tr>
+<td>Patient-reported outcome</td>
+<td>Outcome directly reported by the patient</td>
+</tr>
+<tr>
+<td>MCID</td>
+<td>Minimum clinically important difference</td>
+</tr>
+<tr>
+<td>Mean difference</td>
+<td>Difference between average values on the same measurement scale</td>
+</tr>
+<tr>
+<td>Standardised mean difference</td>
+<td>Difference expressed in standard deviation units</td>
+</tr>
+<tr>
+<td>Treatment response</td>
+<td>Prespecified improvement in disease manifestations</td>
+</tr>
+<tr>
+<td>Remission</td>
+<td>Disease activity or symptoms below a specified threshold</td>
+</tr>
+</tbody>
+</table>
+<p>Composite endpoints require careful appraisal. An intervention might reduce relatively minor events without reducing mortality, even though the combined outcome improves significantly.</p>
+<h2>57. Reliability, validity and agreement</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability</td>
+<td>Consistency of a measurement</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>Whether a measurement evaluates what it is intended to evaluate</td>
+</tr>
+<tr>
+<td>Repeatability</td>
+<td>Consistency under similar measurement conditions</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Consistency across different observers or settings</td>
+</tr>
+<tr>
+<td>Inter-rater reliability</td>
+<td>Agreement between observers</td>
+</tr>
+<tr>
+<td>Intra-rater reliability</td>
+<td>Consistency within the same observer</td>
+</tr>
+<tr>
+<td>Cohen's kappa</td>
+<td>Agreement for categorical outcomes beyond chance</td>
+</tr>
+<tr>
+<td>Intraclass correlation</td>
+<td>Reliability of quantitative measurements</td>
+</tr>
+</tbody>
+</table>
+<p>A blood pressure device that consistently reads 15 mmHg too high may be reliable but inaccurate.</p>
+<h2>58. Health economics</h2>
+<p>Evidence-based healthcare also considers whether resources are being used effectively.</p>
+<h3>Quality-adjusted life year (QALY)</h3>
+<p>One year lived in a health state assigned a utility of 0.8 represents 0.8 QALYs.</p>
+<h3>Disability-adjusted life year (DALY)</h3>
+<p>[DALY=YLL+YLD]</p>
+<p>Where YLL represents years of life lost and YLD represents years lived with disability.</p>
+<h3>Incremental cost-effectiveness ratio (ICER)</h3>
+<p>[ICER=\frac{Cost_B-Cost_A}{Effect_B-Effect_A}]</p>
+<p>For example, if treatment B costs $5,000 more than treatment A and produces an additional 0.25 QALYs:</p>
+<p>[ICER=\frac{5000}{0.25}=\$20,000\text{ per QALY gained}]</p>
+<p>Cost-effectiveness is relevant to Australian health technology assessment and healthcare resource allocation, but is not the same as affordability for an individual patient.</p>
+<hr />
+<h2>Part XII – Implementing EBM in general practice</h2>
+<h2>59. The evidence-based consultation model</h2>
+<ol>
+<li><strong>Patient assessment</strong> — History, examination, clinical stability, red flags.</li>
+<li><strong>Diagnostic reasoning</strong> — Generate differentials and estimate disease probability.</li>
+<li><strong>Targeted investigations</strong> — Select tests that can change diagnosis or management.</li>
+<li><strong>Evidence appraisal</strong> — Review guidelines, treatment effects and uncertainty.</li>
+<li><strong>Individualised management</strong> — Consider comorbidities, contraindications and preferences.</li>
+<li><strong>Shared decision-making</strong> — Explain options, absolute benefits, harms and alternatives.</li>
+<li><strong>Follow-up and monitoring</strong> — Evaluate response, adverse effects and adherence.</li>
+<li><strong>Reflection and improvement</strong> — Audit outcomes and update clinical practice.</li>
+</ol>
+<h2>60. Shared decision-making</h2>
+<p>Evidence-based shared decision-making requires the clinician to explain the available options, including observation or no treatment where appropriate, as well as the likely benefits, risks and uncertainty.</p>
+<p>The Australian Commission on Safety and Quality in Health Care identifies shared decision-making as an important component of safe, patient-centred healthcare.</p>
+<h3>Useful clinical questions</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What matters most to you about this condition?</td>
+<td>Identify patient priorities</td>
+</tr>
+<tr>
+<td>What are you hoping treatment will achieve?</td>
+<td>Establish expectations</td>
+</tr>
+<tr>
+<td>What concerns you about the treatment?</td>
+<td>Identify perceived harms</td>
+</tr>
+<tr>
+<td>How would you feel about taking medication every day?</td>
+<td>Explore treatment burden</td>
+</tr>
+<tr>
+<td>Would you prefer monitoring or active treatment?</td>
+<td>Understand preferences</td>
+</tr>
+<tr>
+<td>Can you explain back what we have agreed?</td>
+<td>Check understanding</td>
+</tr>
+</tbody>
+</table>
+<p>Use natural frequencies, such as 5 in 100 or 20 in 1,000, and consistent timeframes when explaining risks.</p>
+<h2>61. Clinical audit and quality improvement</h2>
+<p>Clinical audit assesses whether actual practice meets an agreed evidence-based standard.</p>
+<p>For example, a practice audits the recording of cardiovascular risk assessments in 200 eligible patients.</p>
+<p>Completed assessments: Initial audit 40%; After intervention 75%; Re-audit 90%.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Completed</th>
+<th style="text-align: right;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial audit</td>
+<td style="text-align: right;">80/200</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr>
+<td>After practice intervention</td>
+<td style="text-align: right;">150/200</td>
+<td style="text-align: right;">75%</td>
+</tr>
+<tr>
+<td>Re-audit</td>
+<td style="text-align: right;">180/200</td>
+<td style="text-align: right;">90%</td>
+</tr>
+</tbody>
+</table>
+<p>The improvement in completion rates is 50 percentage points between the initial audit and re-audit.</p>
+<p>These illustrative figures demonstrate improvement in a process measure. They do not by themselves prove improvement in clinical outcomes or establish that the practice intervention caused the change.</p>
+<p>The PDSA cycle—Plan, Do, Study, Act—can be used to implement and evaluate successive changes.</p>
+<hr />
+<h2>Part XIII – Medical statistics formula reference sheet</h2>
+<h2>62. Essential formulas for clinical practice and examinations</h2>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>Sum of observations ÷ Number</td>
+</tr>
+<tr>
+<td>Standard error of mean</td>
+<td>SD ÷ √n</td>
+</tr>
+<tr>
+<td>Prevalence</td>
+<td>Existing cases ÷ Population</td>
+</tr>
+<tr>
+<td>Cumulative incidence</td>
+<td>New cases ÷ Initially at-risk population</td>
+</tr>
+<tr>
+<td>Incidence rate</td>
+<td>New cases ÷ Person-time</td>
+</tr>
+<tr>
+<td>Control event rate</td>
+<td>Events in control group ÷ Control group size</td>
+</tr>
+<tr>
+<td>Experimental event rate</td>
+<td>Events in treatment group ÷ Treatment group size</td>
+</tr>
+<tr>
+<td>Relative risk</td>
+<td>EER ÷ CER</td>
+</tr>
+<tr>
+<td>Relative risk reduction</td>
+<td>1 − RR</td>
+</tr>
+<tr>
+<td>Absolute risk reduction</td>
+<td>CER − EER</td>
+</tr>
+<tr>
+<td>Absolute risk increase</td>
+<td>EER − CER</td>
+</tr>
+<tr>
+<td>Number needed to treat</td>
+<td>1 ÷ ARR</td>
+</tr>
+<tr>
+<td>Number needed to harm</td>
+<td>1 ÷ ARI</td>
+</tr>
+<tr>
+<td>Odds ratio</td>
+<td>ad ÷ bc</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>TP ÷ (TP + FN)</td>
+</tr>
+<tr>
+<td>Specificity</td>
+<td>TN ÷ (TN + FP)</td>
+</tr>
+<tr>
+<td>Positive predictive value</td>
+<td>TP ÷ (TP + FP)</td>
+</tr>
+<tr>
+<td>Negative predictive value</td>
+<td>TN ÷ (TN + FN)</td>
+</tr>
+<tr>
+<td>LR+</td>
+<td>Sensitivity ÷ (1 − Specificity)</td>
+</tr>
+<tr>
+<td>LR−</td>
+<td>(1 − Sensitivity) ÷ Specificity</td>
+</tr>
+<tr>
+<td>Pre-test odds</td>
+<td>Probability ÷ (1 − Probability)</td>
+</tr>
+<tr>
+<td>Post-test odds</td>
+<td>Pre-test odds × LR</td>
+</tr>
+<tr>
+<td>Post-test probability</td>
+<td>Odds ÷ (1 + Odds)</td>
+</tr>
+<tr>
+<td>Statistical power</td>
+<td>1 − β</td>
+</tr>
+<tr>
+<td>False-positive rate</td>
+<td>1 − Specificity</td>
+</tr>
+<tr>
+<td>False-negative rate</td>
+<td>1 − Sensitivity</td>
+</tr>
+<tr>
+<td>Diagnostic accuracy</td>
+<td>(TP + TN) ÷ Total</td>
+</tr>
+<tr>
+<td>Diagnostic odds ratio</td>
+<td>LR+ ÷ LR−</td>
+</tr>
+<tr>
+<td>Approximate 95% CI of mean in large samples</td>
+<td>Mean ± 1.96 × SE</td>
+</tr>
+</tbody>
+</table>
+<p>Use decimal proportions rather than whole percentages when calculating NNT and NNH. Positive NNT and NNH estimates are conventionally rounded up to the next whole patient.</p>
+<hr />
+<h2>Part XIV – Examination practice</h2>
+<h2>63. Self-assessment questions with explanations</h2>
+<p><strong>Medical statistics and EBM quiz</strong></p>
+<p><strong>1. A treatment reduces an event rate from 20% to 10%. What is the NNT?</strong></p>
+<p>A. 5; B. 10; C. 20; D. 50.</p>
+<p>Correct answer: 10. ARR = 0.20 − 0.10 = 0.10. NNT = 1 ÷ 0.10 = 10.</p>
+<p><strong>2. A test is positive in 95 of 100 patients with disease. What is its sensitivity?</strong></p>
+<p>A. 5%; B. 50%; C. 90%; D. 95%.</p>
+<p>Correct answer: 95%. Sensitivity = true positives divided by all patients with disease, giving 95%.</p>
+<p><strong>3. Which diagnostic measurement usually increases when disease prevalence increases, assuming sensitivity and specificity remain unchanged?</strong></p>
+<p>A. Sensitivity; B. Specificity; C. Positive predictive value; D. Negative predictive value.</p>
+<p>Correct answer: Positive predictive value. A positive test is more likely to represent true disease when baseline prevalence increases.</p>
+<p><strong>4. A study reports RR 0.75 with a 95% CI of 0.50–1.12. What is the appropriate interpretation?</strong></p>
+<p>A. Treatment definitely works; B. Treatment definitely causes harm; C. The result is statistically uncertain; D. The treatments are equivalent.</p>
+<p>Correct answer: The result is statistically uncertain. The interval includes the null value of 1. Both benefit and some harm are compatible with the result.</p>
+<p><strong>5. Which design is generally most appropriate for investigating rare disease risk factors?</strong></p>
+<p>A. Case-control study; B. Cross-sectional survey; C. Case report; D. Crossover trial.</p>
+<p>Correct answer: Case-control study. Case-control studies efficiently investigate previous exposures among patients with rare diseases and suitable controls.</p>
+<p><strong>6. What is a Type II statistical error?</strong></p>
+<p>A. False-positive conclusion; B. Failure to detect a true effect; C. Selection bias; D. Incorrect randomisation.</p>
+<p>Correct answer: Failure to detect a true effect. A Type II error occurs when a false null hypothesis is not rejected.</p>
+<p><strong>7. Screening increases measured survival from diagnosis without changing the date of death. Which bias is this?</strong></p>
+<p>A. Recall bias; B. Lead-time bias; C. Attrition bias; D. Observer bias.</p>
+<p>Correct answer: Lead-time bias. Lead-time bias creates an appearance of longer survival merely through earlier diagnosis.</p>
+<p><strong>8. A patient has a 20% pre-test probability of disease and a test result with LR+ of 4. What is the post-test probability?</strong></p>
+<p>A. 25%; B. 40%; C. 50%; D. 80%.</p>
+<p>Correct answer: 50%. Pre-test odds = 0.20 ÷ 0.80 = 0.25. Post-test odds = 0.25 × 4 = 1. Probability = 1 ÷ 2 = 50%.</p>
+<p><strong>9. Treatment improves a laboratory biomarker but has not demonstrated improved survival or quality of life. What is the biomarker?</strong></p>
+<p>A. Hard clinical endpoint; B. Surrogate endpoint; C. Confounder; D. Hazard ratio.</p>
+<p>Correct answer: Surrogate endpoint. A surrogate endpoint substitutes for a patient-important outcome but may not reliably predict meaningful benefit.</p>
+<p><strong>10. What is the primary purpose of allocation concealment in a randomised trial?</strong></p>
+<p>A. Prevent recruiters predicting allocation; B. Increase the number of participants; C. Ensure equal treatment adherence; D. Remove all publication bias.</p>
+<p>Correct answer: Prevent recruiters predicting allocation. Allocation concealment protects against selection bias during recruitment.</p>
+<p><strong>11. A treatment causes adverse effects in 8% of patients compared with 3% receiving placebo. What is the NNH?</strong></p>
+<p>A. 5; B. 12; C. 20; D. 33.</p>
+<p>Correct answer: 20. Absolute risk increase = 0.08 − 0.03 = 0.05. NNH = 20.</p>
+<p><strong>12. Which approach best represents evidence-based clinical practice?</strong></p>
+<p>A. Always follow guidelines regardless of patient circumstances; B. Always follow personal clinical experience; C. Use only statistically significant studies; D. Integrate evidence, clinical expertise and patient preferences.</p>
+<p>Correct answer: Integrate evidence, clinical expertise and patient preferences. EBM integrates trustworthy evidence with clinical judgement and the individual patient's goals and circumstances.</p>
+<hr />
+<h2>Part XV – Evidence-based medicine consultation checklist</h2>
+<h2>64. Checklist for the practising GP</h2>
+<p><strong>EBM clinical consultation</strong></p>
+<ul>
+<li>[ ] Determine whether the patient is clinically stable.</li>
+<li>[ ] Identify red flags and not-to-miss diagnoses.</li>
+<li>[ ] Formulate a focused clinical question.</li>
+<li>[ ] Estimate baseline disease or complication probability.</li>
+<li>[ ] Select investigations that are likely to change management.</li>
+<li>[ ] Interpret results in their clinical context.</li>
+<li>[ ] Consult relevant, trustworthy and current clinical evidence.</li>
+<li>[ ] Assess absolute treatment benefits and potential harms.</li>
+<li>[ ] Consider the strength and certainty of recommendations.</li>
+<li>[ ] Check contraindications, interactions and comorbidities.</li>
+<li>[ ] Consider patient preferences, resources and treatment burden.</li>
+<li>[ ] Discuss alternatives, including no treatment where appropriate.</li>
+<li>[ ] Agree on an individualised management plan.</li>
+<li>[ ] Document clinical reasoning and shared decisions.</li>
+<li>[ ] Provide appropriate safety-netting and follow-up.</li>
+<li>[ ] Review outcomes, treatment response and adverse effects.</li>
+</ul>
+<hr />
+<h2>Part XVI – Recommended evidence-based medicine resources</h2>
+<h2>65. Sources for Australian general practice</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Principal use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.tg.org.au/">Therapeutic Guidelines</a></td>
+<td>Evidence-based disease management</td>
+</tr>
+<tr>
+<td><a href="https://amh.net.au/">Australian Medicines Handbook</a></td>
+<td>Prescribing, interactions and adverse effects</td>
+</tr>
+<tr>
+<td><a href="https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/red-book">RACGP Red Book</a></td>
+<td>Screening and preventive medicine</td>
+</tr>
+<tr>
+<td><a href="https://immunisationhandbook.health.gov.au/">Australian Immunisation Handbook</a></td>
+<td>Immunisation recommendations</td>
+</tr>
+<tr>
+<td><a href="https://www.cochranelibrary.com/">Cochrane Library</a></td>
+<td>Systematic reviews and meta-analyses</td>
+</tr>
+<tr>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a></td>
+<td>Original medical research</td>
+</tr>
+<tr>
+<td><a href="https://www.nhmrc.gov.au/">NHMRC</a></td>
+<td>Research methods and guideline development</td>
+</tr>
+<tr>
+<td><a href="https://www.cebm.ox.ac.uk/resources/ebm-tools">Oxford Centre for Evidence-Based Medicine</a></td>
+<td>Critical appraisal and diagnostic statistics</td>
+</tr>
+<tr>
+<td><a href="https://www.safetyandquality.gov.au/">Australian Commission on Safety and Quality in Health Care</a></td>
+<td>Clinical care standards and shared decision-making</td>
+</tr>
+<tr>
+<td><a href="https://www.nice.org.uk/">NICE</a></td>
+<td>UK evidence-based guidelines</td>
+</tr>
+<tr>
+<td><a href="https://bestpractice.bmj.com/">BMJ Best Practice</a></td>
+<td>Point-of-care clinical evidence</td>
+</tr>
+<tr>
+<td><a href="https://casp-uk.net/">CASP</a></td>
+<td>Research critical appraisal checklists</td>
+</tr>
+<tr>
+<td><a href="https://www.gradeworkinggroup.org/">GRADE Working Group</a></td>
+<td>Evidence certainty and recommendations</td>
+</tr>
+<tr>
+<td><a href="https://www.equator-network.org/">EQUATOR Network</a></td>
+<td>Research reporting standards</td>
+</tr>
+<tr>
+<td><a href="https://www.cvdcheck.org.au/">Aus CVD Risk Calculator</a></td>
+<td>Individual cardiovascular risk assessment</td>
+</tr>
+</tbody>
+</table>
+<h3>Important methodological references</h3>
+<ol>
+<li>Cochrane Handbook for Systematic Reviews of Interventions – <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15">Interpreting results and drawing conclusions</a>.</li>
+<li>Cochrane Handbook – <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Effect measures and statistical estimates</a>.</li>
+<li>Cochrane Handbook – <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Meta-analysis</a>.</li>
+<li>Oxford Centre for Evidence-Based Medicine – <a href="https://www.cebm.ox.ac.uk/resources/ebm-tools/likelihood-ratios">Likelihood ratios</a>.</li>
+<li>Australian Cardiovascular Disease Risk Guideline, 2023 – <a href="https://www.cvdcheck.org.au/managing-cvd-risk">Management recommendations</a>.</li>
+<li>Venekamp RP et al. Antibiotics for acute otitis media in children. Cochrane Database of Systematic Reviews, 2023. DOI: 10.1002/14651858.CD000219.pub5.</li>
+</ol>
+<hr />
+<h2>66. The golden principles of evidence-based clinical practice</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Clinical lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treat the patient, not the laboratory result</td>
+<td>Interpret investigations in context</td>
+</tr>
+<tr>
+<td>Probability precedes investigation</td>
+<td>Establish pre-test probability before ordering tests</td>
+</tr>
+<tr>
+<td>Association is not necessarily causation</td>
+<td>Consider confounding and bias</td>
+</tr>
+<tr>
+<td>Statistical significance is not clinical significance</td>
+<td>Examine effect size and patient outcomes</td>
+</tr>
+<tr>
+<td>Relative benefit is not absolute benefit</td>
+<td>Calculate individual absolute risk reduction</td>
+</tr>
+<tr>
+<td>Absence of evidence is not evidence of absence</td>
+<td>Recognise uncertainty and inadequate statistical power</td>
+</tr>
+<tr>
+<td>Earlier diagnosis is not always better</td>
+<td>Consider overdiagnosis and lead-time bias</td>
+</tr>
+<tr>
+<td>More investigations are not always better</td>
+<td>Avoid low-value testing</td>
+</tr>
+<tr>
+<td>More treatment is not always better</td>
+<td>Consider harms, polypharmacy and treatment burden</td>
+</tr>
+<tr>
+<td>Guidelines inform rather than replace clinical judgement</td>
+<td>Individualise management</td>
+</tr>
+<tr>
+<td>Patient preferences matter</td>
+<td>Practise shared decision-making</td>
+</tr>
+<tr>
+<td>Evidence evolves</td>
+<td>Regularly update clinical knowledge</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The ultimate purpose of medical statistics is not merely to calculate numbers or establish statistical significance. It is to help clinicians make better decisions, reduce diagnostic error, prevent unnecessary treatment, improve patient outcomes and communicate uncertainty honestly.</strong></p>
+<p><em>Chapter scope:</em> This chapter has been structured for GP Atlas, postgraduate clinical examinations and everyday Australian general practice. The diagrams, interactive calculators and unattributed numerical cases are original educational illustrations; they are not validated stand-alone clinical decision-support tools.</p></div></section><hr/><section id="check-yourself"><h2>Check yourself: question book</h2><h3>Medical statistics and EBM — question book</h3>
+<p>Original educational practice questions, not official RACGP examination items. Choose one best answer for each MCQ. For each EMQ, select one best option for each vignette; options may be used once, more than once or not at all.</p>
+<h2>20 additional MCQs</h2>
+<h3>MCQ 01</h3>
+<p>A 5-year RCT reports stroke in 24/600 treated patients and 48/600 controls. What is the NNT?</p>
+<ul>
+<li>A. 12</li>
+<li>B. 25</li>
+<li>C. 50</li>
+<li>D. 75</li>
+<li>E. 100</li>
+</ul>
+<h3>MCQ 02</h3>
+<p>A treatment reduces 10-year event risk from 12% to 9%. What is the relative risk reduction?</p>
+<ul>
+<li>A. 3%</li>
+<li>B. 9%</li>
+<li>C. 12%</li>
+<li>D. 25%</li>
+<li>E. 75%</li>
+</ul>
+<h3>MCQ 03</h3>
+<p>Major bleeding occurs in 18/1,000 treated and 8/1,000 controls over one year. What is the NNH?</p>
+<ul>
+<li>A. 10</li>
+<li>B. 50</li>
+<li>C. 100</li>
+<li>D. 125</li>
+<li>E. 180</li>
+</ul>
+<h3>MCQ 04</h3>
+<p>A diagnostic test yields TP=80, FN=20, FP=180, TN=720. What is PPV?</p>
+<ul>
+<li>A. 8%</li>
+<li>B. 20%</li>
+<li>C. 30.8%</li>
+<li>D. 80%</li>
+<li>E. 97.3%</li>
+</ul>
+<h3>MCQ 05</h3>
+<p>A test has sensitivity 96% and specificity 80%. What is LR−?</p>
+<ul>
+<li>A. 0.04</li>
+<li>B. 0.05</li>
+<li>C. 0.20</li>
+<li>D. 0.80</li>
+<li>E. 4.8</li>
+</ul>
+<h3>MCQ 06</h3>
+<p>A stable patient has a 10% pre-test probability of disease. A positive test has LR+ 9. What is the post-test probability?</p>
+<ul>
+<li>A. 10%</li>
+<li>B. 25%</li>
+<li>C. 50%</li>
+<li>D. 81%</li>
+<li>E. 90%</li>
+</ul>
+<h3>MCQ 07</h3>
+<p>A study reports an adjusted OR of 2.0 for a common outcome. Which conclusion is justified?</p>
+<ul>
+<li>A. Risk doubles</li>
+<li>B. Odds double</li>
+<li>C. Absolute risk rises by 2%</li>
+<li>D. Hazard doubles</li>
+<li>E. Exposure necessarily causes disease</li>
+</ul>
+<h3>MCQ 08</h3>
+<p>An RCT reports HR 0.70 (95% CI 0.54–0.91). Which interpretation is most appropriate?</p>
+<ul>
+<li>A. 30 fewer deaths per 100 patients</li>
+<li>B. 30% lower instantaneous hazard under proportional hazards</li>
+<li>C. 30% higher survival at every time</li>
+<li>D. NNT is 3.3</li>
+<li>E. There is no significant difference</li>
+</ul>
+<h3>MCQ 09</h3>
+<p>A pain trial reports mean difference −0.4 on a 0–10 scale (95% CI −0.6 to −0.2). The prespecified clinically important difference is 1.5 points. What is the best interpretation?</p>
+<ul>
+<li>A. Clinically important benefit proven</li>
+<li>B. Statistically significant but small effect</li>
+<li>C. Equivalence proven regardless of margin</li>
+<li>D. No statistical difference</li>
+<li>E. The treatment harms patients</li>
+</ul>
+<h3>MCQ 10</h3>
+<p>A trial finds RR 0.85 (95% CI 0.55–1.31). Which conclusion is most defensible?</p>
+<ul>
+<li>A. There is no effect</li>
+<li>B. Treatments are equivalent</li>
+<li>C. Meaningful benefit and harm remain possible</li>
+<li>D. The null is true with 95% probability</li>
+<li>E. The study proves harm</li>
+</ul>
+<h3>MCQ 11</h3>
+<p>A sample of 100 patients has mean systolic BP 140 mmHg and SD 20. What is the approximate SE of the mean?</p>
+<ul>
+<li>A. 0.2</li>
+<li>B. 2</li>
+<li>C. 4</li>
+<li>D. 10</li>
+<li>E. 20</li>
+</ul>
+<h3>MCQ 12</h3>
+<p>A practice measures HbA1c in the same 60 patients before and after an intervention. Differences are approximately normal. Which test compares mean change against zero?</p>
+<ul>
+<li>A. Independent t-test</li>
+<li>B. Chi-square</li>
+<li>C. Paired t-test</li>
+<li>D. Log-rank</li>
+<li>E. Fisher exact</li>
+</ul>
+<h3>MCQ 13</h3>
+<p>Which design most efficiently studies an association between a rare cancer and past occupational exposure?</p>
+<ul>
+<li>A. Cross-sectional survey</li>
+<li>B. Case-control study</li>
+<li>C. Crossover RCT</li>
+<li>D. Case report</li>
+<li>E. Ecological study</li>
+</ul>
+<h3>MCQ 14</h3>
+<p>In an observational study, patients with the most severe heart failure preferentially receive a new drug. Their mortality is greater. What is the key potential bias?</p>
+<ul>
+<li>A. Lead-time bias</li>
+<li>B. Confounding by indication</li>
+<li>C. Recall bias</li>
+<li>D. Length-time bias</li>
+<li>E. Verification bias</li>
+</ul>
+<h3>MCQ 15</h3>
+<p>Investigators perform 30 unplanned subgroup analyses and report only one significant result. What is the principal concern?</p>
+<ul>
+<li>A. Allocation concealment</li>
+<li>B. Multiple testing and selective reporting</li>
+<li>C. High statistical power</li>
+<li>D. Non-inferiority</li>
+<li>E. Calibration</li>
+</ul>
+<h3>MCQ 16</h3>
+<p>A meta-analysis of six trials has I²=82% with effects in opposing directions. What should the reviewer do first?</p>
+<ul>
+<li>A. Accept the pooled effect without qualification</li>
+<li>B. Discard all RCTs</li>
+<li>C. Explore clinical and methodological heterogeneity</li>
+<li>D. Interpret I² as the percentage of biased trials</li>
+<li>E. Use a random-effects model and ignore variation</li>
+</ul>
+<h3>MCQ 17</h3>
+<p>A screening programme detects more indolent tumours than aggressive tumours because slow tumours remain detectable longer. Which bias explains this?</p>
+<ul>
+<li>A. Lead-time</li>
+<li>B. Length-time</li>
+<li>C. Attrition</li>
+<li>D. Recall</li>
+<li>E. Observer</li>
+</ul>
+<h3>MCQ 18</h3>
+<p>A model predicts 20% five-year risk for a group, but only 8% experience the outcome; its AUC is 0.85. What is the issue?</p>
+<ul>
+<li>A. Poor discrimination necessarily</li>
+<li>B. Poor calibration in this group</li>
+<li>C. No association</li>
+<li>D. Perfect calibration</li>
+<li>E. High sensitivity necessarily</li>
+</ul>
+<h3>MCQ 19</h3>
+<p>An active-controlled non-inferiority trial prespecifies margin −5 percentage points (positive difference favours new treatment). Difference is −1 point, 95% CI −4 to +2. What is supported?</p>
+<ul>
+<li>A. Superiority</li>
+<li>B. Non-inferiority under the specified analysis and margin</li>
+<li>C. Inferiority</li>
+<li>D. No possible benefit</li>
+<li>E. Equivalence automatically</li>
+</ul>
+<h3>MCQ 20</h3>
+<p>A frail 87-year-old with limited life expectancy is offered preventive treatment based on a trial of adults aged 45–65. Which appraisal issue is most important?</p>
+<ul>
+<li>A. The p-value must be recalculated</li>
+<li>B. External validity and individual benefit/harm</li>
+<li>C. Randomisation always fails</li>
+<li>D. All RCTs are irrelevant</li>
+<li>E. The patient must receive trial treatment</li>
+</ul>
+<h2>Five extended matching question sets</h2>
+<h3>EMQ 1: Study designs and analytic methods</h3>
+<p><strong>Options</strong></p>
+<ul>
+<li>A. Case report</li>
+<li>B. Case series</li>
+<li>C. Cross-sectional study</li>
+<li>D. Case-control study</li>
+<li>E. Prospective cohort study</li>
+<li>F. Retrospective cohort study</li>
+<li>G. Parallel-group randomised trial</li>
+<li>H. Crossover randomised trial</li>
+<li>I. Cluster randomised trial</li>
+<li>J. Diagnostic accuracy study</li>
+<li>K. Systematic review</li>
+<li>L. Qualitative interview study</li>
+</ul>
+<p><strong>Vignettes</strong></p>
+<p><strong>1.1.</strong> A researcher interviews 25 patients to understand why they decline bowel cancer screening.</p>
+<p><strong>1.2.</strong> Twenty GP clinics are randomised to electronic reminders or usual care.</p>
+<p><strong>1.3.</strong> A survey measures current asthma prevalence in 3,000 adults.</p>
+<p><strong>1.4.</strong> People with a rare tumour and matched controls are questioned about previous chemical exposure.</p>
+<p><strong>1.5.</strong> Patients with and without a baseline exposure are followed for 10 years to compare incident disease.</p>
+<p><strong>1.6.</strong> A researcher extracts past prescribing and subsequent outcomes from existing records for exposed and unexposed groups.</p>
+<p><strong>1.7.</strong> Adults with stable chronic pain receive A and B in random sequence separated by a washout.</p>
+<p><strong>1.8.</strong> Consecutive patients receive an index test and an independent reference standard.</p>
+<h3>EMQ 2: Treatment effects and epidemiological measures</h3>
+<p><strong>Options</strong></p>
+<ul>
+<li>A. Prevalence</li>
+<li>B. Cumulative incidence</li>
+<li>C. Incidence rate</li>
+<li>D. Case fatality proportion</li>
+<li>E. Relative risk</li>
+<li>F. Relative risk reduction</li>
+<li>G. Absolute risk reduction</li>
+<li>H. Number needed to treat</li>
+<li>I. Number needed to harm</li>
+<li>J. Odds ratio</li>
+<li>K. Hazard ratio</li>
+<li>L. Attributable fraction among exposed</li>
+</ul>
+<p><strong>Vignettes</strong></p>
+<p><strong>2.1.</strong> A registry reports 400 existing COPD cases among 10,000 people on 1 January.</p>
+<p><strong>2.2.</strong> Among 950 initially disease-free patients, 50 develop diabetes in a year.</p>
+<p><strong>2.3.</strong> Thirty first events occur during 1,500 person-years of follow-up.</p>
+<p><strong>2.4.</strong> Twenty of 200 patients with a particular infection die from it within 30 days.</p>
+<p><strong>2.5.</strong> A five-year trial reports 4% versus 10% adverse event risk. The clinician wants the ratio of risks.</p>
+<p><strong>2.6.</strong> A GP wants the percentage of baseline risk removed when risk falls from 10% to 4%.</p>
+<p><strong>2.7.</strong> A decision aid reports that five extra people per 100 avoid an event with treatment.</p>
+<p><strong>2.8.</strong> A drug causes 2 additional major bleeds per 100 treated; the clinician asks how many patients are treated per extra bleed.</p>
+<h3>EMQ 3: Diagnostic tests and Bayesian reasoning</h3>
+<p><strong>Options</strong></p>
+<ul>
+<li>A. Sensitivity</li>
+<li>B. Specificity</li>
+<li>C. Positive predictive value</li>
+<li>D. Negative predictive value</li>
+<li>E. Positive likelihood ratio</li>
+<li>F. Negative likelihood ratio</li>
+<li>G. Pre-test probability</li>
+<li>H. Post-test probability</li>
+<li>I. False-positive rate</li>
+<li>J. False-negative rate</li>
+<li>K. ROC area under the curve</li>
+<li>L. Calibration</li>
+</ul>
+<p><strong>Vignettes</strong></p>
+<p><strong>3.1.</strong> Of 200 people with confirmed disease, 190 test positive. Which measure is 95%?</p>
+<p><strong>3.2.</strong> Of 800 people without disease, 720 test negative. Which measure is 90%?</p>
+<p><strong>3.3.</strong> Of 270 positive tests, 90 are true positives. Which measure is 33.3%?</p>
+<p><strong>3.4.</strong> Of 730 negative results, 720 have no disease. Which measure is 98.6%?</p>
+<p><strong>3.5.</strong> A test with sensitivity 90% and specificity 95% produces a statistic of 18 for a positive result.</p>
+<p><strong>3.6.</strong> Sensitivity 95%, specificity 80%; statistic used to multiply prior odds after a negative test is 0.0625.</p>
+<p><strong>3.7.</strong> History and examination indicate 25% chance of disease before a test is obtained.</p>
+<p><strong>3.8.</strong> A risk model predicts 10% risk in a group; observed outcome frequency is 10%. Which property is illustrated?</p>
+<h3>EMQ 4: Bias and threats to validity</h3>
+<p><strong>Options</strong></p>
+<ul>
+<li>A. Recall bias</li>
+<li>B. Selection bias</li>
+<li>C. Detection bias</li>
+<li>D. Attrition bias</li>
+<li>E. Publication bias</li>
+<li>F. Verification bias</li>
+<li>G. Lead-time bias</li>
+<li>H. Length-time bias</li>
+<li>I. Confounding by indication</li>
+<li>J. Immortal-time bias</li>
+<li>K. Regression to the mean</li>
+<li>L. Overdiagnosis</li>
+</ul>
+<p><strong>Vignettes</strong></p>
+<p><strong>4.1.</strong> Patients with cancer remember past exposure more intensively than healthy controls.</p>
+<p><strong>4.2.</strong> A diagnostic test is evaluated against biopsy only in patients with positive index tests.</p>
+<p><strong>4.3.</strong> A drug trial loses many patients who experience severe side effects, with outcomes missing.</p>
+<p><strong>4.4.</strong> Trials with negative findings are disproportionately absent from the published literature.</p>
+<p><strong>4.5.</strong> Screening increases survival from diagnosis from 4 to 7 years without changing death dates.</p>
+<p><strong>4.6.</strong> A screening test preferentially identifies slow-growing disease because of a longer detectable phase.</p>
+<p><strong>4.7.</strong> A very high clinic BP decreases at repeat assessment without treatment.</p>
+<p><strong>4.8.</strong> A biopsy confirms an indolent cancer that would never cause symptoms during the patient’s lifetime.</p>
+<h3>EMQ 5: Critical appraisal, statistical inference and clinical application</h3>
+<p><strong>Options</strong></p>
+<ul>
+<li>A. Type I error</li>
+<li>B. Type II error</li>
+<li>C. Allocation concealment</li>
+<li>D. Blinding</li>
+<li>E. Intention-to-treat analysis</li>
+<li>F. Imprecision</li>
+<li>G. Indirectness</li>
+<li>H. Inconsistency</li>
+<li>I. Clinical significance</li>
+<li>J. Non-inferiority</li>
+<li>K. Shared decision-making</li>
+<li>L. Surrogate endpoint</li>
+</ul>
+<p><strong>Vignettes</strong></p>
+<p><strong>5.1.</strong> A study rejects a true null hypothesis.</p>
+<p><strong>5.2.</strong> An underpowered study fails to detect a specified genuine treatment effect.</p>
+<p><strong>5.3.</strong> Recruiters cannot see the next random assignment before enrolling patients.</p>
+<p><strong>5.4.</strong> All participants are analysed according to their assigned group regardless of crossover, with appropriate handling of missing outcomes.</p>
+<p><strong>5.5.</strong> The confidence interval spans substantial benefit, no effect and substantial harm.</p>
+<p><strong>5.6.</strong> Evidence comes solely from younger adults without CKD but the guideline question concerns frail adults with advanced CKD.</p>
+<p><strong>5.7.</strong> Trials report materially conflicting effect estimates after considering sampling error.</p>
+<p><strong>5.8.</strong> A clinician explains absolute stroke reduction, bleeding risk, alternatives and uncertainties; the patient chooses based on personal priorities.</p>
+<h2>Original 12 revision MCQs</h2>
+<h3>Revision 01</h3>
+<p>Risk falls from 20% to 10%. NNT?</p>
+<ul>
+<li>A. 5</li>
+<li>B. 10</li>
+<li>C. 20</li>
+<li>D. 50</li>
+</ul>
+<h3>Revision 02</h3>
+<p>95 of 100 diseased patients test positive. Sensitivity?</p>
+<ul>
+<li>A. 5%</li>
+<li>B. 50%</li>
+<li>C. 90%</li>
+<li>D. 95%</li>
+</ul>
+<h3>Revision 03</h3>
+<p>Which generally rises with prevalence, other test characteristics constant?</p>
+<ul>
+<li>A. Sensitivity</li>
+<li>B. Specificity</li>
+<li>C. PPV</li>
+<li>D. NPV</li>
+</ul>
+<h3>Revision 04</h3>
+<p>RR 0.75, 95% CI 0.50–1.12. Interpretation?</p>
+<ul>
+<li>A. Definitely works</li>
+<li>B. Definitely harmful</li>
+<li>C. Statistically uncertain</li>
+<li>D. Equivalent</li>
+</ul>
+<h3>Revision 05</h3>
+<p>Efficient design for rare disease risk factors?</p>
+<ul>
+<li>A. Case-control</li>
+<li>B. Cross-sectional</li>
+<li>C. Case report</li>
+<li>D. Crossover</li>
+</ul>
+<h3>Revision 06</h3>
+<p>What is Type II error?</p>
+<ul>
+<li>A. False positive</li>
+<li>B. Failure to detect true effect</li>
+<li>C. Selection bias</li>
+<li>D. Incorrect randomisation</li>
+</ul>
+<h3>Revision 07</h3>
+<p>Earlier diagnosis increases observed survival without delaying death. Bias?</p>
+<ul>
+<li>A. Recall</li>
+<li>B. Lead-time</li>
+<li>C. Attrition</li>
+<li>D. Observer</li>
+</ul>
+<h3>Revision 08</h3>
+<p>Prior probability 20%, LR+ 4. Posterior probability?</p>
+<ul>
+<li>A. 25%</li>
+<li>B. 40%</li>
+<li>C. 50%</li>
+<li>D. 80%</li>
+</ul>
+<h3>Revision 09</h3>
+<p>A laboratory marker improves without demonstrated patient benefit. Endpoint type?</p>
+<ul>
+<li>A. Hard endpoint</li>
+<li>B. Surrogate</li>
+<li>C. Confounder</li>
+<li>D. Hazard ratio</li>
+</ul>
+<h3>Revision 10</h3>
+<p>Purpose of allocation concealment?</p>
+<ul>
+<li>A. Prevent prediction of allocation</li>
+<li>B. Increase sample</li>
+<li>C. Ensure adherence</li>
+<li>D. Eliminate publication bias</li>
+</ul>
+<h3>Revision 11</h3>
+<p>Adverse effects 8% versus 3%. NNH?</p>
+<ul>
+<li>A. 5</li>
+<li>B. 12</li>
+<li>C. 20</li>
+<li>D. 33</li>
+</ul>
+<h3>Revision 12</h3>
+<p>Best EBM approach?</p>
+<ul>
+<li>A. Rigid guidelines</li>
+<li>B. Experience alone</li>
+<li>C. Significant studies only</li>
+<li>D. Evidence, expertise, patient preferences</li>
+</ul><details><summary><b>Show answers and explanations</b></summary><h3>Answer key and explanations</h3>
+<h2>20 additional MCQs</h2>
+<p><strong>MCQ 01 — B. 25:</strong> Risks 4% and 8%; ARR=4 percentage points; NNT=25.</p>
+<p><strong>MCQ 02 — D. 25%:</strong> RR=9/12=0.75; RRR=25%. ARR is 3 percentage points.</p>
+<p><strong>MCQ 03 — C. 100:</strong> ARI=10/1000=0.01; NNH=100 over one year.</p>
+<p><strong>MCQ 04 — C. 30.8%:</strong> PPV=80/(80+180)=30.8%. The sensitivity and specificity are both 80%.</p>
+<p><strong>MCQ 05 — B. 0.05:</strong> LR−=(1−0.96)/0.80=0.05.</p>
+<p><strong>MCQ 06 — C. 50%:</strong> Prior odds=1/9; posterior odds=1; posterior probability=50%.</p>
+<p><strong>MCQ 07 — B. Odds double:</strong> An OR compares odds, not risks. Adjustment does not prove causality.</p>
+<p><strong>MCQ 08 — B. 30% lower instantaneous hazard under proportional hazards:</strong> HR is a relative hazard measure, not a fixed-time absolute risk reduction.</p>
+<p><strong>MCQ 09 — B. Statistically significant but small effect:</strong> The CI excludes zero but does not reach the prespecified clinically important benefit.</p>
+<p><strong>MCQ 10 — C. Meaningful benefit and harm remain possible:</strong> The wide CI includes the null and effects in both directions; absence of significance is not proof of equivalence.</p>
+<p><strong>MCQ 11 — B. 2:</strong> SE=20/√100=2 mmHg.</p>
+<p><strong>MCQ 12 — C. Paired t-test:</strong> The observations are paired; a paired t-test analyses within-person differences.</p>
+<p><strong>MCQ 13 — B. Case-control study:</strong> Selecting cases and controls is efficient for rare outcomes; compare previous exposure using OR.</p>
+<p><strong>MCQ 14 — B. Confounding by indication:</strong> Disease severity influences prescription and mortality; the crude association may not represent harm from treatment.</p>
+<p><strong>MCQ 15 — B. Multiple testing and selective reporting:</strong> Many comparisons increase chance findings, and selective reporting exaggerates apparent evidence.</p>
+<p><strong>MCQ 16 — C. Explore clinical and methodological heterogeneity:</strong> Substantial inconsistency needs investigation; random effects cannot repair incompatible studies.</p>
+<p><strong>MCQ 17 — B. Length-time:</strong> Slow-progressing disease has a longer preclinical detectable window.</p>
+<p><strong>MCQ 18 — B. Poor calibration in this group:</strong> Good ranking discrimination can coexist with inaccurate absolute predicted probabilities.</p>
+<p><strong>MCQ 19 — B. Non-inferiority under the specified analysis and margin:</strong> Lower CI bound exceeds −5, but the CI crosses zero. Assess design, margin and analysis validity.</p>
+<p><strong>MCQ 20 — B. External validity and individual benefit/harm:</strong> Applicability, time to benefit, competing risks, adverse effects and priorities must inform the decision.</p>
+<h2>Five EMQ sets</h2>
+<h3>EMQ 1: Study designs and analytic methods</h3>
+<p><strong>1.1 — L. Qualitative interview study:</strong> Qualitative interviews explore experiences and barriers.</p>
+<p><strong>1.2 — I. Cluster randomised trial:</strong> The unit of allocation is the clinic, not the patient.</p>
+<p><strong>1.3 — C. Cross-sectional study:</strong> A cross-sectional snapshot measures prevalence.</p>
+<p><strong>1.4 — D. Case-control study:</strong> Selection by disease status defines case-control design.</p>
+<p><strong>1.5 — E. Prospective cohort study:</strong> Prospective cohort follows exposure groups forward.</p>
+<p><strong>1.6 — F. Retrospective cohort study:</strong> Retrospective cohort reconstructs follow-up from past data.</p>
+<p><strong>1.7 — H. Crossover randomised trial:</strong> Crossover trial uses within-person sequential interventions.</p>
+<p><strong>1.8 — J. Diagnostic accuracy study:</strong> Diagnostic accuracy design estimates test performance.</p>
+<h3>EMQ 2: Treatment effects and epidemiological measures</h3>
+<p><strong>2.1 — A. Prevalence:</strong> Existing cases at a point in time yield prevalence: 4%.</p>
+<p><strong>2.2 — B. Cumulative incidence:</strong> New cases / initially at risk = 5.26% cumulative incidence.</p>
+<p><strong>2.3 — C. Incidence rate:</strong> Incidence rate=20 per 1,000 person-years.</p>
+<p><strong>2.4 — D. Case fatality proportion:</strong> Case fatality=10% over 30 days.</p>
+<p><strong>2.5 — E. Relative risk:</strong> RR=0.4.</p>
+<p><strong>2.6 — F. Relative risk reduction:</strong> RRR=60%.</p>
+<p><strong>2.7 — G. Absolute risk reduction:</strong> ARR=5 percentage points.</p>
+<p><strong>2.8 — I. Number needed to harm:</strong> NNH=50.</p>
+<h3>EMQ 3: Diagnostic tests and Bayesian reasoning</h3>
+<p><strong>3.1 — A. Sensitivity:</strong> Sensitivity=190/200.</p>
+<p><strong>3.2 — B. Specificity:</strong> Specificity=720/800.</p>
+<p><strong>3.3 — C. Positive predictive value:</strong> PPV=90/270.</p>
+<p><strong>3.4 — D. Negative predictive value:</strong> NPV=720/730.</p>
+<p><strong>3.5 — E. Positive likelihood ratio:</strong> LR+=0.90/0.05=18.</p>
+<p><strong>3.6 — F. Negative likelihood ratio:</strong> LR−=0.05/0.80=0.0625.</p>
+<p><strong>3.7 — G. Pre-test probability:</strong> Pre-test probability precedes test information.</p>
+<p><strong>3.8 — L. Calibration:</strong> Calibration measures agreement between predicted and observed probabilities.</p>
+<h3>EMQ 4: Bias and threats to validity</h3>
+<p><strong>4.1 — A. Recall bias:</strong> Differential recall is recall bias.</p>
+<p><strong>4.2 — F. Verification bias:</strong> Partial verification distorts accuracy.</p>
+<p><strong>4.3 — D. Attrition bias:</strong> Differential loss to follow-up causes attrition bias.</p>
+<p><strong>4.4 — E. Publication bias:</strong> Publication bias.</p>
+<p><strong>4.5 — G. Lead-time bias:</strong> Earlier diagnosis alone causes lead-time bias.</p>
+<p><strong>4.6 — H. Length-time bias:</strong> Length-time bias.</p>
+<p><strong>4.7 — K. Regression to the mean:</strong> Regression to the mean can explain this pattern.</p>
+<p><strong>4.8 — L. Overdiagnosis:</strong> True disease that would never cause harm is overdiagnosis.</p>
+<h3>EMQ 5: Critical appraisal, statistical inference and clinical application</h3>
+<p><strong>5.1 — A. Type I error:</strong> Type I error is a false-positive inference.</p>
+<p><strong>5.2 — B. Type II error:</strong> Type II error is a false-negative inference.</p>
+<p><strong>5.3 — C. Allocation concealment:</strong> Allocation concealment protects recruitment from selection bias.</p>
+<p><strong>5.4 — E. Intention-to-treat analysis:</strong> Intention-to-treat preserves original allocation.</p>
+<p><strong>5.5 — F. Imprecision:</strong> Imprecision limits certainty.</p>
+<p><strong>5.6 — G. Indirectness:</strong> Indirectness: the studied population differs materially from the target.</p>
+<p><strong>5.7 — H. Inconsistency:</strong> Inconsistency lowers certainty where unexplained.</p>
+<p><strong>5.8 — K. Shared decision-making:</strong> Shared decision-making combines evidence and patient preferences.</p>
+<h2>Original revision MCQs</h2>
+<p><strong>Revision 01 — B. 10:</strong> ARR 0.10; NNT 10.</p>
+<p><strong>Revision 02 — D. 95%:</strong> 95/100.</p>
+<p><strong>Revision 03 — C. PPV:</strong> PPV rises.</p>
+<p><strong>Revision 04 — C. Statistically uncertain:</strong> CI includes 1.</p>
+<p><strong>Revision 05 — A. Case-control:</strong> Select cases and controls.</p>
+<p><strong>Revision 06 — B. Failure to detect true effect:</strong> Fail to reject false null.</p>
+<p><strong>Revision 07 — B. Lead-time:</strong> Lead-time.</p>
+<p><strong>Revision 08 — C. 50%:</strong> Prior odds 0.25 × 4 = 1; probability 50%.</p>
+<p><strong>Revision 09 — B. Surrogate:</strong> Surrogate endpoint.</p>
+<p><strong>Revision 10 — A. Prevent prediction of allocation:</strong> Protect enrolment from selection bias.</p>
+<p><strong>Revision 11 — C. 20:</strong> 1/0.05=20.</p>
+<p><strong>Revision 12 — D. Evidence, expertise, patient preferences:</strong> Integrate all three with clinical circumstances.</p></details></section>

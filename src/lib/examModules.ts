@@ -58,13 +58,19 @@ export const EXAM_MODULES: ExamModule[] = [
   { slug: "cns", title: "Central Nervous System & Cranial Nerves", group: "Neurology", poster: "neuro", plates: [{ key: "neuro" }] },
   { slug: "pns", title: "Peripheral Nervous System", group: "Neurology", poster: "neuro", plates: [{ key: "pns" }] },
   { slug: "gait", title: "Gait, Balance & Cerebellar", group: "Neurology", poster: "neuro" },
-  { slug: "spine", title: "Spine (Cervical, Thoracic, Lumbar & SIJ)", group: MSK, poster: "msk", plates: [{ key: "msk", match: /spine/ }], findings: [
+  { slug: "spine", title: "Spine (Cervical, Thoracic, Lumbosacral & Coccyx)", group: MSK, poster: "msk", plates: [{ key: "msk", match: /spine/ }], findings: [
     { f: "Focal midline bony tenderness", sig: "Fracture, infection, metastasis – image if red flags" },
     { f: "Positive straight leg raise 30–70° (crossed SLR more specific)", sig: "Lumbar disc herniation with L5/S1 radiculopathy" },
     { f: "Positive femoral stretch test", sig: "Upper lumbar (L2–L4) radiculopathy" },
     { f: "Modified Schober <5 cm increase", sig: "Reduced lumbar flexion – axial spondyloarthritis" },
     { f: "Saddle anaesthesia, reduced anal tone", sig: "Cauda equina syndrome – emergency MRI" },
     { f: "Spurling test reproduces arm pain", sig: "Cervical radiculopathy" },
+  ] },
+  { slug: "shoulder", title: "Shoulder", group: MSK, poster: "msk", findings: [
+    { f: "Painful arc 60–120°, positive Neer/Hawkins", sig: "Subacromial pain / rotator cuff tendinopathy" },
+    { f: "Drop arm or external rotation lag", sig: "Full-thickness rotator cuff tear" },
+    { f: "Loss of passive external rotation", sig: "Frozen shoulder or glenohumeral arthritis" },
+    { f: "Positive apprehension, relieved by relocation", sig: "Anterior instability" },
   ] },
   { slug: "hip", title: "Hip", group: MSK, poster: "msk", plates: [{ key: "msk", match: /Hip/ }], findings: [
     { f: "Positive Trendelenburg", sig: "Gluteus medius weakness, hip OA, superior gluteal nerve" },

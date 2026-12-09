@@ -44,5 +44,11 @@ for f in sorted(SRC.glob("message-*.md")):
 # owner 4 Dec 2026: merge the step-by-step cardiovascular guide into S15 (guide URL kept)
 STEP = pathlib.Path("public/chat-guides/cvs-examination.html")
 if STEP.exists(): (OUT / "cvs.html").open("a").write('<hr/><h2 id="step-by-step">Cardiovascular examination – step by step</h2>' + STEP.read_text())
+# owner 9 Dec 2026: regional spine, shoulder and joint special-test supplements
+SUP = SRC / "supplements"
+for f in sorted(SUP.glob("*.md")):
+    h = markdown.markdown(detex(f.read_text()), extensions=["tables"])
+    if f.stem == "shoulder": (OUT / "shoulder.html").write_text(h); index["shoulder"] = "Shoulder"
+    else: (OUT / f"{f.stem}.html").open("a").write("<hr/>" + h)
 (OUT / "index.json").write_text(json.dumps(index, indent=1))
 print(len(index), "modules")

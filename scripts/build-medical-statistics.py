@@ -159,3 +159,6 @@ body = f"""<h1>Medical Statistics &amp; Evidence-Based Medicine</h1>
 {"".join(f'<h2>{e(t)}</h2>{h}' for t, h in SECTIONS)}
 <h2>Explaining risk to patients</h2><ul><li>Use absolute numbers and natural frequencies: “out of 100 people like you, 4 have a stroke in 5 years without the tablet and 3 with it”.</li><li>Give NNT and NNH together; use the same denominator and time frame; pictographs (100-person icon arrays) help.</li><li>Australian CVD risk calculator (AusCVDRisk) reports 5-year absolute risk.</li></ul>"""
 open(OUT, "w").write(body); print("wrote", OUT)
+
+# owner 9 Dec 2026: re-append full owner chapter after every rebuild
+import subprocess; subprocess.run(["python3", "scripts/build-ebm-chapter.py"], check=True)

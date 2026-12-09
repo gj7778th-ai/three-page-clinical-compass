@@ -25,6 +25,7 @@ function AidsIndex() {
           <span className="font-medium">📖 {g.title}</span><span className="block text-xs text-muted-foreground">{g.what}</span>
         </Link></li>
       ))}</ul>
+      <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mb-5 block rounded-md border bg-card p-3 font-semibold hover:bg-secondary">🧮 Open EBM &amp; Statistics Atlas<span className="block text-xs font-normal text-muted-foreground">2×2 table, likelihood ratios, NNT/NNH, pre/post-test probability</span></a>
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Calculators, questionnaires &amp; scores</h2>
       <ul className="grid gap-2 sm:grid-cols-2">{GP_AIDS.filter((a) => !a.slug.startsWith("ebm-")).map((a, i) => (
         <li key={a.slug} className={tabFor(i)}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
