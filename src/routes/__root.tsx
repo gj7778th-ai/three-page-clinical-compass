@@ -1,4 +1,5 @@
 import { SelectionToolbar } from "@/components/SelectionToolbar";
+import { PictureTools } from "@/components/PictureTools";
 import { useIsOwner } from "@/lib/owner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -119,6 +120,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ReadingGuard />
       <SelectionToolbar />
+      <PictureTools />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

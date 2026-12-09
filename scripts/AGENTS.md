@@ -22,3 +22,7 @@
 - Exam sheet supplements: drafts/chat-extracts/exam-modules/supplements/<slug>.md appended by build-exam-modules.py (shoulder.md is its own sheet); full owner EBM chapter in scripts/ebm is the main body of the page (build-ebm-chapter.py, 6 owner charts from ebm-atlas.html, earlier notes under Additional notes, word-for-word test in test_medical_statistics.py); calculators at public/tools/ebm-atlas.html — why: owner 9 Dec 2026, deterministic, nothing removed.
 - Gap fills for 2-choice KFPs and short EMQ sets: scripts/fix-exam-gaps.mjs → kfp-extend-*/emq-addcases-*.json, merged by import-exam-studio.py — why: owner plan 9 Dec 2026, keys and IDs unchanged.
 - Owner EBM question book: scripts/build-ebm-questions.py → drafts/ai-generated/exam/ebm-questions.json (owner_ebm skips the MCQ length gate) — why: owner text kept verbatim.
+- Drug Safety and Lifestyle guides: scripts/build-drug-safety.py and build-lifestyle-guide.py turn PDFs in drafts/chat-extracts/raw into public/chat-guides, linked from Therapeutics — why: deterministic, bundle-free.
+- Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
+- Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
+- PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.

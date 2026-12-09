@@ -193,6 +193,40 @@ export type Database = {
         }
         Relationships: []
       }
+      picture_overrides: {
+        Row: {
+          action: string
+          caption: string | null
+          id: string
+          object_path: string | null
+          page_path: string
+          picture_key: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          caption?: string | null
+          id?: string
+          object_path?: string | null
+          page_path: string
+          picture_key: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Update: {
+          action?: string
+          caption?: string | null
+          id?: string
+          object_path?: string | null
+          page_path?: string
+          picture_key?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
       presentation_review_log: {
         Row: {
           author_id: string | null

@@ -45,19 +45,15 @@
 - Presentation worklist puts numbers in drafts/ai-generated/priority.json first — why: owner-chosen chapters get written next.
 - Guides and the 200 decision pathways: list in src/lib/pathways.ts (built by scripts/build-pathway-list.mjs from the pathway catalogue guide), pages written only by scripts/generate-guides.mjs (checkPage gate: required sections, no brands, no unsafe markup; guides backed up to drafts/chat-extracts/guides-backup and never replaced by shorter text) into public/pathways and public/chat-guides; run scripts/build-pathway-index.mjs after writing so /pathways greys out unwritten ones — why: bundle-free, zero runtime AI, content stays flagged unreviewed.
 - FPS practice stations belong to the FPS chapter (Psychiatry & Mental Health in Book), not Exam Studio — why: owner placement (1 Dec 2026).
-- Drug Safety and Lifestyle guides: scripts/build-drug-safety.py and build-lifestyle-guide.py turn PDFs in drafts/chat-extracts/raw into public/chat-guides, linked from Therapeutics — why: deterministic, bundle-free.
 
 - Highlighting in src/lib/highlight.ts (shared); tab-N colours from src/lib/tabColors.ts; PW#/G# computed from list order — why: one scheme, stable numbers.
 - GP Aids: src/lib/gpAids.ts (tested), /gp-aids — why: static, zero runtime AI.
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
 - MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
 
-- Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
 - Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
-- Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
-- PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
 - Page 1: Step 1 then Step 2; variant ddx on ddx page — why: owner.
 
 - CBD cases: see src/components/studio/AGENTS.md.
@@ -67,4 +63,3 @@
 - Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
-- Exam patients are named at load time by src/lib/patientNames.ts (seeded by item ID, display-only; stored items, IDs and keys unchanged; titles and already-named patients untouched) — why: owner 9 Dec 2026 wants names, not "a man/woman".

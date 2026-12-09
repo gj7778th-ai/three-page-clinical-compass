@@ -27,7 +27,7 @@ export function PictureEditor({ url, page }: { url: string; page: string }) {
   );
 }
 
-function PictureForm({ url, page }: { url: string; page: string }) {
+export function PictureForm({ url, page }: { url: string; page: string }) {
   const qc = useQueryClient();
   const key = ["picture-requests", url];
   const [aspects, setAspects] = useState<string[]>([]);

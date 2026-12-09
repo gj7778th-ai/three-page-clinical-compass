@@ -25,3 +25,16 @@ export async function readAttachedGuidePictures(
     return { slot_id: p.slot_id, caption: p.caption, attribution: p.attribution, url: link.signedUrl };
   });
 }
+/** Picture changes for one page: hidden pictures, and replacements with short-lived links. */
+export async function readPictureOverrides(reader: SupabaseClient<Database>, signer: SupabaseClient<Database>, page: string) {
+  const { data, error } = await reader.from('picture_overrides')
+    .select('picture_key,action,object_path,caption').eq('page_path', page).limit(500);
+  if (error) throw new Error('Picture changes unavailable');
+  const rows = data ?? [];
+  const paths = rows.map(r => r.object_path).filter((p): p is string => !!p && /^teaching\/[a-zA-Z0-9-]+\.(png|jpg|jpeg|webp)$/.test(p));
+  const links = paths.length ? (await signer.storage.from('guide-pictures').createSignedUrls(paths, 3600)).data ?? [] : [];
+  return rows.map(r => ({
+    key: r.picture_key, action: r.action as 'hide' | 'replace', caption: r.caption,
+    url: r.object_path ? links.find(l => l.path === r.object_path && !l.error)?.signedUrl ?? null : null,
+  }));
+}
