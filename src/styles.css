@@ -275,8 +275,9 @@
 body { user-select: none; }
 input, textarea, [contenteditable="true"] { user-select: text; }
 .sheet, .exam-module, .chat-guide { user-select: none; -webkit-touch-callout: none; }
+body.privileged, body.privileged .sheet, body.privileged .exam-module, body.privileged .chat-guide { user-select: text; }
 @media print {
-  body { display: none !important; }
+  body:not(.privileged) { display: none !important; }
 }
 
 .studio-panel { background: linear-gradient(135deg, var(--studio-green), color-mix(in oklch, var(--studio-green) 75%, black)); color: var(--primary-foreground); border-left: 8px solid var(--studio-rust); }

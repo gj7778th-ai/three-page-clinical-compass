@@ -1,3 +1,4 @@
+import { PageEditor } from "@/components/PageEditor";
 import { GuideDownloads } from "@/components/GuideDownloads";
 import { GuidePictureSlots } from "@/components/GuidePictureSlots";
 import { SheetNav } from "@/components/SheetNav";
@@ -64,7 +65,7 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This guide is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {(ov?.body ?? html) && (atlas ? <AtlasViewer slug={slug} html={ov?.body ?? html ?? ""} /> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} />)}
+          {(ov?.body ?? html) && (atlas ? <AtlasViewer slug={slug} html={ov?.body ?? html ?? ""} /> : <PageEditor kind="guide" id={slug} html={ov?.body ?? html ?? ""} original={html ?? ""} />)}
         </div>
       </section>
       {state === "ok" && slug === "clinical-picture-atlas" && <Link to="/signs" className="my-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">S254 Physical Signs: Recognition &amp; Interpretation – picture cards (part of this atlas)</Link>}

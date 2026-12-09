@@ -1,3 +1,4 @@
+import { useIsOwner } from "@/lib/owner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -113,8 +114,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // Content protection: no right-click menu, no print or save shortcuts.
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ReadingGuard />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
+    </QueryClientProvider>
+  );
+}
+
+/** Readers: no right-click, print, save or copy. Owner/editors: everything allowed (select, copy, paste, print). */
+function ReadingGuard() {
+  const privileged = useIsOwner();
   useEffect(() => {
+    document.body.classList.toggle("privileged", privileged);
+    if (privileged) return;
     const noMenu = (e: MouseEvent) => e.preventDefault();
     const noKeys = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
@@ -126,12 +140,6 @@ function RootComponent() {
     document.addEventListener("copy", noCopy);
     document.addEventListener("dragstart", noCopy);
     return () => { document.removeEventListener("contextmenu", noMenu); document.removeEventListener("keydown", noKeys); document.removeEventListener("copy", noCopy); document.removeEventListener("dragstart", noCopy); };
-  }, []);
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+  }, [privileged]);
+  return null;
 }

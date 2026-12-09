@@ -1,3 +1,4 @@
+import { PageEditor } from "@/components/PageEditor";
 import { SheetNav } from "@/components/SheetNav";
 import { skills as NAV_S } from "@/lib/chapters";
 const NAV_R = NAV_S.flatMap((c) => (c.ref ? [{ slug: c.ref.slug, title: c.name }] : []));
@@ -154,7 +155,7 @@ function RefPage() {
           <span className="block text-sm text-muted-foreground">Balanced eating and portions, therapeutic diets, weight loss, fitness, and rehabilitation exercises for neck, shoulder, elbow, wrist, hand, TMJ, back, knee and ankle, after surgery and after heart attack.</span>
         </Link>
       )}
-      {ov?.body || html ? <article className="ref-doc" dangerouslySetInnerHTML={{ __html: ov?.body ?? html ?? "" }} /> : <p className="text-muted-foreground">{failed ? "This page could not be loaded. Please try again." : "Loading…"}</p>}
+      {ov?.body || html ? <PageEditor kind="reference" id={slug} html={ov?.body ?? html ?? ""} original={html ?? ""} className="ref-doc" /> : <p className="text-muted-foreground">{failed ? "This page could not be loaded. Please try again." : "Loading…"}</p>}
       <OwnerToolbar kind="reference" id={slug} source={html ?? ""} format="html" />
       <SheetNav items={NAV_R} slug={slug} route="/ref/$slug" back="/book" backLabel="Back to Book" />
     </main>

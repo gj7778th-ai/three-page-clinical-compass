@@ -7,3 +7,4 @@
 - KFP practice /exam-studio/kfp uses loadFormat; SubscriberDashboard on /account: renew/cancel via Stripe portal, history via getPaymentHistory — why: one loader; Stripe hosts card changes.
 - Presentation Quick look card: src/components/QuickLookCard.tsx with data from src/lib/quickLook.ts (existing sheet fields; admin-format steps for non-clinical) — why: zero new content, zero runtime AI.
 - Picture change requests: public.picture_edit_requests (editor-only RLS via is_editor), UI src/components/PictureEditor.tsx under every procedure picture and on /owner; acted on at development time — why: owner/editors direct redraws without runtime AI.
+- Owner/editor page editing: PageEditor (src/components/PageEditor.tsx) edits /ref and /guide pages in place and saves to content_overrides; ReadingGuard in __root.tsx lifts reading protection (copy/paste/right-click/print) for owner/editors via body.privileged — why: owner edits chapters directly; readers stay protected.
