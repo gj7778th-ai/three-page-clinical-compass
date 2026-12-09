@@ -1,4 +1,23 @@
 import { GOODIES } from "@/lib/goodies";
+import { Link } from "@tanstack/react-router";
+
+/** Front-page teaser: just the app names; the apps themselves live in GP Aids. */
+export function GoodiesNames() {
+  return (
+    <section aria-labelledby="goodies-names-h">
+      <h2 id="goodies-names-h" className="mb-2 font-display text-base font-bold text-primary">
+        🎁 Goodies — clinical apps (in <Link to="/gp-aids" className="underline">GP Aids</Link>)
+      </h2>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {GOODIES.map((g) => (
+          <li key={g.href}>
+            <Link to="/gp-aids" className="font-medium text-navy underline hover:text-primary">{g.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** Owner's offline apps, grouped; each opens in a new tab so the sheet stays open. */
 export function GoodiesGrid({ title = "🎁 Goodies — clinical apps", exclude = [] }: { title?: string; exclude?: string[] }) {

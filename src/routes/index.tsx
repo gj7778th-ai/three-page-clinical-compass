@@ -1,4 +1,4 @@
-import { GoodiesGrid } from "@/components/GoodiesGrid";
+import { GoodiesNames } from "@/components/GoodiesGrid";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
 import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
@@ -89,7 +89,7 @@ function Title() {
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
           <Link to="/freebies" className="font-semibold underline text-navy">🎁 Freebies — free supplementary apps</Link>
         </div>
-        <div className="mx-auto mt-6 max-w-5xl text-left"><GoodiesGrid /></div>
+        <div className="mx-auto mt-6 max-w-5xl text-left"><GoodiesNames /></div>
       </main>
       <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
     </div>
