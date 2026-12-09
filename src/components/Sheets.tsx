@@ -114,6 +114,7 @@ export function SheetOne({ p }: { p: Presentation }) {
             {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
       </div>
+          {!nc && triage && <div className="step-arrow my-[0.5mm] text-center text-[1.6em] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2">⬇ <span className="text-[0.55em] align-middle">Step 1A → Step 2</span></div>}
           {!nc && <HistoryFull p={p} nc={nc} />}
           {!nc && p.lesionMnemonics?.length ? <Sec title="Describe the Rash – Mnemonics" color="teal">
             <div className="grid grid-cols-2 gap-[1.5mm]">{p.lesionMnemonics.map((m) => <table key={m.name} className="grid-t ddx-compact"><colgroup><col className="w-[16%]" /><col className="w-[34%]" /><col /></colgroup><thead><tr><th colSpan={3}>{m.name}</th></tr></thead><tbody>

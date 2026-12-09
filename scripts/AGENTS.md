@@ -20,3 +20,4 @@
 - Dermatology posters: scripts/add-derm-posters.py inserts owner originals (src/assets/derm-posters pointers) under 17 Dermatology in clinical-picture-atlas — why: unchanged originals, idempotent marker block.
 - Exam masterclass styling: build-exam-masterclass.py post-pass turns numbered subheadings into coloured h3 and bolds trigger/clue words, words unchanged — why: owner wants coloured subheadings without trimming.
 - Exam sheet supplements: drafts/chat-extracts/exam-modules/supplements/<slug>.md appended by build-exam-modules.py (shoulder.md is its own sheet); full owner EBM chapter in scripts/ebm re-appended by build-ebm-chapter.py; calculators at public/tools/ebm-atlas.html — why: owner 9 Dec 2026, deterministic, nothing removed.
+- Gap fills for 2-choice KFPs and short EMQ sets: scripts/fix-exam-gaps.mjs → kfp-extend-*/emq-addcases-*.json, merged by import-exam-studio.py — why: owner plan 9 Dec 2026, keys and IDs unchanged.

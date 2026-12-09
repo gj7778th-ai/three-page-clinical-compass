@@ -76,27 +76,28 @@ function EmergencySheet() {
       <p className="text-sm text-muted-foreground">{s.category}</p>
       {!empty(s["initialNotification"]) && <p className="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 p-3 italic">{String(s["initialNotification"])}</p>}
       <p className="mt-2 font-semibold text-destructive">{String(s["urgency"] ?? "")}</p>
-      <section aria-label="Rapid view" className="mt-4 grid gap-4 md:grid-cols-2">
-        {([["first30Seconds", "⏱ First 30 seconds", "border-[var(--sec-red)] bg-[color-mix(in_oklch,var(--sec-red)_8%,transparent)]", "bg-[var(--sec-red)]"], ["first5Minutes", "⏱ First 5 minutes", "border-[var(--sec-orange)] bg-[color-mix(in_oklch,var(--sec-orange)_9%,transparent)]", "bg-[var(--sec-orange)]"]] as const).filter(([k]) => !empty(s[k])).map(([k, t, box, num]) => (
-          <div key={k} className={`rounded-lg border-2 p-4 ${box}`}>
+      <section aria-label="Rapid view" className="mt-4 grid gap-0">
+        {([["first30Seconds", "⏱ First 30 seconds", "border-[var(--sec-red)] bg-[color-mix(in_oklch,var(--sec-red)_8%,transparent)]", "bg-[var(--sec-red)]"], ["first5Minutes", "⏱ First 5 minutes", "border-[var(--sec-orange)] bg-[color-mix(in_oklch,var(--sec-orange)_9%,transparent)]", "bg-[var(--sec-orange)]"]] as const).filter(([k]) => !empty(s[k])).map(([k, t, box, num], j) => (
+          <div key={k}>{j > 0 && <div aria-hidden className="my-1 text-center text-2xl font-bold leading-none text-muted-foreground">⬇</div>}<div className={`rounded-lg border-2 p-4 ${box}`}>
             <h2 className="mb-3 text-lg font-extrabold">{t}</h2>
             <ol className="space-y-3">{(Array.isArray(s[k]) ? (s[k] as unknown[]) : [s[k]]).map((x, i) => (
               <li key={i} className="grid grid-cols-[1.8rem_minmax(0,1fr)] gap-2 text-[15px] leading-relaxed"><span className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold text-white ${num}`}>{i + 1}</span><span><Kw text={String(x)} drugs={drugNames} /></span></li>
             ))}</ol>
-          </div>
+          </div></div>
         ))}
       </section>
       {!empty(s["teamDelegation"]) && <section className="mt-3 rounded-md border bg-card p-3 text-sm"><h2 className="mb-1 font-bold text-primary">Team roles</h2><Value v={s["teamDelegation"]} /></section>}
+      {meds.length > 0 && <div aria-hidden className="my-1 text-center text-2xl font-bold leading-none text-muted-foreground">⬇</div>}
       {meds.length > 0 && <section aria-label="Key doses" className="mt-3 rounded-lg border-2 border-[var(--sec-green)] bg-[color-mix(in_oklch,var(--sec-green)_7%,transparent)] p-4">
         <h2 className="mb-2 text-lg font-extrabold">💊 Key medicine doses</h2>
         <ol className="space-y-2 text-sm">{meds.map((m, i) => <li key={i}><b className="text-[var(--sec-green)]">{i + 1}. {String(m["drug"])}</b>{m["indication"] ? <> – {String(m["indication"])}</> : null}<br /><span className="font-semibold">Adult:</span> <Kw text={String(m["adult"] ?? "")} drugs={[]} />{m["child"] ? <><br /><span className="font-semibold">Child:</span> <Kw text={String(m["child"])} drugs={[]} /></> : null}</li>)}</ol>
       </section>}
       {Array.isArray(s["similarPresentations"]) && <p className="mt-3 text-sm"><b>Similar presentations:</b> {(s["similarPresentations"] as string[]).join(" · ")}</p>}
-      {TITLES.map(([k, t]) => empty(s[k]) ? null : (
-        <section key={k} className={`mt-3 rounded-md border bg-card p-3 sm:p-4 ${k === "references" ? "text-[11px] text-muted-foreground" : "text-sm"}`}>
-          <h2 className={`mb-2 font-bold ${k === "criticalErrors" ? "text-destructive" : "text-primary"} ${k === "references" ? "text-sm" : "text-lg"}`}>{t}</h2>
+      {TITLES.filter(([k]) => !empty(s[k])).map(([k, t], j) => (
+        <div key={k}><div aria-hidden className="mt-2 text-center text-2xl font-bold leading-none text-muted-foreground">⬇</div><section className={`mt-3 rounded-md border bg-card p-3 sm:p-4 ${k === "references" ? "text-[11px] text-muted-foreground" : "text-sm"}`}>
+          <h2 className={`mb-2 font-bold ${k === "criticalErrors" ? "text-destructive" : "text-primary"} ${k === "references" ? "text-sm" : "text-lg"}`}>{k === "references" ? t : `Step ${j + 1} · ${t}`}</h2>
           <Value v={s[k]} />
-        </section>
+        </section></div>
       ))}
       <OwnerToolbar kind="guide" id={`emergency-${s.id}`} source={s} />
     </main>

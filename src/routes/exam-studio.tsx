@@ -62,16 +62,18 @@ function Studio() {
       <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="mt-2 inline-block font-semibold text-primary underline">Medical Examination Masterclass – how to attempt every exam format →</Link>
       <EducationNotice />
       <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/cbd" className="rounded-md border px-4 py-2">🩺 CBD cases (170)</Link><Link to="/exam-studio/pesci" className="rounded-md border px-4 py-2">🎙 PESCI interviews (100)</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
+      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
       <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="mt-3 inline-block text-sm underline">CBD marking guide – examiner criteria →</Link>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && (<>
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-6" role="tablist">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="tablist">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
             <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-lg border p-3 text-left ${fmt === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
               <div className="font-display font-bold">{f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
             </button>); })}
+          <Link to="/exam-studio/cbd" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">CBD</div><div className="text-xs opacity-80">170 cases</div></Link>
+          <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
         </div>
         {fmt === "kfp" && <Link to="/exam-studio/kfp" className="mt-3 inline-block rounded-md border border-primary px-4 py-2 font-semibold text-primary">🔑 KFP practice quiz (marked, case by case)</Link>}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
@@ -128,7 +130,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
           return qs?.length ? <KfpQuestions questions={qs} opts={opts} renderOption={btn} /> : <ul className="mt-3 space-y-1">{opts.map((_, i) => <li key={i}>{btn(i, String.fromCharCode(65 + i))}</li>)}</ul>;
         })()}
         <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => { setDone(true); recordAttempt(it, fmt, multi ? scoreKfpPick(picked, keyed) : picked[0] === keyed[0] ? 1 : 0); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
-          : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {text(it["explanation"])} {text(it["answer_explanation_brief"])}</p>}</div>
+          : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>}</div>
         {done && Array.isArray(it['optionExplanations']) && <div className="mt-3 space-y-2">{(it['optionExplanations'] as string[]).map((explanation, i) => <p key={i}><b>{String.fromCharCode(65 + i)}.</b> {explanation}</p>)}<p className="text-destructive">{text(it['safetyNote'])}</p><p className="text-sm text-muted-foreground">{text(it['references'])}</p></div>}
       </article>);
   }
@@ -145,7 +147,7 @@ function Card({ it, fmt }: { it: Item; fmt: Format }) {
               <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
               {opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}
             </select>
-            {done && <span className={`block font-semibold ${ok ? "text-green-700" : "text-destructive"}`}>{ok ? "✓ Correct" : "✗ Incorrect"} → {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} {v.brief_explanation ? `— ${v.brief_explanation}` : ""}</span>}
+            {done && <span className={`block font-semibold ${ok ? "text-green-700" : "text-destructive"}`}>{ok ? "✓ Correct" : "✗ Incorrect"} → {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} — {v.brief_explanation || "No explanation available for this item yet."}</span>}
           </li>); })}</ol>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {!done ? <button disabled={!emq.some((x) => x !== undefined)} onClick={() => { setDone(true); recordAttempt(it, fmt, scoreEmq(emq, vs.map((v) => v.answer_index))); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answers</button>

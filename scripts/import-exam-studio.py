@@ -229,6 +229,25 @@ def main(dirs):
         for it in pools[fmt].values():
             r = rf.get((fmt, str(it.get("id") or it.get("title")), 0))
             if r and lo <= len(r["stem"].split()) <= hi: it["scenario"] = r["stem"]; it["facts"] = r["facts"]
+    # Owner plan 9 Dec 2026 (scripts/fix-exam-gaps.mjs): 2-choice KFPs gain 8 distractors; short EMQ sets gain cases.
+    kx = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/kfp-extend-*.json")):
+        for r in json.load(open(f)).get("kfp_extend", []): kx[r["key"]] = r
+    for it in pools["kfp"].values():
+        r = kx.get(str(it.get("title", "")) + "|" + str(it.get("scenario", ""))[:120])
+        if r and len(it.get("options") or []) <= 3:
+            have = {o.lower() for o in it["options"]}
+            it["options"] = it["options"] + [o for o in r["add"] if o.lower() not in have]
+            if not it.get("explanation"): it["explanation"] = r.get("explanation", "")
+            if r.get("option_by_option_v4"): it["option_by_option_v4"] = r["option_by_option_v4"]
+            it["review"] = "AI-drafted, unreviewed"
+    ec = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/emq-addcases-*.json")):
+        for r in json.load(open(f)).get("emq_addcases", []): ec[r["key"]] = r["cases"]
+    for it in pools["emq"].values():
+        c = ec.get(it.get("tk"))
+        if c and len(it.get("vignettes", [])) < 8:
+            it["vignettes"] = it["vignettes"] + [v for v in c if v["answer_index"] < len(it["options"])][:10 - len(it["vignettes"])]
     # KFP: show each embedded question on its own with its own options (kfp-split-*.json groups, keyed by id/title).
     groups = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/kfp-split-*.json")):

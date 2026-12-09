@@ -12,7 +12,7 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
   const base = enriched ?? {
     id: it.sid, title: it.title ?? 'Station', domain: text(it['topic']), difficulty: 'Difficult', exams: [],
     brief: text(it['brief'] ?? it['scenario']), scenario: text(it['scenario'] ?? it['brief']),
-    mode: 'encounter', candidateTasks: asList(it['tasks'] ?? it['candidate_tasks']), candidateTask: text(it['candidate_task'] ?? it['tasks']),
+    mode: 'encounter', candidateTasks: stationTasks(it), candidateTask: text(it['candidate_task'] ?? it['tasks']),
     patientPrompts: asList(it['patient_prompts']), actorPrompts: asList(it['actor_prompts']),
     patientOpening: text(it['simulated_patient_opening']), timing: '',
     checklist: rubric!.checklist, criticalErrors: rubric!.criticalErrors, modelAnswer: rubric!.modelAnswer,
@@ -63,4 +63,15 @@ function stampsAsViva(base: Record<string, unknown>) {
     tasks: groups.map((g) => g.map((p) => p.prompt).join("\n")),
     checklist: groups.flatMap((g, i) => g.map((p) => ({ criterion: p.options[p.correctIndex] ?? "", detail: p.explanation ?? "", marks: 2, group: `Task ${i + 1}` }))),
   };
+}
+
+/** Task list for a station: stored list, else numbered lines or sentences of the instruction text (words unchanged), so no station opens with only its story. */
+export function stationTasks(it: Item): string[] {
+  const l = asList(it['tasks'] ?? it['candidate_tasks']).map(String).filter((t) => t.trim());
+  if (l.length) return l;
+  const raw = text(it['candidate_instructions'] ?? it['candidate_task']).trim();
+  if (!raw) return [];
+  const lines = raw.split(/\n+|\s(?=\(?\d+[.)]\s)/).map((t) => t.replace(/^\(?\d+[.)]\s*/, '').trim()).filter(Boolean);
+  if (lines.length > 1) return lines;
+  return raw.split(/(?<=[.?!])\s+(?=[A-Z])/).map((t) => t.trim()).filter(Boolean);
 }

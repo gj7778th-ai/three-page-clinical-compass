@@ -85,7 +85,7 @@ function Quiz({ items, onExit }: { items: Item[]; onExit: () => void }) {
       {checked && <section className="sec green mt-3 p-4 text-sm" aria-label="Answer">
         <p className="font-bold">{it.title ? text(it.title) + " — " : ""}Score {Math.round(score * 100)}%</p>
         <p className="mt-1">Keyed: <b>{keyed.map((i) => opts[i]).join("; ")}</b></p>
-        {text(it["explanation"]) && <p className="mt-2 whitespace-pre-line">{text(it["explanation"])}</p>}
+        <p className="mt-2 whitespace-pre-line">{text(it["explanation"]) || "No explanation available for this item yet."}</p>
       </section>}
       <div className="mt-4 flex gap-2">{!checked ? <button onClick={check} className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Check answer</button> : <button onClick={next} className="rounded-md bg-primary px-4 py-2 text-primary-foreground">{at + 1 < items.length ? "Next question →" : "See score"}</button>}</div>
     </main>
