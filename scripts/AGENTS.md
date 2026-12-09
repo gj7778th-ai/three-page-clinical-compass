@@ -30,3 +30,4 @@
 - Cannabis chapters: build-cannabis-chapter.py (ten indications, from drafts/chat-extracts/cannabis/ten-indications-source.md) and build-cannabis-pharmacology.py (parsed PDF) → public/chat-guides; words kept, brands → generic, owner pictures re-placed, checked by test_cannabis_chapter.py — why: PDF line-per-heading imports were unreadable.
 - Pedigree pages genetics-master-01/-03: build-pedigree-pages.py crops boxed diagrams from the owner's PDF (CDN pointers cached in drafts/chat-extracts/pedigree-assets.json) — why: diagrams were lost as label headings.
 - Statistics upload pictures: add-stats-upload-pictures.py, run after build-ebm-chapter.py — why: idempotent placement under matching sections.
+- Atlas stool pictures removed by scripts/remove-atlas-stool.py (run after trim-picture-atlas.py; test_atlas_no_stool.py) — why: owner 9 Dec 2026.
