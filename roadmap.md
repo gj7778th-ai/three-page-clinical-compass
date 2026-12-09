@@ -6,5 +6,5 @@
 
 - [ ] Reword MCPS (Nasir Shah) MCQs: pages read, rewording running
 - [ ] Reword remaining check booklet chunks: run hit 1-hour limit; restart to finish
-- [ ] Reword AKT MCQ-3 upload via --from-draft akt-mcq-3: running
+- [x] AKT MCQ-3 upload reworded and merged
 - [ ] Reword Family Medicine case book (Faridah Amin) via --from-draft faridah-fm: running
