@@ -1,3 +1,4 @@
+import { PageEditor } from "@/components/PageEditor";
 import { SheetNav } from "@/components/SheetNav";
 import { EXAM_MODULES as NAV_E } from "@/lib/examModules";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
@@ -47,7 +48,7 @@ function ExamSheet() {
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{m.title} – Examination Sheet</h1>
       <section className="sec blue mb-3"><h2 className="sec-h">{slug === "history" ? "History frameworks" : "How to examine – step by step"}</h2>
         <div className="exam-module p-3 text-[0.95rem] leading-relaxed">
-          {failed ? <p>This section could not load. Check your connection and reload the page.</p> : html === null ? <p className="text-muted-foreground">Loading…</p> : <div dangerouslySetInnerHTML={{ __html: ov?.body ?? html }} />}
+          {failed ? <p>This section could not load. Check your connection and reload the page.</p> : html === null ? <p className="text-muted-foreground">Loading…</p> : <PageEditor kind={slug === "history" ? "history" : "exam"} id={slug} html={ov?.body ?? html} original={html} />}
         </div>
       </section>
       {findings.length > 0 && (

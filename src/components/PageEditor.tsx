@@ -15,7 +15,7 @@ export function PageEditor({ kind, id, html, original, className }: { kind: Over
     <>
       {privileged && (
         <div className="no-print my-3 flex flex-wrap gap-2">
-          <button className="rounded-md bg-[oklch(0.42_0.1_160)] px-3 py-1.5 text-sm font-semibold text-white" onClick={() => setEditing(true)}>✏️ Edit on page</button>
+          <button className="rounded-md bg-[oklch(0.42_0.1_160)] px-3 py-1.5 text-sm font-semibold text-white" data-edit-on-page onClick={() => setEditing(true)}>✏️ Edit on page</button>
           {o?.body && <button className={b} onClick={() => { if (confirm("Restore the original text? Your saved edits will be removed.")) save.mutate({ body: null }); }}>↺ Restore original</button>}
         </div>
       )}
@@ -43,7 +43,13 @@ export function PageEditor({ kind, id, html, original, className }: { kind: Over
         </button>
         <button className={b} onClick={() => setEditing(false)}>Cancel</button>
       </div>
-      <div ref={ref} contentEditable suppressContentEditableWarning className={`${className ?? ""} rounded-md outline-2 outline-dashed outline-[oklch(0.42_0.1_160)] p-2`} data-testid="page-editor" />
+      <div ref={ref} contentEditable suppressContentEditableWarning className={`${className ?? ""} rounded-md outline-2 outline-dashed outline-[oklch(0.42_0.1_160)] p-2`} data-testid="page-editor" onPaste={(e) => { e.preventDefault(); const h = e.clipboardData.getData("text/html"); document.execCommand(h ? "insertHTML" : "insertText", false, h ? cleanPaste(h) : e.clipboardData.getData("text/plain")); }} />
     </>
   );
+}
+
+/** Keep pasted structure (headings, lists, bold, tables) but drop scripts, styles, classes and event handlers. */
+export function cleanPaste(html: string): string {
+  return html.replace(/<(script|style|xml)\b[\s\S]*?<\/\1>/gi, "").replace(/<(meta|link)\b[^>]*>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/\s(style|class|id|on\w+|lang|data-[\w-]+)=("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/<\/?(span|font|o:p)[^>]*>/gi, "");
 }
