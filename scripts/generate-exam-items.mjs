@@ -195,6 +195,32 @@ if (process.argv.includes('--emq-fix')) {
   }
   process.exit(0);
 }
+// --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
+if (process.argv.includes('--lengthen')) {
+  const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const doneFile = resolve(`drafts/ai-generated/${fmt}-lengthen-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  if (fmt === 'emq') for (const e of sets) e.vignettes.forEach((v, i) => { const id = e.tk + '#' + i; if (wc(v.stem) < 45 && !v.img && !done.has(id)) todo.push({ key: e.tk, i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
+  else for (const e of sets) { const id = String(e.id ?? e.sid); if (wc(e.scenario ?? '') < 45 && !e.img && !done.has(id)) todo.push({ key: id, i: 0, id, stem: e.scenario ?? '', answer: e.answer_text ?? e.options[e.correct_index] }); }
+  console.log(JSON.stringify({ lengthen_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite each ${fmt.toUpperCase()} clinical scenario as one paragraph of 50-85 words (3-6 printed lines), Australian general practice. Keep every existing fact, the patient's name, age and sex. Add realistic detail: setting, presenting complaint with timing, relevant past history and medicines, social circumstances, examination findings with vital signs, and where useful a test result that does not on its own give the answer away. The stated answer must stay the single best answer. Never name the answer or diagnosis, no lists, no brand names. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 45 && wc(t) <= 95 && !giveaway(t, x.answer) && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `${fmt}-lengthen-${Date.now()}.json`), JSON.stringify({ lengthen: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ lengthen: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --emq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
 if (process.argv.includes('--emq-trim')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;

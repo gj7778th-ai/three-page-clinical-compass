@@ -101,7 +101,7 @@ function Mock() {
           <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
           <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm">{((it["vignettes"] as { stem: string; facts?: string[] }[]) ?? []).map((v, n) => (
             <li key={n}>{v.stem}<Facts f={v.facts} /><select aria-label={`Answer for case ${n + 1}`} value={a.emq?.[n] ?? ""} onChange={(e) => { const emq = [...(a.emq ?? [])]; emq[n] = e.target.value === "" ? undefined : Number(e.target.value); set({ emq }); }} className="mt-1 block rounded border bg-card px-2 py-1">
-              <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o.slice(0, 60)}</option>)}</select></li>))}</ol>
+              <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}</select></li>))}</ol>
         </>)}
         {caseFmt && (<>
           {["candidate_task", "candidate_tasks", "candidate_instructions", "tasks", "simulated_patient_opening"].filter((k) => it[k]).map((k) => <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>)}

@@ -28,8 +28,7 @@ const EMERGENCIES = [
 
 const EXAMS = [
   { to: "/exam-studio", t: "Question bank", d: "MCQ, EMQ, KFP, CCE, OSCE and StAMPS practice with explanations" },
-  { to: "/exam-studio/kfp", t: "KFP practice", d: "Key-feature cases with multiple answers and partial marks" },
-  { to: "/exam-studio/mock", t: "Timed mock exam", d: "A full timed paper with scoring and review" },
+    { to: "/exam-studio/mock", t: "Timed mock exam", d: "A full timed paper with scoring and review" },
 ] as const;
 
 function Card({ t, d }: { t: string; d: string }) {

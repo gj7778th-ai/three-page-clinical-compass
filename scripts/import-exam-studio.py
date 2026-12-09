@@ -205,6 +205,19 @@ def main(dirs):
     for it in pools["mcq"].values():
         t = mt.get(str(it.get("id", it.get("sid"))))
         if t and len(t.split()) <= 50: it["scenario"] = t
+    # Lengthened scenarios (--lengthen, owner 9 Dec 2026: 3-6 lines, 45-95 words) win over earlier trims.
+    for fmt in ("emq", "mcq"):
+        ln = {}
+        for f in sorted(glob.glob(f"drafts/ai-generated/exam/{fmt}-lengthen-*.json")):
+            for r in json.load(open(f)).get("lengthen", []): ln[(r["key"], r["i"])] = r["stem"]
+        for it in pools[fmt].values():
+            if fmt == "emq":
+                for i, v in enumerate(it.get("vignettes", [])):
+                    t = ln.get((it.get("tk"), i))
+                    if t and 45 <= len(t.split()) <= 95: v["stem"] = t
+            else:
+                t = ln.get((str(it.get("id", it.get("sid"))), 0))
+                if t and 45 <= len(t.split()) <= 95: it["scenario"] = t
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
     # Station openings: remove diagnosis-from-result wording only (--station-unspoil), keyed by format+id+field.

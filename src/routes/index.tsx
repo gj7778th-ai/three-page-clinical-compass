@@ -4,6 +4,7 @@ import { catalogueItems } from "@/lib/chapters";
 import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
+import { useExamAccess } from "@/lib/examAccess";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Title() {
+  const examOpen = useExamAccess().allowed;
   const showProc = useShowProcedures();
   const showCond = useShowConditions();
   const owner = useIsOwner();
@@ -55,11 +57,16 @@ function Title() {
             <div className="mt-1 font-display text-2xl font-bold">Emergencies</div>
             <div className="mt-2 text-sm opacity-80">Primary survey, life support, airway, ECG and emergency sheets</div>
           </Link>
-          <Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
+          {examOpen ? (<Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 3</div>
             <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
             <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
-          </Link>
+          </Link>) : (<div className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 3</div>
+            <div className="mt-1 font-display text-2xl font-bold">Exam Studio 🔒</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Subscribers only</div>
+            <div className="mt-3 flex flex-wrap gap-2 text-sm"><Link to="/exam-studio/mock" className="rounded-md bg-white/20 px-3 py-1 font-semibold underline">Free practice exam</Link><Link to="/subscribe" className="rounded-md bg-white/20 px-3 py-1 font-semibold underline">Subscribe</Link></div>
+          </div>)}
           {showProc ? (<Link to="/book" hash="procedures" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
             <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
@@ -84,7 +91,7 @@ function Title() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
           <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>
           <Link to="/book" className="underline text-muted-foreground">Full contents &amp; skills</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
-          <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link>
+          {examOpen ? <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link> : <Link to="/exam-studio/mock" className="font-semibold underline text-navy">Free practice exam</Link>}
           <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
           <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
           <Link to="/freebies" className="font-semibold underline text-navy">🎁 Freebies — free supplementary apps</Link>

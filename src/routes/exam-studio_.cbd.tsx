@@ -1,3 +1,4 @@
+import { ExamLock } from "@/components/ExamLock";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { EducationNotice } from "@/components/EducationNotice";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/exam-studio_/cbd")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: CbdPage,
+  component: () => <ExamLock><CbdPage /></ExamLock>,
 });
 
 function CbdPage() {

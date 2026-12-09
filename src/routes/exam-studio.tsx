@@ -3,6 +3,8 @@ import { EducationNotice } from "@/components/EducationNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
+import { KfpPractice } from "@/components/studio/KfpPractice";
+import { ExamLock } from "@/components/ExamLock";
 import { OriginalStation } from "@/components/studio/OriginalStation";
 import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
@@ -18,7 +20,8 @@ export const Route = createFileRoute("/exam-studio")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Studio,
+  validateSearch: (s: Record<string, unknown>): { fmt?: string } => (typeof s["fmt"] === "string" ? { fmt: s["fmt"] } : {}),
+  component: () => <ExamLock><Studio /></ExamLock>,
 });
 
 const PAGE = 20;
@@ -26,7 +29,8 @@ const CASE_ANSWER = ["examiner_essentials", "model_answer", "model_answer_brief"
 
 function Studio() {
   const [idx, setIdx] = useState<StudioIndex | null>(null);
-  const [fmt, setFmt] = useState<Format>("mcq");
+  const initial = Route.useSearch().fmt;
+  const [fmt, setFmt] = useState<Format>(FORMATS.some((f) => f.id === initial) ? (initial as Format) : "mcq");
   const [items, setItems] = useState<Item[] | null>(null);
   const [loadedFormat, setLoadedFormat] = useState<Format | null>(null);
   const [level, setLevel] = useState("all");
@@ -75,7 +79,7 @@ function Studio() {
           <Link to="/exam-studio/cbd" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">CBD</div><div className="text-xs opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
         </div>
-        {fmt === "kfp" && <Link to="/exam-studio/kfp" className="mt-3 inline-block rounded-md border border-primary px-4 py-2 font-semibold text-primary">🔑 KFP practice quiz (marked, case by case)</Link>}
+        {fmt === "kfp" && <KfpPractice />}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
