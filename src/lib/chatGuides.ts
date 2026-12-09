@@ -9,6 +9,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "clinical-pathways", title: "Clinical Decision Pathways", group: "Examination & Investigations", hidden: true },
   { slug: "fellowship-practice", title: "Fellowship Practice Cases", group: "Exam Preparation", hidden: true },
   { slug: "pathology-test-selection", title: "Pathology Test Selection & Interpretation Guide", group: "Combined Pathology and Imaging – Test Selection & Interpretation", owner: true },
+  { slug: "neurophysiology-reading", title: "How to read EEG, ECG, EMG and NCS – Clinical Neurophysiology and Electrophysiology", group: "Combined Pathology and Imaging – Test Selection & Interpretation", owner: true },
   { slug: "imaging-test-selection", title: "Imaging Test Selection & Interpretation Guide", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation", owner: true },
   { slug: "anti-doping-drug-testing", title: "Anti-doping, Sports Drug Testing & Therapeutic Use Exemptions", group: "Sports Medicine" },
   { slug: "police-blood-alcohol-testing", title: "Police and Patient-requested Blood Alcohol Testing", group: "Forensic Medicine" },

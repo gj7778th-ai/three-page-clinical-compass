@@ -5,5 +5,6 @@
 - Lengthen short MCQ/EMQ scenarios to 3–6 lines (writer running; then run import-exam-studio.py with /tmp/pool and scripts/test_exam_rules.py)
 
 - [ ] Reword MCPS (Nasir Shah) MCQs: pages read, rewording running
-- [ ] Reword remaining check booklet chunks (duplicates skipped) via --from-draft check-units: running
+- [ ] Reword remaining check booklet chunks: run hit 1-hour limit; restart to finish
 - [ ] Reword AKT MCQ-3 upload via --from-draft akt-mcq-3: running
+- [ ] Reword Family Medicine case book (Faridah Amin) via --from-draft faridah-fm: running
