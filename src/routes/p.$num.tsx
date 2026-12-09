@@ -1,3 +1,4 @@
+import { catalogueIdForP } from "@/lib/chapters";
 import { chapterContext } from "@/lib/chapterNav";
 import { ChapterNav } from "@/components/ChapterNav";
 import { ReviewLog } from "@/components/ReviewLog";
@@ -20,6 +21,8 @@ import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presen
 
 export const Route = createFileRoute("/p/$num")({
   loader: async ({ params }) => {
+    const byP = catalogueIdForP(params.num);
+    if (byP) throw redirect({ to: "/p/$num", params: { num: String(byP) }, statusCode: 301 });
     const into = MERGED_INTO[Number(params.num)];
     if (into) throw redirect({ to: "/p/$num", params: { num: String(into) }, statusCode: 301 });
     const p = await loadPresentation(Number(params.num));

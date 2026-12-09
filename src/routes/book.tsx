@@ -1,3 +1,4 @@
+import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { useIsOwner } from "@/lib/owner";
 import { ContentListItem } from "@/components/ContentListItem";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
@@ -213,6 +214,13 @@ function Index() {
                 {guides.some((g) => g.name === "Focused Psychological Strategies") && <ContentListItem kind="guide" id={String("fps-stations")}><Link to="/guide/$slug" params={{ slug: "fps-stations" }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧠 FPS example dialogues</Link></ContentListItem>}
               </div>
             )}
+            {isOpen && readingFor(c.name).length > 0 && (
+              <div className="mx-3 mt-3 rounded-md border bg-card p-3">
+                <p className="mb-2 text-sm font-bold text-primary">📖 Reading</p>
+                <ul className="grid gap-1 sm:grid-cols-2">{readingFor(c.name).map((g) => <li key={g.slug}><ContentListItem kind="guide" id={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="block rounded px-2 py-1 text-sm font-medium hover:bg-secondary">{g.title}</Link></ContentListItem></li>)}</ul>
+                <p className="mt-3 text-sm font-bold text-primary">🩺 Presentations</p>
+              </div>
+            )}
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">
                 {items.map((p) => (
@@ -355,3 +363,12 @@ function TypeBadge({ n }: { n: number }) {
   const t = (TYPES as Record<string, string>)[String(n)];
   return t ? <span className={`ml-1 inline-block rounded px-1.5 text-xs font-bold text-white ${TYPE_STYLE[t]}`}>Type {t}</span> : null;
 }
+
+/** Chat-guide groups that belong inside a Part 1 chapter: articles show above that chapter's presentations. */
+const READING_HOME: Record<string, string> = {
+  "Cannabis Medicine": "Cannabis Medicine", "Prescribing": "Prescribing & Medication Requests", "Teleconsultation": "Telehealth Consultations",
+  "Mental health": "Psychiatry & Mental Health", "Occupational & WorkCover": "Occupational Medicine", "Sports Medicine": "Sports Medicine & Injuries",
+  "Dermatology": "Skin", "Adolescent Health": "Paediatrics & Adolescents", "Forensic Medicine": "Miscellaneous",
+  "Insurance & Medicolegal": "Everyday Non-Clinical Scenarios", "Statutory & Disability Assessments": "Everyday Non-Clinical Scenarios",
+};
+function readingFor(chapter: string) { return CHAT_GUIDES.filter((g) => !g.hidden && READING_HOME[g.group] === chapter); }
