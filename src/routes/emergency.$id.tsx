@@ -55,8 +55,20 @@ function Value({ v }: { v: unknown }) {
   return <p>{String(v ?? "")}</p>;
 }
 
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Colours doses, emergency numbers/urgent words and the sheet's own medicines inside an action step. */
+function Kw({ text, drugs }: { text: string; drugs: string[] }) {
+  const parts = [String.raw`\d+(?:[.,]\d+)?(?:\s?(?:–|-|to)\s?\d+(?:[.,]\d+)?)?\s?(?:mg|micrograms?|mcg|g|mL|L\/min|L|J|units?|mmol|%|puffs?|seconds?|minutes?)(?:\/kg)?\b`, String.raw`\b000\b|\b(?:CPR|AED|immediately|urgent(?:ly)?|call)\b`];
+  if (drugs.length) parts.push(String.raw`\b(?:${drugs.map(esc).join("|")})\b`);
+  const re = new RegExp(`(${parts.join("|")})`, "gi");
+  const dose = /\d/; const urgent = /^(000|cpr|aed|immediately|urgent|urgently|call)$/i;
+  return <>{text.split(re).map((t, i) => i % 2 === 0 ? t : <b key={i} className={dose.test(t) && !/^000$/.test(t) ? "text-[var(--sec-blue)]" : urgent.test(t) ? "text-[var(--sec-red)]" : "text-[var(--sec-green)]"}>{t}</b>)}</>;
+}
+
 function EmergencySheet() {
   const s = Route.useLoaderData();
+  const meds = (Array.isArray(s["medications"]) ? s["medications"] : []).filter((m): m is Row => !!m && typeof m === "object");
+  const drugNames = meds.map((m) => String(m["drug"] ?? "")).filter(Boolean);
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
       <Link to="/emergencies" className="text-sm text-muted-foreground hover:underline">← Emergencies in Primary Care</Link>
@@ -64,11 +76,21 @@ function EmergencySheet() {
       <p className="text-sm text-muted-foreground">{s.category}</p>
       {!empty(s["initialNotification"]) && <p className="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 p-3 italic">{String(s["initialNotification"])}</p>}
       <p className="mt-2 font-semibold text-destructive">{String(s["urgency"] ?? "")}</p>
-      <section aria-label="Rapid view" className="mt-4 grid gap-3 md:grid-cols-3">
-        {([["first30Seconds", "First 30 seconds"], ["first5Minutes", "First 5 minutes"], ["teamDelegation", "Team roles"]] as const).filter(([k]) => !empty(s[k])).map(([k, t]) => (
-          <div key={k} className="tab-1 rounded-md p-3 text-sm"><h2 className="tab-head mb-1 font-bold">{t}</h2><Value v={s[k]} /></div>
+      <section aria-label="Rapid view" className="mt-4 grid gap-4 md:grid-cols-2">
+        {([["first30Seconds", "⏱ First 30 seconds", "border-[var(--sec-red)] bg-[color-mix(in_oklch,var(--sec-red)_8%,transparent)]", "bg-[var(--sec-red)]"], ["first5Minutes", "⏱ First 5 minutes", "border-[var(--sec-orange)] bg-[color-mix(in_oklch,var(--sec-orange)_9%,transparent)]", "bg-[var(--sec-orange)]"]] as const).filter(([k]) => !empty(s[k])).map(([k, t, box, num]) => (
+          <div key={k} className={`rounded-lg border-2 p-4 ${box}`}>
+            <h2 className="mb-3 text-lg font-extrabold">{t}</h2>
+            <ol className="space-y-3">{(Array.isArray(s[k]) ? (s[k] as unknown[]) : [s[k]]).map((x, i) => (
+              <li key={i} className="grid grid-cols-[1.8rem_minmax(0,1fr)] gap-2 text-[15px] leading-relaxed"><span className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold text-white ${num}`}>{i + 1}</span><span><Kw text={String(x)} drugs={drugNames} /></span></li>
+            ))}</ol>
+          </div>
         ))}
       </section>
+      {!empty(s["teamDelegation"]) && <section className="mt-3 rounded-md border bg-card p-3 text-sm"><h2 className="mb-1 font-bold text-primary">Team roles</h2><Value v={s["teamDelegation"]} /></section>}
+      {meds.length > 0 && <section aria-label="Key doses" className="mt-3 rounded-lg border-2 border-[var(--sec-green)] bg-[color-mix(in_oklch,var(--sec-green)_7%,transparent)] p-4">
+        <h2 className="mb-2 text-lg font-extrabold">💊 Key medicine doses</h2>
+        <ol className="space-y-2 text-sm">{meds.map((m, i) => <li key={i}><b className="text-[var(--sec-green)]">{i + 1}. {String(m["drug"])}</b>{m["indication"] ? <> – {String(m["indication"])}</> : null}<br /><span className="font-semibold">Adult:</span> <Kw text={String(m["adult"] ?? "")} drugs={[]} />{m["child"] ? <><br /><span className="font-semibold">Child:</span> <Kw text={String(m["child"])} drugs={[]} /></> : null}</li>)}</ol>
+      </section>}
       {Array.isArray(s["similarPresentations"]) && <p className="mt-3 text-sm"><b>Similar presentations:</b> {(s["similarPresentations"] as string[]).join(" · ")}</p>}
       {TITLES.map(([k, t]) => empty(s[k]) ? null : (
         <section key={k} className={`mt-3 rounded-md border bg-card p-3 sm:p-4 ${k === "references" ? "text-[11px] text-muted-foreground" : "text-sm"}`}>

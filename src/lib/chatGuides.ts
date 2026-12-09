@@ -13,6 +13,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "anti-doping-drug-testing", title: "Anti-doping, Sports Drug Testing & Therapeutic Use Exemptions", group: "Sports Medicine" },
   { slug: "police-blood-alcohol-testing", title: "Police and Patient-requested Blood Alcohol Testing", group: "Forensic Medicine" },
   { slug: "cannabis-medicine", title: "Cannabis Medicine – Plants, Products and Prescribing", group: "Cannabis Medicine", owner: true },
+  { slug: "cannabis-pharmacology", title: "Cannabinoid Pharmacology – Receptors, Drug Classes, Interactions and Side Effects", group: "Cannabis Medicine", owner: true },
+  { slug: "cannabis-ten-indications", title: "Medicinal Cannabis Prescribing – Ten Common Indications, Doses and Titration", group: "Cannabis Medicine", owner: true },
   { slug: "diagnostic-imaging", title: "Diagnostic Imaging and Interpretation – X-ray, CT, MRI, Ultrasound, Doppler, Echo & POCUS", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation" },
   { slug: "medical-statistics", title: "Medical Statistics & Evidence-Based Medicine – Explanations, Worked Examples & Diagrams", group: "GP Aids & Evidence-Based Medicine" },
   { slug: "dermoscopy", title: "Dermoscopy, Trichoscopy & Inflammoscopy – Algorithms, Lesion Atlas & Pictures", group: "Dermatology" },
