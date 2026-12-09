@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
 import { Link } from "@tanstack/react-router";
@@ -31,13 +32,22 @@ import { presentationModules } from "@/lib/presentationClassification";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
+/** Stepladder plate: numbered steps join by a down arrow and fold open/closed (all open in print). */
 export function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   return (
-    <section className={`sec ${color} ${className}`}>
-      <h3 className="sec-h">{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}</h3>
-      <div className="sec-b">{children}</div>
+    <section className={`sec ${color} ${n ? "step" : ""} ${className}`}>
+      <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
+      <div className={`sec-b ${open ? "" : "hidden print:block"}`}>{children}</div>
     </section>
   );
+}
+/** Expand all / Collapse all for the stepladder plates. */
+export function StepControls() {
+  const b = "rounded border bg-card px-2 py-1 text-xs font-semibold hover:bg-secondary";
+  const all = (v: boolean) => window.dispatchEvent(new CustomEvent("sheet-steps", { detail: v }));
+  return <div className="no-print mx-auto my-2 flex max-w-5xl justify-end gap-2 px-2"><button className={b} onClick={() => all(true)}>▾ Expand all steps</button><button className={b} onClick={() => all(false)}>▸ Collapse all steps</button></div>;
 }
 
 export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?: boolean; check?: boolean; drugs?: boolean }) => (

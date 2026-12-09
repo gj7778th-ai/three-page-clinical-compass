@@ -1,3 +1,4 @@
+import { StepControls } from "@/components/Sheets";
 import { catalogueIdForP } from "@/lib/chapters";
 import { chapterContext } from "@/lib/chapterNav";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -74,6 +75,7 @@ function Page() {
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
+      <StepControls />
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
         {(() => {
           const category = classifyPresentation(p);

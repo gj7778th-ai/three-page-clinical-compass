@@ -20,3 +20,12 @@ export function mergeDiscriminatingQuestions(p: Presentation) {
   }
   return [...merged.values()];
 }
+export type HistoryBucket = "discriminator" | "pmh" | "meds";
+const MEDS = /\b(medicat\w*|medicine|drugs?|tablets?|anticoagul\w*|warfarin|steroids?|corticosteroid\w*|nsaids?|aspirin|antibiotics?|statins?|insulin|chemotherap\w*|immunosuppress\w*|contracepti\w*|hrt|over[- ]the[- ]counter|supplements?|herbal|allerg\w*|prescri\w*)\b/i;
+const PMH = /\b(history of|previous(ly)?|past (medical|surgical)|known|diagnosed with|ever (had|been)|operations?|surgery|surgical|had .* before|chronic kidney|ckd|diabetes|ihd|heart disease|cancer|transplant|hiv|immunocompromis\w*)\b/i;
+/** Medication/allergy and past-history questions get their own headings; symptom probes stay discriminators. */
+export function historyBucket(question: string): HistoryBucket {
+  if (MEDS.test(question)) return "meds";
+  if (PMH.test(question)) return "pmh";
+  return "discriminator";
+}
