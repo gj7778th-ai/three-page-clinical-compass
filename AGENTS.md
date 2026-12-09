@@ -67,3 +67,4 @@
 - Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
+- Exam patients are named at load time by src/lib/patientNames.ts (seeded by item ID, display-only; stored items, IDs and keys unchanged; titles and already-named patients untouched) — why: owner 9 Dec 2026 wants names, not "a man/woman".

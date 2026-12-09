@@ -19,5 +19,24 @@ def test_expanded():
     assert set(range(1, 38)) <= nums
     assert OUT.count('class="ms-box') >= 200
     assert len(text(OUT).split()) >= 15000
+def _w(t):
+    import html as H
+    return " ".join(re.findall(r"[a-z0-9']+", H.unescape(t).lower()))
+def test_owner_full_chapter_word_for_word():
+    """Every line of the owner's full chapter (scripts/ebm/01_Chapter.md) appears in the page, word for word."""
+    page = _w(re.sub(r"<[^>]+>", " ", OUT))
+    missing = []
+    for line in Path("scripts/ebm/01_Chapter.md").read_text().splitlines():
+        line = re.sub(r"\]\([^)]*\)", "]", line)          # keep link text, drop the address
+        line = re.sub(r"^\s*(\d+\.|[-*>]|#+)\s+", "", line)  # list number / bullet / heading mark
+        for cell in line.split("|"):
+            w = _w(re.sub(r"[*_`#\[\]]", " ", cell))
+            if len(w.split()) >= 3 and w not in page:
+                missing.append(cell.strip()[:90])
+    assert not missing, f"{len(missing)} owner lines missing: {missing[:5]}"
+def test_owner_charts():
+    assert OUT.count('<figure class="ebm-chart"><svg class="diagram"') == 6
+    assert OUT.index('id="full-chapter"') < OUT.index('id="additional-notes"')
+
 if __name__ == "__main__":
-    test_original_headings_kept(); test_original_words_kept(); test_expanded(); print("ok")
+    test_original_headings_kept(); test_original_words_kept(); test_expanded(); test_owner_full_chapter_word_for_word(); test_owner_charts(); print("ok")

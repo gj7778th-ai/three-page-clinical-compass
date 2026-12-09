@@ -1,3 +1,4 @@
+import { namePatients } from "./patientNames";
 export type KfpQ = { q: string; options: string[]; max: number; answers: number[]; why: string };
 export type Kfp = { id: string; title: string; stem: string; questions: KfpQ[]; p?: string };
 export type Mcq = { id: string; stem: string; options: string[]; answer: number; why: string };
@@ -27,5 +28,5 @@ export async function loadIndex(): Promise<ExamIndex> {
 }
 export async function loadUnit(id: string): Promise<ExamUnit> {
   const r = await fetch(`/exam/${id}.json`);
-  return r.json();
+  return namePatients((await r.json()) as ExamUnit, id);
 }

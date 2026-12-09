@@ -1,4 +1,5 @@
 import { loadOriginalFormat } from './originalStudio';
+import { namePatients } from './patientNames';
 // Static Exam Studio data in public/exam-studio (fetched on demand, never bundled).
 export const FORMATS = [
   { id: "mcq", label: "MCQ" }, { id: "emq", label: "EMQ" }, { id: "kfp", label: "KFP" },
@@ -35,7 +36,8 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const byId = new Map(generated.map((item) => [item['id'], item]));
   // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
   for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
-  const all = [...original, ...generated.filter((item) => !originalIds.has(item['id']))]; cache.set(f, all); return all;
+  // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
+  const all = [...original, ...generated.filter((item) => !originalIds.has(item['id']))].map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
 }
 /** Parse fields that older batches stored as Python-style list strings. */
 export function asList(v: unknown): string[] {
