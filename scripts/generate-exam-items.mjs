@@ -212,8 +212,38 @@ if (process.argv.includes('--lengthen')) {
       const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite each ${fmt.toUpperCase()} clinical scenario as one paragraph of 50-85 words (3-6 printed lines), Australian general practice. Keep every existing fact, the patient's name, age and sex. Add realistic detail: setting, presenting complaint with timing, relevant past history and medicines, social circumstances, examination findings with vital signs, and where useful a test result that does not on its own give the answer away. The stated answer must stay the single best answer. Never name the answer or diagnosis, no lists, no brand names. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
       const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 45 && wc(t) <= 95 && !giveaway(t, x.answer) && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
       if (rows.length) writeFileSync(resolve(OUT, `${fmt}-lengthen-${Date.now()}.json`), JSON.stringify({ lengthen: rows }), { flag: 'wx' });
-      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      { const okIds = new Set(rows.map((r) => r.key + '#' + r.i)); const tf = doneFile.replace('-done', '-tries'); const tries = existsSync(tf) ? JSON.parse(readFileSync(tf, 'utf8')) : {}; batch.forEach((x) => { tries[x.id] = (tries[x.id] ?? 0) + 1; if (okIds.has(x.key + '#' + x.i) || tries[x.id] >= 3) done.add(x.id); else todo.push(x); }); writeFileSync(tf, JSON.stringify(tries)); }
+      writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ lengthen: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --pad emq|kfp|mcq: owner standard (9 Dec 2026): EMQ 12-16 options, KFP options by answers (2→8 … 6→16), MCQ exactly 5. Adds plausible homogeneous distractors only.
+if (process.argv.includes('--pad')) {
+  const fmt = process.argv[process.argv.indexOf('--pad') + 1];
+  const LADDER = { 1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16 };
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const key = (e) => fmt === 'emq' ? e.tk : (String(e.title ?? '') + '|' + String(e.scenario ?? '').slice(0, 120)).slice(0, 200);
+  const doneFile = resolve(`drafts/ai-generated/pad-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  for (const e of sets) {
+    const o = e.options ?? []; const want = fmt === 'emq' ? 12 : fmt === 'mcq' ? 5 : LADDER[(e.correct_indices ?? []).length] ?? 16;
+    if (o.length && o.length < want && !done.has(key(e))) todo.push({ key: key(e), need: want - o.length + (fmt === 'emq' ? 2 : 1), options: o, ctx: fmt === 'emq' ? `${e.theme} — ${e.lead_in ?? ''}` : `${e.title}: ${String(e.scenario ?? '').slice(0, 300)}` });
+  }
+  console.log(JSON.stringify({ pad_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 15);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Australian GP fellowship exam items. For each item add the requested number of extra answer options: plausible distractors a good candidate might pick, the same kind and length as the existing options (homogeneous), never absurd, never duplicates or synonyms of existing options, generic medicine names only, never a better answer than the keyed ones. Return JSON {"items":[{"n","add":[strings]}]}.\n${batch.map((x, n) => `${n}. [add ${x.need}] ${x.ctx}\nExisting: ${JSON.stringify(x.options)}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const add = (o.add ?? []).map((t) => String(t).trim()).filter((t) => t && t.length <= 90 && !x.options.some((y) => String(y).toLowerCase() === t.toLowerCase())); if (x && add.length) rows.push({ key: x.key, add }); }
+      if (rows.length) writeFileSync(resolve(OUT, `pad-${fmt}-${Date.now()}.json`), JSON.stringify({ pad: rows }), { flag: 'wx' });
+      rows.forEach((x) => done.add(x.key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ pad: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
       if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
       console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));

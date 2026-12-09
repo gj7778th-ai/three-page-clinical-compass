@@ -35,7 +35,7 @@
 - Care plan sheets: list in src/lib/carePlans.ts, static HTML in public/care-plans/<slug>.html written only by scripts/generate-care-plans.mjs (checkCarePlan gate: 10 sections, no brands, retired 721/723 only marked retired), shown at /care-plan with "AI-drafted, unreviewed" — why: Part 1 ends with full care plans, bundle-free and zero runtime AI.
 - AI MCQs rotate question_type 30% diagnosis / 30% management / 25% investigation / 15% treatment (MCQ_ROTATION) — why: owner wants diagnosis questions alongside next-step items.
 - AI exam items pass the quality gates in scripts/generate-exam-items.mjs (plausibleMcq: 45–95-word stem, short similar-length options ≤90 chars; minimum case length for KFP/StAMPS/CCE/OSCE); import-exam-studio.py drops AI MCQs failing the same gate — why: owner wants tricky, non-guessable items.
-- Mock exam: one short mixed paper (MIXED in src/lib/examPractice.ts), browser-only; progress in localStorage gp-atlas-exam-progress-v1; self-ratings update the saved mock — why: owner 6 Dec 2026, zero runtime AI.
+- Mock: free MIXED + subscriber FULL_PAPERS (examPractice.ts), browser-only; progress in localStorage gp-atlas-exam-progress-v1; self-ratings update the saved mock — why: owner 6 Dec 2026, zero runtime AI.
 - Exam item writing follows scripts/exam-style-guide.md (NBME, key-features, RACGP CCE/AKT-KFP, ACRRM StAMPS, check-unit evolving cases), injected into the writer prompt — why: owner wants items built the way real exam items are manufactured.
 - Exam Studio hides item titles (except EMQ themes) until the answer is checked; writers keep titles neutral, options matched to the case's site/nature, KFP cases 3–7 lines (45–130 words); MCQ/EMQ stems 3–5 lines; book-length narratives and options (owner 1 Dec 2026) — why: titles must not give away the diagnosis.
 - FPS stations are example dialogues shown only as the guide page /guide/fps-stations (unchanged HTML), never played or marked as CCE stations; /exam-studio/fps redirects there — why: owner 2 Dec 2026.
@@ -47,7 +47,6 @@
 - FPS practice stations belong to the FPS chapter (Psychiatry & Mental Health in Book), not Exam Studio — why: owner placement (1 Dec 2026).
 
 - Highlighting in src/lib/highlight.ts (shared); tab-N colours from src/lib/tabColors.ts; PW#/G# computed from list order — why: one scheme, stable numbers.
-- GP Aids: src/lib/gpAids.ts (tested), /gp-aids — why: static, zero runtime AI.
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
 - MCQ/EMQ stems 45–95 words via --lengthen (importer applies it over trims), no giveaways — why: owner 9 Dec.
 
@@ -63,3 +62,4 @@
 - Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
+- Option standard: KFP_LADDER in importer; extra distractors via --pad <fmt>, appended — why: keys keep indices.

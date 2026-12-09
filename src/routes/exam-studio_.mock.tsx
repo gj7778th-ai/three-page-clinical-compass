@@ -2,8 +2,9 @@ import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick } from "@/lib/examStudio";
-import { MIXED_PAPER, MIXED_SECTIONS, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
+import { MIXED_PAPER, MIXED_SECTIONS, FULL_PAPERS, drawFullPaper, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
 import type { Format } from "@/lib/examStudio";
+import { useExamAccess } from "@/lib/examAccess";
 
 export const Route = createFileRoute("/exam-studio_/mock")({
   head: () => ({ meta: [{ title: "Mock Exams – Exam Studio | GP Atlas" }, { name: "description", content: "A short timed mixed mock: 10 MCQs, 5 KFP cases, 7 EMQ cases and 2 clinical cases, with score reports." }] }),
@@ -15,6 +16,7 @@ type Answer = { pick?: number[]; emq?: (number | undefined)[]; self?: number };
 const Facts = ({ f }: { f: unknown }) => Array.isArray(f) && f.length ? <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{(f as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul> : null;
 
 function Mock() {
+  const access = useExamAccess();
   const [paper, setPaper] = useState<Paper | null>(null);
   const [items, setItems] = useState<MixedItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +33,7 @@ function Mock() {
       const idx = await loadStudioIndex();
       const fmts = ["mcq", "kfp", "emq", ...CLINICAL] as Format[];
       const banks = Object.fromEntries(await Promise.all(fmts.map(async (f) => [f, await loadFormat(f, idx.formats[f].chunks)] as const)));
-      setItems(drawMixedPaper(banks, Date.now() & 0xffffffff)); setStarted(Date.now()); setNow(Date.now());
+      { const seed = Date.now() & 0xffffffff; const full = FULL_PAPERS.find((x) => x.id === p.id); setItems(full ? drawFullPaper(full, banks, seed) : drawMixedPaper(banks, seed)); } setStarted(Date.now()); setNow(Date.now());
     } catch { setError("Could not load questions for this paper. Check your connection and try again."); }
   };
   useEffect(() => { if (!items || submitted) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [items, submitted]);
@@ -60,6 +62,12 @@ function Mock() {
       <h1 className="sheet-title mt-2 text-3xl">Mock Exams</h1>
       <p className="mt-2 text-sm text-muted-foreground">One short mixed paper, drawn fresh each time: {MIXED_SECTIONS.map((x) => `${x.label} (${x.minutes} min)`).join(" → ")}. Each section is drawn from the bank with 40% Moderate, 40% Difficult and 20% Very difficult items and a spread of topics. Answers stay hidden until you submit.</p>
       <button onClick={() => start(MIXED_PAPER)} className="mt-4 w-full rounded-lg border bg-card p-4 text-left hover:border-primary hover:bg-secondary sm:max-w-md"><span className="block font-display font-bold">{MIXED_PAPER.label}</span><span className="text-sm text-muted-foreground">{MIXED_PAPER.note}</span></button>
+      <h2 className="mt-8 font-display text-xl font-bold">Full college papers {access.allowed ? "" : "🔒"}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{access.allowed ? "Real exam length and timing, with a question map showing unanswered items." : "Full-length papers are for subscribers. The short paper above stays free."}</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">{FULL_PAPERS.map((p) => access.allowed
+        ? <button key={p.id} onClick={() => start(p)} className="rounded-lg border bg-card p-4 text-left hover:border-primary hover:bg-secondary"><span className="block font-display font-bold">{p.label}</span><span className="text-sm text-muted-foreground">{p.note}</span></button>
+        : <div key={p.id} aria-disabled="true" className="rounded-lg border bg-muted p-4 opacity-70"><span className="block font-display font-bold">🔒 {p.label}</span><span className="text-sm text-muted-foreground">{p.note}</span></div>)}</div>
+      {!access.allowed && <Link to="/subscribe" className="mt-3 inline-block rounded-md bg-primary px-4 py-2 text-primary-foreground">Subscribe</Link>}
       <Link to="/exam-studio/progress" className="mt-6 inline-block underline">My progress and past mock scores →</Link>
     </main>
   );
@@ -108,6 +116,7 @@ function Mock() {
           <p className="mt-3 text-sm">Answer aloud or in writing, then rate yourself against the marking guide after you submit the paper.</p>
         </>)}
       </article>
+      {items.length > 30 && <nav aria-label="Question map" className="mt-4 flex flex-wrap gap-1">{items.map((x, i) => <button key={x.sid + i} onClick={() => setAt(i)} aria-label={`Go to question ${i + 1}${answers[x.sid] ? "" : " (unanswered)"}`} className={`h-7 w-8 rounded border text-xs ${i === at ? "border-primary font-bold" : ""} ${answers[x.sid] ? "bg-secondary" : "bg-card text-destructive"}`}>{i + 1}</button>)}</nav>}
       <div className="mt-4 flex flex-wrap gap-2">
         <button disabled={at === 0} onClick={() => setAt(at - 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">← Previous</button>
         <button disabled={at === items.length - 1} onClick={() => setAt(at + 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">Next →</button>

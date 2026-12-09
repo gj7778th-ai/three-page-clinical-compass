@@ -76,9 +76,15 @@ def shuffle_opts(it, idx_field, multi=False):
     obo = it.get("option_by_option_v4")
     if isinstance(obo, list) and len(obo) == len(order): it["option_by_option_v4"] = [obo[i] for i in order]
 
-def trim_kfp(it, cap=10):
-    """KFP cases offer at most 10 choices: drop surplus distractors (last first), keep keyed answers."""
+KFP_LADDER = {1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16}  # owner standard 9 Dec 2026: options by number of answers
+
+def pad_key(it):
+    return (str(it.get("title", "")) + "|" + str(it.get("scenario", ""))[:120])[:200]
+
+def trim_kfp(it, cap=None):
+    """KFP choices follow the ladder (2→8 … 6→16): drop surplus distractors (last first), keep keyed answers."""
     opts, keyed = it.get("options"), set(it.get("correct_indices") or [])
+    if cap is None: cap = KFP_LADDER.get(len(keyed), 16)
     if not isinstance(opts, list) or len(opts) <= cap or len(keyed) >= cap: return
     drop = [i for i in reversed(range(len(opts))) if i not in keyed][:len(opts) - cap]
     keep = [i for i in range(len(opts)) if i not in drop]
@@ -218,6 +224,21 @@ def main(dirs):
             else:
                 t = ln.get((str(it.get("id", it.get("sid"))), 0))
                 if t and 45 <= len(t.split()) <= 95: it["scenario"] = t
+    # Extra distractors (--pad, owner standard 9 Dec 2026): appended so keyed answers keep their indices.
+    for fmt in ("emq", "kfp", "mcq"):
+        pad = {}
+        for f in sorted(glob.glob(f"drafts/ai-generated/exam/pad-{fmt}-*.json")):
+            for r in json.load(open(f)).get("pad", []): pad[r["key"]] = r["add"]
+        for it in pools[fmt].values():
+            add = pad.get(it.get("tk") if fmt == "emq" else pad_key(it))
+            if not add or not isinstance(it.get("options"), list): continue
+            have = {str(o).lower() for o in it["options"]}
+            want = 16 if fmt == "emq" else 5 if fmt == "mcq" else KFP_LADDER.get(len(it.get("correct_indices") or []), 16)
+            for o in add:
+                if len(it["options"]) >= want: break
+                if str(o).lower() not in have: it["options"].append(o); have.add(str(o).lower())
+            obo = it.get("option_by_option_v4")
+            if isinstance(obo, list): it["option_by_option_v4"] = obo + ["Plausible but not the best choice here."] * (len(it["options"]) - len(obo))
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
     # Station openings: remove diagnosis-from-result wording only (--station-unspoil), keyed by format+id+field.

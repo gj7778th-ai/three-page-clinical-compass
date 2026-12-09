@@ -12,6 +12,28 @@ export const MIXED_SECTIONS = [
   { fmt: "mcq", label: "MCQs", minutes: 14 }, { fmt: "kfp", label: "KFP cases", minutes: 20 },
   { fmt: "emq", label: "EMQ cases", minutes: 10 }, { fmt: "clinical", label: "Clinical cases", minutes: 16 },
 ] as const;
+/** Full-length college papers (owner standard 9 Dec 2026), subscribers only. */
+export type FullPaper = Paper & { mix: { mcq?: number; kfp?: number; emqCases?: number } };
+export const FULL_PAPERS: FullPaper[] = [
+  { id: "akt", label: "FRACGP – AKT", format: "mcq", count: 150, minutes: 240, note: "150 MCQs · 4 hours", mix: { mcq: 150 } },
+  { id: "kfp", label: "FRACGP – KFP", format: "kfp", count: 70, minutes: 240, note: "70 KFP cases · 4 hours", mix: { kfp: 70 } },
+  { id: "facrrm", label: "FACRRM – MCQ", format: "mcq", count: 125, minutes: 180, note: "125 MCQs · 3 hours", mix: { mcq: 125 } },
+  { id: "mrcgp", label: "MRCGP (UK) – AKT", format: "mcq", count: 160, minutes: 160, note: "120 single best answer + 40 EMQ cases · 2 h 40 min", mix: { mcq: 120, emqCases: 40 } },
+  { id: "amc", label: "AMC – MCQ", format: "mcq", count: 150, minutes: 210, note: "150 MCQs · 3 h 30 min", mix: { mcq: 150 } },
+  { id: "plab", label: "PLAB 1", format: "mcq", count: 180, minutes: 180, note: "180 single best answer questions · 3 hours", mix: { mcq: 180 } },
+];
+/** Draw a full paper from its mix; EMQ sets are split into one-mark cases. */
+export function drawFullPaper(p: FullPaper, banks: Partial<Record<Format, Item[]>>, seed: number): MixedItem[] {
+  const tag = (f: Format) => (it: Item): MixedItem => ({ ...it, _fmt: f });
+  const out: MixedItem[] = [];
+  if (p.mix.mcq) out.push(...drawPaper(banks["mcq" as Format] ?? [], p.mix.mcq, seed).map(tag("mcq" as Format)));
+  if (p.mix.kfp) out.push(...drawPaper(banks["kfp" as Format] ?? [], p.mix.kfp, seed + 1).map(tag("kfp" as Format)));
+  if (p.mix.emqCases) {
+    const sets = drawPaper((banks["emq" as Format] ?? []).filter((s) => Array.isArray(s["vignettes"])), 40, seed + 2);
+    for (const set of sets) { for (const [i, v] of (set["vignettes"] as unknown[]).entries()) { if (out.filter((x) => x._fmt === "emq").length >= p.mix.emqCases) break; out.push({ ...set, sid: `${set.sid}#${i}`, vignettes: [v], _fmt: "emq" as Format }); } }
+  }
+  return out;
+}
 export type MixedItem = Item & { _fmt: Format };
 export const CLINICAL: Format[] = ["cce", "osce", "stamps"] as Format[];
 
