@@ -179,7 +179,7 @@ export function SheetExam({ p }: { p: Presentation }) {
         <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
           <table className="grid-t">
             <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-            <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{c}</td>)}</tr>)}</tbody>
+            <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
           </table>
         </Sec>
         <Sec title="Score & Action" color="orange">
@@ -319,6 +319,7 @@ export function groupByLikelihood(text: string, d?: { common?: string[]; lessCom
   const out: { common: string[]; lessCommon: string[]; rare: string[]; other: string[] } = { common: [], lessCommon: [], rare: [], other: [] };
   // Explicitly labelled text ("Common: a; b · Less common: c · Rare: d") keeps the author's grouping.
   const LABEL = /^(common|less common|uncommon|rare|very rare)\s*:\s*/i;
+  text = typeof text === "string" ? text : "";
   const parts = text.split(/\s*·\s*/);
   if (parts.some((x) => LABEL.test(x))) {
     for (const part of parts) {
@@ -329,7 +330,7 @@ export function groupByLikelihood(text: string, d?: { common?: string[]; lessCom
     return out;
   }
   const xs = text.split(/\s*[;,]\s*/).map((x) => x.trim()).filter(Boolean);
-  const kw = (t: string) => new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  const kw = (t: unknown) => new Set(String(t ?? "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
   for (const x of xs) {
     const w = kw(x); let best: keyof typeof out = "other"; let score = 0;
     for (const [, key] of GROUPS) for (const c of d?.[key] ?? []) { let n = 0; for (const k of kw(c)) if (w.has(k)) n++; if (n > score) { score = n; best = key; } }

@@ -1,11 +1,12 @@
 import type { Presentation } from "./presentations";
 import { atlasTags, keyQuestions } from "./gpAtlas";
 
-const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalise = (s?: string) => (s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export function mergeDiscriminatingQuestions(p: Presentation) {
   const rows = [
     ...(p.discriminators ?? []).map(d => ({ question: d.question, positive: d.positive, cause: d.cause, followUp: d.followUp ?? "" })),
-    ...(p.openingQuestions ?? []).map(d => ({ question: d.ask, positive: d.pointsTo, cause: d.patientSays, followUp: "" })),
+    // Some sheets store opening questions as plain strings; both shapes must render.
+    ...((p.openingQuestions ?? []) as unknown[]).map((d) => typeof d === "string" ? { question: d, positive: "", cause: "", followUp: "" } : { question: (d as { ask?: string }).ask ?? "", positive: (d as { pointsTo?: string }).pointsTo ?? "", cause: (d as { patientSays?: string }).patientSays ?? "", followUp: "" }),
     ...keyQuestions(p.presentation, atlasTags(p.number)?.category).map(([question, positive, cause]) => ({ question, positive, cause, followUp: "" })),
   ];
   const merged = new Map<string, typeof rows[number]>();

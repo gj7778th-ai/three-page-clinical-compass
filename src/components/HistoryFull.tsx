@@ -31,7 +31,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
       <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
       <div className={`sec-b columns-2 gap-[2mm] ${open ? "" : "hidden print:block"}`}>
         <Group t="1. Presenting complaint – SOCRATES (ask first)">
-          {SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
+          {SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{typeof q === "string" ? q : String((q as { ask?: string }).ask ?? "")}</td></tr>)}
         </Group>
         {p.history?.items?.length ? <Group t={`Supplementary probes – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
           {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
@@ -57,7 +57,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         </Group> : null}
         <Group t="ICE & closing">
           {ICE.map(([q, a], i) => <Row key={i} q={q} a={a} />)}
-          {p.closingQuestions?.map((q, i) => <tr key={"c" + i}><td colSpan={2}>{q}</td></tr>)}
+          {p.closingQuestions?.map((q, i) => <tr key={"c" + i}><td colSpan={2}>{typeof q === "string" ? q : String((q as { ask?: string }).ask ?? "")}</td></tr>)}
         </Group>
       </div>
     </section>

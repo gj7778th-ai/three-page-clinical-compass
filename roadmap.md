@@ -3,3 +3,5 @@
 - Remaining genetics upload pictures (consultation scenario photos in the inheritance PDF)
 - Brisbane PHN slide deck pictures for genetics (credit the deck under each picture)
 - Lengthen short MCQ/EMQ scenarios to 3–6 lines (writer running; then run import-exam-studio.py with /tmp/pool and scripts/test_exam_rules.py)
+
+- [ ] Adapt MCQs from uploaded MCPS MCQ PDF (Nasir Shah 1-3) to Australian standards, reworded, new patient names
