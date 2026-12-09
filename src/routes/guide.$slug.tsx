@@ -58,6 +58,7 @@ function GuideSheet() {
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">{["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Part 3. Exam Studio" : `Chapter ${gi + 1}. ${p.group}`} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
+        {slug === "medical-statistics" && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-4 mb-3 inline-block rounded-md border bg-card px-3 py-2 text-sm font-semibold hover:bg-secondary">🧮 Open the EBM &amp; Statistics Atlas (calculators and practice)</a>}
       </div>
       <GuideDownloads slug={slug} />
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>

@@ -251,6 +251,7 @@ function Index() {
         <section key={k} id="chapter-evidence-based-medicine" className={`sec ${COLORS[n % 6]} mb-3 scroll-mt-4`}>
           <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary"><span className="flex-1">{n}. Medical Statistics &amp; Evidence-Based Medicine</span><span className="shrink-0 text-sm font-normal">EBM 1–{EBM.length}</span></Button>
           {isOpen && <ContentListItem kind="guide" id={String("medical-statistics")}><Link to="/guide/$slug" params={{ slug: "medical-statistics" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📊 Medical Statistics &amp; Evidence-Based Medicine – full chapter with diagrams</Link></ContentListItem>}
+          {isOpen && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-3 mt-2 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 EBM &amp; Statistics Atlas – calculators and practice (2×2 tables, likelihood ratios, NNT/NNH, pre/post-test probability)</a>}
           {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{EBM.map((a) => <li key={a.slug}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{a.title}</Link></li>)}</ul>}
         </section>); })()}
 
