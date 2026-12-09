@@ -51,7 +51,7 @@ function Page() {
       </header>
 
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
-        🖼️ Disease pictures: Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (head to toe, 340+ pictures) ›
+        🖼️ Disease pictures: Atlas (head to toe, 340+ pictures) ›
       </Link>
       <section aria-label="Find a sign" className="mb-6 grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-3">
         <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search signs or conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>

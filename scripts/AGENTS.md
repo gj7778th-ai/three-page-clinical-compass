@@ -26,3 +26,4 @@
 - Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
 - Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
 - PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
+- Atlas page: run scripts/trim-picture-atlas.py last after tidy-picture-atlas.py/add-derm-posters.py (pictures, names and captions only; title "Atlas") — why: owner 9 Dec 2026.

@@ -19,7 +19,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "medical-statistics", title: "Medical Statistics & Evidence-Based Medicine – Explanations, Worked Examples & Diagrams", group: "GP Aids & Evidence-Based Medicine" },
   { slug: "dermoscopy", title: "Dermoscopy, Trichoscopy & Inflammoscopy – Algorithms, Lesion Atlas & Pictures", group: "Dermatology" },
   { slug: "radiology-album", title: "Radiology Album – Family Medicine Imaging (pictures)", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation" },
-  { slug: "clinical-picture-atlas", title: "Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (pictures)", group: "Grand Illustrated Atlas of Clinical Signs, Symptoms & Pathology" },
+  { slug: "clinical-picture-atlas", title: "Atlas", group: "Atlas" },
   { slug: "local-anaesthesia", title: "Local, Regional & Topical Anaesthesia – Infiltration, Field & Nerve Blocks, Bier's Block, EMLA, Sucrose", group: "Procedures & Anaesthesia" },
   { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },

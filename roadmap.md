@@ -6,4 +6,4 @@
 - [x] Statistics & EBM chapter: owner text first word for word, 6 owner charts, checked by test
 - [x] Exam Studio patients named (MCQ, EMQ, KFP, CCE, OSCE, StAMPS, CBD, PESCI, mock, KFP quiz)
 - [x] Every picture: edit, delete, upload, draw/build tools for owner/editors
-- [ ] Chapter 56: remove duplicate atlas article, keep pictures only, rename to "Atlas"
+- [x] Chapter 56: one Atlas article, pictures only, named "Atlas"
