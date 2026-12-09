@@ -19,7 +19,7 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
     caseSummary: rubric!.caseSummary, noMarkingGuide: !rubric!.hasGuide,
     illustration: null, atlasLink: null,
   };
-  const onRecord = (record: AttemptRecord) => { saveAttempt(record); recordAttempt(it, fmt, record.criticalError ? 0 : record.earned / Math.max(1, record.possible)); };
+  const onRecord = (record: AttemptRecord) => { saveAttempt(record); recordAttempt(it, fmt, record.criticalError ? 0 : record.earned / Math.max(1, record.possible), record.domains); };
   const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord };
   if (fmt === 'stamps') {
     const viva = stampsAsViva(base);

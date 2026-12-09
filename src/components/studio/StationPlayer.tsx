@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
 import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
+import { domainScores } from "@/lib/examPractice";
 import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
@@ -39,6 +40,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [saved, setSaved] = useState(false);
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
   const [left, setLeft] = useState<number | null>(null);
+  const [examiner, setExaminer] = useState(false);
   const WRAP_Q = "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)";
   const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
   const fmt = String(format).toLowerCase();
@@ -74,7 +76,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
   const updateTask = (key: string, value: string) => updateMany({ [key]: value });
-  const finish = () => { const found = autoDetected(item, allAnswers()); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  const finish = () => { const found = examiner ? checked : autoDetected(item, allAnswers()); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
   useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const advance = () => {
     const cur = steps[step];
@@ -117,6 +119,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
       possible: score.possible,
       criticalError: criticalFlag,
       completedAt: new Date().toISOString(),
+      domains: domainScores(item.checklist, checked),
     });
   };
 
@@ -165,6 +168,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
 
         <div className="flex flex-wrap items-center gap-1.5">
           {left !== null && !submitted && <span role="timer" className="font-mono text-primary">{phase} · {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>}
+          {!submitted && <Button type="button" size="sm" variant={examiner ? "default" : "outline"} role="switch" aria-checked={examiner} onClick={() => setExaminer((v) => !v)}>{examiner ? "Examiner mode" : "Candidate mode"}</Button>}
           {started && !submitted && <Button type="button" variant="destructive" onClick={finish}>End &amp; submit</Button>}
           {submitted && <Button type="button" onClick={() => document.getElementById(`results-${item.id}`)?.scrollIntoView({ behavior: "smooth" })}>View results &amp; comments</Button>}
           <Button variant="outline" type="button" onClick={onPrev} className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-muted cursor-pointer">
@@ -187,6 +191,15 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </dl>
           <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
           <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
+        </section>
+      )}
+      {examiner && started && !submitted && item.checklist.length > 0 && (
+        <section aria-label="Examiner checklist" className="rounded-md border-2 border-primary bg-card p-3">
+          <h3 className="mb-2 font-bold text-primary">Examiner checklist – tick each step the candidate performs</h3>
+          <ul className="grid gap-1 text-sm sm:grid-cols-2">{item.checklist.map((c, idx) => (
+            <li key={idx}><label className="flex items-start gap-2"><input type="checkbox" checked={checked.includes(idx)} onChange={() => toggleCheck(idx)} className="mt-1" /><span>{c.criterion}{c.marks ? ` (${c.marks})` : ""}</span></label></li>
+          ))}</ul>
+          <p className="mt-2 text-xs text-muted-foreground">The final score uses these ticks.</p>
         </section>
       )}
       {!submitted && started && intro === 0 && (

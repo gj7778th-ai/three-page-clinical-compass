@@ -82,7 +82,32 @@ export function scoreEmq(picks: (number | undefined)[], keys: number[]) {
 }
 
 // ---- on-device progress (browser only) ----
-export type Attempt = { sid: string; format: Format; topic: string; level: string; score: number; at: number };
+export type Attempt = { sid: string; format: Format; topic: string; level: string; score: number; at: number; domains?: Record<string, number> };
+/** RACGP/ACRRM fellowship domains used on My Progress (owner plan 9 Dec 2026). */
+export const FELLOWSHIP_DOMAINS = ["Communication & consultation skills", "Clinical information gathering & interpretation", "Diagnosis, decision-making & reasoning", "Clinical management & therapeutic reasoning", "Professionalism, safety & ethics"] as const;
+/** Deterministic domain for a checklist line or a question type. */
+export function fellowshipDomain(t: string): (typeof FELLOWSHIP_DOMAINS)[number] {
+  const s = t.toLowerCase();
+  if (/communicat|rapport|explain|ice\b|concern|empath|shared decision|language|listen|consult/.test(s)) return FELLOWSHIP_DOMAINS[0];
+  if (/consent|confidential|ethic|professional|safety|safe|critical|document|medicolegal|report|notif|cultural/.test(s)) return FELLOWSHIP_DOMAINS[4];
+  if (/diagnos|differential|reason|interpret|likely|recognis|identif/.test(s)) return FELLOWSHIP_DOMAINS[2];
+  if (/history|examin|investigat|test|imaging|request|ask|gather|assess/.test(s)) return FELLOWSHIP_DOMAINS[1];
+  return FELLOWSHIP_DOMAINS[3];
+}
+/** Score per domain (0–1) from ticked checklist rows. */
+export function domainScores(rows: { criterion: string; marks: number }[], ticked: number[]): Record<string, number> {
+  const m: Record<string, [number, number]> = {};
+  rows.forEach((r, i) => { const d = fellowshipDomain(r.criterion); const v = m[d] ?? [0, 0]; v[1] += r.marks || 1; if (ticked.includes(i)) v[0] += r.marks || 1; m[d] = v; });
+  return Object.fromEntries(Object.entries(m).map(([d, [a, b]]) => [d, b ? a / b : 0]));
+}
+export function domainStats(attempts: Attempt[]) {
+  const m = new Map<string, { n: number; sum: number }>();
+  for (const a of attempts) {
+    const ds = a.domains ?? { [fellowshipDomain(String(a.topic))]: a.score };
+    for (const [d, v] of Object.entries(ds)) { const x = m.get(d) ?? { n: 0, sum: 0 }; x.n++; x.sum += v; m.set(d, x); }
+  }
+  return [...m.entries()].map(([domain, x]) => ({ domain, attempts: x.n, pct: Math.round((x.sum / x.n) * 100) })).sort((a, b) => a.pct - b.pct);
+}
 export type MockResult = { paper: string; score: number; total: number; seconds: number; at: number };
 export type Progress = { v: 1; attempts: Record<string, Attempt>; bookmarks: string[]; mocks: MockResult[] };
 const KEY = "gp-atlas-exam-progress-v1";
@@ -92,9 +117,11 @@ export function readProgress(): Progress {
   try { const p = JSON.parse(localStorage.getItem(KEY) ?? "null"); return p?.v === 1 ? p : empty(); } catch { return empty(); }
 }
 function write(p: Progress) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage full or blocked */ } }
-export function recordAttempt(it: Item, format: Format, score: number) {
+export function recordAttempt(it: Item, format: Format, score: number, domains?: Record<string, number>) {
   const p = readProgress();
-  p.attempts[it.sid] = { sid: it.sid, format, topic: topicOf(it), level: it.level, score, at: Date.now() };
+  const qt = text(it["question_type"]);
+  const ds = domains ?? (qt ? { [fellowshipDomain(qt)]: score } : undefined);
+  p.attempts[it.sid] = { sid: it.sid, format, topic: topicOf(it), level: it.level, score, at: Date.now(), ...(ds ? { domains: ds } : {}) };
   write(p);
 }
 export function toggleBookmark(sid: string) { const p = readProgress(); p.bookmarks = p.bookmarks.includes(sid) ? p.bookmarks.filter((s) => s !== sid) : [...p.bookmarks, sid]; write(p); return p.bookmarks.includes(sid); }

@@ -42,7 +42,7 @@ export const Route = createFileRoute("/book")({
 const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 // Part 1 = presentations plus the former Part 4 skill chapters: these lead, care plans close, the rest follow presentations.
-const LEAD_NAMES = ["History Taking", "Physical Examination", "Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index", "GP Aids: Calculators, Questionnaires & Scores"];
+const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculators, Questionnaires & Scores"];
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
 const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)).filter((c): c is (typeof skills)[number] => !!c);
@@ -54,7 +54,9 @@ const IMAGING = "Choosing & Interpreting Imaging", PATHOLOGY = "Choosing & Inter
 // Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
 const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/panels" } as const;
 const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
-const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
+// Old index chapters 3–4 removed from the Book (owner 9 Dec 2026); their presentations live in their system chapters; /symptoms and /contents stay.
+const REMOVED_INDEX = ["Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index"];
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !REMOVED_INDEX.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
 const EBM = GP_AIDS.filter((a) => a.slug.startsWith("ebm-"));
 
 function Placeholder({ label, t }: { label: string; t: string }) {

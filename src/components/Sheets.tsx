@@ -103,9 +103,9 @@ export function SheetOne({ p }: { p: Presentation }) {
       <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="sheet-triage grid grid-cols-[1fr_2.6fr] items-start gap-[1.5mm]">
-          {!nc && triage && <Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
+          {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
             <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
-          </Sec>}
+          </Sec><div className="step-arrow mt-[0.5mm] text-center text-[1.6em] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2">⬇ <span className="text-[0.55em] align-middle">Step 2</span></div></div>}
           {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
             <span className="text-sec-red">Call for help / 000 · O₂ · IV access · monitor · transfer to ED.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
@@ -114,7 +114,6 @@ export function SheetOne({ p }: { p: Presentation }) {
             {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
       </div>
-          {!nc && triage && <div className="step-arrow my-[0.5mm] text-center text-[1.6em] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2">⬇ <span className="text-[0.55em] align-middle">Step 1A → Step 2</span></div>}
           {!nc && <HistoryFull p={p} nc={nc} />}
           {!nc && p.lesionMnemonics?.length ? <Sec title="Describe the Rash – Mnemonics" color="teal">
             <div className="grid grid-cols-2 gap-[1.5mm]">{p.lesionMnemonics.map((m) => <table key={m.name} className="grid-t ddx-compact"><colgroup><col className="w-[16%]" /><col className="w-[34%]" /><col /></colgroup><thead><tr><th colSpan={3}>{m.name}</th></tr></thead><tbody>

@@ -212,4 +212,5 @@ export interface AttemptRecord {
   possible: number;
   criticalError?: boolean;
   completedAt: string;
+  domains?: Record<string, number>;
 }

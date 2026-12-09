@@ -19,6 +19,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ticks, setTicks] = useState<Record<string, boolean>>({});
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
+  const [examiner, setExaminer] = useState(false);
   useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); setAnswers(x.tasks.map(() => "")); }).catch(() => setErr(true)); }, [id, bank]);
   useEffect(() => {
     if (left === null || stage !== "tasks") return;
@@ -29,7 +30,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const submit = () => {
     if (!c) return;
     const auto: Record<string, boolean> = {};
-    c.tasks.forEach((t, i) => t.points.forEach((p, k) => { auto[`${i}-${k}`] = pointCovered(p, answers[i] ?? ""); }));
+    c.tasks.forEach((t, i) => t.points.forEach((p, k) => { auto[`${i}-${k}`] = examiner ? !!ticks[`${i}-${k}`] : pointCovered(p, answers[i] ?? ""); }));
     setTicks(auto); setRatings(suggestRatings(c.tasks, auto)); setStage("results"); setLeft(null); window.scrollTo({ top: 0 });
   };
   const totalPoints = c ? c.tasks.reduce((n, t) => n + t.points.length, 0) : 0;
@@ -51,6 +52,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
     <main className="mx-auto max-w-4xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button onClick={onExit} className="rounded-full bg-secondary px-3 py-1 text-sm font-semibold">← All {B.plural}</button>
+        {stage !== "results" && <button role="switch" aria-checked={examiner} onClick={() => setExaminer((v) => !v)} className={`rounded-full px-3 py-1 text-sm font-semibold ${examiner ? "bg-primary text-primary-foreground" : "border"}`}>{examiner ? "Examiner mode" : "Candidate mode"}</button>}
         {left !== null && stage === "tasks" && <span className={`rounded-full px-3 py-1 font-mono text-sm font-bold ${left < 300 ? "bg-destructive/15 text-destructive" : "bg-secondary"}`} aria-label="Time left">⏱ {fmtTime(left)}</span>}
       </div>
       <h1 className="studio-heading mt-3 font-display text-2xl font-bold">{B.label} {num}{stage === "results" ? `: ${c.title}` : ""}</h1>
@@ -80,6 +82,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
               <button onClick={() => setShowPrompt((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">💬 {showPrompt[step] ? "Hide" : "Show"} examiner prompt</button>
               <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button>
             </div>
+            {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
             {showPrompt[step] && <p className="mt-2 rounded bg-secondary p-2 text-sm italic">Examiner: “{t.prompt}”</p>}
             {showMat[step] && (t.material.length ? <div className="prose prose-sm mt-2 max-w-none rounded border p-2">{t.material.map((m, i) => <ReactMarkdown key={i}>{m}</ReactMarkdown>)}</div> : <p className="mt-2 rounded border p-2 text-sm text-muted-foreground">No exam materials or further information for this task.</p>)}
           </section>
