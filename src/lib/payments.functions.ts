@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { hasCurrentConsent } from "@/lib/consent";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -46,6 +47,8 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
+      const { data: consents } = await (context.supabase as any).from("policy_consents").select("version").eq("user_id", context.userId).eq("policy", "refund");
+      if (!hasCurrentConsent(consents)) return { error: "Please tick that you accept the refund policy before paying." };
       const { userId, supabase } = context;
       const { data: { user } } = await supabase.auth.getUser();
       const stripe = createStripeClient(data.environment);

@@ -227,6 +227,31 @@ export type Database = {
         }
         Relationships: []
       }
+      policy_consents: {
+        Row: {
+          accepted_at: string
+          id: string
+          policy: string
+          user_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          id?: string
+          policy?: string
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          policy?: string
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       presentation_review_log: {
         Row: {
           author_id: string | null

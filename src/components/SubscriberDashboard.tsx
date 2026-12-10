@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { createPortalSession, getPaymentHistory } from "@/lib/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { isActiveSub, type SubRow } from "@/lib/subscription";
+import { supabase } from "@/integrations/supabase/client";
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "—");
 
@@ -15,6 +16,7 @@ export function SubscriberDashboard({ sub }: { sub: SubRow | null | undefined })
   const history = useServerFn(getPaymentHistory);
   const [err, setErr] = useState<string | null>(null);
   const inv = useQuery({ queryKey: ["invoices", !!sub], enabled: !!sub, queryFn: async () => { const r = await history({ data: { environment: getStripeEnvironment() } }); if ("error" in r) throw new Error(r.error); return r.invoices; } });
+  const consent = useQuery({ queryKey: ["refund-consent"], queryFn: async () => { const { data } = await (supabase as any).from("policy_consents").select("accepted_at").eq("policy", "refund").order("accepted_at", { ascending: false }).limit(1); return (data?.[0]?.accepted_at as string | undefined) ?? null; } });
   const open = useMutation({
     mutationFn: async () => { const r = await portal({ data: { returnUrl: window.location.href, environment: getStripeEnvironment() } }); if ("error" in r) throw new Error(r.error); window.open(r.url, "_blank"); },
     onError: (e: Error) => setErr(e.message),
@@ -44,7 +46,7 @@ export function SubscriberDashboard({ sub }: { sub: SubRow | null | undefined })
             <span className="min-w-0">{fmt(i.created)} · {i.currency.toUpperCase()} {i.amount.toFixed(2)} · {i.status}</span>
             {i.url && <a href={i.url} target="_blank" rel="noreferrer" className="shrink-0 underline">Receipt</a>}
           </li>))}</ul></>}
-      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – refunds within 7 days only, less a 5% administrative fee.</p>
+      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – refunds within 7 days only, less a 5% administrative fee.{consent.data && <> Refund policy accepted on {fmt(consent.data)}.</>}</p>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { useSubscription, isActiveSub } from "@/lib/subscription";
+import { REFUND_POLICY_VERSION } from "@/lib/consent";
 
 export const Route = createFileRoute("/subscribe")({
   head: () => ({
@@ -35,6 +36,14 @@ const PLANS = [
 function Subscribe() {
   const [uid, setUid] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [err, setErr] = useState("");
+  const start = async () => {
+    setErr("");
+    const { error } = await (supabase as any).from("policy_consents").insert({ user_id: uid, policy: "refund", version: REFUND_POLICY_VERSION });
+    if (error) { setErr("Your consent could not be saved. Please try again."); return; }
+    setOpen(true);
+  };
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setUid(s?.user?.id ?? null));
@@ -57,7 +66,7 @@ function Subscribe() {
             <p className="mt-1"><span className="text-4xl font-bold">${p.price}</span> <span className="text-muted-foreground">AUD / year</span></p>
             <p className="mt-1 text-sm text-muted-foreground">{p.when}</p>
             <ul className="ticks mt-4 text-sm">{p.extra.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
-            {i === 0 ? (active ? <p className="mt-5 rounded-md bg-secondary px-4 py-2 text-center font-semibold">✔ You are subscribed</p> : uid ? <button onClick={() => setOpen(true)} className="mt-5 w-full rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe – pay by card</button> : <Link to="/account" className="mt-5 block w-full rounded-md bg-destructive px-4 py-2 text-center font-semibold text-destructive-foreground hover:opacity-90">Create account to subscribe</Link>) : <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">Available after completion</button>}
+            {i === 0 ? (active ? <p className="mt-5 rounded-md bg-secondary px-4 py-2 text-center font-semibold">✔ You are subscribed</p> : uid ? <div className="mt-5"><label className="flex items-start gap-2 text-left text-sm"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 size-4 shrink-0" /><span>I have read and accept the <Link to="/refund-policy" className="underline">refund policy</Link> (refunds within 7 days only, less a 5% fee; no refund after 7 days).</span></label><button disabled={!agree} onClick={start} className="mt-3 w-full rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40">Subscribe – pay by card</button>{err && <p role="alert" className="mt-2 text-sm text-red-700">{err}</p>}</div> : <Link to="/account" className="mt-5 block w-full rounded-md bg-destructive px-4 py-2 text-center font-semibold text-destructive-foreground hover:opacity-90">Create account to subscribe</Link>) : <button disabled className="mt-5 w-full cursor-not-allowed rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground opacity-60">Available after completion</button>}
           </section>
         ))}
       </div>
