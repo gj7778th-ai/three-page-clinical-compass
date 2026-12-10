@@ -212,8 +212,9 @@ def main(dirs):
         t = mt.get(str(it.get("id", it.get("sid"))))
         if t and len(t.split()) <= 50: it["scenario"] = t
     # Lengthened scenarios (--lengthen, owner 9 Dec 2026: 3-6 lines, 45-95 words) win over earlier trims.
+    LN = {}
     for fmt in ("emq", "mcq"):
-        ln = {}
+        ln = LN[fmt] = {}
         for f in sorted(glob.glob(f"drafts/ai-generated/exam/{fmt}-lengthen-*.json")):
             for r in json.load(open(f)).get("lengthen", []): ln[(r["key"], r["i"])] = r["stem"]
         for it in pools[fmt].values():
@@ -258,10 +259,12 @@ def main(dirs):
     for it in pools["emq"].values():
         for i, v in enumerate(it.get("vignettes", [])):
             r = rf.get(("emq", str(it.get("tk")), i))
+            if (it.get("tk"), i) in LN["emq"]: continue  # 3-6 line rewrite wins over older 35-60 word refits
             if r and 35 <= len(r["stem"].split()) <= 60: v["stem"] = r["stem"]; v["facts"] = r["facts"]
     for fmt, lo, hi in (("mcq", 35, 60), ("kfp", 70, 200)):
         for it in pools[fmt].values():
             r = rf.get((fmt, str(it.get("id") or it.get("title")), 0))
+            if fmt == "mcq" and (str(it.get("id", it.get("sid"))), 0) in LN["mcq"]: continue
             if r and lo <= len(r["stem"].split()) <= hi: it["scenario"] = r["stem"]; it["facts"] = r["facts"]
     # Owner plan 9 Dec 2026 (scripts/fix-exam-gaps.mjs): 2-choice KFPs gain 8 distractors; short EMQ sets gain cases.
     kx = {}
