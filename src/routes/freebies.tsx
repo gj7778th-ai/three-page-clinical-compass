@@ -10,7 +10,7 @@ function Freebies() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <nav className="no-print my-3 flex flex-wrap gap-2">
-        <Link to="/" className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium hover:bg-secondary">← Home</Link>
+        <Link to="/atlas" className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium hover:bg-secondary">← Home</Link>
         <Link to="/book" className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium hover:bg-secondary">📚 Book</Link>
       </nav>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">🎁 Freebies: Free Supplementary Apps</h1>

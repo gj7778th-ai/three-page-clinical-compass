@@ -48,7 +48,7 @@ function Account() {
   };
   return (
     <main className="mx-auto max-w-xl px-4 py-12">
-      <Link to="/" className="text-sm underline">← GP Atlas</Link>
+      <Link to="/atlas" className="text-sm underline">← GP Atlas</Link>
       {email ? (
         <section className="mt-6 space-y-4">
           <h1 className="font-display text-3xl font-bold">My account</h1>

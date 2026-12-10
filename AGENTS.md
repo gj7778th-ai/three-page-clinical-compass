@@ -61,3 +61,4 @@
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
 - Option standard: KFP_LADDER in importer; extra distractors via --pad <fmt>, appended — why: keys keep indices.
+- "/" is the Vita Clinical Education hub (cards from hub_projects, owner edits on Owner dashboard); the GP Atlas home lives at /atlas — why: one domain front page for several projects.

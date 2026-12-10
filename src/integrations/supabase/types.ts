@@ -226,6 +226,46 @@ export type Database = {
         }
         Relationships: []
       }
+      hub_projects: {
+        Row: {
+          coming_soon: boolean
+          created_at: string
+          description: string
+          hidden: boolean
+          id: string
+          image_url: string
+          sort_order: number
+          title: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          coming_soon?: boolean
+          created_at?: string
+          description?: string
+          hidden?: boolean
+          id?: string
+          image_url?: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+          url?: string
+        }
+        Update: {
+          coming_soon?: boolean
+          created_at?: string
+          description?: string
+          hidden?: boolean
+          id?: string
+          image_url?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       picture_edit_requests: {
         Row: {
           aspects: string[]

@@ -55,7 +55,7 @@ function Subscribe() {
   return (
     <><PaymentTestModeBanner />
     <main className="mx-auto max-w-5xl px-4 py-10">
-      <Link to="/" className="text-sm underline">← GP Atlas</Link>
+      <Link to="/atlas" className="text-sm underline">← GP Atlas</Link>
       <h1 className="mt-4 font-display text-4xl font-bold text-navy">Subscribe to GP Atlas</h1>
       <p className="mt-3 max-w-3xl text-lg">GP Atlas is a desktop reference built for Australian general practice. Every presentation follows the way a real consultation unfolds — is the patient well or unwell, what to ask, what to examine, what to order, how to manage, and how to safety-net — with every medicine listed by generic name and grounded in RACGP, Therapeutic Guidelines and Australian guidance. Alongside the clinical sheets, Exam Studio prepares you for the RACGP and ACRRM fellowship exams with realistic, tricky questions and timed stations. Join now at the introductory price and grow with the atlas as it is completed.</p>
 

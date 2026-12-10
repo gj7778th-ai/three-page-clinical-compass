@@ -139,4 +139,11 @@ describe("account data", () => {
   });
   it("saved station attempts are closed to direct access", async () =>
     expect(as(USER, "select * from public.exemplar_station_attempts")).rejects.toThrow(/permission denied/));
+  it("front page projects: everyone reads visible cards, only the owner changes them", async () => {
+    expect((await as(null, "select title from public.hub_projects")).length).toBeGreaterThan(0);
+    await expect(as(EDITOR, "insert into public.hub_projects (title) values ('x')")).rejects.toThrow();
+    await as(OWNER, "insert into public.hub_projects (title, hidden) values ('Secret', true)");
+    expect(await as(USER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(0);
+    expect(await as(OWNER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(1);
+  });
 });

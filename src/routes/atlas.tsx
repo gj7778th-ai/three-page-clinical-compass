@@ -1,0 +1,105 @@
+import { GoodiesNames } from "@/components/GoodiesGrid";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { catalogueItems } from "@/lib/chapters";
+import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
+import { useIsOwner } from "@/lib/owner";
+import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
+import { useExamAccess } from "@/lib/examAccess";
+
+export const Route = createFileRoute("/atlas")({
+  head: () => ({
+    meta: [
+      { title: "GP Atlas – Reference for General Practitioners" },
+      { name: "description", content: "GP Atlas: a reference resource for general practitioners, family physicians and other medical and nursing professionals." },
+      { property: "og:title", content: "GP Atlas – Reference for General Practitioners" },
+      { property: "og:description", content: "Patient presentations, guides and exam practice for general practice, by Vita Clinical Education." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Title,
+});
+
+function Title() {
+  const examOpen = useExamAccess().allowed;
+  const showProc = useShowProcedures();
+  const showCond = useShowConditions();
+  const owner = useIsOwner();
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <nav className="flex justify-end gap-2 p-4">
+        {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
+        <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
+        <Link to={owner ? "/owner" : "/account"} className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">{owner ? "Owner dashboard" : "My account"}</Link>
+        {!owner && <Link to="/owner" className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">Owner &amp; editor sign-in</Link>}
+        <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
+      </nav>
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
+        <div className="mb-6 flex justify-center">
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-border/70 sm:p-5">
+            <img
+              src={logoAsset.url}
+              alt="Vita Clinical Education"
+              className="h-36 w-36 object-contain sm:h-44 sm:w-44"
+              draggable={false}
+            />
+          </div>
+        </div>
+        <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">A reference resource for general practitioners, family physicians and other medical and nursing professionals.</p>
+        <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
+          <Link to="/book" hash="presentations" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 1</div>
+            <div className="mt-1 font-display text-2xl font-bold">Patient Presentations</div>
+            <div className="mt-2 text-sm opacity-80">{catalogueItems.length.toLocaleString()} presentations, from first look to safety-netting</div>
+          </Link>
+          <Link to="/emergencies" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 2</div>
+            <div className="mt-1 font-display text-2xl font-bold">Emergencies</div>
+            <div className="mt-2 text-sm opacity-80">Primary survey, life support, airway, ECG and emergency sheets</div>
+          </Link>
+          {examOpen ? (<Link to="/exam-studio" className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 3</div>
+            <div className="mt-1 font-display text-2xl font-bold">Exam Studio</div>
+            <div className="mt-2 text-sm opacity-80">MCQ, EMQ, KFP, StAMPS, CCE and OSCE practice and timed mock exams</div>
+          </Link>) : (<div className="rounded-xl bg-destructive p-8 text-left text-destructive-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 3</div>
+            <div className="mt-1 font-display text-2xl font-bold">Exam Studio 🔒</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Subscribers only</div>
+            <div className="mt-3 flex flex-wrap gap-2 text-sm"><Link to="/exam-studio/mock" className="rounded-md bg-white/20 px-3 py-1 font-semibold underline">Free practice exam</Link><Link to="/subscribe" className="rounded-md bg-white/20 px-3 py-1 font-semibold underline">Subscribe</Link></div>
+          </div>)}
+          {showProc ? (<Link to="/book" hash="procedures" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
+            <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
+            <div className="mt-2 text-sm opacity-80">Practical procedures, skin surgery and treatments</div>
+          </Link>) : (<div aria-disabled="true" className="cursor-not-allowed opacity-60 grayscale rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 4</div>
+            <div className="mt-1 font-display text-2xl font-bold">Procedures</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Coming soon</div>
+            <div className="mt-2 text-sm opacity-80">Practical procedures, skin surgery and treatments</div>
+          </div>)}
+          {showCond ? (<Link to="/book" hash="conditions" className="rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
+            <div className="mt-1 font-display text-2xl font-bold">Conditions by Specialty</div>
+            <div className="mt-2 text-sm opacity-80">Conditions grouped by medical specialty</div>
+          </Link>) : (<div aria-disabled="true" className="cursor-not-allowed opacity-60 grayscale rounded-xl bg-primary p-8 text-left text-primary-foreground shadow-lg">
+            <div className="text-sm uppercase tracking-widest opacity-80">Part 5</div>
+            <div className="mt-1 font-display text-2xl font-bold">Conditions by Specialty</div>
+            <div className="mt-2 inline-block rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest">Coming soon</div>
+            <div className="mt-2 text-sm opacity-80">Conditions grouped by medical specialty</div>
+          </div>)}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
+          <p className="basis-full text-center text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>
+          <Link to="/book" className="underline text-muted-foreground">Full contents &amp; skills</Link>{" · "}<Link to="/foreword" className="underline text-muted-foreground">Foreword</Link>
+          {examOpen ? <Link to="/exam-studio" className="font-semibold underline text-navy">Exam Studio — MCQ, EMQ, KFP, StAMPS, CCE & OSCE</Link> : <Link to="/exam-studio/mock" className="font-semibold underline text-navy">Free practice exam</Link>}
+          <Link to="/cce-stations" className="font-semibold underline text-navy">CCE Objective Stations</Link>
+          <Link to="/atlas-dashboard" className="font-semibold underline text-navy">Sheet coverage</Link>
+          <Link to="/freebies" className="font-semibold underline text-navy">🎁 Freebies — free supplementary apps</Link>
+        </div>
+        <div className="mx-auto mt-6 max-w-5xl text-left"><GoodiesNames /></div>
+      </main>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
+    </div>
+  );
+}
