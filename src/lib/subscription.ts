@@ -22,5 +22,11 @@ export function useSubscription(userId: string | null) {
       const { data } = await supabase.from("subscriptions").select("status,price_id,current_period_end,cancel_at_period_end").eq("user_id", userId!).eq("environment", env).order("created_at", { ascending: false }).limit(1).maybeSingle();
       return (data as SubRow | null) ?? null;
     },
+    // Just back from checkout: the payment confirmation can land a few seconds later, so re-check briefly.
+    refetchInterval: (q) => {
+      if (typeof window === "undefined" || !window.location.search.includes("checkout=done")) return false;
+      if (isActiveSub(q.state.data as SubRow | null) || q.state.dataUpdateCount > 30) return false;
+      return 2000;
+    },
   });
 }
