@@ -8,6 +8,7 @@ import { useRole } from "@/lib/owner";
 import { EditorsPanel } from "@/components/EditorsPanel";
 import { PictureRequestsList } from "@/components/PictureEditor";
 import { ReviewStatus } from "@/components/ReviewStatus";
+import { SiteOfflineSwitch } from "@/components/SiteOfflineSwitch";
 
 export const Route = createFileRoute("/owner")({
   head: () => ({ meta: [{ title: "Owner sign-in – GP Atlas" }, { name: "robots", content: "noindex" }] }),
@@ -37,6 +38,7 @@ function OwnerPage() {
         <p className="mb-4">{role === "owner" ? "✔ Owner tools are switched on — open any sheet to see the Review / Edit / Delete bar." : role === "editor" ? "✔ Editor tools are switched on — open any sheet to review, edit and save." : "This account does not have owner or editor access."}</p>
         <div className="flex gap-2"><Link to="/book" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Go to the Book</Link>
         <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button></div></>}
+      {role === "owner" && <SiteOfflineSwitch />}
       {err && <p className="mt-3 text-red-700">{err}</p>}
       {owner && (
         <section aria-label="Owner dashboard" className="mt-8">

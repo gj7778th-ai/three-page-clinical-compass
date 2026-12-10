@@ -63,3 +63,4 @@
 - Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
 - Option standard: KFP_LADDER in importer; extra distractors via --pad <fmt>, appended — why: keys keep indices.
+- Offline switch: public.site_status (one row, owner-only update), gate in __root via showOffline (src/lib/siteStatus.ts, tested); /owner and /account stay open — why: owner can take the app offline for readers without unpublishing.

@@ -1,6 +1,8 @@
 import { SelectionToolbar } from "@/components/SelectionToolbar";
 import { PictureTools } from "@/components/PictureTools";
 import { useIsOwner } from "@/lib/owner";
+import { useSiteStatus, showOffline } from "@/lib/siteStatus";
+import { useRouterState } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -114,6 +116,19 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function OfflineGate({ children }: { children: ReactNode }) {
+  const staff = useIsOwner();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const { data } = useSiteStatus();
+  if (!showOffline(data, staff, path)) return <>{children}</>;
+  return (
+    <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 text-center">
+      <h1 className="font-display text-3xl font-bold text-navy">GP Atlas is offline for maintenance</h1>
+      <p className="mt-4 text-base">{data?.message || "We are updating GP Atlas and will be back shortly. Thank you for your patience."}</p>
+    </main>
+  );
+}
+
 function OwnerLink() {
   const staff = useIsOwner();
   return (
@@ -131,8 +146,13 @@ function RootComponent() {
       <SelectionToolbar />
       <PictureTools />
       <OwnerLink />
+      <OfflineGate>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      </OfflineGate>
+      <p role="note" data-testid="accuracy-notice" className="border-t bg-secondary/60 px-4 py-3 pb-14 text-center text-xs text-muted-foreground print:hidden">
+        ⚠ Please note: there may be inaccuracies in statistics, text, doses, images and other content. We are working on them continuously to provide correct information. Always check doses and clinical decisions against current guidelines.
+      </p>
     </QueryClientProvider>
   );
 }

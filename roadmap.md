@@ -9,3 +9,6 @@
 - [x] AKT MCQ-3 upload reworded and merged
 - [ ] Reword Family Medicine case book (Faridah Amin) via --from-draft faridah-fm: running
 - Refund 5% within 7 days, invoice emailed on payment (done)
+- Accuracy warning on every page (done)
+- Black boxes over eyes in real face photos (done; 6 eye-sign photos await owner decision)
+- Owner Take app offline switch (done)

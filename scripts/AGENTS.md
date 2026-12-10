@@ -32,3 +32,4 @@
 - Statistics upload pictures: add-stats-upload-pictures.py, run after build-ebm-chapter.py — why: idempotent placement under matching sections.
 - Atlas stool pictures removed by scripts/remove-atlas-stool.py (run after trim-picture-atlas.py; test_atlas_no_stool.py) — why: owner 9 Dec 2026.
 - Neurophysiology guide: scripts/build-neurophys-guide.py (owner text in drafts/chat-extracts/raw/neurophysiology-reading.txt → public/chat-guides; test_neurophys_guide.py) — why: words kept, tables/cards rebuilt.
+- Atlas face photos: scripts/add-eye-boxes.py draws eye boxes (FACES list checked by eye); boxed copies in src/assets/eye-boxed swapped into the Atlas; eye-sign photos listed in drafts/eye-boxes/review.json — why: owner 10 Dec 2026, patient privacy.

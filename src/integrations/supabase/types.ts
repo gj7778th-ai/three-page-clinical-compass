@@ -289,6 +289,28 @@ export type Database = {
         }
         Relationships: []
       }
+      site_status: {
+        Row: {
+          id: string
+          message: string
+          offline: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          message?: string
+          offline?: boolean
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          message?: string
+          offline?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null
