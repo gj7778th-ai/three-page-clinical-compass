@@ -21,7 +21,8 @@ export const getAttachedGuidePictures = createServerFn({ method: 'GET' })
     });
     const { readAttachedGuidePictures } = await import('./guidePictures.server');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    return readAttachedGuidePictures(reader, supabaseAdmin, data.guide);
+    void reader; // server reads selected public columns only, with the admin client
+    return readAttachedGuidePictures(supabaseAdmin, supabaseAdmin, data.guide);
   });
 /** Public: which pictures on a page were hidden or replaced by the owner/editors (no private data). */
 export const getPictureOverrides = createServerFn({ method: 'GET' })
@@ -41,5 +42,6 @@ export const getPictureOverrides = createServerFn({ method: 'GET' })
     });
     const { readPictureOverrides } = await import('./guidePictures.server');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    return readPictureOverrides(reader, supabaseAdmin, data.page);
+    void reader;
+    return readPictureOverrides(supabaseAdmin, supabaseAdmin, data.page);
   });
