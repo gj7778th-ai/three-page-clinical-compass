@@ -31,6 +31,7 @@ function Title() {
         {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
         <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
         <Link to={owner ? "/owner" : "/account"} className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">{owner ? "Owner dashboard" : "My account"}</Link>
+        {!owner && <Link to="/owner" className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">Owner &amp; editor sign-in</Link>}
         <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
       </nav>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
