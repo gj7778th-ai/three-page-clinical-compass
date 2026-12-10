@@ -8,3 +8,4 @@
 - [ ] Reword remaining check booklet chunks: run hit 1-hour limit; restart to finish
 - [x] AKT MCQ-3 upload reworded and merged
 - [ ] Reword Family Medicine case book (Faridah Amin) via --from-draft faridah-fm: running
+- Refund 5% within 7 days, invoice emailed on payment (done)
