@@ -44,7 +44,7 @@ export function SubscriberDashboard({ sub }: { sub: SubRow | null | undefined })
             <span className="min-w-0">{fmt(i.created)} · {i.currency.toUpperCase()} {i.amount.toFixed(2)} · {i.status}</span>
             {i.url && <a href={i.url} target="_blank" rel="noreferrer" className="shrink-0 underline">Receipt</a>}
           </li>))}</ul></>}
-      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – 10% administrative fee.</p>
+      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – refunds within 7 days only, less a 5% administrative fee.</p>
     </section>
   );
 }
