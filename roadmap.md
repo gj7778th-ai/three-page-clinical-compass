@@ -13,3 +13,6 @@
 - Black boxes over eyes in real face photos (done; 6 eye-sign photos await owner decision)
 - Owner Take app offline switch (done)
 - Launch: Stripe go-live steps (owner, in Stripe), then publish
+
+- Free-access codes: owner creates single-use codes; readers redeem (done)
+- Edit and Save on every exam question for owner and editors (done)

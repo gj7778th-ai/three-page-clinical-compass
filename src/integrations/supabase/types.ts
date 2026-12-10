@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      access_codes: {
+        Row: {
+          cancelled_at: string | null
+          code_hash: string
+          created_at: string
+          created_by: string
+          id: string
+          months: number
+          note: string
+          redeemed_at: string | null
+          redeemed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          code_hash: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          months?: number
+          note?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Update: {
+          cancelled_at?: string | null
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          months?: number
+          note?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Relationships: []
+      }
       content_overrides: {
         Row: {
           body: string | null
@@ -121,6 +158,39 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      free_access: {
+        Row: {
+          code_id: string | null
+          ends_at: string
+          id: string
+          starts_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code_id?: string | null
+          ends_at: string
+          id?: string
+          starts_at?: string
+          user_id: string
+        }
+        Update: {
+          code_id?: string | null
+          ends_at?: string
+          id?: string
+          starts_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "free_access_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "access_codes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       guide_pictures: {
         Row: {
@@ -385,6 +455,11 @@ export type Database = {
     }
     Functions: {
       add_editor: { Args: { _email: string }; Returns: undefined }
+      cancel_access_code: { Args: { _id: string }; Returns: undefined }
+      create_access_code: {
+        Args: { _months: number; _note: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -400,6 +475,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      redeem_access_code: { Args: { _code: string }; Returns: string }
       remove_editor: { Args: { _uid: string }; Returns: undefined }
     }
     Enums: {

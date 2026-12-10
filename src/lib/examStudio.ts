@@ -37,7 +37,23 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
   for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
+  await applyItemEdits(f, [...original, ...generated]);
   const all = [...original, ...generated.filter((item) => !originalIds.has(item['id']))].map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
+}
+/** Key for owner/editor edits of one exam item (content_overrides kind "exam-item"). */
+export function itemEditKey(f: Format, item: Item): string { return `${f}:${String(item['id'] ?? item.sid)}`; }
+/** Owner/editor saved edits (JSON of changed fields) overlay the packaged item; packaged files stay unchanged. */
+async function applyItemEdits(f: Format, items: Item[]) {
+  try {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { data } = await supabase.from("content_overrides").select("key,body").eq("kind", "exam-item").like("key", `${f}:%`);
+    if (!data?.length) return;
+    const edits = new Map(data.map((r) => [r.key, r.body]));
+    for (const item of items) { const b = edits.get(itemEditKey(f, item)); if (b) mergeItemEdit(item, b); }
+  } catch { /* edits are optional; packaged items still load */ }
+}
+export function mergeItemEdit(item: Item, body: string) {
+  try { const patch = JSON.parse(body) as Record<string, unknown>; for (const [k, v] of Object.entries(patch)) if (k !== "id" && k !== "sid") (item as Record<string, unknown>)[k] = v; } catch { /* ignore bad edit */ }
 }
 /** Parse fields that older batches stored as Python-style list strings. */
 export function asList(v: unknown): string[] {

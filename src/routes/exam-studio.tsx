@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
 import { KfpPractice } from "@/components/studio/KfpPractice";
 import { ExamLock } from "@/components/ExamLock";
+import { ExamItemEditor } from "@/components/studio/ExamItemEditor";
 import { OriginalStation } from "@/components/studio/OriginalStation";
 import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
@@ -112,7 +113,11 @@ function Studio() {
 
 const Facts = ({ f }: { f: unknown }) => Array.isArray(f) && f.length ? <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{(f as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul> : null;
 
-function Card({ it, fmt }: { it: Item; fmt: Format }) {
+function Card(props: { it: Item; fmt: Format }) {
+  const [v, setV] = useState(0);
+  return <div><CardBody key={v} {...props} /><ExamItemEditor it={props.it} fmt={props.fmt} onSaved={() => setV(v + 1)} /></div>;
+}
+function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
   const [picked, setPicked] = useState<number[]>([]);
   const [done, setDone] = useState(false);
   const [emq, setEmq] = useState<(number | undefined)[]>([]);

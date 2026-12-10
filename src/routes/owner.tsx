@@ -9,6 +9,7 @@ import { EditorsPanel } from "@/components/EditorsPanel";
 import { PictureRequestsList } from "@/components/PictureEditor";
 import { ReviewStatus } from "@/components/ReviewStatus";
 import { SiteOfflineSwitch } from "@/components/SiteOfflineSwitch";
+import { AccessCodes } from "@/components/AccessCodes";
 
 export const Route = createFileRoute("/owner")({
   head: () => ({ meta: [{ title: "Owner sign-in – GP Atlas" }, { name: "robots", content: "noindex" }] }),
@@ -39,6 +40,7 @@ function OwnerPage() {
         <div className="flex gap-2"><Link to="/book" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Go to the Book</Link>
         <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button></div></>}
       {role === "owner" && <SiteOfflineSwitch />}
+      {role === "owner" && <AccessCodes />}
       {err && <p className="mt-3 text-red-700">{err}</p>}
       {owner && (
         <section aria-label="Owner dashboard" className="mt-8">

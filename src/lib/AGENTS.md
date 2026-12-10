@@ -16,3 +16,5 @@
 - Exam patients are named at load time by src/lib/patientNames.ts (seeded by item ID, display-only; stored items, IDs and keys unchanged; titles and already-named patients untouched) — why: owner 9 Dec 2026 wants names, not "a man/woman".
 - Goodies apps: owner offline apps unchanged in public/tools/<slug>/, listed once in src/lib/goodies.ts (GoodiesGrid on home and GP Aids) — why: zero runtime AI, one list.
 - Offline switch: public.site_status (one row, owner-only update), gate in __root via showOffline (src/lib/siteStatus.ts, tested); /owner and /account stay open — why: owner can take the app offline for readers without unpublishing.
+- Free-access codes: public.access_codes (hashed, owner-only) + free_access; create/cancel/redeem via security-definer RPCs; useSubscription treats current free_access as active (pickAccess, tested) — why: owner grants gratis access without payment.
+- Exam item edits: content_overrides kind "exam-item", key <fmt>:<id>, body = JSON of changed fields merged in loadFormat (mergeItemEdit, tested); ExamItemEditor under each Exam Studio card — why: owner/editors improve items without touching packaged files or IDs.
