@@ -12,3 +12,4 @@
 - Accuracy warning on every page (done)
 - Black boxes over eyes in real face photos (done; 6 eye-sign photos await owner decision)
 - Owner Take app offline switch (done)
+- Launch: Stripe go-live steps (owner, in Stripe), then publish
