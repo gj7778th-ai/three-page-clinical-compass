@@ -1,6 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/vita-clinical-education-logo.png.asset.json";
 import { useHubProjects, type HubProject } from "@/lib/hubProjects";
+import { courseForTitle } from "@/lib/courses";
+import { useCourseSubscription, isActiveSub } from "@/lib/subscription";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+function useUid() {
+  const [uid, setUid] = useState<string | null>(null);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setUid(s?.user?.id ?? null));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return uid;
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,16 +38,23 @@ export const Route = createFileRoute("/")({
 const ACCENTS = ["#0f2a4a", "#14532d", "#9a3412", "#7e22ce", "#0e7490", "#be123c"];
 
 function Card({ p, i = 0 }: { p: HubProject; i?: number }) {
+  const course = courseForTitle(p.title);
+  const uid = useUid();
+  const { data: sub } = useCourseSubscription(uid, course?.priceId ?? "");
+  const subscribed = !!course && isActiveSub(sub);
   const inner = (
     <>
       {p.image_url && <img src={p.image_url} alt="" className="mb-4 h-32 w-full rounded-lg object-cover" />}
       <div className="font-display text-2xl font-bold">{p.title}</div>
       <div className="mt-2 text-sm opacity-80">{p.description}</div>
       {p.coming_soon && <div className="mt-3 inline-block rounded-full border px-3 py-0.5 text-xs uppercase tracking-widest">Coming soon</div>}
+      {course && <div className="mt-3 text-lg font-bold">${course.priceAud} AUD / year</div>}
+      {course && <div className="mt-2 text-xs opacity-90">Contact: contact@vitaclined.com</div>}
     </>
   );
   const style = { background: `linear-gradient(135deg, ${ACCENTS[i % ACCENTS.length]}, ${ACCENTS[(i + 1) % ACCENTS.length]})` };
-  const cls = "block rounded-xl p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5";
+  const cls = "block h-full min-h-56 rounded-xl p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5";
+  if (course) return <div className={cls + (p.coming_soon ? " opacity-90" : "")} style={style}>{inner}{p.coming_soon ? <div className="mt-3 text-sm">Subscriptions open soon</div> : <div className="mt-4 flex flex-wrap gap-2">{subscribed && p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-md bg-white px-4 py-2 text-sm font-bold text-navy">Subscribed – open course</a> : <Link to="/subscribe/$course" params={{ course: course.slug }} className="rounded-md bg-white px-4 py-2 text-sm font-bold text-navy">Subscribe to open</Link>}</div>}</div>;
   if (p.coming_soon || !p.url) return <div className={cls + " opacity-90"} style={style}>{inner}</div>;
   if (p.url.startsWith("/")) return <a href={p.url} className={cls} style={style}>{inner}</a>;
   return <a href={p.url} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>;

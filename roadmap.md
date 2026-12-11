@@ -37,3 +37,5 @@
 
 - [ ] Concise right/wrong notes for repaired questions (24 MCQ, 745 KFP, 267 EMQ sets) — writing in progress; then re-import and browser check.
 - [x] 420 detailed patient leaflets added to Patient Information tool (110 more planned topics remain).
+- [ ] Course apps must check subscription on their own sign-in (wire each course project to course-access check)
+- [x] Show contact@vitaclined.com on each course card and course page

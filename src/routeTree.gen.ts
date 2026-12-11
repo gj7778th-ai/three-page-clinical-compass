@@ -65,7 +65,9 @@ import { Route as ProcedureSlugRouteImport } from './routes/procedure.$slug'
 import { Route as ProceduresIndexRouteImport } from './routes/procedures.index'
 import { Route as ProceduresSlugRouteImport } from './routes/procedures.$slug'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
+import { Route as SubscribeCourseRouteImport } from './routes/subscribe.$course'
 import { Route as TIdRouteImport } from './routes/t.$id'
+import { Route as ApiPublicCourseAccessRouteImport } from './routes/api/public/course-access'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -348,9 +350,19 @@ const RefSlugRoute = RefSlugRouteImport.update({
   path: '/ref/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubscribeCourseRoute = SubscribeCourseRouteImport.update({
+  id: '/$course',
+  path: '/$course',
+  getParentRoute: () => SubscribeRoute,
+} as any)
 const TIdRoute = TIdRouteImport.update({
   id: '/t/$id',
   path: '/t/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCourseAccessRoute = ApiPublicCourseAccessRouteImport.update({
+  id: '/api/public/course-access',
+  path: '/api/public/course-access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPaymentsWebhookRoute =
@@ -386,7 +398,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
   '/templates': typeof TemplatesRoute
@@ -410,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/ecg/': typeof EcgIndexRoute
@@ -418,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
   '/procedures/': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -446,7 +460,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
   '/templates': typeof TemplatesRoute
@@ -470,6 +484,7 @@ export interface FileRoutesByTo {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
   '/ecg': typeof EcgIndexRoute
@@ -478,6 +493,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideIndexRoute
   '/pathways': typeof PathwaysIndexRoute
   '/procedures': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -507,7 +523,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
   '/templates': typeof TemplatesRoute
@@ -531,6 +547,7 @@ export interface FileRoutesById {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
   '/ecg/': typeof EcgIndexRoute
@@ -539,6 +556,7 @@ export interface FileRoutesById {
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
   '/procedures/': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -593,6 +611,7 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan/'
     | '/ecg/'
@@ -601,6 +620,7 @@ export interface FileRouteTypes {
     | '/guide/'
     | '/pathways/'
     | '/procedures/'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -653,6 +673,7 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan'
     | '/ecg'
@@ -661,6 +682,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/pathways'
     | '/procedures'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -713,6 +735,7 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan/'
     | '/ecg/'
@@ -721,6 +744,7 @@ export interface FileRouteTypes {
     | '/guide/'
     | '/pathways/'
     | '/procedures/'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -750,7 +774,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewRoute: typeof ReviewRoute
   SignsRoute: typeof SignsRoute
-  SubscribeRoute: typeof SubscribeRoute
+  SubscribeRoute: typeof SubscribeRouteWithChildren
   SymptomsRoute: typeof SymptomsRoute
   TelehealthNoteRoute: typeof TelehealthNoteRoute
   TemplatesRoute: typeof TemplatesRoute
@@ -782,6 +806,7 @@ export interface RootRouteChildren {
   GuideIndexRoute: typeof GuideIndexRoute
   PathwaysIndexRoute: typeof PathwaysIndexRoute
   ProceduresIndexRoute: typeof ProceduresIndexRoute
+  ApiPublicCourseAccessRoute: typeof ApiPublicCourseAccessRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -1179,11 +1204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subscribe/$course': {
+      id: '/subscribe/$course'
+      path: '/$course'
+      fullPath: '/subscribe/$course'
+      preLoaderRoute: typeof SubscribeCourseRouteImport
+      parentRoute: typeof SubscribeRoute
+    }
     '/t/$id': {
       id: '/t/$id'
       path: '/t/$id'
       fullPath: '/t/$id'
       preLoaderRoute: typeof TIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/course-access': {
+      id: '/api/public/course-access'
+      path: '/api/public/course-access'
+      fullPath: '/api/public/course-access'
+      preLoaderRoute: typeof ApiPublicCourseAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
@@ -1195,6 +1234,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface SubscribeRouteChildren {
+  SubscribeCourseRoute: typeof SubscribeCourseRoute
+}
+
+const SubscribeRouteChildren: SubscribeRouteChildren = {
+  SubscribeCourseRoute: SubscribeCourseRoute,
+}
+
+const SubscribeRouteWithChildren = SubscribeRoute._addFileChildren(
+  SubscribeRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1222,7 +1273,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewRoute: ReviewRoute,
   SignsRoute: SignsRoute,
-  SubscribeRoute: SubscribeRoute,
+  SubscribeRoute: SubscribeRouteWithChildren,
   SymptomsRoute: SymptomsRoute,
   TelehealthNoteRoute: TelehealthNoteRoute,
   TemplatesRoute: TemplatesRoute,
@@ -1254,6 +1305,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideIndexRoute: GuideIndexRoute,
   PathwaysIndexRoute: PathwaysIndexRoute,
   ProceduresIndexRoute: ProceduresIndexRoute,
+  ApiPublicCourseAccessRoute: ApiPublicCourseAccessRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

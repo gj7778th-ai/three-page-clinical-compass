@@ -1,3 +1,4 @@
+import { COURSE_PRICE_IDS } from "@/lib/courses";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { hasCurrentConsent } from "@/lib/consent";
@@ -42,6 +43,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { priceId: string; returnUrl: string; environment: StripeEnv }) => {
     if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
+    if (!["introductory_yearly", "standard_yearly", ...COURSE_PRICE_IDS].includes(data.priceId)) throw new Error("Unknown plan");
     if (data.environment !== "sandbox" && data.environment !== "live") throw new Error("Invalid environment");
     return { ...data, returnUrl: safeReturnUrl(data.returnUrl) };
   })

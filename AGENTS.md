@@ -67,3 +67,4 @@
 - Uploaded plates: prepare-uploaded-plates.py deduplicates archives by SHA256; build-uploaded-plate-index.py packages CDN pointers and an HTTP manifest; ClinicalPlates filters by clinicalPlateGroups — why: original archives stay untouched and procedure diagrams stay excluded.
 
 - Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
+- Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.
