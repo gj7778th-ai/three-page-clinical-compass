@@ -70,7 +70,7 @@ function tone(h: string, i: number) {
   return TONES[i % TONES.length]!;
 }
 /** Show each section of a pathway as a numbered step box joined by down arrows. */
-function Cascade({ html, ecgs }: { html: string; ecgs?: string[] }) {
+function Cascade({ html, ecgs }: { html: string; ecgs?: string[] | undefined }) {
   const parts = html.split(/(?=<h2[\s>])/i).map((x) => x.trim()).filter(Boolean);
   const ref = useRef<HTMLOListElement>(null);
   useEffect(() => { if (ref.current) highlight(ref.current); }, [html]);
