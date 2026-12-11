@@ -196,6 +196,55 @@ if (process.argv.includes('--emq-fix')) {
   }
   process.exit(0);
 }
+// --rewrite stamps|kfp|cce|osce [--shard i/n]: owner (11 Dec 2026, Compare_exam_structures upload) — StAMPS = rural GP opening + exactly 3 clear viva
+// questions (Q1 recognition + focused history); short KFP/CCE/OSCE briefs expanded to 3-6 lines. Answers, options, keys and marking unchanged.
+if (process.argv.includes('--rewrite')) {
+  const fmt = process.argv[process.argv.indexOf('--rewrite') + 1];
+  const [si, sn] = String(arg('--shard', '0/1')).split('/').map(Number);
+  const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const txt = (v) => Array.isArray(v) ? v.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join('; ') : typeof v === 'string' ? v : v ? JSON.stringify(v) : '';
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const items = []; for (let k = 1; k <= idx.chunks; k++) items.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const BAD = /bundle|\bPart \d|which [^?]{0,60}(most appropriate|most complete|adds the most)/i;
+  const todo = [];
+  const brief = (e) => String(e.scenario ?? e.brief ?? e.case ?? e.stem ?? '');
+  for (const e of items) {
+    const key = String(e.repair_key ?? e.id ?? e.sid);
+    if (fmt === 'stamps') { if (wc(e.scenario) < 90 || !/^You are a rural/i.test(String(e.scenario)) || BAD.test(txt(e.tasks)) || (e.tasks ?? []).length !== 3) todo.push({ key, scenario: brief(e), tasks: txt(e.tasks), marking: txt(e.examiner_essentials ?? e.answer_key_points).slice(0, 900) }); }
+    else if (fmt === 'kfp') { if (wc(brief(e)) < 70) todo.push({ key, scenario: brief(e), tasks: txt(e.task ?? (e.questions ?? []).map((q) => q.task ?? q.question)), marking: txt(e.answer_texts ?? (e.questions ?? []).map((q) => q.answer_texts)).slice(0, 600) }); }
+    else if (wc(brief(e)) < 80) todo.push({ key, scenario: brief(e), tasks: txt(e.candidate_task ?? e.candidate_instructions ?? e.tasks), marking: txt(e.model_answer_brief ?? e.examiner_rubric ?? e.examiner_checklist).slice(0, 600) });
+  }
+  if (fmt === 'stamps') for (const o of JSON.parse(readFileSync('public/studio-original/stamps.json', 'utf8'))) todo.push({ key: 'orig:' + o.id, scenario: String(o.scenario ?? ''), tasks: txt(o.tasks), marking: (o.parts ?? []).map((p) => p.options?.[p.correctIndex]).filter(Boolean).join('; ').slice(0, 900) });
+  const doneFile = resolve(`drafts/ai-generated/rewrite-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const mine = todo.filter((x, i) => i % sn === si && !done.has(x.key));
+  console.log(JSON.stringify({ rewrite_todo: mine.length, total: todo.length }));
+  const spec = fmt === 'stamps'
+    ? `ACRRM StAMPS stations. "scenario": one paragraph of 90-150 words in second person that starts exactly "You are a rural GP" (e.g. "You are a rural GP in a small clinic" / "...at a small rural hospital" / "...at a multipurpose health service"), naming the distance or travel time to the referral hospital, retrieval availability and the local resources (staff, tests, medicines) on hand, then the patient (keep the given name if any, otherwise invent a first name; age, sex), the presenting story with timing and the observations already given. "tasks": exactly 3 questions an examiner reads aloud, each one clear, objective sentence ending with "?": Q1 asks the candidate to state the immediate threats they must recognise and the focused history they would take (what they would ask and why); Q2 asks for the examination, the bedside investigations available locally and the initial treatment, with doses where relevant; Q3 starts with one short new development (deterioration, delayed retrieval, or a patient/family concern) and asks how they would respond, including consultation, retrieval and communication. Never use the words "bundle", "strategy", "Part", "option" or multiple-choice wording such as "which ... is most appropriate"; never name the diagnosis in the scenario or the questions.`
+    : fmt === 'kfp'
+    ? `RACGP KFP cases. "scenario": one paragraph of 75-125 words (3-6 printed lines): patient name, age and sex, setting (Australian general practice), presenting story with timing, relevant past history, medicines, social context, and examination findings with vital signs. Keep every existing fact and number. Never mention or hint at the answers given; do not add test results. "tasks": return the task text unchanged.`
+    : `RACGP/AMC ${fmt.toUpperCase()} stations. "scenario": a candidate brief of 90-140 words (4-6 printed lines): setting, patient name, age and sex, the reason for attending in the patient's terms, relevant background (past history, medicines, social), and any observations already given. Keep every existing fact. Never name the diagnosis, red flags to find, or the answer; the candidate must discover them. "tasks": return the task text unchanged.`;
+  const okRow = (o) => { const s = String(o.scenario ?? '').trim(); const w = wc(s);
+    if (/\n/.test(s)) return false;
+    if (fmt === 'stamps') { const t = (o.tasks ?? []).map((x) => String(x).trim()); return w >= 85 && w <= 165 && /^You are a rural GP/.test(s) && t.length === 3 && t.every((x) => x.endsWith('?') && wc(x) >= 8 && !BAD.test(x) && !/\boption\b/i.test(x)) && /histor|ask/i.test(t[0]); }
+    return fmt === 'kfp' ? w >= 70 && w <= 135 : w >= 80 && w <= 150; };
+  for (let c = 0; c < calls && mine.length; c++) {
+    const batch = mine.splice(0, fmt === 'stamps' ? 8 : 12);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite these ${spec} Australian practice, generic medicine names only. The marking points listed must remain the correct answers. Return JSON {"items":[{"n","scenario","tasks":[]}]}.\n${batch.map((x, n) => `${n}. SCENARIO: ${x.scenario}\n   TASKS: ${x.tasks}\n   MARKING (do not reveal): ${x.marking}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; if (x && okRow(o)) rows.push(fmt === 'stamps' ? { key: x.key, scenario: String(o.scenario).trim(), tasks: o.tasks.map((t) => String(t).trim()) } : { key: x.key, scenario: String(o.scenario).trim() }); }
+      if (rows.length) writeFileSync(resolve(OUT, `rewrite-${fmt}-${Date.now()}-${si}.json`), JSON.stringify({ rewrite: rows }), { flag: 'wx' });
+      const ok = new Set(rows.map((r) => r.key)); const tf = doneFile.replace('-done', `-tries-${si}`); const tries = existsSync(tf) ? JSON.parse(readFileSync(tf, 'utf8')) : {};
+      const cur = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+      batch.forEach((x) => { tries[x.key] = (tries[x.key] ?? 0) + 1; if (ok.has(x.key) || tries[x.key] >= 3) cur.add(x.key); else mine.push(x); });
+      writeFileSync(tf, JSON.stringify(tries)); writeFileSync(doneFile, JSON.stringify([...cur]));
+      console.log(JSON.stringify({ rewrite: c + 1, ok: rows.length, of: batch.length, left: mine.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
 if (process.argv.includes('--lengthen')) {
   const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';

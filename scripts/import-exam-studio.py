@@ -126,6 +126,23 @@ def apply_explanations(pools):
             elif isinstance(it.get("options"), list) and len(r.get("option_by_option_v4") or []) == len(it["options"]):
                 it["option_by_option_v4"] = r["option_by_option_v4"]
 
+def apply_rewrites(pools):
+    """Rewritten StAMPS stations and expanded KFP/CCE/OSCE briefs (rewrite-*.json, owner 11 Dec 2026); keys, options and marking untouched.
+    Returns overlays for original StAMPS rows (key orig:<id>), which stay byte-preserved in public/studio-original."""
+    rw = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/rewrite-*-*.json")):
+        if "-done" in f or "-tries" in f: continue
+        for r in json.load(open(f)).get("rewrite", []): rw[str(r["key"])] = r
+    for fmt in ("stamps", "kfp", "cce", "osce"):
+        for it in pools[fmt].values():
+            r = rw.get(str(it.get("repair_key") or it.get("id") or it.get("sid")))
+            if not r: continue
+            field = next((k for k in ("scenario", "brief", "case", "stem") if it.get(k)), "scenario")
+            it.setdefault("original_brief", it.get(field, ""))
+            it[field] = r["scenario"]
+            if fmt == "stamps" and len(r.get("tasks") or []) == 3: it["tasks"] = r["tasks"]
+    return {k[5:]: {"scenario": v["scenario"], "tasks": v["tasks"]} for k, v in rw.items() if k.startswith("orig:") and len(v.get("tasks") or []) == 3}
+
 def trim_kfp(it, cap=None):
     """KFP choices follow the ladder (2→8 … 6→16): drop surplus distractors (last first), keep keyed answers."""
     opts, keyed = it.get("options"), set(it.get("correct_indices") or [])
@@ -342,8 +359,10 @@ def main(dirs):
     apply_lengthened(pools, LN)
     apply_pads(pools, pads)
     apply_explanations(pools)
+    orig_rw = apply_rewrites(pools)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
+    json.dump(orig_rw, open(f"{OUT}/stamps-original-rewrite.json", "w"), ensure_ascii=False)
     index = {"formats": {}}
     for fmt in FMT:
         items = [pools[fmt][k] for k in sorted(pools[fmt])]

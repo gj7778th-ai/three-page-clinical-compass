@@ -19,5 +19,10 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
   const response = await fetch(`/studio-original/${fmt}.json`);
   if (!response.ok) throw new Error(`Could not load original ${fmt} content`);
   const rows: Record<string, unknown>[] = await response.json();
+  if (fmt === 'stamps') {
+    // Owner 11 Dec 2026: rural GP opening and three clear viva questions; the source file stays byte-preserved.
+    const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[] }>> : {})).catch(() => ({}));
+    return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks } : row, fmt); });
+  }
   return rows.map((row) => originalItem(row, fmt));
 }

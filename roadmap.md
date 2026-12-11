@@ -39,3 +39,8 @@
 - [x] 420 detailed patient leaflets added to Patient Information tool (110 more planned topics remain).
 - [ ] Course apps must check subscription on their own sign-in (wire each course project to course-access check)
 - [x] Show contact@vitaclined.com on each course card and course page
+
+- [ ] Clinical plates and atlas pictures: Upload/Replace button on each picture (owner/editor), replace after delete
+- [ ] Exam rewrite: StAMPS 3 clear questions + rural opening; expand short KFP/CCE/OSCE/MCQ scenarios to 3–6 lines
+- [ ] Owner-only Upload/Edit/Delete buttons in every empty picture space (presentations, articles)
+- [ ] Picture spaces also in presentation sheet sections and history/examination chapters

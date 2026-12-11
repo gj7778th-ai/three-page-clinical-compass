@@ -59,8 +59,10 @@ function stampsAsViva(base: Record<string, unknown>) {
   if (!Array.isArray(parts) || !parts.length) return null;
   const n = Math.min(3, parts.length);
   const groups = Array.from({ length: n }, (_, i) => parts.slice(Math.floor(i * parts.length / n), Math.floor((i + 1) * parts.length / n)));
+  const rewritten = base['rewriteTasks'] as string[] | undefined;
   return {
-    tasks: groups.map((g) => g.map((p) => p.prompt).join("\n")),
+    // Three clear viva questions (owner 11 Dec 2026); never show joined source prompts or "Part N —" labels.
+    tasks: rewritten?.length === n ? rewritten : groups.map((g) => g.map((p) => p.prompt.replace(/^Part \d+\s*[—-]\s*/, "")).join(" Then: ")),
     checklist: groups.flatMap((g, i) => g.map((p) => ({ criterion: p.options[p.correctIndex] ?? "", detail: p.explanation ?? "", marks: 2, group: `Task ${i + 1}` }))),
   };
 }

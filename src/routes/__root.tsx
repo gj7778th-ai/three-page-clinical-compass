@@ -1,5 +1,6 @@
 import { SelectionToolbar } from "@/components/SelectionToolbar";
 import { PictureTools } from "@/components/PictureTools";
+import { HeadingPictureSpaces } from "@/components/PictureSpaces";
 import { useIsOwner } from "@/lib/owner";
 import { useSiteStatus, showOffline } from "@/lib/siteStatus";
 import { useRouterState } from "@tanstack/react-router";
@@ -146,6 +147,7 @@ function RootComponent() {
       <ReadingGuard />
       <SelectionToolbar />
       <PictureTools />
+      <HeadingPictureSpaces />
       <OwnerLink />
       <OfflineGate>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
