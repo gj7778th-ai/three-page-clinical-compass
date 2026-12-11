@@ -38,3 +38,5 @@
 
 - Exam imports apply valid length expansions and option additions after case top-ups and legacy refits; source-derived repair_key identifies non-EMQ repairs independently of generated display numbers — why: completed repairs must survive rebuilding and added questions.
 - Repaired-item explanations: scripts/list-explain-todo.py → scripts/explain-exam-items.mjs → drafts/ai-generated/exam/explain-*.json, merged last by apply_explanations in import-exam-studio.py (option_by_option_v4 aligned to options; EMQ nearest_miss) — why: owner 11 Dec 2026, keys untouched, zero runtime AI.
+
+- MCQ pre-import gate: scripts/check_mcq_batch.py runs inside import-exam-studio.py (--report-only to inspect); answer-text changes and new/worsened short or uneven items stop the import, existing ones are reported — why: owner 11 Dec 2026.
