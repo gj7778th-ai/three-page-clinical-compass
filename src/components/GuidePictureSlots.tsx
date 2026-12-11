@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { getAttachedGuidePictures } from '@/lib/guidePictures.functions';
-import { useIsOwner } from '@/lib/owner';
+import { useIsOwner, useOverride, useSaveOverride } from '@/lib/owner';
 import type { PictureSlot } from '@/lib/pictureSlots';
 export const slotCatalogue = async (): Promise<PictureSlot[]> => {
   const r = await fetch('/data/guide-picture-slots.json'); if (!r.ok) throw new Error('Picture slots unavailable'); return r.json();
@@ -35,6 +35,21 @@ export function GuidePictureSlots({ slug, root, html }: { slug: string; root: HT
     return createPortal(<ContentListItem kind="atlas-picture" id={`attachment:${slug}:${slot.id}`}><figure className="rounded-md border border-dashed bg-muted p-3">
       {picture ? <><img src={picture.url} alt={picture.caption} loading="lazy" width={800} height={600} className="h-auto max-h-[600px] w-full object-contain"/><figcaption>{picture.caption}<br/><span className="text-xs">{picture.attribution}</span></figcaption></> : <p className="text-sm text-muted-foreground">Picture space: {slot.heading}</p>}
       {editor && <Link to="/picture-library" search={{slot:slot.id}} className="text-sm font-bold text-primary underline">{picture ? 'Replace picture' : 'Upload picture here'}</Link>}
+      {editor && <SlotReview slug={slug} slot={slot} />}
     </figure></ContentListItem>,node,slot.id);
   })}</>;
+}
+
+function SlotReview({ slug, slot }: { slug: string; slot: PictureSlot }) {
+  const key = `attachment:${slug}:${slot.id}`;
+  const { data } = useOverride('atlas-picture', key);
+  const save = useSaveOverride('atlas-picture', key);
+  const [editing, setEditing] = useState(false);
+  const [note, setNote] = useState('');
+  return <div className="no-print mt-2 text-sm" data-no-picture-tools>
+    {data?.review_note && <p className="mb-2 whitespace-pre-wrap">Review note: {data.review_note}</p>}
+    <button type="button" className="rounded border px-2 py-1" onClick={() => { setNote(data?.review_note ?? ''); setEditing(!editing); }}>Edit review</button>
+    {editing && <div className="mt-2"><label className="block">Picture review note<textarea value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 w-full rounded border bg-background p-2" /></label><button type="button" disabled={save.isPending} onClick={() => save.mutate({ review_note: note.trim() || null }, { onSuccess: () => setEditing(false) })} className="mt-2 rounded bg-primary px-3 py-1 text-primary-foreground">Save</button></div>}
+    {save.isError && <p role="alert">The review note could not be saved. Please try again.</p>}
+  </div>;
 }

@@ -21,13 +21,13 @@ def pack(source, output, max_bytes=450*1024*1024):
                 digest=hashlib.sha256()
                 for attempt in range(3):
                     try:
-                        digest=hashlib.sha256()
+                        digest=hashlib.sha256(); blocks=[]
                         with p.open('rb') as f:
-                            while block:=f.read(1024*1024):digest.update(block)
+                            while block:=f.read(1024*1024):digest.update(block);blocks.append(block)
                         break
                     except OSError:
                         if attempt == 2: raise OSError('Cannot read original upload: '+p.name)
-                rel=p.relative_to(source).as_posix();z.write(p,rel)
+                rel=p.relative_to(source).as_posix();z.writestr(rel,b''.join(blocks));del blocks
                 entries.append({'name':rel,'bytes':p.stat().st_size,'sha256':digest.hexdigest()})
             z.writestr('BACKUP-CONTENTS.json',json.dumps(entries,indent=2))
         with zipfile.ZipFile(path) as z:
