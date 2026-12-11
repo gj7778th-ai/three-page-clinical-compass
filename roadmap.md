@@ -44,3 +44,4 @@
 - [ ] Exam rewrite: StAMPS 3 clear questions + rural opening; expand short KFP/CCE/OSCE/MCQ scenarios to 3–6 lines
 - [ ] Owner-only Upload/Edit/Delete buttons in every empty picture space (presentations, articles)
 - [ ] Picture spaces also in presentation sheet sections and history/examination chapters
+- [ ] MCQs: load 283 lengthened scenarios with the station rewrites; retry 12 failed; repair 455 held-back drafts; recount and spot-check
