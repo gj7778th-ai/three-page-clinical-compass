@@ -1,6 +1,16 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
 export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "exam-guide-amc", title: "Exam guide: AMC MCQ and Clinical Exam – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-fracgp", title: "Exam guide: FRACGP AKT, KFP and CCE – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-facrrm", title: "Exam guide: FACRRM MCQ, StAMPS and CBD – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-plab2", title: "Exam guide: PLAB 1 and PLAB 2 – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-mrcgp", title: "Exam guide: MRCGP AKT and SCA – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-mrcgp-int", title: "Exam guide: MRCGP International – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-nac", title: "Exam guide: MCCQE Part I and NAC Clinical Exam – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-ccfp", title: "Exam guide: CCFP – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-nzrex", title: "Exam guide: NZREX Clinical – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-frnzcgp", title: "Exam guide: FRNZCGP – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "art-of-consultation", title: "The Art of Consultation in Medicine", group: "The Art of Consultation" },
   { slug: "medical-pronunciation", title: "Medical Pronunciation Handbook – Difficult Terms, Eponyms & Patient Names", group: "History Taking" },
   { slug: "autism-spectrum", title: "Autism Spectrum Disorder in General Practice", group: "GP Aids & Developmental Assessment" },
