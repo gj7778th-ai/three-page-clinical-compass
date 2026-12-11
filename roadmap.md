@@ -32,3 +32,5 @@
 - Six eye-sign photos require a privacy-safe display decision; no automatic removal of diagnostic eye detail.
 - Clinical drafts retain unreviewed metadata; source/date, dose, medicine availability and legal review remain necessary.
 - Two Base44 course links need their real app URLs; course cards remain Coming soon.
+
+- [x] Front page: removed RadStudy/Globo/duplicate compendium; courses renamed; ECG Primer standalone (no standalone app found yet, coming soon)
