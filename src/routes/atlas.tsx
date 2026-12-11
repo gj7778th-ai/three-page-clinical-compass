@@ -56,7 +56,6 @@ function Title() {
           <p className="mt-2 font-semibold text-primary">Please submit your feedback so we can improve the project: <a href="mailto:contact@vitaclined.com" className="underline">contact@vitaclined.com</a>.</p>
         </section>
         <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
-          <Link to="/clinical-plates" className="rounded-xl border bg-card p-6 text-left text-primary"><div className="font-display text-2xl font-bold">Clinical plate chapters</div><p className="mt-2 text-sm">Browse uploaded pictures by chapter and click to enlarge.</p></Link>
           <Link to="/book" hash="presentations" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 1</div>
             <div className="mt-1 font-display text-2xl font-bold">Patient Presentations</div>
