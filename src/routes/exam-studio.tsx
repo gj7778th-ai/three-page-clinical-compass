@@ -141,6 +141,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
         <div className="mt-3 flex gap-2">{!done ? <button disabled={!picked.length} onClick={() => { setDone(true); recordAttempt(it, fmt, multi ? scoreKfpPick(picked, keyed) : picked[0] === keyed[0] ? 1 : 0); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answer</button>
           : <p className="text-sm font-semibold">{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : picked[0] === keyed[0] ? "Correct" : "Incorrect"} — {(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>}</div>
         {done && Array.isArray(it['optionExplanations']) && <div className="mt-3 space-y-2">{(it['optionExplanations'] as string[]).map((explanation, i) => <p key={i}><b>{String.fromCharCode(65 + i)}.</b> {explanation}</p>)}<p className="text-destructive">{text(it['safetyNote'])}</p><p className="text-sm text-muted-foreground">{text(it['references'])}</p></div>}
+        {done && !Array.isArray(it['optionExplanations']) && Array.isArray(it['option_by_option_v4']) && <div className="mt-3 space-y-1 text-sm" aria-label="Why each option is right or wrong">{(it['option_by_option_v4'] as string[]).map((note, i) => <p key={i} className={keyed.includes(i) ? "text-green-700" : ""}><b>{String.fromCharCode(65 + i)}.</b> {note}</p>)}</div>}
       </article>);
   }
   if (fmt === "emq") {
@@ -157,6 +158,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
               {opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}
             </select>
             {done && <span className={`block font-semibold ${ok ? "text-green-700" : "text-destructive"}`}>{ok ? "✓ Correct" : "✗ Incorrect"} → {String.fromCharCode(65 + v.answer_index)}. {opts[v.answer_index]} — {v.brief_explanation || "No explanation available for this item yet."}</span>}
+            {done && (v as { nearest_miss?: string }).nearest_miss && <span className="block text-sm text-muted-foreground">Nearest miss: {(v as { nearest_miss?: string }).nearest_miss}</span>}
           </li>); })}</ol>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {!done ? <button disabled={!emq.some((x) => x !== undefined)} onClick={() => { setDone(true); recordAttempt(it, fmt, scoreEmq(emq, vs.map((v) => v.answer_index))); }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Check answers</button>

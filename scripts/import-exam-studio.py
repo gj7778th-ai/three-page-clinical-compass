@@ -110,6 +110,22 @@ def apply_pads(pools, pads):
             if isinstance(detail, list) and len(detail) < len(it["options"]):
                 it["option_by_option_v4"] = detail + ["Plausible but not the best choice here."] * (len(it["options"]) - len(detail))
 
+def apply_explanations(pools):
+    """Per-option notes (explain-*.json, owner 11 Dec 2026) for repaired items; keys, options and order untouched."""
+    ex = {}
+    for f in sorted(glob.glob("drafts/ai-generated/exam/explain-*.json")):
+        for r in json.load(open(f)).get("explain", []): ex[str(r["key"])] = r
+    for fmt in ("mcq", "kfp", "emq"):
+        for it in pools[fmt].values():
+            r = ex.get(str(it.get("tk") if fmt == "emq" else it.get("repair_key")))
+            if not r: continue
+            if fmt == "emq":
+                vs, nm = it.get("vignettes", []), r.get("nearest_miss") or []
+                if len(nm) == len(vs):
+                    for v, x in zip(vs, nm): v["nearest_miss"] = x
+            elif isinstance(it.get("options"), list) and len(r.get("option_by_option_v4") or []) == len(it["options"]):
+                it["option_by_option_v4"] = r["option_by_option_v4"]
+
 def trim_kfp(it, cap=None):
     """KFP choices follow the ladder (2→8 … 6→16): drop surplus distractors (last first), keep keyed answers."""
     opts, keyed = it.get("options"), set(it.get("correct_indices") or [])
@@ -325,6 +341,7 @@ def main(dirs):
     # Added matching cases and converted single-answer KFPs must receive the same final length rule.
     apply_lengthened(pools, LN)
     apply_pads(pools, pads)
+    apply_explanations(pools)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}

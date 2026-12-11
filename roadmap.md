@@ -34,3 +34,6 @@
 - Two Base44 course links need their real app URLs; course cards remain Coming soon.
 
 - [x] Front page: removed RadStudy/Globo/duplicate compendium; courses renamed; ECG Primer standalone (no standalone app found yet, coming soon)
+
+- [ ] Concise right/wrong notes for repaired questions (24 MCQ, 745 KFP, 267 EMQ sets) — writing in progress; then re-import and browser check.
+- [x] 420 detailed patient leaflets added to Patient Information tool (110 more planned topics remain).
