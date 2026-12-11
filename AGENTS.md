@@ -68,3 +68,4 @@
 
 - Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
 - Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.
+- MCQ pre-import gate: scripts/check_mcq_batch.py runs inside import-exam-studio.py (--report-only to inspect); answer-text changes and new/worsened short or uneven items stop the import, existing ones are reported — why: owner 11 Dec 2026.

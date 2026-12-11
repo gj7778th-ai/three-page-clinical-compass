@@ -7,6 +7,7 @@ import json, glob, os, re, sys, random, hashlib
 FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
 OUT = "public/exam-studio"; CHUNK = 250
+REPORT_ONLY = False
 
 RESULTS = re.compile(r"""\d\s*(mmol|µmol|umol|mg|g/L|g/dL|U/L|IU|%|x\s?10|×\s?10|mL/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b""", re.I)
 BLUEPRINT = re.compile(r"[^.;\n]*(curricul|blueprint|\bAMC\b|\bGMC\b|\bcolleges?\b)[^.;\n]*[.;]?\s*", re.I)
@@ -360,6 +361,10 @@ def main(dirs):
     apply_pads(pools, pads)
     apply_explanations(pools)
     orig_rw = apply_rewrites(pools)
+    import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
+    blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
+    if blocking and not REPORT_ONLY: sys.exit("MCQ check failed: import stopped, Exam Studio unchanged (use --report-only to inspect)")
+    if REPORT_ONLY: sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     json.dump(orig_rw, open(f"{OUT}/stamps-original-rewrite.json", "w"), ensure_ascii=False)
@@ -400,4 +405,5 @@ if __name__ == "__main__":
     import fcntl  # lock so parallel writers never rebuild the bank at the same moment
     with open("/tmp/exam-studio-import.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        main(sys.argv[1:])
+        REPORT_ONLY = "--report-only" in sys.argv
+        main([a for a in sys.argv[1:] if a != "--report-only"])
