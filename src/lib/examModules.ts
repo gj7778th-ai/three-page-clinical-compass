@@ -104,6 +104,17 @@ export const EXAM_MODULES: ExamModule[] = [
   { slug: "veins", title: "Venous Examination of the Legs", group: "Surgical", plates: [{ key: "cvs", match: /vas|ven/i }], },
   { slug: "arterial", title: "Peripheral Arterial Examination", group: "Surgical", plates: [{ key: "cvs", match: /vas|arter/i }], },
   { slug: "foot-ulcers", title: "Foot Examination: Ulcers and Deformities", group: "Surgical", poster: "foot", plates: [{ key: "foot" }], },
+  { slug: "amc-stations", title: "AMC Clinical Examination Stations – topic map", group: "AMC" },
+  { slug: "hand-wrist", title: "Hand and Wrist", group: "AMC" },
+  { slug: "elbow", title: "Elbow", group: "AMC" },
+  { slug: "tremor-parkinsonism", title: "Tremor and Parkinsonism", group: "AMC" },
+  { slug: "hearing-vestibular", title: "Hearing and Vestibular (HINTS)", group: "AMC" },
+  { slug: "proximal-myopathy", title: "Proximal Weakness (Neuromuscular)", group: "AMC" },
+  { slug: "chronic-liver", title: "Chronic Liver Disease", group: "AMC" },
+  { slug: "diabetes-review", title: "Annual Diabetes Cycle-of-Care", group: "AMC" },
+  { slug: "paediatric-limp", title: "Limping Child", group: "AMC" },
+  { slug: "growth-short-stature", title: "Growth and Short Stature", group: "AMC" },
+  { slug: "chest-trauma", title: "Chest Trauma", group: "AMC" },
 ];
 
 export const examModule = (slug: string) => EXAM_MODULES.find((m) => m.slug === slug);

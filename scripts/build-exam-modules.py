@@ -51,7 +51,7 @@ for f in sorted(SUP.glob("*.md")):
     if f.stem == "shoulder": (OUT / "shoulder.html").write_text(h); index["shoulder"] = "Shoulder"
     else: (OUT / f"{f.stem}.html").open("a").write("<hr/>" + h)
 # owner 11 Dec 2026: surgical examination sheets (wound, ulcer, lump, nodes, thyroid, salivary, abdominal mass, hernia, scrotum, veins, arterial, foot)
-for f in sorted((SRC / "surgical").glob("*.md")):
+for f in sorted((SRC / "surgical").glob("*.md")) + sorted((SRC / "amc").glob("*.md")):  # amc: owner 12 Dec 2026 AMC station topics
     t = detex(f.read_text()); m = re.match(r"#\s+(.+)\n", t); title = m.group(1).strip() if m else f.stem
     (OUT / f"{f.stem}.html").write_text(fixup(markdown.markdown(t[m.end():] if m else t, extensions=["tables"]))); index[f.stem] = title
 # owner 11 Dec 2026: ACRRM miniCEX upload merged point by point into matching sections (own words; only points the sheet lacks)

@@ -24,4 +24,12 @@ class Osce(unittest.TestCase):
             self.assertIn("Common examiner prompts</h", h, s)
             self.assertGreaterEqual(h.count("<tr>") - 1, 15, s)
             self.assertIn('id="before-you-examine"', h, s)
+class Amc(unittest.TestCase):
+    def test_amc_sheets(self):
+        import re as _re
+        idx = json.loads((ROOT / "public/exam-modules/index.json").read_text())
+        for s in ["hand-wrist","elbow","tremor-parkinsonism","hearing-vestibular","proximal-myopathy","chronic-liver","diabetes-review","paediatric-limp","growth-short-stature","chest-trauma"]:
+            h = (ROOT / f"public/exam-modules/{s}.html").read_text(); self.assertIn("OSCE marking checklist</h", h, s); self.assertIn(s, idx)
+        m = (ROOT / "public/exam-modules/amc-stations.html").read_text()
+        for slug in set(_re.findall(r'href="/exam/([a-z-]+)"', m)): self.assertTrue((ROOT / f"public/exam-modules/{slug}.html").exists(), slug)
 if __name__ == "__main__": unittest.main()
