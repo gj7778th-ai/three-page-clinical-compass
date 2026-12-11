@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AmcTopicsRouteImport } from './routes/amc-topics'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
@@ -78,6 +79,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmcTopicsRoute = AmcTopicsRouteImport.update({
+  id: '/amc-topics',
+  path: '/amc-topics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtlasRoute = AtlasRouteImport.update({
@@ -375,6 +381,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
   '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
@@ -437,6 +444,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
   '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
@@ -500,6 +508,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
   '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
@@ -564,6 +573,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account'
+    | '/amc-topics'
     | '/atlas'
     | '/atlas-dashboard'
     | '/book'
@@ -626,6 +636,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account'
+    | '/amc-topics'
     | '/atlas'
     | '/atlas-dashboard'
     | '/book'
@@ -688,6 +699,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/account'
+    | '/amc-topics'
     | '/atlas'
     | '/atlas-dashboard'
     | '/book'
@@ -751,6 +763,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  AmcTopicsRoute: typeof AmcTopicsRoute
   AtlasRoute: typeof AtlasRoute
   AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
@@ -824,6 +837,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/amc-topics': {
+      id: '/amc-topics'
+      path: '/amc-topics'
+      fullPath: '/amc-topics'
+      preLoaderRoute: typeof AmcTopicsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atlas': {
@@ -1250,6 +1270,7 @@ const SubscribeRouteWithChildren = SubscribeRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  AmcTopicsRoute: AmcTopicsRoute,
   AtlasRoute: AtlasRoute,
   AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,

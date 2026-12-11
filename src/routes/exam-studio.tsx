@@ -8,6 +8,7 @@ import { ExamLock } from "@/components/ExamLock";
 import { ExamItemEditor } from "@/components/studio/ExamItemEditor";
 import { OriginalStation } from "@/components/studio/OriginalStation";
 import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
+import { EXAM_BANKS, bankById, inBank } from "@/lib/examBanks";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio")({
@@ -41,6 +42,8 @@ function Studio() {
   const topicOf = (i: Item) => String(i["topic"] ?? "").trim().toLowerCase();
   const topics = useMemo(() => [...new Set((items ?? []).map(topicOf).filter((t) => t && !t.includes("all themes")))].sort(), [items]);
   const [only, setOnly] = useState("all");
+  const [bankId, setBankId] = useState("all");
+  const bank = bankId === "all" ? undefined : bankById(bankId);
   const [prog, setProg] = useState<ReturnType<typeof readProgress> | null>(null);
   useEffect(() => setProg(readProgress()), [items, only]);
   const [page, setPage] = useState(0);
@@ -52,11 +55,11 @@ function Studio() {
     loadFormat(fmt, idx.formats[fmt].chunks).then((next) => { if (!cancelled) { setItems(next); setLoadedFormat(fmt); } }).catch(() => { if (!cancelled) setError("Could not load these questions."); });
     return () => { cancelled = true; };
   }, [idx, fmt]);
-  const shown = useMemo(() => (items ?? []).filter((i) => (level === "all" || i.level === level)
+  const shown = useMemo(() => (items ?? []).filter((i) => (!bank || inBank(bank, fmt, i)) && (level === "all" || i.level === level)
     && (qtype === "all" || i["question_type"] === qtype)
     && (topic === "all" || topicOf(i) === topic)
     && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
-    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, topic, only, prog]);
+    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, topic, only, prog, bank, fmt]);
   const stationFormat = fmt === "cce" || fmt === "osce" || fmt === "stamps";
   const pageSize = stationFormat ? 1 : PAGE;
   const pageItems = loadedFormat === fmt ? shown.slice(page * pageSize, page * pageSize + pageSize) : [];
@@ -71,6 +74,14 @@ function Studio() {
       <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="mt-3 inline-block text-sm underline">CBD marking guide – examiner criteria →</Link>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
+      {idx && <section aria-label="Banks by exam" className="mt-6 rounded-lg border bg-card p-4">
+        <h2 className="font-display text-lg font-bold">Banks by exam</h2>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button onClick={() => { setBankId("all"); setPage(0); }} aria-pressed={bankId === "all"} className={`rounded-full border px-3 py-1 text-sm ${bankId === "all" ? "bg-primary text-primary-foreground" : ""}`}>All exams</button>
+          {EXAM_BANKS.map((b) => <button key={b.id} onClick={() => { setBankId(b.id); setPage(0); if (!b.formats.includes(fmt)) setFmt(b.formats[0] ?? "mcq"); }} aria-pressed={bankId === b.id} className={`rounded-full border px-3 py-1 text-sm ${bankId === b.id ? "bg-primary text-primary-foreground" : ""}`}>{b.name}</button>)}
+        </div>
+        {bank && <div className="mt-3 text-sm"><p><b>{bank.name}</b> · {bank.country} · {bank.format} · {bank.standard}</p><p className="mt-1"><b>Formats here:</b> {bank.formats.map((f) => FORMATS.find((x) => x.id === f)?.label).join(", ")}</p><p className="mt-1"><b>Focus:</b> {bank.focus.join(" · ")}</p><ul className="mt-1 list-disc pl-5">{bank.recommendations.map((r) => <li key={r}>{r}</li>)}</ul></div>}
+      </section>}
       {idx && (<>
         <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="tablist">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
