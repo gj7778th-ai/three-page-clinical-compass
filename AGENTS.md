@@ -66,4 +66,4 @@
 - Dedicated ECG chapters: scripts/ecg_chapter_content.py appended by build-ecg-topics.py; tiny ecg-chapters index drives /ecg, existing S numbers unchanged — why: static chapter text stays out of the server bundle.
 - Uploaded plates: prepare-uploaded-plates.py deduplicates archives by SHA256; build-uploaded-plate-index.py packages CDN pointers and an HTTP manifest; ClinicalPlates filters by clinicalPlateGroups — why: original archives stay untouched and procedure diagrams stay excluded.
 
-- Original upload backups use private uploads-archive storage with admin-only object policies; pack-uploads-archive.py preserves unchanged source bytes in bounded ZIP parts and UploadsArchive lists signed downloads on /owner — why: textbooks and backups must never be public CDN assets.
+- Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.

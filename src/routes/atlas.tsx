@@ -10,7 +10,7 @@ export const Route = createFileRoute("/atlas")({
   head: () => ({
     meta: [
       { title: "GP Atlas (gpatlas) | VitaClinEd – General Practice & Exam Reference" },
-      { name: "description", content: "GP Atlas by VitaClinEd: general practice and family medicine learning for medical students, trainees and GPs, including RCGP, MRCGP, MRCGP INT, icFRACGP, ABFM, CCFP, RNZCGP, MCCQE and NZREX interests." },
+      { name: "description", content: "GP Atlas by VitaClinEd: for practising family physicians, general practitioners, trainee GPs and family physicians, and licensing exam candidates. RCGP, MRCGP, MRCGP INT, icFRACGP, ABFM, CCFP, RNZCGP, MCCQE and NZREX interests." },
       { property: "og:title", content: "GP Atlas (gpatlas) | VitaClinEd" },
       { property: "og:description", content: "Patient presentations, guides and exam practice for general practice, by Vita Clinical Education." },
       { property: "og:type", content: "website" },
@@ -47,11 +47,11 @@ function Title() {
           </div>
         </div>
         <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">A reference resource for general practitioners, family physicians and other medical and nursing professionals.</p>
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.</p>
         <section className="mt-5 max-w-3xl rounded-xl border bg-card p-5 text-left text-sm leading-relaxed" aria-label="About GP Atlas">
           <h2 className="font-display text-xl font-bold text-primary">Built around everyday general practice</h2>
           <p className="mt-2">GP Atlas draws on common everyday consultations encountered by its writers and editors over decades of practice. It is designed to broadly align with modern general practice and family medicine curricula, and to help clinicians approach tricky presentations, situations and requests in keeping with accepted clinical and medicolegal standards.</p>
-          <p className="mt-2">The ultimate aim is correct and timely diagnosis and patient safety. Medical students on clinical rotations, postgraduate trainees in general practice or family medicine, and practising GPs can all use this resource.</p>
+          <p className="mt-2">The ultimate aim is correct and timely diagnosis and patient safety. Practising family physicians and general practitioners, trainee GPs and family physicians, licensing exam candidates, and medical students on clinical rotations can all use this resource.</p>
           <p className="mt-2">Learning interests include RCGP, MRCGP, MRCGP INT, icFRACGP, FRACGP, ABFM, CCFP, RNZCGP, MCCQE and NZREX, alongside RACGP, ACRRM, AMC and PLAB. This is independent educational material, not college endorsement or a guarantee of examination coverage.</p>
           <p className="mt-2 font-semibold text-primary">Please submit your feedback so we can improve the project: <a href="mailto:contact@vitaclined.com" className="underline">contact@vitaclined.com</a>.</p>
         </section>

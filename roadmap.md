@@ -9,10 +9,16 @@
 - [x] Read all 9–11 December user orders and compare them with current app features.
 
 ## In progress / verification required
-- [ ] Finish AKT guide batches, import checked drafts into Exam Studio and verify merged counts without losing originals.
-- [ ] Finish EMQ/KFP option repairs and short MCQ/EMQ scenarios; import and check practice and mock readers.
+- [ ] Finish stem-length and option/matching-count repairs using the owner’s MCQ, EMQ and KFP standards; recheck every keyed answer.
+- [x] Candidate/examiner modes verified in original and generated CCE/OSCE/StAMPS plus CBD/PESCI; examiner checklists visible before Start and manual marks authoritative.
+- [x] Audit all available generated batches and 9–11 December chat material; every accepted authored item is packaged (test_exam_batch_coverage.py).
+- [ ] Repair 455 rejected MCQ draft rows (202 short stems, 253 option-length mismatch); preserve quality gates rather than publish invalid drafts.
+- [ ] Tick-only display: all 65 Everyday Non-Clinical sheets and summaries checked with no empty ticks; affected view still not reproduced.
+- [x] Link three verified GitHub apps on the main page and update GP Atlas audience wording.
+- [x] Completed AKT guide batches imported; 83 additional packaged MCQs; previous topics and keyed answer texts retained.
+- [ ] Remaining packaged quality gaps: 396 short + 970 long MCQ stems; 126 short + 24 long EMQ stems; 2 EMQ option-count gaps and 5 KFP ladder gaps. Next numeric-preserving repair batch running in staging. Practice and mixed mock checked; EMQ cases all number 8–10.
 - [ ] Finish detailed patient leaflets to at least 400; merge and run patient leaflet checks.
-- [ ] Private original-upload ZIP archive: owner-only access and app viewer added; source mount errors currently prevent a complete backup. Verify download after all ZIP parts upload.
+- [x] Extra ZIP backups stopped and paid-backup option removed at owner request; no archive objects uploaded.
 - [ ] Check owner/editor review-note Save on empty picture slots and new plate caption Save/Delete/Restore.
 - [ ] Remaining MCPS, CHECK and Faridah source batches: verify completion markers, resume only missing chunks.
 - [ ] Genetics source-preservation check reports a 3.5% text-word difference after pedigree picture replacements; distinguish diagram labels from missing prose before claiming full preservation.

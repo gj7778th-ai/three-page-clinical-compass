@@ -6,7 +6,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "VitaClinEd | GP Atlas – Vita Clinical Education" },
-      { name: "description", content: "VitaClinEd is home to GP Atlas (gpatlas): general practice and family medicine references, clinical education and fellowship exam learning." },
+      { name: "description", content: "VitaClinEd is home to GP Atlas (gpatlas), a reference for practising family physicians, general practitioners, trainee GPs and family physicians, and licensing exam candidates alike." },
       { property: "og:title", content: "VitaClinEd | GP Atlas – Vita Clinical Education" },
       { property: "og:description", content: "Clinical references and learning for general practice and family medicine, by Vita Clinical Education." },
       { property: "og:type", content: "website" },
@@ -52,7 +52,7 @@ function Hub() {
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">VitaClinEd — home of GP Atlas (gpatlas), clinical references and learning tools for general practitioners and health professionals.</p>
         <div data-testid="hub-projects" className="mt-10 grid w-full gap-4 sm:grid-cols-2">
           {isLoading && <p className="text-muted-foreground">Loading…</p>}
-          {!isLoading && list.length === 0 && <Card p={{ id: "a", title: "GP Atlas", description: "Patient presentations, guides and exam practice for general practitioners.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 }} />}
+          {!isLoading && list.length === 0 && <Card p={{ id: "a", title: "GP Atlas", description: "For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 }} />}
           {list.map((p, i) => <Card key={p.id} p={p} i={i} />)}
         </div>
       </main>

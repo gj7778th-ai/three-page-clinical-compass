@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
 import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
 import { domainScores } from "@/lib/examPractice";
-import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
+import { progressiveSteps, stepPrompt, missedForStep } from "@/lib/stationWorkingPad";
+import { stationModeChecks } from "@/lib/stationMode";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
 import type { AttemptRecord, CceStation, OsceStation, WorkingPadDraft } from "@/lib/exam-types";
@@ -76,7 +77,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
   const updateTask = (key: string, value: string) => updateMany({ [key]: value });
-  const finish = () => { const found = examiner ? checked : autoDetected(item, allAnswers()); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  const finish = () => { const found = stationModeChecks(item, allAnswers(), examiner, checked); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
   useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const advance = () => {
     const cur = steps[step];
@@ -180,6 +181,8 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </div>
       </header>
 
+      {!submitted && <p role="status" className="rounded-md border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: review the marking checklist and tick the steps the candidate performs. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task without seeing the marking checklist. After submission, suggested ticks come from your written answers and can be adjusted."}</p>}
+
       {!submitted && !started && (
         <section className="rounded-md border-2 border-primary/40 bg-background p-5 space-y-3" aria-label="Station timing">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Before you start</h3>
@@ -193,7 +196,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
         </section>
       )}
-      {examiner && started && !submitted && item.checklist.length > 0 && (
+      {examiner && !submitted && item.checklist.length > 0 && (
         <section aria-label="Examiner checklist" className="rounded-md border-2 border-primary bg-card p-3">
           <h3 className="mb-2 font-bold text-primary">Examiner checklist – tick each step the candidate performs</h3>
           <ul className="grid gap-1 text-sm sm:grid-cols-2">{item.checklist.map((c, idx) => (
@@ -341,7 +344,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             </div>
             {steps.map((st, idx) => {
               const ans = `${taskDraft[st.key] ?? ""} ${taskDraft[`${st.key}-prompt`] ?? ""}`;
-              const missed = missedForStep(st, ans);
+              const missed = examiner ? st.checks.filter((c) => !checked.includes(item.checklist.indexOf(c))) : missedForStep(st, ans);
               return (
                 <div key={st.key} className="space-y-1 border-t border-border pt-2 first:border-0 first:pt-0">
                   <p className="text-sm font-semibold text-foreground">
@@ -359,7 +362,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 </div>
               );
             })}
-            <p className="text-xs text-muted-foreground">Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark.</p>
+            <p className="text-xs text-muted-foreground">{examiner ? "Ticks below are the examiner’s recorded observations — adjust them before recording the mark." : "Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark."}</p>
           </section>
           <section className="rounded-md border border-border bg-background p-4 space-y-2" aria-label="Consultation quality checks">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Consultation quality checks</h3>
@@ -370,10 +373,10 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Marking schedule — auto-marked from your answers (tap a row to adjust)
+              Marking schedule — {examiner ? "examiner marked" : "auto-marked from your answers"} (tap a row to adjust)
             </span>
             <span className="font-mono text-xs text-foreground">
-              Practice {score.passed ? "PASS" : "FAIL"} · Auto-mark: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
+              Practice {score.passed ? "PASS" : "FAIL"} · {examiner ? "Examiner mark" : "Auto-mark"}: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
             </span>
           </div>
 

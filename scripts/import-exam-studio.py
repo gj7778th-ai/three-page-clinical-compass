@@ -81,6 +81,35 @@ KFP_LADDER = {1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16}  # owner standard 9 Dec 20
 def pad_key(it):
     return (str(it.get("title", "")) + "|" + str(it.get("scenario", ""))[:120])[:200]
 
+def apply_lengthened(pools, lengthened):
+    """Apply valid expansions after case additions and legacy refits, never before them."""
+    for fmt in ("emq", "mcq"):
+        for it in pools[fmt].values():
+            if fmt == "emq":
+                for i, vignette in enumerate(it.get("vignettes", [])):
+                    stem = lengthened[fmt].get((it.get("tk"), i))
+                    if stem and 45 <= len(stem.split()) <= 95: vignette["stem"] = stem
+            else:
+                stem = lengthened[fmt].get((it.get("repair_key"), 0)) or lengthened[fmt].get((str(it.get("id", it.get("sid"))), 0))
+                if stem and 45 <= len(stem.split()) <= 95: it["scenario"] = stem
+
+def apply_pads(pools, pads):
+    """Append options without changing answer indices; match the final stem too."""
+    for fmt in ("emq", "kfp", "mcq"):
+        for it in pools[fmt].values():
+            additions = pads[fmt].get(it.get("tk") if fmt == "emq" else it.get("repair_key"), [])
+            if fmt != "emq": additions = additions + pads[fmt].get(pad_key(it), [])
+            if not isinstance(it.get("options"), list): continue
+            want = 16 if fmt == "emq" else 5 if fmt == "mcq" else KFP_LADDER.get(len(it.get("correct_indices") or []), 16)
+            have = {str(option).lower() for option in it["options"]}
+            for option in additions:
+                if len(it["options"]) >= want: break
+                if str(option).lower() not in have:
+                    it["options"].append(option); have.add(str(option).lower())
+            detail = it.get("option_by_option_v4")
+            if isinstance(detail, list) and len(detail) < len(it["options"]):
+                it["option_by_option_v4"] = detail + ["Plausible but not the best choice here."] * (len(it["options"]) - len(detail))
+
 def trim_kfp(it, cap=None):
     """KFP choices follow the ladder (2→8 … 6→16): drop surplus distractors (last first), keep keyed answers."""
     opts, keyed = it.get("options"), set(it.get("correct_indices") or [])
@@ -145,12 +174,16 @@ def main(dirs):
                     if os.environ.get("EXAM_UPGRADES") == "1": repl[fmt].append(it)
                     continue
                 k = key(fmt, it)
-                if k and k not in pools[fmt]: pools[fmt][k] = it
+                if k and k not in pools[fmt]:
+                    it.setdefault("repair_key", fmt + ":" + hashlib.sha256(k.encode()).hexdigest())
+                    pools[fmt][k] = it
     for fmt, its in bank_items().items():
         for it in its:
             if not valid(fmt, it): continue
             k = key(fmt, it)
-            if k and k not in pools[fmt]: pools[fmt][k] = it
+            if k and k not in pools[fmt]:
+                it.setdefault("repair_key", fmt + ":" + hashlib.sha256(k.encode()).hexdigest())
+                pools[fmt][k] = it
     # Upgraded stations replace their original in place (same topic); original key taken from replaces_scenario.
     for fmt in FMT:
         for it in repl[fmt]:
@@ -217,29 +250,13 @@ def main(dirs):
         ln = LN[fmt] = {}
         for f in sorted(glob.glob(f"drafts/ai-generated/exam/{fmt}-lengthen-*.json")):
             for r in json.load(open(f)).get("lengthen", []): ln[(r["key"], r["i"])] = r["stem"]
-        for it in pools[fmt].values():
-            if fmt == "emq":
-                for i, v in enumerate(it.get("vignettes", [])):
-                    t = ln.get((it.get("tk"), i))
-                    if t and 45 <= len(t.split()) <= 95: v["stem"] = t
-            else:
-                t = ln.get((str(it.get("id", it.get("sid"))), 0))
-                if t and 45 <= len(t.split()) <= 95: it["scenario"] = t
     # Extra distractors (--pad, owner standard 9 Dec 2026): appended so keyed answers keep their indices.
+    pads = {}
     for fmt in ("emq", "kfp", "mcq"):
-        pad = {}
+        pad = pads[fmt] = {}
         for f in sorted(glob.glob(f"drafts/ai-generated/exam/pad-{fmt}-*.json")):
-            for r in json.load(open(f)).get("pad", []): pad[r["key"]] = r["add"]
-        for it in pools[fmt].values():
-            add = pad.get(it.get("tk") if fmt == "emq" else pad_key(it))
-            if not add or not isinstance(it.get("options"), list): continue
-            have = {str(o).lower() for o in it["options"]}
-            want = 16 if fmt == "emq" else 5 if fmt == "mcq" else KFP_LADDER.get(len(it.get("correct_indices") or []), 16)
-            for o in add:
-                if len(it["options"]) >= want: break
-                if str(o).lower() not in have: it["options"].append(o); have.add(str(o).lower())
-            obo = it.get("option_by_option_v4")
-            if isinstance(obo, list): it["option_by_option_v4"] = obo + ["Plausible but not the best choice here."] * (len(it["options"]) - len(obo))
+            for r in json.load(open(f)).get("pad", []): pad.setdefault(r["key"], []).extend(r["add"])
+    apply_pads(pools, pads)
     for fmt in FMT:
         for it in pools[fmt].values(): strip_blueprint(it)
     # Station openings: remove diagnosis-from-result wording only (--station-unspoil), keyed by format+id+field.
@@ -260,11 +277,11 @@ def main(dirs):
         for i, v in enumerate(it.get("vignettes", [])):
             r = rf.get(("emq", str(it.get("tk")), i))
             if (it.get("tk"), i) in LN["emq"]: continue  # 3-6 line rewrite wins over older 35-60 word refits
-            if r and 35 <= len(r["stem"].split()) <= 60: v["stem"] = r["stem"]; v["facts"] = r["facts"]
-    for fmt, lo, hi in (("mcq", 35, 60), ("kfp", 70, 200)):
+            if r and 35 <= len(r["stem"].split()) <= 95: v["stem"] = r["stem"]; v["facts"] = r["facts"]
+    for fmt, lo, hi in (("mcq", 35, 95), ("kfp", 70, 200)):
         for it in pools[fmt].values():
-            r = rf.get((fmt, str(it.get("id") or it.get("title")), 0))
-            if fmt == "mcq" and (str(it.get("id", it.get("sid"))), 0) in LN["mcq"]: continue
+            r = rf.get((fmt, str(it.get("repair_key")), 0)) or rf.get((fmt, str(it.get("id") or it.get("title")), 0))
+            if fmt == "mcq" and ((it.get("repair_key"), 0) in LN["mcq"] or (str(it.get("id", it.get("sid"))), 0) in LN["mcq"]): continue
             if r and lo <= len(r["stem"].split()) <= hi: it["scenario"] = r["stem"]; it["facts"] = r["facts"]
     # Owner plan 9 Dec 2026 (scripts/fix-exam-gaps.mjs): 2-choice KFPs gain 8 distractors; short EMQ sets gain cases.
     kx = {}
@@ -305,6 +322,9 @@ def main(dirs):
         m["scenario"] = f"{it.get('scenario', '').strip()} {re.sub(r'(?i)select the one', 'What is the', it.get('task', '')).strip()}".strip()
         m["options"] = [opts[i] for i in keep]; m["correct_index"] = keep.index(ci); m["from_kfp"] = True
         pools["mcq"]["fromkfp:" + k] = m
+    # Added matching cases and converted single-answer KFPs must receive the same final length rule.
+    apply_lengthened(pools, LN)
+    apply_pads(pools, pads)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
     index = {"formats": {}}

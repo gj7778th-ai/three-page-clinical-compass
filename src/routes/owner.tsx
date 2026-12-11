@@ -11,7 +11,6 @@ import { ReviewStatus } from "@/components/ReviewStatus";
 import { SiteOfflineSwitch } from "@/components/SiteOfflineSwitch";
 import { AccessCodes } from "@/components/AccessCodes";
 import { HubProjects } from "@/components/HubProjects";
-import { UploadsArchive } from "@/components/UploadsArchive";
 
 export const Route = createFileRoute("/owner")({
   head: () => ({ meta: [{ title: "Owner sign-in – GP Atlas" }, { name: "robots", content: "noindex" }] }),
@@ -44,7 +43,6 @@ function OwnerPage() {
       {role === "owner" && <SiteOfflineSwitch />}
       {role === "owner" && <AccessCodes />}
       {role === "owner" && <HubProjects />}
-      {role === "owner" && <UploadsArchive />}
       {err && <p className="mt-3 text-red-700">{err}</p>}
       {owner && (
         <section aria-label="Owner dashboard" className="mt-8">

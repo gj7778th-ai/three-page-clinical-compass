@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, pointCovered, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
+import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
+import { caseModeTicks } from "@/lib/stationMode";
 
 /** Shared staged-case player for CBD and PESCI banks (prompts, exam material, marking, summary). */
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -29,8 +30,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   });
   const submit = () => {
     if (!c) return;
-    const auto: Record<string, boolean> = {};
-    c.tasks.forEach((t, i) => t.points.forEach((p, k) => { auto[`${i}-${k}`] = examiner ? !!ticks[`${i}-${k}`] : pointCovered(p, answers[i] ?? ""); }));
+    const auto = caseModeTicks(c.tasks, answers, examiner, ticks);
     setTicks(auto); setRatings(suggestRatings(c.tasks, auto)); setStage("results"); setLeft(null); window.scrollTo({ top: 0 });
   };
   const totalPoints = c ? c.tasks.reduce((n, t) => n + t.points.length, 0) : 0;
@@ -57,6 +57,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       </div>
       <h1 className="studio-heading mt-3 font-display text-2xl font-bold">{B.label} {num}{stage === "results" ? `: ${c.title}` : ""}</h1>
       <p className="text-xs text-muted-foreground">{c.area} · {c.minutes} minutes</p>
+      {stage !== "results" && <p role="status" className="mt-3 rounded border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: use the marking points below to assess the candidate. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task; marking points and model answers stay hidden until submission. Suggested ticks come from your written answers."}</p>}
 
       {stage === "intro" && (
         <section className="sec teal mt-4 p-4">
@@ -65,6 +66,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <h3 className="mt-4 font-bold">Your tasks</h3>
           <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">{c.tasks.map((t, i) => <li key={i}>{i === c.tasks.length - 1 && t.q.startsWith("The case evolves") ? "The case evolves — respond to new information" : t.q}</li>)}</ol>
           <p className="mt-3 text-xs text-muted-foreground">Prompts and exam material are available under each task. The timer starts when you proceed.</p>
+          {examiner && <section aria-label="Examiner checklist" className="mt-3 rounded border-2 border-primary p-3"><h3 className="font-bold">Examiner marking overview</h3>{c.tasks.map((t, i) => <div key={i} className="mt-2"><b>Task {i + 1}</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2 text-sm"><input type="checkbox" checked={!!ticks[`${i}-${k}`]} onChange={(e) => setTicks((x) => ({ ...x, [`${i}-${k}`]: e.target.checked }))} /><span>{pt}</span></label>)}</div>)}</section>}
           <button onClick={() => { setStage("tasks"); setLeft(c.minutes * 60); }} className="mt-4 rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground">Proceed →</button>
         </section>
       )}
@@ -101,7 +103,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <h2 className="font-bold">Performance review</h2>
             <p className="mt-1 text-2xl font-bold">{pct}% · {band.label}</p>
             <p className="text-sm">{band.note}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} (ticked automatically from your answers; adjust any tick below). Score = 60% marking points + 40% your category ratings.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} ({examiner ? "marked by the examiner" : "ticked automatically from your answers"}; adjust any tick below). Score = 60% marking points + 40% your category ratings.</p>
           </section>
           <section className="sec purple mt-3 p-4">
             <h2 className="font-bold">Examiner categories (1 = well below, 5 = well above standard)</h2>

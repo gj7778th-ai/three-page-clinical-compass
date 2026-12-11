@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync as read
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@lovable.dev/ai-gateway';
+import { sameClinicalNumbers } from './exam-repair-rules.ts';
 
 export const MODEL = 'openai/gpt-6.1-terra';
 const TARGET = { mcq: Number(process.env.MCQ_TARGET ?? 5000), emq: 5000, kfp: 1500, stamps: 1000, cce: 670, osce: 670 }; // owner 3 Dec 2026: CCE/OSCE 670; MCQ_TARGET for SBA top-ups // emq = sets of 8–10 cases (target counts cases)
@@ -204,7 +205,7 @@ if (process.argv.includes('--lengthen')) {
   const doneFile = resolve(`drafts/ai-generated/${fmt}-lengthen-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   if (fmt === 'emq') for (const e of sets) e.vignettes.forEach((v, i) => { const id = e.tk + '#' + i; if (wc(v.stem) < 45 && !v.img && !done.has(id)) todo.push({ key: e.tk, i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
-  else for (const e of sets) { const id = String(e.id ?? e.sid); if (wc(e.scenario ?? '') < 45 && !e.img && !done.has(id)) todo.push({ key: id, i: 0, id, stem: e.scenario ?? '', answer: e.answer_text ?? e.options[e.correct_index] }); }
+  else for (const e of sets) { const id = String(e.repair_key ?? e.id ?? e.sid); if (wc(e.scenario ?? '') < 45 && !e.img && !done.has(id)) todo.push({ key: id, i: 0, id, stem: e.scenario ?? '', answer: e.answer_text ?? e.options[e.correct_index] }); }
   console.log(JSON.stringify({ lengthen_todo: todo.length }));
   for (let c = 0; c < calls && todo.length; c++) {
     const batch = todo.splice(0, 20);
@@ -228,7 +229,7 @@ if (process.argv.includes('--pad')) {
   const LADDER = { 1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16 };
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
   const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
-  const key = (e) => fmt === 'emq' ? e.tk : (String(e.title ?? '') + '|' + String(e.scenario ?? '').slice(0, 120)).slice(0, 200);
+  const key = (e) => fmt === 'emq' ? e.tk : e.repair_key ?? (String(e.title ?? '') + '|' + String(e.scenario ?? '').slice(0, 120)).slice(0, 200);
   const doneFile = resolve(`drafts/ai-generated/pad-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   for (const e of sets) {
@@ -302,10 +303,8 @@ if (process.argv.includes('--mcq-trim')) {
 // --refit: MCQ/EMQ stories 35-60 words (aim ~45, 3-5 lines), KFP 70-130; vitals, BMI, results and medicines moved to facts[] dot points. Answers/options unchanged; tables/images skipped. Owner 2 Dec 2026.
 if (process.argv.includes('--refit')) {
   const only = arg('--fmt', null);
-  const LIM = { mcq: [35, 60], emq: [35, 60], kfp: [70, 130] };
+  const LIM = { mcq: [45, 95], emq: [45, 95], kfp: [70, 130] };
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
-  const INLINE = /\b(BP|HR|RR|SpO2|BMI|temp(erature)?|pulse)\b[^.]{0,12}\d|\d+\s?(mg|mcg|mmol|g\/L|kg)\b/i;
-  const nums = (t) => (String(t).match(/\d+(?:\.\d+)?/g) ?? []);
   const doneFile = resolve('drafts/ai-generated/refit-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   const idxAll = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats;
@@ -313,9 +312,9 @@ if (process.argv.includes('--refit')) {
     if (only && only !== f) continue;
     for (let k = 1; k <= idxAll[f].chunks; k++) for (const e of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
       const [lo, hi] = LIM[f];
-      const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out || INLINE.test(stem)) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: out ? 0 : 1 }); };
+      const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: 0 }); };
       if (f === 'emq') { const key = e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160); e.vignettes?.forEach((v, i) => { if (!v.img) push(key, i, v.stem, e.options[v.answer_index]); }); }
-      else if (!e.img && !e.illustration && typeof e.scenario === 'string') push(String(e.id ?? e.title ?? e.sid), 0, e.scenario, f === 'mcq' ? (e.answer_text ?? e.options?.[e.correct_index]) : (e.correct_indices ?? []).map((j) => e.options?.[j]).join('; '));
+      else if (!e.img && !e.illustration && !e.owner_ebm && typeof e.scenario === 'string') push(String(e.repair_key ?? e.id ?? e.title ?? e.sid), 0, e.scenario, f === 'mcq' ? (e.answer_text ?? e.options?.[e.correct_index]) : (e.correct_indices ?? []).map((j) => e.options?.[j]).join('; '));
     }
   }
   todo.sort((a, b) => a.pri - b.pri);
@@ -328,12 +327,12 @@ if (process.argv.includes('--refit')) {
       for (const o of JSON.parse(textOf(r)).items ?? []) {
         const x = batch[o.n]; if (!x) continue;
         const t = String(o.stem ?? '').trim(); const facts = (Array.isArray(o.facts) ? o.facts : []).map((s) => String(s).replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
-        const all = t + ' ' + facts.join(' '); const src = new Set(nums(x.stem));
+        const all = t + ' ' + facts.join(' ');
         const ans = String(x.answer ?? '').toLowerCase();
-        if (wc(t) >= x.lo && wc(t) <= x.hi && !/\n/.test(t) && facts.length <= 8 && facts.every((s) => wc(s) <= 25) && nums(all).every((n) => src.has(n)) && !giveaway(all, x.answer) && !(ans.length > 4 && all.toLowerCase().includes(ans))) rows.push({ fmt: x.fmt, key: x.key, i: x.i, stem: t, facts });
+        if (wc(t) >= x.lo && wc(t) <= x.hi && !/\n/.test(t) && facts.length <= 8 && facts.every((s) => wc(s) <= 25) && sameClinicalNumbers(x.stem, all) && !giveaway(all, x.answer) && !(ans.length > 4 && all.toLowerCase().includes(ans))) rows.push({ fmt: x.fmt, key: x.key, i: x.i, stem: t, facts });
       }
       if (rows.length) writeFileSync(resolve(OUT, `refit-${Date.now()}.json`), JSON.stringify({ refit: rows }), { flag: 'wx' });
-      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      rows.forEach((x) => done.add(`${x.fmt}|${x.key}#${x.i}`)); writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ refit: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
       if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
