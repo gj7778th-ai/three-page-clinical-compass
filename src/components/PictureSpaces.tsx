@@ -92,13 +92,73 @@ export function HeadingPictureSpaces() {
   return <>{targets.map(({ key, node }) => createPortal(<Space page={path} k={key} owner={owner} />, node, key))}</>;
 }
 
+/** Rows saved for one space: key, key#1, key#2 … in number order. */
+function useSpaceKeys(page: string, k: string) {
+  const fetchOv = useServerFn(getPictureOverrides);
+  const ov = useQuery({ queryKey: ["picture-overrides", page], queryFn: () => fetchOv({ data: { page } }) as Promise<Ov[]>, staleTime: 300_000 });
+  const num = (key: string) => (key === k ? 0 : Number(key.slice(k.length + 1)));
+  const rows = (ov.data ?? []).filter((o) => o.key === k || (o.key.startsWith(k + "#") && /^\d+$/.test(o.key.slice(k.length + 1)))).sort((a, b) => num(a.key) - num(b.key));
+  const next = rows.length ? Math.max(...rows.map((r) => num(r.key))) + 1 : 0;
+  return { rows, nextKey: (n: number) => (next + n === 0 ? k : `${k}#${next + n}`) };
+}
+
 function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) {
-  const slot = usePictureSlot(page, k);
-  const url = slot.row?.action === "replace" ? slot.row.url : null;
-  if (!url && !owner) return null;
-  return <figure data-no-picture-tools className={`my-3 rounded-md ${url ? "" : "no-print border-2 border-dashed bg-muted p-3"}`}>
-    {url ? <img src={url} alt={slot.row?.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /> : <p className="text-sm text-muted-foreground">Empty picture space (only you can see this)</p>}
-    {url && slot.row?.caption && <figcaption className="mt-1 text-sm">{slot.row.caption}</figcaption>}
-    {owner && <SlotButtons slot={slot} hasPicture={!!url} />}
+  const { rows, nextKey } = useSpaceKeys(page, k);
+  const pics = rows.filter((r) => r.action === "replace" && r.url);
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [big, setBig] = useState<Ov | null>(null);
+  if (!pics.length && !owner) return null;
+  const addMany = async (files: File[]) => {
+    setBusy(true); setErr("");
+    try {
+      const { data: u } = await supabase.auth.getUser();
+      for (const [n, f] of files.entries()) {
+        const bad = uploadProblem(f.type, f.size); if (bad) throw new Error(`${f.name}: ${bad}`);
+        const ext = f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
+        const path = `teaching/${crypto.randomUUID()}.${ext}`;
+        const up = await supabase.storage.from("guide-pictures").upload(path, f, { contentType: f.type || "image/jpeg" }); if (up.error) throw up.error;
+        const { error } = await supabase.from("picture_overrides").upsert({ page_path: page, picture_key: nextKey(n), action: "replace", object_path: path, caption: null, updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }, { onConflict: "page_path,picture_key" });
+        if (error) throw error;
+      }
+    } catch (e) { setErr(e instanceof Error ? e.message : "That did not save. Please try again."); }
+    setBusy(false); qc.invalidateQueries({ queryKey: ["picture-overrides", page] });
+  };
+  const input = (label: string) => <label className={`${btn} cursor-pointer`}>{busy ? "Uploading…" : label}
+    <input type="file" multiple accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = Array.from(e.target.files ?? []); if (f.length) void addMany(f); e.target.value = ""; }} /></label>;
+  return <figure data-no-picture-tools className={`my-3 rounded-md ${pics.length ? "" : "no-print border-2 border-dashed bg-muted p-3"}`}>
+    {pics.length ? <div className={`grid gap-3 ${pics.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
+      {pics.map((r, i) => <SpacePicture key={r.key} page={page} row={r} owner={owner} onOpen={() => setBig(r)} prev={pics[i - 1]} next={pics[i + 1]} />)}
+    </div> : <p className="text-sm text-muted-foreground">Empty picture space (only you can see this)</p>}
+    {owner && <div className="no-print mt-2 flex flex-wrap gap-2">{input(pics.length ? "+ Add another picture" : "⬆ Upload pictures")}</div>}
+    {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+    {big?.url && <div role="dialog" aria-label="Enlarged picture" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4" onClick={() => setBig(null)}>
+      <img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
+      {big.caption && <p className="mt-2 text-sm text-white">{big.caption}</p>}
+      <button type="button" className="mt-3 rounded bg-white px-3 py-1 text-sm font-semibold text-black">Close</button>
+    </div>}
   </figure>;
+}
+
+function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; row: Ov; owner: boolean; onOpen: () => void; prev?: Ov | undefined; next?: Ov | undefined }) {
+  const slot = usePictureSlot(page, row.key);
+  const qc = useQueryClient();
+  // Swap this picture's saved file and caption with a neighbour's row.
+  const swap = async (other: Ov) => {
+    const { data } = await supabase.from("picture_overrides").select("picture_key,object_path,caption").eq("page_path", page).in("picture_key", [row.key, other.key]);
+    const a = data?.find((d) => d.picture_key === row.key), b = data?.find((d) => d.picture_key === other.key); if (!a || !b) return;
+    await supabase.from("picture_overrides").update({ object_path: b.object_path, caption: b.caption }).eq("page_path", page).eq("picture_key", row.key);
+    await supabase.from("picture_overrides").update({ object_path: a.object_path, caption: a.caption }).eq("page_path", page).eq("picture_key", other.key);
+    qc.invalidateQueries({ queryKey: ["picture-overrides", page] });
+  };
+  return <div className="min-w-0">
+    <button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
+    {row.caption && <figcaption className="mt-1 text-sm">{row.caption}</figcaption>}
+    {owner && <>
+      {(prev || next) && <div className="no-print mt-2 flex gap-2">
+        {prev && <button type="button" className={btn} aria-label="Move picture left" onClick={() => void swap(prev)}>←</button>}
+        {next && <button type="button" className={btn} aria-label="Move picture right" onClick={() => void swap(next)}>→</button>}
+      </div>}
+      <SlotButtons slot={slot} hasPicture />
+    </>}
+  </div>;
 }
