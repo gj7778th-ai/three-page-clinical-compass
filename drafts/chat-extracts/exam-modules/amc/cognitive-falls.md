@@ -1,0 +1,121 @@
+# Cognitive, Mobility and Falls Assessment
+
+## Introduction and preparation
+
+- Confirm the patient’s identity and introduce yourself. Explain that you will assess thinking, walking, balance and factors that may contribute to falls.
+- Obtain **consent**, including permission to speak with a carer or family member for collateral history. Offer a chaperone where appropriate.
+- Perform hand hygiene. Ensure privacy, adequate lighting, a stable chair with armrests, a clear 3-metre walking path and a blood pressure device.
+- Ask about pain, dizziness, recent falls, mobility aids, glasses, hearing aids and usual footwear. Check whether the patient feels safe to stand and walk.
+- Establish baseline cognition and mobility, onset of change and level of independence. An interpreter may help; avoid relying on a family member to interpret sensitive information.
+- **Prevent falls:** stay close without pulling the patient; arrange assistance if needed. Do not perform standing or walking tests if unsafe.
+
+## Inspection
+
+- Observe **alertness, attention, distress and behaviour**. Note drowsiness, agitation, distractibility or fluctuating engagement.
+- Observe speech, facial expression, posture, tremor, involuntary movements and use of mobility aids.
+- Look for bruising, head injury, limb deformity or signs of neglect.
+- Assess ability to rise, turn and walk when safe. Note stride length, foot clearance, arm swing, asymmetry, shuffling, freezing or a broad base.
+- Check glasses and hearing aids. With consent, inspect feet and footwear for ulcers, deformity, poor fit, loose slippers or worn soles.
+
+## Palpation
+
+- Perform hand hygiene and explain before touching.
+- Check pulse rate and rhythm. Assess for tenderness or injury if there has been a fall.
+- Inspect and, where indicated, palpate feet for skin integrity, deformity and peripheral pulses. Assess sensation if neuropathy is suspected.
+- Examine lower-limb strength and joint movement as indicated by symptoms and function.
+
+## Special tests
+
+### Delirium and cognition
+
+- If delirium is possible, seek **acute change or fluctuation from baseline** from the patient and an informant. Assess attention and check for triggers, including illness, pain, constipation, urinary retention and medicines.
+- **4AT:** assess alertness, brief orientation, attention using months backwards, and acute change or fluctuation. A score of **4 or more** suggests delirium; **1–3** suggests cognitive impairment. A low score does not exclude delirium. Investigate the cause urgently.
+- **CAM:** delirium is suggested by **acute onset or fluctuating course** and **inattention**, plus either **disorganised thinking** or an **altered level of consciousness**. Determine change from baseline where possible.
+- Once delirium and immediate safety issues are addressed, select a cognitive screen appropriate to language, culture, education, hearing and vision:
+  - **MMSE:** samples orientation, attention, memory, language and visuospatial ability.
+  - **MoCA:** includes executive, visuospatial, memory, attention and language tasks; may detect subtler deficits.
+  - **RUDAS:** can be useful in culturally and linguistically diverse patients.
+  - **KICA:** use an appropriate version for older Aboriginal and Torres Strait Islander patients, particularly in regional or remote settings; involve an Aboriginal health worker and interpreter where appropriate.
+- Record the score **and observed difficulties**. A screening score alone does not diagnose dementia; interpret it alongside baseline function, education, sensory impairment and collateral history.
+
+### Mobility and cardiovascular assessment
+
+- **Timed up and go:** have the patient wear usual footwear and use their usual aid. From a standard chair, ask them to stand, walk 3 metres, turn, return and sit. Time the task and observe stability, turning and aid use. Around **12–14 seconds or longer** may indicate increased fall risk, but thresholds vary; interpret with the whole assessment.
+- **Sit-to-stand:** ask the patient to stand and sit five times as quickly and safely as possible, ideally without using their arms. Record time, arm use and symptoms. Inability or a prolonged time may suggest reduced strength or balance; do not force completion.
+- **Balance:** observe standing with feet together if safe, progressing only as tolerated. Guard closely. Stop if the patient is unsteady or symptomatic.
+- **Orthostatic blood pressure:** after approximately **5 minutes supine**, measure blood pressure and pulse; repeat at **1 and 3 minutes after standing**, recording symptoms. A fall of **20 mmHg systolic or 10 mmHg diastolic** supports orthostatic hypotension. If standing is unsafe, do not force it.
+- Assess **vision**, including glasses and functional visual acuity where feasible. Hearing impairment can also affect assessment and communication.
+
+## Completing the examination
+
+- Help the patient sit comfortably, replace footwear and clothing, and ensure their mobility aid is within reach. Thank them and perform hand hygiene.
+- Review medicines, including prescribed, non-prescribed and recently changed medicines. Consider sedatives, opioids, anticholinergics, antihypertensives and glucose-lowering medicines. Do not stop medicines abruptly without a plan.
+- Ask about **home hazards**: loose rugs, clutter, lighting, stairs, bathroom access, pets and difficulty reaching essential items. Consider an occupational therapy home assessment.
+- Summarise findings to the patient and examiner. Propose a multifactorial falls plan, including relevant investigations, medication review, strength and balance exercise, and referrals.
+
+## Findings and what they mean
+
+| Finding | Suggests |
+|---|---|
+| **Acute inattention and fluctuating alertness** | Delirium; search urgently for an underlying cause |
+| **Progressive cognitive and functional decline** | Possible dementia; requires broader assessment |
+| **Low cognitive screen score** | Cognitive impairment is possible; delirium, language, sensory and educational factors may affect performance |
+| **Slow, unstable timed up and go** | Impaired mobility or increased fall risk; assess the cause |
+| **Difficulty rising from a chair** | Possible lower-limb weakness, pain or balance impairment |
+| **Blood pressure drop on standing** | Orthostatic hypotension, especially if symptoms coincide |
+| **Shuffling, freezing or asymmetry** | Possible neurological gait disorder requiring further assessment |
+| **Foot pain, sensory loss or unsafe footwear** | Potentially modifiable contributor to falls |
+
+## Red flags and referral
+
+- **New delirium or marked acute cognitive change:** arrange urgent medical assessment, usually in an emergency department if the cause or safety cannot be managed promptly.
+- **New focal neurological deficit, sudden severe headache or suspected stroke:** call emergency services.
+- **Head injury with concerning symptoms**, particularly in a patient taking anticoagulants, needs urgent assessment.
+- **Syncope, chest pain, palpitations or significant arrhythmia:** assess urgently for a cardiovascular cause.
+- **Inability to bear weight, suspected fracture or severe pain:** arrange urgent assessment and imaging as indicated.
+- Consider referral to a geriatrician, falls service, physiotherapist, occupational therapist, optometrist or podiatrist according to findings. Address immediate safety and supports while referrals are pending.
+
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and confirms identity | |
+| 2 | Explains assessment and obtains consent **(must-pass)** | |
+| 3 | Offers chaperone where appropriate | |
+| 4 | Performs hand hygiene | |
+| 5 | Ensures privacy, appropriate exposure and safe environment | |
+| 6 | Checks pain, symptoms, aids and ability to participate | |
+| 7 | Establishes baseline and seeks collateral history with permission | |
+| 8 | Observes alertness, attention and behaviour | |
+| 9 | Assesses for acute change or fluctuation **(must-pass)** | |
+| 10 | Inspects gait, posture and mobility aid | |
+| 11 | Checks vision, feet and footwear | |
+| 12 | Examines pulse and relevant strength or sensation | |
+| 13 | Uses or describes **4AT or CAM** when delirium is suspected | |
+| 14 | Selects an appropriate cognitive screen | |
+| 15 | Performs timed up and go safely | |
+| 16 | Assesses sit-to-stand and balance safely | |
+| 17 | Measures or describes orthostatic blood pressure | |
+| 18 | Maintains fall precautions and stops unsafe testing **(must-pass)** | |
+| 19 | Reviews medicines and home hazards | |
+| 20 | Identifies red flags and need for urgent referral **(must-pass)** | |
+| 21 | Makes patient comfortable and performs hand hygiene | |
+| 22 | Summarises findings and management to examiner | |
+
+## Common examiner prompts
+
+1. **How do you distinguish delirium from dementia?** — Delirium is usually acute or fluctuating, with impaired attention. Dementia usually develops progressively; delirium can occur on top of dementia.
+2. **Does a normal 4AT exclude delirium?** — No. Use clinical assessment and collateral history; investigate an acute change even if the score is low.
+3. **Which cognitive screen would you choose?** — Choose according to language, culture, education and sensory needs. Explain the choice and interpret the result in clinical context.
+4. **What makes CAM positive?** — Acute onset or fluctuation and inattention, plus disorganised thinking or altered consciousness.
+5. **What does a prolonged timed up and go mean?** — It suggests impaired mobility or increased fall risk, but does not identify the cause or predict an individual fall reliably.
+6. **What if the patient becomes dizzy on standing?** — Support them back to a safe position, reassess observations and symptoms, and investigate before attempting further mobility testing.
+7. **What medicines may contribute to falls?** — Sedatives, opioids, anticholinergics, antihypertensives and medicines causing hypoglycaemia are examples; review dose, timing and recent changes.
+8. **What would you do after the assessment?** — Address urgent causes, develop an individualised falls plan, review medicines and refer for mobility, home or sensory assessment as appropriate.
+
+## Exam tips
+
+- **Safety first:** verbalise guarding, footwear and when you would stop.
+- Report both the **score and functional observations**; do not diagnose from a screening score alone.
+- Use respectful, culturally safe communication and assess change against the patient’s own baseline.
+- Finish with a concise summary: cognition, gait and balance, reversible risks, red flags and plan.

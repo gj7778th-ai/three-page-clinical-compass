@@ -9,6 +9,50 @@
 - Finish: thank the patient, help them dress, state what you would complete (e.g. "I would also check...") and give a concise summary with the most likely diagnosis and next steps.
 - The AMC Clinical has 16 stations (14 scored); you pass with 9 of the 14 scored stations. Examination stations make up about one in seven of practice stations.
 
+## Focused examinations to practise
+| Examination | Sheet |
+|---|---|
+| Cardiovascular: murmurs, JVP, pulses, oedema | [Open sheet](/exam/cvs) |
+| Respiratory | [Open sheet](/exam/resp) |
+| Abdominal: organomegaly, ascites, masses | [Open sheet](/exam/abdominal-mass) |
+| Upper and lower limb neurology | [Open sheet](/exam/pns) |
+| Cranial nerves | [Open sheet](/exam/cns) |
+| Focused cranial nerves: fields, acuity, pupils, Horner, eye movements, trigeminal, hypoglossal | [Open sheet](/exam/cranial-nerves-focused) |
+| Cerebellar: coordination, gait, nystagmus | [Open sheet](/exam/cerebellar) |
+| Vertigo, nystagmus, HINTS, Dix–Hallpike | [Open sheet](/exam/vertigo-nystagmus) |
+| Rinne and Weber, otoscopy | [Open sheet](/exam/hearing-vestibular) |
+| Fundoscopy | [Open sheet](/exam/eye) |
+| Facial nerve palsy | [Open sheet](/exam/facial-nerve) |
+| Parkinsonism and tremor | [Open sheet](/exam/tremor-parkinsonism) |
+| Thyroid | [Open sheet](/exam/thyroid) |
+| Diabetic foot | [Open sheet](/exam/foot-ulcers) |
+| Peripheral arterial | [Open sheet](/exam/arterial) |
+| Venous | [Open sheet](/exam/veins) |
+| Breast lump | [Open sheet](/exam/breast) |
+| Scrotum | [Open sheet](/exam/scrotum) |
+| Hernias | [Open sheet](/exam/hernia) |
+| Mental state examination | [Open sheet](/exam/mse) |
+| Cognitive, mobility and falls | [Open sheet](/exam/cognitive-falls) |
+| Shoulder and rotator cuff | [Open sheet](/exam/shoulder) |
+| Carpal tunnel and hand deformities | [Open sheet](/exam/hand-wrist) |
+| Ulnar, radial and peroneal nerve palsies | [Open sheet](/exam/upper-limb-nerves) |
+| Knee ligaments and menisci | [Open sheet](/exam/knee) |
+| Hip in adults | [Open sheet](/exam/hip) |
+| Hip and limp in children | [Open sheet](/exam/paediatric-limp) |
+| Ankle ligaments | [Open sheet](/exam/ankle) |
+| Lumbar and cervical spine | [Open sheet](/exam/spine) |
+| Temporomandibular joint | [Open sheet](/exam/tmj) |
+| Newborn | [Open sheet](/exam/neonate) |
+| Developmental assessment | [Open sheet](/exam/development) |
+| Glasgow Coma Scale | [Open sheet](/exam/gcs) |
+| Dehydration | [Open sheet](/exam/dehydration) |
+| Lymph nodes | [Open sheet](/exam/lymph-nodes) |
+| Skin lesion | [Open sheet](/exam/skin-lesion) |
+| Proximal myopathy | [Open sheet](/exam/proximal-myopathy) |
+| Abdomen after surgery, stomas | [Open sheet](/exam/post-surgical-abdomen) |
+| Pacemaker, orthostatic BP, peak flow | [Open sheet](/exam/cardiac-devices-orthostatic) |
+| Obstetric abdomen: lie, presentation, engagement | [Open sheet](/exam/obstetric) |
+
 ## Examination station topics and matching sheets
 | Station | Scenario | Setting | Sheet |
 |---|---|---|---|
@@ -20,7 +64,7 @@
 | AMC-51 | Shoulder pain when reaching overhead | General practice | [Open sheet](/exam/shoulder) |
 | AMC-52 | Night-time tingling in the thumb and fingers | General practice | [Open sheet](/exam/hand-wrist) |
 | AMC-53 | Sudden hearing loss in one ear | General practice | [Open sheet](/exam/hearing-vestibular) |
-| AMC-54 | Continuous vertigo with difficulty walking | Emergency department | [Open sheet](/exam/hearing-vestibular) |
+| AMC-54 | Continuous vertigo with difficulty walking | Emergency department | [Open sheet](/exam/vertigo-nystagmus) |
 | AMC-55 | A new breast lump noticed in the shower | General practice | [Open sheet](/exam/breast) |
 | AMC-75 | A foot ulcer in a person with diabetes | Outpatient clinic | [Open sheet](/exam/foot-ulcers) |
 | AMC-84 | A heart murmur found before a knee replacement | Outpatient clinic | [Open sheet](/exam/cvs) |

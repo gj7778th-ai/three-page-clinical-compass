@@ -115,6 +115,18 @@ export const EXAM_MODULES: ExamModule[] = [
   { slug: "paediatric-limp", title: "Limping Child", group: "AMC" },
   { slug: "growth-short-stature", title: "Growth and Short Stature", group: "AMC" },
   { slug: "chest-trauma", title: "Chest Trauma", group: "AMC" },
+  { slug: "vertigo-nystagmus", title: "Vertigo and Nystagmus (HINTS, Dix–Hallpike)", group: "AMC" },
+  { slug: "cerebellar", title: "Cerebellar", group: "AMC" },
+  { slug: "cognitive-falls", title: "Cognitive, Mobility and Falls", group: "AMC" },
+  { slug: "facial-nerve", title: "Facial Nerve", group: "AMC" },
+  { slug: "cranial-nerves-focused", title: "Focused Cranial Nerves (fields, pupils, Horner, eye movements, V, XII)", group: "AMC" },
+  { slug: "upper-limb-nerves", title: "Median, Ulnar, Radial and Peroneal Nerve Palsies", group: "AMC" },
+  { slug: "tmj", title: "Temporomandibular Joint", group: "AMC" },
+  { slug: "gcs", title: "Glasgow Coma Scale", group: "AMC" },
+  { slug: "dehydration", title: "Dehydration (Children and Adults)", group: "AMC" },
+  { slug: "skin-lesion", title: "Skin Lesion", group: "AMC" },
+  { slug: "post-surgical-abdomen", title: "Abdomen After Surgery: Scars and Stomas", group: "AMC" },
+  { slug: "cardiac-devices-orthostatic", title: "Cardiac Devices, Orthostatic BP and Peak Flow", group: "AMC" },
 ];
 
 export const examModule = (slug: string) => EXAM_MODULES.find((m) => m.slug === slug);

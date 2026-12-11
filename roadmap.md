@@ -50,3 +50,10 @@
 - [x] Exam sheet closing note on consent, chaperone, hand hygiene
 
 - [x] AMC physical exam topics (10 new sheets + station map)
+
+## AMC / populations / exam sub-banks (owner 12 Dec 2026)
+- [ ] Add missing age and population groups to presentation sheets
+- [ ] AMC topic comparison, new presentations, AMC topics page
+- [ ] Exam Studio "Banks by exam" panel + tags
+- [ ] First 200 AMC Clinical stations
+- [x] All AMC focused examinations into Physical Examination, incl. vertigo + nystagmus exam
