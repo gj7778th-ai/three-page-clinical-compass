@@ -131,9 +131,10 @@ function OfflineGate({ children }: { children: ReactNode }) {
 
 function OwnerLink() {
   const staff = useIsOwner();
+  if (!staff) return null;
   return (
     <Link to="/owner" data-testid="owner-link" className="fixed bottom-3 left-3 z-50 rounded-full border border-navy bg-background/95 px-3 py-1.5 text-xs font-semibold text-navy shadow-md hover:bg-secondary print:hidden">
-      {staff ? "Owner dashboard" : "Owner sign-in"}
+      Owner dashboard
     </Link>
   );
 }

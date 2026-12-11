@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
+import logoAsset from "@/assets/vita-clinical-education-logo.png.asset.json";
 import { useHubProjects, type HubProject } from "@/lib/hubProjects";
 
 export const Route = createFileRoute("/")({
@@ -14,7 +14,9 @@ export const Route = createFileRoute("/")({
   component: Hub,
 });
 
-function Card({ p }: { p: HubProject }) {
+const ACCENTS = ["#0f2a4a", "#14532d", "#9a3412", "#7e22ce", "#0e7490", "#be123c"];
+
+function Card({ p, i = 0 }: { p: HubProject; i?: number }) {
   const inner = (
     <>
       {p.image_url && <img src={p.image_url} alt="" className="mb-4 h-32 w-full rounded-lg object-cover" />}
@@ -23,10 +25,11 @@ function Card({ p }: { p: HubProject }) {
       {p.coming_soon && <div className="mt-3 inline-block rounded-full border px-3 py-0.5 text-xs uppercase tracking-widest">Coming soon</div>}
     </>
   );
-  const cls = "block rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5";
-  if (p.coming_soon || !p.url) return <div className={cls + " opacity-70"}>{inner}</div>;
-  if (p.url.startsWith("/")) return <a href={p.url} className={cls}>{inner}</a>;
-  return <a href={p.url} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
+  const style = { background: `linear-gradient(135deg, ${ACCENTS[i % ACCENTS.length]}, ${ACCENTS[(i + 1) % ACCENTS.length]})` };
+  const cls = "block rounded-xl p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5";
+  if (p.coming_soon || !p.url) return <div className={cls + " opacity-90"} style={style}>{inner}</div>;
+  if (p.url.startsWith("/")) return <a href={p.url} className={cls} style={style}>{inner}</a>;
+  return <a href={p.url} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>;
 }
 
 function Hub() {
@@ -43,7 +46,7 @@ function Hub() {
         <div data-testid="hub-projects" className="mt-10 grid w-full gap-4 sm:grid-cols-2">
           {isLoading && <p className="text-muted-foreground">Loading…</p>}
           {!isLoading && list.length === 0 && <Card p={{ id: "a", title: "GP Atlas", description: "Patient presentations, guides and exam practice for general practitioners.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 }} />}
-          {list.map((p) => <Card key={p.id} p={p} />)}
+          {list.map((p, i) => <Card key={p.id} p={p} i={i} />)}
         </div>
       </main>
       <footer className="p-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Vita Clinical Education · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link></footer>

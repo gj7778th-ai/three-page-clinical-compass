@@ -1,3 +1,5 @@
+import { EcgStrip } from "@/components/Ecg";
+import { PATHWAY_ECGS } from "@/lib/ecgLinks";
 import { SheetNav } from "@/components/SheetNav";
 import { PATHWAYS as NAV_P } from "@/lib/pathways";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
@@ -51,7 +53,7 @@ function GuideSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This pathway is not available yet.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} />}
+          {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} ecgs={PATHWAY_ECGS[p.slug]} />}
         </div>
       </section>
       <OwnerToolbar kind="pathway" id={slug} source={html ?? ""} format="html" />
@@ -68,7 +70,7 @@ function tone(h: string, i: number) {
   return TONES[i % TONES.length]!;
 }
 /** Show each section of a pathway as a numbered step box joined by down arrows. */
-function Cascade({ html }: { html: string }) {
+function Cascade({ html, ecgs }: { html: string; ecgs?: string[] }) {
   const parts = html.split(/(?=<h2[\s>])/i).map((x) => x.trim()).filter(Boolean);
   const ref = useRef<HTMLOListElement>(null);
   useEffect(() => { if (ref.current) highlight(ref.current); }, [html]);
@@ -76,10 +78,11 @@ function Cascade({ html }: { html: string }) {
     <ol ref={ref} className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:[color:var(--tab-c)]">
       {parts.map((h, i) => (
         <li key={i}>
-          {i > 0 && <div aria-hidden className={`${tone(h, i)} flex justify-center py-2 text-3xl leading-none [color:var(--tab-c)]`}>⬇</div>}
+          {i > 0 && <div aria-hidden data-testid="step-arrow" className={`${tone(h, i)} flex flex-col items-center py-1 [color:var(--tab-c)]`}><span className="h-12 w-1.5 rounded-full bg-current" /><span className="h-0 w-0 border-x-[12px] border-t-[16px] border-x-transparent border-t-current" /></div>}
           <div className={`${tone(h, i)} tab-card pathway-step rounded-md border bg-card p-3 shadow-sm`}>
             <div className="mb-2 text-center"><span className="tab-head inline-block rounded-full px-4 py-1 text-sm font-bold">Step {i + 1}</span></div>
             <div dangerouslySetInnerHTML={{ __html: h }} />
+            {i === Math.min(1, parts.length - 1) && ecgs && <div data-testid="pathway-ecgs" className="mt-3 grid gap-3">{ecgs.map((k) => <EcgStrip key={k} kind={k} />)}</div>}
           </div>
         </li>
       ))}
