@@ -50,6 +50,10 @@ for f in sorted(SUP.glob("*.md")):
     h = markdown.markdown(detex(f.read_text()), extensions=["tables"])
     if f.stem == "shoulder": (OUT / "shoulder.html").write_text(h); index["shoulder"] = "Shoulder"
     else: (OUT / f"{f.stem}.html").open("a").write("<hr/>" + h)
+# owner 11 Dec 2026: surgical examination sheets (wound, ulcer, lump, nodes, thyroid, salivary, abdominal mass, hernia, scrotum, veins, arterial, foot)
+for f in sorted((SRC / "surgical").glob("*.md")):
+    t = detex(f.read_text()); m = re.match(r"#\s+(.+)\n", t); title = m.group(1).strip() if m else f.stem
+    (OUT / f"{f.stem}.html").write_text(fixup(markdown.markdown(t[m.end():] if m else t, extensions=["tables"]))); index[f.stem] = title
 # owner 11 Dec 2026: ACRRM miniCEX upload merged point by point into matching sections (own words; only points the sheet lacks)
 import importlib.util as _mu, html as _h
 _ms = _mu.spec_from_file_location("minicex", SRC / "minicex" / "points.py"); _mm = _mu.module_from_spec(_ms); _ms.loader.exec_module(_mm)

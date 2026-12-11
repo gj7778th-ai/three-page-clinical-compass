@@ -91,6 +91,19 @@ export const EXAM_MODULES: ExamModule[] = [
   { slug: "ankle", title: "Ankle", group: MSK, poster: "msk", plates: [{ key: "msk", match: /Ankle/ }] },
   { slug: "foot-ankle", title: "Foot & Ankle", group: MSK, poster: "foot", plates: [{ key: "foot" }] },
   { slug: "mse", title: "Psychiatric Examination (Mental State)", group: "Mental Health", poster: "mse", plates: [{ key: "mse" }] },
+  // owner 11 Dec 2026: surgical examinations, listed unnumbered at the end of Physical Examination
+  { slug: "wound", title: "Wound Examination", group: "Surgical", },
+  { slug: "ulcer", title: "Ulcer Examination", group: "Surgical", },
+  { slug: "lump", title: "Lump Examination", group: "Surgical", },
+  { slug: "lymph-nodes", title: "Lymph Node Examination", group: "Surgical", },
+  { slug: "thyroid", title: "Thyroid Examination", group: "Surgical", },
+  { slug: "salivary", title: "Salivary Gland Examination", group: "Surgical", },
+  { slug: "abdominal-mass", title: "Abdominal Mass Examination", group: "Surgical", poster: "abdo", },
+  { slug: "hernia", title: "Inguinal and Femoral Hernia Examination", group: "Surgical", },
+  { slug: "scrotum", title: "Scrotal Examination", group: "Surgical", },
+  { slug: "veins", title: "Venous Examination of the Legs", group: "Surgical", plates: [{ key: "cvs", match: /vas|ven/i }], },
+  { slug: "arterial", title: "Peripheral Arterial Examination", group: "Surgical", plates: [{ key: "cvs", match: /vas|arter/i }], },
+  { slug: "foot-ulcers", title: "Foot Examination: Ulcers and Deformities", group: "Surgical", poster: "foot", plates: [{ key: "foot" }], },
 ];
 
 export const examModule = (slug: string) => EXAM_MODULES.find((m) => m.slug === slug);
