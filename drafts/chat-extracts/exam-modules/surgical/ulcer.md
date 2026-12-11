@@ -72,6 +72,57 @@
 - **Non-healing, atypical, bleeding or suspicious ulcer:** refer for assessment and biopsy, including the edge and adjacent tissue when appropriate.
 - Urgently assess suspected deep infection, abscess or osteomyelitis. Consider hospital referral if the patient is systemically unwell or limb viability is threatened.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role; confirms the patient’s name and date of birth. **(must-pass)** |  |
+| 2 | Explains the examination, obtains consent and offers a chaperone where appropriate. **(must-pass)** |  |
+| 3 | Performs hand hygiene, uses appropriate PPE and maintains privacy. **(must-pass)** |  |
+| 4 | Asks about pain and agrees that the patient can pause the examination. |  |
+| 5 | Positions comfortably and exposes the ulcer and relevant limb while preserving dignity. |  |
+| 6 | Removes the dressing gently, with consent; notes any discharge or odour. |  |
+| 7 | Inspects the site, number and distribution of ulcers. |  |
+| 8 | Describes the size and shape, measuring length and width where possible. |  |
+| 9 | Describes the edge, including whether it is sloping, punched out, undermined or raised. |  |
+| 10 | Describes the floor and apparent depth, including granulation, slough, necrosis or exposed structures. |  |
+| 11 | Describes discharge and looks for signs of infection. |  |
+| 12 | Examines surrounding skin for erythema, oedema, pigmentation, eczema, callus or purpura. |  |
+| 13 | Looks for relevant limb changes, including varicose veins, muscle wasting and deformity. |  |
+| 14 | Gently palpates the surrounding area for tenderness, warmth, induration, oedema and the underlying base, avoiding unnecessary trauma. |  |
+| 15 | Assesses limb temperature, capillary refill and relevant distal pulses; compares sides. **(must-pass)** |  |
+| 16 | Examines relevant regional lymph nodes. |  |
+| 17 | Assesses sensation, including 10 g monofilament testing at intact sites when neuropathy is suspected. |  |
+| 18 | Offers ankle–brachial pressure index (ABPI) measurement using a cuff and Doppler, where appropriate. |  |
+| 19 | Examines the other limb and other pressure areas as indicated. |  |
+| 20 | Recognises and communicates urgent concerns, such as acute limb ischaemia or severe infection. **(must-pass)** |  |
+| 21 | Redresses the ulcer appropriately, ensures comfort and disposes of equipment safely. |  |
+| 22 | Performs hand hygiene and thanks the patient. |  |
+| 23 | Summarises the ulcer findings, likely cause and differentials to the examiner. |  |
+| 24 | Suggests appropriate further assessment or investigation, including biopsy of a suspicious non-healing ulcer. |  |
+
+## Common examiner prompts
+
+1. **What features suggest a venous ulcer?** — A shallow, irregular ulcer, often in the gaiter area, with a sloping edge and exudate. Oedema, pigmentation, eczema or varicose veins may coexist.
+
+2. **What features suggest an arterial ulcer?** — A painful, well-defined or punched-out ulcer, often on the toes or lateral foot, with a pale or necrotic floor. The foot may be cool with reduced pulses.
+
+3. **What features suggest a neuropathic ulcer?** — An ulcer at a pressure-bearing site, commonly the plantar foot, with surrounding callus and reduced protective sensation. It may be relatively painless.
+
+4. **What suggests a pressure injury?** — A lesion over a bony prominence or beneath a medical device in a patient exposed to sustained pressure or shear. Assess the depth and tissue involved.
+
+5. **What suggests a vasculitic ulcer?** — Painful ulcers associated with purpura or other inflammatory skin lesions, sometimes with systemic features. Specialist assessment and an appropriately sited biopsy may be needed.
+
+6. **When would you suspect a Marjolin ulcer?** — A chronic wound or scar that develops a growing, bleeding or irregular lesion, particularly with a raised or everted edge. Arrange urgent assessment and biopsy for possible malignancy.
+
+7. **How is ABPI measured?** — Using a Doppler and cuff, measure systolic pressures in both brachial arteries and the dorsalis pedis and posterior tibial arteries. For each leg, divide the higher ankle pressure by the higher brachial pressure.
+
+8. **How do you interpret ABPI?** — An ABPI of **≤0.90** suggests peripheral arterial disease. A value above about **1.3** may indicate non-compressible arteries; toe pressures or specialist vascular assessment may be needed, especially in diabetes or kidney disease.
+
+9. **What further investigations would you consider?** — Depending on the findings: vascular studies, diabetes assessment, imaging for suspected bone involvement and biopsy of a suspicious ulcer. Take an appropriate wound sample if clinical infection is present.
+
+10. **Which findings require urgent escalation?** — Acute limb ischaemia or severe, rapidly spreading infection requires urgent assessment. Seek urgent review for a non-healing ulcer suspicious for malignancy.
+
 ## Exam tips
 
 - Describe **what you see before naming the cause**; more than one mechanism may coexist.

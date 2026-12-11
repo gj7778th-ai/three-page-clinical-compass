@@ -79,6 +79,56 @@
 - Arrange urgent assessment of superficial thrombophlebitis that is extensive, progressing or close to a deep venous junction.
 - Urgently assess **uncontrolled varicose-vein bleeding**, an acutely ischaemic foot or severe infection. Refer symptomatic varicose veins, venous skin changes or a venous ulcer for vascular assessment.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role. | |
+| 2 | Confirms the patient’s identity using two identifiers. | |
+| 3 | Explains the examination and obtains consent. **(must-pass)** | |
+| 4 | Offers a chaperone and maintains privacy and dignity. | |
+| 5 | Performs hand hygiene. **(must-pass)** | |
+| 6 | Exposes both legs from groin to feet, preserving modesty; positions the patient standing with support. | |
+| 7 | Inspects both legs from the front and back, comparing sides. | |
+| 8 | Identifies varicosities in the great and small saphenous distributions and notes their extent. | |
+| 9 | Inspects for oedema and skin changes, including pigmentation, eczema, lipodermatosclerosis and atrophie blanche. | |
+| 10 | Looks for ulcers, healed ulcers, scars and prominent superficial collateral veins. | |
+| 11 | Looks for unilateral swelling or inflammation; recognises suspected DVT or acute thrombophlebitis and avoids provocative tests. **(must-pass)** | |
+| 12 | Palpates varicosities for tenderness, warmth, induration or a palpable cord. | |
+| 13 | Assesses oedema and palpates pedal pulses. | |
+| 14 | Feels for a cough impulse over the saphenofemoral junction. | |
+| 15 | For the Trendelenburg test, elevates the leg to empty superficial veins and applies a proximal thigh tourniquet to compress superficial veins. | |
+| 16 | Asks the patient to stand; observes filling before and after releasing the tourniquet. | |
+| 17 | Describes using tourniquets at different levels to help localise reflux, recognising the limitations of the test. | |
+| 18 | Describes the Perthes test: compress superficial veins with a tourniquet and ask the patient to walk; avoids it if DVT is suspected. | |
+| 19 | Uses or describes handheld Doppler assessment of venous flow and reflux, including distal compression and release. | |
+| 20 | Offers to complete assessment with venous duplex ultrasound and arterial assessment, including ankle–brachial pressure index when appropriate before compression. | |
+| 21 | Helps the patient dress, ensures comfort and performs hand hygiene. | |
+| 22 | Summarises distribution, skin changes and likely diagnosis; states the clinical CEAP class where possible. | |
+| 23 | States that suspected DVT requires prompt clinical risk assessment and investigation. **(must-pass)** | |
+
+## Common examiner prompts
+
+1. **Where do the great and small saphenous veins run?** — The great saphenous vein passes anterior to the medial malleolus and up the medial leg and thigh to the groin. The small saphenous vein passes behind the lateral malleolus and up the posterior calf towards the popliteal fossa.
+
+2. **What is the CEAP classification?** — It describes **C**linical class, **E**tiology, **A**natomy and **P**athophysiology. Clinical classes are C0: no visible signs; C1: thread or reticular veins; C2: varicose veins; C3: oedema; C4: skin changes; C5: healed ulcer; C6: active ulcer.
+
+3. **What changes suggest chronic venous insufficiency?** — Oedema, haemosiderin pigmentation, venous eczema, lipodermatosclerosis and atrophie blanche. Venous ulcers commonly occur around the medial gaiter area.
+
+4. **What do the cough impulse and Trendelenburg test assess?** — A cough impulse at the groin may suggest saphenofemoral junction incompetence. In the Trendelenburg test, filling before tourniquet release suggests reflux from below the tourniquet or another source; rapid filling after release suggests proximal superficial reflux.
+
+5. **How are multiple tourniquet tests interpreted?** — Tourniquets applied at different levels may help localise a reflux source, including incompetent perforators. These bedside tests are imprecise; duplex ultrasound is preferred.
+
+6. **What is the Perthes test?** — A tourniquet compresses superficial veins while the patient walks. Emptying of varicosities suggests drainage through patent deep veins; worsening distension or pain may suggest impaired deep drainage. It is not diagnostic and should be avoided if DVT is suspected.
+
+7. **What is the role of handheld Doppler?** — It can help detect venous flow and reflux, for example by listening over a junction during distal compression and release. It does not replace venous duplex ultrasound for mapping reflux or investigating suspected DVT.
+
+8. **How would you recognise and manage superficial thrombophlebitis?** — It typically causes a tender, warm, red, palpable cord along a superficial vein. Assess its extent and proximity to a deep venous junction; arrange ultrasound and consider anticoagulation or specialist advice according to the findings and local guidance.
+
+9. **What signs might suggest DVT?** — Unilateral leg swelling, pain, tenderness, warmth and pitting oedema may occur, but signs are neither sensitive nor specific. A normal examination does not exclude DVT.
+
+10. **How is the DVT Wells score used?** — Score clinical features and risk factors, including active cancer, recent immobilisation or surgery, localised deep-vein tenderness, swelling and previous DVT; subtract 2 if an alternative diagnosis is at least as likely. A score of **2 or more** indicates DVT is likely; arrange prompt investigation with ultrasound or D-dimer according to probability and local pathways.
+
 ## Exam tips
 
 - Inspect **standing**, but palpate comfortably **supine**.

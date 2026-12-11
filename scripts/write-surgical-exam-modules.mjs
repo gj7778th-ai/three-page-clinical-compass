@@ -27,9 +27,31 @@ const RULES = `You write an examination sheet for Australian GPs and exam candid
 ## Red flags and referral
 ## Exam tips
 Use short dot points, bold key signs, a markdown table in "Findings and what they mean" (Finding | Suggests). Generic medicine names only. 600-1100 words.`;
-for (const [slug, [title, scope]] of Object.entries(SURGICAL)) {
+if (!process.argv.includes("--osce")) for (const [slug, [title, scope]] of Object.entries(SURGICAL)) {
   const f = `${DIR}/${slug}.md`; if (existsSync(f)) continue;
   const r = await generateResponse({ model: 'openai/gpt-6.1-terra', instructions: RULES, input: [{ role: 'user', content: `Sheet: ${title}. Cover: ${scope}. Start with "# ${title}".` }] });
   const t = r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
   writeFileSync(f, t.trim() + '\n', { flag: 'wx' }); console.log(slug, t.split(/\s+/).length);
+}
+// --osce (owner 11 Dec 2026): insert "## OSCE marking checklist" and "## Common examiner prompts" before "## Exam tips" where missing.
+if (process.argv.includes('--osce')) {
+  const { readFileSync } = await import('node:fs');
+  const all = { ...Object.fromEntries(Object.entries(SURGICAL).map(([s, v]) => [`${DIR}/${s}.md`, v])), 'drafts/chat-extracts/exam-modules/supplements/breast.md': ['Breast Examination', 'full breast and axillary examination incl. chaperone, positions, quadrants, nipple, axillary and supraclavicular nodes, male breast'] };
+  const OSCE = `Write two Markdown sections for an OSCE station on the named examination, for Australian exam candidates. Own words, no book/author names, generic medicine names only. Output exactly:
+## OSCE marking checklist
+A table with columns: # | Item | Done / Partly / Not done. 15-25 rows in exam order: introduction, identity, consent, chaperone where appropriate, hand hygiene, exposure and positioning, inspection, palpation, the named special tests for this examination, completing the examination, summary to examiner. Mark must-pass items with "**(must-pass)**" in the Item cell.
+## Common examiner prompts
+6-10 numbered items, each a bold examiner question then " — " and a 1-3 line model answer.`;
+  const ok = (t) => /## OSCE marking checklist/.test(t) && /## Common examiner prompts/.test(t) && (t.match(/^\|\s*\d+\s*\|/gm) || []).length >= 15 && (t.match(/^\d+\.\s/gm) || []).length >= 6;
+  for (const [f, [title, scope]] of Object.entries(all)) {
+    const src = readFileSync(f, 'utf8'); if (src.includes('## OSCE marking checklist')) continue;
+    let t = '';
+    for (let i = 0; i < 3 && !ok(t); i++) {
+      const r = await generateResponse({ model: 'openai/gpt-6.1-terra', instructions: OSCE, input: [{ role: 'user', content: `Examination: ${title}. Scope: ${scope}.` }] });
+      t = (r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '').trim().replace(/^```\w*\n?|```$/g, '').trim();
+    }
+    if (!ok(t)) { console.log('FAIL', f); continue; }
+    const out = src.includes('## Exam tips') ? src.replace('## Exam tips', t + '\n\n## Exam tips') : src.trimEnd() + '\n\n' + t + '\n';
+    writeFileSync(f, out); console.log('ok', f);
+  }
 }

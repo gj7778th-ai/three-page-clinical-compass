@@ -84,6 +84,52 @@
 - Consider urgent assessment for severe infection, dehydration, immunosuppression or failure to improve with treatment.
 - If eye closure is impaired, arrange prompt eye protection and clinical assessment.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role. | |
+| 2 | Confirms the patient’s name and date of birth. **(must-pass)** | |
+| 3 | Explains the examination, including intraoral palpation, and obtains consent. **(must-pass)** | |
+| 4 | Offers a chaperone and maintains privacy. | |
+| 5 | Performs hand hygiene. **(must-pass)** | |
+| 6 | Seats the patient upright, exposes the face and neck appropriately, and asks about pain. | |
+| 7 | Inspects both parotid and submandibular regions for swelling, asymmetry, skin changes and scars. | |
+| 8 | Observes facial symmetry at rest. | |
+| 9 | Palpates both parotid regions, assessing any mass for site, size, tenderness, consistency, mobility and fixation. | |
+| 10 | Palpates both submandibular glands, noting the same features. | |
+| 11 | Palpates cervical lymph nodes, including the submental and submandibular groups. | |
+| 12 | Applies gloves before the intraoral examination and uses a light. **(must-pass)** | |
+| 13 | Inspects the oral cavity, including the buccal mucosa and floor of the mouth. | |
+| 14 | Identifies Stensen duct openings opposite the upper second molars and inspects for swelling or discharge. | |
+| 15 | Identifies Wharton duct openings on either side of the lingual frenulum and inspects for stones or discharge. | |
+| 16 | Bimanually palpates each submandibular gland and duct, with one finger in the floor of the mouth and the other hand beneath the jaw. | |
+| 17 | Palpates the cheek and accessible parotid duct bimanually for a mass or stone. | |
+| 18 | Gently massages each gland, if tolerated, and observes its duct opening for saliva or pus; avoids force. | |
+| 19 | Tests facial nerve function by asking the patient to raise their eyebrows and close their eyes tightly. | |
+| 20 | Tests the remaining facial movements by asking the patient to smile, puff out their cheeks and show their lower teeth. | |
+| 21 | Stops if the patient is distressed or in significant pain and responds appropriately. **(must-pass)** | |
+| 22 | Removes gloves, performs hand hygiene, helps the patient dress and thanks them. | |
+| 23 | Summarises positive and pertinent negative findings to the examiner, including facial nerve and cervical node findings. | |
+
+## Common examiner prompts
+
+1. **Where do the major salivary ducts open?** — Stensen ducts open into the buccal mucosa opposite the upper second molars. Wharton ducts open on either side of the lingual frenulum.
+
+2. **What history suggests a salivary stone?** — Recurrent gland swelling and pain around meals suggest duct obstruction. A stone may be palpable along the duct or visible at its opening.
+
+3. **What findings suggest acute bacterial sialadenitis?** — A tender, swollen gland, sometimes with fever and pus at the duct opening. Significant systemic illness, rapidly progressive swelling, trismus or airway concerns require urgent assessment.
+
+4. **What features suggest pleomorphic adenoma?** — Typically, a slow-growing, painless, firm and mobile salivary gland mass. Examination alone cannot confirm the diagnosis.
+
+5. **What findings raise concern for malignancy?** — Facial nerve weakness, a hard or fixed mass, rapid growth, skin involvement and cervical lymphadenopathy are concerning features.
+
+6. **How do you examine the facial nerve?** — Compare both sides as the patient raises their eyebrows, closes their eyes tightly, smiles, puffs out their cheeks and shows their lower teeth.
+
+7. **Why palpate the submandibular gland bimanually?** — It helps assess the gland and duct between the intraoral finger and external hand, including for a palpable stone or mass.
+
+8. **What investigations would you consider for a salivary gland mass?** — Arrange specialist assessment. Ultrasound and image-guided fine-needle aspiration are commonly used; CT or MRI may be needed to assess extent or concerning features.
+
 ## Exam tips
 
 - State the **duct landmarks** while inspecting the mouth.

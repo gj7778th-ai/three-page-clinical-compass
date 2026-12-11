@@ -81,6 +81,53 @@
 - Refer significant biochemical thyroid dysfunction, compressive goitre or suspicious nodules according to severity and local pathways.
 - Clinical signs do not establish thyroid function: confirm with blood tests.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduce self and role; confirm the patient’s name and date of birth. **(must-pass)** | ☐ / ☐ / ☐ |
+| 2 | Explain the examination, including touching the neck and asking the patient to swallow; obtain consent. **(must-pass)** | ☐ / ☐ / ☐ |
+| 3 | Offer a chaperone and respect the patient’s preference. | ☐ / ☐ / ☐ |
+| 4 | Perform hand hygiene. **(must-pass)** | ☐ / ☐ / ☐ |
+| 5 | Position the patient seated comfortably; expose the neck and upper chest while maintaining dignity. | ☐ / ☐ / ☐ |
+| 6 | Inspect general appearance and look for signs of thyroid dysfunction or respiratory distress. | ☐ / ☐ / ☐ |
+| 7 | Inspect hands for warm, moist skin, palmar erythema, tremor and thyroid acropachy. | ☐ / ☐ / ☐ |
+| 8 | Assess the radial pulse for rate and rhythm. | ☐ / ☐ / ☐ |
+| 9 | Inspect the eyes for proptosis, lid retraction, redness and swelling. | ☐ / ☐ / ☐ |
+| 10 | Assess for lid lag and restricted eye movements; ask about diplopia. | ☐ / ☐ / ☐ |
+| 11 | Inspect the neck from the front and side for enlargement, asymmetry, scars and visible veins. | ☐ / ☐ / ☐ |
+| 12 | Ask the patient to swallow water if safe, observing the neck for movement of a swelling. | ☐ / ☐ / ☐ |
+| 13 | Ask the patient to protrude their tongue and observe whether a midline swelling moves. | ☐ / ☐ / ☐ |
+| 14 | Stand behind the patient and assess the tracheal position gently. | ☐ / ☐ / ☐ |
+| 15 | Palpate the thyroid from behind, assessing size, symmetry, consistency, nodules and tenderness. | ☐ / ☐ / ☐ |
+| 16 | Palpate while the patient swallows, if safe, and assess whether the lower border is palpable. | ☐ / ☐ / ☐ |
+| 17 | Palpate the cervical and supraclavicular lymph nodes. | ☐ / ☐ / ☐ |
+| 18 | Percuss over the upper sternum for dullness suggesting retrosternal extension. | ☐ / ☐ / ☐ |
+| 19 | Auscultate over both thyroid lobes for a bruit. | ☐ / ☐ / ☐ |
+| 20 | Assess Pemberton sign: ask the patient to raise both arms and observe for facial plethora or distress; stop if symptoms develop. | ☐ / ☐ / ☐ |
+| 21 | Assess tendon reflexes, noting briskness or delayed relaxation. | ☐ / ☐ / ☐ |
+| 22 | Assess proximal muscle strength, for example by a supported rise from a chair. | ☐ / ☐ / ☐ |
+| 23 | Thank the patient, help them dress and perform hand hygiene. | ☐ / ☐ / ☐ |
+| 24 | Summarise findings to the examiner, including thyroid status, eye signs and any evidence of compression. | ☐ / ☐ / ☐ |
+
+## Common examiner prompts
+
+1. **Why ask the patient to swallow and protrude their tongue?** — A thyroid swelling usually moves on swallowing. A thyroglossal duct cyst typically moves with both swallowing and tongue protrusion.
+
+2. **What does a positive Pemberton sign suggest?** — Facial plethora, venous congestion or breathing difficulty with raised arms suggests thoracic inlet obstruction, potentially from a large or retrosternal goitre.
+
+3. **What does a thyroid bruit suggest?** — It suggests increased thyroid vascularity, classically associated with Graves disease.
+
+4. **Which eye signs are associated with Graves disease?** — Lid retraction, lid lag, proptosis, redness and restricted eye movements may occur. Diplopia or visual impairment requires further assessment.
+
+5. **What peripheral signs suggest hyperthyroidism?** — A fine tremor, warm moist hands, tachycardia or atrial fibrillation, brisk reflexes and proximal muscle weakness may be present.
+
+6. **What signs suggest hypothyroidism?** — Dry, cool skin, bradycardia, delayed relaxation of reflexes and a slow or fatigued appearance may be present.
+
+7. **How would you investigate a thyroid swelling?** — Arrange thyroid function tests and thyroid ultrasound. Further tests may include thyroid antibodies or fine-needle aspiration, guided by the clinical and ultrasound findings.
+
+8. **What findings require urgent escalation?** — Stridor, respiratory distress or rapidly worsening compressive symptoms require urgent assessment. Keep the patient comfortable and seek senior help immediately.
+
 ## Exam tips
 
 - Say what you are looking for **before** asking the patient to swallow or protrude their tongue.

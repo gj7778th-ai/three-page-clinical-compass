@@ -76,6 +76,56 @@
 - Refer urgently for uncontrolled bleeding, threatened limb perfusion, suspected tendon or nerve injury, a deep foreign body, or significant wound dehiscence.
 - Discuss an infected or separating postoperative wound promptly with the surgical team. Persistent non-healing, suspicious scar change or significant scar contracture also warrants review.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role. | |
+| 2 | Confirms the patient’s identity using two identifiers. | |
+| 3 | Explains the examination, obtains consent and offers a chaperone where appropriate. **(must-pass)** | |
+| 4 | Asks about pain, offers analgesia if needed and agrees that the patient can stop the examination. | |
+| 5 | Asks about wound cause, date, treatment, healing progress and relevant factors such as diabetes, smoking and medicines. | |
+| 6 | Performs hand hygiene and uses appropriate gloves and other protective equipment. **(must-pass)** | |
+| 7 | Positions and exposes the wound adequately while preserving dignity; removes the dressing safely. | |
+| 8 | Inspects the wound site and identifies its type, including surgical or traumatic. | |
+| 9 | Describes the wound’s size, shape and orientation; measures length and width when appropriate. | |
+| 10 | Inspects the wound bed for tissue type, including granulation, slough or necrosis, and estimates the healing stage. | |
+| 11 | Assesses wound edges for approximation, separation or dehiscence without pulling them apart. | |
+| 12 | Looks for urgent complications, including spreading infection or exposed tissue, and escalates promptly. **(must-pass)** | |
+| 13 | Assesses the surrounding skin for erythema, swelling, bruising, maceration or skin damage. | |
+| 14 | Notes exudate or bleeding, including amount, colour and odour. | |
+| 15 | Inspects sutures or staples for integrity, number, tension and surrounding inflammation. | |
+| 16 | Assesses any scar for colour, contour, width, hypertrophy, keloid formation or contracture. | |
+| 17 | Gently palpates the surrounding area for tenderness, warmth and induration, avoiding unnecessary pressure on the wound. | |
+| 18 | Assesses swelling for fluctuance when appropriate, considering a haematoma, seroma or abscess. | |
+| 19 | Performs distal capillary refill and neurovascular assessment when a limb wound or its location warrants it. | |
+| 20 | Assesses relevant movement and function, including restriction from pain or scar contracture. | |
+| 21 | Considers wound depth or a probe-to-bone test only when clinically indicated, using an appropriate sterile technique and trained clinician. | |
+| 22 | Thanks the patient, ensures comfort and arranges an appropriate replacement dressing. | |
+| 23 | Disposes of waste safely, removes gloves and performs hand hygiene. **(must-pass)** | |
+| 24 | States that findings should be documented, including measurements, and photographed only with consent and according to local policy. | |
+| 25 | Summarises wound type, apparent healing stage, complications and immediate management to the examiner. | |
+
+## Common examiner prompts
+
+1. **How would you assess whether the wound is infected?** — Look for increasing pain, warmth, erythema, swelling, purulent discharge and delayed healing. Assess for systemic illness and escalate urgently if infection is spreading or the patient is unwell.
+
+2. **What are the stages of wound healing?** — Haemostasis is followed by inflammation, proliferation and remodelling. These stages overlap, so appearance alone cannot reliably establish wound age.
+
+3. **What would you do if the wound has dehisced?** — Stop the examination and seek urgent surgical review. If tissue is exposed, cover it with sterile saline-moistened dressings; do not attempt to replace it.
+
+4. **How would you distinguish a seroma from a haematoma?** — A seroma is a collection of serous fluid, often fluctuant; a haematoma is a collection of blood, sometimes with bruising or a firmer swelling. Examination alone may not be definitive.
+
+5. **What would you assess about sutures or staples?** — Check whether they are intact and holding the edges together, and look for excessive tension, inflammation or discharge. Confirm the planned removal timing with the treating team.
+
+6. **How would you describe a scar?** — Describe its site, size, colour, contour and texture, and whether it is tender, adherent, hypertrophic or extending beyond the original wound. Assess any restriction of movement.
+
+7. **When would you perform a probe-to-bone test?** — Consider it for an appropriate deep wound when underlying bone infection is suspected, particularly in a diabetic foot wound. It requires appropriate technique and interpretation alongside the clinical assessment.
+
+8. **What factors can delay healing?** — Infection, poor perfusion, diabetes, smoking, malnutrition, repeated trauma and some medicines can impair healing.
+
+9. **What would you do after the examination?** — Replace the dressing appropriately, document the findings and communicate concerns. Arrange review or escalation according to the wound findings and the patient’s condition.
+
 ## Exam tips
 
 - Describe both **the wound and the patient**: appearance alone does not establish severity.

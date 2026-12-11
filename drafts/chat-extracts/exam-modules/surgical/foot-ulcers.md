@@ -85,6 +85,53 @@
   - **Highest:** neuropathy or arterial disease plus previous ulcer, amputation or end-stage kidney disease; generally review every 1–3 months.
 - Refer patients with deformity, callus, footwear problems or elevated risk to **podiatry**. Those at highest risk benefit from a **high-risk foot service**. An active ulcer requires urgent care rather than routine screening follow-up.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role. | |
+| 2 | Confirms the patient’s identity using two identifiers. **(must-pass)** | |
+| 3 | Explains the examination, obtains consent, asks about pain and offers a chaperone where appropriate. **(must-pass)** | |
+| 4 | Performs hand hygiene and uses gloves when assessing a wound. **(must-pass)** | |
+| 5 | Exposes both feet and lower legs, preserving dignity; positions the patient standing and then seated or lying as needed. | |
+| 6 | Observes gait and ability to bear weight, if safe; avoids walking a patient with suspected acute Charcot foot. | |
+| 7 | Inspects footwear and socks for fit, wear, foreign objects, pressure points and blood or discharge. | |
+| 8 | Inspects both feet standing, including alignment, arches, hallux position and toe deformities. | |
+| 9 | Inspects soles, heels, interdigital spaces and nails for callus, fissures, infection, pressure areas and previous amputation. **(must-pass)** | |
+| 10 | Inspects any ulcer: site, size, depth, wound bed, edge, exudate, surrounding skin and signs of infection. **(must-pass)** | |
+| 11 | Compares skin temperature and swelling between feet; recognises a hot, swollen foot in a person with neuropathy as possible acute Charcot foot. **(must-pass)** | |
+| 12 | Gently palpates for tenderness, warmth and fluctuance around an ulcer, avoiding unnecessary pressure. | |
+| 13 | If indicated and competent, obtains consent and performs a probe-to-bone test using a sterile blunt probe without force; documents whether hard bone is contacted. | |
+| 14 | Assesses hallux valgus alignment and first metatarsophalangeal joint movement; identifies restricted dorsiflexion in hallux rigidus. | |
+| 15 | Assesses claw and hammer toes, including whether deformities are flexible or fixed. | |
+| 16 | Assesses pes cavus or planus and whether the arch changes on tiptoe, if safe. | |
+| 17 | Tests protective sensation with a 10 g monofilament: demonstrates first, asks the patient to close their eyes, and applies it until it bends at plantar sites, avoiding callus and ulcers. **(must-pass)** | |
+| 18 | Tests vibration sensation with a 128 Hz tuning fork at the great toe, comparing sides and moving proximally if absent. | |
+| 19 | Tests ankle reflexes bilaterally. | |
+| 20 | Palpates dorsalis pedis and posterior tibial pulses bilaterally. **(must-pass)** | |
+| 21 | Assesses peripheral perfusion, including skin colour, temperature and capillary refill; recognises that palpable pulses do not exclude arterial disease. | |
+| 22 | Redresses any wound appropriately, helps the patient dress, ensures comfort and performs hand hygiene. | |
+| 23 | Summarises ulcer findings, deformity, neuropathy and vascular findings to the examiner; categorises foot risk. **(must-pass)** | |
+| 24 | Recommends podiatry or high-risk foot service referral and appropriate urgency, including same-day escalation for suspected acute Charcot foot or severe infection. **(must-pass)** | |
+
+## Common examiner prompts
+
+1. **How do you assess an ulcer?** — Describe its site, dimensions, depth, wound bed, edges, exudate and surrounding skin. Look for infection, assess sensation and perfusion, and consider probe-to-bone when appropriate.
+
+2. **What does a positive probe-to-bone test mean?** — Contact with hard bone raises suspicion of osteomyelitis but is not diagnostic on its own. Interpret it with the clinical findings and arrange appropriate imaging and specialist assessment.
+
+3. **How do you perform a monofilament test?** — Demonstrate it on the patient’s hand, then test plantar sites with their eyes closed. Apply the filament until it bends briefly, vary the timing and avoid ulcers and callus.
+
+4. **What would make you suspect acute Charcot foot?** — An unexplained warm, red, swollen foot in a person with neuropathy, sometimes with little pain. Minimise weight-bearing, immobilise or offload and arrange same-day high-risk foot or emergency assessment.
+
+5. **How do you distinguish hallux valgus from hallux rigidus?** — Hallux valgus is lateral deviation of the great toe at the first metatarsophalangeal joint. Hallux rigidus is characterised by painful, restricted movement, particularly dorsiflexion.
+
+6. **What are claw and hammer toes?** — A claw toe typically has metatarsophalangeal joint extension with flexion at both interphalangeal joints. A hammer toe has proximal interphalangeal joint flexion; assess whether either deformity is fixed.
+
+7. **How would you categorise foot risk?** — Risk increases with loss of protective sensation, peripheral arterial disease, deformity, previous ulcer or amputation, and kidney disease. An active ulcer requires separate, prompt assessment rather than routine screening follow-up.
+
+8. **When would you refer?** — Refer according to risk to podiatry or a high-risk foot service. Arrange same-day assessment for suspected acute Charcot foot, severe or spreading infection, or threatened limb; use emergency services when the patient is systemically unwell or limb ischaemia is acute.
+
 ## Exam tips
 
 - Examine **both feet**, including between toes and inside footwear.

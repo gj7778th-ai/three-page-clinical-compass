@@ -77,6 +77,52 @@
 - **Painful irreducible hernia**, especially with vomiting or obstruction symptoms: arrange emergency assessment.
 - An abscess may require drainage; antibiotics are added when indicated by factors such as surrounding cellulitis or systemic illness.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduce yourself and your role. | |
+| 2 | Confirm the patient’s name and date of birth. | |
+| 3 | Explain the examination, obtain consent and ask about pain; offer a chaperone where appropriate. **(must-pass)** | |
+| 4 | Perform hand hygiene. **(must-pass)** | |
+| 5 | Expose the lump and relevant surrounding area while preserving dignity; position the patient comfortably. | |
+| 6 | Inspect the site and number of lumps; note their size and shape. | |
+| 7 | Inspect the surface, edge, colour and overlying skin, including scars, punctum, inflammation or ulceration. | |
+| 8 | Measure the lump in two dimensions and note whether it appears superficial or deep. | |
+| 9 | Ask about the lump’s duration, growth, pain, recurrence and associated symptoms. | |
+| 10 | Assess for visible and gentle palpable pulsation. If vascular, auscultate for a bruit and avoid firm palpation or compression. **(must-pass)** | |
+| 11 | Compare the temperature over the lump with surrounding skin using the back of the hand. | |
+| 12 | Gently assess tenderness, watching the patient’s face and examining a painful area last. | |
+| 13 | Assess consistency and characterise the surface and edge by palpation. | |
+| 14 | Test for fluctuation where appropriate, avoiding undue pressure over a painful or potentially vascular lump. | |
+| 15 | Test for transillumination where appropriate. | |
+| 16 | Assess compressibility where safe, noting whether the lump refills after pressure is released. | |
+| 17 | Assess reducibility where appropriate, including whether a swelling reappears or has a cough impulse. | |
+| 18 | Assess fixity to the skin, including whether the skin can be moved or pinched over the lump. | |
+| 19 | Assess mobility and fixity to deep structures, including with underlying muscle contraction where appropriate. | |
+| 20 | Examine the relevant regional lymph nodes. | |
+| 21 | Assess relevant distal neurovascular function and nearby joint movement when indicated. | |
+| 22 | Ensure the patient is comfortable, allow them to dress, thank them and perform hand hygiene. | |
+| 23 | Summarise the findings, offer a likely diagnosis and differentials, and identify any concerning features or further assessment needed. **(must-pass)** | |
+
+## Common examiner prompts
+
+1. **What features suggest a lipoma?** — A lipoma is usually a soft, lobulated, non-tender, mobile subcutaneous lump. The overlying skin is generally normal and not fixed to it.
+
+2. **What features suggest an epidermoid cyst?** — It is usually a well-defined dermal or subcutaneous lump, often with a central punctum and attachment to the overlying skin. It may become inflamed or infected.
+
+3. **What features suggest a ganglion?** — A ganglion is a smooth, firm swelling near a joint or tendon sheath, commonly at the wrist. It may transilluminate and can vary in size.
+
+4. **What features suggest an abscess?** — Pain, warmth, redness and tenderness suggest inflammation; fluctuation may indicate a collection. Assess for spreading infection and systemic illness, and avoid repeatedly pressing a painful lump.
+
+5. **What is the difference between compressibility and reducibility?** — A compressible lump decreases with pressure and refills when released. A reducible lump can be returned through a defect, as with some hernias.
+
+6. **What are the red flags for sarcoma?** — A lump that is increasing in size, larger than 5 cm, deep to fascia or recurrent is concerning. Sarcomas can be painless, so absence of pain does not exclude one.
+
+7. **What would you do about a suspicious soft-tissue lump?** — Arrange prompt assessment and referral through the local sarcoma pathway, with imaging as appropriate. Avoid an unplanned biopsy or excision, which can compromise definitive treatment.
+
+8. **How would you assess a potentially vascular lump?** — Look and feel gently for pulsation and listen for a bruit. Do not firmly palpate, compress or attempt to aspirate it; arrange appropriate vascular assessment and imaging.
+
 ## Exam tips
 
 - Present findings systematically: **site, size, shape, surface, edge, skin, temperature, tenderness, consistency, mobility and nodes**, followed by relevant special tests.

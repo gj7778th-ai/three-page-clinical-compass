@@ -73,6 +73,52 @@
 - **Rest pain, non-healing ulceration or dry gangrene** requires urgent vascular assessment. Keep dressings appropriate and avoid trauma while arranging care.
 - Escalate a suspected symptomatic or expansile abdominal aortic aneurysm urgently, particularly with abdominal or back pain or haemodynamic instability.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role. | |
+| 2 | Confirms the patient’s name and date of birth. **(must-pass)** | |
+| 3 | Explains the examination and obtains consent. **(must-pass)** | |
+| 4 | Offers a chaperone for groin examination and maintains dignity. | |
+| 5 | Performs hand hygiene. **(must-pass)** | |
+| 6 | Exposes both lower limbs and abdomen appropriately; positions the patient supine and comfortable. | |
+| 7 | Inspects both limbs for colour, asymmetry, muscle wasting, hair loss, shiny skin and nail changes. | |
+| 8 | Inspects feet, heels and between toes for ulcers, infection or gangrene. | |
+| 9 | Compares temperature from proximal to distal using the backs of the hands. | |
+| 10 | Assesses capillary refill at the toes and compares sides. | |
+| 11 | Palpates radial and brachial pulses, noting rate and rhythm. | |
+| 12 | Palpates the abdominal aorta gently for width and expansile pulsation. | |
+| 13 | Palpates and compares femoral pulses. | |
+| 14 | Palpates and compares popliteal pulses. | |
+| 15 | Palpates and compares posterior tibial and dorsalis pedis pulses. | |
+| 16 | Auscultates for abdominal aortic and femoral bruits. | |
+| 17 | Performs Buerger test: elevates each leg, looks for pallor and notes the angle at which pallor occurs. | |
+| 18 | Sits the patient up with legs dependent and observes for return of colour or dependent rubor. | |
+| 19 | Explains or measures ankle–brachial pressure index (ABPI) using Doppler and appropriate cuffs. | |
+| 20 | Offers toe pressure measurement where appropriate, particularly if ankle arteries may be non-compressible. | |
+| 21 | Recognises suspected acute limb ischaemia and seeks urgent vascular assessment without delaying for routine testing. **(must-pass)** | |
+| 22 | Thanks the patient, helps them dress and performs hand hygiene. | |
+| 23 | Summarises positive and relevant negative findings, likely significance and suggested next steps to the examiner. | |
+
+## Common examiner prompts
+
+1. **How do you distinguish claudication from rest pain?** — Claudication is reproducible muscle pain brought on by walking and relieved by rest. Ischaemic rest pain is persistent, often affects the forefoot, and may be worse at night and relieved by dependency.
+
+2. **What are the six Ps of acute limb ischaemia?** — Pain, pallor, pulselessness, paraesthesia, paralysis and poikilothermia (a cold limb). Suspected acute limb ischaemia requires immediate vascular assessment.
+
+3. **How do you perform and interpret Buerger test?** — Elevate the leg and note the angle from horizontal at which the foot becomes pale; then place it dependent and look for delayed colour return or rubor. Pallor at a low angle suggests significant arterial insufficiency.
+
+4. **How is ABPI calculated?** — Measure systolic pressures in both brachial arteries and in the dorsalis pedis and posterior tibial arteries using Doppler. For each leg, divide the higher ankle pressure by the higher brachial pressure.
+
+5. **How do you interpret ABPI?** — An ABPI below 0.9 supports peripheral arterial disease. A value above 1.4 may indicate non-compressible arteries and can be falsely reassuring.
+
+6. **When are toe pressures useful?** — Toe pressures can help assess perfusion when ankle arteries are calcified, particularly in diabetes or chronic kidney disease. A toe pressure below 30 mmHg indicates severe perfusion deficit in the relevant clinical context.
+
+7. **What is the difference between dry and wet gangrene?** — Dry gangrene is typically black, dry and mummified. Wet gangrene involves infected, swollen or moist tissue and requires urgent assessment and treatment.
+
+8. **What would you do if you suspect acute limb ischaemia?** — Escalate immediately for emergency vascular assessment, assess and document the limb’s neurological and vascular status, and arrange urgent treatment, including anticoagulation when appropriate and not contraindicated. Do not delay referral for ABPI or toe pressures.
+
 ## Exam tips
 
 - Compare sides systematically and state pulse findings clearly.

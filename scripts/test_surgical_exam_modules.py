@@ -15,4 +15,13 @@ class Surgical(unittest.TestCase):
     def test_breast_kept_and_extended(self):
         h = (ROOT / "public/exam-modules/breast.html").read_text()
         self.assertIn("Breast examination – full sequence", h)
+
+class Osce(unittest.TestCase):
+    def test_osce_sections_and_note(self):
+        for s in SLUGS + ["breast"]:
+            h = (ROOT / f"public/exam-modules/{s}.html").read_text()
+            self.assertIn("OSCE marking checklist</h", h, s)
+            self.assertIn("Common examiner prompts</h", h, s)
+            self.assertGreaterEqual(h.count("<tr>") - 1, 15, s)
+            self.assertIn('id="before-you-examine"', h, s)
 if __name__ == "__main__": unittest.main()

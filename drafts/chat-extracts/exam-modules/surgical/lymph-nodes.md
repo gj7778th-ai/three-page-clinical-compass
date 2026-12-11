@@ -68,6 +68,52 @@
 - Avoid corticosteroids before tissue diagnosis when lymphoma is suspected, unless required for an emergency and discussed with the treating specialist.
 - Treat a clear bacterial source appropriately; do not use empirical antibiotics to delay investigation of suspicious nodes.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role; confirms the patient’s name and date of birth. **(must-pass)** |  |
+| 2 | Explains the examination, including the need to examine several node regions and the abdomen; obtains consent. **(must-pass)** |  |
+| 3 | Offers a chaperone, particularly for the groin examination, and respects the patient’s choice. **(must-pass)** |  |
+| 4 | Performs hand hygiene and asks about pain before starting. **(must-pass)** |  |
+| 5 | Positions the patient comfortably, initially sitting; exposes each area as needed while preserving dignity. **(must-pass)** |  |
+| 6 | Inspects for visible swelling, skin changes, scars and signs of illness. |  |
+| 7 | Uses finger pads to palpate gently and systematically, comparing both sides. |  |
+| 8 | Examines occipital, postauricular and preauricular nodes. |  |
+| 9 | Examines submental, submandibular and tonsillar regions. |  |
+| 10 | Examines anterior and posterior cervical chains with the neck relaxed. |  |
+| 11 | Palpates both supraclavicular fossae, including the left-sided Virchow node. |  |
+| 12 | For any enlarged node, assesses size, tenderness, consistency, mobility, fixation, matting and overlying skin. **(must-pass)** |  |
+| 13 | With the patient’s arm supported and relaxed, palpates the axillary node groups on each side. |  |
+| 14 | Palpates epitrochlear nodes just above the medial elbow, with the elbow flexed. |  |
+| 15 | Looks for relevant abnormalities in the drainage areas, such as skin infection or lesions. |  |
+| 16 | Positions the patient supine and examines the abdomen for hepatomegaly and splenomegaly. |  |
+| 17 | With specific consent and appropriate draping, palpates the horizontal and vertical inguinal node groups bilaterally. **(must-pass)** |  |
+| 18 | Palpates popliteal nodes behind each knee, with the knee flexed and relaxed. |  |
+| 19 | Identifies whether lymphadenopathy is localised or involves multiple non-contiguous regions. |  |
+| 20 | Offers to examine relevant drainage sites further, including the mouth or genital region if clinically indicated and separately consented to. |  |
+| 21 | Helps the patient dress, thanks them and performs hand hygiene. |  |
+| 22 | Summarises positive and pertinent negative findings to the examiner, including node characteristics and organomegaly. **(must-pass)** |  |
+| 23 | Suggests likely causes and appropriate initial investigations or further assessment. |  |
+
+## Common examiner prompts
+
+1. **What is generalised lymphadenopathy?** — Enlargement of nodes in two or more non-contiguous regions. Localised lymphadenopathy is confined to one region.
+
+2. **What causes localised lymphadenopathy?** — Infection or inflammation in the drainage area, or malignancy such as metastatic cancer. Lymphoma can also initially present in one region.
+
+3. **What causes generalised lymphadenopathy?** — Viral infections, including infectious mononucleosis and HIV; lymphoma or leukaemia; autoimmune disease; and occasionally medicines.
+
+4. **What is the significance of an enlarged left supraclavicular node?** — A Virchow node can be associated with abdominal or other malignancy, although infection and other causes are possible. It warrants prompt clinical assessment.
+
+5. **Which node features are concerning for malignancy?** — Hard, fixed, matted or progressively enlarging nodes, particularly in the supraclavicular region. Associated weight loss, drenching night sweats or unexplained fever also raises concern.
+
+6. **Why examine for hepatosplenomegaly?** — Liver or spleen enlargement may suggest systemic infection, haematological malignancy or another systemic cause.
+
+7. **What initial investigations would you consider?** — Depending on the history and examination, full blood count and film, inflammatory markers, and targeted infection testing. Imaging and tissue biopsy may be needed; excisional biopsy is often preferred when lymphoma is suspected.
+
+8. **How would you examine the axillary nodes?** — Support the patient’s relaxed arm and palpate systematically within the axilla, including the central, anterior, posterior and lateral groups; compare both sides.
+
 ## Exam tips
 
 - State that you will examine **all major node groups** and compare both sides.

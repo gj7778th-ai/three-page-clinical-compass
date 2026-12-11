@@ -78,6 +78,53 @@
 - A new varicocele that is **right-sided, non-reducing when supine or rapidly developing** warrants further assessment for an obstructing cause.
 - Suspected epididymo-orchitis requires prompt treatment and assessment; manage sexual partners when a sexually transmitted infection is identified or likely.
 
+## OSCE marking checklist
+
+| # | Item | Done / Partly / Not done |
+|---|---|---|
+| 1 | Introduces self and role; confirms the patient’s name and date of birth. | |
+| 2 | Explains the examination, including genital exposure and palpation; obtains consent and offers a chaperone. **(must-pass)** | |
+| 3 | Asks about pain and requests that the patient report discomfort; recognises sudden severe pain as requiring urgent assessment. **(must-pass)** | |
+| 4 | Performs hand hygiene. | |
+| 5 | Provides privacy, asks the patient to undress as needed and uses a sheet to preserve dignity. | |
+| 6 | Positions the patient standing initially if comfortable, then supine; examines from an appropriate side. | |
+| 7 | Inspects the groins and scrotum for swelling, asymmetry, skin changes, scars and erythema. | |
+| 8 | Notes the position and lie of each testis, including a high-riding testis. | |
+| 9 | Examines gently, starting on the less painful or unaffected side. **(must-pass)** | |
+| 10 | Palpates each testis systematically for size, consistency, tenderness and discrete masses. | |
+| 11 | Palpates the epididymis on each side for tenderness, enlargement or a cyst separate from the testis. | |
+| 12 | Palpates each spermatic cord towards the inguinal region for thickening, tenderness or dilated veins. | |
+| 13 | For a swelling, assesses whether it is possible to get above it and whether it is separate from the testis. | |
+| 14 | Assesses for a cough impulse and, if appropriate, gentle reducibility; does not force reduction. | |
+| 15 | Assesses a suspected varicocele standing, including with Valsalva, and checks whether it reduces when supine. | |
+| 16 | Transilluminates a scrotal swelling in a dimmed environment and interprets the result alongside the examination. | |
+| 17 | If torsion is suspected and assessment does not delay urgent care, gently checks the cremasteric reflex by stroking the inner thigh and observing testicular elevation. | |
+| 18 | Re-examines relevant findings supine, including tenderness, masses and any change in swelling. | |
+| 19 | Considers examining the abdomen and inguinal regions, including lymph nodes, as indicated. | |
+| 20 | Ends the examination, covers the patient, thanks them and allows them to dress privately. | |
+| 21 | Performs hand hygiene and documents the examination, consent and chaperone. | |
+| 22 | Summarises findings and likely diagnosis to the examiner; proposes appropriate investigations and urgent referral when indicated. **(must-pass)** | |
+
+## Common examiner prompts
+
+1. **What findings suggest testicular torsion?** — Sudden severe pain, a high-riding or abnormally lying testis and an absent cremasteric reflex raise suspicion. A reflex may still be present, so it does not exclude torsion.
+
+2. **What would you do if you suspect torsion?** — Arrange immediate emergency urological or surgical assessment. Do not delay referral for ultrasound when clinical suspicion is high.
+
+3. **How does epididymo-orchitis typically present?** — It often causes a more gradual onset of pain, epididymal or testicular tenderness and swelling, sometimes with urinary symptoms or fever. Torsion must still be considered, particularly with acute pain.
+
+4. **What are the features of a hydrocele?** — A hydrocele is a fluid-filled scrotal swelling that usually transilluminates. The testis may be difficult to feel separately; ultrasound can clarify the contents if the testis cannot be adequately examined.
+
+5. **How would you recognise a varicocele?** — Dilated veins feel like a “bag of worms”, typically more apparent while standing or with Valsalva and reduced when supine. A new isolated right-sided or non-reducing varicocele warrants further assessment.
+
+6. **What suggests an epididymal cyst?** — A smooth, usually painless swelling is felt in the epididymis, separate from the testis, and often transilluminates. Ultrasound can confirm an uncertain finding.
+
+7. **What findings raise concern for a testicular tumour?** — A firm, usually painless mass within the testis is concerning. Arrange prompt scrotal ultrasound and urological referral; transillumination alone cannot exclude a tumour.
+
+8. **How would you distinguish an inguinoscrotal hernia?** — The swelling may extend from the groin so that you cannot get above it, may have a cough impulse and may be reducible. A painful irreducible swelling requires urgent assessment.
+
+9. **What are the limitations of transillumination?** — It helps identify fluid but is not definitive: appearances can be misleading, and a coexisting solid lesion may be obscured. Use ultrasound when the diagnosis or testicular examination is uncertain.
+
 ## Exam tips
 
 - State clearly: “I would exclude **torsion first** in acute scrotal pain.”
