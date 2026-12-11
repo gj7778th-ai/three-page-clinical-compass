@@ -52,9 +52,9 @@
 - [x] AMC physical exam topics (10 new sheets + station map)
 
 ## AMC / populations / exam sub-banks (owner 12 Dec 2026)
-- [ ] Add missing age and population groups to presentation sheets
+- [x] Add missing age and population groups to presentation sheets
 - [ ] AMC topic comparison, new presentations, AMC topics page
-- [ ] Exam Studio "Banks by exam" panel + tags
+- [x] Exam Studio "Banks by exam" panel + tags
 - [ ] First 200 AMC Clinical stations
 - [x] All AMC focused examinations into Physical Examination, incl. vertigo + nystagmus exam
 - [ ] Special bank per exam built from the upload recommendations (PLAB 2, NAC, NZREX, MRCGP, MRCGP Int, FRACGP, FACRRM, FRNZCGP, CCFP, AMC)
