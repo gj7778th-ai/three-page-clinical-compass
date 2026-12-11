@@ -1,10 +1,15 @@
-# Remove RadStudy Buddy and Globo from the main page
+# Tidy the app cards on the main page
 
 ## What changes
-- Delete the two cards "RadStudy Buddy" and "Globo — World Summary Hub" from the Vita Clinical Education front page.
-- All other cards (GP Atlas, ECG Primer, Cannabis Medicine Course, Cannabis Medicine Compendium, Teleconsultation, Functional & Integrative Medicine) stay unchanged.
-- Save a memory note: do not add other apps to the front page unless the owner names them.
+- Remove "RadStudy Buddy" and "Globo — World Summary Hub".
+- Remove the duplicate "Cannabis Medicine Compendium" card; keep one "Cannabis Medicine Course" card, linked to the compendium app, marked "Coming soon" (not clickable yet).
+- "Functional & Integrative Medicine Course": your GitHub has this app (functional-and-integrative-medicine) but no published web address was found. Link it to that app and keep it "Coming soon" (not clickable yet); swap in the live address once it is published.
+- GP Atlas, ECG Primer and Teleconsultation stay unchanged.
+- Save a memory note: front-page apps only as the owner names them; cannabis and integrative cards stay "Coming soon" until the owner opens them.
 
 ## Technical details
-- Delete rows from `hub_projects` with ids e846e871-fd22-4ffe-b443-9538fb272d85 (RadStudy Buddy) and 5c3bdd67-cf46-4141-81b8-d3ed90ccc8ea (Globo).
-- Verify `/` in the browser no longer shows either card.
+- `hub_projects`: delete ids e846e871… (RadStudy), 5c3bdd67… (Globo), e9f541d0… (Compendium).
+- Update 7280edb4… (Cannabis Course): url https://cannabis-medicine-compendium.vercel.app, coming_soon true.
+- Update e250b6d6… (Functional): url https://github.com/gj7778th-ai/functional-and-integrative-medicine, coming_soon true.
+- Confirm the hub renders coming_soon cards as non-clickable; verify `/` in the browser.
+- Add these tasks to roadmap.md.
