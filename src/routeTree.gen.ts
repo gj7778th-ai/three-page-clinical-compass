@@ -15,6 +15,7 @@ import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CceStationsRouteImport } from './routes/cce-stations'
+import { Route as ClinicalPlatesRouteImport } from './routes/clinical-plates'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as EmergenciesRouteImport } from './routes/emergencies'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
@@ -41,6 +42,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
+import { Route as EcgIndexRouteImport } from './routes/ecg.index'
 import { Route as EcgSlugRouteImport } from './routes/ecg.$slug'
 import { Route as EmergencyIdRouteImport } from './routes/emergency.$id'
 import { Route as ExamStudioCbdRouteImport } from './routes/exam-studio_.cbd'
@@ -94,6 +96,11 @@ const BookRoute = BookRouteImport.update({
 const CceStationsRoute = CceStationsRouteImport.update({
   id: '/cce-stations',
   path: '/cce-stations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicalPlatesRoute = ClinicalPlatesRouteImport.update({
+  id: '/clinical-plates',
+  path: '/clinical-plates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContentsRoute = ContentsRouteImport.update({
@@ -226,6 +233,11 @@ const CarePlanSlugRoute = CarePlanSlugRouteImport.update({
   path: '/care-plan/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcgIndexRoute = EcgIndexRouteImport.update({
+  id: '/ecg/',
+  path: '/ecg/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EcgSlugRoute = EcgSlugRouteImport.update({
   id: '/ecg/$slug',
   path: '/ecg/$slug',
@@ -355,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
@@ -399,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
+  '/ecg/': typeof EcgIndexRoute
   '/exam/': typeof ExamIndexRoute
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -413,6 +427,7 @@ export interface FileRoutesByTo {
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
@@ -457,6 +472,7 @@ export interface FileRoutesByTo {
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
+  '/ecg': typeof EcgIndexRoute
   '/exam': typeof ExamIndexRoute
   '/gp-aids': typeof GpAidsIndexRoute
   '/guide': typeof GuideIndexRoute
@@ -472,6 +488,7 @@ export interface FileRoutesById {
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
@@ -516,6 +533,7 @@ export interface FileRoutesById {
   '/ref/$slug': typeof RefSlugRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
+  '/ecg/': typeof EcgIndexRoute
   '/exam/': typeof ExamIndexRoute
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -532,6 +550,7 @@ export interface FileRouteTypes {
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
@@ -576,6 +595,7 @@ export interface FileRouteTypes {
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
+    | '/ecg/'
     | '/exam/'
     | '/gp-aids/'
     | '/guide/'
@@ -590,6 +610,7 @@ export interface FileRouteTypes {
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
@@ -634,6 +655,7 @@ export interface FileRouteTypes {
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan'
+    | '/ecg'
     | '/exam'
     | '/gp-aids'
     | '/guide'
@@ -648,6 +670,7 @@ export interface FileRouteTypes {
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
@@ -692,6 +715,7 @@ export interface FileRouteTypes {
     | '/ref/$slug'
     | '/t/$id'
     | '/care-plan/'
+    | '/ecg/'
     | '/exam/'
     | '/gp-aids/'
     | '/guide/'
@@ -707,6 +731,7 @@ export interface RootRouteChildren {
   AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
   CceStationsRoute: typeof CceStationsRoute
+  ClinicalPlatesRoute: typeof ClinicalPlatesRoute
   ContentsRoute: typeof ContentsRoute
   EmergenciesRoute: typeof EmergenciesRoute
   ExamBankRoute: typeof ExamBankRoute
@@ -751,6 +776,7 @@ export interface RootRouteChildren {
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
+  EcgIndexRoute: typeof EcgIndexRoute
   ExamIndexRoute: typeof ExamIndexRoute
   GpAidsIndexRoute: typeof GpAidsIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
@@ -801,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/cce-stations'
       fullPath: '/cce-stations'
       preLoaderRoute: typeof CceStationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinical-plates': {
+      id: '/clinical-plates'
+      path: '/clinical-plates'
+      fullPath: '/clinical-plates'
+      preLoaderRoute: typeof ClinicalPlatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contents': {
@@ -985,6 +1018,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CarePlanSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ecg/': {
+      id: '/ecg/'
+      path: '/ecg'
+      fullPath: '/ecg/'
+      preLoaderRoute: typeof EcgIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ecg/$slug': {
       id: '/ecg/$slug'
       path: '/ecg/$slug'
@@ -1163,6 +1203,7 @@ const rootRouteChildren: RootRouteChildren = {
   AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,
   CceStationsRoute: CceStationsRoute,
+  ClinicalPlatesRoute: ClinicalPlatesRoute,
   ContentsRoute: ContentsRoute,
   EmergenciesRoute: EmergenciesRoute,
   ExamBankRoute: ExamBankRoute,
@@ -1207,6 +1248,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,
+  EcgIndexRoute: EcgIndexRoute,
   ExamIndexRoute: ExamIndexRoute,
   GpAidsIndexRoute: GpAidsIndexRoute,
   GuideIndexRoute: GuideIndexRoute,

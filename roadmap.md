@@ -16,3 +16,6 @@
 
 - Free-access codes: owner creates single-use codes; readers redeem (done)
 - Edit and Save on every exam question for owner and editors (done)
+
+- [ ] ECG: six dedicated emergency chapters and twelve rhythm chapters, shared pathway strips, navigation and checks.
+- [ ] Review all user instructions from 9–11 December chats, check current implementation, and execute outstanding requests.

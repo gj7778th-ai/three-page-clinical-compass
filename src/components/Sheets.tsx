@@ -105,7 +105,7 @@ export function SheetOne({ p }: { p: Presentation }) {
       <div className="sheet-triage grid grid-cols-[1fr_2.6fr] items-start gap-[1.5mm]">
           {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
             <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
-          </Sec><div className="step-arrow mt-[0.5mm] text-center text-[1.6em] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2">⬇ <span className="text-[0.55em] align-middle">Step 2</span></div></div>}
+          </Sec><div className="step-arrow flex flex-col items-center py-[2mm] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2"><span aria-hidden="true" className="h-[12mm] w-[1.5mm] rounded-t bg-current" /><span aria-hidden="true" className="h-0 w-0 border-x-[3mm] border-t-[4mm] border-x-transparent border-t-current" /><span className="mt-[1mm] text-[0.85em]">Step 2</span></div></div>}
           {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red">
             <span className="text-sec-red">Call for help / 000 · O₂ · IV access · monitor · transfer to ED.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
@@ -217,11 +217,11 @@ export function SheetTwo({ p }: { p: Presentation }) {
             <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
       <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
-        <div className="grid grid-cols-3 gap-[1.5mm]">
+        <div className="grid gap-[1.5mm]">
           {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
-            <div key={t as string} className="rounded-[2mm] border">
-              <div className={`pill rounded-b-none text-center text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className={`ddx-dots p-[1mm] pl-[4mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
+              <div className={`flex items-center justify-center px-[2mm] py-[1mm] text-center font-bold text-primary-foreground ${bg}`}>{t as string}</div>
+              <ul className={`ddx-dots flex flex-wrap gap-x-[5mm] gap-y-[1mm] p-[2mm] pl-[5mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li className="max-w-full break-words pr-[1mm]" key={i}>{x}</li>)}</ul>
             </div>
           ))}
         </div>

@@ -4,6 +4,7 @@ import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { OwnerToolbar } from "@/components/OwnerToolbar";
 import { EcgStrip } from "@/components/Ecg";
 import { EMERGENCY_ECGS } from "@/lib/ecgLinks";
+import { ecgChapters } from "@/lib/ecgTopics";
 import { SheetLoadError } from "@/components/SheetLoadError";
 
 type Row = Record<string, string | boolean>;
@@ -88,7 +89,7 @@ function EmergencySheet() {
           </div></div>
         ))}
       </section>
-      {EMERGENCY_ECGS[s.id] && <section data-testid="emergency-ecgs" aria-label="ECG" className="mt-3 rounded-md border bg-card p-3"><h2 className="mb-2 text-lg font-bold text-primary">ECG</h2><div className="grid gap-3">{EMERGENCY_ECGS[s.id]!.map((k) => <EcgStrip key={k} kind={k} />)}</div></section>}
+      {EMERGENCY_ECGS[s.id] && <section data-testid="emergency-ecgs" aria-label="ECG" className="mt-3 rounded-md border bg-card p-3"><h2 className="mb-2 text-lg font-bold text-primary">ECG</h2><div className="grid gap-3">{EMERGENCY_ECGS[s.id]!.map((k) => <EcgStrip key={k} kind={k} />)}</div>{ecgChapters.filter((c) => c.emergencyId === s.id).map((c) => <Link key={c.slug} to="/ecg/$slug" params={{ slug: c.slug }} className="mt-3 inline-block font-bold text-primary underline">Full ECG chapter: {c.title}</Link>)}</section>}
       {!empty(s["teamDelegation"]) && <section className="mt-3 rounded-md border bg-card p-3 text-sm"><h2 className="mb-1 font-bold text-primary">Team roles</h2><Value v={s["teamDelegation"]} /></section>}
       {meds.length > 0 && <div aria-hidden className="my-1 text-center text-4xl font-bold leading-none text-muted-foreground">↓</div>}
       {meds.length > 0 && <section aria-label="Key doses" className="mt-3 rounded-lg border-2 border-[var(--sec-green)] bg-[color-mix(in_oklch,var(--sec-green)_7%,transparent)] p-4">

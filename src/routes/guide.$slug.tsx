@@ -12,6 +12,7 @@ import { tabFor } from "@/lib/tabColors";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { chatGuide } from "@/lib/chatGuides";
 import { AtlasViewer } from "@/components/AtlasViewer";
+import { ClinicalPlates } from "@/components/ClinicalPlates";
 
 export const Route = createFileRoute("/guide/$slug")({
   loader: ({ params }) => {
@@ -71,6 +72,7 @@ function GuideSheet() {
       </section>
       {state === "ok" && slug === "clinical-picture-atlas" && <Link to="/signs" className="my-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">S254 Physical Signs: Recognition &amp; Interpretation – picture cards (part of this atlas)</Link>}
       {state === "ok" && <GuidePictureSlots slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
+      {state === "ok" && <ClinicalPlates key={slug} guide={slug} />}
       <OwnerToolbar kind="guide" id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />
       <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "/emergencies" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "Emergencies" : "Clinical Guides"} />
     </main>

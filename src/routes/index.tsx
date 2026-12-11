@@ -5,11 +5,18 @@ import { useHubProjects, type HubProject } from "@/lib/hubProjects";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vita Clinical Education" },
-      { name: "description", content: "Vita Clinical Education: GP Atlas and other clinical education projects." },
-      { property: "og:title", content: "Vita Clinical Education" },
-      { property: "og:description", content: "GP Atlas and other clinical education projects." },
+      { title: "VitaClinEd | GP Atlas – Vita Clinical Education" },
+      { name: "description", content: "VitaClinEd is home to GP Atlas (gpatlas): general practice and family medicine references, clinical education and fellowship exam learning." },
+      { property: "og:title", content: "VitaClinEd | GP Atlas – Vita Clinical Education" },
+      { property: "og:description", content: "Clinical references and learning for general practice and family medicine, by Vita Clinical Education." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://vitaclined.com/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": "https://vitaclined.com/#organization", name: "Vita Clinical Education", alternateName: ["VitaClinEd", "vitaclined"], url: "https://vitaclined.com/" },
+      { "@type": "WebSite", "@id": "https://vitaclined.com/#website", name: "Vita Clinical Education", alternateName: ["VitaClinEd", "GP Atlas", "gpatlas", "GPAtlas"], url: "https://vitaclined.com/", publisher: { "@id": "https://vitaclined.com/#organization" } },
+    ] }) }],
   }),
   component: Hub,
 });
@@ -42,7 +49,7 @@ function Hub() {
           <img src={logoAsset.url} alt="Vita Clinical Education" className="h-32 w-32 object-contain" draggable={false} />
         </div>
         <h1 className="font-display text-5xl font-bold tracking-tight text-navy sm:text-6xl">Vita Clinical Education</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Clinical references and learning tools for general practitioners and health professionals.</p>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">VitaClinEd — home of GP Atlas (gpatlas), clinical references and learning tools for general practitioners and health professionals.</p>
         <div data-testid="hub-projects" className="mt-10 grid w-full gap-4 sm:grid-cols-2">
           {isLoading && <p className="text-muted-foreground">Loading…</p>}
           {!isLoading && list.length === 0 && <Card p={{ id: "a", title: "GP Atlas", description: "Patient presentations, guides and exam practice for general practitioners.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 }} />}

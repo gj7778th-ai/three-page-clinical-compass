@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { EcgStrip } from "@/components/Ecg";
+import { EcgChapterLinks } from "@/components/EcgChapterLinks";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
@@ -19,7 +20,7 @@ function highlight(v: string): ReactNode[] {
 
 export const Route = createFileRoute("/ecg/$slug")({
   beforeLoad: ({ params }) => { if (!ecgTopics.some((t) => t.slug === params.slug)) throw notFound(); },
-  head: ({ params }) => { const t = ecgTopics.find((x) => x.slug === params.slug); return { meta: [{ title: t ? `${t.t} – ECG Interpretation – GP Atlas` : "ECG Interpretation – GP Atlas" }, { name: "description", content: t ? `Systematic ECG reading and patterns: ${t.t}.` : "ECG interpretation for GPs." }] }; },
+  head: ({ params }) => { const t = ecgTopics.find((x) => x.slug === params.slug); const title = t ? `${t.t} – ECG Interpretation – GP Atlas` : "ECG Interpretation – GP Atlas"; const description = t ? `Systematic ECG reading and patterns: ${t.t}.` : "ECG interpretation for GPs."; return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] }; },
   component: Page,
   notFoundComponent: () => <main className="mx-auto max-w-2xl px-4 py-16 text-center"><h1 className="text-2xl font-bold">Topic not found</h1><Link to="/book" className="underline">Back to the Book</Link></main>,
 });
@@ -41,19 +42,28 @@ function Page() {
   return (
     <div>
       <nav className="no-print sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-navy px-4 py-2 text-primary-foreground sm:flex">
-        <Link to="/book" className="min-w-0 truncate font-display text-lg font-bold">← ECG Interpretation</Link>
-        <span className="hidden flex-1 truncate sm:block">S{meta.seq} {meta.t}</span>
+        <Link to="/ecg" className="min-w-0 truncate font-display text-lg font-bold">← ECG chapters</Link>
+        <span className="hidden flex-1 truncate sm:block">{meta.seq != null ? `S${meta.seq} ` : ""}{meta.t}</span>
         <span className="flex shrink-0 gap-2">{prev && <Link to="/ecg/$slug" params={{ slug: prev.slug }} className="px-2">‹ Prev</Link>}{next && <Link to="/ecg/$slug" params={{ slug: next.slug }} className="rounded bg-sec-red px-3 py-1 font-semibold">Next ›</Link>}</span>
       </nav>
       {base && <OwnerToolbar kind="guide" id={`ecg-${slug}`} source={base} />}
       <ReviewBox kind="guide" id={`ecg-${slug}`} />
       <main className="mx-auto max-w-5xl px-4 py-6">
-        <p className="text-sm font-semibold text-primary">S{meta.seq} · ECG Interpretation</p>
+        <p className="text-sm font-semibold text-primary">{meta.seq != null ? `S${meta.seq} · ` : ""}ECG Interpretation</p>
         <h1 className="font-display text-3xl font-bold">{meta.t}</h1>
         {err && <p className="mt-4 text-red-700">This topic could not be loaded. Please refresh the page.</p>}
         {!t && !err && <p className="mt-4 text-muted-foreground">Loading…</p>}
         {t && <>
           <p className="mt-3 text-lg leading-relaxed">{highlight(t.intro)}</p>
+          <p className="mt-3 rounded border-l-4 border-destructive bg-card p-3 text-sm">Schematic teaching strips, reused from the heart pathways: not calibrated diagnostic recordings. Confirm lead-specific findings on a 12-lead ECG; do not measure clinical intervals or diagnose a territory from these drawings.</p>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold text-primary">
+            {t.emergencyId && <Link to="/emergency/$id" params={{ id: t.emergencyId }} className="underline">Related emergency sheet</Link>}
+            {t.pathway && <Link to="/pathways/$slug" params={{ slug: t.pathway }} className="underline">Related heart pathway</Link>}
+          </div>
+          {t.sections && <>
+            <nav aria-label="Chapter contents" className="mt-5 rounded-lg border bg-card p-4"><h2 className="font-bold">Contents</h2><ol className="mt-2 grid gap-2 sm:grid-cols-2">{t.sections.map((s, i) => <li key={s.title}><a href={`#chapter-${i}`} className="text-primary underline">{i + 1}. {s.title}</a></li>)}</ol></nav>
+            {t.sections.map((s, i) => <section key={s.title} id={`chapter-${i}`} className="mt-5 scroll-mt-16 rounded-lg border bg-card p-4"><h2 className="font-display text-xl font-bold text-primary">{i + 1}. {s.title}</h2><ul className="mt-3 list-disc space-y-2 pl-5">{s.items.map((item) => <li key={item}>{highlight(item)}</li>)}</ul></section>)}
+          </>}
           {t.steps.length > 0 && <section className="mt-6" aria-labelledby="steps-h">
             <h2 id="steps-h" className="font-display text-2xl font-bold">Systematic reading in 10 steps</h2>
             <ol className="mt-3 grid gap-3 md:grid-cols-2">{t.steps.map((s, i) => (
@@ -68,7 +78,7 @@ function Page() {
             <div className="mt-3 grid gap-4 md:grid-cols-2">{t.patterns.map((p, i) => (
               <article key={i} className="rounded-lg border bg-card p-3" data-testid="ecg-pattern">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2"><h3 className="min-w-0 font-display text-lg font-bold text-primary">{p.name}</h3><span className={`shrink-0 rounded px-2 py-0.5 text-xs font-bold ${URG(p.urgency)}`}>{p.urgency}</span></div>
-                <div className="mt-2"><EcgStrip kind={p.kind} caption={false} /></div>
+                <div className="mt-2"><EcgStrip kind={p.kind} /></div>
                 <h4 className="mt-2 text-sm font-bold text-sec-blue">Key features</h4><ul className="list-disc pl-5 text-sm">{p.features.map((f) => <li key={f}>{highlight(f)}</li>)}</ul>
                 <h4 className="mt-2 text-sm font-bold text-sec-orange">Causes</h4><ul className="list-disc pl-5 text-sm">{p.causes.map((f) => <li key={f}>{highlight(f)}</li>)}</ul>
                 <p className="mt-2 rounded border-l-4 border-red-700 bg-red-50 px-2 py-1 text-sm text-red-950"><b>⚠ Do not miss:</b> {highlight(p.doNotMiss)}</p>
@@ -76,6 +86,7 @@ function Page() {
                 {p.pres.length > 0 && <p className="mt-2 text-sm">Related sheets: {p.pres.map((n, j) => <span key={n}>{j ? " · " : ""}<Link to="/p/$num" params={{ num: String(n) }} className="font-semibold underline">P{n}</Link></span>)}</p>}
               </article>))}</div>
           </section>
+          <EcgChapterLinks />
           <section className="mt-6 rounded-lg border-2 border-sec-red p-4" aria-labelledby="pit-h">
             <h2 id="pit-h" className="font-display text-xl font-bold text-sec-red">GP pitfalls &amp; safety-netting</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">{t.pitfalls.map((x) => <li key={x}>{highlight(x)}</li>)}</ul>

@@ -62,3 +62,6 @@
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
 - Option standard: KFP_LADDER in importer; extra distractors via --pad <fmt>, appended — why: keys keep indices.
 - "/" is the Vita Clinical Education hub (cards from hub_projects, owner edits on Owner dashboard); the GP Atlas home lives at /atlas — why: one domain front page for several projects.
+
+- Dedicated ECG chapters: scripts/ecg_chapter_content.py appended by build-ecg-topics.py; tiny ecg-chapters index drives /ecg, existing S numbers unchanged — why: static chapter text stays out of the server bundle.
+- Uploaded plates: prepare-uploaded-plates.py deduplicates archives by SHA256; build-uploaded-plate-index.py packages CDN pointers and an HTTP manifest; ClinicalPlates filters by clinicalPlateGroups — why: original archives stay untouched and procedure diagrams stay excluded.

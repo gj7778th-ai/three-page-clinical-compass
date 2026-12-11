@@ -9,13 +9,15 @@ import { useExamAccess } from "@/lib/examAccess";
 export const Route = createFileRoute("/atlas")({
   head: () => ({
     meta: [
-      { title: "GP Atlas – Reference for General Practitioners" },
-      { name: "description", content: "GP Atlas: a reference resource for general practitioners, family physicians and other medical and nursing professionals." },
-      { property: "og:title", content: "GP Atlas – Reference for General Practitioners" },
+      { title: "GP Atlas (gpatlas) | VitaClinEd – General Practice & Exam Reference" },
+      { name: "description", content: "GP Atlas by VitaClinEd: general practice and family medicine learning for medical students, trainees and GPs, including RCGP, MRCGP, MRCGP INT, icFRACGP, ABFM, CCFP, RNZCGP, MCCQE and NZREX interests." },
+      { property: "og:title", content: "GP Atlas (gpatlas) | VitaClinEd" },
       { property: "og:description", content: "Patient presentations, guides and exam practice for general practice, by Vita Clinical Education." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://vitaclined.com/atlas" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": "https://vitaclined.com/atlas#webpage", name: "GP Atlas", alternateName: ["gpatlas", "GPAtlas"], url: "https://vitaclined.com/atlas", isPartOf: { "@id": "https://vitaclined.com/#website" }, publisher: { "@id": "https://vitaclined.com/#organization" }, about: ["General practice", "Family medicine", "Medical education"], keywords: "RCGP, MRCGP, MRCGP INT, icFRACGP, ABFM, CCFP, RNZCGP, MCCQE, NZREX, RACGP, ACRRM, AMC, PLAB, AKT, KFP, CCE, StAMPS, PESCI" }) }],
   }),
   component: Title,
 });
@@ -31,7 +33,6 @@ function Title() {
         {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
         <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
         <Link to={owner ? "/owner" : "/account"} className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">{owner ? "Owner dashboard" : "My account"}</Link>
-        {!owner && <Link to="/owner" className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">Owner &amp; editor sign-in</Link>}
         <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
       </nav>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
@@ -47,7 +48,15 @@ function Title() {
         </div>
         <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">A reference resource for general practitioners, family physicians and other medical and nursing professionals.</p>
+        <section className="mt-5 max-w-3xl rounded-xl border bg-card p-5 text-left text-sm leading-relaxed" aria-label="About GP Atlas">
+          <h2 className="font-display text-xl font-bold text-primary">Built around everyday general practice</h2>
+          <p className="mt-2">GP Atlas draws on common everyday consultations encountered by its writers and editors over decades of practice. It is designed to broadly align with modern general practice and family medicine curricula, and to help clinicians approach tricky presentations, situations and requests in keeping with accepted clinical and medicolegal standards.</p>
+          <p className="mt-2">The ultimate aim is correct and timely diagnosis and patient safety. Medical students on clinical rotations, postgraduate trainees in general practice or family medicine, and practising GPs can all use this resource.</p>
+          <p className="mt-2">Learning interests include RCGP, MRCGP, MRCGP INT, icFRACGP, FRACGP, ABFM, CCFP, RNZCGP, MCCQE and NZREX, alongside RACGP, ACRRM, AMC and PLAB. This is independent educational material, not college endorsement or a guarantee of examination coverage.</p>
+          <p className="mt-2 font-semibold text-primary">Please submit your feedback so we can improve the project: <a href="mailto:contact@vitaclined.com" className="underline">contact@vitaclined.com</a>.</p>
+        </section>
         <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
+          <Link to="/clinical-plates" className="rounded-xl border bg-card p-6 text-left text-primary"><div className="font-display text-2xl font-bold">Clinical plate chapters</div><p className="mt-2 text-sm">Browse uploaded pictures by chapter and click to enlarge.</p></Link>
           <Link to="/book" hash="presentations" className="rounded-xl bg-navy p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
             <div className="text-sm uppercase tracking-widest opacity-80">Part 1</div>
             <div className="mt-1 font-display text-2xl font-bold">Patient Presentations</div>
@@ -99,7 +108,7 @@ function Title() {
         </div>
         <div className="mx-auto mt-6 max-w-5xl text-left"><GoodiesNames /></div>
       </main>
-      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link> · <Link to="/owner" className="underline">Owner &amp; editor sign-in</Link></footer>
+      <footer className="border-t p-4 text-center text-sm text-muted-foreground">© 2026 Vita Clinical Education. All rights reserved. · <Link to="/refund-policy" className="underline">Refund policy</Link> · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link></footer>
     </div>
   );
 }

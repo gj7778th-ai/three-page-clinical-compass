@@ -108,6 +108,36 @@ topic("Pacemaker ECGs","Recognise pacing spikes and what failure looks like.",
  [P("paced","Ventricular paced rhythm",["Sharp pacing spike before each broad QRS","LBBB-like morphology (RV pacing)","Atrial spikes before P in dual-chamber pacing"],["Permanent pacemaker or CRT device"],"Failure to capture (spike without QRS) or failure to sense — bradycardia, syncope","000 if syncope or bradycardia; same day device check otherwise","Check device card, contact pacing clinic; magnet only in monitored settings; pacemaker syndrome, infection and lead problems need cardiology",[46,629]),
   P("junctional","Junctional escape rhythm",["Narrow QRS 40–60/min","Absent or retrograde (inverted) P"],["Sinus node dysfunction, drugs, inferior MI"],"Symptomatic bradycardia","Same day","Review rate-slowing drugs; cardiology",[10,46])],
  ["Paced rhythms hide ischaemia — use clinical judgement and Sgarbossa criteria.","MRI, surgery with diathermy and air travel need device planning (see P sheets)."],["esc_brady"])
+# Append dedicated chapters without changing any existing topic or S number.
+from ecg_chapter_content import CHAPTERS, DETAILS
+from copy import deepcopy
+chapter_index=[]
+headings=['Recognition and clinical context','Assessment and investigations','Management and escalation','Special populations and treatment boundaries','Pitfalls and critical errors','Follow-up and handover']
+modern_refs=[
+ 'ANZCOR adult advanced life support: https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-2-protocols-for-adult-advanced-life-support',
+ 'ANZCOR acute dysrhythmias: https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias',
+ 'Australian ACS guideline, 2025: https://www.heartfoundation.org.au/for-professionals/acs-guideline',
+ 'NSW Emergency Care Institute PE pathway: https://aci.health.nsw.gov.au/networks/eci/clinical/tools/respiratory/pe/pulmonary-thromboembolism-pe---evaluation-pathway',
+]
+by_slug={t['slug']:t for t in T}
+all_patterns={p['kind']:p for t in T for p in t['patterns']}
+all_patterns['normal']=deepcopy(by_slug['normal-ecg-and-systematic-reading']['patterns'][0])
+all_patterns['brady']=deepcopy(by_slug['rate-rhythm-and-axis']['patterns'][1])
+all_patterns['asystole']=P('asystole','Asystole',['No ventricular complexes; isolated P waves can occur in ventricular standstill'],['Hypoxia, severe metabolic disturbance, terminal arrest, equipment disconnection mimicking asystole'],'Confirm clinically and check another lead without delaying CPR','000 — start CPR now','Non-shockable pathway: CPR, adrenaline by trained ALS team, reversible causes')
+for i, ((title, keys, source, emergency, pathway), text) in enumerate(zip(CHAPTERS,DETAILS)):
+ slug=('emergency-' if i<6 else 'rhythm-')+re.sub(r'[^a-z0-9]+','-',title.lower()).strip('-')
+ patterns=[deepcopy(all_patterns[k]) for k in keys.split()]
+ for p in patterns:
+  p['pres']=[]
+  p['action']=text[2]
+  if p['kind']=='hyperk': p['features']=['Peaked T waves, reduced/absent P waves, PR prolongation, broad QRS or sine-wave appearance may occur','ECG changes do not reliably track potassium concentration']
+ t=dict(slug=slug,title=title,intro=text[0],steps=[],tools=[],patterns=patterns,pitfalls=[text[4]],
+  sections=[{'title':h,'items':[x for x in re.split(r'(?<=[.!?])\s+(?=[A-Z])',v) if x]} for h,v in zip(headings,text)],
+  emergencyId=emergency,pathway=pathway,group='Emergency ECG chapters' if i<6 else 'Core rhythm chapters',
+  refs=list(dict.fromkeys(modern_refs+by_slug[source]['refs'])),review='AI-drafted, unreviewed')
+ T.append(t); chapter_index.append(dict(slug=slug,title=title,group=t['group'],emergencyId=emergency,pathway=pathway,kinds=keys.split()))
+os.makedirs('src/data/refs',exist_ok=True)
+open('src/data/refs/ecg-chapters.json','w').write(json.dumps(chapter_index,ensure_ascii=False,indent=2)+'\n')
 BRANDS=re.compile(r"\b(Lasix|Panadol|Nurofen|Lanoxin|Eliquis|Xarelto|Pradaxa|Cordarone)\b")
 os.makedirs("public/ecg",exist_ok=True)
 idx=[]

@@ -1,7 +1,7 @@
 /** Colour figures, warnings, key phrases and tests/imaging in static text so it scans easily (DOM only, browser-only). */
 const NUM = String.raw`\b\d+(?:[.,]\d+)?(?:\s?(?:–|-|to)\s?\d+(?:[.,]\d+)?)?\s?(?:mg\/kg|mg|mcg|g\/L|g|mL|L\/min|L|mmol\/L|micromol\/L|U\/L|IU|units?|mmHg|bpm|%|°C|kg|cm|mm|hours?|hrs?|h|days?|weeks?|months?|years?|yrs?|min(?:utes)?)\b|≥\s?\d+(?:\.\d+)?|≤\s?\d+(?:\.\d+)?|[<>]\s?\d+(?:\.\d+)?`;
 const WARN = String.raw`\b(?:red flags?|urgent(?:ly)?|emergency|immediately|000|avoid|contraindicated|do not|never|must not miss|not to be missed|life-threatening|sepsis|refer(?:ral)?)\b`;
-const KEY = String.raw`\b(?:first[- ]line|second[- ]line|gold standard|diagnostic|investigation of choice|treatment of choice|most common|commonest|classic(?:ally)?|pathognomonic|hallmark)\b`;
+const KEY = String.raw`\b(?:first[- ]line|second[- ]line|gold standard|diagnostic|investigation of choice|treatment of choice|most common|commonest|classic(?:ally)?|pathognomonic|hallmark|shared decision[- ]making|safety[- ]net(?:ting)?|informed consent|confidentiality|capacity|bladder training|pelvic floor|follow[- ]up|risk factors?|monitoring|prevention)\b`;
 export const TEST_TERMS = ["ECG", "FBC", "UEC", "EUC", "LFTs?", "CRP", "ESR", "HbA1c", "TSH", "eGFR", "ACR", "D-dimer", "troponin", "INR", "BNP", "NT-proBNP", "ferritin", "lipase", "urinalysis", "MSU", "MCS", "PCR", "serology", "blood cultures?", "biopsy", "spirometry", "audiometry", "EEG", "EMG", "nerve conduction studies", "echocardiogram", "echocardiography", "Holter", "CTCA", "CT(?: scan| brain| head| chest| abdomen| angiogram| KUB)?", "CTPA", "MRI", "MRA", "PET", "ultrasound", "Doppler", "X-ray", "CXR", "AXR", "DEXA", "mammogram", "mammography", "colonoscopy", "endoscopy", "gastroscopy", "ABG", "VBG", "ABI", "pulse oximetry"];
 const TEST = String.raw`\b(?:${TEST_TERMS.join("|")})\b`;
 export const HL = new RegExp(`(${NUM})|(${WARN})|(${KEY})|(${TEST})`, "gi");
@@ -13,7 +13,7 @@ export function classify(m: RegExpExecArray): string {
 export function highlight(root: HTMLElement) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     const e = n.parentElement;
-    return !e || e.closest(".sheet-header,.sec-h,th,h1,h2,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,svg,.hl-num,.hl-warn,.hl-key,.hl-test,[data-nohl]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    return !e || e.closest(".sheet-header,.sec-h,th,h1,h2,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,svg,.hl-num,.hl-warn,.hl-key,.hl-test,[data-nohl],[contenteditable=true]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
   } });
   const nodes: Text[] = [];
   while (w.nextNode()) nodes.push(w.currentNode as Text);

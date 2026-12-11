@@ -1,5 +1,6 @@
 import { EcgStrip } from "@/components/Ecg";
 import { PATHWAY_ECGS } from "@/lib/ecgLinks";
+import { ecgChapters } from "@/lib/ecgTopics";
 import { SheetNav } from "@/components/SheetNav";
 import { PATHWAYS as NAV_P } from "@/lib/pathways";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
@@ -56,6 +57,7 @@ function GuideSheet() {
           {(ov?.body ?? html) && <Cascade html={ov?.body ?? html ?? ""} ecgs={PATHWAY_ECGS[p.slug]} />}
         </div>
       </section>
+      {PATHWAY_ECGS[p.slug] && <section aria-label="Related ECG chapters" className="mb-4 rounded-lg border bg-card p-4"><h2 className="font-bold text-primary">Full ECG chapters</h2><div className="mt-2 grid gap-2 sm:grid-cols-2">{ecgChapters.filter((c) => c.pathway === p.slug).map((c) => <Link key={c.slug} to="/ecg/$slug" params={{ slug: c.slug }} className="text-primary underline">{c.title}</Link>)}<Link to="/ecg" className="font-semibold text-primary underline">Browse all ECG chapters</Link></div></section>}
       <OwnerToolbar kind="pathway" id={slug} source={html ?? ""} format="html" />
       <SheetNav items={NAV_P} slug={slug} route="/pathways/$slug" back="/pathways" backLabel="All pathways" />
     </main>

@@ -3,6 +3,7 @@ import { chatGuide } from "@/lib/chatGuides";
 import { builtNumbers } from "@/lib/presentations";
 import { EMERGENCY_MODULES, emergencyItems } from "@/lib/emergencies";
 import { useQuery } from "@tanstack/react-query";
+import { EcgChapterLinks } from "@/components/EcgChapterLinks";
 
 type EmgIndex = { id: string; title: string; category: string; written: boolean }[];
 
@@ -38,6 +39,8 @@ function Emergencies() {
         ))}
       </div>
       <section className="mt-6 rounded-md border bg-card p-4"><h2 className="text-xl font-bold text-destructive">Rural, remote and toxicology resources</h2><p className="my-2 text-sm">Full source chapters remain intact; emergency and retrieval resources are collected here rather than buried in Clinical Guides.</p><div className="grid gap-2 sm:grid-cols-2">{["rural-remote-medicine", "drug-overdose-antidotes"].map(slug=><Link key={slug} to="/guide/$slug" params={{slug}} className="rounded border p-3 font-bold text-primary">{chatGuide(slug)?.title}</Link>)}</div></section>
+      <EcgChapterLinks emergenciesOnly />
+      <Link to="/ecg" className="mt-3 inline-block font-semibold text-primary underline">Browse all twelve core rhythm chapters</Link>
       <h2 className="mt-8 text-xl font-bold">Urgent presentations by category</h2>
       <div className="mt-3 space-y-2">
         {cats.map((c, ci) => (
