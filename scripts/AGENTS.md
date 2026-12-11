@@ -40,3 +40,4 @@
 - Repaired-item explanations: scripts/list-explain-todo.py → scripts/explain-exam-items.mjs → drafts/ai-generated/exam/explain-*.json, merged last by apply_explanations in import-exam-studio.py (option_by_option_v4 aligned to options; EMQ nearest_miss) — why: owner 11 Dec 2026, keys untouched, zero runtime AI.
 
 - MCQ pre-import gate: scripts/check_mcq_batch.py runs inside import-exam-studio.py (--report-only to inspect); answer-text changes and new/worsened short or uneven items stop the import, existing ones are reported — why: owner 11 Dec 2026.
+- ACRRM miniCEX upload: own-words points in drafts/chat-extracts/exam-modules/minicex/points.py, merged by build-exam-modules.py only where a sheet lacks the term (test_minicex_merge.py) — why: owner wants content merged, not the sheet copied.

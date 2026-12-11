@@ -50,5 +50,30 @@ for f in sorted(SUP.glob("*.md")):
     h = markdown.markdown(detex(f.read_text()), extensions=["tables"])
     if f.stem == "shoulder": (OUT / "shoulder.html").write_text(h); index["shoulder"] = "Shoulder"
     else: (OUT / f"{f.stem}.html").open("a").write("<hr/>" + h)
+# owner 11 Dec 2026: ACRRM miniCEX upload merged point by point into matching sections (own words; only points the sheet lacks)
+import importlib.util as _mu, html as _h
+_ms = _mu.spec_from_file_location("minicex", SRC / "minicex" / "points.py"); _mm = _mu.module_from_spec(_ms); _ms.loader.exec_module(_mm)
+for slug, pts in _mm.P.items():
+    f = OUT / f"{slug}.html"; t = f.read_text(); extra = []
+    for sec, have, point in pts:
+        if re.search(have, re.sub(r"<[^>]+>", " ", t), re.I): continue
+        li = f"<li>{_h.escape(point)}</li>"
+        heads = [m for m in re.finditer(r"<h([2-4])[^>]*>(.*?)</h\1>", t, re.S) if re.search(sec, re.sub(r"<[^>]+>", "", m.group(2)), re.I)]
+        done = False
+        for lm in re.finditer(r"<li><(em|strong)>(.*?)</\1>\s*:?\s*<ul>", t, re.S):  # "<em>Palpation</em>:<ul>" label lists
+            if re.search(sec, re.sub(r"<[^>]+>", "", lm.group(2)), re.I):
+                pos = t.index("</ul>", lm.end()); t = t[:pos] + li + t[pos:]; done = True; break
+        for hm in ([] if done else heads):
+            nxt = re.search(r"<h[1-4][^>]*>", t[hm.end():]); end = hm.end() + (nxt.start() if nxt else len(t) - hm.end())
+            lists = list(re.finditer(r"</(ul|ol)>", t[hm.end():end]))
+            if lists: pos = hm.end() + lists[-1].start(); t = t[:pos] + li + t[pos:]
+            else: t = t[:end] + f"<ul>{li}</ul>" + t[end:]
+            done = True; break
+        if not done: extra.append(li)
+    if extra:
+        block = "<h3>Additional examination points</h3><ul>" + "".join(extra) + "</ul>"
+        gov = t.find("<h3>Australian Clinical Governance"); cut = t.rfind("<hr", 0, gov) if gov > 0 else -1
+        t = t[:cut] + block + t[cut:] if cut > 0 else t + block
+    f.write_text(t)
 (OUT / "index.json").write_text(json.dumps(index, indent=1))
 print(len(index), "modules")
