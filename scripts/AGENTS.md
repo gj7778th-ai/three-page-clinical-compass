@@ -41,3 +41,4 @@
 
 - MCQ pre-import gate: scripts/check_mcq_batch.py runs inside import-exam-studio.py (--report-only to inspect); answer-text changes and new/worsened short or uneven items stop the import, existing ones are reported — why: owner 11 Dec 2026.
 - ACRRM miniCEX upload: own-words points in drafts/chat-extracts/exam-modules/minicex/points.py, merged by build-exam-modules.py only where a sheet lacks the term (test_minicex_merge.py) — why: owner wants content merged, not the sheet copied.
+- `--topics n1,n2` in generate-exam-items.mjs writes items only on those presentation sheets; `--no-import` defers loading to an import from /tmp/pool — why: owner 11 Dec 2026, questions from new presentations without shrinking the bank.

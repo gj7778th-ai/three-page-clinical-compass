@@ -508,11 +508,16 @@ const FROM_CASES = process.argv.includes('--from-cases');
 const CASE_T = FROM_CASES ? [...readDir('public/exam-studio/cbd').filter((f) => f.startsWith('CBD-')).map((f) => JSON.parse(readFileSync('public/exam-studio/cbd/' + f, 'utf8')).title),
   ...['stamps', 'kfp'].flatMap((k) => JSON.parse(readFileSync(`public/studio-original/${k}.json`, 'utf8')).map((r) => r.title).filter(Boolean))] : [];
 const SBA = process.argv.includes('--sba');
+// --topics n1,n2: write only on these presentation sheets (owner 11 Dec 2026, new presentations); --no-import: load later from /tmp/pool.
+const TOPIC_N = String(arg('--topics', '')).split(',').filter(Boolean), NO_IMPORT = process.argv.includes('--no-import');
+const sheetTopic = (n) => { const p = JSON.parse(readFileSync(`src/data/pres/${n}.json`, 'utf8')); const dd = JSON.stringify(p.differentials ?? []).slice(0, 1500), mg = JSON.stringify(p.conditionMgmt ?? []).slice(0, 1500); return { id: `P#${n}`, t: `the presentation "${p.title}". Base the clinical facts on this sheet content (Australian GP): differentials ${dd}; management ${mg}` }; };
+const SHEET_TOPICS = TOPIC_N.filter((n) => existsSync(`src/data/pres/${n}.json`)).map(sheetTopic);
 for (let c = 0; c < calls; c++) {
-  if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
+  if (!HARD && !SHEET_TOPICS.length && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
   const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = FROM_CASES && CASE_T.length ? `a station adapted from this case (change names, ages, numbers and setting; keep the ${fmt.toUpperCase()} format): ${CASE_T[Math.floor(Math.random() * CASE_T.length)]}` : TOPICS[Math.floor(Math.random() * TOPICS.length)];
   // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
   let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
+  if (SHEET_TOPICS.length) { const tp = SHEET_TOPICS[c % SHEET_TOPICS.length]; topic = tp.t; fromTag = tp.id; }
   // 40% "step already taken → next step" MCQs (owner 3 Dec 2026, from RACGP/ACRRM samples); internal tag step_on only.
   const stepOn = fmt === 'mcq' && !HARD && (c % 5 === 1 || c % 5 === 3) ? STEP_ON[Math.floor(c / 5) % STEP_ON.length] : null;
   const qtype = stepOn ? stepOn.qtype : MCQ_ROTATION[c % MCQ_ROTATION.length];
@@ -531,7 +536,7 @@ for (let c = 0; c < calls; c++) {
   }
   if (items.length) {
     writeFileSync(resolve(OUT, `${fmt}-${Date.now()}.json`), JSON.stringify({ [fmt]: items }), { flag: 'wx' });
-    execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
+    if (!NO_IMPORT) execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
   }
   console.log(JSON.stringify({ fmt, call: c + 1, added: items.length, count: have() }));
 }
