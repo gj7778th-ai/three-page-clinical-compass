@@ -2,6 +2,7 @@ import { CLINICAL_PLATE_GROUPS } from "@/lib/clinicalPlateGroups";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { useIsOwner } from "@/lib/owner";
 import { ContentListItem } from "@/components/ContentListItem";
+import { SearchResults } from "@/components/SearchResults";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { matchesSearch } from "@/lib/searchSuggestions";
 import NAV_DATA from "@/data/refs/contents.json";
@@ -183,6 +184,7 @@ function Index() {
       </div>
 
       <SearchSuggestions onChoose={setQp} />
+      <SearchResults q={qp} />
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
       <section id="presentations" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
         <h2 className="font-display text-3xl font-bold">Part 1 – Patient Presentations &amp; Clinical Aids</h2>

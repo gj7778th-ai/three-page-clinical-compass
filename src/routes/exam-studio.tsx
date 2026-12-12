@@ -22,7 +22,7 @@ export const Route = createFileRoute("/exam-studio")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>): { fmt?: string; exam?: string } => ({ ...(typeof s["fmt"] === "string" ? { fmt: s["fmt"] } : {}), ...(typeof s["exam"] === "string" ? { exam: s["exam"] } : {}) }),
+  validateSearch: (s: Record<string, unknown>): { fmt?: string; exam?: string; q?: string } => ({ ...(typeof s["q"] === "string" ? { q: s["q"] } : {}), ...(typeof s["fmt"] === "string" ? { fmt: s["fmt"] } : {}), ...(typeof s["exam"] === "string" ? { exam: s["exam"] } : {}) }),
   component: () => <ExamLock><Studio /></ExamLock>,
 });
 
@@ -36,7 +36,7 @@ function Studio() {
   const [items, setItems] = useState<Item[] | null>(null);
   const [loadedFormat, setLoadedFormat] = useState<Format | null>(null);
   const [level, setLevel] = useState("all");
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(Route.useSearch().q ?? "");
   const [qtype, setQtype] = useState("all");
   const [topic, setTopic] = useState("all");
   const topicOf = (i: Item) => String(i["topic"] ?? "").trim().toLowerCase();
