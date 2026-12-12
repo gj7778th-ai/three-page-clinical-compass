@@ -9,10 +9,10 @@ const P = numbers as Record<string, number>;
 
 export const Route = createFileRoute("/amc-topics")({
   head: () => ({ meta: [
-    { title: "AMC Clinical Exam Topics – GP Atlas" },
-    { name: "description", content: "AMC Clinical examination topics by discipline, linked to matching GP Atlas presentations and examination sheets." },
-    { property: "og:title", content: "AMC Clinical Exam Topics – GP Atlas" },
-    { property: "og:description", content: "Every AMC topic by discipline with linked presentation sheets." },
+    { title: "Misc Exam Topics – GP Atlas" },
+    { name: "description", content: "Miscellaneous exam topics by discipline, linked to matching GP Atlas presentations and examination sheets." },
+    { property: "og:title", content: "Misc Exam Topics – GP Atlas" },
+    { property: "og:description", content: "Every misc topic by discipline with linked presentation sheets." },
   ] }),
   component: AmcTopics,
 });
@@ -22,8 +22,8 @@ function AmcTopics() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link>
-      <h1 className="mt-2 font-display text-3xl font-bold">AMC Clinical exam topics</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Topics by discipline. Focused examinations are on the <Link to="/exam/$slug" params={{ slug: "amc-stations" }} className="underline">AMC examination stations</Link> page; practise stations in the AMC bank in <Link to="/exam-studio" className="underline">Exam Studio</Link>.</p>
+      <h1 className="mt-2 font-display text-3xl font-bold">Misc topics</h1>
+      <p className="mt-2 text-sm text-muted-foreground">Topics by discipline. Focused examinations are on the <Link to="/exam/$slug" params={{ slug: "amc-stations" }} className="underline">misc examination stations</Link> page; practise stations in the Misc topics bank in <Link to="/exam-studio" className="underline">Exam Studio</Link>.</p>
       {groups.map((g) => (
         <section key={g} className="mt-6">
           <h2 className="font-display text-xl font-bold">{g}</h2>

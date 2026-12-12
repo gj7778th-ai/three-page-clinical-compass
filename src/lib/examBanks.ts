@@ -5,7 +5,7 @@ import type { Format, Item } from "./examStudio";
 export type ExamBank = { id: string; name: string; country: string; format: string; standard: string; formats: Format[]; focus: string[]; recommendations: string[]; match: RegExp };
 
 export const EXAM_BANKS: ExamBank[] = [
-  { id: "amc", name: "AMC (MCQ and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
+  { id: "amc", name: "Misc topics (MCQ and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
     focus: ["Adult medicine", "Surgery and emergency", "Women's health", "Paediatrics", "Mental health", "Focused examination", "Ethics and medicolegal", "Unusual presentations of common illness"],
     recommendations: ["Practise history, examination, diagnostic formulation and management/counselling stations.", "Prepare unusual presentations of common diseases, emergencies and ethics, not just diagnoses.", "Use Australian context: interpreters, Aboriginal and Torres Strait Islander health, cultural safety, notifiable diseases."],
     match: /./ },

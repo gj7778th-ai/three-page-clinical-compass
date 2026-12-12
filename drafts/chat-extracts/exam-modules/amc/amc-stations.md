@@ -1,4 +1,4 @@
-# AMC Clinical Examination Stations
+# Miscellaneous Examination Stations
 
 ## How to approach an examination station
 - Read the task: which examination, and what the examiner wants at the end (findings, diagnosis, explanation).
