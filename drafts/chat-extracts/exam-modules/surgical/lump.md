@@ -45,6 +45,69 @@
 - **Cough impulse:** if hernia is suspected, feel for an impulse when the patient coughs. Interpret alongside the rest of the examination.
 - **Slip sign:** a mobile lipoma may slip from beneath the examining fingers; this is supportive, not definitive.
 
+
+### How to do each special test
+
+**Fluctuation**
+- Position: Patient comfortable with the lump supported; examiner beside the lump.
+- How: 1. Gently press on one side while feeling the opposite side. 2. Repeat in a perpendicular plane, avoiding undue pressure over painful or potentially vascular lumps.
+- Positive: Movement is transmitted to the receiving fingers in both planes, suggesting fluid; this is not diagnostic on its own.
+
+**Transillumination**
+- Position: Patient comfortable with the superficial lump exposed; examiner beside them in a dim room.
+- How: 1. Place a light against one side of the lump. 2. Look for light passing through it.
+- Positive: The lump glows, suggesting clear fluid. A negative result does not exclude fluid.
+
+**Pulsatility**
+- Position: Patient comfortable with the lump exposed; examiner beside them.
+- How: 1. Inspect for pulsation. 2. If appropriate, gently place fingertips on opposite sides without repeatedly compressing the lump.
+- Positive: Fingertips move apart with each pulse, indicating expansile pulsation and suggesting a vascular lesion. Transmitted pulsation moves the fingers in the same direction.
+
+**Bruit**
+- Position: Patient comfortable with the suspected vascular lump exposed; examiner beside them.
+- How: 1. Place the stethoscope over the lump. 2. Listen before any firm palpation.
+- Positive: A whooshing sound suggests turbulent blood flow and a possible vascular lesion.
+
+**Compressibility**
+- Position: Patient comfortable with the lump supported; examiner beside it.
+- How: 1. Where safe, gently press the lump. 2. Release pressure and observe whether it refills; avoid compression if a vascular lesion is suspected.
+- Positive: The lump decreases in size and refills after release, suggesting a compressible lesion.
+
+**Reducibility**
+- Position: Patient relaxed, usually lying down, with the suspected hernia exposed; examiner beside them.
+- How: 1. Gently guide the swelling towards the suspected anatomical defect. 2. Observe whether it returns or reappears; never force reduction of a painful or tender lump.
+- Positive: The swelling returns through the defect, supporting a reducible hernia or other reducible lesion.
+
+**Cough impulse**
+- Position: Patient standing or lying comfortably with the suspected hernia exposed; examiner beside them.
+- How: 1. Place fingers gently over the swelling. 2. Ask the patient to cough, if safe and comfortable, while observing and feeling for an impulse.
+- Positive: An impulse is seen or felt with coughing, supporting a possible hernia alongside other findings.
+
+**Slip sign**
+- Position: Patient comfortable with the superficial lump exposed; examiner beside it.
+- How: 1. Gently press across the edge of the lump with the fingertips. 2. Feel for it slipping from beneath the fingers.
+- Positive: The lump slips away beneath the fingers, supporting but not confirming a lipoma.
+
+**Skin fixity**
+- Position: Patient comfortable with the lump exposed; examiner beside it.
+- How: 1. Gently move the skin over the lump or pinch the skin beside it. 2. Observe whether the skin and lump move independently.
+- Positive: Dimpling or movement of the lump with the skin suggests attachment to the skin.
+
+**Fixity to deeper structures**
+- Position: Patient comfortable with the lump and underlying muscle accessible; examiner beside them.
+- How: 1. Gently move the lump in different directions with the muscle relaxed. 2. Ask the patient to contract the underlying muscle and reassess movement.
+- Positive: Reduced mobility with muscle contraction suggests attachment to a deeper structure.
+
+**Movement with swallowing**
+- Position: Patient seated with the neck exposed; examiner facing them.
+- How: 1. Observe the lump. 2. Ask the patient to swallow and watch for movement.
+- Positive: The lump moves with swallowing, suggesting attachment to the thyroid or another structure that moves during swallowing.
+
+**Movement with respiration**
+- Position: Patient comfortable with the lump exposed; examiner positioned to observe it.
+- How: 1. Observe the lump during normal breathing. 2. Note whether it moves with respiration.
+- Positive: Movement with breathing suggests attachment to a structure that moves with respiration; it is not specific to a diagnosis.
+
 ## Completing the examination
 
 - Thank the patient, allow them to dress and wash your hands.

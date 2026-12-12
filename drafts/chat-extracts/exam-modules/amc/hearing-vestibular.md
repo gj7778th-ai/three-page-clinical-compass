@@ -71,6 +71,114 @@
 - **Unterberger stepping test:** if safe, ask the patient to march on the spot with eyes closed while guarded. Rotation is **not reliable for localising** a vestibular lesion.
 - Assess finger–nose testing, rapid alternating movements and heel–shin testing for **dysmetria** or **dysdiadochokinesia**. Assess gait and tandem gait only if safe.
 
+
+### How to do each special test
+
+**Tragal tenderness**
+- Position: Patient seated; examiner beside them.
+- How: 1. Gently press the tragus. 2. Ask whether this causes pain and compare sides.
+- Positive: Pain on pressure suggests otitis externa.
+
+**Mastoid tenderness or swelling**
+- Position: Patient seated; examiner beside them.
+- How: 1. Inspect behind each ear. 2. Gently palpate the mastoid area.
+- Positive: Tenderness or swelling may indicate mastoid infection and warrants urgent assessment.
+
+**Facial weakness**
+- Position: Patient seated facing the examiner.
+- How: 1. Inspect the face at rest. 2. Ask the patient to raise their eyebrows, close their eyes tightly and smile.
+- Positive: Asymmetrical movement suggests facial weakness; with ear disease it warrants urgent assessment.
+
+**Otoscopy**
+- Position: Patient seated with their head supported; examiner beside them.
+- How: 1. Examine the less symptomatic ear first, bracing the otoscope hand against the head. 2. Pull the adult pinna up and back and inspect the canal and tympanic membrane; stop if painful or unsafe.
+- Positive: Canal inflammation may suggest otitis externa; a bulging, inflamed membrane may suggest acute otitis media. Wax or a perforation may explain conductive hearing loss.
+
+**Whispered voice test**
+- Position: Patient seated; examiner about an arm’s length behind them.
+- How: 1. Mask the opposite ear by gently rubbing its tragus. 2. Exhale, whisper three numbers or letters and ask the patient to repeat them; test each ear and repeat with a different sequence if needed.
+- Positive: Failure to repeat the sequence suggests hearing impairment in the tested ear.
+
+**Rinne test**
+- Position: Patient seated; examiner beside them.
+- How: 1. Place the base of a vibrating 512 Hz tuning fork on the mastoid. 2. Hold the tines beside the ear canal and ask which position sounds louder.
+- Positive: Air conduction louder than bone conduction is a positive Rinne and may be normal or occur with sensorineural loss. A negative Rinne, with bone louder than air, usually suggests conductive loss in that ear.
+
+**Weber test**
+- Position: Patient seated facing the examiner.
+- How: 1. Place a vibrating 512 Hz tuning fork on the midline forehead or vertex. 2. Ask whether the sound is equal or louder in one ear.
+- Positive: Lateralisation suggests hearing asymmetry: usually towards the affected ear in conductive loss or the better ear in unilateral sensorineural loss.
+
+**Smooth pursuit and eye movements**
+- Position: Patient seated facing the examiner, with their head still.
+- How: 1. Ask the patient to follow a target with their eyes through all directions of gaze. 2. Observe for impaired movement, nystagmus or reported double vision.
+- Positive: Restricted gaze, diplopia or abnormal pursuit may suggest neurological or ocular pathology.
+
+**HINTS examination**
+- Position: Patient seated facing a trained examiner, with support available.
+- How: 1. In continuous acute vestibular syndrome with ongoing spontaneous nystagmus, assess head impulse and nystagmus. 2. Perform the alternating cover test for skew.
+- Positive: A normal head impulse, vertical or direction-changing gaze-evoked nystagmus, or skew is concerning for a central cause such as stroke.
+
+**Head impulse test**
+- Position: Patient seated facing the examiner, looking at the examiner’s nose.
+- How: 1. Hold the patient’s head and ask them to maintain fixation. 2. Turn the head rapidly through a small angle to either side and observe the eyes.
+- Positive: A corrective saccade back to the target suggests impaired vestibular function on the side turned towards.
+
+**Nystagmus assessment**
+- Position: Patient seated facing the examiner.
+- How: 1. Observe the eyes looking straight ahead and then to either side. 2. Describe any nystagmus by its fast-phase direction.
+- Positive: Spontaneous nystagmus indicates an eye-movement abnormality; vertical or direction-changing gaze-evoked nystagmus suggests a central cause.
+
+**Test of skew**
+- Position: Patient seated facing the examiner, looking at the examiner’s nose.
+- How: 1. Alternately cover each eye. 2. Observe each eye as it is uncovered.
+- Positive: A vertical corrective movement indicates skew deviation and suggests a central cause.
+
+**Dix–Hallpike manoeuvre**
+- Position: Patient seated on a couch; examiner beside them, ready to support their head and body.
+- How: 1. Check neck and vascular safety, then turn the head 45° towards the test side. 2. Support the patient rapidly backwards with the head extended about 20° below horizontal, observe, then help them sit up.
+- Positive: Familiar vertigo with delayed, brief torsional upbeating nystagmus supports posterior canal benign paroxysmal positional vertigo on the dependent side.
+
+**Epley manoeuvre**
+- Position: Patient seated on a couch; examiner beside them, supporting the head and body.
+- How: 1. For confirmed posterior canal disease, turn the head 45° towards the affected side and lie the patient back with the head extended. 2. Turn the head 90° to the other side, roll the body further until the nose points down, then help the patient sit up, pausing 30–60 seconds at each position.
+- Positive: There is no formal positive result: this is a treatment manoeuvre. Resolution of positional vertigo and characteristic nystagmus on reassessment suggests successful repositioning.
+
+**Romberg test**
+- Position: Patient standing with feet together; examiner close enough to prevent a fall.
+- How: 1. Assess stability with eyes open. 2. Ask the patient to close their eyes while guarding closely.
+- Positive: Markedly increased instability on eye closure suggests impaired sensory balance. Marked instability with eyes open may suggest another cause, including cerebellar disease.
+
+**Unterberger stepping test**
+- Position: Patient standing in a clear area; examiner close enough to prevent a fall.
+- How: 1. If safe, ask the patient to close their eyes and march on the spot. 2. Guard them and observe for rotation or displacement.
+- Positive: Rotation or displacement may occur, but is not reliable for diagnosing or localising a vestibular lesion.
+
+**Finger–nose test**
+- Position: Patient seated facing the examiner.
+- How: 1. Hold a finger within the patient’s reach. 2. Ask them to touch their nose and then your finger repeatedly, moving your target as needed.
+- Positive: Overshooting or undershooting the target is dysmetria and may suggest cerebellar dysfunction.
+
+**Rapid alternating movements**
+- Position: Patient seated facing the examiner.
+- How: 1. Ask the patient to rapidly turn one hand palm up and palm down on the opposite hand or thigh. 2. Repeat with the other hand.
+- Positive: Slow, irregular or poorly coordinated movements are dysdiadochokinesia and may suggest cerebellar dysfunction.
+
+**Heel–shin test**
+- Position: Patient lying on the couch; examiner beside them.
+- How: 1. Ask the patient to place one heel on the opposite knee. 2. Ask them to run the heel down the shin and repeat on the other side.
+- Positive: An irregular path or difficulty maintaining contact suggests impaired coordination, including possible cerebellar dysfunction.
+
+**Gait assessment**
+- Position: Patient standing in a clear area; examiner alongside and ready to assist.
+- How: 1. If safe, ask the patient to walk, turn and return. 2. Observe their stability and need for assistance.
+- Positive: An unsteady gait or inability to walk unaided suggests impaired balance and may indicate central pathology.
+
+**Tandem gait**
+- Position: Patient standing in a clear area; examiner alongside and ready to prevent a fall.
+- How: 1. If safe, ask the patient to walk heel-to-toe in a straight line. 2. Observe for missteps or loss of balance.
+- Positive: Repeated missteps or inability to maintain the line suggests impaired balance or coordination, including possible cerebellar dysfunction.
+
 ## Completing the examination
 
 - Help the patient sit comfortably and ensure any provoked vertigo has settled. Thank them and perform hand hygiene.

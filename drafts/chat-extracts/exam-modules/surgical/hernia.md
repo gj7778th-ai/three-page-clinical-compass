@@ -44,6 +44,34 @@
 - The test is **imperfect**: it cannot reliably classify every hernia or exclude a femoral hernia.
 - Consider transillumination of a scrotal swelling if it helps assess an alternative such as a hydrocele; it is not definitive.
 
+
+### How to do each special test
+
+**Cough impulse**
+- Position: Patient standing or lying; examiner beside the swelling.
+- How: 1. Place a hand over the swelling. 2. Ask the patient to cough and look and feel for an impulse.
+- Positive: The swelling expands or becomes more prominent, supporting a hernia communicating with the abdomen. Absence does not exclude a hernia.
+
+**Reducibility**
+- Position: Patient lying down; examiner beside the swelling.
+- How: 1. Observe whether the swelling disappears spontaneously. 2. If comfortable and there are no concerning features, apply gentle, steady pressure towards the abdomen; do not force reduction.
+- Positive: The swelling returns into the abdomen, suggesting a reducible hernia.
+
+**Getting above a scrotal swelling**
+- Position: Patient standing or lying; examiner facing the groin and scrotum.
+- How: 1. With consent, gently palpate the upper border of the swelling. 2. Assess whether the fingers can get above it and whether it is separate from the testis.
+- Positive: Inability to get above the swelling suggests extension from the groin, as with an inguinoscrotal hernia; it is not definitive.
+
+**Deep ring occlusion test**
+- Position: Patient lying initially; examiner beside the affected groin.
+- How: 1. If the hernia is comfortably reducible, gently reduce it and press 1–2 cm above the midpoint of the inguinal ligament. 2. Maintain pressure while the patient coughs, standing again if safe, then release and observe.
+- Positive: Swelling prevented by pressure and appearing on release favours an indirect inguinal hernia; swelling appearing medial to the pressure favours a direct hernia. The test is imperfect.
+
+**Transillumination**
+- Position: Patient standing or lying; examiner beside the scrotal swelling.
+- How: 1. Dim the room lights. 2. Hold a light against the swelling and observe for light passing through it.
+- Positive: Diffuse illumination suggests fluid, such as a hydrocele, but is not definitive.
+
 ## Completing the examination
 
 - Help the patient dress and ensure they are comfortable.

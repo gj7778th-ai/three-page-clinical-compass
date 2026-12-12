@@ -60,6 +60,89 @@
   - A marked deterioration on eye closure is a **positive Romberg**, suggesting impaired proprioceptive or vestibular input.
   - Cerebellar ataxia typically causes instability **with eyes open as well as closed**. Do not close the eyes if the patient is already unsafe.
 
+
+### How to do each special test
+
+**Truncal swaying (truncal ataxia)**
+- Position: Patient seated unsupported; examiner close enough to prevent a fall.
+- How: 1. Ask the patient to sit upright without support. 2. Observe the trunk.
+- Positive: Irregular swaying or inability to sit steadily suggests axial ataxia, potentially from midline cerebellar dysfunction.
+
+**Scanning dysarthria**
+- Position: Patient seated; examiner facing them.
+- How: 1. Listen to conversation. 2. Ask the patient to repeat a phrase such as “British Constitution”.
+- Positive: Slow, irregular speech broken into syllables suggests cerebellar or connected pathway dysfunction.
+
+**Gaze-evoked nystagmus**
+- Position: Patient seated with head still; examiner facing them.
+- How: 1. Ask the patient to follow your finger horizontally and vertically with their eyes. 2. Pause briefly at each position, avoiding extreme gaze.
+- Positive: Sustained involuntary rhythmic eye movements on gaze suggest cerebellar or connected pathway dysfunction.
+
+**Abnormal eye pursuit**
+- Position: Patient seated with head still; examiner facing them.
+- How: 1. Move your finger horizontally and vertically. 2. Ask the patient to follow it with their eyes.
+- Positive: Jerky rather than smooth pursuit can suggest cerebellar or connected pathway dysfunction.
+
+**Inaccurate eye movements**
+- Position: Patient seated with head still; examiner facing them.
+- How: 1. Ask the patient to change gaze towards your finger as you move it to different positions. 2. Observe whether their eyes land accurately on the target.
+- Positive: Overshooting or undershooting the target can suggest cerebellar or connected pathway dysfunction.
+
+**Hypotonia**
+- Position: Patient seated with arms relaxed and supported; examiner beside or facing them.
+- How: 1. Passively move each arm at the elbow and wrist. 2. Compare resistance between sides.
+- Positive: Reduced resistance suggests hypotonia, which can occur with cerebellar dysfunction, particularly when acute.
+
+**Finger–nose test**
+- Position: Patient seated; examiner facing them with a finger at comfortable reach.
+- How: 1. Ask the patient to touch your fingertip and then their nose repeatedly. 2. Move your finger between touches and test both sides.
+- Positive: Inaccurate targeting or tremor increasing near the target suggests limb incoordination and possible ipsilateral cerebellar dysfunction.
+
+**Dysmetria**
+- Position: Patient seated; examiner facing them with a finger at comfortable reach.
+- How: 1. Ask the patient to alternate touching your fingertip and their nose. 2. Move your finger between touches and compare sides.
+- Positive: Overshooting or undershooting the target suggests dysmetria and possible ipsilateral cerebellar dysfunction.
+
+**Intention tremor**
+- Position: Patient seated; examiner facing them with a finger at comfortable reach.
+- How: 1. Ask the patient to reach repeatedly between your fingertip and their nose. 2. Observe the movement as the finger approaches each target.
+- Positive: Tremor that becomes more prominent near the target suggests cerebellar dysfunction.
+
+**Rapid alternating movements**
+- Position: Patient seated; examiner facing them.
+- How: 1. Ask the patient to pat one palm with the other hand, rapidly alternating palm up and palm down. 2. Compare both sides.
+- Positive: Slow, irregular or clumsy movement suggests dysdiadochokinesia and possible ipsilateral cerebellar dysfunction.
+
+**Dysdiadochokinesia**
+- Position: Patient seated; examiner facing them.
+- How: 1. Ask the patient to rapidly alternate palm-up and palm-down patting on the opposite hand. 2. Compare both sides.
+- Positive: Difficulty performing the alternating movements smoothly suggests impaired coordination and possible ipsilateral cerebellar dysfunction.
+
+**Rebound test**
+- Position: Patient seated with elbow flexed; examiner in front, with one hand positioned to prevent the arm striking the patient.
+- How: 1. Ask the patient to resist your pull and warn them that you will release it. 2. Release the pull while guarding the arm; omit the test if unsafe.
+- Positive: Excessive movement after release suggests impaired checking and possible cerebellar dysfunction.
+
+**Heel–shin test**
+- Position: Patient lying down; examiner beside the couch.
+- How: 1. Ask the patient to place one heel on the opposite knee and slide it down the shin to the ankle. 2. Repeat on both sides.
+- Positive: An irregular path, slipping off the shin or poor control suggests lower-limb incoordination and possible ipsilateral cerebellar dysfunction.
+
+**Gait and turning**
+- Position: Patient standing with their usual aid if needed; examiner close enough to support them.
+- How: 1. If safe, ask the patient to walk normally, turn and return. 2. Observe their base, direction and stability.
+- Positive: A wide-based, staggering gait, veering or an unsteady turn suggests gait ataxia, which can occur with cerebellar dysfunction.
+
+**Tandem gait**
+- Position: Patient standing; examiner alongside and close enough to support them.
+- How: 1. If safe, ask the patient to walk in a straight line, placing each heel directly in front of the opposite toe. 2. Guard throughout.
+- Positive: Difficulty keeping to the line suggests impaired balance or coordination, including possible cerebellar dysfunction.
+
+**Romberg test**
+- Position: Patient standing with feet together; examiner close enough to prevent a fall.
+- How: 1. Ask the patient to stand with eyes open. 2. If steady and safe, ask them to close their eyes briefly while you guard without touching unless needed.
+- Positive: Marked deterioration on eye closure suggests impaired proprioceptive or vestibular input; cerebellar ataxia typically causes instability with eyes open as well.
+
 ## Completing the examination
 
 - Help the patient sit or lie safely, thank them, and allow them to dress. Perform hand hygiene.

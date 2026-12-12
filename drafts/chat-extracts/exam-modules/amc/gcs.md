@@ -75,6 +75,49 @@ Assess in sequence: spontaneous behaviour, response to voice, then response to p
 - Compare both sides for **limb weakness**, reduced movement, facial asymmetry and, when appropriate, speech disturbance.
 - A seizure, sedative or peripheral injury can confound findings; do not assume it explains a new asymmetry.
 
+
+### How to do each special test
+
+**AVPU assessment**
+- Position: Patient in a safe position; examiner at the bedside.
+- How: 1. Observe for alertness. 2. Speak to the patient, then use a brief painful stimulus only if needed.
+- Positive: Response to voice only (V), pain only (P), or no response (U) indicates impaired responsiveness; A means alert.
+
+**Glasgow Coma Scale**
+- Position: Patient in a safe position with spinal precautions if indicated; examiner at the bedside.
+- How: 1. Observe spontaneous eye opening, speech and movement, then speak and give a command. 2. If needed, apply a brief appropriate painful stimulus and record the best eye, verbal and motor responses.
+- Positive: Reduced scores suggest impaired neurological function: eye 4–1, verbal 5–1 and motor 6–1. Record components and the total out of 15 only if all are testable; a falling score or new component change requires urgent reassessment.
+
+**Paediatric Glasgow Coma Scale**
+- Position: Child in a safe position, with a caregiver nearby where appropriate; examiner at the bedside.
+- How: 1. Observe interaction and movement, then assess response to voice and, if needed, a brief painful stimulus. 2. Score using the locally adopted paediatric chart and the child’s developmental baseline.
+- Positive: Reduced age-appropriate eye, verbal or motor responses suggest neurological impairment; a change from baseline requires urgent reassessment.
+
+**Peripheral painful stimulus**
+- Position: Patient in a safe position; examiner beside an uninjured limb.
+- How: 1. If needed, apply a brief peripheral stimulus using a technique permitted by local policy. 2. Observe the limb response and avoid unnecessary repetition.
+- Positive: Withdrawal is movement away from the stimulus without reaching towards it; absent movement or abnormal flexion or extension may indicate severe neurological dysfunction.
+
+**Central painful stimulus**
+- Position: Patient in a safe position; examiner at the bedside, avoiding injured areas.
+- How: 1. If needed, apply a brief central stimulus using a technique permitted by local policy. 2. Observe whether the patient reaches towards it.
+- Positive: Localisation is purposeful movement towards the stimulus; abnormal flexion, extension or no response suggests more severe neurological dysfunction.
+
+**Pupillary light response**
+- Position: Patient in a safe position; examiner facing the patient.
+- How: 1. Inspect pupil size, equality and shape. 2. Shine a light into each eye and observe its direct response.
+- Positive: A large, poorly reactive pupil, particularly with deterioration, may indicate intracranial mass effect or herniation and requires emergency escalation.
+
+**Lateralising signs**
+- Position: Patient in a safe position; examiner facing the patient with access to both sides.
+- How: 1. Compare facial movement, speech and spontaneous limb movement. 2. If the patient can cooperate, compare grip and limb strength on both sides.
+- Positive: New facial weakness, speech disturbance or unequal limb movement or strength suggests a possible focal neurological lesion, including stroke or intracranial bleeding.
+
+**Bedside blood glucose**
+- Position: Patient in a safe position; examiner beside the patient with access to an appropriate sampling site.
+- How: 1. Obtain a capillary blood sample using local procedure. 2. Apply it to the bedside glucose meter and record the result.
+- Positive: Low glucose suggests a potentially reversible cause of altered consciousness and requires prompt treatment under local protocol.
+
 ## Completing the examination
 
 - Reassess **airway, breathing and circulation** and ensure the patient is safely positioned. Use lateral positioning if appropriate while maintaining spinal precautions when indicated.

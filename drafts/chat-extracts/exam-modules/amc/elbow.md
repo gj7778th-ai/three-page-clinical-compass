@@ -49,6 +49,54 @@ Explain each test and stop if it causes significant pain.
 - **Froment sign:** ask the patient to hold paper between thumb and index finger while you gently pull. Flexion of the thumb interphalangeal joint suggests compensation for ulnar-innervated adductor weakness.
 - **Tinel sign at the cubital tunnel:** gently tap over the ulnar nerve behind the medial epicondyle. Tingling into the ulnar-sided fingers supports nerve irritation, but is not diagnostic alone.
 
+
+### How to do each special test
+
+**Carrying angle assessment**
+- Position: Patient seated, with elbows extended and forearms supinated; examiner facing the patient.
+- How: 1. Inspect the angle between each upper arm and forearm. 2. Compare sides.
+- Positive: Increased valgus or a reversed angle compared with the other side suggests deformity or possible fracture sequelae.
+
+**Elbow movement assessment**
+- Position: Patient seated with both arms exposed; examiner facing them.
+- How: 1. Ask the patient to flex and extend both elbows, then pronate and supinate the forearms with elbows at about 90 degrees. 2. If active movement is restricted, gently assess passive movement, stopping if painful.
+- Positive: Painful restriction of both active and passive movement suggests an intra-articular process.
+
+**Cozen test**
+- Position: Patient seated with the elbow extended and forearm pronated; examiner beside them.
+- How: 1. Stabilise the elbow. 2. Ask the patient to extend the wrist against resistance.
+- Positive: Reproduction of pain at the lateral epicondyle supports lateral epicondylitis.
+
+**Mill test**
+- Position: Patient seated with the elbow extended and forearm pronated; examiner beside them.
+- How: 1. Stabilise the arm. 2. Gently flex the wrist passively.
+- Positive: Reproduction of pain at the lateral epicondyle supports lateral epicondylitis.
+
+**Golfer’s elbow test**
+- Position: Patient seated with the elbow extended; examiner beside them.
+- How: 1. Stabilise the arm. 2. Ask the patient to flex the wrist and pronate the forearm against resistance.
+- Positive: Reproduction of pain at the medial epicondyle supports medial epicondylitis.
+
+**Ulnar nerve sensation**
+- Position: Patient seated with both hands accessible; examiner facing them.
+- How: 1. Test light touch over the little finger and ulnar side of the ring finger. 2. Compare sides.
+- Positive: Reduced or altered sensation in this distribution suggests ulnar nerve dysfunction, although it does not by itself localise the lesion.
+
+**Ulnar nerve motor function**
+- Position: Patient seated with the hand supported and fingers accessible; examiner facing them.
+- How: 1. Ask the patient to spread their fingers. 2. Apply gentle resistance and compare sides.
+- Positive: Weak finger abduction suggests ulnar-innervated intrinsic muscle weakness.
+
+**Froment sign**
+- Position: Patient seated with the hand accessible; examiner facing them.
+- How: 1. Ask the patient to grip a piece of paper between thumb and index finger. 2. Gently pull the paper.
+- Positive: Thumb interphalangeal joint flexion suggests compensation for weakness of the ulnar-innervated adductor pollicis.
+
+**Tinel sign at the cubital tunnel**
+- Position: Patient seated with the elbow accessible; examiner beside them.
+- How: 1. Gently tap over the ulnar nerve behind the medial epicondyle. 2. Ask whether this causes tingling in the fingers.
+- Positive: Tingling into the ulnar-sided fingers supports ulnar nerve irritation but is not diagnostic alone.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and perform hand hygiene.

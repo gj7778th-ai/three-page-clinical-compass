@@ -65,6 +65,54 @@
 - **Dry-powder inhaler:** prepare the dose, breathe out away from the device, then inhale strongly and deeply through it. Do not breathe into the device.
 - After an inhaled corticosteroid, advise rinsing the mouth and spitting out. Check technique again after teaching.
 
+
+### How to do each special test
+
+**Infraclavicular scar and generator**
+- Position: Patient seated or lying with the upper chest exposed; examiner facing the chest.
+- How: 1. Inspect below both clavicles for a scar and generator bulge. 2. Look for lateral chest and parasternal scars.
+- Positive: A scar and bulge suggest an implanted device but do not reliably distinguish a pacemaker from an ICD. Their absence does not exclude a leadless pacemaker.
+
+**Device-site infection or erosion**
+- Position: Patient seated or lying with the device site exposed; examiner beside them.
+- How: 1. Inspect for redness, swelling, discharge, skin thinning or erosion. 2. With permission, gently palpate around the site for warmth, tenderness or fluctuance.
+- Positive: Local inflammation, discharge or erosion suggests possible device infection; erosion or discharge requires urgent hospital assessment.
+
+**Cardiac device interrogation**
+- Position: Patient seated or lying comfortably; trained clinician beside the patient with the appropriate programmer.
+- How: 1. Use the programmer to communicate with the device. 2. Review battery, lead measurements, pacing, recorded arrhythmias and delivered therapies.
+- Positive: Abnormal battery or lead measurements, pacing findings or recorded events suggest a device problem or clinically relevant arrhythmia and require device-service review.
+
+**Orthostatic blood pressure**
+- Position: Patient supine, then standing with support available; examiner beside them with a correctly sized cuff.
+- How: 1. After at least 5 minutes supine, measure BP and pulse with the arm supported at heart level. 2. Assist the patient to stand and repeat at 1 and 3 minutes, recording symptoms.
+- Positive: A fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes supports orthostatic hypotension.
+
+**Standing heart-rate response**
+- Position: Patient initially supine, then standing safely; examiner beside them.
+- How: 1. Record the resting pulse after at least 5 minutes supine. 2. Monitor pulse and BP during standing for up to 10 minutes when safe, recording symptoms.
+- Positive: In an adult, a sustained heart-rate rise of at least 30 beats/min within 10 minutes suggests possible postural tachycardia syndrome if other criteria are met and orthostatic hypotension and alternative causes are excluded.
+
+**Peak expiratory flow**
+- Position: Patient sitting upright or standing; examiner beside them with the meter.
+- How: 1. Set the meter to zero and ask the patient to inhale maximally, seal their lips around the mouthpiece and blow as hard and fast as possible. 2. Reset and repeat for three acceptable attempts; record the highest reading.
+- Positive: A low reading compared with personal best or predicted suggests reduced expiratory flow; less than 50% is concerning in the appropriate clinical context.
+
+**Pressurised metered-dose inhaler technique**
+- Position: Patient sitting or standing upright; examiner facing them.
+- How: 1. Ask the patient to demonstrate their usual technique. 2. Check that they prepare the inhaler, breathe out, then press once while starting a slow deep breath and hold their breath if comfortable.
+- Positive: Poor coordination, an inadequate breath or incorrect preparation suggests reduced medicine delivery.
+
+**Spacer technique**
+- Position: Patient sitting or standing upright; examiner facing them.
+- How: 1. Ask the patient to demonstrate using the inhaler with the spacer. 2. Check that they give one puff and inhale promptly with one slow deep breath or several normal breaths.
+- Positive: Multiple puffs given together, delayed inhalation or a poor seal suggests reduced medicine delivery.
+
+**Dry-powder inhaler technique**
+- Position: Patient sitting or standing upright; examiner facing them.
+- How: 1. Ask the patient to prepare and demonstrate a dose. 2. Check that they breathe out away from the device, then inhale strongly and deeply through it.
+- Positive: Breathing into the device or inhaling inadequately suggests reduced medicine delivery.
+
 ## Completing the examination
 
 - Help the patient sit or lie down if symptomatic; make them comfortable and restore clothing.

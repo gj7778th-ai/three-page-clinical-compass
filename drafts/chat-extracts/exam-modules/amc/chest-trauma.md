@@ -49,6 +49,64 @@
   - CT may be appropriate for a sufficiently stable patient.
 - **Do not delay treatment** of a clinically suspected tension pneumothorax for imaging.
 
+
+### How to do each special test
+
+**Chest movement and expansion**
+- Position: Patient supine or sitting as tolerated; examiner facing the chest.
+- How: 1. Observe both sides during breathing. 2. If tolerated, place hands symmetrically on the lower chest and compare movement during inspiration.
+- Positive: Reduced movement on one side suggests impaired ventilation, including from pneumothorax, haemothorax or pain.
+
+**Paradoxical chest-wall movement**
+- Position: Patient supine or sitting as tolerated; examiner observing the exposed chest.
+- How: 1. Watch the chest wall during inspiration and expiration.
+- Positive: A segment moves inward during inspiration and outward during expiration, suggesting a flail segment; it may be less apparent during assisted ventilation.
+
+**Sucking chest wound**
+- Position: Patient supine or sitting as tolerated; examiner inspecting the exposed chest.
+- How: 1. Look and listen for air movement through a wound during breathing.
+- Positive: A wound that sucks air or moves with respiration suggests an open pneumothorax.
+
+**Distended neck veins**
+- Position: Patient supine or semi-recumbent as tolerated; examiner beside the patient, viewing the neck.
+- How: 1. Inspect the neck veins while assessing circulation.
+- Positive: Distension with shock may suggest tension pneumothorax or cardiac tamponade; it may be absent with major blood loss.
+
+**Tracheal deviation**
+- Position: Patient supine or semi-recumbent; examiner beside the head or neck.
+- How: 1. Inspect the trachea. 2. Gently palpate its position at the suprasternal notch.
+- Positive: Deviation from the midline may support tension pneumothorax, but is late and inconsistent; do not delay treatment while checking for it.
+
+**Chest-wall tenderness, deformity and instability**
+- Position: Patient supine or sitting as tolerated; examiner beside the exposed chest.
+- How: 1. Gently palpate the clavicles, sternum, ribs and lateral chest wall. 2. Avoid forceful compression or repeated palpation of an unstable segment.
+- Positive: Focal tenderness, deformity or instability suggests fracture. Sternal tenderness or bruising also raises concern for blunt cardiac injury.
+
+**Surgical emphysema**
+- Position: Patient supine or sitting as tolerated; examiner beside the exposed chest and neck.
+- How: 1. Gently palpate the skin over the chest wall and any swelling.
+- Positive: Crackling under the skin suggests subcutaneous air, often from pneumothorax or airway injury.
+
+**Chest percussion**
+- Position: Patient supine or sitting as tolerated; examiner beside the exposed chest.
+- How: 1. Percuss equivalent accessible areas on both sides. 2. Compare the sounds.
+- Positive: Hyperresonance may support pneumothorax; dullness may support haemothorax. Findings can be difficult to interpret in a supine patient or noisy area.
+
+**Breath-sound auscultation**
+- Position: Patient supine or sitting as tolerated; examiner beside the chest.
+- How: 1. Listen over equivalent areas on both sides, including the lateral chest where accessible. 2. Compare breath sounds.
+- Positive: Unilaterally reduced or absent breath sounds may suggest pneumothorax, haemothorax or another chest injury.
+
+**Muffled heart sounds**
+- Position: Patient supine or semi-recumbent; examiner beside the chest.
+- How: 1. Auscultate over the precordium while assessing circulation.
+- Positive: Muffled heart sounds with shock and raised neck veins may suggest cardiac tamponade; the complete combination may be absent.
+
+**Oxygen saturation**
+- Position: Patient in any safe position; examiner beside the patient with access to a digit.
+- How: 1. Apply a pulse oximeter. 2. Check the reading and reassess after interventions.
+- Positive: Low saturation suggests impaired oxygenation; a normal early reading does not exclude serious chest injury.
+
 ## Completing the examination
 
 - Cover and warm the patient. Continue monitoring and reassess **ABCDE**, especially after each intervention or change in condition.

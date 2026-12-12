@@ -32,4 +32,14 @@ class Amc(unittest.TestCase):
             h = (ROOT / f"public/exam-modules/{s}.html").read_text(); self.assertIn("OSCE marking checklist</h", h, s); self.assertIn(s, idx)
         m = (ROOT / "public/exam-modules/amc-stations.html").read_text()
         for slug in set(_re.findall(r'href="/exam/([a-z-]+)"', m)): self.assertTrue((ROOT / f"public/exam-modules/{slug}.html").exists(), slug)
+
+class Courtesy(unittest.TestCase):
+    def test_thank_and_special_test_steps(self):
+        import pathlib
+        d = pathlib.Path("public/exam-modules")
+        for f in ["vertigo-nystagmus", "hand-wrist", "scrotum", "hernia"]:
+            h = (d / f"{f}.html").read_text()
+            self.assertIn("How to do each special test", h)
+            self.assertIn("Thank the patient", h)
+
 if __name__ == "__main__": unittest.main()

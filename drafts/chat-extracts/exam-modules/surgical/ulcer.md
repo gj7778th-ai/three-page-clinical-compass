@@ -44,6 +44,29 @@
 - At ABPI 0.5–0.8, seek specialist advice about modified compression; at **<0.5**, avoid compression and arrange urgent vascular assessment.
 - Consider bedside glucose and other investigations guided by the history and examination. Do not routinely swab an uninfected ulcer; sample suspected infection according to local practice.
 
+
+### How to do each special test
+
+**Ankle–brachial pressure index (ABPI)**
+- Position: Patient supine and rested; examiner beside the patient.
+- How: 1. Use a cuff and Doppler to measure systolic pressure in both arms and both ankle arteries. 2. For each leg, divide the higher ankle pressure by the higher brachial pressure.
+- Positive: ABPI ≤0.90 suggests peripheral arterial disease. A value >1.3 suggests poorly compressible arteries; a normal result can be falsely reassuring in diabetes or kidney disease.
+
+**10 g monofilament test**
+- Position: Patient seated or lying with the foot exposed and eyes closed; examiner at the foot.
+- How: 1. Demonstrate the sensation on intact skin. 2. Apply the monofilament to intact plantar sites until it bends, asking the patient to report each touch; avoid the ulcer and callus.
+- Positive: Failure to feel the filament suggests loss of protective sensation and increased risk of neuropathic foot ulceration.
+
+**Capillary refill**
+- Position: Patient seated or lying comfortably with the limb supported; examiner beside the limb.
+- How: 1. Press a toe or fingernail until it blanches, then release. 2. Observe the time taken for colour to return and compare sides.
+- Positive: Delayed return of colour suggests reduced peripheral perfusion, although a cold environment and other factors can affect the result.
+
+**Toe systolic pressure**
+- Position: Patient supine and rested, with the foot supported; examiner beside the foot.
+- How: 1. Place a small cuff around a toe and a suitable pulse sensor on the toe. 2. Inflate and slowly deflate the cuff, recording the pressure at which the pulse signal returns.
+- Positive: A toe pressure below 30 mmHg in a patient with an ulcer suggests severe ischaemia and impaired healing potential.
+
 ## Completing the examination
 
 - Re-dress the wound appropriately, avoiding an adherent dressing. Provide pressure relief or offloading where indicated.

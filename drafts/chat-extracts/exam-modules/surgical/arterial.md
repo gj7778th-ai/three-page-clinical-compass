@@ -45,6 +45,54 @@
   - A high ABPI, particularly **>1.40**, may indicate non-compressible arteries; this is more common with diabetes or kidney disease.
 - **Toe pressures:** use a toe cuff and suitable sensor when ankle arteries may be non-compressible or for wound assessment. A toe–brachial index **≤0.70** is abnormal; an absolute toe pressure **<30 mmHg** suggests severe ischaemia. Interpret results with the clinical picture.
 
+
+### How to do each special test
+
+**Toe capillary refill**
+- Position: Patient supine with feet exposed; examiner beside the foot.
+- How: 1. Press the toe pulp or nail bed. 2. Release and estimate the time taken for colour to return; compare sides.
+- Positive: Delayed refill suggests reduced perfusion, but cold surroundings and nail disease can affect the result.
+
+**Abdominal aortic palpation**
+- Position: Patient supine with abdomen exposed; examiner beside the patient.
+- How: 1. Gently palpate the aorta above the umbilicus for width and pulsation. 2. Do not repeatedly press on a suspected aneurysm.
+- Positive: A widened aorta or expansile pulsation suggests an abdominal aortic aneurysm. Escalate urgently if symptomatic or expansile.
+
+**Peripheral pulse palpation**
+- Position: Patient supine and relaxed; examiner beside the limb, with the knee slightly flexed for the popliteal pulse.
+- How: 1. Palpate and compare femoral, popliteal, posterior tibial and dorsalis pedis pulses. 2. Record each as normal, reduced or absent.
+- Positive: Reduced or absent pulses suggest arterial disease, particularly when asymmetric; assess alongside other findings.
+
+**Pedal Doppler pulse assessment**
+- Position: Patient supine with the foot exposed; examiner beside the foot.
+- How: 1. Apply gel over the pedal artery. 2. Use the Doppler probe to locate and document its signal.
+- Positive: An absent signal raises concern for impaired arterial flow. A detectable signal alone does not exclude significant disease.
+
+**Aortic and femoral bruits**
+- Position: Patient supine with abdomen and groins exposed; examiner beside the patient.
+- How: 1. Place the stethoscope over the abdominal aorta and then each femoral artery. 2. Listen for a bruit.
+- Positive: A bruit suggests turbulent arterial flow, but does not establish the degree of stenosis.
+
+**Buerger test**
+- Position: Patient initially supine with legs exposed; examiner beside the legs.
+- How: 1. Elevate both legs to about 45° for up to 1–2 minutes and note the lowest angle at which pallor appears. 2. Ask the patient to sit with legs dependent and observe colour return; stop or modify the manoeuvre if painful or unsafe.
+- Positive: Elevation pallor, especially below about 20°, suggests severe arterial insufficiency. Delayed colour return followed by dependent rubor supports arterial insufficiency.
+
+**Ankle–brachial pressure index (ABPI)**
+- Position: Patient rested and supine; examiner beside the patient.
+- How: 1. Use cuffs and Doppler to measure systolic pressures in both brachial, dorsalis pedis and posterior tibial arteries. 2. For each leg, divide the higher ankle pressure by the higher brachial pressure.
+- Positive: ABPI ≤0.90 supports peripheral arterial disease. A value >1.40 may indicate non-compressible arteries; a normal resting result does not exclude disease.
+
+**Toe pressure and toe–brachial index**
+- Position: Patient rested and supine with feet and arms accessible; examiner beside the patient.
+- How: 1. Measure toe systolic pressure using a toe cuff and suitable sensor. 2. For the toe–brachial index, divide toe pressure by the higher brachial systolic pressure.
+- Positive: A toe–brachial index ≤0.70 is abnormal; toe pressure <30 mmHg suggests severe ischaemia in the clinical context.
+
+**Six Ps of acute limb ischaemia**
+- Position: Patient comfortable with the affected limb exposed; examiner beside the limb.
+- How: 1. Ask about pain and altered sensation. 2. Inspect and assess colour, pulses, temperature, sensation and movement.
+- Positive: Pain, pallor, pulselessness, paraesthesia, paralysis or coldness may indicate acute limb ischaemia. Do not wait for all six: arrange immediate emergency vascular assessment.
+
 ## Completing the examination
 
 - Help the patient dress and ensure they are comfortable.

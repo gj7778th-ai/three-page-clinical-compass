@@ -55,6 +55,109 @@ Demonstrate each movement and compare the two sides:
 - Taste testing is not required in every routine examination and should not delay urgent assessment.
 - Consider a broader cranial nerve and limb neurological examination, guided by symptoms. The corneal reflex is not routinely needed; it tests the sensory V1 and motor VII pathways.
 
+
+### How to do each special test
+
+**Facial asymmetry at rest**
+- Position: Patient sitting at eye level; examiner facing them in good light.
+- How: 1. Observe the face at rest and during conversation. 2. Compare the nasolabial folds and mouth position.
+- Positive: A flattened nasolabial fold or drooping mouth suggests ipsilateral facial weakness.
+
+**Reduced spontaneous blinking**
+- Position: Patient sitting comfortably; examiner facing them.
+- How: 1. Observe both eyes during conversation. 2. Compare spontaneous blinking.
+- Positive: Reduced blinking on one side suggests facial weakness and may increase corneal exposure.
+
+**Synkinesis and involuntary facial movement**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Observe the face at rest and during movements. 2. Ask the patient to close their eyes and watch the mouth.
+- Positive: An associated movement, such as the mouth moving during eye closure, suggests synkinesis from aberrant recovery or chronic facial nerve dysfunction.
+
+**Ear vesicles or crusting**
+- Position: Patient sitting; examiner beside or facing them with good light.
+- How: 1. Inspect both external ears. 2. If equipment is available, inspect the ear canals without pressing on painful lesions.
+- Positive: Vesicles or crusting with ear pain and facial weakness suggest possible Ramsay Hunt syndrome; their absence does not exclude it.
+
+**Parotid or upper neck mass**
+- Position: Patient sitting with the face, ears and upper neck exposed; examiner facing them.
+- How: 1. Inspect and gently palpate both parotid regions and the upper neck, checking for tenderness first. 2. If a mass is present, assess its site, size, consistency, mobility and tenderness.
+- Positive: A parotid mass with facial weakness suggests a structural lesion, including possible malignancy, and warrants urgent assessment.
+
+**Eyebrow elevation and forehead wrinkling**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to raise both eyebrows and wrinkle the forehead. 2. Compare the sides.
+- Positive: Reduced movement on the weak side suggests peripheral facial nerve weakness.
+
+**Gentle eye closure**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to close their eyes gently as if sleeping. 2. Look for a gap between the lids.
+- Positive: Incomplete closure suggests orbicularis oculi weakness and a risk of corneal drying and injury.
+
+**Tight eye closure**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to close both eyes tightly. 2. Gently try to open each pair of lids, comparing resistance without pressing on the eyeballs.
+- Positive: Reduced resistance on one side suggests ipsilateral facial nerve weakness.
+
+**Bell phenomenon**
+- Position: Patient sitting; examiner facing them at eye level.
+- How: 1. Ask the patient to close their eyes. 2. If closure is incomplete, observe the visible globe.
+- Positive: Upward movement of the globe is Bell phenomenon, a normal protective response. Its absence with incomplete closure may increase corneal exposure risk.
+
+**Smile and show teeth**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to smile and show their teeth. 2. Compare movement at both corners of the mouth.
+- Positive: Reduced movement or flattening on one side suggests ipsilateral lower facial weakness.
+
+**Cheek puff and lip seal**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to puff out both cheeks. 2. Look for escaping air and gently press each cheek.
+- Positive: Air leakage or inability to maintain inflation suggests weakness of lip seal or facial muscles.
+
+**Lip pursing or whistling**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask the patient to purse their lips or whistle. 2. Compare the shape and movement of the mouth.
+- Positive: Asymmetric pursing or a poor lip seal suggests facial weakness.
+
+**Platysma contraction**
+- Position: Patient sitting with the neck exposed; examiner facing them.
+- How: 1. Ask the patient to tense their neck. 2. Compare platysma movement on both sides.
+- Positive: Reduced contraction on one side suggests ipsilateral facial nerve weakness.
+
+**Forehead sparing**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Compare eyebrow elevation and forehead wrinkling. 2. Compare these with lower facial movement when the patient smiles.
+- Positive: Preserved forehead movement with contralateral lower facial weakness suggests a central lesion. Whole-face weakness usually suggests a peripheral palsy, but the pattern is not definitive.
+
+**Hyperacusis**
+- Position: Patient sitting; examiner facing them.
+- How: 1. Ask whether ordinary sounds seem unusually loud. 2. Ask which side is affected.
+- Positive: Sounds perceived as unusually loud may suggest facial nerve involvement affecting the stapedius pathway.
+
+**Bedside hearing screen**
+- Position: Patient sitting; examiner positioned beside and slightly behind them.
+- How: 1. Ask the patient to cover one ear and repeat whispered words or numbers presented to the other. 2. Repeat on the opposite side and compare.
+- Positive: Reduced ability to repeat sounds on one side suggests hearing impairment requiring further assessment.
+
+**Anterior tongue taste testing**
+- Position: Patient sitting with their tongue protruded; examiner facing them.
+- How: 1. Apply a familiar sweet or salty solution separately to each side of the anterior tongue, avoiding cross-contamination. 2. Ask the patient to identify the taste without withdrawing the tongue, rinsing between tests.
+- Positive: Reduced or altered taste on one side may suggest involvement of facial nerve taste fibres proximal to the relevant branch.
+
+**Corneal reflex**
+- Position: Patient sitting and looking away from the side being tested; examiner beside them.
+- How: 1. Approach from the side with a fine wisp of clean cotton and lightly touch the peripheral cornea, avoiding the eyelashes. 2. Observe blinking in both eyes and repeat on the other side.
+- Positive: An absent blink may indicate a sensory V1 or motor VII pathway deficit. This reflex is not routinely needed in facial nerve examination.
+
+**House–Brackmann facial function grading**
+- Position: Patient sitting; examiner facing them in good light.
+- How: 1. Observe facial symmetry at rest and movement with effort, including eye closure. 2. Assign a grade from I to VI and document eye closure and synkinesis separately.
+- Positive: Grades II–VI indicate increasing dysfunction: mild, moderate, moderately severe, severe and total paralysis, respectively; grade I is normal.
+
+**Associated neurological signs**
+- Position: Patient sitting or positioned safely for the relevant examination; examiner facing them.
+- How: 1. Assess cranial nerves and limbs according to symptoms. 2. Check for associated weakness, diplopia or ataxia.
+- Positive: Facial weakness with limb weakness, diplopia or ataxia suggests a possible central neurological lesion; sudden symptoms require emergency stroke assessment.
+
 ## Completing the examination
 
 - Thank the patient, help them dress or reposition, and perform hand hygiene.

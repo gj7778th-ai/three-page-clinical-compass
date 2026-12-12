@@ -49,6 +49,64 @@
 - Apply gel and position the probe over a superficial junction or vein. In a standing patient, gently compress and release the calf distal to the probe.
 - Flow after release may indicate **reflux**. Handheld Doppler is operator-dependent and cannot reliably map the venous system or exclude DVT.
 
+
+### How to do each special test
+
+**Cough impulse**
+- Position: Patient standing; examiner facing the groin.
+- How: 1. Place fingers over the swelling at the saphenofemoral junction. 2. Ask the patient to cough.
+- Positive: An expansile impulse may indicate a saphena varix or junctional incompetence, but is not diagnostic; consider a hernia.
+
+**Trendelenburg test**
+- Position: Patient initially supine, then standing with support; examiner beside the leg.
+- How: 1. Elevate the leg to empty superficial veins and apply a high-thigh tourniquet without obstructing arterial flow. 2. Ask the patient to stand; observe filling before and after releasing the tourniquet. Avoid if DVT is suspected.
+- Positive: Rapid filling before release suggests reflux from below the tourniquet; rapid filling from above after release suggests proximal superficial reflux. Duplex ultrasound is more reliable.
+
+**Multiple tourniquet tests**
+- Position: Patient initially supine, then standing with support; examiner beside the leg.
+- How: 1. Elevate the leg to empty the veins and apply superficial tourniquets at selected levels. 2. Ask the patient to stand and observe filling between them. Avoid if DVT is suspected.
+- Positive: Filling between tourniquets may localise reflux, including through an incompetent perforator. Interpretation is unreliable; use duplex ultrasound.
+
+**Perthes test**
+- Position: Patient standing, with room to walk; examiner beside the patient.
+- How: 1. Apply a tourniquet to compress superficial veins without obstructing deep flow. 2. Ask the patient to walk or exercise the calf. Avoid if DVT is suspected.
+- Positive: Pain or increased vein distension may suggest impaired deep drainage but is non-specific. Emptying suggests drainage into the deep system; the test cannot diagnose or exclude DVT.
+
+**Handheld Doppler assessment**
+- Position: Patient standing with support; examiner beside the leg.
+- How: 1. Apply gel and place the probe over a superficial junction or vein. 2. Gently compress and release the calf distal to the probe.
+- Positive: Flow heard after release may indicate reflux. The test is operator-dependent and cannot reliably map veins or exclude DVT.
+
+**Venous duplex ultrasound**
+- Position: Patient positioned to allow access to the leg; standing or supported upright for reflux assessment, or lying for DVT assessment. The examiner stands or sits beside the leg.
+- How: 1. Apply gel and scan the relevant veins with an ultrasound probe. 2. Assess flow and reflux, or compress deep veins when investigating DVT.
+- Positive: Reversed flow suggests reflux; a deep vein that does not compress normally suggests DVT.
+
+**Ankle–brachial pressure index**
+- Position: Patient resting supine; examiner beside the patient.
+- How: 1. Use cuffs and a Doppler probe to measure systolic pressures in both arms and at the ankles. 2. Divide the higher ankle pressure for each leg by the higher brachial pressure.
+- Positive: An index below 0.9 suggests peripheral arterial disease; a high index may indicate poorly compressible arteries and an unreliable result. Assess arterial supply before recommending compression.
+
+**D-dimer**
+- Position: Patient seated or lying; clinician or phlebotomist beside the patient.
+- How: 1. Take a venous blood sample. 2. Interpret the result alongside clinical probability and the local investigation pathway.
+- Positive: An elevated result may occur with thrombosis but is non-specific; further investigation is usually needed.
+
+**Two-level DVT Wells score**
+- Position: Patient seated or supine for history and leg examination; clinician beside the patient.
+- How: 1. Assess the listed DVT risk factors and examination features, adding one point for each. 2. Subtract two points if another diagnosis is at least as likely.
+- Positive: A score of 2 or more makes DVT likely and warrants urgent ultrasound; a lower score makes DVT unlikely but does not exclude it.
+
+**Pitting oedema**
+- Position: Patient supine with legs accessible; examiner beside the legs.
+- How: 1. Press firmly over the lower leg or ankle. 2. Release and look for a persistent indentation.
+- Positive: An indentation suggests oedema. If confined to the symptomatic leg, it can occur with DVT but is not diagnostic.
+
+**Calf circumference comparison**
+- Position: Patient supine with both calves relaxed and exposed; examiner beside the legs.
+- How: 1. Measure both calves at the same distance below the tibial tuberosities. 2. Compare the measurements.
+- Positive: Swelling of more than 3 cm compared with the other calf is a DVT Wells criterion, but does not diagnose DVT on its own.
+
 ## Completing the examination
 
 - Help the patient dress, thank them and explain the main findings and next steps.

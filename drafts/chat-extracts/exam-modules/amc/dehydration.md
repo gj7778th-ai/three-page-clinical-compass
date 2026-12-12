@@ -42,6 +42,129 @@
   - Do not stand an unstable or very young patient; a negative test does not exclude dehydration.
 - Consider bedside glucose and laboratory electrolytes, urea and creatinine in moderate or severe illness, prolonged losses, suspected electrolyte disturbance or when intravenous fluids are required.
 
+
+### How to do each special test
+
+**Weight change**
+- Position: Patient on scales; examiner beside them.
+- How: 1. Weigh the patient and compare with a recent reliable well weight, allowing for clothing and scale differences. 2. Calculate loss as a percentage of the well weight.
+- Positive: Acute loss supports dehydration: approximately 3–5% suggests mild, 6–9% moderate and 10% or more severe dehydration. These ranges are approximate.
+
+**Postural blood pressure**
+- Position: Patient initially supine, then standing; examiner beside them.
+- How: 1. Measure blood pressure after lying supine. 2. If safe, help the patient stand and repeat within three minutes, asking about dizziness.
+- Positive: A fall of ≥20 mmHg systolic or ≥10 mmHg diastolic, or reproduced dizziness, supports volume depletion. A negative result does not exclude it.
+
+**Capillary refill time**
+- Position: Patient resting with a fingertip or central site accessible; examiner beside them.
+- How: 1. Press the site for about five seconds. 2. Release and count until colour returns.
+- Positive: Refill taking three seconds or longer is concerning for reduced perfusion; interpret with temperature, technique and other findings.
+
+**Skin turgor**
+- Position: Patient resting with abdomen or forearm exposed; examiner beside them.
+- How: 1. Gently pinch a fold of skin. 2. Release and observe its return.
+- Positive: Slow recoil supports dehydration but is less reliable in older adults, malnutrition and some chronic conditions.
+
+**Sunken fontanelle**
+- Position: Infant resting with the head accessible; examiner beside them.
+- How: 1. Inspect the open anterior fontanelle. 2. Gently feel it.
+- Positive: A sunken fontanelle supports dehydration; it cannot be assessed once closed.
+
+**Sunken eyes**
+- Position: Patient facing the examiner.
+- How: 1. Inspect the eyes and surrounding tissues.
+- Positive: Eyes appearing sunken support dehydration when combined with other findings.
+
+**Reduced tears**
+- Position: Child facing the examiner, with a parent or carer present.
+- How: 1. Observe for tears if the child cries. 2. Ask the carer about a change from usual.
+- Positive: Fewer tears than usual support dehydration; young infants may not normally produce visible tears.
+
+**Dry lips**
+- Position: Patient facing the examiner.
+- How: 1. Inspect the lips.
+- Positive: Dry lips may support dehydration but are not reliable alone.
+
+**Dry mucous membranes and tongue**
+- Position: Patient facing the examiner, mouth open.
+- How: 1. Inspect the oral mucosa and tongue for moisture.
+- Positive: Dryness supports dehydration, although mouth breathing can also cause it.
+
+**Altered mental state and reduced activity**
+- Position: Patient at rest; examiner facing them, with a carer involved for a child.
+- How: 1. Observe alertness, interaction and activity. 2. Speak to the patient and ask the carer about any change.
+- Positive: Irritability, lethargy, confusion or reduced responsiveness suggests significant illness; assess urgently for shock, hypoglycaemia or electrolyte disturbance.
+
+**Tachypnoea and respiratory distress**
+- Position: Patient resting in a position of comfort; examiner beside them.
+- How: 1. Observe breathing and count the respiratory rate. 2. Look for increased work of breathing.
+- Positive: Tachypnoea may indicate significant illness; severe respiratory distress requires immediate escalation.
+
+**Pallor**
+- Position: Patient exposed sufficiently for inspection; examiner beside them.
+- How: 1. Inspect skin colour in suitable lighting.
+- Positive: Pallor may indicate circulatory compromise or another cause of illness.
+
+**Mottling**
+- Position: Patient exposed sufficiently for inspection; examiner beside them.
+- How: 1. Inspect the skin, particularly the limbs, for patchy discolouration.
+- Positive: Mottling may indicate reduced perfusion and possible shock.
+
+**Peripheral temperature**
+- Position: Patient resting with hands or feet accessible; examiner beside them.
+- How: 1. Feel the peripheries and assess their warmth.
+- Positive: Cool peripheries may indicate reduced perfusion, although ambient temperature also matters.
+
+**Pulse rate and quality**
+- Position: Patient resting with a peripheral pulse accessible; examiner beside them.
+- How: 1. Palpate a peripheral pulse. 2. Assess its rate and strength.
+- Positive: Tachycardia or a weak pulse may indicate volume depletion; absent peripheral pulses are an emergency sign.
+
+**Blood pressure**
+- Position: Patient resting with an appropriately sized cuff on the arm; examiner beside them.
+- How: 1. Measure blood pressure and compare it with the expected range for age and context.
+- Positive: Hypotension suggests significant circulatory compromise; normal blood pressure does not exclude severe dehydration, particularly in children.
+
+**Reduced urine output**
+- Position: Patient or carer facing the examiner; a urine collection device or nappy may be available.
+- How: 1. Ask about recent urine, wet nappies and usual output. 2. Review measured output if available.
+- Positive: Falling output, or less than about 1 mL/kg/hour in infants or 0.5 mL/kg/hour in older children and adults, suggests reduced intake or perfusion.
+
+**Fever**
+- Position: Patient resting; examiner beside them.
+- How: 1. Measure temperature using an appropriate device and site.
+- Positive: Fever may contribute to fluid loss or suggest an underlying infection; it does not establish dehydration.
+
+**Abdominal tenderness**
+- Position: Patient supine with the abdomen exposed; examiner beside them.
+- How: 1. Gently palpate the abdomen if indicated by the history. 2. Watch for discomfort.
+- Positive: Localised or generalised tenderness may indicate an underlying abdominal cause of illness.
+
+**Abdominal distension**
+- Position: Patient supine with the abdomen exposed; examiner beside them.
+- How: 1. Inspect the abdomen and, if indicated, gently examine it.
+- Positive: A visibly distended abdomen may indicate an underlying abdominal problem requiring further assessment.
+
+**Bilious vomiting**
+- Position: Patient or carer facing the examiner.
+- How: 1. Ask about and, if available, inspect the vomit.
+- Positive: Green, bilious vomit requires urgent assessment for a possible abdominal obstruction.
+
+**Blood in stool**
+- Position: Patient or carer facing the examiner.
+- How: 1. Ask about and, if available, inspect the stool or nappy.
+- Positive: Visible blood requires urgent assessment for an underlying cause.
+
+**Bedside glucose**
+- Position: Patient resting with a fingertip accessible; examiner beside them.
+- How: 1. Clean the site and obtain a capillary blood sample. 2. Test it with a bedside glucose meter.
+- Positive: Low glucose, particularly below 4 mmol/L, suggests hypoglycaemia and needs prompt treatment; it does not establish dehydration.
+
+**Electrolytes, urea and creatinine**
+- Position: Patient seated or lying with a suitable vein accessible; examiner beside them.
+- How: 1. Take a venous blood sample when indicated. 2. Review the results alongside the clinical assessment.
+- Positive: Electrolyte abnormalities or raised urea and creatinine may indicate complications or impaired kidney function; results require clinical interpretation.
+
 ## Completing the examination
 
 - Re-cover the patient, ensure comfort and thank the patient and carer.

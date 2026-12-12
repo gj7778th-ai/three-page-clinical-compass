@@ -2,20 +2,25 @@
 // A bank is a view over the Exam Studio pool: formats that suit the exam plus topic-focus keywords; items and IDs are unchanged.
 import type { Format, Item } from "./examStudio";
 
-export type ExamBank = { id: string; name: string; country: string; format: string; standard: string; formats: Format[]; focus: string[]; recommendations: string[]; match: RegExp };
+export type BankPart = { label: string; format: Format; clinical?: boolean };
+export type ExamBank = { parts?: BankPart[]; level?: "entry" | "postgraduate"; id: string; name: string; country: string; format: string; standard: string; formats: Format[]; focus: string[]; recommendations: string[]; match: RegExp };
 
 export const EXAM_BANKS: ExamBank[] = [
-  { id: "amc", name: "Misc topics (MCQ and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
+  { id: "amc", name: "AMC (MCQ and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
     focus: ["Adult medicine", "Surgery and emergency", "Women's health", "Paediatrics", "Mental health", "Focused examination", "Ethics and medicolegal", "Unusual presentations of common illness"],
     recommendations: ["Practise history, examination, diagnostic formulation and management/counselling stations.", "Prepare unusual presentations of common diseases, emergencies and ethics, not just diagnoses.", "Use Australian context: interpreters, Aboriginal and Torres Strait Islander health, cultural safety, notifiable diseases."],
     match: /./ },
-  { id: "plab2", name: "PLAB 2", country: "United Kingdom", format: "16 scenarios, 8 min each", standard: "Foundation Year 2", formats: ["osce", "mcq"],
+  { id: "plab2", name: "PLAB (PLAB 1 and PLAB 2)", country: "United Kingdom", format: "16 scenarios, 8 min each", standard: "Foundation Year 2", formats: ["osce", "mcq"],
     focus: ["Communication and safe management", "Acute medicine and surgery", "Early pregnancy", "Dermatology", "Professional integrity", "Prescribing"],
     recommendations: ["Emphasise interpersonal skills, safe prescribing and professional behaviour.", "Include telephone and relative conversations, confidentiality and complaints.", "Use UK-style pathways (NICE, BNF) when practising, while Australian guidance stays the reference here."],
     match: /communicat|confidential|complain|prescrib|ectopic|miscarriage|pre-?eclampsia|fetal movement|melanoma|eczema|psoria|cellulitis|acute abdomen|hernia|retention|post-?op|jaundice|gi bleed|dysphag/i },
-  { id: "nac", name: "NAC OSCE / MCCQE Part I", country: "Canada", format: "NAC clinical OSCE; MCCQE written MCQ", standard: "Residency entry", formats: ["osce", "mcq"],
+  { id: "nac", name: "NAC OSCE", country: "Canada", format: "NAC clinical OSCE", standard: "Residency entry", formats: ["osce"],
     focus: ["Medicine and surgery", "Psychiatry and addiction", "Ethics and capacity", "Social determinants", "Inclusive care"],
     recommendations: ["Cover capacity, consent, confidentiality and professional boundaries.", "Include social determinants: homelessness, cost of medicines, cannabis-related illness.", "Practise environmental and travel-related presentations."],
+    match: /capacity|consent|boundar|homeless|afford|cannabis|frostbite|lyme|sickle|gender|suicid|schizo|addict|heart failure|copd|appendic|obstruct/i },
+  { id: "mccqe", name: "MCCQE", country: "Canada", format: "MCCQE written MCQ and clinical decision-making", standard: "Residency entry", formats: ["mcq"],
+    focus: ["Medicine and surgery", "Psychiatry and addiction", "Ethics and capacity", "Population health"],
+    recommendations: ["Practise single-best-answer questions across all disciplines.", "Include ethics, capacity and social determinants of health."],
     match: /capacity|consent|boundar|homeless|afford|cannabis|frostbite|lyme|sickle|gender|suicid|schizo|addict|heart failure|copd|appendic|obstruct/i },
   { id: "nzrex", name: "NZREX Clinical", country: "New Zealand", format: "Clinical OSCE", standard: "Internship entry", formats: ["osce", "mcq"],
     focus: ["Communication and professionalism", "Rheumatic fever prevention", "Bronchiectasis", "Leptospirosis and environmental illness", "Māori and Pacific equity"],
@@ -47,6 +52,23 @@ export const EXAM_BANKS: ExamBank[] = [
     match: /prevent|screen|depress|anxiety|chronic|choosing wisely|low.value|assisted dying|vad|capacity|family/i },
 ];
 
+// Owner 12 Dec 2026: each exam's parts are highlighted and drive the per-format exam picker.
+const PARTS: Record<string, { level: "entry" | "postgraduate"; parts: BankPart[] }> = {
+  amc: { level: "entry", parts: [{ label: "AMC MCQ", format: "mcq" }, { label: "AMC OSCE", format: "osce", clinical: true }] },
+  plab2: { level: "entry", parts: [{ label: "PLAB 1", format: "mcq" }, { label: "PLAB 2", format: "osce", clinical: true }] },
+  nac: { level: "entry", parts: [{ label: "NAC OSCE", format: "osce", clinical: true }] },
+  mccqe: { level: "entry", parts: [{ label: "MCCQE", format: "mcq" }] },
+  nzrex: { level: "entry", parts: [{ label: "NZREX OSCE", format: "osce", clinical: true }] },
+  mrcgp: { level: "postgraduate", parts: [{ label: "AKT", format: "mcq" }, { label: "SCA", format: "cce", clinical: true }] },
+  "mrcgp-int": { level: "postgraduate", parts: [{ label: "MRCGP[INT] written", format: "mcq" }, { label: "MRCGP[INT] OSCE", format: "osce", clinical: true }] },
+  fracgp: { level: "postgraduate", parts: [{ label: "AKT MCQ", format: "mcq" }, { label: "AKT EMQ", format: "emq" }, { label: "KFP", format: "kfp" }, { label: "CCE", format: "cce", clinical: true }] },
+  facrrm: { level: "postgraduate", parts: [{ label: "MCQ", format: "mcq" }, { label: "StAMPS", format: "stamps", clinical: true }] },
+  frnzcgp: { level: "postgraduate", parts: [{ label: "GPEP written", format: "mcq" }, { label: "Clinical", format: "cce", clinical: true }] },
+  ccfp: { level: "postgraduate", parts: [{ label: "SAMP / written", format: "mcq" }, { label: "KFP-style", format: "kfp" }, { label: "SOO", format: "cce", clinical: true }] },
+};
+for (const b of EXAM_BANKS) { const p = PARTS[b.id]; if (p) { b.parts = p.parts; b.level = p.level; b.formats = [...new Set(p.parts.map((x) => x.format))]; } }
+/** Banks offering a format, with the part label shown in that format's exam picker. */
+export const banksForFormat = (fmt: Format) => EXAM_BANKS.flatMap((b) => { const part = b.parts?.find((p) => p.format === fmt); return part ? [{ bank: b, part }] : []; });
 export const bankById = (id: string) => EXAM_BANKS.find((b) => b.id === id);
 /** Whether an item belongs to the bank: its format suits the exam and its content matches the exam's focus. */
 export function inBank(bank: ExamBank, fmt: Format, item: Item): boolean {

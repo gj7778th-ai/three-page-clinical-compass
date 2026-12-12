@@ -38,6 +38,144 @@
 - **Mental state:** assess attention and orientation through conversation. If concerned, ask the patient to perform a simple attention task. Describe any drowsiness, confusion or asterixis; do not assume every altered mental state is hepatic encephalopathy.
 - If a dilated abdominal vein is visible, the direction of flow can be assessed by emptying a short segment between two fingers and releasing each end in turn.
 
+
+### How to do each special test
+
+**Muscle wasting**
+- Position: Patient seated or reclining; examiner facing them.
+- How: 1. Inspect the temples, shoulders, chest and limbs for loss of muscle bulk.
+- Positive: Reduced muscle bulk suggests wasting, which may accompany malnutrition or advanced chronic disease.
+
+**Jaundice**
+- Position: Patient seated or reclining in good light; examiner facing them.
+- How: 1. Inspect the sclerae. 2. Ask the patient to raise their tongue and inspect underneath.
+- Positive: Yellow discolouration suggests raised bilirubin from liver disease, biliary obstruction or haemolysis.
+
+**Scratch marks**
+- Position: Patient seated or reclining with the affected skin exposed; examiner alongside.
+- How: 1. Inspect the skin, particularly accessible areas of the limbs and trunk, for linear marks.
+- Positive: Linear excoriations suggest scratching due to pruritus, which can occur with cholestasis.
+
+**Bruising**
+- Position: Patient seated or reclining with the relevant skin exposed; examiner alongside.
+- How: 1. Inspect the skin for bruises or other evidence of bleeding.
+- Positive: Unexplained bruising may suggest a bleeding tendency, including thrombocytopenia or impaired clotting.
+
+**Skin pigmentation**
+- Position: Patient seated or reclining with the relevant skin exposed; examiner alongside.
+- How: 1. Inspect for generalised or localised pigmentation.
+- Positive: Increased pigmentation is nonspecific but may accompany some chronic liver diseases.
+
+**Palmar erythema**
+- Position: Patient seated or reclining with palms facing upwards; examiner facing them.
+- How: 1. Inspect both palms, especially the bases of the thumbs and little fingers.
+- Positive: Symmetrical redness suggests palmar erythema, which may occur in chronic liver disease but is nonspecific.
+
+**Leuconychia**
+- Position: Patient seated or reclining with hands supported; examiner facing them.
+- How: 1. Inspect the fingernail plates.
+- Positive: White discolouration of the nails may accompany chronic liver disease but has other causes.
+
+**Clubbing**
+- Position: Patient seated or reclining with hands supported; examiner facing them.
+- How: 1. Inspect the fingers from the side for changes in the nail angle and fingertips.
+- Positive: Bulbous fingertips with increased nail curvature suggest clubbing, which has hepatic and non-hepatic causes.
+
+**Dupuytren contracture**
+- Position: Patient seated or reclining with palms exposed; examiner facing them.
+- How: 1. Inspect and palpate the palms for cords. 2. Ask the patient to straighten their fingers.
+- Positive: Palmar cords with fixed finger flexion suggest Dupuytren contracture, which may accompany chronic liver disease.
+
+**Asterixis**
+- Position: Patient seated or reclining; examiner facing them.
+- How: 1. Ask the patient to extend both arms, bend the wrists back and spread the fingers. 2. Observe for lapses in posture.
+- Positive: Irregular, brief downward flaps suggest asterixis; with impaired attention, this may indicate hepatic encephalopathy or another metabolic disturbance.
+
+**Spider naevi**
+- Position: Patient seated or reclining with the face, neck and upper chest exposed; examiner facing them.
+- How: 1. Inspect for a central red point with radiating vessels. 2. Press the centre and release.
+- Positive: Blanching on central pressure followed by refill from the centre supports a spider naevus, which may occur in chronic liver disease.
+
+**Gynaecomastia**
+- Position: Patient seated or reclining with the chest exposed and consent obtained; examiner facing them.
+- How: 1. Inspect both breasts for enlargement, maintaining dignity.
+- Positive: Male breast enlargement suggests gynaecomastia, which may accompany chronic liver disease but has other causes.
+
+**Reduced body hair**
+- Position: Patient seated or reclining with the chest appropriately exposed; examiner facing them.
+- How: 1. Inspect the chest for reduced hair distribution.
+- Positive: Reduced body hair may accompany chronic liver disease or altered hormone metabolism but is nonspecific.
+
+**Abdominal distension**
+- Position: Patient lying flat if tolerated, with the abdomen exposed; examiner at the bedside.
+- How: 1. Inspect the abdominal contour from the end and side of the bed.
+- Positive: A protuberant abdomen suggests distension, which may be due to ascites or other causes.
+
+**Abdominal scars**
+- Position: Patient lying flat with the abdomen exposed; examiner at the bedside.
+- How: 1. Inspect the abdomen for surgical or other scars.
+- Positive: A scar suggests previous surgery or injury and may help explain other abdominal findings.
+
+**Abdominal hernia**
+- Position: Patient lying flat with the abdomen exposed; examiner at the bedside.
+- How: 1. Inspect the abdominal wall and umbilicus for a localised bulge.
+- Positive: A focal protrusion suggests a hernia, which may occur with raised intra-abdominal pressure.
+
+**Caput medusae**
+- Position: Patient lying flat with the abdomen exposed; examiner at the bedside.
+- How: 1. Inspect the abdominal wall, particularly around the umbilicus, for dilated veins.
+- Positive: Prominent veins radiating from the umbilicus suggest caput medusae and possible portal hypertension.
+
+**Pitting oedema**
+- Position: Patient lying or sitting with the lower legs exposed; examiner beside the legs.
+- How: 1. Press firmly over a shin or ankle. 2. Release and inspect for an indentation; repeat on the other side.
+- Positive: A persistent indentation indicates pitting oedema; bilateral oedema may accompany liver, cardiac, renal or other disease.
+
+**Liver palpation**
+- Position: Patient lying flat with knees comfortably relaxed; examiner on the patient’s right.
+- How: 1. Start in the right iliac fossa and move towards the right costal margin as the patient breathes in. 2. If an edge is felt, assess its tenderness, consistency and surface.
+- Positive: An enlarged or irregular liver may suggest chronic liver disease or malignancy; a palpable edge alone does not establish enlargement.
+
+**Spleen palpation**
+- Position: Patient lying flat; examiner on the patient’s right.
+- How: 1. Start in the right iliac fossa and move diagonally towards the left costal margin during inspiration. 2. If not felt, repeat with the patient partly rolled onto their right side.
+- Positive: A palpable spleen suggests splenomegaly, which may reflect portal hypertension or another cause.
+
+**Abdominal tenderness**
+- Position: Patient lying flat with the abdomen exposed; examiner on the patient’s right.
+- How: 1. Ask about pain and palpate gently in each quadrant, examining any painful area last. 2. Palpate more deeply only if comfortable.
+- Positive: Pain on palpation indicates tenderness and warrants assessment of its site and cause.
+
+**Abdominal mass**
+- Position: Patient lying flat with the abdomen exposed; examiner on the patient’s right.
+- How: 1. Palpate the abdomen systematically, starting lightly. 2. Assess any mass felt without causing significant pain.
+- Positive: A distinct palpable mass suggests an enlarged organ or another abdominal lesion and requires further assessment.
+
+**Liver percussion**
+- Position: Patient lying flat with the abdomen exposed; examiner on the patient’s right.
+- How: 1. Percuss along the right midclavicular line to estimate the upper and lower limits of liver dullness. 2. Interpret this with palpation.
+- Positive: An increased span of dullness may suggest hepatomegaly, although displacement and other factors can affect the estimate.
+
+**Shifting dullness**
+- Position: Patient lying flat with the abdomen exposed; examiner at the bedside.
+- How: 1. Percuss from the centre towards a flank and note where resonance becomes dull. 2. Ask the patient to roll away, wait briefly and percuss again.
+- Positive: Dullness moving to the dependent side suggests free intraperitoneal fluid.
+
+**Fluid thrill**
+- Position: Patient lying flat with a markedly distended abdomen exposed; examiner at the bedside.
+- How: 1. Ask the patient or an assistant to place the edge of a hand firmly along the abdominal midline. 2. Place one hand on a flank and tap the opposite flank.
+- Positive: An impulse felt by the receiving hand suggests a large volume of ascites.
+
+**Mental state assessment**
+- Position: Patient seated or reclining; examiner facing them in a quiet setting.
+- How: 1. Assess orientation and alertness through conversation. 2. If concerned, ask the patient to perform a simple attention task.
+- Positive: Drowsiness, confusion or impaired attention may indicate encephalopathy but has many other possible causes.
+
+**Abdominal vein flow direction**
+- Position: Patient lying flat with a dilated abdominal vein exposed; examiner at the bedside.
+- How: 1. Empty a short vein segment between two fingers. 2. Release each end in turn and observe which release allows the segment to refill.
+- Positive: Flow away from the umbilicus in radiating veins supports caput medusae and possible portal hypertension.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and perform hand hygiene.

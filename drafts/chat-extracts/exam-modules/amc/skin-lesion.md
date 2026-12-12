@@ -56,6 +56,29 @@
 - Consider a clinical or dermoscopic photograph with consent, a scale and secure storage. Document the site precisely.
 - Do not routinely test sensation or scrape a suspected melanoma. Investigations and biopsy follow assessment rather than replacing it.
 
+
+### How to do each special test
+
+**ABCDE assessment**
+- Position: Patient comfortably positioned with the lesion exposed; examiner facing the lesion in good light.
+- How: 1. Inspect asymmetry, border and colour, and measure diameter. 2. Ask about evolution in size, shape, colour or symptoms.
+- Positive: Asymmetry, an irregular border, varied colour, diameter over 6 mm or evolution raises concern for melanoma; smaller melanomas also occur.
+
+**EFG assessment**
+- Position: Patient comfortably positioned with the lesion exposed; examiner beside or facing the lesion.
+- How: 1. Inspect for elevation and gently palpate for firmness. 2. Ask about progressive growth, particularly over weeks to months.
+- Positive: An elevated, firm and growing lesion suggests possible nodular melanoma, including when pink or non-pigmented.
+
+**Ugly duckling sign**
+- Position: Patient positioned to allow comparison of the lesion with other lesions; examiner facing the exposed skin.
+- How: 1. Inspect the lesion. 2. With consent, compare it with the patient’s other lesions and overall mole pattern.
+- Positive: A lesion noticeably different from the patient’s other lesions is suspicious and warrants closer assessment.
+
+**Dermoscopy**
+- Position: Patient comfortably positioned with the lesion exposed; examiner beside or facing the lesion with a dermatoscope.
+- How: 1. With consent, examine the lesion using polarised light or contact medium as appropriate. 2. Assess its pattern, symmetry, colours and structures, avoiding pressure if it is painful or bleeding.
+- Positive: Asymmetry, atypical pigment networks, irregular dots or globules, blue-white structures or atypical vessels may suggest malignancy and warrant assessment for biopsy.
+
 ## Completing the examination
 
 - Cover the patient, thank them and perform hand hygiene.

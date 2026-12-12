@@ -62,6 +62,144 @@
 - Map sensory change beyond these points. L5 and peroneal territories overlap, so sensation alone may not reliably distinguish them.
 - Check relevant reflexes and examine above and below the suspected lesion when localisation is unclear. Reflexes may be normal in either common peroneal palsy or L5 radiculopathy.
 
+
+### How to do each special test
+
+**Thenar wasting**
+- Position: Patient seated with both palms visible; examiner facing the hands.
+- How: 1. Inspect and compare the thenar eminences.
+- Positive: Reduced thenar bulk suggests median motor dysfunction.
+
+**Hypothenar and interosseous wasting**
+- Position: Patient seated with both hands exposed; examiner facing the hands.
+- How: 1. Compare the hypothenar eminences and spaces between the metacarpals.
+- Positive: Reduced bulk suggests ulnar motor dysfunction.
+
+**Ulnar clawing**
+- Position: Patient seated with hands relaxed; examiner facing the hands.
+- How: 1. Inspect the resting position of the fingers.
+- Positive: Metacarpophalangeal hyperextension with interphalangeal flexion, particularly in the ring and little fingers, suggests ulnar intrinsic muscle weakness.
+
+**Wrist drop**
+- Position: Patient seated with forearms supported; examiner facing the hands.
+- How: 1. Observe the resting wrist position and ask the patient to extend it.
+- Positive: A flexed wrist that cannot be actively extended suggests radial nerve dysfunction.
+
+**Lower-leg compartment wasting**
+- Position: Patient seated with both lower legs exposed; examiner facing them.
+- How: 1. Compare the anterior and lateral compartments.
+- Positive: Reduced muscle bulk may suggest chronic peroneal motor dysfunction.
+
+**Foot drop and high-stepping gait**
+- Position: Patient standing or walking with support if needed; examiner alongside or behind.
+- How: 1. Check that walking is safe. 2. Observe toe clearance and hip and knee movement.
+- Positive: Forefoot drop with exaggerated hip and knee flexion suggests dorsiflexion weakness.
+
+**Focal nerve tenderness**
+- Position: Patient seated comfortably with the relevant limb supported; examiner beside the patient.
+- How: 1. Gently palpate the potential compression site after asking about pain. 2. Compare sides without sustained pressure.
+- Positive: Focal tenderness may indicate local nerve irritation or another local lesion.
+
+**Thumb abduction test**
+- Position: Patient seated with forearm supported and palm upwards; examiner facing the hand.
+- How: 1. Ask the patient to lift the thumb perpendicular to the palm. 2. Apply resistance.
+- Positive: Weakness suggests median motor dysfunction affecting abductor pollicis brevis.
+
+**Thumb opposition test**
+- Position: Patient seated with hand supported; examiner facing the palm.
+- How: 1. Ask the patient to bring the thumb across the palm to the little finger. 2. Compare sides and apply gentle resistance if appropriate.
+- Positive: Weak opposition may suggest median motor dysfunction.
+
+**Finger abduction and adduction test**
+- Position: Patient seated with hand supported; examiner facing the hand.
+- How: 1. Ask the patient to spread and then bring the fingers together. 2. Resist each movement.
+- Positive: Weakness suggests ulnar interosseous muscle dysfunction.
+
+**Card test**
+- Position: Patient seated with hand supported; examiner facing the hand.
+- How: 1. Place a card between adjacent fingers and ask the patient to hold it. 2. Pull the card.
+- Positive: Inability to retain the card suggests weak finger adduction from ulnar nerve dysfunction.
+
+**Froment sign**
+- Position: Patient seated with hand supported; examiner facing the hand.
+- How: 1. Ask the patient to grip paper between the thumb and index finger. 2. Pull the paper.
+- Positive: Flexion of the thumb interphalangeal joint compensates for weak thumb adduction and suggests ulnar motor dysfunction.
+
+**Wrist extension test**
+- Position: Patient seated with forearm supported; examiner beside the patient.
+- How: 1. Ask the patient to extend the wrist. 2. Apply resistance over the back of the hand.
+- Positive: Weak extension suggests radial nerve dysfunction.
+
+**Finger extension test**
+- Position: Patient seated with forearm and wrist supported; examiner facing the hand.
+- How: 1. Ask the patient to extend the fingers at the metacarpophalangeal joints. 2. Apply resistance.
+- Positive: Weakness suggests radial motor dysfunction; preserved wrist extension and sensation raise the possibility of a posterior interosseous nerve lesion.
+
+**Elbow extension test**
+- Position: Patient seated with the arm supported; examiner beside the patient.
+- How: 1. Ask the patient to straighten the elbow. 2. Apply resistance while stabilising the upper arm.
+- Positive: Weakness may help localise a proximal radial nerve lesion.
+
+**Brachioradialis power test**
+- Position: Patient seated with the elbow partly flexed and forearm in neutral; examiner beside the patient.
+- How: 1. Ask the patient to flex the elbow. 2. Resist the movement while assessing brachioradialis.
+- Positive: Weakness may help localise a proximal radial nerve lesion.
+
+**Ankle dorsiflexion test**
+- Position: Patient seated with legs supported and feet free to move; examiner facing the feet.
+- How: 1. Ask the patient to pull the foot upwards. 2. Apply resistance over the forefoot.
+- Positive: Weakness suggests dorsiflexor dysfunction, which may occur with peroneal neuropathy or L5 radiculopathy.
+
+**Great-toe extension test**
+- Position: Patient seated with foot supported; examiner facing the foot.
+- How: 1. Ask the patient to lift the great toe. 2. Apply resistance.
+- Positive: Weakness suggests deep peroneal motor or L5 pathway dysfunction.
+
+**Foot eversion test**
+- Position: Patient seated with lower leg supported; examiner facing the foot.
+- How: 1. Ask the patient to turn the sole outwards. 2. Apply resistance to the lateral forefoot.
+- Positive: Weak eversion supports peroneal motor dysfunction.
+
+**Foot inversion test**
+- Position: Patient seated with lower leg supported; examiner facing the foot.
+- How: 1. Ask the patient to turn the sole inwards. 2. Apply resistance to the medial forefoot.
+- Positive: Weak inversion suggests a lesion proximal to the common peroneal nerve, including L5 radiculopathy.
+
+**Hip abduction test**
+- Position: Patient lying with legs straight; examiner beside the patient.
+- How: 1. Ask the patient to move the leg outwards. 2. Apply resistance while stabilising the pelvis.
+- Positive: Weakness supports a proximal lesion, including L5 radiculopathy, rather than an isolated common peroneal palsy.
+
+**Heel-walking test**
+- Position: Patient standing with support available; examiner alongside.
+- How: 1. Check that walking is safe. 2. Ask the patient to walk on their heels.
+- Positive: Inability to keep the forefoot raised suggests dorsiflexion weakness.
+
+**Light-touch sensory examination**
+- Position: Patient seated or lying comfortably with eyes closed; examiner beside the exposed limbs.
+- How: 1. Demonstrate light touch, then compare the index fingertip, little fingertip, dorsal first hand web space, first foot web space and dorsum of each foot. 2. Map any abnormal area.
+- Positive: Reduced sensation in these areas respectively suggests median, ulnar, radial, deep peroneal or superficial peroneal sensory dysfunction; territories can overlap.
+
+**Thenar eminence sensory sparing**
+- Position: Patient seated with hands exposed and eyes closed; examiner facing the palms.
+- How: 1. Compare light touch over the thenar eminence and median-supplied fingertips. 2. Compare the opposite hand.
+- Positive: Median finger sensory loss with preserved thenar eminence sensation supports a carpal tunnel lesion.
+
+**Tendon reflex examination**
+- Position: Patient seated or lying with the tested limb relaxed and supported; examiner beside the patient.
+- How: 1. Use a tendon hammer to assess relevant reflexes. 2. Compare sides.
+- Positive: An asymmetric or abnormal reflex may help localise neurological dysfunction; normal reflexes do not exclude peroneal palsy or L5 radiculopathy.
+
+**Nerve conduction studies**
+- Position: Patient seated or lying with the limb supported; examiner positioned to access the nerve and recording sites.
+- How: 1. Place stimulating and recording electrodes over the selected nerve and muscle or sensory territory. 2. Stimulate the nerve and record responses.
+- Positive: Abnormal response size, latency or conduction velocity can support and help localise a peripheral neuropathy.
+
+**Electromyography**
+- Position: Patient seated or lying with the limb supported; examiner able to access the selected muscles.
+- How: 1. Insert a fine needle electrode into selected muscles. 2. Record activity at rest and during contraction.
+- Positive: Denervation or abnormal motor-unit recruitment can support nerve injury and help with localisation and assessment of severity.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and ensure they can mobilise safely.

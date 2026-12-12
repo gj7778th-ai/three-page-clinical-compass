@@ -42,6 +42,74 @@
 - Do not repeatedly provoke a painful click, force a locked jaw or attempt manipulation without appropriate training and a clear indication.
 - In an examination, offer to assess the cervical spine, cranial nerves and ears, or arrange a dental assessment, according to the history and findings.
 
+
+### How to do each special test
+
+**Opening and closing**
+- Position: Patient seated upright; examiner facing them at eye level.
+- How: 1. Ask the patient to open as wide as comfortable, then close slowly. 2. Observe movement and ask about pain, catching or locking.
+- Positive: Pain, restricted or asymmetric movement or locking suggests a joint or muscular problem, among other possible causes.
+
+**Mouth-opening measurement**
+- Position: Patient seated upright; examiner facing them.
+- How: 1. Ask the patient to open comfortably and estimate how many of their fingers fit vertically between the incisors. 2. If needed, measure the interincisal distance with a ruler.
+- Positive: Opening below the patient’s usual range, or less than approximately three finger breadths, suggests restriction; interpret alongside the measured distance and symptoms.
+
+**Jaw deviation on opening**
+- Position: Patient seated upright; examiner facing them at eye level.
+- How: 1. Observe the lower dental midline relative to the upper midline as the patient opens slowly. 2. Note the direction of deviation and whether it returns to midline.
+- Positive: Persistent deviation towards one side suggests reduced movement on that side; deviation returning to midline indicates asymmetric movement and may occur with a disc-related problem.
+
+**Dental occlusion assessment**
+- Position: Patient seated upright; examiner facing them with a light.
+- How: 1. With consent, ask the patient to bite gently in their usual position. 2. Inspect how the teeth meet and ask about any recent change.
+- Positive: New altered occlusion or obvious asymmetry may indicate a dental, joint or traumatic problem; appearance alone does not establish the cause.
+
+**Temporomandibular joint palpation**
+- Position: Patient seated upright; examiner facing them with fingertips just anterior to both tragi.
+- How: 1. Palpate both joints at rest, comparing tenderness, warmth and swelling. 2. Keep fingertips over the joints while the patient slowly opens and closes.
+- Positive: Tenderness with painful movement suggests possible joint involvement; asymmetric or reduced movement suggests restriction.
+
+**Joint click**
+- Position: Patient seated upright; examiner facing them with fingertips over both joints.
+- How: 1. Ask the patient to open and close slowly. 2. Listen and feel for a click without repeatedly provoking it.
+- Positive: A click may reflect disc displacement with reduction; a painless click alone may not be clinically important.
+
+**Joint crepitus**
+- Position: Patient seated upright; examiner facing them with fingertips over both joints.
+- How: 1. Ask the patient to open and close slowly. 2. Listen and feel for coarse grating.
+- Positive: Coarse grating may suggest degenerative joint change but is not diagnostic on its own.
+
+**Masseter palpation**
+- Position: Patient seated upright; examiner facing them.
+- How: 1. Palpate over the angle and ramus of the mandible on both sides. 2. Ask the patient to clench gently to identify the muscles, then relax while tenderness is assessed.
+- Positive: Tenderness reproducing the familiar pain suggests a muscular component to jaw pain.
+
+**Temporalis palpation**
+- Position: Patient seated upright; examiner facing them.
+- How: 1. Palpate both temples, comparing muscle bulk and tenderness. 2. If helpful, ask the patient to clench gently, then relax.
+- Positive: Tenderness reproducing the familiar pain suggests a muscular component to jaw pain.
+
+**Lateral excursion**
+- Position: Patient seated upright; examiner facing them.
+- How: 1. Ask the patient to move the jaw to each side. 2. Compare range and pain; use a ruler if an objective measurement is useful.
+- Positive: Pain, asymmetry or restricted movement suggests impaired jaw function, which may have a joint or muscular cause.
+
+**Protrusion**
+- Position: Patient seated upright; examiner facing them.
+- How: 1. Ask the patient to move the lower jaw forwards. 2. Observe the movement and ask about pain.
+- Positive: Pain or restriction suggests impaired jaw function but does not establish the cause.
+
+**Gentle resisted movement**
+- Position: Patient seated upright; examiner facing them, with a hand positioned to provide light resistance to the jaw.
+- How: 1. Apply light resistance as the patient attempts to open or close. 2. Ask whether this reproduces their familiar pain and stop if painful.
+- Positive: Reproduction of familiar muscular pain suggests a muscular component to jaw pain.
+
+**Jaw claudication**
+- Position: Patient seated comfortably; examiner facing them.
+- How: 1. Ask whether chewing brings on jaw fatigue or pain. 2. Ask whether it resolves with rest and about associated headache, scalp tenderness or visual symptoms.
+- Positive: Chewing-induced fatigue or pain relieved by rest suggests jaw claudication, including possible giant cell arteritis in an appropriate patient.
+
 ## Completing the examination
 
 - Tell the patient the examination is finished, help them settle and thank them.

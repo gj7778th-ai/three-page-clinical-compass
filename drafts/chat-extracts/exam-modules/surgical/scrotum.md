@@ -47,6 +47,38 @@
 - **Varicocele:** Palpate standing, with and without Valsalva, then assess lying down. Dilated veins may feel like a **“bag of worms”** and often decrease when supine.
 - Do not rely on pain relief with elevation to distinguish torsion from epididymo-orchitis.
 
+### How to do each special test
+
+**Getting above the swelling**
+- Position: Patient standing, then lying.
+- How: Hold the spermatic cord between thumb and finger at the neck of the scrotum, above the swelling.
+- Positive: If you can feel normal cord above it, the swelling is scrotal. If you cannot get above it, it is probably an inguinoscrotal hernia.
+
+**Cough impulse**
+- Position: Patient standing.
+- How: Hold the swelling gently and ask the patient to turn their head away and cough.
+- Positive: An expansile impulse suggests a hernia extending into the scrotum.
+
+**Transillumination**
+- Position: Patient lying or standing, in a dimmed room.
+- How: Press a pen torch against the back of the swelling and look from the front.
+- Positive: A red glow means clear fluid (hydrocele, epididymal cyst). A solid mass needs an ultrasound.
+
+**Cremasteric reflex**
+- Position: Patient lying, thighs slightly apart.
+- How: Stroke the upper inner thigh lightly with a finger or the end of a reflex hammer. Watch the testis on the same side.
+- Positive: Normally the testis rises. If it does not rise, think of torsion and arrange an urgent surgical review.
+
+**Prehn sign**
+- Position: Patient lying.
+- How: Gently lift the affected testis.
+- Positive: Pain eases in epididymo-orchitis. It is not reliable, so it must never be used to rule out torsion.
+
+**Valsalva for varicocele**
+- Position: Patient standing, then lying.
+- How: Feel the cord at rest, then while the patient bears down, then again lying down.
+- Positive: Veins that feel like a "bag of worms", fill on bearing down and empty when lying down. A varicocele that does not empty, or a new right-sided one, needs imaging.
+
 ## Completing the examination
 
 - Cover the patient, allow them to dress and thank them.

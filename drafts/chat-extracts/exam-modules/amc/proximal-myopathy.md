@@ -65,6 +65,204 @@
 - Stop if the patient becomes distressed or develops significant bulbar or respiratory symptoms.
 - Fatigability supports a neuromuscular junction disorder but is **not diagnostic alone**; its absence does not exclude myasthenia.
 
+
+### How to do each special test
+
+**Muscle wasting**
+- Position: Patient seated or standing with comparable areas exposed; examiner facing them.
+- How: 1. Inspect shoulders, thighs and other muscle groups. 2. Compare sides.
+- Positive: Reduced bulk suggests muscle or nerve disease; asymmetry may help localisation.
+
+**Fasciculations**
+- Position: Patient relaxed and supported; examiner viewing exposed muscles.
+- How: 1. Observe several muscle groups at rest. 2. Look for brief, irregular twitches.
+- Positive: Visible twitches may suggest lower motor neuron involvement, but are not diagnostic alone.
+
+**Heliotrope rash**
+- Position: Patient seated; examiner facing them in good light.
+- How: 1. Inspect the eyelids and surrounding skin.
+- Positive: Violet discoloration around the eyelids suggests dermatomyositis.
+
+**Gottron papules**
+- Position: Patient seated with hands exposed; examiner facing them.
+- How: 1. Inspect the skin over the knuckles.
+- Positive: Red or violaceous papules over the knuckles suggest dermatomyositis.
+
+**Photosensitive chest, back or shoulder rash**
+- Position: Patient seated with relevant skin exposed; examiner facing the area.
+- How: 1. Inspect the upper chest, back and shoulders.
+- Positive: A rash in these areas, particularly if photosensitive, may suggest dermatomyositis.
+
+**Periungual and nailfold changes**
+- Position: Patient seated with hands supported; examiner facing them.
+- How: 1. Inspect the skin and vessels around the nails.
+- Positive: Periungual redness or abnormal nailfold vessels may suggest dermatomyositis.
+
+**Ptosis**
+- Position: Patient seated; examiner at eye level.
+- How: 1. Inspect the eyelids at rest. 2. Compare their positions.
+- Positive: Drooping of one or both upper eyelids may indicate neuromuscular junction or other neurological disease.
+
+**Facial weakness**
+- Position: Patient seated; examiner facing them.
+- How: 1. Observe the face at rest. 2. Ask the patient to make facial movements and compare sides.
+- Positive: Reduced or asymmetric movement suggests facial muscle or neurological weakness.
+
+**Speech assessment**
+- Position: Patient seated; examiner nearby.
+- How: 1. Listen to spontaneous speech. 2. Ask the patient to count aloud if appropriate.
+- Positive: Nasal or slurred speech may indicate bulbar involvement; worsening with repetition suggests fatigability.
+
+**Muscle tenderness**
+- Position: Patient seated or lying comfortably; examiner beside them.
+- How: 1. Ask about pain before touching. 2. Gently palpate proximal muscle groups.
+- Positive: Tenderness may accompany muscle inflammation or injury, but is nonspecific.
+
+**Spasticity**
+- Position: Patient relaxed and supported; examiner beside the limb.
+- How: 1. Passively move the limb at different speeds. 2. Compare sides.
+- Positive: Velocity-dependent increased resistance suggests upper motor neuron involvement.
+
+**Rigidity**
+- Position: Patient relaxed and supported; examiner beside the limb.
+- How: 1. Passively move the limb through its range. 2. Assess resistance and compare sides.
+- Positive: Increased resistance throughout movement, relatively independent of speed, suggests rigidity.
+
+**Sit-to-stand**
+- Position: Patient seated on a stable chair; examiner nearby to guard against falling.
+- How: 1. If safe, ask the patient to stand without using their arms. 2. Observe for rocking, pushing on the thighs or use of the arms.
+- Positive: Difficulty rising or needing arm assistance may suggest proximal leg weakness.
+
+**Squat**
+- Position: Patient standing with support available; examiner close enough to guard against falling.
+- How: 1. If safe, ask the patient to perform a shallow squat. 2. Ask them to rise.
+- Positive: Difficulty rising may suggest proximal leg weakness; pain or balance limitations can also affect performance.
+
+**Gowers manoeuvre**
+- Position: Patient rising from the floor or a low position; examiner nearby to guard against falling.
+- How: 1. If safe, observe the patient rise. 2. Look for the hands pushing on or moving up the thighs.
+- Positive: Using the hands to “climb up” the thighs suggests proximal leg weakness.
+
+**Overhead arm lift**
+- Position: Patient seated or standing safely; examiner facing them.
+- How: 1. Ask the patient to raise both arms overhead. 2. Observe whether they can maintain the position.
+- Positive: Difficulty raising or maintaining the arms may suggest shoulder-girdle weakness.
+
+**Gait assessment**
+- Position: Patient standing with a clear walking space; examiner nearby to guard against falling.
+- How: 1. If safe, ask the patient to walk. 2. Observe from the front, side and behind.
+- Positive: A waddling gait may suggest hip-girdle weakness, although other causes are possible.
+
+**Shoulder abduction power**
+- Position: Patient seated with arms at the sides; examiner facing them.
+- How: 1. Ask the patient to raise each arm sideways. 2. Apply downward resistance and compare sides.
+- Positive: Reduced power may indicate shoulder-girdle weakness.
+
+**Elbow flexion power**
+- Position: Patient seated with elbows flexed; examiner facing them.
+- How: 1. Ask the patient to bend each elbow. 2. Apply resistance towards extension and compare sides.
+- Positive: Reduced power suggests weakness of elbow flexion.
+
+**Elbow extension power**
+- Position: Patient seated with elbows flexed; examiner facing them.
+- How: 1. Ask the patient to straighten each elbow. 2. Apply resistance towards flexion and compare sides.
+- Positive: Reduced power suggests weakness of elbow extension.
+
+**Hip flexion power**
+- Position: Patient seated with hips and knees flexed; examiner facing them.
+- How: 1. Ask the patient to lift each thigh. 2. Apply downward resistance and compare sides.
+- Positive: Reduced power may indicate proximal leg weakness.
+
+**Knee extension power**
+- Position: Patient seated with knees flexed; examiner facing them.
+- How: 1. Ask the patient to straighten each knee. 2. Apply resistance towards flexion and compare sides.
+- Positive: Reduced power may indicate proximal leg weakness.
+
+**Knee flexion power**
+- Position: Patient seated with knees flexed; examiner facing them.
+- How: 1. Ask the patient to bend each knee. 2. Apply resistance towards extension and compare sides.
+- Positive: Reduced power suggests weakness of knee flexion.
+
+**Wrist movement power**
+- Position: Patient seated with forearms supported; examiner facing them.
+- How: 1. Ask the patient to flex and extend each wrist. 2. Resist each movement and compare sides.
+- Positive: Reduced power suggests distal arm weakness.
+
+**Finger movement power**
+- Position: Patient seated with hands supported; examiner facing them.
+- How: 1. Ask the patient to move their fingers, including spreading them. 2. Resist the movements and compare sides.
+- Positive: Reduced power suggests distal hand weakness.
+
+**Ankle dorsiflexion power**
+- Position: Patient seated with feet accessible; examiner facing them.
+- How: 1. Ask the patient to pull each foot upwards. 2. Apply downward resistance and compare sides.
+- Positive: Reduced power suggests distal leg weakness.
+
+**Ankle plantarflexion power**
+- Position: Patient seated with feet accessible; examiner facing them.
+- How: 1. Ask the patient to point each foot downwards. 2. Apply resistance and compare sides.
+- Positive: Reduced power suggests distal leg weakness.
+
+**Neck flexion power**
+- Position: Patient lying supine; examiner beside the head.
+- How: 1. Ask the patient to lift their head. 2. If appropriate, apply gentle resistance.
+- Positive: Reduced power suggests neck flexor weakness.
+
+**0–5 power grading**
+- Position: Patient supported in a position suited to the movement; examiner beside the limb.
+- How: 1. Test movement with gravity eliminated, against gravity and then against resistance as appropriate. 2. Grade each movement and compare sides.
+- Positive: Grades below 5 indicate reduced power: 0 no contraction, 1 flicker, 2 movement with gravity eliminated, 3 against gravity, and 4 against some resistance.
+
+**Biceps reflex**
+- Position: Patient seated with arm relaxed and elbow partly flexed; examiner facing them.
+- How: 1. Place a thumb over the biceps tendon. 2. Strike the thumb with a reflex hammer and compare sides.
+- Positive: An unusually brisk response may suggest upper motor neuron involvement; a reduced or absent response may suggest lower motor neuron involvement.
+
+**Brachioradialis reflex**
+- Position: Patient seated with forearm relaxed and supported; examiner facing them.
+- How: 1. Strike the brachioradialis tendon near the wrist. 2. Observe the response and compare sides.
+- Positive: An unusually brisk or reduced response may suggest upper or lower motor neuron involvement, respectively.
+
+**Triceps reflex**
+- Position: Patient seated with arm supported and elbow relaxed; examiner beside them.
+- How: 1. Strike the triceps tendon above the elbow. 2. Observe elbow extension and compare sides.
+- Positive: An unusually brisk or reduced response may suggest upper or lower motor neuron involvement, respectively.
+
+**Knee reflex**
+- Position: Patient seated with legs relaxed and hanging freely; examiner facing them.
+- How: 1. Strike the patellar tendon. 2. Observe knee extension and compare sides.
+- Positive: An unusually brisk or reduced response may suggest upper or lower motor neuron involvement, respectively.
+
+**Ankle reflex**
+- Position: Patient seated or lying with the ankle relaxed; examiner at the foot.
+- How: 1. Gently dorsiflex the foot and strike the Achilles tendon. 2. Observe plantarflexion and compare sides.
+- Positive: An unusually brisk or reduced response may suggest upper or lower motor neuron involvement, respectively.
+
+**Plantar response**
+- Position: Patient lying or seated with legs relaxed; examiner at the feet.
+- How: 1. Stroke the lateral sole from heel towards the forefoot, then medially. 2. Observe the toes and compare sides.
+- Positive: Extension of the great toe, often with fanning of the other toes, suggests upper motor neuron involvement.
+
+**Focused sensory examination**
+- Position: Patient seated or lying with relevant areas exposed and eyes closed; examiner beside them.
+- How: 1. Test sensation in relevant areas and compare sides. 2. Ask the patient to report differences.
+- Positive: Objective sensory loss with weakness suggests peripheral nerve or other neurological involvement rather than isolated muscle or neuromuscular junction disease.
+
+**Sustained upward gaze**
+- Position: Patient seated; examiner facing them.
+- How: 1. Ask the patient to look upwards for up to one minute. 2. Watch the eyelids and ask about double vision.
+- Positive: Increasing ptosis or diplopia suggests fatigability and possible neuromuscular junction disease, but is not diagnostic alone.
+
+**Repeated arm abduction**
+- Position: Patient seated or standing safely; examiner facing them.
+- How: 1. Ask the patient to repeatedly raise the arms sideways. 2. Compare later movements with the initial performance.
+- Positive: Worsening power or range with repetition suggests fatigability and possible neuromuscular junction disease.
+
+**Counting aloud**
+- Position: Patient seated; examiner nearby.
+- How: 1. Ask the patient to count aloud repeatedly. 2. Listen for a change from their initial speech.
+- Positive: Increasingly weak, nasal or slurred speech suggests fatigability and possible bulbar involvement.
+
 ## Completing the examination
 
 - Help the patient dress, thank them and perform hand hygiene.

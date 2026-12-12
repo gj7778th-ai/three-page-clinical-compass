@@ -59,6 +59,49 @@
 - Check observations, including temperature, heart rate, blood pressure, respiratory rate, oxygen saturation and urine output.
 - Review the fluid balance chart, recent stoma and drain outputs, operative notes and available blood results.
 
+
+### How to do each special test
+
+**Visible peristalsis**
+- Position: Patient lying comfortably with the abdomen exposed; examiner at the bedside.
+- How: 1. Observe the abdomen for waves of movement.
+- Positive: Visible waves may suggest increased bowel activity or obstruction, particularly with distension and vomiting.
+
+**Guarding**
+- Position: Patient lying comfortably with knees slightly flexed; examiner at the bedside.
+- How: 1. Palpate gently, starting away from pain. 2. Note abdominal muscle tightening.
+- Positive: Muscle tightening during palpation may be voluntary due to pain or anxiety, or involuntary with peritoneal irritation.
+
+**Rigidity**
+- Position: Patient lying comfortably with knees slightly flexed; examiner at the bedside.
+- How: 1. Palpate gently while watching the patient’s face. 2. Assess whether the abdominal wall remains stiff.
+- Positive: Persistent involuntary stiffness suggests peritoneal irritation and requires urgent assessment.
+
+**Fluctuance**
+- Position: Patient lying comfortably; examiner beside the area of swelling.
+- How: 1. Gently palpate around the swelling. 2. Do not squeeze or probe a wound.
+- Positive: A soft, yielding or wave-like sensation suggests a fluid collection.
+
+**Cough impulse or gentle strain for hernia**
+- Position: Patient lying down or standing if safe; examiner beside the suspected bulge.
+- How: 1. Inspect and gently place a hand over the suspected hernia. 2. Ask the patient to cough or strain gently if comfortable.
+- Positive: A bulge or outward impulse with coughing or straining supports a hernia.
+
+**Hernia reducibility**
+- Position: Patient lying comfortably; examiner beside the suspected hernia.
+- How: 1. If appropriate, apply gentle pressure to the bulge. 2. Stop if painful or resistant; never force reduction.
+- Positive: A bulge that gently disappears suggests a reducible hernia. A painful irreducible bulge may indicate incarceration and needs urgent assessment.
+
+**Abdominal percussion**
+- Position: Patient lying comfortably with the abdomen exposed; examiner at the bedside.
+- How: 1. Percuss gently over the abdomen. 2. Note the predominant sound and any tenderness.
+- Positive: Predominant tympany suggests gas-filled bowel; percussion tenderness may suggest peritoneal irritation.
+
+**Bowel sound auscultation**
+- Position: Patient lying comfortably with the abdomen exposed; examiner at the bedside.
+- How: 1. Place the stethoscope on the abdomen. 2. Listen for bowel sounds.
+- Positive: Altered or absent sounds may occur with ileus or obstruction, but bowel sounds alone cannot establish either diagnosis.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and ensure they are comfortable. Perform hand hygiene.

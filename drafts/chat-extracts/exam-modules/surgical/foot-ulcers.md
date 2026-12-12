@@ -51,6 +51,79 @@
 - **Probe-to-bone:** in an ulcer, a trained clinician may gently use a sterile blunt probe after assessment. A hard, gritty surface suggests exposed bone and raises concern for **osteomyelitis**; the result alone does not confirm or exclude it.
 - If pes planus is present, a rising arch on tiptoe suggests a flexible deformity. Do not perform this test if unsafe.
 
+
+### How to do each special test
+
+**10 g monofilament test**
+- Position: Patient seated or lying with feet accessible and eyes closed after demonstration; examiner facing the soles.
+- How: 1. Demonstrate on the hand. 2. Apply perpendicular to intact plantar skin until the filament bends, hold briefly and lift; test the hallux and metatarsal heads on both feet, avoiding callus, scars and ulcers. 3. Repeat and include occasional sham applications.
+- Positive: Failure to perceive applications suggests loss of protective sensation and increased ulcer risk.
+
+**Vibration sensation test**
+- Position: Patient seated or lying with feet accessible and eyes closed; examiner at the feet.
+- How: 1. Set a 128 Hz tuning fork vibrating and place its base on the bony tip of each great toe. 2. Ask when vibration is felt and stops; if absent, test more proximally and compare sides.
+- Positive: Reduced or absent vibration sensation suggests peripheral neuropathy.
+
+**Ankle reflex test**
+- Position: Patient seated or lying with legs relaxed and ankles accessible; examiner at the feet.
+- How: 1. Support the foot with the ankle slightly dorsiflexed. 2. Tap the Achilles tendon with a tendon hammer and compare sides.
+- Positive: Reduced or absent reflexes suggest peripheral neuropathy, although results must be interpreted in clinical context.
+
+**Probe-to-bone test**
+- Position: Patient seated or lying with the ulcer accessible; a trained examiner positioned at the wound.
+- How: 1. Obtain consent and assess the ulcer. 2. Gently explore it with a sterile blunt probe, without force.
+- Positive: Contact with a hard, gritty surface suggests exposed bone and raises concern for osteomyelitis; the result alone is not diagnostic.
+
+**Tiptoe arch test**
+- Position: Patient standing with support available; examiner behind or beside them, observing the arches.
+- How: 1. If safe, ask the patient to rise onto tiptoes. 2. Observe whether the flattened medial arch reappears.
+- Positive: A rising arch suggests flexible pes planus; an arch that remains flat suggests a fixed deformity.
+
+**Capillary refill test**
+- Position: Patient seated or lying with the foot approximately at heart level; examiner at the foot.
+- How: 1. Press a toe or toenail bed until it blanches, then release. 2. Observe the time taken for colour to return.
+- Positive: Delayed refill suggests impaired perfusion, but temperature and other factors can affect the result.
+
+**Dorsalis pedis and posterior tibial pulse assessment**
+- Position: Patient seated or lying with both feet relaxed; examiner at the feet.
+- How: 1. Palpate dorsalis pedis on the dorsum of each foot and posterior tibial behind each medial malleolus. 2. Compare and document whether each pulse is present or absent.
+- Positive: Absent pulses suggest peripheral arterial disease; palpable pulses do not exclude it.
+
+**Doppler vascular assessment**
+- Position: Patient lying with legs supported; examiner at the feet with a handheld Doppler.
+- How: 1. Apply gel over the pedal artery. 2. Place the probe over the artery and assess the audible signal, comparing sides.
+- Positive: An absent or abnormal signal suggests impaired arterial flow and warrants further vascular assessment.
+
+**Ankle pressure assessment**
+- Position: Patient lying supine with legs supported; examiner beside the patient.
+- How: 1. Apply a cuff above the ankle and use Doppler to locate the pedal arteries. 2. Inflate and deflate the cuff to measure systolic ankle pressures; compare with arm pressure when calculating an ankle–brachial index.
+- Positive: Low pressure or index suggests arterial disease; falsely elevated pressures can occur in diabetes.
+
+**Toe pressure assessment**
+- Position: Patient lying supine with the foot accessible; examiner at the foot.
+- How: 1. Place a small cuff around a toe and attach a suitable blood-flow sensor. 2. Inflate and deflate the cuff to measure toe systolic pressure.
+- Positive: Low toe pressure suggests impaired distal perfusion; it can be helpful when ankle pressures are falsely elevated.
+
+**First metatarsophalangeal joint movement**
+- Position: Patient seated or lying with the foot supported; examiner at the foot.
+- How: 1. Stabilise the forefoot. 2. Gently move the great toe, particularly into dorsiflexion, and compare sides.
+- Positive: Restricted dorsiflexion, often with pain, suggests hallux rigidus.
+
+**Toe deformity flexibility assessment**
+- Position: Patient seated or lying with the foot supported; examiner at the foot.
+- How: 1. Gently attempt to straighten the affected toe joints. 2. Note whether the deformity corrects or remains fixed.
+- Positive: A deformity that cannot be passively corrected is fixed; one that corrects is flexible.
+
+**Gait assessment**
+- Position: Patient standing in a clear, safe space; examiner observing from the side and behind.
+- How: 1. If safe, ask the patient to walk. 2. Observe weight transfer and foot or footwear clearance.
+- Positive: Altered weight transfer or poor clearance suggests a functional effect of deformity, weakness or sensory impairment.
+
+**Foot temperature comparison**
+- Position: Patient seated or lying with both feet exposed; examiner at the feet.
+- How: 1. Use the back of the hand to compare corresponding areas of both feet. 2. Note any marked difference in warmth.
+- Positive: An unusually warm, swollen foot in a person with neuropathy suggests possible acute Charcot foot; a cool foot may suggest impaired perfusion.
+
 ## Completing the examination
 
 - Help the patient dress and ensure any wound is covered with an appropriate clean dressing.

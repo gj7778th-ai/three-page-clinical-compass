@@ -49,6 +49,129 @@
 - **Proximal myopathy:** ask the patient to rise from a chair without using their arms, if safe.
 - **Reflexes:** test the tendon reflexes. Brisk reflexes may occur in hyperthyroidism; **delayed relaxation** may occur in hypothyroidism.
 
+
+### How to do each special test
+
+**Swallowing manoeuvre**
+- Position: Patient seated; examiner in front, then behind for palpation.
+- How: 1. If safe, offer water and watch the neck as the patient swallows. 2. Palpate the gland during another swallow.
+- Positive: A swelling rises on swallowing, suggesting attachment to the laryngeal or thyroid structures; this is not diagnostic on its own.
+
+**Tongue protrusion manoeuvre**
+- Position: Patient seated; examiner in front.
+- How: 1. Observe any midline neck swelling. 2. Ask the patient to protrude their tongue.
+- Positive: A midline swelling rises with tongue protrusion, suggesting a thyroglossal duct cyst; movement alone does not establish the diagnosis.
+
+**Lower thyroid border palpation**
+- Position: Patient seated with the neck relaxed; examiner behind.
+- How: 1. Palpate down each thyroid lobe. 2. Try to feel the lower border, including during swallowing if safe.
+- Positive: An impalpable lower border may suggest retrosternal extension.
+
+**Tracheal position**
+- Position: Patient seated with the neck relaxed; examiner behind.
+- How: 1. Gently palpate the trachea at the suprasternal notch. 2. Compare its position with the midline.
+- Positive: Deviation may reflect displacement by a large mass, although other causes are possible.
+
+**Sternal percussion**
+- Position: Patient seated; examiner in front.
+- How: 1. Percuss over the upper sternum. 2. Listen for dullness.
+- Positive: Dullness may support retrosternal extension; a normal note does not exclude it.
+
+**Thyroid bruit**
+- Position: Patient seated; examiner in front.
+- How: 1. Place the stethoscope over each thyroid lobe. 2. Listen and distinguish a local bruit from one transmitted from the carotid artery.
+- Positive: A bruit over the gland suggests increased vascularity, particularly in Graves disease; its absence does not exclude thyroid disease.
+
+**Pemberton sign**
+- Position: Patient seated; examiner in front and ready to assist.
+- How: 1. If tolerated, ask the patient to raise both arms beside their head for up to one minute. 2. Observe and stop immediately if symptoms occur.
+- Positive: Facial plethora, neck vein engorgement, dizziness, dyspnoea or stridor suggests thoracic inlet obstruction, potentially from a large or retrosternal goitre.
+
+**Eye movements**
+- Position: Patient seated with the head still; examiner in front.
+- How: 1. Ask the patient to follow a target in all directions. 2. Observe movement and ask about diplopia.
+- Positive: Restricted movement or diplopia may suggest thyroid eye disease.
+
+**Lid lag**
+- Position: Patient seated; examiner in front at eye level.
+- How: 1. Ask the patient to follow a target with their eyes. 2. Slowly move it downwards and observe the upper lids.
+- Positive: The upper lid lags behind the descending globe, suggesting possible thyrotoxicosis; it is not specific to the cause.
+
+**Lid retraction**
+- Position: Patient seated; examiner in front at eye level.
+- How: 1. Ask the patient to look straight ahead. 2. Inspect the position of the upper lids.
+- Positive: An abnormally high upper lid, often with sclera visible above the iris, suggests possible thyrotoxicosis or thyroid eye disease.
+
+**Proptosis**
+- Position: Patient seated; examiner in front and from the side.
+- How: 1. Inspect the eyes from the front. 2. Compare their prominence from the side.
+- Positive: Forward prominence of one or both eyes suggests possible thyroid eye disease.
+
+**Conjunctival redness or swelling**
+- Position: Patient seated; examiner in front.
+- How: 1. Ask the patient to look ahead. 2. Inspect the conjunctivae for redness and swelling.
+- Positive: Redness or swelling may occur in thyroid eye disease but is not specific.
+
+**Periorbital puffiness**
+- Position: Patient seated; examiner in front.
+- How: 1. Inspect around both eyes. 2. Look for soft tissue puffiness.
+- Positive: Periorbital puffiness may occur in hypothyroidism but is not specific.
+
+**Proximal muscle weakness**
+- Position: Patient seated on a stable chair; examiner nearby to assist.
+- How: 1. If safe, ask the patient to stand without using their arms. 2. Provide support if needed.
+- Positive: Difficulty rising suggests proximal muscle weakness, which may occur with thyroid dysfunction.
+
+**Tendon reflexes**
+- Position: Patient seated and relaxed; examiner beside or in front of the patient.
+- How: 1. Support the limb and strike an accessible tendon with a reflex hammer. 2. Observe the contraction and relaxation phases.
+- Positive: Brisk reflexes may occur in hyperthyroidism; delayed relaxation may occur in hypothyroidism.
+
+**Fine tremor**
+- Position: Patient seated; examiner in front.
+- How: 1. Ask the patient to extend both arms and spread their fingers. 2. Observe the hands for fine movement.
+- Positive: A fine tremor may suggest thyrotoxicosis but is not specific.
+
+**Warm, moist hands**
+- Position: Patient seated; examiner in front.
+- How: 1. Inspect and gently feel both hands. 2. Assess warmth and sweating.
+- Positive: Warm, moist hands may suggest hyperthyroidism.
+
+**Palmar erythema**
+- Position: Patient seated; examiner in front.
+- How: 1. Ask the patient to show their palms. 2. Inspect for redness.
+- Positive: Palmar redness may occur in hyperthyroidism but is not specific.
+
+**Thyroid acropachy**
+- Position: Patient seated; examiner in front.
+- How: 1. Inspect the fingers and nails. 2. Look for clubbing and soft tissue swelling.
+- Positive: Clubbing with characteristic swelling may suggest thyroid acropachy associated with Graves disease.
+
+**Dry skin**
+- Position: Patient seated; examiner in front.
+- How: 1. Inspect and gently feel the exposed skin, including the hands. 2. Assess for dryness and coolness.
+- Positive: Dry, cool skin may suggest hypothyroidism but is not specific.
+
+**Radial pulse**
+- Position: Patient seated and resting; examiner beside the patient.
+- How: 1. Palpate the radial pulse. 2. Assess its rate and rhythm.
+- Positive: Tachycardia or an irregularly irregular rhythm may occur in hyperthyroidism; bradycardia may occur in hypothyroidism.
+
+**Cervical and supraclavicular lymph nodes**
+- Position: Patient seated with the neck relaxed; examiner behind.
+- How: 1. Gently palpate the cervical node chains. 2. Palpate the supraclavicular fossae.
+- Positive: Enlarged or suspicious nodes, particularly with a thyroid nodule, may indicate malignancy and need assessment.
+
+**Thyroid nodule fixation and tenderness**
+- Position: Patient seated with the neck relaxed; examiner behind.
+- How: 1. Gently palpate the gland and any nodule. 2. Assess consistency, mobility and tenderness.
+- Positive: A firm, fixed nodule raises concern for malignancy; a painful, tender gland may suggest thyroiditis.
+
+**Stridor**
+- Position: Patient upright in the position most comfortable for breathing; examiner nearby.
+- How: 1. Listen for noisy breathing before proceeding. 2. Stop the routine examination and seek urgent help if stridor is present.
+- Positive: A harsh inspiratory sound suggests upper airway obstruction and requires urgent assessment.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and wash your hands.

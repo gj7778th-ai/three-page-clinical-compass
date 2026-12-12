@@ -8,7 +8,7 @@ import { ExamLock } from "@/components/ExamLock";
 import { ExamItemEditor } from "@/components/studio/ExamItemEditor";
 import { OriginalStation } from "@/components/studio/OriginalStation";
 import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
-import { EXAM_BANKS, bankById, inBank } from "@/lib/examBanks";
+import { EXAM_BANKS, bankById, inBank, banksForFormat } from "@/lib/examBanks";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio")({
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/exam-studio")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>): { fmt?: string } => (typeof s["fmt"] === "string" ? { fmt: s["fmt"] } : {}),
+  validateSearch: (s: Record<string, unknown>): { fmt?: string; exam?: string } => ({ ...(typeof s["fmt"] === "string" ? { fmt: s["fmt"] } : {}), ...(typeof s["exam"] === "string" ? { exam: s["exam"] } : {}) }),
   component: () => <ExamLock><Studio /></ExamLock>,
 });
 
@@ -42,7 +42,8 @@ function Studio() {
   const topicOf = (i: Item) => String(i["topic"] ?? "").trim().toLowerCase();
   const topics = useMemo(() => [...new Set((items ?? []).map(topicOf).filter((t) => t && !t.includes("all themes")))].sort(), [items]);
   const [only, setOnly] = useState("all");
-  const [bankId, setBankId] = useState("all");
+  const [bankId, setBankId] = useState(Route.useSearch().exam ?? "all");
+  const examChoices = banksForFormat(fmt);
   const bank = bankId === "all" ? undefined : bankById(bankId);
   const [prog, setProg] = useState<ReturnType<typeof readProgress> | null>(null);
   useEffect(() => setProg(readProgress()), [items, only]);
@@ -80,21 +81,24 @@ function Studio() {
           <button onClick={() => { setBankId("all"); setPage(0); }} aria-pressed={bankId === "all"} className={`rounded-full border px-3 py-1 text-sm ${bankId === "all" ? "bg-primary text-primary-foreground" : ""}`}>All exams</button>
           {EXAM_BANKS.map((b) => <button key={b.id} onClick={() => { setBankId(b.id); setPage(0); if (!b.formats.includes(fmt)) setFmt(b.formats[0] ?? "mcq"); }} aria-pressed={bankId === b.id} className={`rounded-full border px-3 py-1 text-sm ${bankId === b.id ? "bg-primary text-primary-foreground" : ""}`}>{b.name}</button>)}
         </div>
-        {bank && <div className="mt-3 text-sm"><p><b>{bank.name}</b> · {bank.country} · {bank.format} · {bank.standard}</p><p className="mt-1"><b>Formats here:</b> {bank.formats.map((f) => FORMATS.find((x) => x.id === f)?.label).join(", ")}</p><p className="mt-1"><b>Focus:</b> {bank.focus.join(" · ")}</p><ul className="mt-1 list-disc pl-5">{bank.recommendations.map((r) => <li key={r}>{r}</li>)}</ul><Link to="/guide/$slug" params={{ slug: `exam-guide-${bank.id}` }} className="mt-2 inline-block font-semibold text-primary underline">📖 {bank.name} guide: format, questions and stations, marking domains, tested topics →</Link></div>}
+        {bank && <div className="mt-3 text-sm"><p><b>{bank.name}</b> · {bank.country} · {bank.format} · {bank.standard}</p><div className="mt-2 flex flex-wrap items-center gap-2"><b>Exam parts:</b>{(bank.parts ?? []).map((pt) => <button key={pt.label} onClick={() => { setFmt(pt.format); setPage(0); }} className={`rounded-md border-2 px-3 py-1 font-semibold ${pt.clinical ? "border-sec-red text-sec-red" : "border-sec-blue text-sec-blue"} ${fmt === pt.format ? "bg-secondary" : ""}`}>{pt.label}{pt.clinical ? " (clinical)" : ""}</button>)}{bank.level && <span className="text-xs text-muted-foreground">{bank.level === "entry" ? "Entry level" : "Postgraduate – harder"}</span>}</div><p className="mt-1"><b>Focus:</b> {bank.focus.join(" · ")}</p><ul className="mt-1 list-disc pl-5">{bank.recommendations.map((r) => <li key={r}>{r}</li>)}</ul><Link to="/guide/$slug" params={{ slug: `exam-guide-${bank.id}` }} className="mt-2 inline-block font-semibold text-primary underline">📖 {bank.name} guide: format, questions and stations, marking domains, tested topics →</Link></div>}
       </section>}
       {idx && (<>
         <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="tablist">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
             <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-lg border p-3 text-left ${fmt === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
-              <div className="font-display font-bold">{f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
+              <div className="font-display font-bold">{f.id === "osce" ? "OSCE (clinical)" : f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
             </button>); })}
           <Link to="/exam-studio/cbd" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">CBD</div><div className="text-xs opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
         </div>
         {fmt === "kfp" && <KfpPractice />}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
-        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto_auto_auto]">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
+          <select aria-label="Exam" value={examChoices.some((c) => c.bank.id === bankId) ? bankId : "all"} onChange={(e) => { setBankId(e.target.value); setPage(0); }} className="w-full min-w-0 rounded-lg border bg-card px-3 py-2">
+            <option value="all">All exams</option>{examChoices.map(({ bank: b, part }) => <option key={b.id} value={b.id}>{part.label}{part.clinical ? " (clinical)" : ""} – {b.level === "entry" ? "entry level" : "postgraduate, harder"}</option>)}
+          </select>
           <select aria-label="Topic" value={topic} onChange={(e) => { setTopic(e.target.value); setPage(0); }} className="w-full min-w-0 rounded-lg border bg-card px-3 py-2 capitalize">
             <option value="all">All topics</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
@@ -109,7 +113,7 @@ function Studio() {
           </select>
         </div>
         {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
-        {items && !shown.length && <p className="mt-6 text-muted-foreground">No questions match.</p>}
+        {items && !shown.length && <p className="mt-6 text-muted-foreground">{bank ? "No questions for this exam yet." : "No questions match."}</p>}
         <div className="mt-4 space-y-4">{pageItems.map((it) => stationFormat ? <OriginalStation key={it.sid} it={it} fmt={fmt} number={page + 1} total={shown.length} onPrev={() => setPage(Math.max(0, page - 1))} onNext={() => setPage(Math.min(shown.length - 1, page + 1))} /> : <Card key={it.sid} it={it} fmt={fmt} />)}</div>
         {shown.length > pageSize && (
           <div className="mt-6 flex items-center justify-between">

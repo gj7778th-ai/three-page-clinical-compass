@@ -47,6 +47,219 @@
   - For a girl: (father’s height + mother’s height − 13) ÷ 2.
   - A usual target range is approximately ±8.5 cm. This is an estimate, not a diagnosis or guaranteed adult height.
 
+
+### How to do each special test
+
+**Height**
+- Position: Child standing barefoot against a stadiometer; examiner beside them.
+- How: 1. Align the head level, with heels, buttocks and upper back against the board where possible. 2. Lower the headpiece to the crown and record to 0.1 cm.
+- Positive: Height below the 3rd centile suggests short stature; interpret with growth velocity and family height.
+
+**Recumbent length**
+- Position: Child under 2 years lying on a length board; two trained examiners if available.
+- How: 1. Hold the head against the fixed headboard. 2. Straighten the legs, bring the footplate to the heels and record the length.
+- Positive: Length below the 3rd centile suggests short stature; assess the growth pattern and clinical context.
+
+**Weight**
+- Position: Child in minimal clothing and no shoes on calibrated scales; examiner beside them.
+- How: 1. Use scales appropriate to the child’s age. 2. Record weight in kilograms and plot it.
+- Positive: Low weight relative to height suggests inadequate intake, malabsorption or chronic disease; relatively high weight with short stature may suggest an endocrine cause.
+
+**Growth centile plotting**
+- Position: Child need not be present; examiner has accurate measurements and an appropriate chart.
+- How: 1. Plot height or length and weight against age and sex, correcting for prematurity under 2 years. 2. Compare with previous plotted measurements.
+- Positive: Height below the 3rd centile suggests short stature; downward crossing may indicate growth faltering, though some crossing is normal in early childhood.
+
+**Body mass index**
+- Position: Child need not be present; examiner has current height and weight.
+- How: 1. From age 2 years, calculate weight in kilograms divided by height in metres squared. 2. Plot the result on an age- and sex-appropriate chart.
+- Positive: A low BMI may suggest undernutrition or chronic disease; a high BMI with reduced height velocity may suggest an endocrine cause.
+
+**Head circumference**
+- Position: Child sitting or lying comfortably; examiner at head level.
+- How: 1. Place a flexible tape around the largest circumference, above the eyebrows and over the back of the head. 2. Record and plot the measurement.
+- Positive: A circumference outside the expected range or an unusual change across centiles warrants assessment in context.
+
+**Growth velocity**
+- Position: Child need not be present; examiner has dated, reliable height measurements.
+- How: 1. Subtract the earlier height from the later height. 2. Divide the change in centimetres by the interval in years, usually using measurements 6–12 months apart.
+- Positive: Reduced velocity for age and pubertal stage may suggest systemic, endocrine, nutritional or psychosocial causes.
+
+**Arm span**
+- Position: Child standing with both arms horizontal and extended; examiner in front.
+- How: 1. Measure fingertip to fingertip. 2. Compare the result with height using age-appropriate norms.
+- Positive: A substantial age-inappropriate difference from height suggests disproportion.
+
+**Sitting height and leg length**
+- Position: Child sitting upright on a firm, level surface; examiner beside them.
+- How: 1. Measure from the sitting surface to the crown. 2. Subtract sitting height from standing height to estimate leg length and compare proportions with age norms.
+- Positive: Disproportionately short trunk or legs may suggest a skeletal disorder.
+
+**Upper-to-lower segment ratio**
+- Position: Child standing upright; examiner beside them.
+- How: 1. Measure from the pubic symphysis to the floor and subtract this from height to estimate the upper segment. 2. Divide upper by lower segment and compare with age norms.
+- Positive: An age-inappropriate ratio suggests disproportion and possible skeletal dysplasia or another skeletal disorder.
+
+**Mid-parental target height**
+- Position: Child need not be present; examiner has both parents’ heights in centimetres.
+- How: 1. For a boy, calculate (mother’s height + father’s height + 13) ÷ 2. 2. For a girl, calculate (father’s height + mother’s height − 13) ÷ 2.
+- Positive: Height substantially below the estimated family target range, approximately target ±8.5 cm, warrants assessment; the estimate is not diagnostic.
+
+**Pubertal staging**
+- Position: Child in a private room, appropriately exposed; examiner positioned to inspect, with a chaperone when appropriate.
+- How: 1. Obtain specific consent and assent and assess breast or genital development and pubic hair when indicated. 2. Document the stages assessed and stop if assent is withdrawn.
+- Positive: Development delayed for age may suggest constitutional delay or another cause of delayed puberty; interpret alongside growth and history.
+
+**Testicular volume**
+- Position: Child in a private room, appropriately exposed; trained examiner positioned to examine, with a chaperone when appropriate.
+- How: 1. Obtain specific consent and assent. 2. Compare each testis with orchidometer beads and record the estimated volume.
+- Positive: Small testicular volume for age and pubertal context may support delayed puberty; interpret with the rest of the assessment.
+
+**Disproportion**
+- Position: Child standing in underwear or suitably light clothing; examiner in front and to the side.
+- How: 1. Inspect limb and trunk proportions, alignment and the spine. 2. Measure proportions if they appear unusual.
+- Positive: Relatively short limbs or trunk, abnormal alignment or spinal curvature may suggest a skeletal disorder.
+
+**Webbed neck**
+- Position: Child sitting or standing; examiner facing them and then viewing from behind.
+- How: 1. Expose the neck appropriately. 2. Inspect its sides for excess skin extending towards the shoulders.
+- Positive: A webbed neck in a child with short stature suggests possible Turner syndrome, but is not diagnostic.
+
+**Low posterior hairline**
+- Position: Child sitting or standing with the neck visible; examiner behind.
+- How: 1. Move hair aside with permission. 2. Inspect the hairline at the back of the neck.
+- Positive: A low posterior hairline may be a feature of Turner syndrome, particularly with other suggestive findings.
+
+**Low-set ears**
+- Position: Child sitting or standing; examiner facing them at eye level.
+- How: 1. Inspect ear position in relation to the eyes and head. 2. Consider the finding alongside other facial features.
+- Positive: Low-set ears may be a dysmorphic feature, including in Turner syndrome; the finding alone is not diagnostic.
+
+**Broad chest and widely spaced nipples**
+- Position: Child appropriately exposed in a private room; examiner facing them.
+- How: 1. Inspect chest shape. 2. Note nipple spacing in relation to chest width.
+- Positive: A broad chest with widely spaced nipples may suggest Turner syndrome in a child with short stature.
+
+**High-arched palate**
+- Position: Child sitting with mouth open; examiner facing them with a light.
+- How: 1. Ask the child to open their mouth. 2. Inspect the shape of the palate.
+- Positive: A high-arched palate may be a dysmorphic feature, including in Turner syndrome.
+
+**Cubitus valgus**
+- Position: Child standing or sitting with arms extended and palms forwards; examiner facing them.
+- How: 1. Inspect the angle between upper arm and forearm at each elbow. 2. Compare sides.
+- Positive: An increased outward carrying angle may occur in Turner syndrome or other conditions.
+
+**Pallor**
+- Position: Child sitting in good light; examiner facing them.
+- How: 1. Inspect the skin and conjunctivae. 2. Compare with expected colour for the child.
+- Positive: Pallor may suggest anaemia or chronic disease and warrants assessment in context.
+
+**Jaundice**
+- Position: Child sitting in good natural light; examiner facing them.
+- How: 1. Inspect the sclerae and skin. 2. Look for yellow discolouration.
+- Positive: Yellow sclerae or skin suggests jaundice and possible liver, biliary or haemolytic disease.
+
+**Clubbing**
+- Position: Child sitting with hands presented; examiner facing them.
+- How: 1. Inspect the fingertips and nails from the front and side. 2. Assess nail curvature and the nail-bed angle.
+- Positive: Bulbous fingertips with increased nail curvature suggest clubbing, which may accompany chronic disease.
+
+**Increased respiratory effort**
+- Position: Child sitting comfortably; examiner observes from the front and side.
+- How: 1. Observe breathing without disturbing the child. 2. Look for recession or use of accessory muscles.
+- Positive: Visible increased effort suggests respiratory distress or disease; assess urgency according to severity.
+
+**Abdominal distension**
+- Position: Child lying supine with the abdomen exposed appropriately; examiner beside them.
+- How: 1. Inspect the abdomen from the end of the bed and from the side. 2. Note any generalised or localised swelling.
+- Positive: Persistent or marked distension may suggest abdominal or systemic disease and requires assessment in context.
+
+**Muscle wasting**
+- Position: Child sitting or standing with relevant areas exposed; examiner facing them.
+- How: 1. Inspect muscle bulk and symmetry. 2. Palpate muscles if appropriate.
+- Positive: Reduced muscle bulk may suggest undernutrition, chronic disease or a neuromuscular disorder.
+
+**Peripheral oedema**
+- Position: Child sitting or lying comfortably; examiner beside them.
+- How: 1. Inspect dependent areas for swelling. 2. Press gently over a swollen area and look for persistent indentation.
+- Positive: Persistent pitting suggests oedema, which may accompany renal, cardiac, liver or nutritional disease.
+
+**Thyroid enlargement**
+- Position: Child sitting with neck exposed; examiner facing them and then standing behind.
+- How: 1. Inspect the neck. 2. Gently palpate the thyroid while the child swallows, if able.
+- Positive: Thyroid enlargement may indicate thyroid disease; thyroid function is not established by size alone.
+
+**Dry skin**
+- Position: Child sitting comfortably; examiner beside them.
+- How: 1. Inspect and, with permission, feel exposed skin. 2. Note generalised dryness or roughness.
+- Positive: Dry, coarse skin may accompany hypothyroidism but is non-specific.
+
+**Delayed relaxation of reflexes**
+- Position: Child relaxed and supported; examiner beside the limb being tested.
+- How: 1. Elicit a tendon reflex with a reflex hammer. 2. Observe the speed of relaxation after contraction.
+- Positive: Slow relaxation may occur in hypothyroidism, but is not diagnostic on its own.
+
+**Slow pulse**
+- Position: Child resting comfortably; examiner beside them.
+- How: 1. Palpate the radial pulse. 2. Count the rate and compare it with the expected range for age and circumstances.
+- Positive: An unexpectedly slow pulse may occur in hypothyroidism or other conditions.
+
+**Abdominal tenderness**
+- Position: Child lying supine with knees relaxed; examiner beside them.
+- How: 1. Ask about painful areas. 2. Palpate gently, examining any painful area last.
+- Positive: Pain on palpation suggests abdominal pathology and should be assessed in context.
+
+**Abdominal mass**
+- Position: Child lying supine with the abdomen exposed appropriately; examiner beside them.
+- How: 1. Inspect the abdomen. 2. Palpate systematically for a mass.
+- Positive: A palpable mass warrants assessment of its site, character and possible cause.
+
+**Hepatosplenomegaly**
+- Position: Child lying supine; examiner beside them.
+- How: 1. Palpate the abdomen for an enlarged liver and spleen, starting away from the costal margins. 2. Assess any palpable edge with breathing.
+- Positive: An enlarged liver or spleen may indicate systemic, haematological, infectious or liver disease.
+
+**Full blood count**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Obtain consent and collect a venous blood sample. 2. Request a full blood count.
+- Positive: Anaemia or other blood-count abnormalities may indicate nutritional deficiency, chronic disease or haematological pathology.
+
+**Inflammatory markers**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Collect venous blood. 2. Request inflammatory markers as clinically indicated.
+- Positive: Raised markers may suggest inflammation or infection but do not identify the cause alone.
+
+**Electrolytes and renal function**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Collect venous blood. 2. Request electrolytes and renal function tests.
+- Positive: Abnormal electrolytes or renal function may suggest renal or systemic disease contributing to poor growth.
+
+**Liver function tests**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Collect venous blood. 2. Request liver function tests.
+- Positive: Abnormal results may suggest liver or systemic disease and require interpretation with the clinical findings.
+
+**Thyroid function tests**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Collect venous blood. 2. Request thyroid-stimulating hormone and free thyroxine.
+- Positive: Raised thyroid-stimulating hormone with low free thyroxine suggests primary hypothyroidism.
+
+**Coeliac screening**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Collect venous blood while the child is eating gluten. 2. Request coeliac serology, including assessment for IgA deficiency as appropriate.
+- Positive: Positive coeliac antibodies suggest possible coeliac disease and require further assessment; they do not establish every diagnosis alone.
+
+**Bone age X-ray**
+- Position: Child positioned at the X-ray unit; radiographer positions the hand and wrist.
+- How: 1. Obtain a hand and wrist X-ray when indicated. 2. Compare skeletal maturation with age-appropriate standards.
+- Positive: Delayed bone age may occur with constitutional delay, endocrine or chronic disease; interpret with growth and puberty.
+
+**Chromosome testing**
+- Position: Child seated or supported safely; trained collector beside them.
+- How: 1. Discuss the test and obtain appropriate consent. 2. Collect a blood sample for chromosome analysis when indicated.
+- Positive: A chromosome result consistent with Turner syndrome supports the diagnosis in the appropriate clinical context.
+
 ## Completing the examination
 
 - Thank the child and caregiver, help the child dress and perform hand hygiene.

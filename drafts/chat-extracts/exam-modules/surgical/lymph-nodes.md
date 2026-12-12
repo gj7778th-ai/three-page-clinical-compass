@@ -36,6 +36,34 @@
 - Examine the throat and tonsils, and assess for skin infection or lesions in the relevant drainage territory.
 - There is no single size threshold that reliably separates benign from malignant nodes; interpret size with site, duration and other features.
 
+
+### How to do each special test
+
+**Virchow node**
+- Position: Patient sitting with the neck relaxed; examiner behind the patient.
+- How: 1. Palpate deeply above both clavicles, comparing sides.
+- Positive: An enlarged left supraclavicular node may indicate thoracic or abdominal malignancy, although other causes are possible.
+
+**Generalised lymphadenopathy**
+- Position: Patient initially sitting, then supine for the inguinal examination; examiner positioned to access each region.
+- How: 1. Palpate the major node groups systematically on both sides. 2. Record the distribution of enlarged nodes.
+- Positive: Enlarged nodes in two or more non-contiguous regions suggest systemic disease, including infection or haematological malignancy.
+
+**Node fluctuation**
+- Position: Patient comfortable, with the affected area supported and accessible; examiner facing the node.
+- How: 1. Gently palpate the swelling from opposing sides. 2. Assess whether pressure on one side produces movement on the other.
+- Positive: A fluid-like wave suggests a fluid collection; redness and warmth raise concern for suppurative lymphadenitis or abscess.
+
+**Liver palpation**
+- Position: Patient supine with the abdomen exposed; examiner on the patient’s right.
+- How: 1. Start palpating in the right lower abdomen and move towards the right costal margin. 2. Ask the patient to breathe in as you palpate.
+- Positive: A palpable enlarged liver suggests hepatomegaly, which may occur with systemic infection, haematological malignancy or other disease.
+
+**Spleen palpation and percussion**
+- Position: Patient supine with the abdomen exposed; examiner on the patient’s right.
+- How: 1. Palpate from the right lower abdomen towards the left costal margin as the patient breathes in. 2. Percuss or reposition the patient if needed.
+- Positive: A palpable spleen suggests splenomegaly; percussion dullness may support enlargement but is not specific. Causes include infection and haematological malignancy.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and wash your hands.

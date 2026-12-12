@@ -52,6 +52,44 @@
 - Look for **facial weakness or asymmetry**. Ask whether this is new and document which movements are affected.
 - Assess oral hydration and salivary pooling beneath the tongue if dry mouth is reported.
 
+
+### How to do each special test
+
+**Bimanual submandibular gland and duct palpation**
+- Position: Patient seated upright with mouth open; examiner facing the patient and wearing gloves.
+- How: 1. Place an index finger in the floor of the mouth, lateral to the tongue, and the other hand beneath the jaw. 2. Gently palpate the gland and duct between the hands, working forwards.
+- Positive: A firm or gritty focus suggests a stone; a discrete mass or focal tenderness suggests local pathology.
+
+**Bimanual cheek and parotid duct palpation**
+- Position: Patient seated upright with mouth open; examiner facing the patient and wearing gloves.
+- How: 1. Place a finger inside the cheek and the other hand on its outer surface. 2. Gently feel the cheek and accessible duct between the fingers.
+- Positive: A firm or gritty focus may be a stone; a discrete mass warrants assessment.
+
+**Parotid gland massage**
+- Position: Patient seated upright with mouth open; examiner facing the patient with a light and gloves.
+- How: 1. Gently massage the parotid from back to front, if tolerated. 2. Observe the duct opening opposite the upper second molar; do not probe it.
+- Positive: Pus suggests bacterial infection; reduced flow or a visible stone suggests obstruction. Reduced flow may also reflect salivary hypofunction.
+
+**Submandibular gland and duct massage**
+- Position: Patient seated upright with mouth open and tongue raised; examiner facing the patient with a light and gloves.
+- How: 1. Gently massage the gland and duct forwards, if tolerated. 2. Observe the duct opening beside the lingual frenulum; do not probe it.
+- Positive: Pus suggests bacterial infection; reduced flow or a visible stone suggests obstruction. Reduced flow may also reflect salivary hypofunction.
+
+**Facial nerve function**
+- Position: Patient seated upright facing the examiner, who observes both sides of the face.
+- How: 1. Ask the patient to raise their eyebrows, close their eyes tightly against gentle resistance, smile or show their teeth, and puff out their cheeks. 2. Ask them to depress the lower lip or tense the neck, comparing both sides.
+- Positive: Weakness or asymmetry suggests facial nerve dysfunction; with a parotid mass, it raises concern for malignant invasion.
+
+**Oral hydration and salivary pooling**
+- Position: Patient seated upright with mouth open and tongue raised; examiner facing the patient with a light.
+- How: 1. Inspect the oral mucosa and floor of the mouth. 2. Look for saliva pooling beneath the tongue.
+- Positive: Dry mucosa or reduced salivary pooling suggests salivary hypofunction.
+
+**Ear lobule elevation**
+- Position: Patient seated upright; examiner viewing the face and both sides.
+- How: 1. Compare the positions of the ear lobules. 2. Inspect for swelling in the parotid regions.
+- Positive: An elevated ear lobule with adjacent swelling suggests parotid enlargement.
+
 ## Completing the examination
 
 - Thank the patient, offer tissues and allow them to get comfortable.

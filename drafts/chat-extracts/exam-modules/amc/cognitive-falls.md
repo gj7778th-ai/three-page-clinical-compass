@@ -46,6 +46,69 @@
 - **Orthostatic blood pressure:** after approximately **5 minutes supine**, measure blood pressure and pulse; repeat at **1 and 3 minutes after standing**, recording symptoms. A fall of **20 mmHg systolic or 10 mmHg diastolic** supports orthostatic hypotension. If standing is unsafe, do not force it.
 - Assess **vision**, including glasses and functional visual acuity where feasible. Hearing impairment can also affect assessment and communication.
 
+
+### How to do each special test
+
+**4AT**
+- Position: Patient seated comfortably; examiner facing them in a quiet, well-lit space.
+- How: 1. Assess alertness, orientation and attention using months backwards. 2. Ask the patient and an informant about acute change or fluctuation, then calculate the score.
+- Positive: A score of 4 or more suggests delirium; 1–3 suggests cognitive impairment. A low score does not exclude delirium.
+
+**Confusion Assessment Method (CAM)**
+- Position: Patient seated comfortably; examiner facing them, with an informant available if possible.
+- How: 1. Establish whether there has been acute change or fluctuation and assess attention. 2. Assess thinking and level of consciousness.
+- Positive: Acute onset or fluctuation **and** inattention, plus disorganised thinking or altered consciousness, suggest delirium.
+
+**Months backwards**
+- Position: Patient seated comfortably; examiner facing them.
+- How: 1. Ask the patient to say the months backwards, starting with December. 2. Record their responses and whether they can sustain the task.
+- Positive: Difficulty starting or completing the sequence suggests impaired attention; interpret alongside hearing, language and education.
+
+**Mini-Mental State Examination (MMSE)**
+- Position: Patient seated at a table; examiner facing them, with writing materials available.
+- How: 1. Administer the standard orientation, attention, memory, language and visuospatial tasks. 2. Score the responses and record observed difficulties.
+- Positive: A low score suggests possible cognitive impairment but does not diagnose dementia; interpret in context.
+
+**Montreal Cognitive Assessment (MoCA)**
+- Position: Patient seated at a table; examiner facing them, with the test sheet and a pen available.
+- How: 1. Administer the standard executive, visuospatial, memory, attention, language and orientation tasks. 2. Score using the instructions for the version used.
+- Positive: A low score suggests possible cognitive impairment, including subtler deficits; interpret in context rather than diagnosing dementia from the score alone.
+
+**Rowland Universal Dementia Assessment Scale (RUDAS)**
+- Position: Patient seated at a table; examiner facing them, with an interpreter if needed.
+- How: 1. Administer the standard memory, visuospatial, praxis, drawing, judgement and language tasks. 2. Score and record observed difficulties.
+- Positive: A low score suggests possible cognitive impairment; interpret alongside function, language, sensory needs and collateral history.
+
+**Kimberley Indigenous Cognitive Assessment (KICA)**
+- Position: Patient seated comfortably in a culturally safe setting; examiner facing them, with an Aboriginal health worker and interpreter where appropriate.
+- How: 1. Select the appropriate version and administer its tasks using the standard instructions. 2. Score and record observed difficulties.
+- Positive: A low score for the version used suggests possible cognitive impairment; it does not by itself diagnose dementia.
+
+**Timed up and go**
+- Position: Patient seated in a standard chair, wearing usual footwear and using their usual aid; examiner close enough to guard, with a clear 3-metre path.
+- How: 1. Ask the patient to stand, walk 3 metres, turn, return and sit. 2. Time the task and observe gait, turning, stability and aid use.
+- Positive: Around 12–14 seconds or longer, or an unstable performance, may suggest impaired mobility or increased fall risk; thresholds vary.
+
+**Five-repetition sit-to-stand**
+- Position: Patient seated in a stable chair; examiner nearby to guard.
+- How: 1. Ask the patient to stand and sit five times as quickly and safely as possible, ideally without using their arms. 2. Record the time, arm use and symptoms; stop if unsafe.
+- Positive: Inability to complete the task or a prolonged time may suggest reduced lower-limb strength or balance, although pain may also contribute.
+
+**Standing balance with feet together**
+- Position: Patient standing near a stable support; examiner close enough to guard.
+- How: 1. Ask the patient to stand with their feet together if safe. 2. Observe stability and stop if they become unsteady or symptomatic.
+- Positive: Marked sway, stepping or inability to maintain the position suggests impaired standing balance.
+
+**Orthostatic blood pressure**
+- Position: Patient supine initially, then standing if safe; examiner beside them with a blood pressure device.
+- How: 1. After approximately 5 minutes supine, measure blood pressure and pulse. 2. Repeat at 1 and 3 minutes after standing and record symptoms; return the patient to safety if needed.
+- Positive: A fall of at least 20 mmHg systolic or 10 mmHg diastolic supports orthostatic hypotension.
+
+**Visual acuity**
+- Position: Patient seated or standing safely at the specified distance from a vision chart; examiner beside them.
+- How: 1. Ask the patient to wear their usual distance glasses and read the chart, testing each eye separately. 2. Record the smallest line read accurately.
+- Positive: Reduced acuity suggests visual impairment, which may contribute to falls and affect cognitive testing.
+
 ## Completing the examination
 
 - Help the patient sit comfortably, replace footwear and clothing, and ensure their mobility aid is within reach. Thank them and perform hand hygiene.

@@ -42,6 +42,89 @@
 - Consider **Carnett’s sign** for a focal abdominal wall lump: persistence or increase of tenderness when the abdominal muscles tense supports an abdominal wall source.
 - Examine hernial orifices when relevant, with consent. Do not repeatedly attempt to reduce a painful or irreducible hernia.
 
+
+### How to do each special test
+
+**Cough impulse**
+- Position: Patient standing or supine; examiner beside them, with the suspected swelling exposed.
+- How: 1. Observe the swelling and, if appropriate, place fingers gently over it. 2. Ask the patient to cough.
+- Positive: A visible or palpable outward impulse suggests a hernia; its absence does not exclude one.
+
+**Respiratory movement of a mass**
+- Position: Patient supine and relaxed; examiner beside the abdomen.
+- How: 1. Observe or gently palpate the mass. 2. Ask the patient to breathe deeply and note its direction of movement.
+- Positive: Downward movement with inspiration may suggest an upper abdominal organ; inferomedial movement with other typical features supports splenic enlargement.
+
+**Getting above a mass**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Palpate gently towards the upper edge of the mass. 2. Determine whether fingers can be placed between it and the costal margin.
+- Positive: An inaccessible upper edge suggests origin beneath the costal margin, such as an enlarged spleen or liver. A large mass can make this finding difficult to interpret.
+
+**Getting below a mass**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Palpate gently towards the lower edge of the mass. 2. Determine whether its lower border can be reached abdominally.
+- Positive: An inaccessible lower border suggests that the mass may arise from the pelvis.
+
+**Mobility of a mass**
+- Position: Patient supine with the abdominal muscles relaxed; examiner beside them.
+- How: 1. Gently assess whether the mass can be moved in different directions. 2. Avoid repeated palpation if it is painful and do not palpate a suspected aneurysm.
+- Positive: A mobile mass may suggest a less fixed structure, including an ovarian mass; mobility alone does not establish its origin.
+
+**Liver palpation**
+- Position: Patient supine; examiner on the patient’s right.
+- How: 1. Begin palpating in the right iliac fossa and move towards the right costal margin. 2. Ask the patient to breathe in as the hand advances.
+- Positive: A palpable edge descending on inspiration may indicate an enlarged liver; describe its edge and surface.
+
+**Spleen palpation**
+- Position: Patient supine; examiner on the patient’s right. If needed, reposition the patient in the right lateral position.
+- How: 1. Begin in the right iliac fossa and move diagonally towards the left costal margin. 2. Ask the patient to breathe in as the hand advances.
+- Positive: A mass descending inferomedially on inspiration suggests splenic enlargement, particularly if its upper edge cannot be reached.
+
+**Splenic notch**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Gently trace the edge of a suspected enlarged spleen. 2. Feel for an indentation along its border.
+- Positive: A palpable notch supports splenic origin, but its absence does not exclude it.
+
+**Renal ballottement**
+- Position: Patient supine and relaxed; examiner beside the kidney being examined.
+- How: 1. Place one hand behind the loin and the other anteriorly beneath the costal margin. 2. Gently lift forwards with the posterior hand while feeling with the anterior hand.
+- Positive: A kidney or mass felt moving between the hands supports a renal origin, although not all renal masses are ballottable.
+
+**Percussion of an abdominal mass**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Percuss over the mass and surrounding abdomen. 2. Map areas of dullness and resonance.
+- Positive: Dullness supports a solid or fluid-filled mass; splenic and liver masses are usually dull. An anteriorly resonant flank mass may be renal with bowel overlying it, but this is variable.
+
+**Bladder percussion**
+- Position: Patient supine; examiner beside the lower abdomen.
+- How: 1. Percuss upwards from the suprapubic area. 2. Map the upper limit of any dullness.
+- Positive: Suprapubic dullness extending upwards from the pelvis suggests a distended bladder; a bladder scan can help confirm it.
+
+**Shifting dullness**
+- Position: Patient supine initially, then turned onto one side; examiner beside the abdomen.
+- How: 1. Percuss from the central abdomen towards a flank and mark the change from resonance to dullness. 2. Ask the patient to turn onto their side, wait briefly and percuss again.
+- Positive: Dullness shifting to the dependent flank suggests free fluid from ascites.
+
+**Carnett’s sign**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Maintain gentle pressure over the focal tender point. 2. Ask the patient to lift their head and shoulders to tense the abdominal muscles.
+- Positive: Tenderness that persists or increases supports an abdominal wall source; reduced tenderness favours an intra-abdominal source.
+
+**Expansile versus transmitted pulsation**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. If safe and appropriate, place fingers gently on either side of the pulsation and observe their movement. 2. Do not palpate a known or suspected aortic aneurysm; arrange assessment and imaging instead.
+- Positive: Fingers moving apart suggest expansile pulsation and possible aneurysm. Fingers lifted without clear separation suggest transmitted pulsation, but do not exclude aneurysm.
+
+**Auscultation for a vascular bruit**
+- Position: Patient supine; examiner beside the abdomen.
+- How: 1. Place the stethoscope over the suspected vascular area before palpation. 2. Listen for a bruit.
+- Positive: A bruit suggests turbulent blood flow and possible vascular pathology; it is not diagnostic on its own.
+
+**Examination of hernial orifices**
+- Position: Patient standing or supine, appropriately exposed with consent; examiner beside them.
+- How: 1. Inspect and gently assess the relevant hernial sites. 2. Ask the patient to cough while observing or feeling any swelling.
+- Positive: A swelling with a cough impulse supports a hernia. Do not repeatedly attempt to reduce a painful or irreducible hernia.
+
 ## Completing the examination
 
 - Thank the patient, help them dress and explain the findings sensitively.

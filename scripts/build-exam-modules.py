@@ -82,7 +82,7 @@ for slug, pts in _mm.P.items():
 (OUT / "index.json").write_text(json.dumps(index, indent=1))
 print(len(index), "modules")
 # owner 12 Dec 2026: closing note on every physical examination sheet
-NOTE = '<hr/><div class="exam-note" id="before-you-examine"><h3>Before and after every examination</h3><ul><li><strong>Ask permission</strong> to examine the patient and explain what you will do.</li><li><strong>Offer a chaperone</strong> where required (e.g. breast, genital, rectal or intimate examinations) and record the offer.</li><li><strong>Sanitise your hands</strong> before and after examining the patient.</li></ul></div>'
+NOTE = '<hr/><div class="exam-note" id="before-you-examine"><h3>Before and after every examination</h3><ul><li><strong>Ask permission</strong> to examine the patient and explain what you will do.</li><li><strong>Offer a chaperone</strong> where required (e.g. breast, genital, rectal or intimate examinations) and record the offer.</li><li><strong>Sanitise your hands</strong> before and after examining the patient.</li><li><strong>Thank the patient</strong>, and help them dress and get comfortable if appropriate.</li></ul></div>'
 for f in OUT.glob("*.html"):
     if f.stem == "history": continue
     t = f.read_text()

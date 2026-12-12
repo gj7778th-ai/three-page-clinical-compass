@@ -42,6 +42,124 @@
   - Multiple recovery steps or needing to be caught may indicate impaired postural responses; interpret in context.
   - Do not perform if the patient cannot stand safely or adequate support is unavailable.
 
+
+### How to do each special test
+
+**Facial masking**
+- Position: Patient seated, facing the examiner.
+- How: 1. Observe the face at rest and during conversation. 2. Note spontaneous expression and blinking.
+- Positive: Reduced expression or blinking suggests hypomimia, which can occur in parkinsonism.
+
+**Reduced spontaneous movement**
+- Position: Patient seated comfortably; examiner observes from the front.
+- How: 1. Observe the patient at rest and during conversation. 2. Note the amount of spontaneous movement.
+- Positive: Reduced spontaneous movement suggests hypokinesia, which can occur in parkinsonism.
+
+**Hypophonia**
+- Position: Patient seated, facing the examiner.
+- How: 1. Listen while the patient speaks in conversation. 2. Note voice volume.
+- Positive: A persistently soft voice suggests hypophonia, which can occur in parkinsonism.
+
+**Stooped posture**
+- Position: Patient standing safely; examiner positioned to observe and guard them.
+- How: 1. Ask the patient to stand. 2. Observe their posture from the side.
+- Positive: A flexed, stooped posture can occur in parkinsonism but is not specific.
+
+**Rest tremor**
+- Position: Patient seated with hands relaxed in the lap; examiner facing them.
+- How: 1. Observe the hands at rest. 2. Distract the patient with conversation or counting and compare sides.
+- Positive: Rhythmic movement of a relaxed limb, sometimes with a pill-rolling appearance, suggests rest tremor and may occur in parkinsonism.
+
+**Postural tremor**
+- Position: Patient seated; examiner facing them.
+- How: 1. Ask the patient to hold both arms outstretched. 2. Then ask them to bend the elbows and hold the fingers near each other.
+- Positive: Rhythmic shaking while holding a posture is postural tremor; bilateral postural tremor can occur in essential or enhanced physiological tremor.
+
+**Re-emergent tremor**
+- Position: Patient seated with arms outstretched; examiner facing them.
+- How: 1. Ask the patient to maintain the posture. 2. Observe for tremor appearing after a delay.
+- Positive: Tremor that returns after a delay in a maintained posture is re-emergent tremor and can occur in Parkinson disease.
+
+**Kinetic tremor**
+- Position: Patient seated; examiner facing them.
+- How: 1. Ask the patient to move their hands voluntarily, such as towards a target. 2. Observe both sides.
+- Positive: Tremor during movement is kinetic tremor; it can occur in essential tremor or cerebellar dysfunction.
+
+**Intention tremor**
+- Position: Patient seated; examiner facing them with a finger held as a target.
+- How: 1. Ask the patient to move their index finger between their nose and the examiner’s finger. 2. Observe the tremor as the finger approaches each target.
+- Positive: Tremor that increases near the target suggests cerebellar dysfunction, especially with dysmetria.
+
+**Lead-pipe rigidity**
+- Position: Patient seated with the arm relaxed and supported; examiner beside or facing them.
+- How: 1. Passively move the wrist and elbow through their range. 2. Compare both sides.
+- Positive: Relatively uniform resistance throughout passive movement suggests rigidity, which can occur in parkinsonism.
+
+**Cogwheel rigidity**
+- Position: Patient seated with the arm relaxed and supported; examiner beside or facing them.
+- How: 1. Passively move the wrist and elbow. 2. Feel for resistance and compare sides.
+- Positive: Ratchety resistance may reflect tremor superimposed on rigidity. Cogwheeling alone does not diagnose Parkinson disease.
+
+**Activation manoeuvre**
+- Position: Patient seated; examiner supports the relaxed arm being tested.
+- How: 1. Ask the patient to make repeated movements with the opposite hand. 2. Reassess passive movement at the wrist or elbow.
+- Positive: Rigidity that becomes more apparent with opposite-hand movement supports the presence of rigidity.
+
+**Finger tapping for bradykinesia**
+- Position: Patient seated with hands visible; examiner facing them.
+- How: 1. Demonstrate tapping the thumb and index finger together quickly and widely. 2. Ask the patient to repeat this with each hand separately.
+- Positive: Slowness with progressive reduction in amplitude or speed, interruptions or hesitation suggests bradykinesia.
+
+**Hand opening and closing**
+- Position: Patient seated with hands visible; examiner facing them.
+- How: 1. Ask the patient to open and close each hand quickly and widely. 2. Compare sides.
+- Positive: Slowness with progressive decrement or interruptions supports bradykinesia.
+
+**Pronation–supination**
+- Position: Patient seated with arms accessible; examiner facing them.
+- How: 1. Ask the patient to turn each hand palm-up and palm-down repeatedly, quickly and widely. 2. Compare sides.
+- Positive: Slowness with progressive decrement or interruptions supports bradykinesia.
+
+**Foot tapping**
+- Position: Patient seated with feet visible; examiner facing them.
+- How: 1. Ask the patient to tap each foot repeatedly, quickly and widely. 2. Compare sides.
+- Positive: Slowness with progressive decrement or interruptions supports bradykinesia.
+
+**Micrographia**
+- Position: Patient seated with pen and paper; examiner beside them.
+- How: 1. Ask the patient to write their name or a sentence. 2. Observe the size of the writing across the sample.
+- Positive: Small writing, particularly if it becomes progressively smaller, suggests micrographia and can occur in parkinsonism.
+
+**Finger–nose testing**
+- Position: Patient seated; examiner facing them with a finger held within reach.
+- How: 1. Ask the patient to touch their nose and then the examiner’s finger repeatedly. 2. Test both sides and observe accuracy and tremor.
+- Positive: Missing or overshooting the target indicates dysmetria; tremor increasing near the target suggests intention tremor. Either may suggest cerebellar dysfunction.
+
+**Standing from a chair**
+- Position: Patient seated in a chair; examiner nearby and ready to assist.
+- How: 1. If safe, ask the patient to stand without using their arms. 2. Observe initiation and effort.
+- Positive: Difficulty initiating or rising may occur with parkinsonism, but can also reflect weakness, pain or other mobility problems.
+
+**Parkinsonian gait**
+- Position: Patient standing in a clear walking space; examiner nearby and ready to assist.
+- How: 1. Ask the patient to walk a short distance and turn. 2. Observe stride length, arm swing and turning.
+- Positive: Small shuffling steps, reduced arm swing, freezing or turning in multiple small steps can suggest parkinsonian gait; none is specific alone.
+
+**Freezing**
+- Position: Patient standing in a clear walking space; examiner close enough to guard them.
+- How: 1. Ask the patient to start walking and turn. 2. Watch for brief inability to initiate or continue stepping.
+- Positive: The feet appearing temporarily stuck when starting or turning suggests freezing of gait, which can occur in parkinsonism.
+
+**Pull test**
+- Position: Patient standing with clear space behind; examiner directly behind and ready to support them.
+- How: 1. Explain that the patient should take steps to recover. 2. If safe, give a brief, controlled backward pull at the shoulders and guard against a fall.
+- Positive: Multiple recovery steps or needing to be caught may indicate impaired postural responses. A normal result does not exclude Parkinson disease.
+
+**Vertical gaze limitation**
+- Position: Patient seated, facing the examiner.
+- How: 1. Ask the patient to follow the examiner’s finger upwards and downwards with their eyes, keeping the head still. 2. Observe the range of eye movement.
+- Positive: Restricted vertical eye movement can suggest atypical parkinsonism or another neurological disorder.
+
 ## Completing the examination
 
 - Help the patient sit, allow them to dress and thank them. Perform hand hygiene.
