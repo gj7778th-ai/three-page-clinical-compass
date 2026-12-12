@@ -10,31 +10,38 @@ export type Archetype =
 
 export const OPENING = "What brings you in to see us today?";
 
-const REQUEST = /\b(request|wants?|asking for|would like)\b.*\b(test|blood|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|script|repeat)\b|\b(certificate|cert|centrelink|workcover|insurance|form|report|letter|referral|clearance|medicolegal|court|ndis|disability support|fitness to|licen[cs]e|pre-employment|assessment for)\b/i;
+const REQUEST = /\b(request|wants?|asking for|would like)\b.*\b(test|blood|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|script|repeat)\b|\b(certificate|cert|centrelink|workcover|insurance|form|report|letter|referral|clearance|medicolegal|court|ndis|disability support|fitness to|licen[cs]e|pre-employment|assessment for (?!delayed))\b/i;
 const RULES: [Archetype, RegExp][] = [
   ["foreignBody", /foreign body|something (stuck|in my)|swallowed|inhaled|splinter/i],
-  ["toxin", /overdos|poison|ingest|took too many|bite|sting|toxic/i],
+  ["toxin", /overdos|poison|ingest|took too many|\bbite|\bstings?\b|stung|\btoxic/i],
   ["eye", /\beye|vision|sight|blurr|double vision|floaters/i],
   ["bleeding", /bleed|blood in|haematuria|haemopt|bruis|nosebleed|vomiting blood|heavy period/i],
   ["discharge", /discharge|leak|weep|ear (is )?running/i],
-  ["rash", /rash|itch|spots|skin|blister|hives|erythem|lichen|keratos|eczema|psoria/i],
-  ["pain", /pain|ache|sore|hurt|headache|cramp|tender/i],
+  ["rash", /rash|itch|spots|(?<!fore)skin|blister|hives|erythem|lichen|keratos|eczema|psoria/i],
+  ["pain", /pain|\baches?\b|aching|\bsore\b|hurt|headache|cramp|tender/i],
   ["lump", /lump|swelling|bump|mass|node|gland/i],
-  ["collapse", /collaps|faint|blackout|syncop|passed out|seizure|fit\b/i],
+  ["collapse", /collaps|faint|blackout|syncop|passed out|seizure|\bfits?\b/i],
   ["dizziness", /dizz|vertigo|light-?headed|spinning|off balance/i],
   ["neuro", /weak|numb|tingl|tremor|speech|memory|confus|paralys|droop/i],
   ["cardioResp", /palpit|breath|cough|wheez|chest tight/i],
   ["fever", /fever|temperature|hot and cold|sweats/i],
   ["sexual", /sexual|sti\b|std|penile|vaginal|erect|libido|contracep/i],
-  ["mental", /anxi|depress|low mood|stress|sleep|panic|voices|suicid|self-?harm|eating|grief|alcohol|drug use|gambl/i],
+  ["mental", /anxi|depress|low mood|stress|sleep|panic|voices|suicid|self-?harm|\beating\b|grief|alcohol|drug use|gambl/i],
   ["genetic", /genetic|family history of|inherit|carrier/i],
   ["chronicReview", /review|diabetes|blood pressure|asthma|copd|cholesterol|thyroid|check-?up|management of|ongoing/i],
 ];
 const CHILD = /\b(child|baby|infant|toddler|son|daughter|teen|teenager|kid)\b/i;
 const CHRONIC = /chronic|ongoing|for (months|years)|long-?term|recurrent|keeps|always|review|persistent|diabetes|blood pressure|weight|tired|fatigue|memory|tremor|eczema|psoria/i;
 
-export function archetypeFor(title: string, request = false): Archetype {
+const CHAPTER_ARCH: [RegExp, Archetype][] = [
+  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|mental|addiction/i, "mental"], [/^eyes/i, "eye"], [/sti|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
+];
+export function archetypeFor(title: string, request = false, chapter = ""): Archetype {
   if (request || REQUEST.test(title)) return "request";
+  if (/dilemma|non-clinical|domestic violence/i.test(chapter)) return "request";
+  if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
+  const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];
+  if (byChapter) return byChapter;
   if (CHILD.test(title) && !/pain|rash|lump|bleed|fever/i.test(title)) return "child";
   return RULES.find(([, re]) => re.test(title))?.[0] ?? (CHILD.test(title) ? "child" : "general");
 }
@@ -80,7 +87,7 @@ const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
   general: { name: "DETAILS", q: [["Description", "Tell me more about it in your own words."], ["Effects", "How does it affect your day-to-day life?"], ["Triggers", "Anything that brings it on or eases it?"], ["Associated", "Any other symptoms with it?"], ["Investigations so far", "Any tests or treatments already?"]] },
 };
 
-export function openingQuestions(title: string, request = false): { archetype: Archetype; name: string; chronology: string; clarifiers: [string, string][] } {
-  const a = archetypeFor(title, request);
+export function openingQuestions(title: string, request = false, chapter = ""): { archetype: Archetype; name: string; chronology: string; clarifiers: [string, string][] } {
+  const a = archetypeFor(title, request, chapter);
   return { archetype: a, name: SETS[a].name, chronology: a === "request" ? "When was this condition diagnosed and last reviewed?" : chronologyQuestion(title), clarifiers: SETS[a].q };
 }

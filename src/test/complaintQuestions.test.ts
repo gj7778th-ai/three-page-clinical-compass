@@ -27,3 +27,21 @@ describe("testicular topics use genitourinary questions, not skin", () => {
     expect(keyQuestions("I have testicular pain, swelling or a lump.")).not.toEqual(keyQuestions("I have a rash"));
   });
 });
+
+import { mergeDiscriminatingQuestions } from "@/lib/discriminatingQuestions";
+import type { Presentation } from "@/lib/presentations";
+describe("questions fit the topic", () => {
+  it("sheet with its own discriminating questions gets no generic block", () => {
+    const own = [1, 2, 3].map((k) => ({ question: `Own question ${k}?`, positive: "", cause: "" }));
+    const p = { number: 485, presentation: "I have testicular pain, swelling or a lump.", discriminators: own } as unknown as Presentation;
+    expect(mergeDiscriminatingQuestions(p).map((r) => r.question)).toEqual(own.map((o) => o.question));
+  });
+  it("sweating is not mental health, a tick is not pain, foreskin is not a rash", () => {
+    expect(openingQuestions("I have excessive sweating affecting my daily activities.").archetype).not.toBe("mental");
+    expect(openingQuestions("I have a tick attached to my skin after bushwalking.").archetype).not.toBe("pain");
+    expect(openingQuestions("Doctor, my foreskin will not pull back.").archetype).not.toBe("rash");
+  });
+  it("dilemma chapter uses request questions", () => {
+    expect(openingQuestions("A pharmaceutical company offers the GP a benefit", false, "Dilemmas in General Practice").archetype).toBe("request");
+  });
+});
