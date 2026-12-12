@@ -18,6 +18,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "exam-guide-nzrex", title: "Exam guide: NZREX Clinical – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-frnzcgp", title: "Exam guide: FRNZCGP – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "art-of-consultation", title: "The Art of Consultation in Medicine", group: "The Art of Consultation" },
+  { slug: "history-beyond-socrates", title: "Clinical history-taking beyond SOCRATES – choosing the right questions", group: "History Taking", owner: true },
   { slug: "medical-pronunciation", title: "Medical Pronunciation Handbook – Difficult Terms, Eponyms & Patient Names", group: "History Taking" },
   { slug: "autism-spectrum", title: "Autism Spectrum Disorder in General Practice", group: "GP Aids & Developmental Assessment" },
   { slug: "developmental-delay", title: "Developmental Delay – Assessment and Management", group: "GP Aids & Developmental Assessment" },

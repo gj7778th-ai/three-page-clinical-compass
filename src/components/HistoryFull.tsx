@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
@@ -27,6 +28,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
     <section className="sec green step">
       <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
       <div className={`sec-b columns-2 gap-[2mm] ${open ? "" : "hidden print:block"}`}>
+        <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : (own ? "1. Opening & presenting complaint" : `1. Opening & presenting complaint – ${oq.name}`)}>
           <tr><td className="lbl">Open</td><td colSpan={2}><b>{"What brings you in to see us today?"}</b></td></tr>
           <tr><td className="lbl">Chronology</td><td colSpan={2}>{oq.chronology}</td></tr>

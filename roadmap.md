@@ -1,5 +1,9 @@
 # Current work
 
+## Ordered tasks (owner 13 Dec 2026)
+- [x] History-taking beyond SOCRATES upload as full guide in History Taking (prompt and source chips dropped), linked from every history page
+- [ ] Next: exam question quality repairs, then the rest of the open list below in order
+
 ## Mental health presentation pattern (12 December)
 - [x] Add structured, presentation-specific mental health assessment to P2208 and the fifteen related mental health presentations; exclude unrelated urinary and travel-fever sheets.
 - [x] Retain each current sheet in full as an additional sheet, with existing identifiers and links unchanged.
