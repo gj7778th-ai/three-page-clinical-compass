@@ -74,6 +74,7 @@ const KEYQ_RULES: [RegExp, string][] = [
   [/abdo|vomit|nause|stool|bowel|diarr|constip|swallow|jaundice|stomach|rectal|liver/i, "Gastrointestinal"],
   [/head|dizz|vertigo|vision|eye|ear|hear|numb|weak|seiz|tremor|speech|memory|smell|taste/i, "Neurology / senses"],
   [/back|neck|joint|knee|hip|shoulder|muscle|bone|ankle|wrist|foot|hand|limb|sprain/i, "Musculoskeletal"],
+  [/testic|scrot|penis|penile|vulv|vagin|genital|groin lump/i, "Genitourinary / reproductive"],
   [/rash|skin|itch|mole|lump|spot|blister|hair|nail|wound|ulcer/i, "Dermatology"],
   [/urin|pee|bladder|kidney|testic|penis|vagin|period|pregnan|pelvic|sti|discharge|breast|erect/i, "Genitourinary / reproductive"],
 ];

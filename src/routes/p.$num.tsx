@@ -13,7 +13,7 @@ const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 import { AdminSheets } from "@/components/AdminSheets";
-import { adminKind } from "@/lib/nonClinical";
+import { adminKind, isRequestPresentation } from "@/lib/nonClinical";
 import { QuickLookCard } from "@/components/QuickLookCard";
 import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
@@ -26,7 +26,7 @@ function PresentationBody({ p }: { p: Presentation }) {
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
   if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
-  return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && <SheetThree p={p} />}<SheetFour p={p} /></>;
+  return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && !isRequestPresentation(p.number, p.presentation) && <SheetThree p={p} />}<SheetFour p={p} /></>;
 }
 
 export const Route = createFileRoute("/p/$num")({

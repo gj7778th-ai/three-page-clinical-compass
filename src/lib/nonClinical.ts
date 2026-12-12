@@ -61,3 +61,12 @@ export const MH_CRISIS = /suicid|self-?harm|overdos|poison|delirium|confus|catat
 export function isRoutineMentalHealth(n: number, title: string): boolean {
   return MH_CHAPTER.test(chapterOf.get(n) ?? "") && !MH_CRISIS.test(title);
 }
+
+const REQUEST_TITLE = /\b(request|wants?|asking for|would like|need)\b.*\b(test|tests|blood|bloods|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|certificate|form|report|repeat)\b|\b(centrelink|workcover|insurance form|medical certificate|referral letter|clearance|medicolegal|court report|ndis|disability support|fitness to (drive|fly|dive|work)|pre-employment|licen[cs]e medical)\b/i;
+
+/** Test/imaging requests, letters, referrals for a known condition, paperwork, legal reports, past-history assessments: no SOCRATES, no medicines. */
+export function isRequestPresentation(n: number, title: string): boolean {
+  if (STAY_CLINICAL.test(title)) return false;
+  if (/\b(pain|bleed|lump|rash|fever|injur)\b/i.test(title) && !/certificate|report|form|letter|referral/i.test(title)) return false;
+  return REQUEST_TITLE.test(title) || adminKind(n, title) === "certificate" || adminKind(n, title) === "forms" || adminKind(n, title) === "work";
+}
