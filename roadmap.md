@@ -65,7 +65,7 @@
 - [x] All AMC focused examinations into Physical Examination, incl. vertigo + nystagmus exam
 - [ ] Special bank per exam built from the upload recommendations (PLAB 2, NAC, NZREX, MRCGP, MRCGP Int, FRACGP, FACRRM, FRNZCGP, CCFP, AMC)
 - [x] P2342 written
-- Add skin presentations in lay terms: erythemas, lichenoid rashes, keratoses, facial lumps and bumps
-- Attach matching Atlas pictures to the new skin presentations
+- [x] Skin presentations written (P2383–P2386)
+- [x] Atlas pictures on new skin sheets
 - Copy Atlas rash plates (incl viral rashes) to 'I have a rash' presentations
 - [x] Childhood exanthem: viral rash plates on 'My child has a rash' (no separate exanthem plate in Atlas)
