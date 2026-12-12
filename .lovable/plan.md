@@ -22,3 +22,7 @@ For test requests, letters, referrals for a known condition, Centrelink/WorkCove
 - `src/lib/nonClinical.ts`: add `isRequestPresentation()` (test request, letter, referral, certificate, legal report, past-history assessment).
 - Suppress medicines table for that kind in `Sheets.tsx` / `ModifiedPresentation.tsx`.
 - Note: your saved rule says SOCRATES first for almost all presentations; this plan replaces it with "SOCRATES for pain only" per your newer instruction, and the memory will be updated.
+
+## Part 3 — Testicular lump/pain showing in the skin chapter
+- The catalogue tags "I have testicular pain, swelling or a lump" (and the other scrotal topics) as Men's Health, so the skin listing likely comes from a "lump" keyword match. First step: open the skin chapter in the app and confirm which rule pulls it in.
+- Fix so testicular and scrotal topics show only under Men's Health (and the teenage one under Paediatrics), keeping every P number and link unchanged.
