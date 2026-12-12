@@ -27,7 +27,7 @@ def fixup(h):
     return h
 index = {}
 for f in sorted(SRC.glob("message-*.md")):
-    mid = f.name.split("-")[1]; t = clean(detex(body(f.read_text())))
+    mid = f.name.split("-")[1]; t = tidy(clean(detex(body(f.read_text()))))
     parts = re.split(r"^### (\d+)\. (.+)$", t, flags=re.M)
     if mid == "2166":
         html = markdown.markdown(t, extensions=["tables", "fenced_code"])
