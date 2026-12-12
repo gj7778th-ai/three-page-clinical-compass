@@ -4,9 +4,9 @@ import { catalogueItems, chapterFor } from "../src/lib/chapters";
 import { archetypeFor } from "../src/lib/complaintQuestions";
 import { isRequestPresentation } from "../src/lib/nonClinical";
 const EXPECT: [RegExp, RegExp][] = [
-  [/^skin/i, /rash|lump|general|pain|bleeding|discharge|fever|child/],
+  [/^skin/i, /rash|lump|general|pain|bleeding|discharge|fever|child|chronicReview/],
   [/men's|urogenital|women's|gynaec/i, /^(?!rash$)/],
-  [/psychiatr|mental/i, /mental|request|child|toxin/],
+  [/psychiatr|\bmental/i, /mental|request|child|toxin/],
   [/non-clinical|dilemma/i, /request|general|mental/],
 ];
 const out: { n: number; title: string; chapter: string; archetype: string }[] = [];

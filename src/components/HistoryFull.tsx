@@ -27,7 +27,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
     <section className="sec green step">
       <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
       <div className={`sec-b columns-2 gap-[2mm] ${open ? "" : "hidden print:block"}`}>
-        <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : `1. Opening & presenting complaint – ${oq.name}`}>
+        <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : (own ? "1. Opening & presenting complaint" : `1. Opening & presenting complaint – ${oq.name}`)}>
           <tr><td className="lbl">Open</td><td colSpan={2}><b>{"What brings you in to see us today?"}</b></td></tr>
           <tr><td className="lbl">Chronology</td><td colSpan={2}>{oq.chronology}</td></tr>
           {!own && oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}

@@ -45,3 +45,17 @@ describe("questions fit the topic", () => {
     expect(openingQuestions("A pharmaceutical company offers the GP a benefit", false, "Dilemmas in General Practice").archetype).toBe("request");
   });
 });
+
+import { archetypeFor as af2 } from "@/lib/complaintQuestions";
+import { isRequestPresentation as irp } from "@/lib/nonClinical";
+describe("flagged sheets fit their topic", () => {
+  it("maps the ten former mismatches", () => {
+    expect(af2("I develop headaches when I climb to high altitude.", false, "Expedition, High-Altitude & Environmental")).toBe("general");
+    expect(af2("I have a wound caused by an animal bite.", false, "Skin")).toBe("general");
+    expect(af2("I have a foot ulcer and diabetes.", false, "Skin")).toBe("chronicReview");
+    expect(irp(900, "I need a treatment or referral plan for a confirmed skin cancer.")).toBe(false);
+    expect(af2("Doctor, I have a rash on my penis.", false, "Men's Health")).toBe("sexual");
+    expect(af2("I have vulval discomfort and itching.", false, "Women's Health")).toBe("sexual");
+    expect(af2("Doctor, I am very itchy during pregnancy (obstetric cholestasis)", false, "Gynaecology & Obstetrics")).toBe("general");
+  });
+});

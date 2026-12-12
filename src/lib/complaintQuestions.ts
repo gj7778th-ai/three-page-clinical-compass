@@ -34,11 +34,17 @@ const CHILD = /\b(child|baby|infant|toddler|son|daughter|teen|teenager|kid)\b/i;
 const CHRONIC = /chronic|ongoing|for (months|years)|long-?term|recurrent|keeps|always|review|persistent|diabetes|blood pressure|weight|tired|fatigue|memory|tremor|eczema|psoria/i;
 
 const CHAPTER_ARCH: [RegExp, Archetype][] = [
-  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|mental|addiction/i, "mental"], [/^eyes/i, "eye"], [/sti|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
+  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|\bmental|addiction/i, "mental"], [/^eyes/i, "eye"], [/sti|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
 ];
 export function archetypeFor(title: string, request = false, chapter = ""): Archetype {
+  if (/skin cancer|melanoma/i.test(title)) return "chronicReview";
   if (request || REQUEST.test(title)) return "request";
   if (/dilemma|non-clinical|domestic violence/i.test(chapter)) return "request";
+  if (/altitude/i.test(title)) return "general";
+  if (/pregnan/i.test(title) && /itch/i.test(title)) return "general";
+  if (/men's|women's|gynaec|urogenital/i.test(chapter) && /itch|rash|spots|lumps?|sore|vulv|scrot|penis/i.test(title)) return "sexual";
+  if (/skin cancer|melanoma/i.test(title) || /\bulcer|dressing|delayed healing/i.test(title)) return "chronicReview";
+  if (/\bbite\b/i.test(title) && /wound/i.test(title)) return "general";
   if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
   const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];
   if (byChapter) return byChapter;

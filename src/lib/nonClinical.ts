@@ -35,7 +35,7 @@ export function needsEcg(n: number, title: string): boolean {
 }
 
 /** Counselling and reproductive topics stay on the clinical format even when worded like a request. */
-const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use/i;
+const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use|confirmed skin cancer/i;
 
 export type AdminKind = "certificate" | "forms" | "complaint" | "ethical" | "planning" | "work" | "safeguarding";
 const KINDS: [AdminKind, RegExp][] = [
@@ -67,6 +67,6 @@ const REQUEST_TITLE = /\b(request|wants?|asking for|would like|need)\b.*\b(test|
 /** Test/imaging requests, letters, referrals for a known condition, paperwork, legal reports, past-history assessments: no SOCRATES, no medicines. */
 export function isRequestPresentation(n: number, title: string): boolean {
   if (STAY_CLINICAL.test(title)) return false;
-  if (/\b(pain|bleed|lump|rash|fever|injur)\b/i.test(title) && !/certificate|report|form|letter|referral/i.test(title)) return false;
+  if (/\b(pain|bleed|lump|rash|fever|injur|cancer)\b/i.test(title) && !/certificate|report|form|letter|referral/i.test(title)) return false;
   return REQUEST_TITLE.test(title) || adminKind(n, title) === "certificate" || adminKind(n, title) === "forms" || adminKind(n, title) === "work";
 }
