@@ -7,7 +7,6 @@ const PATHWAYS: [string, string][] = [
   ["UK", "From PLAB / UKMLA to Membership, and everyday practice"],
   ["Canada", "From MCCQE to CCFP, and everyday practice"],
   ["New Zealand", "From NZREX to Fellowship, and everyday practice"],
-  ["USA", "From USMLE to Board Certification, and everyday practice"],
   ["International", "From family medicine training to MRCGP [INT], and everyday practice"],
 ];
 
