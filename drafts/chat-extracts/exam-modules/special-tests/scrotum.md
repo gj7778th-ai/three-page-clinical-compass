@@ -103,6 +103,7 @@
 - **Positive finding:** A small blue or dark dot is visible through the skin near the upper pole of the testis.
 - **Means:** This may suggest torsion of an appendage. Its absence is common and does not exclude that diagnosis or testicular torsion.
 - **Tip:** The sign may be difficult to see, particularly through swollen or more deeply pigmented skin; suspected testicular torsion still requires urgent assessment.
+- **In children:** most often sought in prepubertal boys aged 7–12 years, in whom torsion of the appendix testis is the commonest cause of acute scrotal pain; the cremasteric reflex is usually preserved.
 
 **Varicocele**
 

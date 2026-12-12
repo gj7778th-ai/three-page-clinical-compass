@@ -33,6 +33,7 @@ export const EXAM_MODULES: ExamModule[] = [
     { f: "Transilluminating scrotal swelling, can get above it", sig: "Hydrocele" },
     { f: "'Bag of worms', worse standing", sig: "Varicocele (isolated right-sided – image the abdomen)" },
     { f: "Tender epididymis, relief on elevation (Prehn)", sig: "Epididymo-orchitis – STI testing" },
+    { f: "Blue dot at upper pole with focal tender nodule, testis non-tender (child)", sig: "Appendix testis torsion – still exclude testicular torsion" },
     { f: "Painless indurated genital ulcer", sig: "Primary syphilis – serology" },
     { f: "Cannot get above swelling, cough impulse", sig: "Inguinoscrotal hernia" },
   ] },

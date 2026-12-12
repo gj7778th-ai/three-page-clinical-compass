@@ -14,6 +14,7 @@
 - Inspect the abdomen, groins, penis and scrotum. Note scars, redness, skin lesions, visible swelling or discharge.
 - Compare sides for size, shape and position. A mildly lower left testis can be normal.
 - Look for a **high-riding or abnormally horizontal testis**, which may occur in torsion.
+- Look through the scrotal skin near the upper pole of the testis for a **blue dot sign** — a small blue or dark spot seen through the skin, often with a tender pea-sized nodule beneath it. It is most often sought in **children** and suggests torsion of the appendix testis (hydatid of Morgagni), but it does not exclude testicular torsion.
 - Note whether a swelling is localised to the scrotum or extends into the groin.
 - Inspect while standing and ask the patient to cough or strain:
   - A swelling with a **cough impulse** may be an inguinal hernia.
@@ -27,6 +28,7 @@
   - Assess size, consistency, tenderness and surface.
   - Identify any **hard intratesticular lump**.
 - Palpate the epididymis posterolateral to each testis, including the head near the upper pole. Assess for tenderness, enlargement or a discrete cyst.
+- Feel gently for a **discrete tender nodule at the upper pole** separate from the testis. In a child with appendage torsion the testis itself is often non-tender.
 - Palpate each spermatic cord from the upper testis towards the external inguinal ring. Note thickening, tenderness or dilated veins.
 - For a swelling, establish whether it is **within the testis or separate from it**, if this can be determined.
 - Try to **get above the swelling**:
@@ -44,6 +46,9 @@
 - **Cremasteric reflex:** Gently stroke the upper inner thigh and observe for elevation of the testis on that side.
   - An **absent reflex** supports torsion but is not diagnostic.
   - A present reflex **does not rule out torsion**.
+- **Blue dot sign:** With good lighting, and without squeezing the scrotum, inspect the skin over the upper pole of the affected testis and gently roll the upper pole between thumb and finger.
+  - A **blue or dark dot visible through the skin**, with a **focal tender pea-sized nodule** at the upper pole and a **non-tender testis**, suggests torsion of the appendix testis.
+  - The sign is **specific but insensitive**: it is present in only a minority of appendage torsions, and its absence does not exclude that diagnosis or testicular torsion.
 - **Varicocele:** Palpate standing, with and without Valsalva, then assess lying down. Dilated veins may feel like a **“bag of worms”** and often decrease when supine.
 - Do not rely on pain relief with elevation to distinguish torsion from epididymo-orchitis.
 
@@ -79,6 +84,15 @@
 - How: Feel the cord at rest, then while the patient bears down, then again lying down.
 - Positive: Veins that feel like a "bag of worms", fill on bearing down and empty when lying down. A varicocele that does not empty, or a new right-sided one, needs imaging.
 
+## Children and adolescents
+
+- The blue dot sign is most useful in **prepubertal boys**, typically **7–12 years**, where **torsion of the appendix testis** is the commonest cause of acute scrotal pain. It is rarely seen in adults.
+- **How to look for it:** good lighting, no squeezing. Inspect the skin over the upper pole of the affected testis, then gently roll the upper pole between thumb and finger. A blue or dark dot through the skin, with a focal tender nodule and a non-tender testis, points to an infarcted appendage.
+- **Cremasteric reflex** is usually **preserved** in appendage torsion and often **absent** in testicular torsion, but neither finding is reliable enough to exclude torsion.
+- **Age changes the likelihood:** testicular torsion is commonest in adolescence and in neonates; appendage torsion in boys 7–12 years; hernia and hydrocele in younger children; epididymitis is uncommon before puberty and should prompt consideration of a urinary tract anomaly.
+- Appendage torsion and testicular torsion **can be indistinguishable at the bedside**. A child with severe pain, a high-riding testis, vomiting or an absent cremasteric reflex needs immediate surgical assessment regardless of the blue dot sign.
+- Examine a child with a parent or carer present, offer a chaperone, use warm hands, look before touching, and let the child point to the painful spot first.
+
 ## Completing the examination
 
 - Cover the patient, allow them to dress and thank them.
@@ -95,6 +109,7 @@
 | Separate, smooth cyst near the epididymal head, often transilluminating | **Epididymal cyst** |
 | Dilated, compressible veins above the testis, more evident standing | **Varicocele** |
 | Hard or irregular lump within the testis, often painless | **Testicular tumour** until assessed |
+| Blue dot through the scrotal skin with a focal tender upper-pole nodule, testis non-tender | **Torsion of the appendix testis** (does not exclude testicular torsion) |
 | Sudden severe pain, high-riding testis and possibly absent cremasteric reflex | **Testicular torsion** |
 | Gradual pain with epididymal tenderness, swelling, urinary symptoms or fever | **Epididymo-orchitis** |
 | Swelling extending from groin into scrotum, often with cough impulse | **Inguinoscrotal hernia** |
@@ -122,20 +137,21 @@
 | 6 | Positions the patient standing initially if comfortable, then supine; examines from an appropriate side. | |
 | 7 | Inspects the groins and scrotum for swelling, asymmetry, skin changes, scars and erythema. | |
 | 8 | Notes the position and lie of each testis, including a high-riding testis. | |
-| 9 | Examines gently, starting on the less painful or unaffected side. **(must-pass)** | |
-| 10 | Palpates each testis systematically for size, consistency, tenderness and discrete masses. | |
-| 11 | Palpates the epididymis on each side for tenderness, enlargement or a cyst separate from the testis. | |
-| 12 | Palpates each spermatic cord towards the inguinal region for thickening, tenderness or dilated veins. | |
-| 13 | For a swelling, assesses whether it is possible to get above it and whether it is separate from the testis. | |
-| 14 | Assesses for a cough impulse and, if appropriate, gentle reducibility; does not force reduction. | |
-| 15 | Assesses a suspected varicocele standing, including with Valsalva, and checks whether it reduces when supine. | |
-| 16 | Transilluminates a scrotal swelling in a dimmed environment and interprets the result alongside the examination. | |
-| 17 | If torsion is suspected and assessment does not delay urgent care, gently checks the cremasteric reflex by stroking the inner thigh and observing testicular elevation. | |
-| 18 | Re-examines relevant findings supine, including tenderness, masses and any change in swelling. | |
-| 19 | Considers examining the abdomen and inguinal regions, including lymph nodes, as indicated. | |
-| 20 | Ends the examination, covers the patient, thanks them and allows them to dress privately. | |
-| 21 | Performs hand hygiene and documents the examination, consent and chaperone. | |
-| 22 | Summarises findings and likely diagnosis to the examiner; proposes appropriate investigations and urgent referral when indicated. **(must-pass)** | |
+| 9 | Inspects the scrotal skin for a **blue dot sign** and feels for a focal upper-pole nodule in a child with acute scrotal pain. | |
+| 10 | Examines gently, starting on the less painful or unaffected side. **(must-pass)** | |
+| 11 | Palpates each testis systematically for size, consistency, tenderness and discrete masses. | |
+| 12 | Palpates the epididymis on each side for tenderness, enlargement or a cyst separate from the testis. | |
+| 13 | Palpates each spermatic cord towards the inguinal region for thickening, tenderness or dilated veins. | |
+| 14 | For a swelling, assesses whether it is possible to get above it and whether it is separate from the testis. | |
+| 15 | Assesses for a cough impulse and, if appropriate, gentle reducibility; does not force reduction. | |
+| 16 | Assesses a suspected varicocele standing, including with Valsalva, and checks whether it reduces when supine. | |
+| 17 | Transilluminates a scrotal swelling in a dimmed environment and interprets the result alongside the examination. | |
+| 18 | If torsion is suspected and assessment does not delay urgent care, gently checks the cremasteric reflex by stroking the inner thigh and observing testicular elevation. | |
+| 19 | Re-examines relevant findings supine, including tenderness, masses and any change in swelling. | |
+| 20 | Considers examining the abdomen and inguinal regions, including lymph nodes, as indicated. | |
+| 21 | Ends the examination, covers the patient, thanks them and allows them to dress privately. | |
+| 22 | Performs hand hygiene and documents the examination, consent and chaperone. | |
+| 23 | Summarises findings and likely diagnosis to the examiner; proposes appropriate investigations and urgent referral when indicated. **(must-pass)** | |
 
 ## Common examiner prompts
 
@@ -157,8 +173,11 @@
 
 9. **What are the limitations of transillumination?** — It helps identify fluid but is not definitive: appearances can be misleading, and a coexisting solid lesion may be obscured. Use ultrasound when the diagnosis or testicular examination is uncertain.
 
+10. **What is the blue dot sign and what does it mean?** — A small blue or dark spot seen through the scrotal skin near the upper pole, usually with a tender pea-sized nodule and a non-tender testis, suggests torsion of the appendix testis. It is most often sought in boys aged 7–12 years. It is not always present, and its absence does not exclude appendage torsion or testicular torsion.
+
 ## Exam tips
 
+- In a child, say: “I would look for the **blue dot sign** and a focal upper-pole nodule, but I would still exclude **torsion**.”
 - State clearly: “I would exclude **torsion first** in acute scrotal pain.”
 - Describe the lump’s **side, site, relation to the testis, tenderness and consistency**.
 - Demonstrate getting above the swelling, transillumination and assessment for a cough impulse when appropriate.

@@ -39,7 +39,26 @@ class Courtesy(unittest.TestCase):
         d = pathlib.Path("public/exam-modules")
         for f in ["vertigo-nystagmus", "hand-wrist", "scrotum", "hernia"]:
             h = (d / f"{f}.html").read_text()
-            self.assertIn("How to do each special test", h)
+            self.assertTrue("How to do each special test" in h or "Special tests: how to do them and what is positive" in h, f)
             self.assertIn("Thank the patient", h)
+            self.assertIn('id="before-you-examine"', h, f)
+
+class BlueDot(unittest.TestCase):
+    """Owner 12 Dec 2026: the blue dot sign must be on the scrotal examination sheet and in the paediatric scrotal pain presentation."""
+    def test_scrotum_sheet(self):
+        h = (pathlib_root() / "public/exam-modules/scrotum.html").read_text()
+        self.assertIn("blue dot sign", h.lower())
+        self.assertIn("appendix testis", h.lower())
+        self.assertIn("Children and adolescents", h)
+    def test_paediatric_presentation(self):
+        import json
+        d = json.loads((pathlib_root() / "src/data/pres/2687.json").read_text())
+        text = json.dumps(d).lower()
+        self.assertIn("blue dot", text)
+        self.assertIn("appendix testis", text)
+
+def pathlib_root():
+    from pathlib import Path
+    return Path(__file__).resolve().parents[1]
 
 if __name__ == "__main__": unittest.main()
