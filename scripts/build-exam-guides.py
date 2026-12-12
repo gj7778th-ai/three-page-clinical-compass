@@ -74,3 +74,4 @@ for id_, title, who, parts, domains, theory, osce, links in E:
     b += '<p><a href="/exam-studio">Practise this exam in Exam Studio (choose it under Banks by exam) →</a></p>'
     (OUT / f"exam-guide-{id_}.html").write_text(b)
 print(len(E))
+import subprocess, sys; subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "build-exam-guide-supplements.py")], check=True)

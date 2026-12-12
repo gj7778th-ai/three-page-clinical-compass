@@ -77,6 +77,8 @@ function Studio() {
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && <section aria-label="Banks by exam" className="mt-6 rounded-lg border bg-card p-4">
         <h2 className="font-display text-lg font-bold">Banks by exam</h2>
+        <Link to="/guide/$slug" params={{ slug: "exam-guide-overview" }} className="mt-2 block rounded-md border-2 border-sec-green p-3 font-semibold text-sec-green">📘 Examination difficulty, question-bank design and national references →</Link>
+        <p className="mt-2 text-xs">More exam guides: {[["mccqe","MCCQE"],["malaysia","Malaysia"],["singapore","Singapore"],["usmle","USMLE"],["pesci","PESCI"]].map(([id, n]) => <Link key={id} to="/guide/$slug" params={{ slug: `exam-guide-${id}` }} className="mr-3 underline">{n}</Link>)}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <button onClick={() => { setBankId("all"); setPage(0); }} aria-pressed={bankId === "all"} className={`rounded-full border px-3 py-1 text-sm ${bankId === "all" ? "bg-primary text-primary-foreground" : ""}`}>All exams</button>
           {EXAM_BANKS.map((b) => <button key={b.id} onClick={() => { setBankId(b.id); setPage(0); if (!b.formats.includes(fmt)) setFmt(b.formats[0] ?? "mcq"); }} aria-pressed={bankId === b.id} className={`rounded-full border px-3 py-1 text-sm ${bankId === b.id ? "bg-primary text-primary-foreground" : ""}`}>{b.name}</button>)}

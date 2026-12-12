@@ -24,6 +24,7 @@ import { isNonClinical, isRoutineMentalHealth, needsEcg } from "@/lib/nonClinica
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
+import { picturesFor } from "@/lib/presentationPictures";
 import { ConsultDomains } from "@/components/ConsultDomains";
 import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
@@ -136,7 +137,7 @@ export function SheetOne({ p }: { p: Presentation }) {
 export function SheetExam({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
   const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
-  const signPics = findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`));
+  const signPics = [...picturesFor(p.number ?? p.id), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
   return (
     <FitSheet>
       <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />

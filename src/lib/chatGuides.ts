@@ -1,6 +1,12 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
 export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
+  { slug: "exam-guide-overview", title: "Examination difficulty, question-bank design and national references", group: "Exam Preparation", owner: true },
+  { slug: "exam-guide-mccqe", title: "Exam guide: MCCQE – Medical Council of Canada", group: "Exam Preparation", owner: true },
+  { slug: "exam-guide-malaysia", title: "Exam guide: Malaysia – MAFP/icFRACGP and Family Medicine Specialist", group: "Exam Preparation", owner: true },
+  { slug: "exam-guide-singapore", title: "Exam guide: Singapore – MMed Family Medicine", group: "Exam Preparation", owner: true },
+  { slug: "exam-guide-usmle", title: "Exam guide: USA – USMLE Step 2 CK and Step 3", group: "Exam Preparation", owner: true },
+  { slug: "exam-guide-pesci", title: "Exam guide: Australian PESCI", group: "Exam Preparation", owner: true },
   { slug: "exam-guide-amc", title: "Exam guide: AMC MCQ and Clinical Exam – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-fracgp", title: "Exam guide: FRACGP AKT, KFP and CCE – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-facrrm", title: "Exam guide: FACRRM MCQ, StAMPS and CBD – format, stations, marking, topics", group: "Exam Preparation" },

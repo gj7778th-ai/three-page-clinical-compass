@@ -1,0 +1,13 @@
+/** Atlas pictures copied onto specific presentation sheets, keyed by catalogue number (owner 12 Dec 2026). */
+export type SheetPicture = { src: string; sign: string; caption: string };
+const P = (src: string, sign: string): SheetPicture => ({ src, sign, caption: sign });
+const RASH = [P("/__l5e/assets-v1/c7c10820-808c-4ba3-8d8d-80f73bb8de7d/d54f0d43c57a1946.jpg", "Red scaly rashes"), P("/__l5e/assets-v1/e843c689-459c-4c38-9972-c8cc346265dc/2826ea7b1a81371e.jpg", "Red non-scaly rashes")];
+const VIRAL = [P("/__l5e/assets-v1/461e0b39-e085-4729-80ed-8f9a663bb5a2/308fd16bb15c1aa0.jpg", "Viral rashes – clinical features at a glance"), P("/__l5e/assets-v1/335099b3-760a-486c-be68-72750d01ebc6/1fd67db8d9bdc616.jpg", "Common viral skin diseases")];
+export const PRESENTATION_PICTURES: Record<number, SheetPicture[]> = {
+  241: [...RASH, ...VIRAL], 242: [...RASH, ...VIRAL], 498: [...RASH, ...VIRAL], 1831: [...VIRAL, ...RASH], 2082: [...VIRAL, ...RASH], 2682: VIRAL,
+  3132: [P("/__l5e/assets-v1/862f7f33-4c82-4a1f-a4a5-46479b46419f/Erythemas.png", "Erythemas"), P("/__l5e/assets-v1/3a66ba8a-3a29-4348-b2ea-60057b0b578e/2d9e14bbbbc9053c.jpg", "Seven clinical erythema patterns")],
+  3133: [P("/__l5e/assets-v1/9fdbef62-4932-4ea8-90ea-7977eac62747/Lichenoid_Disorders.png", "Lichenoid disorders"), P("/__l5e/assets-v1/6f690f97-56a5-4ee3-a306-57a8417e1de1/2f26e755f7f17857.jpg", "Lichenoid disorders atlas")],
+  3134: [P("/__l5e/assets-v1/a3fd6c14-0ace-4213-9eaa-2461160b36c3/Keratoses.png", "Keratoses"), P("/__l5e/assets-v1/6beb5aeb-3aa6-4ee7-9629-f207ee52ebf6/924456c685030891.jpg", "Keratoacanthoma dermoscopy")],
+  3135: [P("/__l5e/assets-v1/742066d2-885b-460a-86ef-b8a5e4329061/948574ddeb6d0983.jpg", "Facial skin tumours"), P("/__l5e/assets-v1/4a7feba0-1729-4236-8d0d-a9f3aa7aa04a/b8476410c19f303c.jpg", "Facial skin diseases"), P("/__l5e/assets-v1/c4f50762-6109-4751-aa1a-22bee257a1d4/1e5d01e670addd76.jpg", "20 common skin lumps"), P("/__l5e/assets-v1/4f07b53a-5656-4616-9852-336d5fb4dedc/c4338a04a4e962bf.jpg", "Tumours of pilosebaceous structures and appendages")],
+};
+export const picturesFor = (id: string | number | undefined) => PRESENTATION_PICTURES[Number(id)] ?? [];

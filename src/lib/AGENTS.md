@@ -21,3 +21,4 @@
 - Exam sub-banks: src/lib/examBanks.ts (views over the pool by format + focus regex, explicit item.exams tags win); new bank items via generate-exam-items.mjs --bank <id> (topics scripts/exam-bank-topics.json) — why: owner 12 Dec 2026, one pool, IDs unchanged.
 - AMC topics: src/data/refs/amc-topics.json drives /amc-topics (built sheets only); new AMC presentations 2975–3131 carry src "AMC topics"; population rows via scripts/add-population-groups.mjs (append-only) — why: owner 12 Dec 2026.
 - Exam parts per bank: PARTS in examBanks.ts sets each bank's parts (label, format, clinical) and level, and overrides formats; Exam Studio shows part chips and a per-format Exam picker (banksForFormat), OSCE tab labelled "OSCE (clinical)" — why: owner 12 Dec 2026.
+- Extra Atlas pictures on a presentation sheet: src/lib/presentationPictures.ts keyed by catalogue number, shown with the sign pictures on the exam page — why: one place to attach pictures without editing sheet JSON.
