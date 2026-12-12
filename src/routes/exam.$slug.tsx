@@ -3,6 +3,8 @@ import { SheetNav } from "@/components/SheetNav";
 import { EXAM_MODULES as NAV_E } from "@/lib/examModules";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
+import { ClinicalPlates } from "@/components/ClinicalPlates";
+import { signGroupsForExam } from "@/lib/clinicalPlateGroups";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { examModule, examPlates } from "@/lib/examModules";
@@ -76,6 +78,7 @@ function ExamSheet() {
           <section className="sec purple md:col-span-2 p-2"><Link to="/poster/$system" params={{ system: m.poster! }} className="underline">Open the {poster.title} history & examination poster →</Link></section>
         </div>
       )}
+      <ClinicalPlates key={slug} groups={signGroupsForExam(slug)} />
       <SheetNav items={NAV_E} slug={slug} route="/exam/$slug" back="/exam" backLabel="All examination sheets" />
     </main>
   );
