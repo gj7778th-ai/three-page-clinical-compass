@@ -25,3 +25,5 @@
 
 - Question task filters use questionTasks.ts to read explicit tags and task/lead-in wording only, never answer explanations; KFP practice receives the same filtered pool — why: untagged tasks must be searchable without changing clinical content or keys.
 - History openings: src/lib/complaintQuestions.ts picks the clarifier set by title archetype (SOCRATES for pain only); isRequestPresentation in nonClinical.ts drops SOCRATES, the discriminating block and the medicines page — why: owner 12 Dec 2026.
+- Adaptive practice: adaptiveLevel/adaptiveOrder in examPractice.ts (start Moderate, up after 5 right, down after 3 wrong) order MCQ/EMQ/KFP when no level filter — why: owner 12 Dec 2026.
+- KFP originals with one-line cases show expanded text from public/exam-studio/kfp-original-rewrite.json (originalStudio.ts overlay; built-bank text reused, rest via generate-exam-items.mjs --kfp-expand); studio-original/kfp.json stays byte-preserved — why: owner 12 Dec 2026.

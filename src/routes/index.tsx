@@ -2,6 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/vita-clinical-education-logo.png.asset.json";
 import { useHubProjects, type HubProject } from "@/lib/hubProjects";
 
+const PATHWAYS: [string, string][] = [
+  ["Australia", "Your helper from AMC 1 to Fellowship, and everyday practice"],
+  ["UK", "From PLAB / UKMLA to Membership, and everyday practice"],
+  ["Canada", "From MCCQE to CCFP, and everyday practice"],
+  ["New Zealand", "From NZREX to Fellowship, and everyday practice"],
+  ["USA", "From USMLE to Board Certification, and everyday practice"],
+  ["International", "From family medicine training to MRCGP [INT], and everyday practice"],
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -50,6 +59,9 @@ function Hub() {
         </div>
         <h1 className="font-display text-5xl font-bold tracking-tight text-navy sm:text-6xl">Vita Clinical Education</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">VitaClinEd — home of GP Atlas (gpatlas), clinical references and learning tools for general practitioners and health professionals.</p>
+        <ul aria-label="Career pathways" className="mt-5 grid max-w-3xl gap-2 text-sm sm:grid-cols-2">
+          {PATHWAYS.map(([flag, text]) => <li key={text} className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900"><b className="mr-1">{flag}</b>{text}</li>)}
+        </ul>
         <div data-testid="hub-projects" className="mt-10 grid w-full gap-4 sm:grid-cols-2">
           {isLoading && <p className="text-muted-foreground">Loading…</p>}
           {!isLoading && list.length === 0 && <Card p={{ id: "a", title: "GP Atlas", description: "For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 }} />}

@@ -158,3 +158,22 @@ export function topicStats(attempts: Attempt[]) {
   for (const a of attempts) { const s = m.get(a.topic) ?? { topic: a.topic, n: 0, sum: 0 }; s.n++; s.sum += a.score; m.set(a.topic, s); }
   return [...m.values()].map((s) => ({ topic: s.topic, attempts: s.n, pct: Math.round((s.sum / s.n) * 100) })).sort((a, b) => a.pct - b.pct || b.attempts - a.attempts);
 }
+
+/** Adaptive practice (owner 12 Dec 2026): start easy, step up after 5 right in a row at a level, step down after 3 wrong in a row. */
+export const ADAPTIVE_LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;
+export function adaptiveLevel(attempts: Pick<Attempt, "level" | "score" | "at">[]): string {
+  let li = 0, right = 0, wrong = 0;
+  for (const a of [...attempts].sort((x, y) => x.at - y.at)) {
+    if (a.level !== ADAPTIVE_LEVELS[li]) continue;
+    if (a.score >= 1) { right++; wrong = 0; } else { wrong++; right = 0; }
+    if (right >= 5 && li < ADAPTIVE_LEVELS.length - 1) { li++; right = 0; wrong = 0; }
+    else if (wrong >= 3 && li > 0) { li--; right = 0; wrong = 0; }
+  }
+  return ADAPTIVE_LEVELS[li] ?? "Moderate";
+}
+/** Unanswered items at the current level first, then the rest from easiest to hardest. */
+export function adaptiveOrder<T extends { sid: string; level?: string }>(items: T[], current: string, answered: (sid: string) => boolean): T[] {
+  const rank = (l?: string) => { const i = ADAPTIVE_LEVELS.indexOf((l ?? "") as (typeof ADAPTIVE_LEVELS)[number]); return i < 0 ? 1 : i; };
+  const key = (i: T) => (i.level === current && !answered(i.sid) ? -1 : 0) * 10 + rank(i.level) + (answered(i.sid) ? 5 : 0);
+  return items.map((it, n) => ({ it, n, k: key(it) })).sort((a, b) => a.k - b.k || a.n - b.n).map((x) => x.it);
+}

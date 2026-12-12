@@ -272,6 +272,34 @@ if (process.argv.includes('--lengthen')) {
   }
   process.exit(0);
 }
+// --kfp-expand: owner (12 Dec 2026) — one-line original KFP cases become 3-7 line cases (70-125 words). Source bank stays byte-preserved; text goes to public/exam-studio/kfp-original-rewrite.json keyed by id.
+if (process.argv.includes('--kfp-expand')) {
+  const src = JSON.parse(readFileSync('public/studio-original/kfp.json', 'utf8'));
+  const outFile = resolve(process.env.KFP_RW_OUT ?? 'public/exam-studio/kfp-original-rewrite.json');
+  const have = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const todo = src.filter((r) => wc(r.scenario ?? '') < 45 && !have[r.id]);
+  console.log(JSON.stringify({ kfp_expand_todo: todo.length }));
+  const n = Number(arg('--calls', 20));
+  for (let c = 0; c < n && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `${RULES}\n\nRewrite each one-line KFP case below as one evolving paragraph of 75-120 words (3-7 printed lines) set in general practice. Keep every existing fact, age, sex and setting; give the patient a first name; add realistic history, examination findings and context. Do NOT name the diagnosis or state any answer option; do not repeat the task. Return JSON {"items":[{"n":<index>,"scenario":"..."}]}.\n\n${batch.map((x, i) => `${i}. CASE: ${x.scenario}\nTASK: ${x.task}\nCORRECT OPTIONS (never state): ${(x.correctIndices ?? []).map((k) => x.options?.[k]).join(' | ')}`).join('\n\n')}` }], text: { format: { type: 'json_object' } } });
+      let ok = 0;
+      for (const o of JSON.parse(textOf(r)).items ?? []) {
+        const x = batch[o.n]; const t = String(o.scenario ?? '').trim();
+        const leaks = x && (x.correctIndices ?? []).some((k) => t.toLowerCase().includes(String(x.options?.[k] ?? '').toLowerCase()));
+        if (x && wc(t) >= 65 && wc(t) <= 135 && !/\n/.test(t) && !leaks) { have[x.id] = { scenario: t }; ok++; }
+      }
+      writeFileSync(outFile, JSON.stringify(have));
+      console.log(JSON.stringify({ call: c + 1, ok, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --pad emq|kfp|mcq: owner standard (9 Dec 2026): EMQ 12-16 options, KFP options by answers (2→8 … 6→16), MCQ exactly 5. Adds plausible homogeneous distractors only.
 if (process.argv.includes('--pad')) {
   const fmt = process.argv[process.argv.indexOf('--pad') + 1];

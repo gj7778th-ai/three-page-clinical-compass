@@ -24,5 +24,10 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
     const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[] }>> : {})).catch(() => ({}));
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks } : row, fmt); });
   }
+  if (fmt === 'kfp') {
+    // Owner 12 Dec 2026: one-line originals show their expanded case; the source file stays byte-preserved.
+    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
+    return rows.map((row) => { const o = (rw as Record<string, { scenario: string }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario } : row, fmt); });
+  }
   return rows.map((row) => originalItem(row, fmt));
 }

@@ -7,7 +7,7 @@ import { KfpPractice } from "@/components/studio/KfpPractice";
 import { ExamLock } from "@/components/ExamLock";
 import { ExamItemEditor } from "@/components/studio/ExamItemEditor";
 import { OriginalStation } from "@/components/studio/OriginalStation";
-import { readProgress, recordAttempt, toggleBookmark, scoreEmq } from "@/lib/examPractice";
+import { readProgress, recordAttempt, toggleBookmark, scoreEmq , adaptiveLevel, adaptiveOrder } from "@/lib/examPractice";
 import { QUESTION_TASKS, matchesTask } from "@/lib/questionTasks";
 import { EXAM_BANKS, bankById, inBank, banksForFormat } from "@/lib/examBanks";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
@@ -70,10 +70,13 @@ function Studio() {
     && (topic === "all" || topicOf(i) === topic)
     && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
     && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, topic, only, prog, bank, fmt]);
+  const adaptive = level === "all" && (only === "all" || only === "new") && (fmt === "mcq" || fmt === "kfp" || fmt === "emq");
+  const adaptiveNow = useMemo(() => adaptiveLevel(Object.values(prog?.attempts ?? {}).filter((a) => a.format === fmt)), [prog, fmt]);
+  const ordered = useMemo(() => (adaptive ? adaptiveOrder(shown, adaptiveNow, (sid) => !!prog?.attempts[sid]) : shown), [adaptive, shown, adaptiveNow, prog]);
   const stationFormat = fmt === "cce" || fmt === "osce" || fmt === "stamps";
   const pageSize = stationFormat ? 1 : PAGE;
   const page = Math.min(search.page ?? 0, Math.max(0, Math.ceil(shown.length / pageSize) - 1));
-  const pageItems = loadedFormat === fmt ? shown.slice(page * pageSize, page * pageSize + pageSize) : [];
+  const pageItems = loadedFormat === fmt ? ordered.slice(page * pageSize, page * pageSize + pageSize) : [];
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 3</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
@@ -104,7 +107,7 @@ function Studio() {
           <Link to="/exam-studio/cbd" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">CBD</div><div className="text-xs opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
         </div>
-        {fmt === "kfp" && <KfpPractice filteredItems={loadedFormat === fmt ? shown : null} />}
+        {fmt === "kfp" && <KfpPractice filteredItems={loadedFormat === fmt ? ordered : null} />}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%).</p>
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { update({ q: e.target.value }); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
@@ -125,6 +128,7 @@ function Studio() {
           </select>
         </div>
         {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
+        {adaptive && items && shown.length > 0 && <p className="mt-3 text-sm text-emerald-800">Adaptive order: starting at <b>{adaptiveNow}</b>. Five right in a row moves you up a level; three wrong in a row moves you back.</p>}
         {items && !shown.length && <p className="mt-6 text-muted-foreground">{bank ? "No questions for this exam yet." : "No questions match."}</p>}
         <div className="mt-4 space-y-4">{pageItems.map((it) => stationFormat ? <OriginalStation key={it.sid} it={it} fmt={fmt} number={page + 1} total={shown.length} onPrev={() => setPage(Math.max(0, page - 1))} onNext={() => setPage(Math.min(shown.length - 1, page + 1))} /> : <Card key={it.sid} it={it} fmt={fmt} />)}</div>
         {shown.length > pageSize && (
