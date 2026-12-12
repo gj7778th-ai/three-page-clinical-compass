@@ -1,6 +1,7 @@
 # History questions: tailored openings, then request/administrative sheets
 
 ## Part 1 — Tailored opening questions (all clinical presentations)
+- Follows your uploaded "SOCRATES does not work for every presentation" document as the source of the frameworks and where each applies.
 - Every history starts with "What brings you in to see us today?"
 - Then the chronology anchor: acute problems "When did it start?", chronic problems "How long have you had it?"
 - Then 3–5 sharp clarifiers chosen for the type of presentation (pain, rash, lump, dizziness, palpitations, bleeding, discharge, fever, collapse, eye, foreign body, neuro deficit, child, mental health, etc.), using the right mnemonic for that type (SOCRATES for pain only; OBJECT, VISION, RASHES, LUMPS, BLEEDS, TiTrATE, BEFORE–DURING–AFTER, MENTAL and others from your document).
