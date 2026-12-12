@@ -21,3 +21,20 @@
 - Questions that are tagged for an exam come first. Other matching questions in the shared pool follow (existing rule). An exam with no fitting questions shows "No questions for this exam yet".
 - Update examBanks.test.ts: each bank's parts, PLAB 1/PLAB 2 split, MCCQE is MCQ only.
 - No AI writing, no question or ID changes.
+
+---
+
+# Part B: How-to steps for special tests, plus a closing courtesy line
+
+## What you will see
+1. **Every special test in the newly added examination sheets explains how to do it.** This covers the 22 focused examination sheets (vertigo and nystagmus, hand and wrist, elbow, cerebellar, nerve palsies, TMJ and the rest) and the 12 surgical sheets. Each test that is only named, or only has its result, gets a short "How to do it" line:
+   - patient position
+   - what the examiner does, step by step
+   - what a positive result looks like and what it means
+   For example: Dix–Hallpike, head impulse, Phalen, Tinel, Froment, Finkelstein, Cozen, Trendelenburg, Murphy, cough impulse.
+2. **The "Before and after every examination" note on every sheet gets one more line:** "Thank the patient, and help them dress and get comfortable if appropriate."
+
+## Technical details
+- Audit first: a read-only script lists every special test in those sheets that has no technique wording, so the gaps are known before anything is written.
+- Steps are written in own words at development time, once, and added to the sheet sources (append-only, existing wording kept). The sheets are then rebuilt with scripts/build-exam-modules.py. There is no AI in the app.
+- Add one line to NOTE in scripts/build-exam-modules.py, rebuild, and extend scripts/test_surgical_exam_modules.py to check the new line and that each listed test has its steps.
