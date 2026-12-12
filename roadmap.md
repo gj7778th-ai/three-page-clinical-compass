@@ -68,3 +68,4 @@
 - Add skin presentations in lay terms: erythemas, lichenoid rashes, keratoses, facial lumps and bumps
 - Attach matching Atlas pictures to the new skin presentations
 - Copy Atlas rash plates (incl viral rashes) to 'I have a rash' presentations
+- [x] Childhood exanthem: viral rash plates on 'My child has a rash' (no separate exanthem plate in Atlas)
