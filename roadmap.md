@@ -1,5 +1,11 @@
 # Current work
 
+## Complete uploaded clinical chapters (12 December)
+- [x] Import all 262 radiology pages, excluding owner prompts; preserve original tables and pictures.
+- [x] Import eleven Word chapters with all text, tables and pictures into appropriate clinical groups.
+- [x] Verify preservation, chapter links, search and opening in the running app (owner session, all twelve chapters, desktop and mobile radiology).
+- [x] Compare eight additional uploads; skip six byte-identical duplicates and incorporate microbiology and drug classification chapters.
+
 ## Checked in this update
 - [x] Six emergency ECG chapters and twelve rhythm chapters, with shared pathway strips and links.
 - [x] 374 non-procedure clinical plates uploaded, grouped chapter browser and click-to-enlarge viewer.

@@ -173,5 +173,17 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "medical-fitness-assessments", title: "Medical Fitness for Work and Assessment Reports", group: "Occupational & WorkCover", owner: true},
   {slug: "workcover-disputed-capacity", title: "WorkCover Disputed Work Capacity", group: "Occupational & WorkCover", owner: true},
   {slug: "death-certification", title: "Death Certification in General Practice", group: "Statutory & Disability Assessments", owner: true},
+  {slug: "radiology-interpretation", title: "How to Interpret Radiology – X-ray, CT, MRI, Ultrasound and Doppler", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation", owner: true},
+  {slug: "foetal-monitoring", title: "Foetal monitoring – CTG, Doppler and foetal wellbeing", group: "Gynaecology & Obstetrics", owner: true},
+  {slug: "electrophysiology-illustrated", title: "Illustrated EEG, ECG, EMG and NCS interpretation", group: "Combined Pathology and Imaging – Test Selection & Interpretation", owner: true},
+  {slug: "illustrated-pathology", title: "Illustrated Pathology Atlas – laboratory and histopathology interpretation", group: "Combined Pathology and Imaging – Test Selection & Interpretation", owner: true},
+  {slug: "clinical-syndromes", title: "Illustrated Atlas of Clinical Syndromes", group: "Atlas", owner: true},
+  {slug: "neuropsychopharmacology", title: "Neuropsychopharmacology – how psychiatric medicines change brain function", group: "Mental health", owner: true},
+  {slug: "infection-immunity-inflammation", title: "Infection, immune response and inflammation", group: "Infections & Immunology", owner: true},
+  {slug: "pharmacology-megatables", title: "Mega Pharmacology and Therapeutics Tables", group: "Prescribing", owner: true},
+  {slug: "allergy-immunology-atlas", title: "Illustrated Allergy and Clinical Immunology Atlas", group: "Infections & Immunology", owner: true},
+  {slug: "haematology-atlas", title: "Illustrated Haematology Atlas – blood dyscrasias and bone marrow disorders", group: "Blood & Bone Marrow", owner: true},
+  {slug: "microbiology-parasitology-virology", title: "Illustrated Microbiology, Parasitology and Virology – diagnostic tests", group: "Infections & Immunology", owner: true},
+  {slug: "drug-classification-prescribing", title: "Drug Classification and Prescribing Atlas – adult and paediatric doses", group: "Prescribing", owner: true},
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

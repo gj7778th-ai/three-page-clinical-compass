@@ -25,7 +25,14 @@ for (const m of EXAM_MODULES) {
   let h = ""; try { h = readFileSync(`public/exam-modules/${m.slug}.html`, "utf8").match(/<h[23][^>]*>[^<]*/g)?.map((x) => x.replace(/<[^>]*>/, "")).join(" | ") ?? ""; } catch { /* missing sheet */ }
   docs.push({ k: "e", t: m.title, l: m.slug, x: low([m.title, h]) });
 }
-for (const g of CHAT_GUIDES.filter((g) => !g.hidden)) docs.push({ k: "g", t: g.title, l: g.slug, x: low([g.title, g.group]) });
+for (const g of CHAT_GUIDES.filter((g) => !g.hidden)) {
+  let headings = "";
+  try {
+    headings = readFileSync(`public/chat-guides/${g.slug}.html`, "utf8")
+      .match(/<h[23][^>]*>[\s\S]*?<\/h[23]>/g)?.map((s) => s.replace(/<[^>]+>/g, " ")).join(" | ") ?? "";
+  } catch { /* Unwritten guides have no searchable sections yet. */ }
+  docs.push({ k: "g", t: g.title, l: g.slug, x: low([g.title, g.group, headings]) });
+}
 for (const c of CARE_PLANS) docs.push({ k: "c", t: c.title, l: c.slug, x: low([c.title, c.brief]) });
 for (const a of GP_AIDS) docs.push({ k: "a", t: a.title, l: a.slug, x: low([a.title, a.topic ?? ""]) });
 for (const f of readdirSync("public/emergency").filter((f) => f.endsWith(".json"))) {
