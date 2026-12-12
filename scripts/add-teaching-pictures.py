@@ -9,8 +9,6 @@ PLACE = [
   ("genetics-master", "genetics-inheritance-pedigree-plates", "Inheritance patterns and pedigree symbols – overview plates", "end"),
   ("genetics-master-03", "pedigree-examples-common-conditions", "Pedigree examples for common genetic conditions", "first-h"),
   ("clinical-picture-atlas", "erythemas-clinical-patterns", "Erythemas – key clinical patterns, causes and differentiation", "after-derm"),
- ("illustrated-pathology", "abnormal-urine-findings", "Abnormal urine findings – urinalysis and microscopy", "before:<h2 id=\"section-15\""),
-  ("illustrated-pathology", "clinical-fluid-analysis", "Clinical fluid analysis – CSF, pleural, ascitic and synovial fluid", "before:<h2 id=\"section-31\""),
   ("pathology-test-selection", "abnormal-urine-findings", "Abnormal urine findings – urinalysis and microscopy", "before:<h2 id=\"tnm-worked-examples-by-cancer-type\""),
   ("pathology-test-selection", "clinical-fluid-analysis", "Clinical fluid analysis – CSF, pleural, ascitic and synovial fluid", "before:<h2 id=\"tnm-worked-examples-by-cancer-type\""),
 ]
