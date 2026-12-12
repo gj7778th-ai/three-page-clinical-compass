@@ -71,3 +71,8 @@
 - [x] Childhood exanthem: viral rash plates on 'My child has a rash' (no separate exanthem plate in Atlas)
 
 - [x] Remove visible AI-produced/unreviewed labels; retain owner review/edit controls and internal provenance.
+
+## Exam specifications and dropdowns (12 Dec 2026)
+- [x] Correct overview and individual exam component counts, timing and rest/pilot distinctions using official information (unverified figures explicitly identified).
+- [x] Fix EMQ exam selector labels and incompatible filters; exercise answers in practice.
+- [x] Broaden MCQ/EMQ/KFP task filters, including existing untagged items, and test them.

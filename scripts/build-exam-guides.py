@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exam guide articles (one per exam bank) -> public/chat-guides/exam-guide-<id>.html. Own words; readers told to confirm figures on official pages."""
 import html, pathlib
+from exam_specs import SPECS
 OUT = pathlib.Path(__file__).resolve().parent.parent / "public/chat-guides"
 OSCE = "OSCE (Clinical exam)"
 E = [
@@ -67,6 +68,8 @@ E = [
 ]
 def ul(xs): return "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in xs) + "</ul>"
 for id_, title, who, parts, domains, theory, osce, links in E:
+    if id_ == "nac": title = "NAC Clinical OSCE — Canada"
+    parts = [(r[0], " · ".join(r[1:])) for r in SPECS[id_][1]]
     b = f"<h1>{html.escape(title)}</h1><p>{html.escape(who)}</p><h2>Format, number of questions and stations</h2><table><tr><th>Part</th><th>Format</th></tr>" + "".join(f"<tr><td>{html.escape(x)}</td><td>{html.escape(y)}</td></tr>" for x,y in parts) + "</table>"
     b += "<h2>Marking criteria and domains</h2>" + ul(domains) + "<p>A critical safety error can fail a station whatever the other scores.</p>"
     b += "<h2>Commonly tested topics – theory</h2>" + ul(theory) + f"<h2>Commonly tested stations – {OSCE}</h2>" + ul(osce)

@@ -3,6 +3,7 @@
 Each exam's sections append to public/chat-guides/exam-guide-<id>.html between SUPP markers; sections 17-18 go on every exam page;
 19-21 plus the shared sections form exam-guide-overview.html. Re-runnable."""
 import html, pathlib, re
+from exam_specs import render_specs
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/chat-guides"
 SRC = (ROOT / "drafts/chapter-sources/exam-guides-source.txt").read_text().splitlines()
@@ -63,9 +64,12 @@ for id_, keys in MAP.items():
     f = OUT / f"exam-guide-{id_}.html"
     base = f.read_text() if f.exists() else f"<h1>{html.escape(NEW[id_])}</h1>"
     base = re.sub(re.escape(A) + r".*?" + re.escape(B), "", base, flags=re.S)
-    supp = A + CSS + "<h2>Detailed examination information</h2>" + "".join(sec(P[k]) for k in keys) + common + '<p><a href="/exam-studio">Back to Exam Studio →</a></p>' + B
+    base = re.sub(r"<!--SPECS-->.*?<!--/SPECS-->", "", base, flags=re.S)
+    specs = "<!--SPECS-->" + render_specs([id_]) + "<!--/SPECS-->"
+    base = re.sub(r"(</h1>)", lambda m: m[0] + specs, base, count=1)
+    supp = A + CSS + "<p><b>Owner-supplied study notes:</b> retained as supplied. Older counts or timings below may differ from the official-source specifications above; use the specifications above for the current examination format.</p>" + "<h2>Detailed examination information</h2>" + "".join(sec(P[k]) for k in keys) + common + '<p><a href="/exam-studio">Back to Exam Studio →</a></p>' + B
     f.write_text(base + supp)
-ov = "<h1>Examination difficulty, question-bank design and national references</h1>" + CSS + "".join(sec(P[(2, n)]) for n in (19, 20, 21))
+ov = "<h1>Examination difficulty, question-bank design and national references</h1>" + render_specs() + "<p><b>Owner-supplied study notes follow.</b> The original comparison is retained; current specifications above take priority over older numbers.</p>" + CSS + "".join(sec(P[(2, n)]) for n in (19, 20, 21))
 ov += "<h2>Across all examinations</h2>" + "".join(sec(P[k], "xs-all") for k in SHARED if k in P and P[k]["lines"])
 ov += '<p><a href="/exam-studio">Back to Exam Studio →</a></p>'
 (OUT / "exam-guide-overview.html").write_text(ov)

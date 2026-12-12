@@ -1,24 +1,21 @@
 import { KfpQuestions } from "@/components/KfpQuestions";
-import { useEffect, useMemo, useState } from "react";
-import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, LEVELS, type Item } from "@/lib/examStudio";
+import { useMemo, useState } from "react";
+import { asList, asNums, text, scoreKfpPick, LEVELS, type Item } from "@/lib/examStudio";
 import { drawPaper, recordAttempt, topicOf } from "@/lib/examPractice";
 const COUNTS = [5, 10, 20, 30, 50];
 
-export function KfpPractice() {
-  const [all, setAll] = useState<Item[] | null>(null);
-  const [err, setErr] = useState(false);
+export function KfpPractice({ filteredItems }: { filteredItems: Item[] | null }) {
+  const all = filteredItems;
   const [level, setLevel] = useState("");
   const [q, setQ] = useState("");
   const [count, setCount] = useState(10);
   const [quiz, setQuiz] = useState<Item[] | null>(null);
-  useEffect(() => { loadStudioIndex().then((i) => loadFormat("kfp", i.formats.kfp.chunks)).then(setAll).catch(() => setErr(true)); }, []);
   const pool = useMemo(() => (all ?? []).filter((it) => (!level || it.level === level) && (!q || topicOf(it).toLowerCase().includes(q.toLowerCase()))), [all, level, q]);
   if (quiz) return <Quiz items={quiz} onExit={() => setQuiz(null)} />;
   return (
     <section aria-label="KFP practice quiz" className="mt-4 rounded-lg border bg-card p-4">
       <h2 className="font-display text-xl font-bold">🔑 KFP practice quiz (marked, case by case)</h2>
-      {err && <p className="mt-4 text-red-700">The KFP bank could not load. Please refresh.</p>}
-      {!all && !err && <p className="mt-4">Loading KFPs…</p>}
+      {!all && <p className="mt-4">Loading KFPs…</p>}
       {all && <>
         <p className="mt-2" data-testid="kfp-total"><b>{all.length.toLocaleString()}</b> key-feature problems in the bank.</p>
         <section className="sec green mt-4 p-4">
