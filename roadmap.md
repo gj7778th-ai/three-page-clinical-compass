@@ -2,6 +2,7 @@
 
 ## Ordered tasks (owner 13 Dec 2026)
 - [x] History-taking beyond SOCRATES upload as full guide in History Taking (prompt and source chips dropped), linked from every history page
+- [x] Owner teaching pictures placed (genetics, dermatology/erythemas, eye examination + vision sheets, fertility); non-clinical pictures left out
 - [ ] Next: exam question quality repairs, then the rest of the open list below in order
 
 ## Mental health presentation pattern (12 December)
