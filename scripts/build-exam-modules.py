@@ -15,6 +15,9 @@ def detex(s):
     return re.sub(r"\$([^$\n]+)\$", fix, s)
 def clean(t):
     return re.sub(r"^\* \*\*Chapter\*\*:.*\n", "", t, flags=re.M)
+def tidy(t):
+    """owner 12 Dec 2026: numbered/bulleted lines glued to a bold label rendered as one cluttered paragraph; give lists their blank line."""
+    return re.sub(r"(?m)^(?!\s*(?:\d+\.|[-*])\s)(\S[^\n]*)\n(?=\d+\.\s|[-*]\s)", r"\1\n\n", t)
 def body(text):
     i = text.find("Content:"); return text[i + 8:] if i >= 0 else text
 # Clinical corrections applied after owner-requested check (29 Nov 2026)
@@ -47,12 +50,14 @@ if STEP.exists(): (OUT / "cvs.html").open("a").write('<hr/><h2 id="step-by-step"
 # owner 9 Dec 2026: regional spine, shoulder and joint special-test supplements
 SUP = SRC / "supplements"
 for f in sorted(SUP.glob("*.md")):
-    h = markdown.markdown(detex(f.read_text()), extensions=["tables"])
+    h = markdown.markdown(tidy(detex(f.read_text())), extensions=["tables"])
     if f.stem == "shoulder": (OUT / "shoulder.html").write_text(h); index["shoulder"] = "Shoulder"
     else: (OUT / f"{f.stem}.html").open("a").write("<hr/>" + h)
 # owner 11 Dec 2026: surgical examination sheets (wound, ulcer, lump, nodes, thyroid, salivary, abdominal mass, hernia, scrotum, veins, arterial, foot)
 for f in sorted((SRC / "surgical").glob("*.md")) + sorted((SRC / "amc").glob("*.md")):  # amc: owner 12 Dec 2026 AMC station topics
-    t = detex(f.read_text()); m = re.match(r"#\s+(.+)\n", t); title = m.group(1).strip() if m else f.stem
+    t = tidy(detex(f.read_text()))
+    if (SRC / "special-tests" / f"{f.stem}.md").exists(): t = re.sub(r"\n### How to do each special test\n.*?(?=\n## |\Z)", "\n", t, flags=re.S)  # replaced by the full guide
+    m = re.match(r"#\s+(.+)\n", t); title = m.group(1).strip() if m else f.stem
     (OUT / f"{f.stem}.html").write_text(fixup(markdown.markdown(t[m.end():] if m else t, extensions=["tables"]))); index[f.stem] = title
 # owner 11 Dec 2026: ACRRM miniCEX upload merged point by point into matching sections (own words; only points the sheet lacks)
 import importlib.util as _mu, html as _h
@@ -81,6 +86,14 @@ for slug, pts in _mm.P.items():
     f.write_text(t)
 (OUT / "index.json").write_text(json.dumps(index, indent=1))
 print(len(index), "modules")
+# owner 12 Dec 2026: full special-test guide (position, steps, positive finding, meaning) on every sheet, before the closing note
+for f in sorted((SRC / "special-tests").glob("*.md")):
+    o = OUT / f"{f.stem}.html"
+    if not o.exists(): continue
+    t = o.read_text()
+    if 'id="special-tests-how"' in t: continue
+    g = markdown.markdown(tidy(f.read_text()), extensions=["tables"])
+    o.write_text(t + '<hr/><section class="special-tests-how" id="special-tests-how"><h2>Special tests: how to do them and what is positive</h2>' + g + '</section>')
 # owner 12 Dec 2026: closing note on every physical examination sheet
 NOTE = '<hr/><div class="exam-note" id="before-you-examine"><h3>Before and after every examination</h3><ul><li><strong>Ask permission</strong> to examine the patient and explain what you will do.</li><li><strong>Offer a chaperone</strong> where required (e.g. breast, genital, rectal or intimate examinations) and record the offer.</li><li><strong>Sanitise your hands</strong> before and after examining the patient.</li><li><strong>Thank the patient</strong>, and help them dress and get comfortable if appropriate.</li></ul></div>'
 for f in OUT.glob("*.html"):

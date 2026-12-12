@@ -53,3 +53,4 @@
 
 - Exam guide specifications: exam_specs.py renders source-linked counts, active/reading time and rest/pilot distinctions above unchanged owner notes via build-exam-guide-supplements.py — why: current exam facts must not be confused with historical notes or supplementary practice formats.
 - add-case-task-text.mjs adds task questions (qs) to CBD/PESCI index.json for task filters; re-run after rebuilding either index.
+- Special-test guides: scripts/write-special-test-guides.mjs (dev-time AI) → drafts/chat-extracts/exam-modules/special-tests/<slug>.md, appended by build-exam-modules.py (purpose, position, numbered steps, positive finding, meaning); tidy() gives glued lists their blank line — why: owner 12 Dec 2026, sheets were cluttered and tests unexplained.
