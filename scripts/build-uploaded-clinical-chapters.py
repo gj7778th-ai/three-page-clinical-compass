@@ -175,6 +175,7 @@ def build():
     reports=[]
     for source in sorted(SOURCE.glob('*.json')):
         d=json.loads(source.read_text())
+        if 'pages' in d: continue  # radiology is built by build-radiology-chapter.py (owner 12 Dec 2026)
         links=''.join(f'<a href="#{x["id"]}">{E(x["text"])}</a>' for x in d['headings'])
         out=[CSS,'<article class="uploaded-chapter">','<nav aria-label="Chapter contents"><b>Contents</b>'+links+'</nav>']
         if 'pages' in d:

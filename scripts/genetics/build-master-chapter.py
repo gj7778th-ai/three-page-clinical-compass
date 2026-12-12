@@ -53,7 +53,7 @@ def para(t):
     m=re.match(r'^(Patient|GP|Parent|Mother|Father|Doctor):\s*(.*)',t)
     if m: return f'<p class="gm-dlg gm-{"gp" if m.group(1) in ("GP","Doctor") else "pt"}"><b>{E(m.group(1))}:</b> {E(m.group(2))}</p>'
     if re.match(r'^Scenario \d',t): return f'<h2 class="gm-h2">{E(t)}</h2>'
-    if is_head(t): return f'<h3 class="gm-h3">{E(t)}</h3>'
+    if is_head(t): return f'<h3 class="gm-h3{"" if t[:1].isdigit() else " gm-sub"}">{E(t)}</h3>'
     return f'<p>{E(t)}</p>'
 def table(rows):
     w=max(len(r) for r in rows)
@@ -89,7 +89,7 @@ def nav(n):
     b=f'<a href="/guide/{slugs[n]}">Next →</a>' if n<len(slugs) else '<a href="/guide/genetics-master">Chapter contents</a>'
     return f'<p class="gm-nav">{a} · <a href="/guide/genetics-master">Contents</a> · {b}</p>'
 for n,(title,bs) in enumerate(segments,1):
-    body=f'<style>{STYLE}</style><article class="genetics-guide gm"><p class="gm-kicker">Genetics &amp; Genomics · Section {n} of {len(segments)}</p><h1>{E(title)}</h1>'+render(bs)+nav(n)+'</article>'
+    body=f'<style>{STYLE}.genetics-guide tr:nth-child(even) td{background:color-mix(in oklab,var(--sec-green,#15803d) 9%,transparent)}.gm tr:nth-child(even) td{background:color-mix(in oklab,var(--sec-green,#15803d) 9%,transparent)}.gm tr:first-child td{color:var(--primary)}.gm .gm-h2{color:var(--primary)!important}.gm .gm-h3{color:#b45309!important}.gm .gm-h3.gm-sub{color:#15803d!important}.genetics-guide h2{color:var(--primary)!important}.genetics-guide h3{color:#b45309!important}</style><article class="genetics-guide gm"><p class="gm-kicker">Genetics &amp; Genomics · Section {n} of {len(segments)}</p><h1>{E(title)}</h1>'+render(bs)+nav(n)+'</article>'
     (dst/f'{slugs[n-1]}.html').write_text(body); entries.append({'slug':slugs[n-1],'title':title,'group':GROUP})
 toc=''.join(f'<li><a href="/guide/{s}">{E(t)}</a></li>' for s,(t,_) in zip(slugs,segments))
 home=(f'<style>{STYLE}</style><article class="genetics-guide gm"><h1>Genetics &amp; Genomics in general practice</h1>'

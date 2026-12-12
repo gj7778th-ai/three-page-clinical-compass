@@ -25,17 +25,21 @@ class CompleteChapters(unittest.TestCase):
                 self.assertEqual(norm(actual),norm(''.join(d['expectedText'])))
                 self.assertEqual(len(soup.find_all('img')),len(d['images']))
                 self.assertNotIn('{{asset:',str(soup))
-    def test_all_radiology_pages_text_and_images(self):
-        d=json.loads((ROOT/'drafts/chapter-sources/clinical-uploads/radiology-interpretation.json').read_text())
+    def test_radiology_reads_as_chapter(self):
+        blocks=json.loads((ROOT/'drafts/chapter-sources/radiology-flow.json').read_text())
         soup=BeautifulSoup((ROOT/'public/chat-guides/radiology-interpretation.html').read_text(),'html.parser')
-        self.assertEqual(len(d['pages']),262)
-        self.assertEqual(sum(p['embeddedImages'] for p in d['pages']),292)
-        self.assertEqual(len(soup.find_all('img')),262)
-        self.assertGreaterEqual(len(d['headings']),30)
-        for p in d['pages']:
-            section=soup.find(id='page-'+str(p['n']))
-            self.assertIsNotNone(section)
-            if p['text'].strip(): self.assertEqual(section.pre.get_text(),p['text'])
+        self.assertEqual(len(soup.find_all('img')),sum(b[0]=='img' for b in blocks))
+        self.assertEqual(len(soup.select('article > h2')),33)
+        text=soup.get_text(' ')
+        for b in blocks:
+            if b[0]=='table':
+                for row in b[1]:
+                    for c in row:
+                        if c: self.assertIn(re.sub(r'\s+',' ',c),re.sub(r'\s+',' ',text))
+        # CT brain findings table sits under its own heading, before MRI brain
+        h=soup.find(id='s-4-how-to-read-a-ct-brain');m=soup.find(id='s-5-how-to-read-an-mri-brain')
+        between=str(soup)[str(soup).index(str(h)):str(soup).index(str(m))]
+        self.assertIn('Venous sinus thrombosis',between)
         self.assertNotIn('Write a chapter on how to read',str(soup))
 
 if __name__=='__main__': unittest.main()
