@@ -35,4 +35,12 @@ describe("clinical task filters", () => {
     const row = item({ task: "Select initial management", correct_indices: [1, 3] });
     const before = JSON.stringify(row); taskTypes(row); expect(JSON.stringify(row)).toBe(before);
   });
+  it.each([
+    ["CCE", { candidate_tasks: ["Take a focused history.", "Explain initial management."] }, "history"],
+    ["OSCE", { candidate_task: "Examine the patient." }, "examination"],
+    ["StAMPS", { tasks: ["Arrange retrieval and escalation."] }, "referral"],
+    ["EMQ", { theme: "Rashes", vignettes: [{ stem: "A rash. What is the most likely diagnosis?" }] }, "diagnosis"],
+    ["KFP", { questions: [{ question: "Choose follow-up monitoring." }] }, "monitoring"],
+    ["CBD/PESCI", { qs: ["What bedside investigations would you order?"] }, "investigation"],
+  ])("reads %s task fields", (_f, fields, id) => expect(matchesTask(item(fields), id)).toBe(true));
 });

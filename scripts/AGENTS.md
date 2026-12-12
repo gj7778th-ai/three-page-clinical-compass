@@ -52,3 +52,4 @@
 - Exam guide supplements: build-exam-guide-supplements.py copies the owner exam document (drafts/chapter-sources/exam-guides-source.txt) word for word into exam-guide-<id>.html marker blocks, 17–18 on every page, 19–21 in exam-guide-overview.html; run by build-exam-guides.py — why: owner 12 Dec 2026.
 
 - Exam guide specifications: exam_specs.py renders source-linked counts, active/reading time and rest/pilot distinctions above unchanged owner notes via build-exam-guide-supplements.py — why: current exam facts must not be confused with historical notes or supplementary practice formats.
+- add-case-task-text.mjs adds task questions (qs) to CBD/PESCI index.json for task filters; re-run after rebuilding either index.

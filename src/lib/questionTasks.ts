@@ -32,11 +32,20 @@ export function taskTypes(item: Item): Set<string> {
   const types = new Set<string>();
   const explicit = String(item["question_type"] ?? "").toLowerCase();
   if (QUESTION_TASKS.some(([id]) => id === explicit) && explicit !== "other") types.add(explicit);
-  const questions = Array.isArray(item["questions"]) ? item["questions"] : [];
-  const prompts = [item["task"], item["lead_in"], ...questions.map((q: unknown) => q && typeof q === "object" ? (q as Record<string, unknown>)["prompt"] : "")].filter((v) => typeof v === "string" && v).join(" ");
-  // MCQ lead-ins are often embedded at the end of the scenario.
-  const scenario = String(item["scenario"] ?? item["stem"] ?? item["brief"] ?? "");
-  const lead = scenario.match(/(?:what|which|select|identify|choose|how)\b[^?\n]*\?/gi)?.join(" ") ?? "";
+  // Task wording only: explicit task fields of every format, never explanations, answers or marking.
+  const texts: string[] = [];
+  const add = (v: unknown, keys: readonly string[] = ["prompt", "question", "task", "q", "lead_in", "instruction"]): void => {
+    if (typeof v === "string") texts.push(v);
+    else if (Array.isArray(v)) v.forEach((x) => add(x, keys));
+    else if (v && typeof v === "object") for (const k of keys) add((v as Record<string, unknown>)[k], keys);
+  };
+  for (const k of ["task", "lead_in", "instruction", "instructions", "candidate_task", "candidate_tasks", "tasks", "questions", "qs"]) add(item[k]);
+  const vignettes = Array.isArray(item["vignettes"]) ? item["vignettes"] : [];
+  add(vignettes, ["lead_in", "question", "task"]);
+  const prompts = texts.join(" ");
+  // MCQ and EMQ lead-ins are often embedded at the end of the scenario or case stem.
+  const stems = [item["scenario"] ?? item["stem"] ?? item["brief"] ?? "", ...vignettes.map((v: unknown) => v && typeof v === "object" ? (v as Record<string, unknown>)["stem"] ?? "" : "")].map(String).join("\n");
+  const lead = stems.match(/(?:what|which|select|identify|choose|how)\b[^?\n]*\?/gi)?.join(" ") ?? "";
   const wording = prompts + " " + lead;
   for (const [id, , pattern] of QUESTION_TASKS) if (pattern.test(wording)) types.add(id);
   if (types.has("initial-investigation") || types.has("confirmatory-investigation")) types.add("investigation");

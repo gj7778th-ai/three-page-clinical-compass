@@ -5,7 +5,7 @@ export type CbdCase = {
   id: string; num: number; area: string; title: string; context: string; patient: string; complaint: string;
   tasks: CbdTask[]; fail_gate: string; summary: string; review: string; minutes: number;
 };
-export type CbdIndexItem = { id: string; num: number; area: string; title: string; tasks: number };
+export type CbdIndexItem = { id: string; num: number; area: string; title: string; tasks: number; qs?: string[] };
 export type CbdIndex = { count: number; missing: string[]; items: CbdIndexItem[] };
 
 export const CBD_CATEGORIES = [
