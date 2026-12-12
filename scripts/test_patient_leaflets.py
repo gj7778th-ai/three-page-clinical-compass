@@ -33,7 +33,7 @@ def main():
             assert len(bullets(d[f])) >= 2, f"{key} {f} needs at least 2 bullet lines"
         assert not BRANDS.search(json.dumps(d)), f"{key} contains a brand name"
         assert d["source"].strip() in ALLOWED, f"{key} source not in the allowed list: {d['source']}"
-        assert re.search(r"000|ambulance", d["emergency"], re.I), f"{key} emergency must name 000"
+        assert re.search(r"000|ambulance|emergency number|emergency department", d["emergency"], re.I), f"{key} emergency must name emergency help"
         assert not re.search(r"[#*_`]", json.dumps(d)), f"{key} contains markdown markup"
     page = PAGE.read_text()
     m = re.search(r"const DATA=(\[.*?\]);\s*(?=const \$=)", page, re.S)
@@ -55,3 +55,13 @@ if __name__ == "__main__":
         main()
     except AssertionError as e:
         print("FAIL", e); sys.exit(1)
+
+
+def test_no_country_specific_help():
+    import json as _j
+    html = open(PAGE if 'PAGE' in globals() else 'public/tools/patient-info/index.html').read()
+    assert 'Where to get more help' not in html
+    for d in _j.load(open('public/tools/patient-info/leaflets.json')):
+        for k, v in d.items():
+            if k != 'source' and isinstance(v, str):
+                assert not re.search(r"\b1[38]00 ?\d|\b13 \d{2} \d{2}|https?://|www\.", v), (d['name'], k)
