@@ -95,7 +95,7 @@ function Studio() {
           <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
         </div>
         {fmt === "kfp" && <KfpPractice />}
-        <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%). All items are marked AI-drafted, unreviewed.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%).</p>
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,14rem)_auto_auto_auto]">
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search topic…" aria-label="Search questions" className="rounded-lg border bg-card px-4 py-2" />
           <select aria-label="Exam" value={examChoices.some((c) => c.bank.id === bankId) ? bankId : "all"} onChange={(e) => { setBankId(e.target.value); setPage(0); }} className="w-full min-w-0 rounded-lg border bg-card px-3 py-2">

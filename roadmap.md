@@ -69,3 +69,5 @@
 - [x] Atlas pictures on new skin sheets
 - Copy Atlas rash plates (incl viral rashes) to 'I have a rash' presentations
 - [x] Childhood exanthem: viral rash plates on 'My child has a rash' (no separate exanthem plate in Atlas)
+
+- [x] Remove visible AI-produced/unreviewed labels; retain owner review/edit controls and internal provenance.

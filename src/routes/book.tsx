@@ -179,7 +179,7 @@ function Index() {
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
         <select aria-label="Review status" value={rv} onChange={(e) => setRv(e.target.value as typeof rv)} className="w-full rounded-lg border bg-card px-4 py-3 text-base">
           <option value="all">All presentation sheets</option>
-          <option value="ai">AI-drafted – still need clinical review</option>
+          <option value="ai">For clinical review</option>
           <option value="reviewed">Reviewed by the clinical team</option>
         </select>
         {showCond && <input value={qc} onChange={(e) => setQc(e.target.value)} placeholder="🔎 Search a condition…" aria-label="Search a condition"

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms of use – GP Atlas" }, { name: "description", content: "Terms for using GP Atlas and its subscriber content." }, { property: "og:title", content: "Terms of use – GP Atlas" }, { property: "og:description", content: "Terms for using GP Atlas." }] }),
+  head: () => ({ meta: [{ title: "Terms of use – GP Atlas" }, { name: "description", content: "Terms for using GP Atlas and its subscriber content." }, { property: "og:title", content: "Terms of use – GP Atlas" }, { property: "og:description", content: "Terms for using GP Atlas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Terms,
 });
 
@@ -13,7 +13,7 @@ function Terms() {
       <div className="mt-6 space-y-4 text-base">
         <p>By using GP Atlas you agree to these terms. GP Atlas is published by Vita Clinical Education.</p>
         <h2 className="font-display text-2xl font-bold">Educational use only</h2>
-        <p>GP Atlas is an educational reference for health professionals. It does not replace clinical judgement, current guidelines, product information or local protocols. Much of the content is marked "AI-drafted, unreviewed"; check doses, thresholds and recommendations against current sources before using them in care.</p>
+        <p>GP Atlas is an educational reference for health professionals. It does not replace clinical judgement, current guidelines, product information or local protocols. Check doses, thresholds and recommendations against current sources before using them in care.</p>
         <p>Procedure guides are for education. Performing a procedure requires accredited training or expert supervision, and you should act only within your competence and authorised scope.</p>
         <h2 className="font-display text-2xl font-bold">Exam practice</h2>
         <p>Practice cases are drafted in the light of medical college and council curricula and guidance (including AMC, GMC, RACGP and ACRRM), but they are independent materials and may differ from real examinations in format, pattern, timing and conduct.</p>

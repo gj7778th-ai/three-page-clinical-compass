@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/foreword")({
-  head: () => ({ meta: [{ title: "Foreword – GP Atlas" }, { name: "description", content: "About GP Atlas and the foreword from the Clinical Team, with clinical, procedural and copyright notices." }] }),
+  head: () => ({ meta: [{ title: "Foreword – GP Atlas" }, { name: "description", content: "About GP Atlas and the foreword from the Clinical Team, with clinical, procedural and copyright notices." }, { property: "og:title", content: "Foreword – GP Atlas" }, { property: "og:description", content: "About GP Atlas and its clinical, procedural and copyright notices." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Foreword,
 });
 
@@ -102,11 +102,11 @@ function Foreword() {
         </section>
         <section className="rounded-xl border-l-4 border-sec-red bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-red">A work in progress — use your clinical judgement</h3>
-          <p className="mt-2">GP Atlas is designed as a one-stop shop for general practitioners, family practitioners and hospital doctors. The app is continuously being developed: content is regularly changed, updated, revised and improved. Every effort is being made to include only accurate and verified material, but AI-generated material can be inaccurate. Always use your best clinical judgement in patient care.</p>
+          <p className="mt-2">GP Atlas is designed as a one-stop shop for general practitioners, family practitioners and hospital doctors. The app is continuously being developed: content is regularly changed, updated, revised and improved. Every effort is being made to ensure accuracy, but errors or omissions may occur. Always use your best clinical judgement in patient care.</p>
         </section>
         <section className="rounded-xl border-l-4 border-sec-orange bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-orange">Currency of evidence</h3>
-          <p className="mt-2">Medical knowledge, guidelines, medicine availability, PBS listings and MBS items change continually. Although care has been taken to reflect evidence current at the time of writing, some content may be out of date by the time you read it. Many sheets are marked <b>“AI-drafted, unreviewed”</b>; these have not yet had full clinical review and must be checked against current primary sources before use.</p>
+          <p className="mt-2">Medical knowledge, guidelines, medicine availability, PBS listings and MBS items change continually. Although care has been taken to reflect evidence current at the time of writing, some content may be out of date by the time you read it. Check recommendations against current primary sources before use.</p>
         </section>
         <section className="rounded-xl border-l-4 border-primary bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-primary">Clinical judgement and local guidelines</h3>
