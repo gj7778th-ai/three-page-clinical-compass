@@ -19,6 +19,15 @@ import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
 import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presentationClassification";
+import { MentalHealthPresentation } from "@/components/MentalHealthPresentation";
+import type { Presentation } from "@/lib/presentations";
+
+function PresentationBody({ p }: { p: Presentation }) {
+  const category = classifyPresentation(p);
+  if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
+  if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
+  return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && <SheetThree p={p} />}<SheetFour p={p} /></>;
+}
 
 export const Route = createFileRoute("/p/$num")({
   loader: async ({ params }) => {
@@ -77,12 +86,13 @@ function Page() {
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
       <StepControls />
       <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
-        {(() => {
-          const category = classifyPresentation(p);
-          if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
-          if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
-          return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && <SheetThree p={p} />}<SheetFour p={p} /></>;
-        })()}
+        {p.mentalHealthAssessment ? <>
+          <MentalHealthPresentation p={p} />
+          {p.additionSheet && <section id="additional-sheet" aria-label="Additional sheet — previous consultation" className="flex scroll-mt-20 flex-col gap-6">
+            <header className="mx-auto w-full max-w-5xl border-t px-4 pt-6"><h2 className="font-display text-2xl font-bold text-primary">Additional sheet — previous consultation</h2><p className="mt-2">The previous sheet is retained below in full, including its clinical, practical and legal information.</p></header>
+            <PresentationBody p={p.additionSheet} />
+          </section>}
+        </> : <PresentationBody p={p} />}
       </div>
       {cnav}
       <CitationList refs={p.references} />

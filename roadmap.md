@@ -1,5 +1,10 @@
 # Current work
 
+## Mental health presentation pattern (12 December)
+- [x] Add structured, presentation-specific mental health assessment to P2208 and the fifteen related mental health presentations; exclude unrelated urinary and travel-fever sheets.
+- [x] Retain each current sheet in full as an additional sheet, with existing identifiers and links unchanged.
+- [x] Check all sixteen sheets as the owner, preservation tests, P2208 navigation and desktop/mobile display.
+
 ## Complete uploaded clinical chapters (12 December)
 - [x] Import all 262 radiology pages, excluding owner prompts; preserve original tables and pictures.
 - [x] Import eleven Word chapters with all text, tables and pictures into appropriate clinical groups.

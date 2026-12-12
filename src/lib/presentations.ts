@@ -14,6 +14,14 @@ export interface Presentation {
   activatedModules?: PresentationModule[];
   clinicalEmergency?: boolean;
   professionalSections?: { title: string; items: string[] }[];
+  /** Structured mental health opening; the previous consultation remains a reading addition. */
+  mentalHealthAssessment?: {
+    category: "A" | "B";
+    introduction: string;
+    sections: { title: string; items: string[] }[];
+    mentalState: { domain: string; assess: string; interpretation: string }[];
+  };
+  additionSheet?: Presentation;
   completionChecklist?: string[];
   subtitle: string;
   objectives: string[];
