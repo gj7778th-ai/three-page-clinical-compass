@@ -1,5 +1,6 @@
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { EducationNotice } from "@/components/EducationNotice";
+import { ExamResources } from "@/components/ExamResources";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { StationWorkstation } from "@/components/StationWorkstation";
@@ -98,6 +99,7 @@ function Studio() {
         </div>
         {bank && <div className="mt-3 text-sm"><p><b>{bank.name}</b> · {bank.country} · {bank.format} · {bank.standard}</p><div className="mt-2 flex flex-wrap items-center gap-2"><b>Exam parts:</b>{(bank.parts ?? []).map((pt) => <button key={pt.label} onClick={() => { setFmt(pt.format); }} className={`rounded-md border-2 px-3 py-1 font-semibold ${pt.clinical ? "border-sec-red text-sec-red" : "border-sec-blue text-sec-blue"} ${fmt === pt.format ? "bg-secondary" : ""}`}>{pt.label}{pt.clinical ? " (clinical)" : ""}</button>)}{bank.level && <span className="text-xs text-muted-foreground">{bank.level === "entry" ? "Entry level" : "Postgraduate – harder"}</span>}</div><p className="mt-1"><b>Focus:</b> {bank.focus.join(" · ")}</p><ul className="mt-1 list-disc pl-5">{bank.recommendations.map((r) => <li key={r}>{r}</li>)}</ul><Link to="/guide/$slug" params={{ slug: `exam-guide-${bank.id}` }} className="mt-2 inline-block font-semibold text-primary underline">📖 {bank.name} guide: format, questions and stations, marking domains, tested topics →</Link></div>}
       </section>}
+      <ExamResources />
       {idx && (<>
         <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="tablist">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
