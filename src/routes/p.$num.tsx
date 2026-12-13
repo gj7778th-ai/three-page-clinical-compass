@@ -77,7 +77,7 @@ function Page() {
         <span className="min-w-0 flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
         <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} num={p.number} />
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="shrink-0 px-1 sm:px-2">‹ Prev</Link>}
-        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-sec-red px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
+        {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-secondary text-secondary-foreground px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
       </nav>
       {ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (

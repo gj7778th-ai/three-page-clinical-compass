@@ -41,8 +41,8 @@ export type ConditionSheet = {
     history: string[];
     examination: string[];
     /** Diagnostic accuracy of the key signs named in `examination`: sensitivity, specificity, likelihood ratio. */
-    examNumbers?: { sign: string; sn?: string; sp?: string; lr?: string }[];
-    investigations: { test: string; finding: string; sn?: string; sp?: string; lr?: string }[];
+    examNumbers?: { sign: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
+    investigations: { test: string; finding: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
     differentials: string[];
     management: { immediate: string[]; nonDrug: string[]; homeCare: string[]; procedures: string[] };
     drugs: Drug[];

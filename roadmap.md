@@ -86,3 +86,9 @@
 - [x] Correct overview and individual exam component counts, timing and rest/pilot distinctions using official information (unverified figures explicitly identified).
 - [x] Fix EMQ exam selector labels and incompatible filters; exercise answers in practice.
 - [x] Broaden MCQ/EMQ/KFP task filters, including existing untagged items, and test them.
+
+## Clinical accuracy and compact sheets (13 December)
+- [ ] Compact lighter sheet typography and ABCDE; keep picture tools and no ABCDE on routine mental health/admin sheets.
+- [ ] Fix inaccurate examination finding associations; reference carpal tunnel accuracy and audit unsupported statistics without certifying all content.
+- [ ] Investigate internal error reference 01a26cc2d18cb3afdce4ba13933fb8ee; verify home and clinical page.
+- [ ] Exact font/ABCDE match awaits screenshot or public link; supplied Base44 editor preview redirects to sign-in.

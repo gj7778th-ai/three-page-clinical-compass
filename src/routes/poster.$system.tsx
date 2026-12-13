@@ -1,3 +1,4 @@
+import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { POSTERS } from "@/data/posters";
 import { presentationChapters } from "@/lib/chapters";
@@ -49,12 +50,12 @@ function PosterPage() {
             </div>
           ))}
         </Box>
-        <Box title="Common Examination Findings & Interpretation" color="red">
+        <Box title="Common Examination Findings & Interpretation" color="teal">
           <table className="grid-t w-full"><thead><tr><th>Finding</th><th>Likely significance</th></tr></thead><tbody>
             {p.findings.map((f) => (
               <tr key={f.f}>
                 <td className="lbl"><div className="flex items-center gap-1">{f.img ? <img src={f.img} alt={f.f} loading="lazy" className="h-9 w-9 rounded object-cover" /> : <span className="text-lg">{f.icon}</span>}{f.f}</div></td>
-                <td>{f.sig}{f.lr && <div className="text-muted-foreground">{f.lr}</div>}</td>
+                <td>{f.sig}{f.lr && <div className="text-muted-foreground"><DiagnosticAccuracy claim={f} /></div>}</td>
               </tr>
             ))}
           </tbody></table>
@@ -78,7 +79,7 @@ function PosterPage() {
         <Box title="Key Initial Investigations" color="blue"><ul className="ml-4 list-disc">{p.tests.map((x) => <li key={x}>{x}</li>)}</ul></Box>
         <Box title="⚠ Red Flags – Urgent Assessment / Referral" color="red"><ul className="crosses">{p.redFlags.map((x) => <li key={x}><span>{x}</span></li>)}</ul></Box>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Sign pictures are illustrative teaching images. Likelihood ratios from McGee, Evidence-Based Physical Diagnosis, and JAMA Rational Clinical Examination.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Sign pictures are illustrative teaching images. Numerical accuracy is displayed only with a test-specific study reference.</p>
     </main>
   );
 }

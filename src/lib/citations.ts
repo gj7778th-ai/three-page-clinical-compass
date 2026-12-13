@@ -39,7 +39,7 @@ export function parseCitation(text: string, now = new Date()): Citation {
   const hit = PUBLISHERS.find(([re]) => re.test(text));
   const thisYear = now.getFullYear();
   const flag: CitationFlag | null = year == null ? "no-year" : year > thisYear ? "check-year" : thisYear - year > STALE_YEARS ? "may-be-superseded" : null;
-  return { text, year, publisher: hit?.[1] ?? null, url: hit?.[2] ?? null, flag };
+  return { text, year, publisher: hit?.[1] ?? null, url: text.match(/https:\/\/[^\s<>]+/)?.[0] ?? hit?.[2] ?? null, flag };
 }
 
 export const FLAG_LABEL: Record<CitationFlag, string> = { "no-year": "No year given", "check-year": "Check year", "may-be-superseded": "May be superseded" };

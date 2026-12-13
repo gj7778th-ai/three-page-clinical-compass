@@ -28,7 +28,7 @@ export interface Presentation {
   triage: { abcde: { letter: string; label: string; detail: string }[]; call000: string[] };
   history: { mnemonic: string; items: { letter: string; label: string; question: string }[] };
   riskFactors: { group: string; detail: string }[];
-  examination: { area: string; detail: string }[];
+  examination: { area: string; detail: string; findingIndex?: number }[];
   investigations: { test: string; detail: string; positive?: string }[];
   riskTool: { name: string; columns: string[]; rows: string[][]; actions: { band: string; action: string }[] };
   pathway: string[];
@@ -56,10 +56,10 @@ export interface Presentation {
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {
     /** sn/sp/lr = diagnostic accuracy of that sign: sensitivity, specificity, likelihood ratio. */
-    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
     ecg: { finding: string; suggests: string }[];
     bloods: { test: string; result: string; suggests: string }[];
-    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
   };
   /** Keys from ECG_PATTERNS; "normal" is always shown first. */
   ecgPatterns?: string[];

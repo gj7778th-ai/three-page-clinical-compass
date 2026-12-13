@@ -134,7 +134,7 @@ export function PictureTools() {
         <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload</button>
         <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw</button>
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
-        {owner && !isHidden && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture for readers? You can restore it later.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
+        {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Delete this picture for readers? You can restore it later.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
         {isChanged && (owner || !isHidden) && <button type="button" className={btn} onClick={() => { if (confirm(isHidden ? "Restore this picture?" : "Go back to the original picture?")) restore.mutate(hover.key); }}>↺ {isHidden ? "Restore" : "Original"}</button>}
       </div>
     )}

@@ -1,3 +1,4 @@
+import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
@@ -184,9 +185,9 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
               <table className="grid-t w-full"><tbody>{l.drugSexHistory.map((x, i) => <tr key={i}><td className="font-semibold">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
             </>) : null}
           </Box>
-          <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} />{l.examNumbers?.length ? <table className="grid-t mt-2 w-full"><tbody>{l.examNumbers.map((x, i) => <tr key={i}><td className="font-semibold">{x.sign}</td><td className="whitespace-nowrap text-[0.85em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table> : null}</Box>
+          <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} />{l.examNumbers?.length ? <table className="grid-t mt-2 w-full"><tbody>{l.examNumbers.map((x, i) => <tr key={i}><td className="font-semibold">{x.sign}</td><td className="whitespace-nowrap text-[0.85em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table> : null}</Box>
           <Box title="5. Investigations & expected findings" color="orange">
-            <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.85em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
+            <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.85em]"><DiagnosticAccuracy claim={x} /></td>}</tr>)}</tbody></table>
           </Box>
           <Box title="6. Differential diagnosis" color="purple"><L items={l.differentials} /></Box>
           <Box title="7. Management" color="green">

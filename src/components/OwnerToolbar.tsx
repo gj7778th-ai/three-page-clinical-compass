@@ -35,7 +35,7 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
         <button className={`${btn} border bg-background`} onClick={openEdit}>✎ Edit</button>
         {realOwner && (o?.deleted
           ? <button className={`${btn} border bg-background`} onClick={() => save.mutate({ deleted: false })}>↺ Restore</button>
-          : <button className={`${btn} bg-red-700 text-white`} onClick={() => { if (confirm("Delete this page for visitors? You can restore it later.")) save.mutate({ deleted: true }); }}>🗑 Delete</button>)}
+          : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Delete this page for visitors? You can restore it later.")) save.mutate({ deleted: true }); }}>🗑 Delete</button>)}
         {o?.body && <button className={`${btn} border bg-background`} onClick={() => save.mutate({ body: null })}>Revert to original</button>}
       </div>
       {o?.review_note && !editing && <p className="mt-2 text-sm"><b>Note:</b> {o.review_note}</p>}

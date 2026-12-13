@@ -123,13 +123,13 @@
     border-radius: 3mm; padding: 1.5mm 3mm;
   }
   .sheet-title {
-    font-family: var(--font-display); font-weight: 800; font-size: 20pt; line-height: 1;
+    font-family: var(--font-display); font-weight: 600; font-size: 16pt; line-height: 1;
     color: var(--highlight);
   }
   .sheet-badge {
     margin-left: auto; text-align: center; border: 1px solid oklch(1 0 0 / 0.5);
     border-radius: 2mm; padding: 1mm 2.5mm; font-family: var(--font-display);
-    background: var(--sec-red);
+    background: var(--sec-blue);
   }
   .sheet.sheet-grow { height: auto; min-height: 0; overflow: visible; }
   .sheet.sheet-grow .sec-b { overflow: visible; max-height: none; }
@@ -152,7 +152,7 @@
   .sec-h {
     background: linear-gradient(180deg, color-mix(in oklch, var(--c) 85%, white), var(--c));
     color: var(--primary-foreground);
-    font-family: var(--font-display); font-weight: 700; font-size: 11pt;
+    font-family: var(--font-display); font-weight: 600; font-size: 9.5pt;
     padding: 0.4mm 2mm; display: flex; align-items: center; gap: 1.5mm;
   }
   .sec-b { padding: 0.8mm 1.5mm; flex: 1; min-height: 0; }
@@ -174,7 +174,7 @@
     padding: 0.5mm 1mm; border: 1px solid var(--border);
   }
   .grid-t th { color: color-mix(in oklch, var(--c) 75%, black); }
-  :where(.sec-b) b, :where(.sec-b) strong { color: color-mix(in oklch, var(--c) 80%, black); font-weight: 700; }
+  :where(.sec-b) b, :where(.sec-b) strong { color: color-mix(in oklch, var(--c) 80%, black); font-weight: 600; }
   .hl-num { color: var(--hl-figure); font-weight: 700; }
   .hl-warn { color: var(--sec-red); font-weight: 700; }
   .hl-key { color: var(--hl-keyword); font-weight: 700; }
@@ -200,7 +200,7 @@
   .grid-t td.lbl { font-weight: 700; color: var(--navy); }
   .letter {
     display: inline-flex; min-width: 4.6mm; padding: 0 0.8mm; height: 4.6mm; border-radius: 999px;
-    align-items: center; justify-content: center; font-weight: 800;
+    align-items: center; justify-content: center; font-weight: 600;
     background: var(--sec-orange); color: var(--primary-foreground); flex-shrink: 0;
   }
   .ecg-grid {
@@ -362,3 +362,10 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 /* Stepladder: every numbered step plate is joined to the one above by a down arrow. */
 .sec.step { position: relative; margin-top: 6mm; }
 .sec.step::before { content: "⬇"; position: absolute; top: -6mm; left: 50%; transform: translateX(-50%); font-size: 5mm; font-weight: 700; line-height: 1; color: var(--c); }
+
+/* Compact emergency assessment: readable body, emphasis only on letter labels and danger. */
+.abcde-panel .sec-h { font-size: 9.5pt; font-weight: 600; }
+.abcde-panel .sec-b { font-size: 9pt; line-height: 1.3; }
+.abcde-panel .letter { min-width: 3.5mm; height: 3.5mm; border-radius: 1mm; background: var(--muted); color: var(--foreground); }
+.abcde-panel .sec-b b, .abcde-panel .hl-num, .abcde-panel .hl-key, .abcde-panel .hl-test { font-weight: 500; }
+.diagnostic-accuracy { font-weight: 400; line-height: 1.4; }

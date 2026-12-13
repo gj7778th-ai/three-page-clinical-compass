@@ -1,3 +1,4 @@
+import { accuracyValues } from "@/lib/diagnosticAccuracy";
 import { PageEditor } from "@/components/PageEditor";
 import { SheetNav } from "@/components/SheetNav";
 import { EXAM_MODULES as NAV_E } from "@/lib/examModules";
@@ -41,7 +42,7 @@ function ExamSheet() {
     fetch(`/exam-modules/${slug}.html`).then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => live && setHtml(t)).catch(() => live && setFailed(true));
     return () => { live = false; };
   }, [slug]);
-  const findings = m.findings ?? poster?.findings.map((f) => ({ f: f.f, sig: f.lr ? `${f.sig} (${f.lr})` : f.sig })) ?? [];
+  const findings = m.findings ?? poster?.findings.map((f) => ({ f: f.f, sig: accuracyValues(f).length ? `${f.sig} (${accuracyValues(f).join(" · ")})` : f.sig })) ?? [];
   if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
@@ -54,7 +55,7 @@ function ExamSheet() {
         </div>
       </section>
       {findings.length > 0 && (
-        <section className="sec red mb-3"><h2 className="sec-h">Findings & interpretation</h2>
+        <section className="sec teal mb-3"><h2 className="sec-h">Findings & interpretation</h2>
           <div className="overflow-x-auto p-2"><table className="grid-t w-full"><thead><tr><th>Finding</th><th>Interpretation</th></tr></thead>
             <tbody>{findings.map((f) => <tr key={f.f}><td className="lbl">{f.f}</td><td>{f.sig}</td></tr>)}</tbody></table></div>
         </section>
