@@ -62,6 +62,39 @@
 - **Semont**, for posterior-canal BPPV: sitting, turn the head 45 degrees away from the affected side. Move rapidly onto the affected side, then through sitting onto the opposite side without changing head position, leaving the nose angled down. Hold each position long enough for symptoms to settle, then assist sitting.
 - Reassess symptoms and safety. Persistent symptoms may need reassessment of the diagnosis or canal.
 
+### Canal-specific manoeuvres, step by step
+
+Before any manoeuvre, screen for neck instability, severe carotid disease or recent neck injury, explain the procedure and obtain consent.
+
+**Epley (posterior canal, the commonest form)**
+1. Sit the patient on the couch, legs extended, so the head will hang over the end when lying back.
+2. Turn the head 45° towards the affected ear and lie the patient back quickly with the head 20–30° below the couch. Hold 30–60 seconds, or until the nystagmus settles plus 30 seconds.
+3. Keeping the neck extended, turn the head 90° to face 45° towards the unaffected side. Hold 30–60 seconds.
+4. Roll the body onto the unaffected side while turning the head a further 90°, so the face points 45° to the floor. Hold 30–60 seconds.
+5. Bring the patient up to sitting with the chin slightly tucked.
+
+**Lempert 360° barbecue roll (horizontal canal, geotropic nystagmus)**
+1. Patient supine. Turn the head 90° towards the affected ear. Hold 30–60 seconds.
+2. Turn the head back to face the ceiling. Hold 30–60 seconds.
+3. Turn the head and body a further 90° so the unaffected ear is down. Hold 30–60 seconds.
+4. Continue 90° in the same direction to lie prone, face down or resting on the forearms. Hold 30–60 seconds.
+5. Help the patient back to sitting over the side of the couch.
+
+**Gufoni (horizontal canal)**
+- Geotropic form (free-floating debris): from sitting on the edge of the couch, lie the patient quickly onto the unaffected side. Hold 1–2 minutes. Turn the head 45° nose-down towards the couch and hold 1–2 minutes. Return to sitting keeping the head turned.
+- Apogeotropic form (debris stuck to the cupula): lie the patient quickly onto the affected side and hold 1–2 minutes, then turn the head 45° nose-up (protocols vary; follow your local one) and hold 1–2 minutes. Return to sitting. Repeat the supine roll test: if the nystagmus has become geotropic, treat it with the geotropic Gufoni or the Lempert roll.
+
+**Yacovino (anterior canal, either side)**
+1. From sitting with the legs on the couch, lie the patient back quickly with the head hanging straight back at least 30° below the couch, with no turn. Hold 30–60 seconds.
+2. Bring the chin firmly onto the chest while still lying down. Hold 30–60 seconds.
+3. Keeping the chin tucked, help the patient up to sitting.
+4. Hold the chin down for 30 seconds, then return the head slowly to neutral.
+
+**What a good response looks like and aftercare**
+- Vertigo and nystagmus lessen with each position. Re-test with the Dix–Hallpike or supine roll test after 10–15 minutes: no nystagmus means the manoeuvre worked.
+- Keep the patient seated for 10–15 minutes before they stand, and warn them about brief unsteadiness.
+- Strict sleeping upright afterwards is no longer advised. If symptoms persist after two or three attempts, or the nystagmus is atypical, reconsider the canal or a central cause.
+
 
 ### How to do each special test
 
