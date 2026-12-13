@@ -21,3 +21,12 @@ describe("clinical safety audit batch 001", () => {
   it("does not infer infection from an itis suffix", () => expect(findStandardTx("Unspecified sterile inflammationitis")).toBeUndefined());
   it("CTS gets specific treatment and no generic drug menu", async () => { const { findAllDrugs } = await import("./standardTx"); expect(findStandardTx("Carpal tunnel syndrome")?.tx).toMatch(/night wrist splint/); expect(findAllDrugs("Carpal tunnel syndrome")).toBeUndefined(); });
 });
+
+describe("clinical safety audit batch 002", () => {
+  it("type 1 diabetes is not treated as type 2", async () => { const { findAllDrugs } = await import("./standardTx"); expect(findStandardTx("Type 1 diabetes mellitus")?.tx).toMatch(/Insulin is essential/); expect(findAllDrugs("Type 1 diabetes mellitus")).toBeUndefined(); });
+  it("DKA takes priority over type 2 diabetes", () => expect(findStandardTx("Type 2 diabetes with DKA")?.refer).toMatch(/Urgent ambulance/));
+  it("gestational diabetes is pregnancy-specific", () => expect(findStandardTx("Gestational diabetes")?.tx).toMatch(/Pregnancy-specific/));
+  it("ovarian torsion is gynaecological, not scrotal", () => expect(findStandardTx("Ovarian torsion")?.proc).toMatch(/gynaecological/));
+  it("bronchiolitis does not get routine bronchodilators", () => expect(findStandardTx("Bronchiolitis")?.tx).toMatch(/no routine salbutamol/));
+  it("anaphylaxis with urticaria gets immediate adrenaline", () => expect(findStandardTx("Anaphylaxis with urticaria")?.tx).toMatch(/Immediate adrenaline IM/));
+});
