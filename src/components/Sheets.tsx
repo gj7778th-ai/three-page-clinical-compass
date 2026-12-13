@@ -1,5 +1,5 @@
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
-import { examinationFinding } from "@/lib/diagnosticAccuracy";
+import { examinationFindings } from "@/lib/diagnosticAccuracy";
 import { useEffect, useState } from "react";
 import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
@@ -59,12 +59,11 @@ export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?:
 
 const words = (t: string | undefined | null) => new Set(((t ?? "").toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
 const STOP = new Set(["with", "your", "have", "does", "what", "when", "there", "that", "this", "from", "been", "pain", "patient", "check", "look", "signs", "about", "any", "other", "and", "the", "for", "due", "not", "per"]);
-/** Picks the best keyword-overlap match for a history question or exam step. */
-function bestMatch<T>(text: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
-  if (!list?.length) return;
-  const w = words(text); let best: T | undefined; let score = 0;
-  for (const x of list) { let c = 0; for (const k of words(key(x))) if (w.has(k)) c++; if (c > score) { score = c; best = x; } }
-  return best;
+/** Investigation results pair only with a result for the same test, never on one shared word. */
+function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
+  const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return undefined;
+  return list?.find((x) => { const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
 }
 
 /** One management row for every differential not already covered in conditionMgmt, matched to sheet drugs and procedures by shared words. */
@@ -80,6 +79,12 @@ function ddxRows(p: Presentation) {
 }
 
 export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: number | string; sub: string; total?: number }) {
+  const title = (p.presentation ?? (p as any).title ?? "").replace(/\.$/, "");
+  if (page !== 1) return (
+    <div className="sheet-folio" title={sub}>
+      <span>Page {page} of {total}</span><span>·</span><span>P{seqOf.get(p.number) ?? p.number}</span><span>·</span><span className="min-w-0 truncate">{title}</span>
+    </div>
+  );
   return (
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
@@ -146,8 +151,8 @@ export function SheetExam({ p }: { p: Presentation }) {
       <div className="sheet-exam-flow">
           <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
             <table className="grid-t"><tbody>
-              {p.examination?.map((e, i) => { const m = examinationFinding(e, f?.exam);
-                return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-foreground">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; })}
+              {(() => { const ms = examinationFindings(p.examination ?? [], f?.exam); return p.examination?.map((e, i) => { const m = ms[i];
+                return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-foreground">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; }); })()}
             </tbody></table>
           </Sec>
           {f?.exam?.length ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
@@ -162,7 +167,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             </Sec>
           )}
           <Sec n="5" title="Investigations (GP / Same Day)" color="green">
-            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = bestMatch(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = bestMatch(e.test, f?.imaging, (x) => x.modality + " " + x.finding); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
+            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = sameTest(e.test, f?.imaging, (x) => x.modality); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-foreground">{pos}</td></tr>; })}</tbody></table>
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
@@ -251,7 +256,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
         </table>
       </Sec>
       {(() => {
-        const sa = specialActionsFor([p.title, ...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? [])].join(" ")).slice(0, 4);
+        const sa = specialActionsFor(p.title ?? "").slice(0, 4);
         const cols = [
           p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td><GreenDrugs text={x.indication} /></td></tr>)}</tbody></table>] : null,
           p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} drugs />] : null,

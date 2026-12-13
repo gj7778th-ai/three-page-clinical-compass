@@ -11,7 +11,7 @@ function safeReturnUrl(u: unknown): string {
   if (typeof u !== "string") throw new Error("Invalid returnUrl");
   const url = new URL(u);
   const h = url.hostname;
-  const ok = (url.protocol === "https:" && (h === "three-page-clinical-compass.lovable.app" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com"))) || h === "localhost";
+  const ok = (url.protocol === "https:" && (h === "three-page-clinical-compass.lovable.app" || h === "vitaclined.com" || h === "www.vitaclined.com" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com"))) || h === "localhost";
   if (!ok) throw new Error("Invalid returnUrl");
   return u; // keep Stripe's {CHECKOUT_SESSION_ID} placeholder unencoded
 }

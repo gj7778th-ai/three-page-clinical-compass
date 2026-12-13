@@ -3,6 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { catalogueItems } from "@/lib/chapters";
 import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
+
+const PATHWAYS: [string, string, string][] = [
+  ["🇦🇺", "Australia", "From AMC 1 to Fellowship, and everyday practice"],
+  ["🇬🇧", "United Kingdom", "From PLAB / UKMLA to Membership, and everyday practice"],
+  ["🇨🇦", "Canada", "From MCCQE to CCFP, and everyday practice"],
+  ["🇳🇿", "New Zealand", "From NZREX to Fellowship, and everyday practice"],
+  ["🇲🇾", "Malaysia & Hong Kong", "From family medicine training (MAFP / HKCFP) to icFRACGP, and everyday practice"],
+  ["🌐", "International", "From family medicine training to MRCGP [INT], and everyday practice"],
+];
 import { useShowConditions, useShowProcedures } from "@/lib/devPreview";
 import { useExamAccess } from "@/lib/examAccess";
 
@@ -33,7 +42,7 @@ function Title() {
         {owner && <Link to="/reference-updates" className="rounded-md bg-navy px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">🔄 Update the app</Link>}
         <Link to="/preview" className="rounded-md border border-primary px-4 py-2 font-semibold text-primary hover:bg-secondary">Preview</Link>
         <Link to={owner ? "/owner" : "/account"} className="rounded-md border border-navy px-4 py-2 font-semibold text-navy hover:bg-secondary">{owner ? "Owner dashboard" : "My account"}</Link>
-        <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground hover:opacity-90">Subscribe</Link>
+        <Link to="/subscribe" className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground hover:opacity-90">Subscribe</Link>
       </nav>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 text-center">
         <div className="mb-6 flex justify-center">
@@ -47,7 +56,16 @@ function Title() {
           </div>
         </div>
         <h1 className="font-display text-6xl font-bold tracking-tight text-navy sm:text-7xl">GP Atlas</h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.</p>
+        <p className="mt-4 max-w-2xl font-display text-xl font-semibold text-navy sm:text-2xl">A step-by-step guide to attending to your everyday presentations in general / family practice.</p>
+        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.</p>
+        <ul aria-label="Career pathways" className="mt-6 grid w-full max-w-3xl gap-3 text-left text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {PATHWAYS.map(([flag, country, text]) => (
+            <li key={country} className="rounded-xl border border-l-4 border-l-primary bg-card p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-center gap-2 font-semibold text-navy"><span aria-hidden="true" className="text-lg">{flag}</span>{country}</div>
+              <p className="mt-1 text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
         <section className="mt-5 max-w-3xl rounded-xl border bg-card p-5 text-left text-sm leading-relaxed" aria-label="About GP Atlas">
           <h2 className="font-display text-xl font-bold text-primary">Built around everyday general practice</h2>
           <p className="mt-2">GP Atlas draws on common everyday consultations encountered by its writers and editors over decades of practice. It is designed to broadly align with modern general practice and family medicine curricula, and to help clinicians approach tricky presentations, situations and requests in keeping with accepted clinical and medicolegal standards.</p>

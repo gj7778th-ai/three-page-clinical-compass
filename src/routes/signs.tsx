@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SIGN_IMAGES } from "@/lib/signs";
+import { useIsOwner } from "@/lib/owner";
 import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/signs")({
 });
 
 function Page() {
+  const editor = useIsOwner();
   const [picture, setPicture] = useState<{ src: string; title: string } | null>(null);
   const [q, setQ] = useState(""); const [system, setSystem] = useState(""); const [modality, setModality] = useState("");
   const [ent, setEnt] = useState<SignItem[]>([]);
@@ -65,7 +67,7 @@ function Page() {
           {!hits.length && <p className="text-sm text-muted-foreground">No signs match. Try another word, or open the disease pictures and imaging guides above.</p>}
           <div className="grid grid-cols-2 gap-3">{hits.map((h) => (
             <figure key={h.key} className="sec teal">
-              {h.image ? <img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /> : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+              {h.image ? <img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /> : !editor ? null : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
               <figcaption className="p-3 text-sm"><span className="font-semibold">{h.num ? `${h.num} · ` : ""}{h.title}</span><span className="block text-muted-foreground">{h.text}</span>{h.alerts?.map((a) => <span key={a} className="mt-1 block font-semibold text-destructive">⚠ {a}</span>)}</figcaption>
             </figure>))}</div>
         </section>
@@ -91,6 +93,7 @@ type Ent = { title: string; range: string; note: string; sections: { n: number; 
 
 /** ENT & oral signs 0122–0171 from public/signs/ent-oral.json (built by scripts/build-ent-signs.py). */
 function EntAtlas() {
+  const editor = useIsOwner();
   const [d, setD] = useState<Ent | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => { fetch("/signs/ent-oral.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErr(true)); }, []);
@@ -109,7 +112,7 @@ function EntAtlas() {
               <article key={e.num ?? e.title} className="rounded-md border bg-card p-3">
                 <h4 className="font-bold"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">{e.num ?? "Plate"}</span>{e.title}</h4>
                 {e.image ? <img src={e.image} alt={e.title} loading="lazy" className="atlas-thumbnail mt-2" />
-                  : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+                  : !editor ? null : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
                 <p className="mt-2 text-sm"><b>Characteristic findings:</b> {e.findings.join(" ")}</p>
                 {e.alerts.map((a) => <p key={a} className="mt-2 rounded-md border-l-4 border-destructive bg-destructive/10 p-2 text-sm font-semibold">⚠ {a}</p>)}
               </article>

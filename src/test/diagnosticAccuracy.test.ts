@@ -11,6 +11,7 @@ describe("source-backed accuracy and authored examination associations", () => {
  });
  it("never guesses thenar atrophy for a sensory test", () => {
   expect(examinationFinding({}, [{ sign: "Thenar atrophy" }])).toBeUndefined();
+  expect(examinationFinding({ area: "Sensory testing", detail: "Thenar eminence sensation" }, [{ sign: "Thenar atrophy" }])).toBeUndefined();
   for (const id of ["0178", "0512"]) {
    const sheet = JSON.parse(readFileSync(`src/data/pres/${id}.json`, "utf8"));
    const sensory = sheet.examination.find((x: { area: string }) => /sensory/i.test(x.area));
@@ -18,5 +19,18 @@ describe("source-backed accuracy and authored examination associations", () => {
    expect(finding?.sign).toMatch(/sensation|discrimination/i);
    expect(finding?.sign).not.toMatch(/atrophy|wasting/i);
   }
+ });
+ it("matches an unlinked finding to the step that examines it", () => {
+  const f = [{ sign: "Third heart sound (S3 gallop)" }, { sign: "Bilateral pitting ankle oedema" }];
+  expect(examinationFinding({ area: "Peripheral signs", detail: "Pitting oedema to sacrum or ankles" }, f)?.sign).toMatch(/oedema/);
+  expect(examinationFinding({ area: "Vital signs", detail: "Pulse rate" }, f)).toBeUndefined();
+ });
+});
+import { examinationFindings } from "@/lib/diagnosticAccuracy";
+describe("whole examination table", () => {
+ it("uses each finding once, on the row that examines it", () => {
+  const rows = [{ area: "Respiratory examination", detail: "focal wheeze, crackles" }, { area: "Chest wall palpation", detail: "reproducible tenderness" }, { area: "Vascular", detail: "abdominal tenderness" }];
+  const out = examinationFindings(rows, [{ sign: "Reproducible chest wall tenderness" }]);
+  expect(out.map((x) => x?.sign ?? null)).toEqual([null, "Reproducible chest wall tenderness", null]);
  });
 });

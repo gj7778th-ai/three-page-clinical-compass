@@ -226,8 +226,8 @@ const T: Entry[] = [
 /** Category fallbacks — specific referral wording instead of generic filler. */
 const FALLBACK: Entry[] = [
   [/cancer|carcinoma|malignan|tumou?r|neoplas|metasta|sarcoma/i, { tx: "Analgesia & symptom control", refer: "Urgent specialist/cancer service referral (≤2 wk)" }],
-  [/infect|itis\b|abscess/i, { tx: "Empirical antibiotic per Therapeutic Guidelines after cultures", refer: "If septic/no response in 48 h" }],
-  [/congenital|syndrome|genetic|dystroph/i, { tx: "Supportive care, genetic counselling", refer: "Paediatric/genetics service" }],
+  [/infect|abscess|cellulitis|pneumonia|pyelonephritis|osteomyelitis|septic|sepsis|bacterial/i, { tx: "Empirical antibiotic per Therapeutic Guidelines after cultures", refer: "If septic/no response in 48 h" }],
+  [/congenital|chromosom|trisomy|monogenic|inherited|hereditary|muscular dystroph|genetic (disorder|syndrome)/i, { tx: "Supportive care, genetic counselling", refer: "Clinical genetics service (paediatric if a child)" }],
   [/injur|trauma|rupture/i, { tx: "Analgesia, immobilise", refer: "ED/orthopaedics if unstable" }],
   [/psych|disorder|behavio/i, { tx: "Psychological therapy (MHCP)", refer: "Psychiatry if severe" }],
 ];
@@ -267,7 +267,16 @@ const ALL: [RegExp, string][] = [
 ];
 export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
+/** Acquired compression neuropathies get conservative care and surgical referral, never genetics. */
+const ENTRAPMENT: Entry[] = [
+  [/pronator (teres )?syndrome/i, { tx: "Relative rest; avoid repetitive pronation and forceful gripping; physiotherapy with median nerve gliding; short-term splinting; simple analgesia or a short NSAID course", proc: "Nerve conduction studies/EMG when diagnosis unclear; ultrasound or MRI in selected cases", refer: "Hand or upper-limb surgeon if progressive weakness, thenar wasting or no improvement after 3–6 months" }],
+  [/anterior interosseous/i, { tx: "Observation with activity modification and physiotherapy; most recover in months", proc: "Nerve conduction studies/EMG; MRI or ultrasound of forearm", refer: "Hand surgeon or neurology if no recovery at 3–6 months or a mass is found" }],
+  [/cubital tunnel|ulnar (nerve )?(entrapment|neuropathy)/i, { tx: "Avoid prolonged elbow flexion and leaning on the elbow; night extension splint; elbow padding; nerve gliding physiotherapy", proc: "Nerve conduction studies/EMG", refer: "Hand or upper-limb surgeon if intrinsic wasting, weakness or failed 3–6 months conservative care" }],
+  [/guyon|radial tunnel|posterior interosseous|wartenberg|tarsal tunnel|meralgia|peroneal (nerve )?(palsy|entrapment)|entrapment neuropath/i, { tx: "Remove the compressing cause (tight straps, posture, leaning); activity modification; physiotherapy and nerve gliding; simple analgesia", proc: "Nerve conduction studies/EMG; ultrasound or MRI if a space-occupying lesion is suspected", refer: "Hand, orthopaedic or neurology review if motor weakness, wasting or no improvement after 3–6 months" }],
+];
+
 export function findStandardTx(condition: string): Tx | undefined {
+  for (const [re, tx] of ENTRAPMENT) if (re.test(condition)) return tx;
   for (const [re, tx] of T) if (re.test(condition)) return { ...tx, all: findAllDrugs(condition) };
   for (const [re, tx] of FALLBACK) if (re.test(condition)) return tx;
   return undefined;

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
+import { useIsOwner } from "@/lib/owner";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
@@ -34,6 +35,7 @@ function Sheet() {
 function SheetInner({ p }: { p: AtlasSheet }) {
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
+  const editor = useIsOwner();
   return (
     <main className="mx-auto max-w-4xl p-4 sm:p-6">
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
@@ -41,7 +43,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
       <Contents sections={p.sections} />
-      {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
+      {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
