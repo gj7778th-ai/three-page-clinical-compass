@@ -7,3 +7,4 @@
 - Owner 14 Dec: rewrite short CCE/OSCE case narratives and attach real exam material (needs AI credit).
 - Template rewrite: add-only, keep existing sheet layout and words (owner 13 Dec 2026: adapt, no major changes).
 - History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
+- KFP: put the full-length cases into the KFP practice bank so no case shows a one-line stem (owner 13 Dec 2026).
