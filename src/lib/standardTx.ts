@@ -4,6 +4,8 @@ export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all
 type Entry = [RegExp, Tx];
 
 const T: Entry[] = [
+  [/\bpronator(?: teres)? syndrome\b|proximal median nerve (?:compression|entrapment)/i, { tx: "Activity modification; hand therapy; consider splinting. No routine genetic counselling.", home: "Reduce repetitive resisted pronation and forceful gripping.", refer: "Hand surgeon or neurology if persistent or diagnosis uncertain; prompt assessment for progressive objective weakness." }],
+  [/\bcarpal tunnel(?: syndrome)?\b/i, { tx: "Neutral-position night wrist splint; consider local corticosteroid injection by a trained clinician for short-term relief. No routine oral neuropathic pain medicines or pyridoxine.", proc: "Carpal tunnel release for severe or persistent symptoms", refer: "Hand surgeon promptly if objective weakness or thenar wasting; emergency assessment for acute traumatic compression." }],
   // Cardiovascular
   [/acute coronary|myocardial infarct|\bstemi\b|nstemi|unstable angina/i, { tx: "Aspirin 300 mg chewed; GTN 400 microg SL q5min; O2 only if SpO2 <90%; fentanyl/morphine IV titrated", proc: "12-lead ECG within 10 min; PCI/thrombolysis", refer: "Call 000 – ED/cath lab" }],
   [/stable angina|\bangina\b/i, { tx: "GTN spray 400 microg PRN; aspirin 100 mg daily; atorvastatin 40–80 mg; metoprolol 25–50 mg bd", home: "Graded exercise, quit smoking", refer: "Cardiology (routine/urgent if new)" }],
@@ -143,7 +145,7 @@ const T: Entry[] = [
   [/multiple sclerosis|\bms\b/i, { tx: "Relapse: methylprednisolone 1 g IV ×3 d; DMT per neurologist", refer: "Neurology" }],
   [/bell|facial palsy|facial nerve/i, { tx: "Prednisolone 50 mg × 10 d (within 72 h) ± valaciclovir 1 g tds × 7 d", home: "Eye protection: lubricant drops by day, ointment + taping at night" }],
   [/trigeminal neuralgia/i, { tx: "Carbamazepine 100 mg bd → 200–400 mg bd", refer: "Neurology/neurosurgery if refractory" }],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, { tx: "Neuropathic pain: pregabalin 75 mg bd → 300 mg bd, amitriptyline 10–50 mg, duloxetine 30–60 mg; CTS: night splint, steroid injection", proc: "Carpal tunnel release / decompression", home: "Splinting, activity modification, foot care if diabetic", refer: "Neurosurgery if motor deficit" }],
+  [/neuropath|ulnar nerve|radiculopathy|sciatica/i, { tx: "Neuropathic pain: pregabalin 75 mg bd → 300 mg bd, amitriptyline 10–50 mg, duloxetine 30–60 mg; CTS: night splint, steroid injection", proc: "Carpal tunnel release / decompression", home: "Splinting, activity modification, foot care if diabetic", refer: "Neurosurgery if motor deficit" }],
   [/guillain|myasthenia|motor neurone/i, { tx: "Specialist-led", refer: "Neurology urgent (ED if respiratory/bulbar involvement)" }],
   [/brain tumou?r|glioma|space.?occupying/i, { tx: "Dexamethasone 4–8 mg if oedema", refer: "Urgent CT/MRI and neurosurgery" }],
   [/restless legs/i, { tx: "Iron if ferritin <75; pramipexole 0.125–0.5 mg nocte", home: "Stretching, avoid caffeine/alcohol" }],
@@ -226,10 +228,9 @@ const T: Entry[] = [
 /** Category fallbacks — specific referral wording instead of generic filler. */
 const FALLBACK: Entry[] = [
   [/cancer|carcinoma|malignan|tumou?r|neoplas|metasta|sarcoma/i, { tx: "Analgesia & symptom control", refer: "Urgent specialist/cancer service referral (≤2 wk)" }],
-  [/infect|itis\b|abscess/i, { tx: "Empirical antibiotic per Therapeutic Guidelines after cultures", refer: "If septic/no response in 48 h" }],
-  [/congenital|syndrome|genetic|dystroph/i, { tx: "Supportive care, genetic counselling", refer: "Paediatric/genetics service" }],
+
   [/injur|trauma|rupture/i, { tx: "Analgesia, immobilise", refer: "ED/orthopaedics if unstable" }],
-  [/psych|disorder|behavio/i, { tx: "Psychological therapy (MHCP)", refer: "Psychiatry if severe" }],
+
 ];
 
 /** Full list of drug options by line/indication for common conditions. */
@@ -262,10 +263,10 @@ const ALL: [RegExp, string][] = [
   [/osteoporosis|osteopenia/i, "Bisphosphonates: alendronate 70 mg weekly, risedronate 35 mg weekly/150 mg monthly, zoledronic acid 5 mg IV yearly; denosumab 60 mg 6-monthly (don't stop abruptly); raloxifene 60 mg; MHT; anabolic: teriparatide, romosozumab (specialist); calcium + vitamin D."],
   [/hyperlipid|dyslipid|cholesterol/i, "Statins: atorvastatin 10–80, rosuvastatin 5–40, simvastatin 10–40, pravastatin 10–80; ezetimibe 10 mg; PCSK9: evolocumab, alirocumab, inclisiran; fenofibrate 145 mg (TG); fish oil (icosapent ethyl); bile acid resins."],
   [/obesity|overweight/i, "Semaglutide 2.4 mg weekly, tirzepatide 5–15 mg weekly, liraglutide 3 mg daily, phentermine 15–40 mg, naltrexone/bupropion, orlistat 120 mg tds; see Bariatrics chapter."],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
+  [/neuropath|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
   [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
 ];
-export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
+export function findAllDrugs(condition: string): string | undefined { if (/\b(?:pronator(?: teres)? syndrome|carpal tunnel(?: syndrome)?)\b|proximal median nerve (?:compression|entrapment)/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
 export function findStandardTx(condition: string): Tx | undefined {
   for (const [re, tx] of T) if (re.test(condition)) return { ...tx, all: findAllDrugs(condition) };
