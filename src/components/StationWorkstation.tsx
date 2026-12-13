@@ -1,3 +1,4 @@
+import { DictateButton } from "@/components/studio/DictateButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildChecklist, markStation, parseLiteral, stagedPrompt, type StationResult } from "@/lib/stationScoring";
 import { recordAttempt } from "@/lib/examPractice";
@@ -91,6 +92,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
       {started && stage < 2 && (<>
         <label className="block"><b>Your answer</b> <span className="text-muted-foreground">(type what you would say and do: history, examination, investigations, management, safety-netting)</span>
           <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={10} aria-label="Your answer" className="mt-1 w-full rounded-md border bg-card p-2" /></label>
+          <DictateButton onText={(t) => setAnswer((a) => `${a} ${t}`.trim())} />
         {nudge && <p role="status" className="rounded-md border-l-4 border-primary bg-secondary p-2 font-semibold">{nudge}</p>}
         <div className="flex gap-2">
           <button onClick={submit} disabled={!answer.trim()} className="rounded-md bg-primary px-3 py-2 text-primary-foreground disabled:opacity-40">{stage === 1 ? "Submit final answer" : "Submit answer"}</button>

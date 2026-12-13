@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { DictateButton } from "@/components/studio/DictateButton";
 import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
 import { caseModeTicks } from "@/lib/stationMode";
 
@@ -81,8 +82,9 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <label className="mt-3 block text-sm font-semibold" htmlFor={`ans-${step}`}>Your answer</label>
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
             <div className="mt-2 flex flex-wrap gap-2">
+              <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
               <button onClick={() => setShowPrompt((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">💬 {showPrompt[step] ? "Hide" : "Show"} examiner prompt</button>
-              <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button>
+              {t.material.length ? <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button> : null}
             </div>
             {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
             {showPrompt[step] && <p className="mt-2 rounded bg-secondary p-2 text-sm italic">Examiner: “{t.prompt}”</p>}

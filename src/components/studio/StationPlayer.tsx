@@ -281,7 +281,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 className="w-full min-h-40 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
               />
               <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
-              {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}) }); return (
+              {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}), ...(t === "material" ? Object.fromEntries(mats.map((_, mi) => [`${st.key}-mat-${mi}`, "seen"])) : {}) }); return (
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
                     <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
@@ -298,10 +298,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                   {tab === "material" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border border-border bg-secondary p-3">
                       {mats.length ? <>
-                        <div className="flex flex-wrap gap-2">
-                          {mats.map((m, mi) => { const k = `${st.key}-mat-${mi}`; return <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{taskDraft[k] === "seen" ? " ✓" : ""}</Button>; })}
-                        </div>
-                        {mats.map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                        {mats.map((m, mi) => <div key={mi}><h4 className="text-sm font-semibold text-foreground">{m.label}</h4><pre className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre></div>)}
                       </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>}
                     </div>
                   )}
