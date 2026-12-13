@@ -22,7 +22,8 @@ export function FitSheet({ children }: { children: ReactNode }) {
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical, isRoutineMentalHealth, needsEcg } from "@/lib/nonClinical";
+import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
+import { splitDdx } from "@/lib/ddxTiers";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
@@ -92,6 +93,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
         <div className="sheet-title">“{(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
         {/* AI-drafted notice hidden: owner reviews each sheet (6 Dec 2026) */}
+        <div className="text-[7pt] font-semibold">{TEMPLATE_LABEL[consultTemplate(p.number, p.presentation)]}</div>
         {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
       </div>
       <div className="sheet-badge">
@@ -226,10 +228,10 @@ export function SheetTwo({ p }: { p: Presentation }) {
           </Sec> : null; })()}
       <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">
-          {[["Common / Likely", d.common, "bg-sec-green"], ["Less Common", d.lessCommon, "bg-sec-orange"], ["Rarer – Must Not Miss", d.rare, "bg-sec-red"]].map(([t, list, bg]) => (
+          {(() => { const c = splitDdx(d.common), l = splitDdx(d.lessCommon), r = splitDdx(d.rare); const nm = [...c.mustNotMiss, ...l.mustNotMiss, ...r.mustNotMiss]; return [["Common / Likely", c.other, "bg-sec-green"], ["Less Common", l.other, "bg-sec-orange"], ["Rare / Very Rare", r.other, "bg-sec-purple"], ["Must Not Miss", nm, "bg-sec-red"]].filter(([, list]) => (list as string[]).length); })().map(([t, list, bg]) => (
             <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
               <div className={`flex items-center justify-center px-[2mm] py-[1mm] text-center font-bold text-primary-foreground ${bg}`}>{t as string}</div>
-              <ul className={`ddx-dots flex flex-wrap gap-x-[5mm] gap-y-[1mm] p-[2mm] pl-[5mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li className="max-w-full break-words pr-[1mm]" key={i}>{x}</li>)}</ul>
+              <ul className={`ddx-dots flex flex-wrap gap-x-[5mm] gap-y-[1mm] p-[2mm] pl-[5mm] ${t === "Common / Likely" ? "dot-green" : t === "Less Common" ? "dot-orange" : t === "Rare / Very Rare" ? "dot-purple" : "dot-red"}`}>{(list as string[])?.map((x, i) => <li className="max-w-full break-words pr-[1mm]" key={i}>{x}</li>)}</ul>
             </div>
           ))}
         </div>

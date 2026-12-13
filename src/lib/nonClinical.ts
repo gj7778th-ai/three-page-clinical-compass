@@ -70,3 +70,18 @@ export function isRequestPresentation(n: number, title: string): boolean {
   if (/\b(pain|bleed|lump|rash|fever|injur|cancer)\b/i.test(title) && !/certificate|report|form|letter|referral/i.test(title)) return false;
   return REQUEST_TITLE.test(title) || adminKind(n, title) === "certificate" || adminKind(n, title) === "forms" || adminKind(n, title) === "work";
 }
+
+export type ConsultTemplate = "A" | "B" | "C";
+const MIXED = /\b(work ?cover|workers'? comp|compensation|fitness to (drive|fly|dive|work)|pre-employment|return to work|injur(y|ed) at work|work injur|insurance medical|driv(er|ing) licen[cs]e)\b/i;
+
+/** Owner template selection (13 Dec 2026): A clinical, B non-clinical/advisory, C mixed (clinical issue with paperwork/statutory duties). */
+export function consultTemplate(n: number, title: string): ConsultTemplate {
+  if (MIXED.test(title)) return "C";
+  if (isNonClinical(n, title)) return "B";
+  return "A";
+}
+export const TEMPLATE_LABEL: Record<ConsultTemplate, string> = {
+  A: "Template A · Clinical presentation",
+  B: "Template B · Non-clinical / advisory consultation",
+  C: "Template C · Mixed clinical + administrative",
+};

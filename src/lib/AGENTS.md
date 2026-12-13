@@ -33,3 +33,4 @@
 - Condition differentials split into Common/other vs Must not miss by src/lib/ddxTiers.ts (keyword list of life-threatening causes, tested) — why: flat condition lists, no content rewrites.
 - Exam compendium: scripts/build-exam-compendium.py joins public/exam-modules into /guide/examination-compendium; rerun after rebuilding modules — why: one document, words unchanged.
 - Exam page step tags: tagExamSteps (src/lib/examStepTags.ts, tested) adds LOOK/FEEL/MOVE/LISTEN/TEST/COMPLETE/ALERT badges at display time; module words and order unchanged — why: no rebuild or reordering of owner exam text.
+- Consultation template A/B/C: consultTemplate() in src/lib/nonClinical.ts (tested), label on sheet page 1; ddx shown in 4 tiers via splitDdx — why: owner 13 Dec 2026 template rules (docs/consultation-template-rules.md).
