@@ -1,0 +1,56 @@
+// DEVELOPMENT ONLY. Adds owner Template A/B/C fields (13 Dec 2026, docs/consultation-template-rules.md) to existing sheets.
+// Writes only the new key `template`; existing words are never changed. Backups in drafts/ai-generated/enrich-backup.
+// Usage: bun scripts/template-rewrite.mjs <id> [id...]
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { generateResponse } from '@lovable.dev/ai-gateway';
+import { MODEL } from './generate-presentations.mjs';
+import { syncSheetAssets } from './sheet-assets.mjs';
+
+const BRANDS = /\b(panadol|nurofen|voltaren|ventolin|augmentin|keflex|lipitor|nexium|somac|endone|valium|xarelto|eliquis|clexane|cardizem|ural|hiprex)\b/i;
+const A = `Template A (clinical). Return JSON {"template":"A","questionLinks":[{"q","answers":[{"answer","pointsTo","why"}]}],"investigationRationale":[{"test","why","positive","changes"}],"ddxRows":[{"tier":"common|rare|veryRare|mustNotMiss","condition","features","discriminator","tests","management"}],"medicines":[{"drug","dose","route","frequency","duration","adverse","contraindications","monitoring","source"}],"safetyNet":{"red":[],"amber":[],"green":[]},"pearls":[]}. Each ddx row only about its own condition. 6-12 ddx rows across all four tiers.`;
+const B = `Template B (non-clinical/advisory). Return JSON {"template":"B","context":[{"step","ask"}],"issues":[{"issue","need","solution"}],"duties":[{"duty","detail","source"}],"sampleWording":[],"documents":[],"actions":[{"action","who","when"}],"switchToClinical":[]}. No examination, tests, differentials or medicines.`;
+const C = `Template C (mixed). Return both: {"template":"C", ...all Template A keys..., ...Template B keys issues, duties, documents, actions}.`;
+const RULES = (t) => `You add owner-template fields to an existing Australian GP presentation sheet. ${t === 'A' ? A : t === 'B' ? B : C}
+Rules: Australian sources first (RACGP, AJGP, Therapeutic Guidelines, AMH, Services Australia, state law); generic names only; never invent doses, criteria or references — if unsure leave the field out; topic-specific only; concise. Always also include "historyQuestions":[{"area","q","why"}] — 10-16 detailed questions specific to this presentation (onset/course, character, triggers, associated features, red flags, impact, relevant exposures), each with a short why; for Template B ask about the request, context and needs, not symptoms. Output JSON only.`;
+const textOf = (r) => (r.output ?? []).flatMap((o) => o.content ?? []).filter((c) => c.type === 'output_text').map((c) => c.text).join('');
+
+export function checkTemplate(t, title) {
+  const p = [];
+  if (BRANDS.test(JSON.stringify(t))) p.push('brand name');
+  if (t.template === 'B' && (t.ddxRows || t.medicines || t.investigationRationale)) p.push('clinical sections on template B');
+  if (t.template === 'A' && !(t.ddxRows?.length >= 4)) p.push('too few ddx rows');
+  if (t.template === 'C' && !t.issues?.length) p.push('no issues table');
+  if (t.template === 'A' && !(t.safetyNet?.red?.length)) p.push('no red safety net');
+  return p;
+}
+
+export async function rewriteOne(root, id, tpl) {
+  const file = resolve(root, 'src/data/pres', `${String(id).padStart(4, '0')}.json`);
+  const sheet = JSON.parse(readFileSync(file, 'utf8'));
+  if (sheet.template?.historyQuestions && !process.env.FORCE) return { id, skipped: 'has template' };
+  const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } },
+    input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
+  const t = JSON.parse(textOf(r)); t.template = tpl;
+  const held = checkTemplate(t, sheet.presentation); if (held.length) return { id, held };
+  const bk = process.env.TPL_OUT ? null : resolve(root, 'drafts/ai-generated/enrich-backup');
+  if (bk) { mkdirSync(bk, { recursive: true });
+  const bkFile = resolve(bk, `${String(id).padStart(4, '0')}.json`); if (!existsSync(bkFile)) copyFileSync(file, bkFile); }
+  sheet.template = sheet.template && !t.ddxRows && !t.issues ? { ...sheet.template, historyQuestions: t.historyQuestions } : t; sheet.aiDrafted = sheet.aiDrafted?.includes('*') ? sheet.aiDrafted : [...new Set([...(sheet.aiDrafted ?? []), 'template'])];
+  if (process.env.TPL_OUT) { mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify(sheet.template)); return { id, ok: tpl }; }
+  writeFileSync(file, JSON.stringify(sheet, null, 1) + '\n');
+  return { id, ok: tpl };
+}
+
+if (import.meta.main) {
+  const root = process.cwd(); let jobs = process.argv.slice(2);
+  if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))));
+  const { consultTemplate } = await import('../src/lib/nonClinical.ts');
+  const res = [];
+  for (let i = 0; i < jobs.length; i += 6) res.push(...await Promise.all(jobs.slice(i, i + 6).map(async (j) => {
+    const id = Number(j); const s = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${String(id).padStart(4, '0')}.json`), 'utf8'));
+    try { const r = await rewriteOne(root, id, consultTemplate(id, s.presentation)); console.error(JSON.stringify(r)); return r; } catch (e) { if (/payment|402/i.test(e.message)) { console.error('payment_required'); process.exit(3); } return { id, error: String(e.message).slice(0, 120) }; }
+  })));
+  if (!process.env.TPL_OUT) syncSheetAssets(root);
+  console.log(JSON.stringify(res));
+}

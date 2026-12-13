@@ -1,4 +1,5 @@
 import formats from "@/data/refs/admin-formats.json";
+import { TemplateDetails } from "@/components/TemplateDetails";
 import type { Presentation } from "@/lib/presentations";
 import type { AdminKind } from "@/lib/nonClinical";
 import { Ticks } from "@/components/Sheets";
@@ -32,6 +33,7 @@ function SpecificPage({ p }: { p: Presentation }) {
       <>
         {points.map(([title, items]) => items?.length ? <section key={title} className="border-b py-5"><h2 className="mb-3 font-display text-xl font-bold">{title}</h2><Ticks items={items} /></section> : null)}
         <ConsultDomains p={p} />
+        <TemplateDetails t={(p as any).template} withHistory />
       </>
   );
 }

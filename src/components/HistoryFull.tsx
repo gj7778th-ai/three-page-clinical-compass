@@ -40,6 +40,9 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {own && p.history?.items?.length ? <Group t={`Topic-specific questions – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
           {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group> : null}
+        {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation">
+          {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td><b>{h.q}</b></td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
+        </Group> : null}
         {!nc && !req ? (() => {
           const rows = mergeDiscriminatingQuestions(p);
           const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);

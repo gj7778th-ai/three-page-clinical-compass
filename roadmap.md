@@ -5,3 +5,5 @@
 - Subscription tiers: owner said leave the current two plans for now (13 Dec); four-tier version on hold
 - Owner 14 Dec: colour-coded differentials box (common / rare / very rare / not-to-miss / masquerades) with features, tests, treatment; full medicine details as earlier sheets.
 - Owner 14 Dec: rewrite short CCE/OSCE case narratives and attach real exam material (needs AI credit).
+- Template rewrite: add-only, keep existing sheet layout and words (owner 13 Dec 2026: adapt, no major changes).
+- History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
