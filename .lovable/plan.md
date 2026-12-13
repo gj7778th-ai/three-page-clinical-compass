@@ -1,7 +1,7 @@
 # What's left
 
 ## In progress
-- **KFP one-line cases:** 823 of the 950 now have a full case (the 613 that already existed plus 210 newly written). About 127 are still being written. When the writing finishes, I'll add them all to practice and mock papers in one step. Then I'll check that no KFP shows a one-line case, including by opening a B47 case in the preview.
+- **KFP one-line cases:** 823 of the 950 now have a full case (the 613 that already existed plus 210 newly written). About 127 are still being written. On approval I will add the 833 finished cases to practice and mock papers in one step. Then I'll check that no KFP shows a one-line case, including by opening a B47 case in the preview.
 
 ## Waiting on you
 - **Answer explanations:** about 1,200 MCQs, 21 KFPs and 393 EMQ sets. These need workspace credit.
