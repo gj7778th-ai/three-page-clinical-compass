@@ -1,4 +1,5 @@
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
+import { splitDdx } from "@/lib/ddxTiers";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
@@ -189,7 +190,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
           <Box title="5. Investigations & expected findings" color="orange">
             <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.85em]"><DiagnosticAccuracy claim={x} /></td>}</tr>)}</tbody></table>
           </Box>
-          <Box title="6. Differential diagnosis" color="purple"><L items={l.differentials} /></Box>
+          <Box title="6. Differential diagnosis" color="purple">{(() => { const t = splitDdx(l.differentials); return <>{t.other.length > 0 && <div className="mb-2 rounded-sm border-l-4 border-sec-green pl-2"><b className="text-sec-green">Common / other causes</b><L items={t.other} /></div>}{t.mustNotMiss.length > 0 && <div className="rounded-sm border-l-4 border-sec-red pl-2"><b className="text-sec-red">⚠ Must not miss</b><L items={t.mustNotMiss} /></div>}</>; })()}</Box>
           <Box title="7. Management" color="green">
             <b>Immediate</b><L items={l.management.immediate} />
             <b>Non-drug</b><L items={l.management.nonDrug} />

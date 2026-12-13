@@ -2,7 +2,7 @@
 Drops only the owner's typed request (first text line). Every other line is kept."""
 import html, re, sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/mnt/user-uploads/projects/f532aeb2-2279-410b-b067-df582344f277/Socrates_mnemonic_does_not_work_for_every_pasted-2.txt"
-OUT = "public/chat-guides/history-beyond-socrates.html"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "public/chat-guides/history-beyond-socrates.html"
 lines = [l.strip() for l in open(SRC, encoding="utf-8").read().replace("\r", "").split("\n")]
 lines = [l for l in lines if l]
 lines = lines[1:]  # owner prompt
