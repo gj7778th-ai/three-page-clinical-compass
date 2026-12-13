@@ -14,3 +14,10 @@ describe("exhaustive drug lists", () => {
   it("glaucoma lists latanoprost and timolol", async () => { const { findAllDrugs } = await import("./standardTx"); const t = findAllDrugs("Glaucoma")!; expect(t).toMatch(/latanoprost/); expect(t).toMatch(/timolol/); });
   it("chlamydia lists doxycycline", async () => { const { findAllDrugs } = await import("./standardTx"); expect(findAllDrugs("Chlamydia")!).toMatch(/doxycycline/); });
 });
+
+describe("clinical safety audit batch 001", () => {
+  it("pronator syndrome gets specific advice", () => { const t = findStandardTx("Pronator Syndrome (Compression in forearm, involves palmar cutaneous branch)"); expect(t?.tx).toMatch(/Activity modification/); expect(t?.refer).toMatch(/Hand surgeon/); });
+  it("does not invent treatment for unknown syndromes", () => expect(findStandardTx("Rare xyz syndrome")).toBeUndefined());
+  it("does not infer infection from an itis suffix", () => expect(findStandardTx("Unspecified sterile inflammationitis")).toBeUndefined());
+  it("CTS gets specific treatment and no generic drug menu", async () => { const { findAllDrugs } = await import("./standardTx"); expect(findStandardTx("Carpal tunnel syndrome")?.tx).toMatch(/night wrist splint/); expect(findAllDrugs("Carpal tunnel syndrome")).toBeUndefined(); });
+});
