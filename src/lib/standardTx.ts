@@ -59,7 +59,9 @@ const T: Entry[] = [
   [/conjunctivitis/i, { tx: "Bacterial: chloramphenicol 0.5% 1 drop 2-hrly → qid × 5 d; allergic: olopatadine bd; viral: lubricants", home: "Cool compresses, hand hygiene, no contact lenses" }],
   [/glaucoma/i, { tx: "Acute: acetazolamide 500 mg IV/PO, pilocarpine 2%, timolol 0.5%; chronic: latanoprost nocte", refer: "Acute angle closure → ophthalmology emergency" }],
   [/uveitis|iritis|scleritis|keratitis|corneal ulcer/i, { tx: "Ophthalmology-led (topical steroid/cycloplegic, antimicrobials)", refer: "Ophthalmology same day" }],
-  [/retinal detach|retinal artery|retinal vein|vitreous|amaurosis/i, { tx: "CRAO: ocular massage, urgent stroke work-up", refer: "Ophthalmology/ED emergency" }],
+  // AHA CRAO statement: https://professional.heart.org/en/science-news/management-of-central-retinal-artery-occlusion/top-things-to-know
+  [/retinal arter|\bcrao\b|\bbrao\b|amaurosis fugax/i, { tx: "Suspected acute retinal arterial ischaemia: immediate stroke-centre ED assessment; record onset/last known well; consider giant cell arteritis, particularly age over 50. Do not delay transfer for ocular massage or unproven interventions.", refer: "Emergency stroke and ophthalmology assessment; call 000 for acute suspected retinal arterial occlusion." }],
+  [/retinal detach|retinal vein|vitreous/i, { tx: "Urgent ophthalmic assessment for acute symptoms; management depends on diagnosis. No empiric ocular massage.", refer: "Same-day ophthalmology or ED for sudden visual loss, new curtain/field loss or suspected detachment." }],
   [/cataract/i, { proc: "Phacoemulsification + IOL", tx: "Update glasses", refer: "Ophthalmology routine" }],
   [/dry eye|blephar/i, { tx: "Carmellose drops qid; lid hygiene", home: "Warm compresses 5 min bd, lid massage, screen breaks" }],
   [/chalazion|stye|hordeol/i, { tx: "Warm compresses qid", proc: "Incision & curettage if persistent" }],
@@ -76,7 +78,8 @@ const T: Entry[] = [
   [/diverticulitis/i, { tx: "Mild: clear fluids, analgesia, antibiotics only if systemic: amoxicillin/clavulanate 875/125 mg bd × 5 d", home: "High-fibre diet after recovery", refer: "ED if peritonism/abscess" }],
   [/bowel obstruction|volvulus|intussusception|perforat|ischaemic bowel|mesenteric/i, { tx: "Nil by mouth, IV fluids, analgesia", proc: "NG tube / surgery", refer: "Call 000 – surgical emergency" }],
   [/crohn|ulcerative colitis|inflammatory bowel|\bibd\b/i, { tx: "Flare: prednisolone 40 mg tapering; mesalazine 2–4 g daily (UC)", refer: "Gastroenterology (urgent if severe)" }],
-  [/coeliac|celiac/i, { tx: "Lifelong strict gluten-free diet", home: "Dietitian, Coeliac Australia", refer: "Gastroscopy biopsy to confirm" }],
+  // Coeliac Australia: https://coeliac.org.au/health-professionals/testing-for-coeliac-disease/
+  [/coeliac|celiac/i, { tx: "Suspected coeliac disease: continue gluten until appropriate testing and specialist diagnostic confirmation. Confirmed coeliac disease: lifelong strict gluten-free diet.", home: "Dietitian and Coeliac Australia after confirmation.", refer: "Gastroenterology or paediatric specialist for diagnostic confirmation; biopsy as appropriate." }],
   [/colorectal|bowel cancer|colon cancer|gastric cancer|oesophageal cancer|pancreatic cancer|hepatocellular/i, { tx: "Symptom control", refer: "Urgent colonoscopy/endoscopy/surgical (≤2–4 wk)" }],
   [/hepatitis a|hepatitis b|hepatitis c|viral hepatitis/i, { tx: "HCV: sofosbuvir/velpatasvir 1 tab daily × 12 wk; HBV: tenofovir/entecavir per specialist", home: "Avoid alcohol; vaccinate contacts", refer: "Notify; hepatology if cirrhosis" }],
   [/fatty liver|nafld|masld|cirrhosis|alcoholic liver/i, { tx: "Weight loss 7–10%; stop alcohol; cirrhosis: propranolol/spironolactone per specialist", refer: "Hepatology if fibrosis (FIB-4 >1.3)" }],
