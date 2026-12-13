@@ -285,7 +285,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
                     <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
-                    <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material{mats.length ? ` (${mats.length})` : ""}</Button>
+                    {mats.length > 0 && <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material ({mats.length})</Button>}
                   </div>
                   {tab === "prompt" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
