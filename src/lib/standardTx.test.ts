@@ -30,3 +30,32 @@ describe("clinical safety audit batch 002", () => {
   it("bronchiolitis does not get routine bronchodilators", () => expect(findStandardTx("Bronchiolitis")?.tx).toMatch(/no routine salbutamol/));
   it("anaphylaxis with urticaria gets immediate adrenaline", () => expect(findStandardTx("Anaphylaxis with urticaria")?.tx).toMatch(/Immediate adrenaline IM/));
 });
+
+describe("clinical safety audit batch 004", () => {
+  it("distinguishes AKI from CKD", () => {
+    expect(findStandardTx("Acute kidney injury")?.tx).toContain("Do not initiate CKD medicines");
+    expect(findStandardTx("AKI")?.refer).toContain("Same-day assessment");
+    expect(findStandardTx("Chronic kidney disease")?.tx).toContain("Confirm chronicity");
+  });
+  it("tension pneumothorax requires immediate decompression", () => {
+    expect(findStandardTx("Tension pneumothorax")?.tx).toContain("do not wait for imaging");
+    expect(findStandardTx("Pneumothorax")?.refer).toContain("Call 000");
+  });
+  it("cholangitis is an emergency rather than elective gallstone management", () => {
+    expect(findStandardTx("Acute cholangitis with gallstones")?.refer).toContain("Immediate ED");
+    expect(findStandardTx("Acute cholangitis")?.proc).toContain("ERCP");
+  });
+  it("acute pancreatitis permits early feeding as tolerated", () => {
+    expect(findStandardTx("Acute pancreatitis")?.tx).toContain("early oral feeding as tolerated");
+    expect(findStandardTx("Chronic pancreatitis")?.tx).not.toContain("24–48 hours");
+  });
+  it("distinguishes adrenal crisis and secondary adrenal insufficiency", () => {
+    expect(findStandardTx("Adrenal crisis")?.refer).toContain("Call 000");
+    expect(findStandardTx("Secondary adrenal insufficiency")?.tx).toContain("not routine in secondary");
+  });
+  it("long COVID pacing avoids fixed progression with PESE", () => {
+    const items = specialActionsFor("Long COVID").find(s => s.key === "Activity pacing")?.items.join(" ");
+    expect(items).toContain("avoid fixed graded exercise");
+    expect(items).not.toContain("10% per week");
+  });
+});
