@@ -32,3 +32,4 @@
 - Treatment fallbacks: no "syndrome" genetics rule; ENTRAPMENT entries in standardTx.ts; evidenceFor returns "" when unmatched; special actions from the title only; investigation results pair by same test name — why: owner bans cross-topic contamination.
 - Condition differentials split into Common/other vs Must not miss by src/lib/ddxTiers.ts (keyword list of life-threatening causes, tested) — why: flat condition lists, no content rewrites.
 - Exam compendium: scripts/build-exam-compendium.py joins public/exam-modules into /guide/examination-compendium; rerun after rebuilding modules — why: one document, words unchanged.
+- Exam page step tags: tagExamSteps (src/lib/examStepTags.ts, tested) adds LOOK/FEEL/MOVE/LISTEN/TEST/COMPLETE/ALERT badges at display time; module words and order unchanged — why: no rebuild or reordering of owner exam text.
