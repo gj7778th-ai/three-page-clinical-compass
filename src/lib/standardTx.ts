@@ -50,8 +50,10 @@ const T: Entry[] = [
   [/tonsillitis|pharyngitis|sore throat|strep/i, { tx: "Phenoxymethylpenicillin 500 mg bd × 10 d (child 15 mg/kg) if high risk/Centor ≥3; else symptomatic", home: "Warm salt gargles, honey, lozenges, fluids", refer: "Quinsy/airway → ED" }],
   [/quinsy|peritonsillar/i, { tx: "IV benzylpenicillin", proc: "Needle aspiration / I&D", refer: "ED/ENT same day" }],
   [/otitis media/i, { tx: "Analgesia, watchful 48 h; amoxicillin 15 mg/kg (max 500 mg) tds × 5 d if <2 y bilateral/severe", home: "Warm compress, paracetamol", refer: "ENT if recurrent/effusion >3 mo" }],
-  [/otitis externa|swimmer/i, { tx: "Dexamethasone/framycetin/gramicidin drops 3 tds × 7 d", proc: "Aural toilet / wick", home: "Keep ear dry, earplugs" }],
-  [/wax|cerumen/i, { tx: "Olive oil or sodium bicarbonate drops 5 d", proc: "Microsuction / irrigation" }],
+  // RACGP AJGP Dec 2024: https://www1.racgp.org.au/getattachment/e7d4f097-e5ec-4ae5-8a1c-c4dd23b99a9f/Approach-to-otitis-externa-in-Australian-general-p.aspx
+  [/otitis externa|swimmer.s ear/i, { tx: "Bacterial otitis externa: topical antibiotic drops; if tympanic membrane perforation is present or cannot be excluded, choose a non-ototoxic ciprofloxacin preparation appropriate for middle-ear exposure. Avoid framycetin and other ototoxic drops in that setting. Check product information and age-specific dosing.", proc: "Aural toilet or wick by trained clinician if needed", home: "Keep ear dry; avoid instrumentation.", refer: "Urgent ED/ENT for suspected necrotising otitis externa, cranial neuropathy or systemic spread; reassess if not improving." }],
+  // RACGP AFP Oct 2015: https://www.racgp.org.au/afp/2015/october/ear-wax-management
+  [/ear wax|earwax|cerumen/i, { tx: "Cerumenolytic only if appropriate and tympanic membrane intact; assess history of perforation, surgery and infection first.", proc: "Microsuction/manual removal by trained clinician, or irrigation only if no contraindication. Avoid irrigation with current infection, prior or current perforation, ear surgery or only hearing ear." }],
   [/laryngitis|hoarse|dysphonia|vocal/i, { tx: "Symptomatic; PPI trial if reflux", home: "Voice rest, hydration, steam", refer: "ENT laryngoscopy if >3 wk or smoker" }],
   [/epistaxis|nose ?bleed/i, { tx: "Firm pressure 10–20 min, lean forward; topical vasoconstrictor", proc: "Silver nitrate cautery / nasal packing", refer: "ED if posterior/uncontrolled" }],
   [/vertigo|bppv|vestibular|labyrinthitis|meniere/i, { tx: "BPPV: Epley; neuritis: prednisolone 50 mg × 5 d, prochlorperazine 5–10 mg tds ≤3 d; Ménière: betahistine 16 mg tds", proc: "Epley manoeuvre", home: "Vestibular rehab exercises (Brandt-Daroff)", refer: "ED if central signs (HINTS)" }],
@@ -105,7 +107,8 @@ const T: Entry[] = [
   [/herpes|hsv/i, { tx: "Valaciclovir 500 mg bd × 5–10 d (first episode 10 d); suppression 500 mg daily", home: "Salt baths, ice, abstain during lesions" }],
   [/genital wart|hpv/i, { tx: "Imiquimod 5% 3×/wk or podophyllotoxin 0.5%", proc: "Cryotherapy" }],
   [/hiv/i, { tx: "ART per s100 prescriber; PEP within 72 h", refer: "Sexual health/ID" }],
-  [/vaginal candid|thrush|vulvovaginal/i, { tx: "Clotrimazole 2% cream / 500 mg pessary or fluconazole 150 mg PO", home: "Avoid soaps, cotton underwear" }],
+  // Australian STI Guidelines: https://sti.guidelines.org.au/sexually-transmissible-infections/candidiasis/
+  [/vaginal candid|vulvovaginal candid|vaginal thrush/i, { tx: "Confirmed symptomatic uncomplicated vulvovaginal candidiasis: intravaginal clotrimazole (e.g. 500 mg pessary once) or fluconazole 150 mg orally once in suitable nonpregnant patients after interaction check. Pregnancy: topical azole for at least 7 days; avoid oral fluconazole and boric acid.", home: "Avoid local irritants; vaginal creams may damage latex barriers.", refer: "Reassess persistent or recurrent symptoms; confirm diagnosis and consider culture." }],
   [/bacterial vaginosis/i, { tx: "Metronidazole 400 mg bd × 7 d or clindamycin 2% cream × 7 nights" }],
   [/trichomon/i, { tx: "Metronidazole 2 g single dose or 400 mg bd × 7 d; treat partner" }],
   [/ectopic/i, { tx: "Methotrexate 50 mg/m² IM if stable/criteria met", proc: "Laparoscopic salpingectomy", refer: "Call 000 if unstable; ED same day" }],
