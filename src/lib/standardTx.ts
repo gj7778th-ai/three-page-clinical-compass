@@ -4,6 +4,16 @@ export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all
 type Entry = [RegExp, Tx];
 
 const T: Entry[] = [
+  // Clinical safety audit: specific diagnoses must precede broad keyword matches.
+  [/\b(?:dka|diabetic ketoacidosis|euglycaemic ketoacidosis)\b/i, { tx: "Medical emergency: assess ABCDE, check glucose and blood ketones if available without delaying transfer. Hospital protocol for fluids, insulin and electrolytes.", refer: "Urgent ambulance/ED; do not manage with a routine outpatient diabetes regimen." }],
+  [/\b(?:type\s*1\s*diabet\w*|t1dm|t1d|insulin-dependent diabetes)\b/i, { tx: "Insulin is essential; individualised basal-bolus or pump regimen with diabetes team. Never stop basal insulin during illness; follow individual sick-day plan.", home: "Glucose and ketone monitoring, hypoglycaemia plan, sick-day education.", refer: "Diabetes team; urgent ED if suspected DKA or new diagnosis with vomiting/ketosis or clinical deterioration." }],
+  [/\b(?:gestational diabetes|gdm|diabetes in pregnancy)\b/i, { tx: "Pregnancy-specific glucose targets and treatment through obstetric/diabetes team; do not apply routine non-pregnant type 2 medication options.", refer: "Prompt antenatal diabetes service." }],
+  [/\b(?:ovarian|adnexal) torsion\b/i, { tx: "Urgent emergency assessment and analgesia; do not delay referral for outpatient imaging.", proc: "Urgent gynaecological surgical assessment", refer: "ED immediately; ambulance if clinically indicated." }],
+  [/\bbronchiolitis\b/i, { tx: "Supportive care, assessment of hydration and respiratory status; no routine salbutamol, corticosteroids or antibiotics.", home: "Small frequent feeds if safe; avoid smoke exposure; urgent review for apnoea, poor feeding, worsening breathing or dehydration.", refer: "ED for significant respiratory distress, apnoea, hypoxia or inadequate hydration." }],
+  [/\banaphyla\w*\b/i, { tx: "Immediate adrenaline IM 1 mg/mL: 0.01 mg/kg (maximum 0.5 mg), lateral thigh; repeat after 5 minutes if ongoing symptoms. Call 000. Lie flat; do not stand or walk; if breathing difficult allow sitting with legs extended; left lateral if pregnant.", refer: "Ambulance to ED for observation and ongoing treatment; allergy follow-up and ASCIA action plan." }],
+
+  [/\bpronator(?: teres)? syndrome\b|proximal median nerve (?:compression|entrapment)/i, { tx: "Activity modification; hand therapy; consider splinting. No routine genetic counselling.", home: "Reduce repetitive resisted pronation and forceful gripping.", refer: "Hand surgeon or neurology if persistent or diagnosis uncertain; prompt assessment for progressive objective weakness." }],
+  [/\bcarpal tunnel(?: syndrome)?\b/i, { tx: "Neutral-position night wrist splint; consider local corticosteroid injection by a trained clinician for short-term relief. No routine oral neuropathic pain medicines or pyridoxine.", proc: "Carpal tunnel release for severe or persistent symptoms", refer: "Hand surgeon promptly if objective weakness or thenar wasting; emergency assessment for acute traumatic compression." }],
   // Cardiovascular
   [/acute coronary|myocardial infarct|\bstemi\b|nstemi|unstable angina/i, { tx: "Aspirin 300 mg chewed; GTN 400 microg SL q5min; O2 only if SpO2 <90%; fentanyl/morphine IV titrated", proc: "12-lead ECG within 10 min; PCI/thrombolysis", refer: "Call 000 – ED/cath lab" }],
   [/stable angina|\bangina\b/i, { tx: "GTN spray 400 microg PRN; aspirin 100 mg daily; atorvastatin 40–80 mg; metoprolol 25–50 mg bd", home: "Graded exercise, quit smoking", refer: "Cardiology (routine/urgent if new)" }],
@@ -25,7 +35,7 @@ const T: Entry[] = [
   [/asthma/i, { tx: "Budesonide/formoterol 200/6 1–2 puffs PRN (mild) or bd + PRN (MART); acute: salbutamol 4–12 puffs via spacer + prednisolone 37.5–50 mg × 5 d", home: "Written asthma action plan, spacer technique, trigger avoidance", refer: "ED if severe; respiratory if uncontrolled" }],
   [/\bcopd\b|emphysema|chronic bronchitis/i, { tx: "LAMA tiotropium 18 microg daily → LAMA/LABA; exacerbation: prednisolone 30–50 mg × 5 d + amoxicillin 500 mg tds or doxycycline 100 mg daily × 5 d", proc: "Pulmonary rehab; home O2 if PaO2 <55", home: "Quit smoking, COPD action plan, flu/pneumococcal/RSV vaccines", refer: "Respiratory" }],
   [/pneumonia|\bcap\b|chest infection/i, { tx: "Amoxicillin 1 g tds × 5–7 d (+ doxycycline 100 mg bd if atypical); severe: ceftriaxone + azithromycin IV", home: "Fluids, rest, paracetamol", refer: "ED if CORB ≥2 / SpO2 <92%" }],
-  [/acute bronchitis|bronchiolitis/i, { tx: "No antibiotics; paracetamol; salbutamol only if wheeze", home: "Honey (>1 y), fluids, steam, rest", refer: "If hypoxic/poor feeding (infant)" }],
+  [/acute bronchitis/i, { tx: "No antibiotics; paracetamol; salbutamol only if wheeze", home: "Honey (>1 y), fluids, steam, rest", refer: "If hypoxic/poor feeding (infant)" }],
   [/whooping|pertussis/i, { tx: "Azithromycin 500 mg day 1 then 250 mg × 4 d (child 10 mg/kg); notify", home: "Exclude from school 5 d of abx", refer: "Infants <6 mo to ED" }],
   [/urti|common cold|viral upper|coryza|rhinitis(?! allergic)/i, { tx: "Symptomatic: paracetamol 1 g qid, saline nasal spray, oxymetazoline ≤3 d", home: "Fluids, rest, honey/lemon, steam" }],
   [/allergic rhinitis|hay fever/i, { tx: "Intranasal mometasone 2 sprays daily ± azelastine; cetirizine 10 mg daily", home: "Allergen avoidance, saline rinse", refer: "Immunotherapy if refractory" }],
@@ -40,8 +50,10 @@ const T: Entry[] = [
   [/tonsillitis|pharyngitis|sore throat|strep/i, { tx: "Phenoxymethylpenicillin 500 mg bd × 10 d (child 15 mg/kg) if high risk/Centor ≥3; else symptomatic", home: "Warm salt gargles, honey, lozenges, fluids", refer: "Quinsy/airway → ED" }],
   [/quinsy|peritonsillar/i, { tx: "IV benzylpenicillin", proc: "Needle aspiration / I&D", refer: "ED/ENT same day" }],
   [/otitis media/i, { tx: "Analgesia, watchful 48 h; amoxicillin 15 mg/kg (max 500 mg) tds × 5 d if <2 y bilateral/severe", home: "Warm compress, paracetamol", refer: "ENT if recurrent/effusion >3 mo" }],
-  [/otitis externa|swimmer/i, { tx: "Dexamethasone/framycetin/gramicidin drops 3 tds × 7 d", proc: "Aural toilet / wick", home: "Keep ear dry, earplugs" }],
-  [/wax|cerumen/i, { tx: "Olive oil or sodium bicarbonate drops 5 d", proc: "Microsuction / irrigation" }],
+  // RACGP AJGP Dec 2024: https://www1.racgp.org.au/getattachment/e7d4f097-e5ec-4ae5-8a1c-c4dd23b99a9f/Approach-to-otitis-externa-in-Australian-general-p.aspx
+  [/otitis externa|swimmer.s ear/i, { tx: "Bacterial otitis externa: topical antibiotic drops; if tympanic membrane perforation is present or cannot be excluded, choose a non-ototoxic ciprofloxacin preparation appropriate for middle-ear exposure. Avoid framycetin and other ototoxic drops in that setting. Check product information and age-specific dosing.", proc: "Aural toilet or wick by trained clinician if needed", home: "Keep ear dry; avoid instrumentation.", refer: "Urgent ED/ENT for suspected necrotising otitis externa, cranial neuropathy or systemic spread; reassess if not improving." }],
+  // RACGP AFP Oct 2015: https://www.racgp.org.au/afp/2015/october/ear-wax-management
+  [/ear wax|earwax|cerumen/i, { tx: "Cerumenolytic only if appropriate and tympanic membrane intact; assess history of perforation, surgery and infection first.", proc: "Microsuction/manual removal by trained clinician, or irrigation only if no contraindication. Avoid irrigation with current infection, prior or current perforation, ear surgery or only hearing ear." }],
   [/laryngitis|hoarse|dysphonia|vocal/i, { tx: "Symptomatic; PPI trial if reflux", home: "Voice rest, hydration, steam", refer: "ENT laryngoscopy if >3 wk or smoker" }],
   [/epistaxis|nose ?bleed/i, { tx: "Firm pressure 10–20 min, lean forward; topical vasoconstrictor", proc: "Silver nitrate cautery / nasal packing", refer: "ED if posterior/uncontrolled" }],
   [/vertigo|bppv|vestibular|labyrinthitis|meniere/i, { tx: "BPPV: Epley; neuritis: prednisolone 50 mg × 5 d, prochlorperazine 5–10 mg tds ≤3 d; Ménière: betahistine 16 mg tds", proc: "Epley manoeuvre", home: "Vestibular rehab exercises (Brandt-Daroff)", refer: "ED if central signs (HINTS)" }],
@@ -49,7 +61,9 @@ const T: Entry[] = [
   [/conjunctivitis/i, { tx: "Bacterial: chloramphenicol 0.5% 1 drop 2-hrly → qid × 5 d; allergic: olopatadine bd; viral: lubricants", home: "Cool compresses, hand hygiene, no contact lenses" }],
   [/glaucoma/i, { tx: "Acute: acetazolamide 500 mg IV/PO, pilocarpine 2%, timolol 0.5%; chronic: latanoprost nocte", refer: "Acute angle closure → ophthalmology emergency" }],
   [/uveitis|iritis|scleritis|keratitis|corneal ulcer/i, { tx: "Ophthalmology-led (topical steroid/cycloplegic, antimicrobials)", refer: "Ophthalmology same day" }],
-  [/retinal detach|retinal artery|retinal vein|vitreous|amaurosis/i, { tx: "CRAO: ocular massage, urgent stroke work-up", refer: "Ophthalmology/ED emergency" }],
+  // AHA CRAO statement: https://professional.heart.org/en/science-news/management-of-central-retinal-artery-occlusion/top-things-to-know
+  [/retinal arter|\bcrao\b|\bbrao\b|amaurosis fugax/i, { tx: "Suspected acute retinal arterial ischaemia: immediate stroke-centre ED assessment; record onset/last known well; consider giant cell arteritis, particularly age over 50. Do not delay transfer for ocular massage or unproven interventions.", refer: "Emergency stroke and ophthalmology assessment; call 000 for acute suspected retinal arterial occlusion." }],
+  [/retinal detach|retinal vein|vitreous/i, { tx: "Urgent ophthalmic assessment for acute symptoms; management depends on diagnosis. No empiric ocular massage.", refer: "Same-day ophthalmology or ED for sudden visual loss, new curtain/field loss or suspected detachment." }],
   [/cataract/i, { proc: "Phacoemulsification + IOL", tx: "Update glasses", refer: "Ophthalmology routine" }],
   [/dry eye|blephar/i, { tx: "Carmellose drops qid; lid hygiene", home: "Warm compresses 5 min bd, lid massage, screen breaks" }],
   [/chalazion|stye|hordeol/i, { tx: "Warm compresses qid", proc: "Incision & curettage if persistent" }],
@@ -66,7 +80,8 @@ const T: Entry[] = [
   [/diverticulitis/i, { tx: "Mild: clear fluids, analgesia, antibiotics only if systemic: amoxicillin/clavulanate 875/125 mg bd × 5 d", home: "High-fibre diet after recovery", refer: "ED if peritonism/abscess" }],
   [/bowel obstruction|volvulus|intussusception|perforat|ischaemic bowel|mesenteric/i, { tx: "Nil by mouth, IV fluids, analgesia", proc: "NG tube / surgery", refer: "Call 000 – surgical emergency" }],
   [/crohn|ulcerative colitis|inflammatory bowel|\bibd\b/i, { tx: "Flare: prednisolone 40 mg tapering; mesalazine 2–4 g daily (UC)", refer: "Gastroenterology (urgent if severe)" }],
-  [/coeliac|celiac/i, { tx: "Lifelong strict gluten-free diet", home: "Dietitian, Coeliac Australia", refer: "Gastroscopy biopsy to confirm" }],
+  // Coeliac Australia: https://coeliac.org.au/health-professionals/testing-for-coeliac-disease/
+  [/coeliac|celiac/i, { tx: "Suspected coeliac disease: continue gluten until appropriate testing and specialist diagnostic confirmation. Confirmed coeliac disease: lifelong strict gluten-free diet.", home: "Dietitian and Coeliac Australia after confirmation.", refer: "Gastroenterology or paediatric specialist for diagnostic confirmation; biopsy as appropriate." }],
   [/colorectal|bowel cancer|colon cancer|gastric cancer|oesophageal cancer|pancreatic cancer|hepatocellular/i, { tx: "Symptom control", refer: "Urgent colonoscopy/endoscopy/surgical (≤2–4 wk)" }],
   [/hepatitis a|hepatitis b|hepatitis c|viral hepatitis/i, { tx: "HCV: sofosbuvir/velpatasvir 1 tab daily × 12 wk; HBV: tenofovir/entecavir per specialist", home: "Avoid alcohol; vaccinate contacts", refer: "Notify; hepatology if cirrhosis" }],
   [/fatty liver|nafld|masld|cirrhosis|alcoholic liver/i, { tx: "Weight loss 7–10%; stop alcohol; cirrhosis: propranolol/spironolactone per specialist", refer: "Hepatology if fibrosis (FIB-4 >1.3)" }],
@@ -79,7 +94,7 @@ const T: Entry[] = [
   [/prostatitis/i, { tx: "Trimethoprim 300 mg daily or ciprofloxacin 500 mg bd × 2–4 wk" }],
   [/benign prostat|\bbph\b|luts/i, { tx: "Tamsulosin 400 microg nocte; add dutasteride 500 microg if >30 mL", proc: "TURP", home: "Reduce evening fluids, caffeine/alcohol, double voiding", refer: "Urology if retention/raised PSA" }],
   [/prostate cancer/i, { tx: "Per urology (surveillance/surgery/ADT)", refer: "Urology" }],
-  [/torsion/i, { tx: "Analgesia", proc: "Emergency scrotal exploration/orchidopexy", refer: "Call 000 – surgery within 6 h" }],
+  [/testicular torsion|spermatic cord torsion|torsion of (?:the )?testis/i, { tx: "Analgesia", proc: "Emergency scrotal exploration/orchidopexy", refer: "Call 000 – surgery within 6 h" }],
   [/epididym|orchitis/i, { tx: "STI: ceftriaxone 500 mg IM + doxycycline 100 mg bd × 14 d; else amoxicillin/clavulanate", home: "Scrotal support, ice, rest" }],
   [/acute kidney|chronic kidney|\bckd\b|renal failure|nephrotic|nephritic|glomerul/i, { tx: "Stop nephrotoxins (NSAIDs); ACEi/ARB + SGLT2i for CKD with albuminuria; BP <130/80", refer: "Nephrology if eGFR <30 or rapid decline" }],
   [/incontinence|overactive bladder/i, { tx: "Urge: mirabegron 50 mg or solifenacin 5 mg daily", home: "Bladder training, pelvic floor exercises, reduce caffeine", refer: "Continence physio/urogynae" }],
@@ -92,7 +107,8 @@ const T: Entry[] = [
   [/herpes|hsv/i, { tx: "Valaciclovir 500 mg bd × 5–10 d (first episode 10 d); suppression 500 mg daily", home: "Salt baths, ice, abstain during lesions" }],
   [/genital wart|hpv/i, { tx: "Imiquimod 5% 3×/wk or podophyllotoxin 0.5%", proc: "Cryotherapy" }],
   [/hiv/i, { tx: "ART per s100 prescriber; PEP within 72 h", refer: "Sexual health/ID" }],
-  [/vaginal candid|thrush|vulvovaginal/i, { tx: "Clotrimazole 2% cream / 500 mg pessary or fluconazole 150 mg PO", home: "Avoid soaps, cotton underwear" }],
+  // Australian STI Guidelines: https://sti.guidelines.org.au/sexually-transmissible-infections/candidiasis/
+  [/vaginal candid|vulvovaginal candid|vaginal thrush/i, { tx: "Confirmed symptomatic uncomplicated vulvovaginal candidiasis: intravaginal clotrimazole (e.g. 500 mg pessary once) or fluconazole 150 mg orally once in suitable nonpregnant patients after interaction check. Pregnancy: topical azole for at least 7 days; avoid oral fluconazole and boric acid.", home: "Avoid local irritants; vaginal creams may damage latex barriers.", refer: "Reassess persistent or recurrent symptoms; confirm diagnosis and consider culture." }],
   [/bacterial vaginosis/i, { tx: "Metronidazole 400 mg bd × 7 d or clindamycin 2% cream × 7 nights" }],
   [/trichomon/i, { tx: "Metronidazole 2 g single dose or 400 mg bd × 7 d; treat partner" }],
   [/ectopic/i, { tx: "Methotrexate 50 mg/m² IM if stable/criteria met", proc: "Laparoscopic salpingectomy", refer: "Call 000 if unstable; ED same day" }],
@@ -108,8 +124,7 @@ const T: Entry[] = [
   [/breast cancer|breast lump/i, { tx: "Triple assessment", refer: "Breast clinic urgent (≤2 wk)" }],
   [/cervical cancer|ovarian cancer|endometrial cancer|uterine cancer|vulval cancer/i, { tx: "Symptom control", refer: "Gynae-oncology urgent" }],
   // Endocrine
-  [/type 2 diabet|diabetes mellitus|\bt2dm\b|diabetes/i, { tx: "Metformin XR 500 mg → 2 g daily; add empagliflozin 10 mg (CVD/CKD/HF) or semaglutide 0.25→1 mg weekly; insulin glargine 10 U nocte if HbA1c high", home: "Diet, 150 min/wk exercise, foot care, sick-day rules", refer: "Diabetes educator, dietitian, podiatry, annual eyes" }],
-  [/type 1 diabet|\bdka\b|ketoacid/i, { tx: "Basal-bolus insulin; DKA: IV fluids + insulin infusion in hospital", refer: "ED for DKA; diabetes team" }],
+  [/type 2 diabet|\bt2dm\b|\bt2d\b/i, { tx: "Metformin XR 500 mg → 2 g daily; add empagliflozin 10 mg (CVD/CKD/HF) or semaglutide 0.25→1 mg weekly; insulin glargine 10 U nocte if HbA1c high", home: "Diet, 150 min/wk exercise, foot care, sick-day rules", refer: "Diabetes educator, dietitian, podiatry, annual eyes" }],
   [/hypoglyc/i, { tx: "15 g fast carbs (e.g. 6 jelly beans) then long-acting carb; glucagon 1 mg IM if unconscious", home: "Carry glucose, review insulin/sulfonylurea" }],
   [/hypothyroid|hashimoto/i, { tx: "Levothyroxine 1.6 microg/kg/day (start 25–50 microg if elderly/IHD); TSH at 6 wk", home: "Take fasting, separate from iron/calcium" }],
   [/hyperthyroid|thyrotox|graves|thyroiditis/i, { tx: "Propranolol 10–40 mg tds; carbimazole 15–30 mg daily (Graves); thyroiditis: NSAID/beta-blocker", refer: "Endocrinology" }],
@@ -143,7 +158,7 @@ const T: Entry[] = [
   [/multiple sclerosis|\bms\b/i, { tx: "Relapse: methylprednisolone 1 g IV ×3 d; DMT per neurologist", refer: "Neurology" }],
   [/bell|facial palsy|facial nerve/i, { tx: "Prednisolone 50 mg × 10 d (within 72 h) ± valaciclovir 1 g tds × 7 d", home: "Eye protection: lubricant drops by day, ointment + taping at night" }],
   [/trigeminal neuralgia/i, { tx: "Carbamazepine 100 mg bd → 200–400 mg bd", refer: "Neurology/neurosurgery if refractory" }],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, { tx: "Neuropathic pain: pregabalin 75 mg bd → 300 mg bd, amitriptyline 10–50 mg, duloxetine 30–60 mg; CTS: night splint, steroid injection", proc: "Carpal tunnel release / decompression", home: "Splinting, activity modification, foot care if diabetic", refer: "Neurosurgery if motor deficit" }],
+  [/neuropath|ulnar nerve|radiculopathy|sciatica/i, { tx: "Neuropathic pain: pregabalin 75 mg bd → 300 mg bd, amitriptyline 10–50 mg, duloxetine 30–60 mg; CTS: night splint, steroid injection", proc: "Carpal tunnel release / decompression", home: "Splinting, activity modification, foot care if diabetic", refer: "Neurosurgery if motor deficit" }],
   [/guillain|myasthenia|motor neurone/i, { tx: "Specialist-led", refer: "Neurology urgent (ED if respiratory/bulbar involvement)" }],
   [/brain tumou?r|glioma|space.?occupying/i, { tx: "Dexamethasone 4–8 mg if oedema", refer: "Urgent CT/MRI and neurosurgery" }],
   [/restless legs/i, { tx: "Iron if ferritin <75; pramipexole 0.125–0.5 mg nocte", home: "Stretching, avoid caffeine/alcohol" }],
@@ -177,7 +192,7 @@ const T: Entry[] = [
   [/scabies/i, { tx: "Permethrin 5% neck down, repeat 7 d; ivermectin 200 microg/kg crusted/outbreak", home: "Treat household, hot-wash bedding" }],
   [/head lice|pediculosis/i, { tx: "Dimeticone 4% lotion, repeat 7 d", home: "Wet-combing with conditioner every 2 d" }],
   [/urticaria|hives|angioedema/i, { tx: "Cetirizine 10 mg up to 4× dose; prednisolone 25–50 mg × 3–5 d if severe", refer: "ED if airway; immunology if recurrent" }],
-  [/anaphyla/i, { tx: "Adrenaline 0.5 mg IM (child 0.01 mg/kg) lateral thigh, repeat 5 min; lie flat", home: "Adrenaline autoinjector ×2, ASCIA action plan", refer: "Call 000; allergist" }],
+
   [/shingles|zoster/i, { tx: "Valaciclovir 1 g tds × 7 d (within 72 h); PHN: amitriptyline/pregabalin", home: "Cool compresses, cover lesions; Shingrix vaccine", refer: "Ophthalmology if V1/eye" }],
   [/varicella|chickenpox/i, { tx: "Paracetamol (avoid NSAIDs); aciclovir if adult/immunosuppressed", home: "Calamine, short nails; exclude until crusted" }],
   [/melanoma|basal cell|\bbcc\b|squamous cell|\bscc\b|skin cancer|solar kerat/i, { tx: "AK: cryotherapy / 5-FU cream", proc: "Excision biopsy (2 mm margin); Mohs for face", home: "Sun protection, skin checks", refer: "Melanoma: urgent wide local excision/derm" }],
@@ -226,10 +241,9 @@ const T: Entry[] = [
 /** Category fallbacks — specific referral wording instead of generic filler. */
 const FALLBACK: Entry[] = [
   [/cancer|carcinoma|malignan|tumou?r|neoplas|metasta|sarcoma/i, { tx: "Analgesia & symptom control", refer: "Urgent specialist/cancer service referral (≤2 wk)" }],
-  [/infect|itis\b|abscess/i, { tx: "Empirical antibiotic per Therapeutic Guidelines after cultures", refer: "If septic/no response in 48 h" }],
-  [/congenital|syndrome|genetic|dystroph/i, { tx: "Supportive care, genetic counselling", refer: "Paediatric/genetics service" }],
+
   [/injur|trauma|rupture/i, { tx: "Analgesia, immobilise", refer: "ED/orthopaedics if unstable" }],
-  [/psych|disorder|behavio/i, { tx: "Psychological therapy (MHCP)", refer: "Psychiatry if severe" }],
+
 ];
 
 /** Full list of drug options by line/indication for common conditions. */
@@ -238,7 +252,7 @@ const ALL: [RegExp, string][] = [
   [/iron defic|iron-defic|anaemia|anemia/i, "Oral (first line, daily or alternate days, with vitamin C, away from tea/calcium/PPI): ferrous sulfate 325 mg (Ferro-Gradual 105 mg Fe), ferrous sulfate + folic acid (Ferro-F-Tab), ferrous fumarate (Ferro-tab 65.7 mg Fe), iron polymaltose (iron polymaltose 100 mg Fe tab/syrup – better tolerated), ferrous gluconate (ferrous sulfate), ferrous sulfate C; children: Ferro-Liquid / iron polymaltose syrup 3–6 mg/kg/day elemental Fe. IV: ferric carboxymaltose 15–20 mg/kg up to 1 g, ferric derisomaltose 20 mg/kg, iron sucrose 200 mg doses; IM iron polymaltose (rarely). Treat cause; folate/B12 if mixed; transfusion only if unstable. Monitor Hb at 2–4 wk (↑10–20 g/L), ferritin after 3 months; continue 3 months after Hb normal."],
   [/b12|pernicious|megaloblastic/i, "Hydroxocobalamin 1000 microg IM alternate days ×6 then every 3 months (neuro: alternate days until no improvement then every 2 months); oral cyanocobalamin 1000–2000 microg daily if dietary; folic acid 5 mg daily ×4 months (only after B12 replete)."],
   [/hypertension/i, "ACEi: perindopril 2.5–10 mg, ramipril 2.5–10 mg, lisinopril 5–40 mg; ARB: candesartan 8–32 mg, irbesartan 150–300 mg, telmisartan 40–80 mg, losartan 50–100 mg; CCB: amlodipine 2.5–10 mg, lercanidipine 10–20 mg, felodipine 2.5–10 mg, diltiazem/verapamil; thiazide-like: indapamide 1.25–2.5 mg, chlortalidone 12.5–25 mg, HCT 12.5–25 mg; resistant: spironolactone 12.5–50 mg; others: beta-blockers (metoprolol, bisoprolol, nebivolol), moxonidine 0.2–0.6 mg, prazosin, hydralazine; pregnancy: labetalol, methyldopa, nifedipine SR."],
-  [/type 2 diabet|diabetes mellitus|\bt2dm\b|diabetes/i, "Metformin IR/XR (500 mg–2 g); SGLT2i: empagliflozin 10–25 mg, dapagliflozin 10 mg, ertugliflozin; GLP-1 RA: semaglutide 0.25–1(–2) mg weekly, dulaglutide 1.5–4.5 mg weekly, tirzepatide 2.5–15 mg weekly; DPP-4i: sitagliptin 100 mg, linagliptin 5 mg, saxagliptin, alogliptin; sulfonylureas: gliclazide MR 30–120 mg, glimepiride 1–4 mg, glipizide; pioglitazone 15–45 mg; acarbose; insulin: glargine/degludec/detemir (basal), aspart/lispro/glulisine (bolus), premixed (NovoMix 30, insulin lispro Mix)."],
+  [/type 2 diabet|\bt2dm\b|\bt2d\b/i, "Metformin IR/XR (500 mg–2 g); SGLT2i: empagliflozin 10–25 mg, dapagliflozin 10 mg, ertugliflozin; GLP-1 RA: semaglutide 0.25–1(–2) mg weekly, dulaglutide 1.5–4.5 mg weekly, tirzepatide 2.5–15 mg weekly; DPP-4i: sitagliptin 100 mg, linagliptin 5 mg, saxagliptin, alogliptin; sulfonylureas: gliclazide MR 30–120 mg, glimepiride 1–4 mg, glipizide; pioglitazone 15–45 mg; acarbose; insulin: glargine/degludec/detemir (basal), aspart/lispro/glulisine (bolus), premixed (NovoMix 30, insulin lispro Mix)."],
   [/depress/i, "SSRI: sertraline 50–200, escitalopram 10–20, citalopram 20–40, fluoxetine 20–60, paroxetine 20–50, fluvoxamine; SNRI: venlafaxine 75–225, desvenlafaxine 50–100, duloxetine 60–120; mirtazapine 15–45; agomelatine 25–50; vortioxetine 10–20; TCAs: nortriptyline, amitriptyline, clomipramine; moclobemide 300–600; augmentation: aripiprazole 2–10, quetiapine XR 150–300, lithium; esketamine/ECT/rTMS (specialist)."],
   [/anxiety|panic|\bgad\b|phobia|\bocd\b|ptsd/i, "SSRI: sertraline, escitalopram, paroxetine, fluoxetine, fluvoxamine (OCD); SNRI: venlafaxine XR 75–225, duloxetine 60–120; pregabalin 150–600 (GAD); buspirone 15–30; clomipramine (OCD); prazosin 1–10 mg (PTSD nightmares); propranolol 10–40 PRN (performance); short-term diazepam 2–5 mg only."],
   [/asthma/i, "Reliever: salbutamol, terbutaline, budesonide/formoterol (AIR); ICS: budesonide, fluticasone propionate, beclometasone, ciclesonide, mometasone; ICS/LABA: budesonide/formoterol, fluticasone/salmeterol, fluticasone furoate/vilanterol, mometasone/indacaterol; add-on: tiotropium (LAMA), montelukast 10 mg (5 mg child); biologics: omalizumab, mepolizumab, benralizumab, dupilumab, tezepelumab; acute: prednisolone, ipratropium, IV magnesium."],
@@ -262,10 +276,10 @@ const ALL: [RegExp, string][] = [
   [/osteoporosis|osteopenia/i, "Bisphosphonates: alendronate 70 mg weekly, risedronate 35 mg weekly/150 mg monthly, zoledronic acid 5 mg IV yearly; denosumab 60 mg 6-monthly (don't stop abruptly); raloxifene 60 mg; MHT; anabolic: teriparatide, romosozumab (specialist); calcium + vitamin D."],
   [/hyperlipid|dyslipid|cholesterol/i, "Statins: atorvastatin 10–80, rosuvastatin 5–40, simvastatin 10–40, pravastatin 10–80; ezetimibe 10 mg; PCSK9: evolocumab, alirocumab, inclisiran; fenofibrate 145 mg (TG); fish oil (icosapent ethyl); bile acid resins."],
   [/obesity|overweight/i, "Semaglutide 2.4 mg weekly, tirzepatide 5–15 mg weekly, liraglutide 3 mg daily, phentermine 15–40 mg, naltrexone/bupropion, orlistat 120 mg tds; see Bariatrics chapter."],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
+  [/neuropath|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
   [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
 ];
-export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
+export function findAllDrugs(condition: string): string | undefined { if (/\b(?:type\s*1\s*diabet\w*|t1dm|t1d|insulin-dependent diabetes|gestational diabetes|gdm|diabetes in pregnancy|dka|ketoacidosis|bronchiolitis|anaphyla\w*|(?:ovarian|adnexal|testicular) torsion)\b/i.test(condition)) return undefined; if (/\b(?:pronator(?: teres)? syndrome|carpal tunnel(?: syndrome)?)\b|proximal median nerve (?:compression|entrapment)/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
 export function findStandardTx(condition: string): Tx | undefined {
   for (const [re, tx] of T) if (re.test(condition)) return { ...tx, all: findAllDrugs(condition) };
@@ -288,7 +302,7 @@ export const SPECIAL_ACTIONS: { key: string; triggers: RegExp; items: string[] }
   { key: "Breathing exercises", triggers: /breath|dyspnoea|asthma|copd|panic|hyperventil|anxiety/i, items: ["Slow breathing 4-in / 6-out for 5 min", "Pursed-lip breathing", "Check inhaler/spacer technique", "Smoke-free home"] },
   { key: "Pelvic floor", triggers: /pelvic|prolapse|incontinen|postnatal|pregnan|prostat/i, items: ["Squeeze & lift 10 s, ×10, three times daily", "Continence physio", "Avoid heavy lifting & straining"] },
   { key: "Foot care", triggers: /diabet|neuropath|foot|ulcer|peripheral arter/i, items: ["Check feet daily (mirror)", "Well-fitting shoes; never barefoot", "Moisturise, not between toes", "Podiatry review"] },
-  { key: "Sick-day rules", triggers: /diabet|kidney|ckd|heart failure|addison|steroid|lithium/i, items: ["If vomiting/diarrhoea: pause SADMANS (SGLT2i, ACEi/ARB, diuretics, metformin, NSAIDs, sulfonylureas)", "Check glucose 4-hrly; keep fluids up", "Double hydrocortisone if adrenal insufficiency", "Seek help if unable to keep fluids down"] },
+  { key: "Sick-day rules", triggers: /diabet|kidney|ckd|heart failure|addison|steroid|lithium/i, items: ["Use an individual sick-day medication plan; review medicines during dehydration and seek clinician advice on temporary withholding and restart.", "In insulin-treated diabetes never stop basal insulin without specialist direction; monitor glucose and ketones as instructed.", "Adrenal insufficiency: follow prescribed stress-dose plan; vomiting or inability to absorb tablets may require emergency injectable hydrocortisone and ambulance.", "Seek urgent help if unable to maintain fluids or deteriorating."] },
 ];
 
 export function specialActionsFor(text: string) {

@@ -26,6 +26,8 @@ const RULES: [RegExp, string][] = [
   [/anaphylaxis|adrenaline/i, "ASCIA consensus (observational evidence)"],
 ];
 export function evidenceFor(text: string): string {
-  for (const [re, ev] of RULES) if (re.test(text)) return ev;
-  return "Guideline consensus (TG/AMH)";
+  if (/\bpronator(?: teres)? syndrome\b/i.test(text)) return "Clinical review (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074/";
+  if (/\bcarpal tunnel\b/i.test(text)) return "AAOS 2024 CTS guideline: https://www.aaos.org/quality/quality-programs/carpal-tunnel-syndrome/";
+  for (const [re, ev] of RULES) if (re.test(text)) return "Unverified reference suggestion — verify specific recommendation: " + ev;
+  return "Reference not verified — clinical review required";
 }
