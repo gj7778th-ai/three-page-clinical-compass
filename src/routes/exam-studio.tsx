@@ -32,6 +32,8 @@ export const Route = createFileRoute("/exam-studio")({
 });
 
 const PAGE = 20;
+const FMT_ICON: Record<string, string> = { mcq: "✅", emq: "🧩", kfp: "🔑", stamps: "🚑", cce: "🩺", osce: "👩‍⚕️" };
+const FMT_FULL: Record<string, string> = { mcq: "Multiple choice questions", emq: "Extended matching questions", kfp: "Key feature problems", stamps: "Structured assessment using multiple patient scenarios", cce: "Clinical competency examination", osce: "Objective structured clinical examination" };
 const CASE_ANSWER = ["examiner_essentials", "model_answer", "model_answer_brief", "answer_explanation", "examiner_rubric", "examiner_checklist", "scoring_guidance", "critical_errors", "critical_error"];
 
 function Studio() {
@@ -80,13 +82,19 @@ function Studio() {
   const pageItems = loadedFormat === fmt ? ordered.slice(page * pageSize, page * pageSize + pageSize) : [];
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <div className="mb-2 flex items-center justify-between gap-3"><p className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Part 3</p><Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link></div>
-      <h1 className="studio-heading font-display text-3xl font-bold">Exam Studio</h1>
-      <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="mt-2 inline-block font-semibold text-primary underline">Medical Examination Masterclass – how to attempt every exam format →</Link>
+      <section className="studio-panel overflow-hidden rounded-2xl p-6 shadow-lg sm:p-8">
+        <div className="flex items-center justify-between gap-3"><p className="font-display text-xs font-bold uppercase tracking-[0.3em] opacity-80">Part 3 · GP Atlas</p><Link to="/book" className="studio-chip rounded-full px-3 py-1 text-xs">Contents</Link></div>
+        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">Exam Studio</h1>
+        <p className="mt-2 max-w-2xl text-sm opacity-90 sm:text-base">Fellowship, licensing and certification practice: multiple choice, extended matching, key feature problems and full clinical stations, marked with explanations.</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link to="/exam-studio/mock" className="studio-btn rounded-lg px-5 py-2.5 font-semibold shadow">⏱ Timed mock exams</Link>
+          <Link to="/exam-studio/progress" className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📈 My progress</Link>
+          <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">🎓 Masterclass: how to attempt every format</Link>
+          <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📋 CBD (case-based discussion) marking guide</Link>
+        </div>
+      </section>
       <EducationNotice />
-      <p className="mt-2 rounded-md border bg-secondary p-3 text-sm">{EXAMS_WORLDWIDE}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><Link to="/exam-studio/mock" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">⏱ Timed mock exams</Link><Link to="/exam-studio/progress" className="rounded-md border px-4 py-2">📈 My progress</Link></div>
-      <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="mt-3 inline-block text-sm underline">CBD marking guide – examiner criteria →</Link>
+      <p className="mt-3 rounded-lg border-l-4 border-sec-green bg-card p-3 text-sm shadow-sm">{EXAMS_WORLDWIDE}</p>
       {error && <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {!idx && !error && <p className="mt-6 text-muted-foreground">Loading Exam Studio…</p>}
       {idx && <section aria-label="Banks by exam" className="mt-6 rounded-lg border bg-card p-4">
@@ -101,13 +109,18 @@ function Studio() {
       </section>}
       <ExamResources />
       {idx && (<>
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="tablist">
+        <h2 className="studio-title mt-8 font-display text-xl font-bold">Choose a format</h2>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
-            <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-lg border p-3 text-left ${fmt === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
-              <div className="font-display font-bold">{f.id === "osce" ? "OSCE (clinical)" : f.label}</div><div className="text-xs opacity-80">{n.toLocaleString()} of {TARGETS[f.id].toLocaleString()}</div>
+            <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-xl border-2 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${fmt === f.id ? "studio-panel border-transparent" : "bg-card hover:border-sec-green"}`}>
+              <div className="text-2xl" aria-hidden>{FMT_ICON[f.id] ?? "📝"}</div>
+              <div className="mt-1 font-display font-bold">{f.id === "osce" ? "OSCE (clinical)" : f.label}</div>
+              <div className="text-xs opacity-80">{FMT_FULL[f.id]}</div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-sec-green" style={{ width: `${Math.min(100, Math.round((n / Math.max(1, TARGETS[f.id])) * 100))}%` }} /></div>
+              <div className="mt-1 text-xs font-semibold opacity-80">{n.toLocaleString()} items</div>
             </button>); })}
-          <Link to="/exam-studio/cbd" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">CBD</div><div className="text-xs opacity-80">170 cases</div></Link>
-          <Link to="/exam-studio/pesci" className="rounded-lg border bg-card p-3 text-left hover:border-primary"><div className="font-display font-bold">PESCI</div><div className="text-xs opacity-80">100 interviews</div></Link>
+          <Link to="/exam-studio/cbd" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🗂️</div><div className="mt-1 font-display font-bold">CBD</div><div className="text-xs opacity-80">Case-based discussion</div><div className="mt-2 text-xs font-semibold opacity-80">170 cases</div></Link>
+          <Link to="/exam-studio/pesci" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🎙️</div><div className="mt-1 font-display font-bold">PESCI</div><div className="text-xs opacity-80">Pre-employment structured clinical interview</div><div className="mt-2 text-xs font-semibold opacity-80">100 interviews</div></Link>
         </div>
         {fmt === "kfp" && <KfpPractice filteredItems={loadedFormat === fmt ? ordered : null} />}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} (target 40 / 40 / 20%).</p>

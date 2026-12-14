@@ -68,3 +68,4 @@
 
 - Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
 - Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.
+- Abbreviations: src/lib/abbreviations.ts expands first use per page inside highlight() (display-only, tested) — why: owner rule, full words everywhere, no data rewrite.

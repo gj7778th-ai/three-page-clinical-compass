@@ -10,7 +10,10 @@ export function classify(m: RegExpExecArray): string {
   return m[1] ? "hl-num" : m[2] ? "hl-warn" : m[3] ? "hl-key" : "hl-test";
 }
 
+import { expandAbbreviations } from "./abbreviations";
+
 export function highlight(root: HTMLElement) {
+  expandAbbreviations(root);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     const e = n.parentElement;
     return !e || e.closest(".sheet-header,.sec-h,th,h1,h2,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,svg,.hl-num,.hl-warn,.hl-key,.hl-test,[data-nohl],[contenteditable=true]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;

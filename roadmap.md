@@ -25,3 +25,5 @@
 - Owner 14 Dec: every page needs a 'Back to chapter' button (not 'Back to Book').
 - Owner 14 Dec: real patient photos with visible eyes need black eye bars (Atlas and plates).
 - Owner 14 Dec: no more credit-using writing until owner says; recover lost batch-3 sheets at no cost.
+- Open-licence pictures for sheets and articles, scaled down to fit (owner 15 Dec)
+- Show one sample sheet with an open-licence picture before writing more sheets (owner 15 Dec)

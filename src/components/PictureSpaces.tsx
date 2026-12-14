@@ -74,12 +74,12 @@ export function HeadingPictureSpaces() {
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
       // Presentation sheets (owner 14 Dec 2026): spaces only in Physical Examination and Investigations, plus one owner plate at the end.
       const sheet = /^\/p\//.test(path);
-      const all = sheet ? secs.filter((x) => /examination|investigation/i.test(title(x))) : [...secs, ...hs];
+      const all = sheet ? secs.filter((x) => /history|examination|investigation/i.test(title(x))) : [...secs, ...hs];
       const s = all.map(title).join("|"); if (s === sig) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
       nodes = all.map((h) => {
-        const base = sheet ? (/investigation/i.test(title(h)) ? "investigations" : "examination") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+        const base = sheet ? (/investigation/i.test(title(h)) ? "investigations" : /examination/i.test(title(h)) ? "examination" : "history") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
         if (h.matches("section.sec")) h.querySelector(":scope > .sec-b")?.append(node);
         else { let next = h.nextElementSibling; while (next && next.tagName !== "H2" && !next.querySelector?.("h2")) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
