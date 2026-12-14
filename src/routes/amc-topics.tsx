@@ -4,7 +4,7 @@ import data from "@/data/refs/amc-topics.json";
 import numbers from "@/data/presentation-numbers.json";
 import { builtNumbers } from "@/lib/presentations";
 
-type T = { topic: string; discipline: string; n: number | null };
+type T = { topic: string; discipline: string; n: number | null; exam?: string };
 const topics = (data as { topics: T[] }).topics;
 const P = numbers as Record<string, number>;
 
@@ -32,7 +32,7 @@ function AmcTopics() {
             {topics.filter((t) => t.discipline === g && (t.n == null || builtNumbers.has(t.n))).map((t) => {
               const ok = t.n != null && builtNumbers.has(t.n);
               return <li key={g + t.topic} className="rounded-md border bg-card p-3 text-sm">
-                {ok ? <Link to="/p/$num" params={{ num: String(t.n) }} className="font-semibold hover:underline">{t.topic} <span className="text-muted-foreground">P{P[String(t.n)] ?? t.n}</span></Link> : <span>{t.topic}</span>}
+                {ok ? <Link to="/p/$num" params={{ num: String(t.n) }} className="font-semibold hover:underline">{t.topic} <span className="text-muted-foreground">P{P[String(t.n)] ?? t.n}</span></Link> : t.exam ? <Link to="/exam/$slug" params={{ slug: t.exam }} className="font-semibold hover:underline">{t.topic} <span className="text-muted-foreground">Examination sheet</span></Link> : <span>{t.topic}</span>}
               </li>;
             })}
           </ul>
