@@ -19,3 +19,10 @@
 - Shared hook `useAutosave(key, value)` in src/lib (debounced localStorage write, SSR-safe read in useEffect).
 - Keys: `gp_atlas_cbd_answers_v1_<bank>_<id>`, `gp_atlas_workstation_v1_<id>`; existing `gp_atlas_task_pad_v1_<id>` unchanged.
 - Files: CbdPlayer.tsx, StationWorkstation.tsx, StationPlayer.tsx (note only).
+
+# Also queued: Step 11 Clinical Decision Matrix (from your upload)
+- Step 11 on clinical sheets becomes five coloured groups: Common (green), Uncommon (amber), Rare (purple), Must not miss (red), Masquerades (blue).
+- Each row: condition, cardinal features, tests with expected results, brief management, disposition (who/where/how urgent/follow-up).
+- Groups fold on screen and print fully expanded; rows don't split across pages.
+- Existing differential words stay; the new columns come from each sheet's own data, checked so every column belongs to the same condition. Full rewriting of the remaining sheets needs AI writing credit (the last background run stopped partway).
+- Not shown on paperwork, counselling or medicolegal sheets.
