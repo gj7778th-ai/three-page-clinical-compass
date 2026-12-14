@@ -1,3 +1,4 @@
+import { Points } from "@/components/studio/Points";
 import { useEffect, useState } from "react";
 import {
   AlertTriangle,
@@ -201,7 +202,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         <section aria-label="Examiner checklist" className="rounded-md border-2 border-primary bg-card p-3">
           <h3 className="mb-2 font-bold text-primary">Examiner checklist – tick each step the candidate performs</h3>
           <ul className="grid gap-1 text-sm sm:grid-cols-2">{item.checklist.map((c, idx) => (
-            <li key={idx}><label className="flex items-start gap-2"><input type="checkbox" checked={checked.includes(idx)} onChange={() => toggleCheck(idx)} className="mt-1" /><span>{c.criterion}{c.marks ? ` (${c.marks})` : ""}</span></label></li>
+            <li key={idx}><label className="flex items-start gap-2"><input type="checkbox" checked={checked.includes(idx)} onChange={() => toggleCheck(idx)} className="mt-1" /><span><Points text={c.criterion} />{c.marks ? ` (${c.marks})` : ""}</span></label></li>
           ))}</ul>
           <p className="mt-2 text-xs text-muted-foreground">The final score uses these ticks.</p>
         </section>
@@ -272,7 +273,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           return current ? (
             <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
               <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
-              {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
+              {st.task && <Points text={st.task} className="text-base text-foreground" />}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -291,7 +292,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                   {tab === "prompt" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
                       {st.prompt ? <>
-                        <p className="text-sm font-medium text-foreground">{st.prompt}</p>
+                        <Points text={st.prompt} className="text-sm font-medium text-foreground" />
                         <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
                       </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
                     </div>
@@ -437,7 +438,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                         />
                         <div className="flex-1 text-sm">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-medium text-foreground">{c.criterion}</span>
+                            <span className="font-medium text-foreground"><Points text={c.criterion} /></span>
                             <span className="font-mono text-xs text-muted-foreground">{c.marks} pts</span>
                           </div>
                           {c.detail && <p className="text-xs text-muted-foreground mt-1">{c.detail}</p>}

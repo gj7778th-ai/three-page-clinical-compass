@@ -12,6 +12,8 @@
 
 ## Open (14 Dec 2026)
 - Pull open-licence (public domain / CC-BY) pictures to illustrate sheets, guides and exam material, with source and licence noted.
-- Add eye signs 045–049 to Signs; examiner/candidate notes as bullet points; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
+- Dislocation pictures (shoulder, knee, hip, ankle) and exam look-alikes from open-licence sources — Wikimedia rate-limited the sandbox on 14 Dec; retry.
+- Done 14 Dec: shingles/HZO pictures in atlas + 3 picture MCQs and a KFP; step bands taller/bold; station checklists as bullet points.
+- Add eye signs 045–049 to Signs; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
 - Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
 - Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.

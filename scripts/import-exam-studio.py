@@ -183,10 +183,10 @@ def bank_items():
         except Exception: continue
         topic = u.get("topic", "")
         for m in u.get("mcq", []):
-            out["mcq"].append({"title": topic, "scenario": m["stem"], "options": m["options"], "correct_index": m["answer"], "explanation": m.get("why", ""), "topic": topic, "source": "Exam Bank"})
+            out["mcq"].append({"title": topic, "scenario": m["stem"], "options": m["options"], "correct_index": m["answer"], "explanation": m.get("why", ""), "topic": topic, "source": "Exam Bank", **({"illustration": {"src": m["img"], "caption": m.get("caption", "")}} if m.get("img") else {})})
         for k in u.get("kfp", []):
             for n, q in enumerate(k.get("questions", [])):
-                out["kfp"].append({"title": f"{k['title']} – Q{n+1}", "scenario": k["stem"], "task": f"{q['q']} (select up to {q['max']})", "options": q["options"], "correct_indices": q["answers"], "explanation": q.get("why", ""), "topic": topic, "source": "Exam Bank"})
+                out["kfp"].append({"title": f"{k['title']} – Q{n+1}", "scenario": k["stem"], "task": f"{q['q']} (select up to {q['max']})", "options": q["options"], "correct_indices": q["answers"], "explanation": q.get("why", ""), "topic": topic, "source": "Exam Bank", **({"illustration": {"src": k["img"], "caption": k.get("caption", "")}} if k.get("img") else {})})
         for c in u.get("cce", []):
             out["cce"].append({"title": c["title"], "scenario": c["brief"], "candidate_tasks": c.get("tasks", []), "examiner_checklist": c.get("examiner", []), "examiner_domains": c.get("domains", []), "model_answer": "; ".join(c.get("examiner", [])), "topic": topic, "source": "Exam Bank"})
         for e in u.get("emq", []) or []:
