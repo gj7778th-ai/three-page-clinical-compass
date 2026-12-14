@@ -543,5 +543,314 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like help with today, and what outcome are you hoping for?",
+    "why": "Distinguishes a clinical consultation from a purely administrative request."
+   },
+   {
+    "area": "Identity and location",
+    "q": "Can you confirm your name, date of birth, current physical address and callback number?",
+    "why": "Supports identification and emergency response if needed."
+   },
+   {
+    "area": "Privacy",
+    "q": "Are you somewhere private, and is it safe for you to speak freely?",
+    "why": "Identifies risk of being overheard or coerced."
+   },
+   {
+    "area": "Consent and participants",
+    "q": "Are you comfortable consulting by telephone, and is anyone else listening or assisting?",
+    "why": "Establishes consent and identifies participants."
+   },
+   {
+    "area": "Problem and course",
+    "q": "Is this a known stable issue or something new? What has changed and when?",
+    "why": "Identifies deterioration or a new assessment need."
+   },
+   {
+    "area": "Symptoms and urgency",
+    "q": "If you have symptoms, what are they like, how severe are they, and are they getting worse?",
+    "why": "Guides urgency and the need for examination."
+   },
+   {
+    "area": "Red flags",
+    "q": "Do you have chest pain, severe breathing difficulty, collapse, stroke symptoms or an immediate safety concern?",
+    "why": "Identifies a possible emergency requiring immediate action."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the issue affecting your daily activities, sleep or ability to care for yourself?",
+    "why": "Helps assess severity and support needs."
+   },
+   {
+    "area": "Medicines and monitoring",
+    "q": "Which medicines are you taking, have you had adverse effects or missed doses, and is any monitoring overdue?",
+    "why": "Identifies risks concealed by a repeat-prescription request."
+   },
+   {
+    "area": "Results",
+    "q": "Which result are you asking about, what have you already been told, and do you have someone to support you if needed?",
+    "why": "Helps plan a safe and supported results discussion."
+   },
+   {
+    "area": "Assessment needs",
+    "q": "Might we need to see a change, measure observations, examine you or arrange a test today?",
+    "why": "Identifies limitations of telephone-only assessment."
+   },
+   {
+    "area": "Access and communication",
+    "q": "Can you use video or attend in person? Would an interpreter, hearing support, transport or another arrangement help?",
+    "why": "Supports an accessible, clinically suitable modality."
+   },
+   {
+    "area": "Relationship and location",
+    "q": "Have you had an in-person appointment at this practice in the past 12 months, and where are you located now?",
+    "why": "Prompts verification of item-specific relationship and location requirements."
+   },
+   {
+    "area": "Follow-up and costs",
+    "q": "Can you access the proposed follow-up, and do you understand any fee and how we will contact you?",
+    "why": "Checks that the plan is practical and billing expectations are clear."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Has anything changed since your last review?",
+    "answers": [
+     {
+      "answer": "Stable, with no new concerns",
+      "pointsTo": "Potentially suitable telephone review",
+      "why": "A known issue may be manageable remotely if no examination is needed."
+     },
+     {
+      "answer": "New or worsening symptoms",
+      "pointsTo": "Clinical reassessment and modality decision",
+      "why": "Deterioration may require urgent in-person assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is it safe and private to speak?",
+    "answers": [
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Possible coercion or confidentiality risk",
+      "why": "Detailed discussion may expose the patient to harm."
+     }
+    ]
+   },
+   {
+    "q": "Do you have severe symptoms or an immediate safety concern?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency triage",
+      "why": "Time-critical care must not wait for billing checks."
+     }
+    ]
+   },
+   {
+    "q": "Can the necessary assessment be completed by telephone?",
+    "answers": [
+     {
+      "answer": "No; examination or observations are needed",
+      "pointsTo": "Face-to-face assessment",
+      "why": "Telephone cannot replace a clinically necessary examination."
+     }
+    ]
+   },
+   {
+    "q": "Does the service meet the current telephone item requirements?",
+    "answers": [
+     {
+      "answer": "Uncertain",
+      "pointsTo": "MBS verification before claiming",
+      "why": "Clinical suitability alone does not establish claim eligibility."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Current MBS item descriptor and explanatory notes",
+    "why": "Verify the service, practitioner, duration and other item-specific conditions on the service date.",
+    "positive": "All applicable descriptor requirements are met and documented.",
+    "changes": "Supports selection of the appropriate claim; an unmet or uncertain requirement prompts verification or correction."
+   },
+   {
+    "test": "Established-relationship or exception check",
+    "why": "Applicable GP telehealth items may require a qualifying relationship or legislated exception.",
+    "positive": "A qualifying attendance or applicable exception is confirmed.",
+    "changes": "Informs eligibility for the specific item; check the current rules rather than assuming an exception."
+   },
+   {
+    "test": "Location and duration verification",
+    "why": "Some items have location or duration requirements.",
+    "positive": "The relevant location and actual service duration meet the selected item descriptor.",
+    "changes": "Supports item selection; verify MMM classification when required."
+   },
+   {
+    "test": "Telephone-service activity audit",
+    "why": "Check relevant service counts against current 30/20 definitions and the applicable process.",
+    "positive": "The current threshold is met for relevant telephone services.",
+    "changes": "Seek compliance advice and review activity; the threshold does not itself establish inappropriate practice or determine an outcome."
+   },
+   {
+    "test": "Clinical investigations",
+    "why": "Tests are selected for the patient's clinical problem, not for telephone-item eligibility.",
+    "positive": "A clinically relevant abnormal finding for the test ordered.",
+    "changes": "Arrange action according to the result, with a named clinician responsible for review and patient notification."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable chronic disease review",
+    "features": "Known condition without reported deterioration; treatment and monitoring needs can be reviewed.",
+    "discriminator": "No examination or measurement is needed to make today's decision.",
+    "tests": "Review relevant existing monitoring results.",
+    "expected": "Results are available and consistent with the agreed management plan.",
+    "management": "Reconcile medicines and arrange any due monitoring; prescribe only after adequate assessment.",
+    "disposition": "GP review at the interval appropriate to the condition; arrange in-person review when examination or measurements are due."
+   },
+   {
+    "tier": "common",
+    "condition": "Administrative request",
+    "features": "The patient requests a form, certificate or other administrative action without a clinical concern.",
+    "discriminator": "The request alone does not establish that a claimable professional attendance occurred.",
+    "tests": "Check the service actually provided against the current item descriptor.",
+    "expected": "Descriptor requirements are either satisfied or not established.",
+    "management": "Clarify the request, complete appropriate work and explain any fee; do not claim an unsupported item.",
+    "disposition": "Follow up when the requested document is ready; arrange a clinical appointment if assessment is needed."
+   },
+   {
+    "tier": "common",
+    "condition": "New clinical concern",
+    "features": "A previously unassessed symptom or problem is raised during the call.",
+    "discriminator": "The required history, urgency assessment or examination differs from a routine stable review.",
+    "tests": "Condition-specific clinical assessment and tests if indicated.",
+    "expected": "Findings depend on the presenting problem; no single positive finding establishes suitability for telephone care.",
+    "management": "Assess urgency and choose telephone, video or in-person care according to the problem and patient access.",
+    "disposition": "Arrange review according to clinical urgency; ED or 000 for an emergency."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Communication barrier or impaired decision-making capacity",
+    "features": "The patient cannot reliably hear, understand, communicate or participate in the decision.",
+    "discriminator": "The barrier persists despite adjustments or capacity for this decision is uncertain.",
+    "tests": "Assess communication needs and decision-specific capacity.",
+    "expected": "A specific barrier or inability to understand, retain, use or communicate the decision is identified.",
+    "management": "Use an interpreter or communication support; involve an authorised decision-maker when appropriate.",
+    "disposition": "Arrange an accessible alternative consultation promptly, with urgency determined by the clinical problem."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Need for physical examination or immediate investigation",
+    "features": "A decision depends on observations, physical signs, a procedure or a test unavailable by telephone.",
+    "discriminator": "The missing assessment could change immediate management.",
+    "tests": "Arrange the examination or investigation indicated by the clinical problem.",
+    "expected": "A finding relevant to the problem that cannot be established by telephone alone.",
+    "management": "Do not substitute an unsupported prescription for an indicated examination; arrange a receiving clinician.",
+    "disposition": "Same-day in-person assessment if urgent; ED if severity requires it. Confirm the assessment occurred."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "MBS item requirements not met or uncertain",
+    "features": "The item, duration, relationship, exception, location or other condition cannot be confirmed.",
+    "discriminator": "The clinical service may be appropriate even though the proposed claim is not established.",
+    "tests": "Check MBS Online and relevant explanatory notes; seek Services Australia advice if unclear.",
+    "expected": "A specific unmet or unresolved item requirement is identified.",
+    "management": "Do not submit an unsupported claim; correct errors promptly and seek formal advice for suspected systematic inappropriate billing.",
+    "disposition": "Resolve before claiming; continue clinically necessary care without delaying emergency treatment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Identity mismatch or suspected impersonation",
+    "features": "Provided identifiers conflict with the record or the caller cannot be reliably identified.",
+    "discriminator": "Identity remains unconfirmed after reasonable verification.",
+    "tests": "Check identifiers against the practice record using practice policy.",
+    "expected": "A discrepancy remains or identity cannot be established.",
+    "management": "Protect confidential information and defer routine disclosure or prescribing until identity is verified; respond to immediate danger.",
+    "disposition": "Arrange prompt identity verification or an in-person appointment; escalate urgent safety concerns appropriately."
+   },
+   {
+    "tier": "rare",
+    "condition": "Technology failure during an urgent call",
+    "features": "The call drops or audio fails while an urgent concern is being assessed.",
+    "discriminator": "The clinician cannot complete assessment or communicate the safety plan.",
+    "tests": "Attempt immediate callback using the confirmed number.",
+    "expected": "Contact cannot be restored or communication remains inadequate.",
+    "management": "If serious danger is suspected and contact cannot be restored, initiate an appropriate emergency response using the confirmed location.",
+    "disposition": "Emergency response when indicated; otherwise arrange an accessible alternative promptly."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate clinical or psychiatric emergency",
+    "features": "Severe breathing difficulty, collapse, stroke symptoms, concerning chest pain or imminent suicide risk.",
+    "discriminator": "Immediate threat to life or safety rather than a problem that can safely await routine review.",
+    "tests": "Immediate clinical triage; no routine investigation should delay emergency response.",
+    "expected": "A time-critical symptom or immediate safety threat is identified.",
+    "management": "Call 000 or direct the patient to call; remain connected if safe and practical and provide the confirmed location.",
+    "disposition": "Ambulance and ED; arrange handover when possible."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unsafe or coerced conversation",
+    "features": "The patient cannot speak privately, gives guarded responses or indicates another person is controlling the call.",
+    "discriminator": "The patient indicates it is unsafe to discuss the issue or consent freely.",
+    "tests": "Ask whether it is safe to speak using a discreet question.",
+    "expected": "The patient reports or signals lack of privacy or immediate danger.",
+    "management": "Avoid detailed questioning if overheard; agree on a safe callback or alternative. Arrange emergency help for immediate danger.",
+    "disposition": "Urgent safe follow-up; call 000 for an immediate threat to life."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Deterioration or medicine harm concealed by a repeat-script request",
+    "features": "The patient asks for a routine prescription but reports worsening control, adverse effects, unsafe use or overdue monitoring.",
+    "discriminator": "A new treatment or safety issue is identified rather than an unchanged repeat request.",
+    "tests": "Medicine reconciliation and condition-specific monitoring if indicated.",
+    "expected": "An adverse effect, unsafe use, deterioration or abnormal monitoring result is identified.",
+    "management": "Assess the specific risk before prescribing; arrange monitoring or examination and adjust treatment only when clinically justified.",
+    "disposition": "GP review according to severity and monitoring needs; same-day assessment or ED for serious toxicity or deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Significant finding or distress concealed by a results request",
+    "features": "A seemingly simple results call reveals an urgent abnormal result or substantial patient distress.",
+    "discriminator": "The result or response requires prompt action or a supported discussion rather than routine notification.",
+    "tests": "Review the actual report and assess the patient's response and relevant symptoms.",
+    "expected": "A clinically significant result or distress requiring additional assessment is identified.",
+    "management": "Explain the finding, assess urgency, agree on action and identify who will arrange and track follow-up.",
+    "disposition": "Same-day assessment for an urgent result or safety concern; otherwise book a supported GP review at an appropriate interval."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected stroke or acute coronary syndrome, severe breathlessness, collapse, severe bleeding or immediate danger.",
+    "For imminent suicide risk or violence, arrange an emergency response and remain connected if safe and practical."
+   ],
+   "amber": [
+    "Arrange same-day in-person assessment if symptoms worsen or a necessary urgent examination cannot be completed by telephone.",
+    "If an urgent call drops, call back immediately; if serious danger is suspected and contact cannot be restored, initiate an appropriate emergency response.",
+    "Contact the practice within 24 hours if an expected urgent callback, prescription or referral has not occurred; seek urgent care sooner if deteriorating."
+   ],
+   "green": [
+    "Confirm the plan and escalation instructions using teach-back.",
+    "Agree on who will review results, how the patient will be notified and when follow-up will occur."
+   ]
+  },
+  "pearls": [
+   "Telephone can be clinically appropriate even when video is available; modality suitability and MBS eligibility are separate decisions.",
+   "Check MBS Online and Services Australia guidance current on the service date, including the descriptor and applicable exceptions.",
+   "The 30/20 threshold can trigger compliance action; it does not by itself establish inappropriate practice or automatically determine an outcome.",
+   "Document the assessment actually performed, modality decision, consent, relevant time, plan and safety net; do not record an unperformed examination as normal.",
+   "No medicine is indicated solely for telephone-item selection."
+  ]
+ }
 }

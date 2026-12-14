@@ -548,5 +548,292 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Consultation request",
+    "q": "What would you like help with today, and what do you need from the consultation?",
+    "why": "Clarifies the request and whether telehealth may be suitable."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you need help, and has the situation changed since you requested the appointment?",
+    "why": "Establishes urgency and any change in access."
+   },
+   {
+    "area": "Location",
+    "q": "Where are you or the child now, and what number can we use if the connection drops out?",
+    "why": "Supports safe reconnection and emergency response if needed."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there an immediate medical emergency or danger to you or the child?",
+    "why": "Identifies needs that must not wait for an eligibility check."
+   },
+   {
+    "area": "Infant age",
+    "q": "What is the child’s date of birth, and on what date will the service be provided?",
+    "why": "Determines whether the child is under 12 months on the service date."
+   },
+   {
+    "area": "Caregiver authority",
+    "q": "Who is requesting the consultation for the child, and what is their relationship to the child?",
+    "why": "Helps establish who can provide information and consent."
+   },
+   {
+    "area": "Practice relationship",
+    "q": "Have you had a face-to-face attendance with a medical practitioner at this practice in the past 12 months? When?",
+    "why": "Identifies a potentially qualifying established relationship."
+   },
+   {
+    "area": "Previous service",
+    "q": "Was the previous appointment in person, by video or telephone, and which practice provided it?",
+    "why": "Distinguishes face-to-face attendance at the relevant practice from other contact."
+   },
+   {
+    "area": "Housing",
+    "q": "If you are comfortable discussing it, where are you staying now, and is it safe and stable?",
+    "why": "Explores homelessness without assuming the person is sleeping rough."
+   },
+   {
+    "area": "Safety and privacy",
+    "q": "Can you speak privately now, and is it safe for us to call or leave a message?",
+    "why": "Avoids unsafe disclosure on a shared device."
+   },
+   {
+    "area": "Access",
+    "q": "Can you use video or telephone, and do you have reliable phone credit, charging and a safe callback number?",
+    "why": "Helps select a workable consultation and follow-up method."
+   },
+   {
+    "area": "Communication",
+    "q": "Would you like a professional interpreter, accessible communication or a support person?",
+    "why": "Supports informed consent and participation."
+   },
+   {
+    "area": "Service alternatives",
+    "q": "If examination is needed or a telehealth rebate is unavailable, can you attend a practice or another suitable service?",
+    "why": "Identifies practical alternatives and access barriers."
+   },
+   {
+    "area": "Fees and follow-up",
+    "q": "What concerns do you have about fees, and how can we safely arrange results, prescriptions and review?",
+    "why": "Supports informed financial consent and a feasible plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was there a qualifying face-to-face attendance at this practice in the preceding 12 months?",
+    "answers": [
+     {
+      "answer": "Yes, confirmed in the practice record",
+      "pointsTo": "Established relationship pathway",
+      "why": "The relationship requirement may be met; check the selected item’s remaining requirements."
+     },
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Exemption or alternative service",
+      "why": "Check the record and applicable exemptions before claiming."
+     }
+    ]
+   },
+   {
+    "q": "Is the patient under 12 months old on the service date?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Under-12-month exemption",
+      "why": "The relationship-rule exemption may apply."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Check relationship or another exemption",
+      "why": "The age exemption does not apply solely because the patient is a toddler."
+     }
+    ]
+   },
+   {
+    "q": "Does the patient describe current homelessness?",
+    "answers": [
+     {
+      "answer": "Yes, including an unstable temporary arrangement",
+      "pointsTo": "Homelessness exemption",
+      "why": "Homelessness is broader than sleeping rough; check the current MBS requirements."
+     },
+     {
+      "answer": "Unclear or patient does not wish to discuss",
+      "pointsTo": "Further sensitive discussion or alternative pathway",
+      "why": "Avoid assumptions and check eligibility without making care conditional on disclosure."
+     }
+    ]
+   },
+   {
+    "q": "Is telehealth safe and clinically appropriate for today’s concern?",
+    "answers": [
+     {
+      "answer": "No, urgent assessment is needed",
+      "pointsTo": "Emergency or urgent in-person care",
+      "why": "Clinical care takes priority over an administrative check."
+     },
+     {
+      "answer": "Yes",
+      "pointsTo": "Check item and communication requirements",
+      "why": "Suitability alone does not establish MBS eligibility."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Date-of-birth and service-date check",
+    "why": "Determine whether the infant exemption applies.",
+    "positive": "Patient is under 12 months on the service date.",
+    "changes": "Consider the age exemption and verify the remaining item requirements."
+   },
+   {
+    "test": "Practice attendance record",
+    "why": "Check the established clinical relationship.",
+    "positive": "A qualifying face-to-face attendance at the relevant practice is confirmed within the preceding 12 months.",
+    "changes": "Consider the established-relationship pathway and check the selected item."
+   },
+   {
+    "test": "Patient’s account of housing circumstances",
+    "why": "Assess possible homelessness sensitively.",
+    "positive": "The patient describes current homelessness, including potentially unstable temporary accommodation or couch surfing.",
+    "changes": "Consider the homelessness exemption, check current MBS wording and agree on safe contact."
+   },
+   {
+    "test": "Current MBS item descriptor and Services Australia guidance",
+    "why": "Confirm the item, provider, modality and exemption requirements.",
+    "positive": "The proposed service meets the current descriptor and applicable requirements.",
+    "changes": "Select and document the appropriate item; if uncertain, seek authoritative advice before claiming."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Established relationship",
+    "features": "A qualifying face-to-face attendance occurred at the relevant practice within the preceding 12 months.",
+    "discriminator": "The attendance was in person and satisfies the current MBS definition.",
+    "tests": "Check practice attendance record and current item requirements.",
+    "expected": "Date and provider of a qualifying attendance are documented.",
+    "management": "Select an appropriate item only after checking its other requirements; explain fees and obtain consent.",
+    "disposition": "Provide care if clinically suitable; arrange review according to the presenting concern."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient under 12 months",
+    "features": "The patient is younger than 12 months on the service date.",
+    "discriminator": "Exact age on the service date, not the appointment-booking date.",
+    "tests": "Check date of birth against the service date.",
+    "expected": "Age is under 12 months.",
+    "management": "Document the age-based exemption and check the remaining item requirements; assess whether the infant needs examination.",
+    "disposition": "Arrange in-person or emergency assessment if clinically needed; otherwise review according to the infant’s concern."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient experiencing homelessness",
+    "features": "The patient describes current homelessness, potentially including couch surfing or temporary accommodation.",
+    "discriminator": "A person need not be sleeping rough to experience homelessness.",
+    "tests": "Ask permission to discuss current housing circumstances and check current MBS guidance.",
+    "expected": "The account supports current homelessness under the applicable guidance.",
+    "management": "Record the relevant basis proportionately, check other item requirements and agree on safe contact.",
+    "disposition": "Arrange review according to need; offer housing-service support with consent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aboriginal health service exemption",
+    "features": "The proposed service is provided through an Aboriginal Medical Service or Aboriginal Community Controlled Health Service.",
+    "discriminator": "The exemption depends on the relevant service and current MBS wording, not ethnicity alone.",
+    "tests": "Check the current descriptor and guidance for the service and provider.",
+    "expected": "The proposed service meets the applicable exemption and other item requirements.",
+    "management": "Use the eligible pathway and offer culturally safe care.",
+    "disposition": "Arrange follow-up with the chosen service according to the presenting concern."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Service with different relationship requirements",
+    "features": "The proposed provider or service type may have different MBS requirements.",
+    "discriminator": "Eligibility is determined by the specific item and provider, not by the modality alone.",
+    "tests": "Check the current descriptor and Services Australia guidance.",
+    "expected": "The descriptor identifies the applicable relationship requirement or exemption.",
+    "management": "Use an eligible service if available; explain alternatives and fees before proceeding.",
+    "disposition": "Arrange the appropriate service and clinical follow-up based on need."
+   },
+   {
+    "tier": "rare",
+    "condition": "Disputed or complex eligibility",
+    "features": "Practice identity, attendance date or application of an item remains uncertain.",
+    "discriminator": "Available records do not establish the eligibility basis.",
+    "tests": "Review records and seek authoritative MBS or Services Australia advice.",
+    "expected": "Eligibility is clarified, or remains unconfirmed pending advice.",
+    "management": "Document uncertainty and do not submit an unverified claim; discuss fees and alternatives.",
+    "disposition": "Complete the eligibility check before claiming; do not delay urgent clinical care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate medical emergency",
+    "features": "The patient or caregiver reports an immediate medical emergency.",
+    "discriminator": "Immediate clinical danger takes priority over rebate eligibility.",
+    "tests": "Urgency assessment and confirmation of current location.",
+    "expected": "The reported circumstances indicate an immediate emergency.",
+    "management": "Direct the patient or caregiver to call 000 and assist using the confirmed location if needed.",
+    "disposition": "Emergency services or ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unsafe communication or safeguarding concern",
+    "features": "A shared phone, coercive companion or unsafe disclosure could place the patient or child at risk.",
+    "discriminator": "The patient cannot communicate or receive follow-up safely in the current setting.",
+    "tests": "Ask privately when safe about immediate danger and safe contact.",
+    "expected": "The patient identifies a safety risk or an unsafe contact method.",
+    "management": "Agree on a safe contact plan; follow applicable safeguarding and mandatory reporting obligations.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange timely support and follow-up using the agreed safe method."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Previous telehealth contact mistaken for a qualifying attendance",
+    "features": "The patient has previously consulted by telephone or video but has no confirmed qualifying face-to-face attendance.",
+    "discriminator": "Remote contact alone does not automatically satisfy the face-to-face relationship requirement.",
+    "tests": "Check the modality, date and practice in the attendance record.",
+    "expected": "The previous contact was remote rather than a qualifying face-to-face attendance.",
+    "management": "Check for an applicable exemption or another eligible service; explain fees and alternatives.",
+    "disposition": "Arrange appropriate care and follow-up without claiming an item whose relationship requirement is unmet."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Child aged 12 months or older",
+    "features": "A caregiver describes the patient as a baby or toddler, but the child is at least 12 months old on the service date.",
+    "discriminator": "The under-12-month exemption no longer applies on age alone.",
+    "tests": "Check date of birth against the service date.",
+    "expected": "Age is 12 months or older.",
+    "management": "Check for a qualifying relationship or another applicable exemption; explain service options and fees.",
+    "disposition": "Arrange clinically appropriate telehealth or in-person care and review according to the child’s concern."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for an immediate medical emergency or immediate danger.",
+    "Do not delay emergency care while checking Medicare eligibility."
+   ],
+   "amber": [
+    "Arrange urgent in-person assessment when the patient or infant deteriorates or cannot be assessed safely by telehealth.",
+    "If the plan cannot be accessed or a non-urgent concern worsens, contact the practice or an appropriate local service within 24 hours."
+   ],
+   "green": [
+    "Agree on a review timeframe based on the actual presenting concern.",
+    "Confirm a safe callback method and whether a message may be left."
+   ]
+  },
+  "pearls": [
+   "An exemption from the established-relationship requirement does not waive other MBS item requirements.",
+   "Check exact age on the service date; the infant exemption applies to patients under 12 months.",
+   "Homelessness is broader than sleeping rough; ask sensitively and do not require proof of status.",
+   "Check current MBS Online and Services Australia guidance before claiming when eligibility is uncertain.",
+   "No medicine is indicated by an eligibility decision; assess and treat any separate clinical concern independently."
+  ]
+ }
 }

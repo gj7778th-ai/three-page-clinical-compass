@@ -754,14 +754,19 @@
     "why": "Looks for thyrotoxicosis or anaemia."
    },
    {
+    "area": "Sleep and hormonal symptoms",
+    "q": "Do you snore, wake gasping or feel sleepy by day? Do episodes coincide with hot flushes or menstrual changes?",
+    "why": "Identifies possible sleep apnoea or perimenopausal symptoms."
+   },
+   {
     "area": "Triggers and exposures",
     "q": "How much caffeine, energy drink, alcohol or nicotine do you use? Any cocaine, methamphetamine or pre-workout supplements?",
     "why": "Identifies potentially reversible triggers."
    },
    {
     "area": "Medicines",
-    "q": "What prescription, over-the-counter and herbal medicines do you take, including inhalers, decongestants and stimulants?",
-    "why": "Identifies provoking medicines and interactions."
+    "q": "What prescription, over-the-counter and herbal medicines do you take, including digoxin, inhalers, decongestants and stimulants? Any recent changes?",
+    "why": "Identifies provoking medicines, toxicity and interactions."
    },
    {
     "area": "Personal cardiac history",
@@ -790,7 +795,7 @@
     "answers": [
      {
       "answer": "Yes, briefly and intermittently",
-      "pointsTo": "Atrial or ventricular ectopy",
+      "pointsTo": "Premature atrial or ventricular complexes",
       "why": "A premature beat and subsequent pause may be perceived this way."
      }
     ]
@@ -834,6 +839,16 @@
       "why": "Thyroid excess can cause sinus tachycardia or precipitate AF."
      }
     ]
+   },
+   {
+    "q": "Are palpitations accompanied by nausea, visual changes or a recent change in digoxin dose or kidney function?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible digoxin toxicity",
+      "why": "Digoxin toxicity can cause gastrointestinal symptoms, visual disturbance and arrhythmias; urgent assessment is needed."
+     }
+    ]
    }
   ],
   "investigationRationale": [
@@ -846,13 +861,13 @@
    {
     "test": "Ambulatory ECG monitoring with symptom diary",
     "why": "Correlate intermittent symptoms with rhythm; choose duration according to episode frequency.",
-    "positive": "A recorded arrhythmia at the time of symptoms or clinically important asymptomatic arrhythmia.",
+    "positive": "A recorded arrhythmia at the time of symptoms or a clinically important asymptomatic arrhythmia.",
     "changes": "Guides reassurance, treatment or cardiology referral; consider longer monitoring if episodes are infrequent."
    },
    {
-    "test": "Full blood examination",
+    "test": "Full blood examination and ferritin when indicated",
     "why": "Assess anaemia as a cause of tachycardia and establish a baseline before anticoagulation.",
-    "positive": "Low haemoglobin suggests anaemia.",
+    "positive": "Low haemoglobin indicates anaemia; low ferritin supports iron deficiency.",
     "changes": "Investigate and treat the cause; consider bleeding risk when planning anticoagulation."
    },
    {
@@ -863,7 +878,7 @@
    },
    {
     "test": "Thyroid function tests",
-    "why": "Assess for thyroid dysfunction as a trigger, especially in new AF or persistent tachycardia.",
+    "why": "Assess for thyroid dysfunction, especially in new AF or persistent tachycardia.",
     "positive": "Suppressed TSH with raised free thyroid hormones suggests overt thyrotoxicosis.",
     "changes": "Investigate and treat thyroid disease alongside the arrhythmia."
    },
@@ -878,88 +893,164 @@
     "why": "Assess suspected acute myocardial injury when symptoms or ECG suggest ischaemia.",
     "positive": "Elevated or changing troponin may indicate myocardial injury but is not specific for its cause.",
     "changes": "Requires interpretation with symptoms, serial ECGs and appropriate emergency assessment."
+   },
+   {
+    "test": "Serum digoxin concentration when toxicity is suspected",
+    "why": "Assess suspected toxicity alongside the ECG, renal function and electrolytes; note the time since the last dose.",
+    "positive": "An elevated concentration supports toxicity, although toxicity can occur within the laboratory reference range.",
+    "changes": "Withhold digoxin and arrange urgent hospital assessment if toxicity is clinically suspected."
    }
   ],
   "ddxRows": [
    {
     "tier": "common",
     "condition": "Atrial fibrillation",
-    "features": "Irregular fluttering, sometimes with fatigue or breathlessness.",
-    "discriminator": "Irregularly irregular rhythm without discrete P waves on ECG.",
-    "tests": "ECG or ambulatory monitoring; blood tests and echocardiogram.",
-    "management": "Assess stability, stroke risk and rate or rhythm control; address triggers."
+    "features": "Irregular fluttering lasting minutes or longer, sometimes with fatigue or breathlessness.",
+    "discriminator": "Irregularly irregular rhythm without discrete P waves.",
+    "tests": "12-lead ECG or ambulatory ECG during an episode; echocardiogram.",
+    "expected": "ECG shows absent discrete P waves and irregular RR intervals; echocardiogram may show atrial enlargement or valve disease.",
+    "management": "Assess stability and CHA2DS2-VA. If eligible for anticoagulation, apixaban 5 mg orally twice daily is one option; use 2.5 mg twice daily if at least two dose-reduction criteria are met. Individualise rate or rhythm control.",
+    "disposition": "ED via 000 if unstable; otherwise GP review within 1–2 weeks after treatment changes and cardiology referral as indicated."
    },
    {
     "tier": "common",
     "condition": "Premature atrial or ventricular complexes",
-    "features": "Brief skipped beats or a thump, often at rest.",
-    "discriminator": "Premature atrial P wave or premature broad ventricular complex on ECG.",
-    "tests": "ECG; ambulatory monitor if intermittent; echocardiogram if clinically indicated.",
-    "management": "Reassure if evaluation is reassuring; address triggers and consider treatment for troublesome symptoms."
+    "features": "Brief skipped beat followed by a stronger thump, often noticed at rest.",
+    "discriminator": "Isolated premature beats with intervening normal rhythm.",
+    "tests": "ECG or ambulatory ECG with symptom diary; echocardiogram if frequent ventricular ectopy or structural disease is suspected.",
+    "expected": "Premature atrial complexes have an early abnormal P wave; ventricular complexes have an early broad QRS, often followed by a compensatory pause.",
+    "management": "Reassure after a reassuring assessment, reduce identified triggers and consider a beta-blocker for troublesome symptoms.",
+    "disposition": "GP review when monitoring results are available, usually within 1–2 weeks; cardiology review for frequent ventricular ectopy, abnormal ventricular function or diagnostic uncertainty."
    },
    {
     "tier": "common",
-    "condition": "Paroxysmal supraventricular tachycardia",
-    "features": "Sudden episodes of rapid, usually regular pounding.",
-    "discriminator": "Abrupt onset and termination with a documented regular tachycardia.",
-    "tests": "ECG during symptoms or appropriately timed ambulatory monitoring.",
-    "management": "Urgent care if unstable; consider clinician-taught vagal manoeuvres and cardiology review for recurrent episodes."
+    "condition": "Respiratory sinus arrhythmia",
+    "features": "Pulse varies cyclically with breathing, often in younger people.",
+    "discriminator": "Rate increases with inspiration and slows with expiration while sinus P waves are retained.",
+    "tests": "12-lead ECG.",
+    "expected": "Sinus P wave before each QRS with respiratory variation in RR intervals.",
+    "management": "Explain the benign finding; no medicine is required.",
+    "disposition": "GP review if symptoms change or are not explained by the finding."
    },
    {
     "tier": "common",
     "condition": "Sinus tachycardia",
-    "features": "Pounding heartbeat with gradual onset, often associated with stress, illness or exertion.",
-    "discriminator": "Sinus P wave before each QRS, with rate appropriate to the underlying trigger.",
-    "tests": "ECG and targeted assessment for triggers such as anaemia or thyroid disease.",
-    "management": "Treat the underlying cause rather than assuming anxiety."
+    "features": "Gradually developing pounding heartbeat in the setting of anxiety, pain, fever, exertion or stimulant exposure.",
+    "discriminator": "Gradual rate change with a sinus P wave before each QRS.",
+    "tests": "ECG and targeted assessment of the precipitant.",
+    "expected": "Sinus P waves precede each QRS at a rate above 100 beats per minute at rest.",
+    "management": "Treat the identified precipitant and reduce provoking substances; do not assume anxiety without assessment.",
+    "disposition": "GP review within 1–2 weeks if persistent; same-day assessment if unexplained or worsening."
    },
    {
-    "tier": "rare",
+    "tier": "uncommon",
     "condition": "Atrial flutter",
-    "features": "Rapid regular or irregular palpitations, sometimes with breathlessness.",
-    "discriminator": "Flutter waves on ECG, with fixed or variable AV conduction.",
-    "tests": "12-lead ECG, blood tests and echocardiogram.",
-    "management": "Assess stability and thromboembolic risk; arrange rate or rhythm management and cardiology review."
+    "features": "Sustained rapid palpitations, sometimes with exertional breathlessness.",
+    "discriminator": "Flutter waves with fixed or variable atrioventricular conduction.",
+    "tests": "12-lead ECG and echocardiogram.",
+    "expected": "Sawtooth flutter waves, especially in inferior leads; ventricular rate may be about 150 beats per minute with 2:1 conduction.",
+    "management": "Assess stability, anticoagulation need and rate or rhythm control; catheter ablation may be offered.",
+    "disposition": "ED via 000 if unstable; otherwise prompt cardiology review and GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Paroxysmal supraventricular tachycardia",
+    "features": "Sudden onset and offset of rapid, usually regular pounding.",
+    "discriminator": "A documented regular tachycardia corresponding to the abrupt episode.",
+    "tests": "ECG during symptoms or ambulatory ECG matched to episode frequency.",
+    "expected": "Usually a regular narrow-complex tachycardia during symptoms.",
+    "management": "For selected stable regular SVT, teach a modified Valsalva; discuss ablation for recurrent episodes.",
+    "disposition": "ED via 000 if unstable; arrange cardiology review for recurrent episodes and GP review after monitoring."
    },
    {
     "tier": "rare",
-    "condition": "Thyrotoxicosis",
-    "features": "Palpitations with tremor, heat intolerance or weight loss.",
-    "discriminator": "Biochemical thyroid hormone excess.",
-    "tests": "TSH and free thyroid hormones; ECG to document rhythm.",
-    "management": "Treat thyroid disease and any associated arrhythmia."
+    "condition": "Long QT syndrome",
+    "features": "Syncope or palpitations, sometimes triggered by exertion or sudden emotion; family history may be relevant.",
+    "discriminator": "Prolonged QTc or a confirmed inherited diagnosis, with assessment for acquired causes.",
+    "tests": "12-lead ECG, electrolytes and medicine review; specialist genetic assessment when indicated.",
+    "expected": "Prolonged QTc; acquired cases may have a QT-prolonging medicine or electrolyte disturbance.",
+    "management": "Avoid QT-prolonging medicines and correct reversible electrolyte abnormalities; inherited disease may require specialist-directed beta-blockade.",
+    "disposition": "ED via 000 for syncope or ongoing concerning symptoms; urgent cardiology or electrophysiology assessment for suspected syndrome."
    },
    {
-    "tier": "veryRare",
-    "condition": "Inherited long QT syndrome",
-    "features": "Palpitations, syncope or family history of unexplained sudden death.",
-    "discriminator": "Persistently prolonged QTc or a relevant inherited diagnosis after excluding acquired causes.",
-    "tests": "12-lead ECG, electrolytes, medicine review and specialist assessment.",
-    "management": "Avoid QT-prolonging medicines, correct reversible factors and refer to cardiology."
+    "tier": "rare",
+    "condition": "Brugada syndrome",
+    "features": "Syncope, nocturnal agonal breathing or family history of unexplained sudden death; fever may precipitate events.",
+    "discriminator": "A diagnostic type 1 Brugada ECG pattern in the right precordial leads.",
+    "tests": "12-lead ECG, including specialist-directed high right precordial leads when indicated.",
+    "expected": "Coved ST elevation followed by an inverted T wave in a right precordial lead.",
+    "management": "Treat fever promptly and avoid medicines known to provoke Brugada arrhythmias; specialist assessment determines further treatment.",
+    "disposition": "ED via 000 for syncope or collapse; urgent electrophysiology referral for a suspected diagnostic pattern."
+   },
+   {
+    "tier": "rare",
+    "condition": "Arrhythmogenic right ventricular cardiomyopathy",
+    "features": "Palpitations or syncope during exercise, sometimes with a family history of sudden death.",
+    "discriminator": "Ventricular arrhythmia with characteristic structural or inherited abnormalities.",
+    "tests": "ECG, ambulatory ECG and echocardiogram; cardiac MRI under specialist direction.",
+    "expected": "Ventricular arrhythmia and right ventricular structural or functional abnormalities may be demonstrated.",
+    "management": "Avoid strenuous exercise pending specialist assessment; treatment may include specialist-directed antiarrhythmic therapy or a defibrillator.",
+    "disposition": "ED via 000 for collapse or sustained tachycardia; urgent cardiology referral for suspected disease."
    },
    {
     "tier": "mustNotMiss",
-    "condition": "Sustained ventricular tachycardia",
-    "features": "Rapid palpitations, presyncope, syncope or haemodynamic compromise.",
-    "discriminator": "Usually a regular broad-complex tachycardia on ECG.",
-    "tests": "Immediate ECG and assessment of circulation.",
-    "management": "Call 000 for sustained broad-complex tachycardia; manage as an emergency."
+    "condition": "Ventricular tachycardia",
+    "features": "Rapid palpitations, presyncope or syncope; non-sustained episodes may be detected only on monitoring.",
+    "discriminator": "A run of ventricular beats, commonly presenting as regular broad-complex tachycardia.",
+    "tests": "Immediate ECG during sustained symptoms; ambulatory ECG for intermittent episodes.",
+    "expected": "Three or more consecutive ventricular beats at a rate above 100 beats per minute; sustained episodes show ongoing tachycardia.",
+    "management": "Treat sustained broad-complex tachycardia as an emergency; specialist assessment of non-sustained ventricular tachycardia includes structural heart disease evaluation.",
+    "disposition": "Call 000 for sustained broad-complex tachycardia or instability; arrange urgent cardiology assessment for documented non-sustained ventricular tachycardia."
    },
    {
     "tier": "mustNotMiss",
-    "condition": "Pre-excited atrial fibrillation",
+    "condition": "Wolff-Parkinson-White syndrome with pre-excited atrial fibrillation",
     "features": "Very rapid, irregular palpitations with possible dizziness or collapse.",
     "discriminator": "Irregular broad-complex tachycardia with varying QRS morphology.",
     "tests": "Immediate 12-lead ECG during the episode.",
-    "management": "Call 000; avoid AV-nodal blocking drugs and seek emergency specialist management."
+    "expected": "Rapid, irregular broad complexes with varying morphology; a resting ECG may show a short PR interval and delta wave.",
+    "management": "Avoid AV-nodal blocking drugs, including beta-blockers, verapamil, diltiazem and digoxin; emergency rhythm management is required.",
+    "disposition": "Call 000 for suspected pre-excited AF; electrophysiology assessment for accessory pathway treatment."
    },
    {
     "tier": "mustNotMiss",
     "condition": "Complete heart block",
     "features": "Slow pulse, dizziness, exertional intolerance or syncope.",
-    "discriminator": "Independent atrial and ventricular activity on ECG.",
-    "tests": "Immediate ECG and assessment of haemodynamic stability.",
-    "management": "Urgent hospital assessment; pacing may be required."
+    "discriminator": "Atrial and ventricular activity proceed independently.",
+    "tests": "Immediate 12-lead ECG.",
+    "expected": "Complete AV dissociation with an escape rhythm.",
+    "management": "Arrange monitored emergency assessment; temporary or permanent pacing may be required.",
+    "disposition": "ED urgently; call 000 for syncope, haemodynamic compromise or ongoing symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardioembolic stroke or transient ischaemic attack",
+    "features": "Sudden unilateral weakness, facial droop, speech disturbance or visual loss, including symptoms that resolve.",
+    "discriminator": "Abrupt focal neurological deficit in a patient with possible or known AF.",
+    "tests": "Urgent neurological assessment, brain imaging and ECG.",
+    "expected": "Imaging may show acute cerebral ischaemia or vessel occlusion; ECG may document AF.",
+    "management": "Activate the stroke pathway; emergency imaging and specialist treatment determine antithrombotic management.",
+    "disposition": "Call 000 immediately, even if symptoms have resolved."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyrotoxicosis",
+    "features": "Palpitations with heat intolerance, weight loss, tremor or frequent bowel motions.",
+    "discriminator": "Biochemical thyroid hormone excess.",
+    "tests": "TSH and free thyroid hormones; ECG.",
+    "expected": "Suppressed TSH with raised free T4 or T3; ECG may show sinus tachycardia or AF.",
+    "management": "Treat thyroid disease and associated arrhythmia; a beta-blocker may be used for symptoms when appropriate.",
+    "disposition": "Prompt GP review of results and endocrinology advice; ED for severe systemic illness or unstable arrhythmia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic pounding palpitations with headache, sweating and paroxysmal hypertension.",
+    "discriminator": "Episodes accompanied by catecholamine excess.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines under appropriate collection conditions.",
+    "expected": "Elevated metanephrines; interpretation depends on collection conditions and interfering medicines.",
+    "management": "Arrange endocrine-directed confirmation and treatment; avoid starting isolated beta-blockade before appropriate alpha-blockade in confirmed disease.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension with acute symptoms or haemodynamic instability."
    }
   ],
   "medicines": [
@@ -968,7 +1059,7 @@
     "dose": "5 mg; reduce to 2.5 mg if at least two of age 80 years or more, weight 60 kg or less, and serum creatinine 133 micromol/L or more",
     "route": "oral",
     "frequency": "twice daily",
-    "duration": "Long term when indicated for stroke prevention in AF, with periodic reassessment",
+    "duration": "Long term when indicated for stroke prevention in eligible AF, with periodic reassessment",
     "adverse": "Bleeding, anaemia, nausea.",
     "contraindications": "Clinically significant active bleeding; check product information for other contraindications and severe renal or hepatic impairment.",
     "monitoring": "Baseline and periodic full blood count, renal and liver function; review bleeding, adherence and interactions.",
@@ -976,7 +1067,9 @@
    },
    {
     "drug": "metoprolol",
+    "dose": "25 mg of the immediate-release tartrate formulation initially, with individualised titration",
     "route": "oral",
+    "frequency": "twice daily",
     "duration": "Individualised for AF rate control or troublesome ectopy",
     "adverse": "Bradycardia, hypotension, fatigue and bronchospasm.",
     "contraindications": "Significant bradycardia, high-grade AV block, cardiogenic shock and severe asthma; avoid AV-nodal blockade in pre-excited AF.",
@@ -998,7 +1091,7 @@
    "red": [
     "Call 000 for palpitations with fainting, chest pain, severe breathlessness, collapse or signs of shock.",
     "Call 000 for sudden facial droop, weakness, speech difficulty or visual loss, even if symptoms resolve.",
-    "Call 000 for severe or uncontrolled bleeding, or head injury while taking an anticoagulant."
+    "Call 000 for severe or uncontrolled bleeding. Seek urgent ED assessment after a head injury while taking an anticoagulant."
    ],
    "amber": [
     "Arrange prompt same-day assessment for new persistent palpitations, exertional episodes, near-fainting or worsening breathlessness.",
@@ -1012,12 +1105,13 @@
    ]
   },
   "pearls": [
-   "A normal resting ECG does not exclude paroxysmal arrhythmia or an intermittent accessory pathway.",
+   "A normal resting ECG does not exclude paroxysmal arrhythmia or an intermittently conducting accessory pathway.",
    "For confirmed AF, a CHA2DS2-VA score of 1 prompts consideration of anticoagulation; a score of 2 or more generally supports it. Do not automatically prescribe at a score of 1.",
    "DOACs are generally preferred for eligible patients with AF, but warfarin is used for mechanical valves and significant mitral stenosis.",
    "An irregular broad-complex tachycardia may be pre-excited AF: avoid AV-nodal blockers and arrange emergency transfer.",
    "Do not rely on absence of AV dissociation or on a narrow QRS alone to exclude ventricular tachycardia.",
    "Modified Valsalva is for selected stable regular SVT after clinician instruction, not for undifferentiated irregular palpitations or an unstable patient.",
+   "Anaemia, sleep apnoea and perimenopausal symptoms can coexist with palpitations; assess for them without assuming they explain an undocumented rhythm.",
    "The existing sheet's routine advice to halve warfarin or digoxin doses with interacting medicines is not a substitute for individualised adjustment and monitoring."
   ]
  }

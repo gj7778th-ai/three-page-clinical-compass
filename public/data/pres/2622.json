@@ -596,5 +596,288 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can the clinical question be answered safely from the history and available records?",
+    "answers": [
+     {
+      "answer": "Yes, and the patient can participate privately.",
+      "pointsTo": "History-based review",
+      "why": "Phone or video may be appropriate by agreement."
+     },
+     {
+      "answer": "No; an essential finding requires examination or testing.",
+      "pointsTo": "In-person assessment",
+      "why": "Neither phone nor video replaces a necessary physical examination."
+     }
+    ]
+   },
+   {
+    "q": "Would seeing the patient or the affected area change the decision?",
+    "answers": [
+     {
+      "answer": "Yes, and a clear, private view is feasible.",
+      "pointsTo": "Video assessment",
+      "why": "Video may add useful visual information."
+     },
+     {
+      "answer": "Yes, but the view is inadequate.",
+      "pointsTo": "In-person assessment",
+      "why": "A poor image cannot establish a normal finding."
+     }
+    ]
+   },
+   {
+    "q": "Is there an immediate threat to life or safety?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Emergency response",
+      "why": "Do not delay emergency help to establish video."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for contact",
+    "q": "What would you like help with today, and what decision or treatment are you hoping for?",
+    "why": "Defines the clinical question and consultation needs."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the problem start, and has it changed suddenly or gradually?",
+    "why": "Identifies rapid deterioration and urgency."
+   },
+   {
+    "area": "Character",
+    "q": "What does the problem feel or look like, where is it, and does it spread?",
+    "why": "Guides the focused assessment and whether a view may help."
+   },
+   {
+    "area": "Triggers and treatment",
+    "q": "What brings it on or relieves it, and what have you already tried?",
+    "why": "Identifies discriminating triggers and treatment response."
+   },
+   {
+    "area": "Associated features",
+    "q": "What else have you noticed, including fever, breathing changes, weakness or confusion when relevant?",
+    "why": "Identifies associated symptoms requiring escalation."
+   },
+   {
+    "area": "Immediate danger",
+    "q": "Are you having severe breathing difficulty, severe chest pain, new weakness, collapse or major bleeding?",
+    "why": "Identifies possible time-critical emergencies."
+   },
+   {
+    "area": "Function",
+    "q": "How is this affecting your usual activities, mobility, eating or ability to care for yourself?",
+    "why": "Establishes severity and support needs."
+   },
+   {
+    "area": "Location and contact",
+    "q": "Where are you physically now, what number can I call back, and is someone with you?",
+    "why": "Enables reconnection and local emergency assistance."
+   },
+   {
+    "area": "Privacy and consent",
+    "q": "Is it safe to talk, can anyone else hear or see us, and do you agree to continue by telehealth?",
+    "why": "Supports informed participation and safe disclosure."
+   },
+   {
+    "area": "Mode and accessibility",
+    "q": "Would you prefer phone, video or an in-person appointment, and do you need an interpreter, accessibility support or help using the device?",
+    "why": "Supports an accessible, shared choice of mode."
+   },
+   {
+    "area": "Examination needs",
+    "q": "Is there something you think needs to be seen or physically examined, and can you obtain local observations or attend in person if needed?",
+    "why": "Identifies information and access gaps."
+   },
+   {
+    "area": "Relevant exposures and medicines",
+    "q": "Have there been relevant recent contacts, travel, injuries, medicine changes, alcohol or other drug use?",
+    "why": "Identifies exposure and treatment risks relevant to the problem."
+   },
+   {
+    "area": "Mental health and safety",
+    "q": "When relevant and private: have you felt unsafe, had thoughts of self-harm, or been unable to stay safe?",
+    "why": "Identifies immediate mental health and safeguarding needs."
+   },
+   {
+    "area": "Failure and follow-up",
+    "q": "If we disconnect, how should we reconnect, and can you access the agreed review or urgent care?",
+    "why": "Creates a practical escalation and continuity plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Audio and video quality check",
+    "why": "Determines whether communication and any necessary visual assessment are feasible.",
+    "positive": "Speech cannot be understood or the required area cannot be seen clearly.",
+    "changes": "Change mode, arrange support or assess in person; do not interpret an inadequate view as normal."
+   },
+   {
+    "test": "Patient-reported observations",
+    "why": "May inform triage when relevant and a suitable device and technique are available.",
+    "positive": "A concerning result for the clinical context, or a substantial change from the patient's usual baseline.",
+    "changes": "Escalate according to the clinical picture; a reassuring reading does not exclude serious illness."
+   },
+   {
+    "test": "Problem-directed examination or investigations",
+    "why": "Establishes findings that cannot be obtained reliably by phone or video.",
+    "positive": "Depends on the suspected condition and the test ordered.",
+    "changes": "Arrange an appropriate collection or examination site, a responsible clinician and a result communication plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable history-based follow-up",
+    "features": "Established issue, stable course and a decision that does not depend on examination.",
+    "discriminator": "The clinical question can be answered from the history and available records.",
+    "tests": "Clinical assessment; no routine investigations required solely for mode selection.",
+    "expected": "Records and history provide the information needed for the agreed decision.",
+    "management": "Offer phone or video by agreement; reconcile medicines if relevant.",
+    "disposition": "Agree and document a review date appropriate to the underlying condition."
+   },
+   {
+    "tier": "common",
+    "condition": "Skin lesion requiring visual assessment",
+    "features": "A visible lesion whose distribution, colour or morphology may affect the decision.",
+    "discriminator": "A clear view adds information unavailable by phone, but cannot replace examination when needed.",
+    "tests": "Consented visual assessment by video or in person.",
+    "expected": "A sufficiently clear view shows the lesion and its distribution; an inadequate view is inconclusive.",
+    "management": "Offer video if accessible and private; arrange in-person examination if the decision remains uncertain.",
+    "disposition": "GP review according to lesion-specific risk; escalate urgently for associated severe illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication or technology limitation",
+    "features": "Unintelligible audio, dropped connection, inaccessible technology or inability to position the camera.",
+    "discriminator": "The patient and clinician cannot exchange or obtain the information needed for the decision.",
+    "tests": "Audio and, if needed, image-quality check.",
+    "expected": "Essential speech or visual information cannot be reliably obtained.",
+    "management": "Reconnect or change mode; offer a qualified interpreter or accessibility support when needed.",
+    "disposition": "Arrange in-person assessment within the clinically required timeframe if the limitation cannot be resolved."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Examination-dependent illness",
+    "features": "A decision depends on palpation, auscultation, neurological examination, reliable observations or urgent testing.",
+    "discriminator": "An essential finding cannot be established by the available remote assessment.",
+    "tests": "Targeted in-person examination and condition-directed tests.",
+    "expected": "A required finding is obtained, or persistent uncertainty is identified.",
+    "management": "Do not substitute empiric treatment for a necessary urgent examination.",
+    "disposition": "Arrange in-person GP or local service assessment according to urgency; ED if time-critical illness is suspected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Altered mental state interfering with participation",
+    "features": "New confusion, incoherence or fluctuating attention; intoxication or withdrawal may also impair participation.",
+    "discriminator": "The patient cannot reliably understand, communicate or participate in the immediate decision.",
+    "tests": "Focused mental state and capacity assessment; in-person assessment for a new or unexplained change.",
+    "expected": "Impaired attention, understanding or communication is identified; the underlying cause remains uncertain remotely.",
+    "management": "Assess immediate safety, seek collateral information with appropriate authority and arrange assessment of the cause.",
+    "disposition": "Urgent in-person assessment; call 000 for collapse, severe alteration or immediate danger."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Family violence or coercive control",
+    "features": "Patient cannot speak freely, is monitored or indicates that contact may increase risk.",
+    "discriminator": "A private discussion or safe contact method cannot be assumed from a camera view.",
+    "tests": "Private, sensitive enquiry when safe; no routine investigations required.",
+    "expected": "Disclosure of coercion, violence or an unsafe communication channel may identify risk; non-disclosure does not exclude it.",
+    "management": "Agree on a safe contact and documentation plan; offer local specialist support without increasing risk.",
+    "disposition": "Arrange timely follow-up by a safe method; call 000 for immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Misidentification or impersonation",
+    "features": "Identity details conflict with the record or the caller cannot be verified.",
+    "discriminator": "The clinician cannot confidently establish who is receiving care.",
+    "tests": "Identity verification using approved identifiers and practice procedures.",
+    "expected": "Identifiers do not match or cannot be confirmed.",
+    "management": "Pause non-emergency disclosure and prescribing; follow practice identity and privacy procedures.",
+    "disposition": "Resolve promptly through the practice; provide emergency assistance if immediate danger is identified."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rapidly evolving serious illness during telehealth",
+    "features": "A seemingly routine request is followed by rapid deterioration, collapse or increasing confusion.",
+    "discriminator": "The rate of change makes continued remote observation unsafe.",
+    "tests": "Immediate clinical assessment; emergency investigations depend on the suspected cause.",
+    "expected": "Rapidly worsening function or consciousness indicates an emergency even without a definitive diagnosis.",
+    "management": "Activate emergency help without waiting for video; remain connected if safe.",
+    "disposition": "Call 000 and provide the confirmed location, or use the appropriate local emergency service overseas."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute stroke",
+    "features": "Sudden facial droop, arm weakness or speech disturbance.",
+    "discriminator": "Abrupt focal neurological change is time-critical even if symptoms improve.",
+    "tests": "Urgent hospital brain imaging.",
+    "expected": "Imaging may show haemorrhage or ischaemic changes; early imaging can be normal in ischaemic stroke.",
+    "management": "Call emergency services immediately; record the time last known well and do not delay transfer for video.",
+    "disposition": "Call 000 for emergency transport to hospital."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Imminent suicide risk",
+    "features": "Current intent or a plan with access to means, or inability to remain safe.",
+    "discriminator": "The patient cannot maintain immediate safety.",
+    "tests": "Direct, private assessment of intent, plan, means and immediate safety.",
+    "expected": "Current intent, accessible means or inability to maintain safety may be identified.",
+    "management": "Stay connected if safe, involve local emergency or crisis support and use the confirmed location.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange urgent local mental health crisis assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Respiratory distress concealed during a phone consultation",
+    "features": "A patient sounds relatively reassuring but has visible increased work of breathing or deteriorating function.",
+    "discriminator": "Telephone audio cannot show retractions or other visual signs of respiratory effort.",
+    "tests": "Clinical assessment; video observation only if it does not delay needed care.",
+    "expected": "Visible increased respiratory effort may be present; its absence on a poor view does not exclude distress.",
+    "management": "Escalate on the history and available signs rather than waiting for a clear image.",
+    "disposition": "Call 000 for severe breathing difficulty; otherwise arrange urgent in-person assessment according to severity."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inadequate video view mistaken for a normal examination",
+    "features": "Poor lighting, low resolution, restricted view or unsuitable camera position.",
+    "discriminator": "The relevant finding was not adequately visible, rather than observed to be normal.",
+    "tests": "Check image quality and whether the required area can be adequately viewed.",
+    "expected": "The necessary visual finding cannot be assessed reliably.",
+    "management": "Document the limitation and arrange another assessment rather than recording a normal examination.",
+    "disposition": "Arrange in-person review within the timeframe dictated by the underlying clinical risk."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, severe chest pain, collapse, new stroke symptoms, major bleeding or immediate danger to life.",
+    "For imminent suicide risk or serious violence, call 000 or activate appropriate local emergency help; stay connected if safe.",
+    "If overseas, use the local emergency service rather than assuming 000 will work."
+   ],
+   "amber": [
+    "Seek urgent assessment if symptoms worsen, new concerning symptoms develop or the remote plan is not working.",
+    "If an urgent in-person appointment cannot be accessed, contact the practice or local urgent service immediately for an alternative.",
+    "If disconnected, use the agreed callback plan; activate emergency help if immediate danger is present."
+   ],
+   "green": [
+    "Keep the agreed review date, callback details and result plan accessible.",
+    "Use a private and safe contact method, and tell the practice if technology or communication support is needed."
+   ]
+  },
+  "pearls": [
+   "Video adds visual information but does not replace a necessary physical examination.",
+   "Phone may be appropriate when the clinical question can be answered safely and limitations are addressed.",
+   "A poor image is an incomplete examination, not a normal examination.",
+   "Confirm identity, current location, privacy, consent and a disconnection plan at the start.",
+   "Document the mode, participants, limitations, shared decision and time-bound follow-up."
+  ]
+ }
 }
