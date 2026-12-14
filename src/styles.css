@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-atlas-banner: var(--atlas-banner);
+  --color-atlas-banner-foreground: var(--atlas-banner-foreground);
+  --color-atlas-scan: var(--atlas-scan);
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Barlow", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -44,6 +47,14 @@
 }
 
 :root {
+  --atlas-banner: oklch(0.36 0.07 165);
+  --atlas-banner-foreground: oklch(0.99 0 0);
+  --atlas-scan: oklch(0.18 0.01 250);
+  --atlas-imaging: oklch(0.55 0.2 262);
+  --atlas-pathology: oklch(0.58 0.22 27);
+  --plate-02: oklch(0.6 0.15 40); --plate-04: oklch(0.5 0.2 300); --plate-05: oklch(0.55 0.13 220);
+  --plate-06: oklch(0.5 0.15 330); --plate-08: oklch(0.52 0.14 150); --plate-09: oklch(0.5 0.12 280);
+  --plate-10: oklch(0.55 0.14 135); --plate-11: oklch(0.55 0.2 15); --plate-12: oklch(0.6 0.14 350); --plate-13: oklch(0.5 0.05 60);
   --radius: 0.5rem;
   --background: oklch(0.975 0.006 250);
   --foreground: oklch(0.2 0.03 260);
@@ -383,3 +394,9 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .step-prep { background: #475569; } .step-look { background: #1d4ed8; } .step-feel { background: #0f766e; }
 .step-move { background: #b45309; } .step-listen { background: #047857; } .step-test { background: #6d28d9; }
 .step-complete { background: #334155; } .step-alert { background: #b91c1c; }
+
+/* Atlas, imaging and pathology guide pages: banded headings and framed figures. */
+.chat-guide h2 { padding: 0.4rem 0.75rem; border-left: 5px solid var(--atlas-banner); background: color-mix(in oklab, var(--atlas-banner) 8%, transparent); border-radius: 0.375rem; }
+.chat-guide figure { padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); box-shadow: 0 2px 8px -4px color-mix(in oklab, var(--foreground) 25%, transparent); }
+.chat-guide figure img { border-radius: 0.375rem; }
+.chat-guide figcaption { font-size: 0.875rem; font-weight: 600; text-align: center; }

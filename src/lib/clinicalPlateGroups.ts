@@ -35,3 +35,23 @@ export function signGroupsForExam(slug: string): string[] {
   if (slug === "history" || slug === "amc-stations") return [];
   return ["08_Clinical_Examination_and_Signs"];
 }
+
+/** Chapter accent colour (CSS variable) and plate type tag, keyed by group prefix. */
+export function plateAccent(group: string): string {
+  const n = group.slice(0, 2);
+  if (n === "01") return "var(--atlas-imaging)";
+  if (n === "07") return "var(--atlas-pathology)";
+  return `var(--plate-${n})`;
+}
+export function plateTag(title: string, group: string): string | null {
+  const t = title.toLowerCase();
+  if (/\bct\b|computed tomograph/.test(t)) return "CT";
+  if (/\bmri\b|magnetic resonance/.test(t)) return "MRI";
+  if (/ultrasound|\buss\b|sonograph/.test(t)) return "Ultrasound";
+  if (/x-?ray|radiograph/.test(t)) return "X-ray";
+  if (/blood film|smear/.test(t)) return "Blood film";
+  if (/histolog|biops|stain/.test(t)) return "Histology";
+  if (group.startsWith("01")) return "Imaging";
+  if (group.startsWith("07")) return "Pathology";
+  return null;
+}
