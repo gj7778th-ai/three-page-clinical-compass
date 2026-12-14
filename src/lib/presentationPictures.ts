@@ -15,3 +15,13 @@ export const PRESENTATION_PICTURES: Record<number, SheetPicture[]> = {
   251: VISION_TESTS,  252: VISION_TESTS,  253: VISION_TESTS,  260: VISION_TESTS,  261: VISION_TESTS,  2914: VISION_TESTS,  2915: VISION_TESTS,  3054: VISION_TESTS,  482: SEMEN,  1251: SEMEN,  1253: SEMEN,  1256: SEMEN,  1261: SEMEN,
 };
 export const picturesFor = (id: string | number | undefined) => PRESENTATION_PICTURES[Number(id)] ?? [];
+
+import LINKS from "@/data/refs/plate-links.json";
+/** Automatic links from scripts/match-plates.mjs (owner 15 Dec 2026); owner removes one via content_overrides kind "plate-link", key "<n>:<sha256>". */
+export type AutoPicture = { sha256: string; url: string; title: string; section: "examination" | "investigations"; word: string };
+export const PLATE_LINKS = LINKS as Record<string, AutoPicture[]>;
+export const plateLinkKey = (n: string | number, sha: string) => `${Number(n)}:${sha}`;
+export function autoPicturesFor(id: string | number | undefined, removed: Set<string>, section: AutoPicture["section"]): SheetPicture[] {
+  const have = new Set(picturesFor(id).map((x) => x.src));
+  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+}

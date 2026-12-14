@@ -27,3 +27,4 @@
 - Owner 14 Dec: no more credit-using writing until owner says; recover lost batch-3 sheets at no cost.
 - Open-licence pictures for sheets and articles, scaled down to fit (owner 15 Dec)
 - Show one sample sheet with an open-licence picture before writing more sheets (owner 15 Dec)
+- Step 11 five groups on every clinical sheet (built from existing data, no credit) — done 15 Dec

@@ -23,7 +23,8 @@ import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 import { SheetOpening } from "./SheetOpening";
 import { patientWords } from "@/lib/sheetHeader";
-import { Step11Matrix } from "./Step11Matrix";
+import { Points } from "@/components/studio/Points";
+import { Step11Matrix, buildRows } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
@@ -31,7 +32,8 @@ import { TemplateDetails } from "@/components/TemplateDetails";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
-import { picturesFor } from "@/lib/presentationPictures";
+import { picturesFor, autoPicturesFor } from "@/lib/presentationPictures";
+import { useAllOverrides } from "@/lib/owner";
 import { ConsultDomains } from "@/components/ConsultDomains";
 import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
@@ -151,7 +153,10 @@ export function SheetOne({ p }: { p: Presentation }) {
 export function SheetExam({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
   const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
-  const signPics = [...picturesFor(p.number ?? p.id), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
+  const linkOv = useAllOverrides("plate-link");
+  const removedLinks = new Set((linkOv.data ?? []).filter((o) => o.deleted).map((o) => o.key));
+  const invPics = autoPicturesFor(p.number ?? p.id, removedLinks, "investigations");
+  const signPics = [...picturesFor(p.number ?? p.id), ...autoPicturesFor(p.number ?? p.id, removedLinks, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
   return (
     <FitSheet>
       <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
@@ -178,6 +183,11 @@ export function SheetExam({ p }: { p: Presentation }) {
                 return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-foreground">{pos}</td></tr>; })}</tbody></table>
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
+          {invPics.length > 0 && (
+            <Sec title="Imaging – What It Looks Like" color="green">
+              <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">{invPics.map((s) => <ZoomImage key={s.src} src={s.src} alt={s.sign} caption={s.caption} />)}</div>
+            </Sec>
+          )}
           {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
             <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
           </Sec> : null}
@@ -231,7 +241,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
-      {(p as any).template?.ddxRows?.length && (p as any).template.template !== "B" ? <Sec n="11" title="Differential diagnosis, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template.ddxRows} masquerades={p.masquerades} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
+      {(p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && ((p as any).template?.ddxRows?.length || d.common?.length || p.notToBeMissed?.length) ? <Sec n="11" title="Differential diagnosis, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">
           {(() => { const c = splitDdx(d.common), l = splitDdx(d.lessCommon), r = splitDdx(d.rare); const nm = [...c.mustNotMiss, ...l.mustNotMiss, ...r.mustNotMiss]; return [["Common / Likely", c.other, "bg-sec-green"], ["Less Common", l.other, "bg-sec-orange"], ["Rare / Very Rare", r.other, "bg-sec-purple"], ["Must Not Miss", nm, "bg-sec-red"]].filter(([, list]) => (list as string[]).length); })().map(([t, list, bg]) => (
             <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
@@ -244,10 +254,10 @@ export function SheetTwo({ p }: { p: Presentation }) {
       {(p.masquerades?.length || p.notToBeMissed?.length) ? (
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
           <Sec title="Masquerades to Rule Out (Murtagh)" color="orange">
-            <table className="grid-t"><tbody>{p.masquerades?.map((m, i) => <tr key={i}><td className="lbl">{m.masquerade}</td><td>{m.clue}</td></tr>)}</tbody></table>
+            <table className="grid-t"><tbody>{p.masquerades?.map((m, i) => <tr key={i}><td className="lbl">{m.masquerade}</td><td><Points text={m.clue} /></td></tr>)}</tbody></table>
           </Sec>
           <Sec title="Not To Be Missed – Actively Exclude" color="red">
-            <table className="grid-t"><tbody>{p.notToBeMissed?.map((m, i) => <tr key={i}><td className="lbl">{m.condition}</td><td><b>{m.why}</b> · exclude with {m.ruleOut}</td></tr>)}</tbody></table>
+            <table className="grid-t"><tbody>{p.notToBeMissed?.map((m, i) => <tr key={i}><td className="lbl">{m.condition}</td><td><b><Points text={m.why} /></b><div className="mt-[0.5mm]">Exclude with:</div><Points text={(m.ruleOut ?? "").replace(/,\s+(?![^()]*\))/g, "; ")} /></td></tr>)}</tbody></table>
           </Sec>
         </div>
       ) : null}

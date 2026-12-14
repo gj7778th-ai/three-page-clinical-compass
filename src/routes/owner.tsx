@@ -12,6 +12,7 @@ import { SiteOfflineSwitch } from "@/components/SiteOfflineSwitch";
 import { AccessCodes } from "@/components/AccessCodes";
 import { HubProjects } from "@/components/HubProjects";
 import { BulkPictureUploader } from "@/components/BulkPictureUploader";
+import { PlateLinkReview } from "@/components/PlateLinkReview";
 
 export const Route = createFileRoute("/owner")({
   head: () => ({ meta: [{ title: "Owner sign-in – GP Atlas" }, { name: "robots", content: "noindex" }] }),
@@ -57,6 +58,7 @@ function OwnerPage() {
           <Link to="/picture-library" className="mt-4 block rounded border bg-card p-3 font-bold text-primary">🖼 Add pictures to chapter slots</Link>
           <PictureRequestsList />
           <BulkPictureUploader />
+          <PlateLinkReview />
           {role === "owner" && <EditorsPanel />}
         </section>
       )}
