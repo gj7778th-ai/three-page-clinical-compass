@@ -13,7 +13,7 @@ export const CLINICAL_PLATE_GROUPS = [
   { key: "12_Paediatrics_Obstetrics_and_Womens_Health", title: "Paediatrics, obstetrics and women’s health", guides: [], home: "atlas" },
   { key: "13_Anatomy_and_Other_Clinical_Guides", title: "Anatomy and other clinical guides", guides: [], home: "atlas" },
 ] as const;
-export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string };
+export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string; bannered?: boolean };
 export function groupsForGuide(slug: string): string[] {
   if (slug === "clinical-picture-atlas") return groupsByHome("atlas");
   if (/^cannabis-/.test(slug)) return ["cannabis"];

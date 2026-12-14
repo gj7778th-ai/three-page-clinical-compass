@@ -1,3 +1,4 @@
+import { PictureBanner } from "@/components/PictureBanner";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -23,7 +24,7 @@ export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: str
       <p className="mt-1 text-sm opacity-90">{q.data ? `${all.length} teaching pictures` : "Loading pictures…"} · tap any picture to enlarge</p>
     </header>
     <div className="p-4">
-    <p className="text-xs text-muted-foreground">Owner-supplied teaching pictures, not independently verified. Check anatomy, labels and clinical statements before use. Procedure diagrams are excluded.</p>
+    <p className="text-xs text-muted-foreground">Source: owner-supplied teaching pictures.</p>
     {all.length > 6 && <label className="mt-3 block text-sm font-semibold">Find a picture<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Type a title word, e.g. melanoma" className="mt-1 w-full rounded-md border bg-background p-2 font-normal" /></label>}
     {q.isError && <p role="alert">The plates could not load. Please reload the page.</p>}
     <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{plates.slice(0, limit).map((p) => <PlateCard key={p.sha256} plate={p} />)}</div>
@@ -45,9 +46,8 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
   if (ov?.deleted && !owner && !replaced) return null;
   const tag = plateTag(caption, plate.group), dark = plate.group.startsWith("01");
   return <article className={`min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ov?.deleted ? "opacity-50" : ""}`}>
-    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 bg-atlas-banner px-3 py-1.5 text-atlas-banner-foreground" style={{ borderBottom: `3px solid ${plateAccent(plate.group)}` }}>
-      <span className="text-[10px] font-bold tracking-widest">GP ATLAS</span><span className="truncate text-right text-xs opacity-90">{tag ?? ""}</span>
-    </div>
+    {/* Bannered files carry the same GP ATLAS bar burned in; a replaced picture gets the web bar. */}
+    <div style={{ borderBottom: `3px solid ${plateAccent(plate.group)}` }}>{(!plate.bannered || replaced || caption !== plate.title) && <PictureBanner title={caption} tag={tag} />}</div>
     <figure className="p-3">
       <button type="button" aria-label={`Enlarge ${caption}`} onClick={() => { setOpen(true); setZoom(1); }} className="block w-full cursor-zoom-in">
         <img src={src} alt={caption} width={plate.width} height={plate.height} loading="lazy" className={`h-64 w-full rounded object-contain ${dark ? "bg-atlas-scan" : "bg-card"}`} />
@@ -64,7 +64,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
       {save.isError && <p role="alert" className="text-destructive">Could not save the picture change.</p>}
     </div>}
     <Dialog open={open} onOpenChange={setOpen}><DialogContent data-no-picture-tools className="max-h-[94vh] max-w-[94vw] overflow-hidden p-4 sm:max-w-6xl">
-      <DialogHeader><DialogTitle>{caption}</DialogTitle><DialogDescription>Owner-supplied teaching plate. Use zoom controls or pinch on your device to inspect it.</DialogDescription></DialogHeader>
+      {(!plate.bannered || replaced) && <PictureBanner title={caption} tag={tag} />}<DialogHeader><DialogTitle>{caption}</DialogTitle><DialogDescription>Owner-supplied teaching plate. Use zoom controls or pinch on your device to inspect it.</DialogDescription></DialogHeader>
       <div className="flex gap-2"><button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))} className="rounded border px-3 py-1">−</button><button type="button" aria-label="Reset zoom" onClick={() => setZoom(1)} className="rounded border px-3 py-1">{Math.round(zoom * 100)}%</button><button type="button" aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom((z) => Math.min(4, z + 0.5))} className="rounded border px-3 py-1">+</button></div>
       <div className="max-h-[70vh] overflow-auto"><img src={src} alt={caption} width={plate.width} height={plate.height} style={{ width: `${zoom * 100}%`, maxWidth: "none" }} className="h-auto rounded bg-card" /></div>
     </DialogContent></Dialog>

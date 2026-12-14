@@ -1,4 +1,5 @@
 import { EcgStrip } from "@/components/Ecg";
+import { bannerImages } from "@/lib/pictureBanner";
 import { PATHWAY_ECGS } from "@/lib/ecgLinks";
 import { ecgChapters } from "@/lib/ecgTopics";
 import { SheetNav } from "@/components/SheetNav";
@@ -77,7 +78,7 @@ function Cascade({ html, ecgs }: { html: string; ecgs?: string[] | undefined }) 
   const parts = html.split(/(?=<h2[\s>])/i).map((x) => x.trim()).filter(Boolean);
   const groups = stepGroups(parts);
   const ref = useRef<HTMLOListElement>(null);
-  useEffect(() => { if (ref.current) highlight(ref.current); }, [html]);
+  useEffect(() => { if (ref.current) { highlight(ref.current); bannerImages(ref.current); } }, [html]);
   return (
     <ol ref={ref} className="pathway-cascade list-none p-0 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:[color:var(--tab-c)]">
       {groups.map((g, i) => (

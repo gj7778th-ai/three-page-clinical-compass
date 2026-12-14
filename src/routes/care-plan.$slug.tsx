@@ -1,4 +1,5 @@
 import { SheetNav } from "@/components/SheetNav";
+import { bannerImages } from "@/lib/pictureBanner";
 import { CARE_PLANS as NAV_C } from "@/lib/carePlans";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -48,4 +49,4 @@ function CarePlanSheet() {
   );
 }
 
-function HlHtml({ html }: { html: string }) { const r = useRef<HTMLDivElement>(null); useEffect(() => { if (r.current) highlight(r.current); }, [html]); return <div ref={r} dangerouslySetInnerHTML={{ __html: html }} />; }
+function HlHtml({ html }: { html: string }) { const r = useRef<HTMLDivElement>(null); useEffect(() => { if (r.current) { highlight(r.current); bannerImages(r.current); } }, [html]); return <div ref={r} dangerouslySetInnerHTML={{ __html: html }} />; }

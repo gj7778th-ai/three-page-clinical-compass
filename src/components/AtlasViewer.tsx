@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PictureBanner } from "@/components/PictureBanner";
 import { createPortal } from 'react-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { formatAtlas } from '@/lib/atlasLayout';
@@ -95,7 +96,7 @@ export function AtlasViewer({ html, slug }: { html: string; slug: string }) {
     <Dialog open={!!picture} onOpenChange={(open) => { if (!open) setPicture(null); }}>
       <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto">
         <DialogHeader><DialogTitle>{picture?.caption}</DialogTitle></DialogHeader>
-        {picture && <img src={picture.src} alt={picture.caption} className="max-h-[72vh] w-full object-contain" />}
+        {picture && <PictureBanner title={picture.caption ?? ""} />}{picture && <img src={picture.src} alt={picture.caption} className="max-h-[72vh] w-full object-contain" />}
         {picture && <a href={picture.src} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Open original at full resolution</a>}
       </DialogContent>
     </Dialog>

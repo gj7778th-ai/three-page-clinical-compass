@@ -1,4 +1,5 @@
 import { PageEditor } from "@/components/PageEditor";
+import { bannerImages } from "@/lib/pictureBanner";
 import { GuideDownloads } from "@/components/GuideDownloads";
 import { GuidePictureSlots } from "@/components/GuidePictureSlots";
 import { SheetNav } from "@/components/SheetNav";
@@ -47,7 +48,7 @@ function GuideSheet() {
     return () => { live = false; };
   }, [slug]);
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (html && ref.current) highlight(ref.current); }, [html]);
+  useEffect(() => { if (html && ref.current) { highlight(ref.current); bannerImages(ref.current); } }, [html]);
   if (!p) return null;
   const groups = [...new Set(CHAT_GUIDES.map((g) => g.group))], gi = groups.indexOf(p.group), gn = CHAT_GUIDES.indexOf(p) + 1;
   const atlas = ["clinical-picture-atlas", "diagnostic-imaging", "radiology-album"].includes(slug);

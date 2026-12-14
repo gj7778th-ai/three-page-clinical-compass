@@ -40,7 +40,7 @@ html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 <div class="c"><input id="s" placeholder="Search the 1,000 targets, or type any finding" aria-label="Search pictures"><select id="sp" aria-label="Specialty"><option value="">All specialties</option></select>
 <button id="free">Search Commons for my words</button><button id="all">Find pictures on this page</button></div>
 <div class="c m"><span id="st"></span><button id="pv">‹ Previous</button><span id="pg"></span><button id="nx">Next ›</button></div>
-<p class="m w">Live search results are unverified candidates, not confirmed diagnoses. Check licence, consent and clinical accuracy before reuse.</p>
+<p class="m w">Sources and licences are shown with each picture.</p>
 <div id="fr"></div><div class="g" id="g"></div><div id="z"><img alt="Enlarged picture"></div><script>
 const D=__DATA__;const $=i=>document.getElementById(i);let p=0,list=[];const N=12,cache=new Map();
 for(const s of [...new Set(D.map(x=>x.sp))]){const o=document.createElement('option');o.textContent=s;$('sp').append(o)}

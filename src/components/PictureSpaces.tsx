@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PictureBanner } from "@/components/PictureBanner";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
@@ -136,7 +137,7 @@ function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) 
     {owner && <div className="no-print mt-2 flex flex-wrap gap-2">{input(pics.length ? "+ Add another picture" : "⬆ Upload pictures")}</div>}
     {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
     {big?.url && <div role="dialog" aria-label="Enlarged picture" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4" onClick={() => setBig(null)}>
-      <img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
+      <PictureBanner title={big.caption ?? "Teaching picture"} /><img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
       {big.caption && <p className="mt-2 text-sm text-white">{big.caption}</p>}
       <button type="button" className="mt-3 rounded bg-white px-3 py-1 text-sm font-semibold text-black">Close</button>
     </div>}
@@ -155,7 +156,7 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
     qc.invalidateQueries({ queryKey: ["picture-overrides", page] });
   };
   return <div className="min-w-0">
-    <button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
+    <PictureBanner title={row.caption ?? "Teaching picture"} /><button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
     {row.caption && <figcaption className="mt-1 text-sm">{row.caption}</figcaption>}
     {owner && <>
       {(prev || next) && <div className="no-print mt-2 flex gap-2">

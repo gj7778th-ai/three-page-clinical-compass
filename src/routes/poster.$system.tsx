@@ -1,4 +1,5 @@
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
+import { PictureBanner } from "@/components/PictureBanner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { POSTERS } from "@/data/posters";
 import { presentationChapters } from "@/lib/chapters";
@@ -66,7 +67,7 @@ function PosterPage() {
           <div className="grid gap-6">
             {p.plates.map((pl) => (
               <a key={pl.src} href={pl.src} target="_blank" rel="noreferrer" className="block rounded border bg-card p-1">
-                <img src={pl.src} alt={pl.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
+                <PictureBanner title={pl.caption ?? ""} /><img src={pl.src} alt={pl.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
                 <span className="mt-1 block text-center text-sm font-semibold">{pl.caption}</span>
               </a>
             ))}

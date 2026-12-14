@@ -1,4 +1,5 @@
 import { accuracyValues } from "@/lib/diagnosticAccuracy";
+import { PictureBanner } from "@/components/PictureBanner";
 import { tagExamSteps } from "@/lib/examStepTags";
 import { PageEditor } from "@/components/PageEditor";
 import { SheetNav } from "@/components/SheetNav";
@@ -66,7 +67,7 @@ function ExamSheet() {
           <div className="grid gap-6 p-2">
             {plates.map((p) => (
               <a key={p.src} href={p.src} target="_blank" rel="noreferrer" className="block rounded border bg-card p-1">
-                <img src={p.src} alt={p.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
+                <PictureBanner title={p.caption ?? ""} /><img src={p.src} alt={p.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
                 <span className="mt-1 block text-center text-sm font-semibold">{p.caption}</span>
               </a>
             ))}
