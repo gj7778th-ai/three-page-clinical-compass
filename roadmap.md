@@ -21,3 +21,4 @@
 - Add eye signs 045–049 to Signs; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
 - Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
 - Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.
+- Owner 14 Dec: internal error report on /guide/clinical-picture-atlas — investigate.
