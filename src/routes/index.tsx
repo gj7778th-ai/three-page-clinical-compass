@@ -60,7 +60,7 @@ function Hub() {
           {isLoading && <p className="text-center text-muted-foreground">Loading…</p>}
           {!isLoading && (<>
             <section aria-labelledby="plate-gp">
-              <h2 id="plate-gp" className="font-display text-2xl font-bold text-navy">1. GP / Family Medicine trainees, practising GPs and family medicine specialists, trainee doctors</h2>
+              <h2 id="plate-gp" className="font-display text-2xl font-bold text-navy">1. Practising General &amp; Family Physicians, Trainees and Medical Students</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">{(gp.length ? gp : [ATLAS]).map((p, i) => <Card key={p.id} p={p} i={i} />)}</div>
             </section>
             <section aria-labelledby="plate-exams">
