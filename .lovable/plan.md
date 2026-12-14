@@ -5,6 +5,7 @@
 - Stamp each with the dark-green GP ATLAS banner and its title; record source and licence.
 - Attach to: exam material tabs (CCE, OSCE, StAMPS), CBD/PESCI findings, MCQ/KFP scenario slot, and matching sheets and guides.
 - First wave: about 50 pictures for the commonest ECG and imaging questions.
+- Dislocation set for exams: open-licence X-rays and clinical photos of shoulder (anterior, posterior), knee/patella, hip (posterior, prosthetic) and ankle fracture-dislocation, plus look-alikes (AC joint injury, clavicle and proximal humerus fractures, patellar tendon rupture, neck of femur fracture, ankle fracture without dislocation). Used in MCQ, KFP, OSCE and StAMPS items and the Radiology Album.
 
 ## 2. Station marking views
 - Examiner notes, candidate instructions and checklists shown as bullet points (split run-on text), crosses and ticks one per line.
