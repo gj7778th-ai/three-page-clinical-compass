@@ -1,4 +1,4 @@
-import { loadSaved, saveNow } from "@/lib/answerAutosave";
+import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -85,6 +85,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
             <div className="mt-2 flex flex-wrap gap-2">
               <span className="text-xs text-muted-foreground">{answers[step] ? "Saved on this device" : ""}</span>
+              {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
               <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
               <button onClick={() => setShowPrompt((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">💬 {showPrompt[step] ? "Hide" : "Show"} examiner prompt</button>
               {t.material.length ? <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button> : null}

@@ -1,7 +1,7 @@
 import { DictateButton } from "@/components/studio/DictateButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildChecklist, markStation, parseLiteral, stagedPrompt, type StationResult } from "@/lib/stationScoring";
-import { loadSaved, saveNow } from "@/lib/answerAutosave";
+import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { recordAttempt } from "@/lib/examPractice";
 import { text, type Format, type Item } from "@/lib/examStudio";
 
@@ -97,7 +97,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
       {started && stage < 2 && (<>
         <label className="block"><b>Your answer</b> <span className="text-muted-foreground">(type what you would say and do: history, examination, investigations, management, safety-netting)</span>
           <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={10} aria-label="Your answer" className="mt-1 w-full rounded-md border bg-card p-2" /></label>
-          {answer && <p className="text-xs text-muted-foreground">Saved on this device</p>}
+          {answer && <p className="flex items-center gap-2 text-xs text-muted-foreground">Saved on this device <button type="button" onClick={() => { if (window.confirm("Clear your answer and start again?")) { clearSaved(saveKey); setAnswer(""); } }} className="rounded-md border px-2 py-0.5 text-xs text-foreground">↺ Clear answers</button></p>}
           <DictateButton onText={(t) => setAnswer((a) => `${a} ${t}`.trim())} />
         {nudge && <p role="status" className="rounded-md border-l-4 border-primary bg-secondary p-2 font-semibold">{nudge}</p>}
         <div className="flex gap-2">

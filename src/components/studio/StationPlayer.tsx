@@ -170,6 +170,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         <div className="flex flex-wrap items-center gap-1.5">
           {left !== null && !submitted && <span role="timer" className="font-mono text-primary">{phase} · {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>}
           {!submitted && <Button type="button" size="sm" variant={examiner ? "default" : "outline"} role="switch" aria-checked={examiner} onClick={() => setExaminer((v) => !v)}>{examiner ? "Examiner mode" : "Candidate mode"}</Button>}
+          {started && !submitted && Object.values(taskDraft).some(Boolean) && <Button type="button" variant="outline" onClick={() => { if (window.confirm("Clear all your answers for this station and start again?")) restart(); }}>↺ Clear answers</Button>}
           {started && !submitted && <Button type="button" variant="destructive" onClick={finish}>End &amp; submit</Button>}
           {submitted && <Button type="button" onClick={() => document.getElementById(`results-${item.id}`)?.scrollIntoView({ behavior: "smooth" })}>View results &amp; comments</Button>}
           <Button variant="outline" type="button" onClick={onPrev} className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-muted cursor-pointer">

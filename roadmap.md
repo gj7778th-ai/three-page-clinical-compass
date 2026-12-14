@@ -9,3 +9,9 @@
 - History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
 - KFP: put the full-length cases into the KFP practice bank so no case shows a one-line stem (owner 13 Dec 2026).
 - [ ] Step 11 Clinical Decision Matrix (5 coloured groups × 5 columns, owner upload 14 Dec) — needs AI writing credit for per-row columns; background sheet run stopped (exit 3).
+
+## Open (14 Dec 2026)
+- Pull open-licence (public domain / CC-BY) pictures to illustrate sheets, guides and exam material, with source and licence noted.
+- Add eye signs 045–049 to Signs; examiner/candidate notes as bullet points; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
+- Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
+- Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.
