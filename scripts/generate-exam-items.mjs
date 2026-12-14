@@ -245,6 +245,37 @@ if (process.argv.includes('--rewrite')) {
   }
   process.exit(0);
 }
+// --lengthen-units: owner (15 Dec 2026) — one-line MCQ/EMQ scenarios in public/exam units become 45-90 word cases; stems that are only a sign, symptom, condition or result (no patient marker) stay short. Output overlay keyed unit|kind|set|vignette; sources untouched.
+export const isScenarioStem = (t) => /\d+[- ](year|month|week|day)s?[- ]old|\b(man|woman|boy|girl|infant|baby|child|patient|toddler|neonate|he|she|his|her|mother|father|presents?)\b/i.test(String(t));
+if (process.argv.includes('--lengthen-units')) {
+  const outFile = process.env.UNIT_LEN_OUT ?? 'public/exam/lengthened.json';
+  const have = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const todo = [];
+  for (const u of JSON.parse(readFileSync('public/exam/index.json', 'utf8')).units.map((x) => x.id)) {
+    const d = JSON.parse(readFileSync(`public/exam/${u}.json`, 'utf8'));
+    (d.emq ?? []).forEach((e, si) => e.vignettes.forEach((v, vi) => todo.push({ id: `${u}|emq|${si}|${vi}`, stem: v.stem, answer: e.options[v.answer] })));
+    (d.mcq ?? []).forEach((m, si) => todo.push({ id: `${u}|mcq|${si}|0`, stem: m.stem, answer: m.options[m.answer] }));
+  }
+  const work = todo.filter((x) => wc(x.stem) < 45 && isScenarioStem(x.stem) && !have[x.id]);
+  console.log(JSON.stringify({ unit_lengthen_todo: work.length }));
+  const tries = {};
+  for (let c = 0; c < calls && work.length; c++) {
+    const batch = work.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite each clinical scenario as one paragraph of 50-85 words (3-6 printed lines), Australian general practice. Keep every existing fact, age and sex; give the patient a first name. Add realistic detail: setting, presenting complaint with timing, relevant past history and medicines, social circumstances, examination findings with vital signs, and where useful a test result that does not on its own give the answer away. The stated answer must stay the single best answer. Never name the answer or diagnosis, no lists, no brand names. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      let ok = 0;
+      for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 45 && wc(t) <= 95 && !giveaway(t, x.answer) && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) { have[x.id] = t; ok++; } }
+      batch.forEach((x) => { if (!have[x.id] && (tries[x.id] = (tries[x.id] ?? 0) + 1) < 3) work.push(x); });
+      writeFileSync(outFile, JSON.stringify(have));
+      console.log(JSON.stringify({ call: c + 1, ok, of: batch.length, left: work.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
 if (process.argv.includes('--lengthen')) {
   const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';

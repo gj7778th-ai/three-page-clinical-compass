@@ -1,4 +1,6 @@
 # Open tasks (newest first)
+- Owner 15 Dec: lengthen one-line MCQ/EMQ scenarios (not sign/result-only stems) — background run, merge /tmp/unitlen/out.json into public/exam/lengthened.json.
+- Owner 15 Dec: duplicate scenario descriptions across stations/items — hide same-format copies.
 - Owner 15 Dec: review all pathway chapters for inaccuracies and step numbering.
 - Accuracy figures still unverified: psoas sign and McBurney point (Wagner 1996 abstract gives no figures; pallor and Murphy done)
 - Exam answer explanations: waiting on workspace credit

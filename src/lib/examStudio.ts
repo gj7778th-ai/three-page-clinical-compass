@@ -25,6 +25,16 @@ export async function loadStudioIndex(): Promise<StudioIndex> {
   }
   return index;
 }
+/** Owner 15 Dec 2026: items opening with the same scenario wording show once; the first (original-first) copy wins. */
+export function scenarioKey(item: Item): string {
+  const v = item['scenario'] ?? item['stem'] ?? item['case'] ?? item['brief'];
+  const t = typeof v === "string" ? v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : "";
+  return t.length > 40 ? t.slice(0, 160) : "";
+}
+export function dropDuplicateScenarios(items: Item[]): Item[] {
+  const seen = new Set<string>();
+  return items.filter((item) => { const k = scenarioKey(item); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; });
+}
 const cache = new Map<string, Item[]>();
 export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const hit = cache.get(f); if (hit) return hit;
@@ -38,7 +48,7 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
   await applyItemEdits(f, [...original, ...generated]);
-  const all = [...original, ...generated.filter((item) => !originalIds.has(item['id']))].map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
+  const all = dropDuplicateScenarios([...original, ...generated.filter((item) => !originalIds.has(item['id']))]).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
 }
 /** Key for owner/editor edits of one exam item (content_overrides kind "exam-item"). */
 export function itemEditKey(f: Format, item: Item): string { return `${f}:${String(item['id'] ?? item.sid)}`; }
