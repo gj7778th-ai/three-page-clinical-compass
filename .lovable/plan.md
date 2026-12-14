@@ -1,6 +1,6 @@
 # Plan: a more attractive look for the Atlas chapters
 
-Applies to the Atlas home, the Clinical plates page (all 13 picture chapters), the Signs page and the picture atlas guides (Clinical Picture Atlas, Radiology Album, pathology and haematology atlases). Words, pictures, numbering and your edit/replace/delete tools stay exactly as they are.
+Applies to the Atlas home, the Imaging chapters (Radiology Album, imaging pathways guides), the Pathology chapters (pathology and haematology atlases, imaging inside pathology), the Clinical plates page (all 13 picture chapters), the Signs page and the picture atlas guides (Clinical Picture Atlas, Radiology Album, pathology and haematology atlases). Words, pictures, numbering and your edit/replace/delete tools stay exactly as they are.
 
 ## Chapter opening
 - A dark-green banner across the top of each chapter with the chapter name, a one-line description and the picture count; a small white "GP ATLAS" badge in the corner (matches your picture banners; no yellow).
@@ -19,6 +19,12 @@ Applies to the Atlas home, the Clinical plates page (all 13 picture chapters), t
 
 ## Guide pages (picture atlases)
 - Section headings get coloured bands; figures get the same framed card look with captions underneath; pictures sized to fit the page.
+
+## Imaging and pathology chapters
+- Same dark-green chapter banner, with a cobalt line for imaging and a crimson line for pathology.
+- Each scan or slide in a framed card: title, short caption, and the type shown as a small tag (X-ray, CT, MRI, ultrasound, blood film, histology).
+- Pictures sit on a dark background for scans and a light one for slides, so detail is easier to see.
+- Headings within the chapter become a side contents list on desktop and a drop-down on phones.
 
 ## Phones
 - One picture per row with full-width cards; chips scroll sideways; banner text shrinks to fit.
