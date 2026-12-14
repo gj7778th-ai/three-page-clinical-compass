@@ -1,23 +1,44 @@
-# Tidy the picture plates and move misplaced lump topics
+# Apply the owner's guiding documents to every presentation sheet
 
-## What I found
-- "I have a lump in my testicle" (P909) sits in the Skin chapter because it belongs to the catalogue's "Lumps, bumps, cysts and soft-tissue masses" group. Its proper home is Men's Health, next to "I have testicular pain, swelling or a lump".
-- The same lump group also puts breast, abdominal and neck lumps under Skin. Lumps in the groin, armpit, back and palm are soft-tissue lumps, so they stay in Skin.
-- In the picture plates (401 in total), every plate has a title, but about 90 titles are file names rather than what the picture shows, for example "Poster_01", "P01_haematology_microbiology" or titles ending in "(1)". Several plates appear twice, such as the gut-brain axis posters in upper and lower case.
+You're right: the earlier batches added extra history questions and a fold-out box, but the sheets still don't follow your documents. This plan brings every sheet into line with the four documents: the Adaptive Consultation Template, the Universal Clinical Content Standard, the Universal Differential Diagnosis matrix, and the top-of-sheet wording template.
 
-## What I will do
-1. Move these sheets to their proper chapters. Their P numbers and links don't change.
-   - Testicular lump (P909) → Men's Health
-   - Breast lump (P908) → Women's Health
-   - Abdominal lump (P910) → Digestive System
-   - Neck lumps (P905, P2924) → Ears, Nose, Neck & Face
-2. Look at every plate whose title is a file name and give it a proper title from what the picture actually shows. Fix the GP ATLAS banner title text to match where it was printed from a file name.
-3. Check every plate sits in the right picture group, such as skin pictures under Dermatology and X-rays under Radiology, and move any that don't.
-4. Remove duplicate plates, keeping one copy of each picture.
-5. Check the Atlas and picture pages so that no plate shows without a title or caption, and no empty picture box shows to readers.
-6. Open the Book (Skin and Men's Health chapters) and the clinical plates page in the browser to confirm.
+## 1. New top of every sheet (no writing credit needed, all sheets at once)
+Every sheet opens with this block, in this order:
+- GP ATLAS | Presentation P###
+- The patient's words, written naturally and fitted to the type of visit. The opening line follows your table: "Doctor, I have…", "Doctor, I have pain in…", "Doctor, I need a medical certificate.", "Doctor, I am worried about my child.", "Doctor, something abnormal was found on my scan." and so on. Clumsy wording like "Doctor, i have premature ejaculation…" gets fixed.
+- Clinical presentation: the formal medical title, without assuming a diagnosis for symptom visits.
+- System and consultation type (A clinical, B non-clinical, C mixed).
+- Setting: general practice, urgent care or telehealth.
+- Other ways patients say it: 2–4 alternative phrasings.
+- First decision: well or unwell? If unwell or unstable, go to ABCDE and escalate. If well, go to focused assessment. This is left out of administrative, ethical and routine mental health sheets.
+- Immediate red flags and not-to-miss conditions, taken from the sheet's own red flags.
+- Then the discriminating questions and the structured consultation.
+
+The visit type is chosen automatically from the title using fixed rules: symptom, pain, injury, review of a known condition, test results, medicine review, health check, child, mental health, procedure, certificate, work injury, advice, sexual health, exposure, incidental finding or third-party concern. The wording is built from those rules and the existing title. Every sheet's other content stays as it is.
+
+## 2. Step 11 as your matrix, inside the sheet itself
+- Step 11 becomes "Differential diagnosis, recognition, investigation and management". It replaces the old four-group list in place on the sheet, not in a fold-out box.
+- Five coloured groups: A Common/likely (green), B Uncommon but important (amber), C Rare/very rare (purple), D Not to be missed (red), E Masquerades/atypical (blue).
+- Five columns: Condition | Cardinal features and distinguishing clues | Investigations and expected positive findings | Brief management | Disposition and follow-up.
+- Where no test is needed, the table says "Clinical diagnosis – no routine investigations required."
+- Rows don't split across printed pages. Every column belongs to its own row's condition, with no mixing between topics.
+- Not shown on administrative, counselling, certificate or medicolegal sheets. Those get your assessment, decision and action matrix instead.
+- Existing sheets: the conditions already listed in Step 11 are kept as the rows. Each row's features, tests with expected results, management and disposition are written per condition. This needs writing credit.
+
+## 3. Writing run that keeps its work
+- Writing happens in holding space and is added to the app after every 25 sheets, so nothing is lost. The last batch of about 100 was lost because it wrote directly.
+- Order: P484 first, as your worked example, then the chapters on your priority list, then the rest.
+- Each sheet passes checks before it's added: all five groups present, expected results for the tests, generic medicine names only, no mismatched rows.
+- Credit: 319 credits left at about 0.35 per sheet is roughly 850 sheets. When credit runs out, everything finished is added and you're told how many are left.
+
+## 4. Finish today's smaller items
+- Add "Back to chapter" to the pages that still lack it: ECG topics, emergency sheets, procedures, clinical plates, Atlas, Exam Studio pages and similar. It returns to the Book chapter you came from.
+- Black eye bars on real patient photos where the eyes show: find them, check by eye, add bars, and swap in the covered copies.
+
+## Order
+1 → 2 (layout) → P484 checked in the browser → 3 (run) → 4 alongside the run.
 
 ## Technical details
-- Edit `s` in src/data/catalogue.json for 905, 908, 909, 910 and 2924 to "@Men's Health", "@Women's Health", "@Digestive System" and "@Ears, Nose, Neck & Face". P numbers stay in presentation-numbers.json, and Prev/Next follow the new chapter. Add a test asserting chapterFor(909) is Men's Health.
-- Plates: public/data/uploaded-clinical-plates.json. Titles are corrected after viewing each image; duplicates are found by perceptual hash plus title, keeping the first entry. Where the banner text is a file name, re-stamp the image with Pillow, create a new asset pointer and replace the url. No backup copies.
-- Add a script check that fails on file-name-like titles (underscores, "(1)", "Poster_NN") and on duplicate sha256 values.
+- Top block: a new `sheetHeader.ts` (visit type rules and wording, tested), rendered at the top of page 1 in `Sheets.tsx`. Alternative phrasings and the system come from existing fields, plus title rules where those are missing.
+- Step 11: the renderer reads `template.ddxRows` (five tiers) in the Step 11 position, falling back to the old list when a sheet has no rows. The fold-out box no longer repeats the matrix.
+- Run: `template-rewrite.mjs` with `TPL_OUT=/tmp/tpl/<n>` and `TPL_LIMIT=25`, then `merge-template-batch.mjs` in the foreground and a commit after each batch. P484 goes first via `--only 484`.
