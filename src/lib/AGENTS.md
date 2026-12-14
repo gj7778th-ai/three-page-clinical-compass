@@ -35,3 +35,4 @@
 - Exam page step tags: tagExamSteps (src/lib/examStepTags.ts, tested) adds LOOK/FEEL/MOVE/LISTEN/TEST/COMPLETE/ALERT badges at display time; module words and order unchanged — why: no rebuild or reordering of owner exam text.
 - Consultation template A/B/C: consultTemplate() in src/lib/nonClinical.ts (tested), label on sheet page 1; ddx shown in 4 tiers via splitDdx — why: owner 13 Dec 2026 template rules (docs/consultation-template-rules.md).
 - Exam answer autosave: src/lib/answerAutosave.ts (device localStorage, per station/case key) used by CbdPlayer and StationWorkstation; StationPlayer keeps its own task-pad save — why: answers survive refresh with zero backend cost.
+- Abbreviations: src/lib/abbreviations.ts expands first use per page inside highlight() (display-only, tested) — why: owner rule, full words everywhere, no data rewrite.
