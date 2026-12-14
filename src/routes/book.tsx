@@ -1,3 +1,4 @@
+import { rememberChapter } from "@/lib/lastChapter";
 import { CLINICAL_PLATE_GROUPS, groupsByHome } from "@/lib/clinicalPlateGroups";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
@@ -102,8 +103,9 @@ function Index() {
     const h = decodeURIComponent(window.location.hash.slice(1));
     if (!h.startsWith("chapter-")) return;
     const c = presentationChapters.find((x) => chapterSlug(x.name) === h.slice(8));
-    if (!c) return;
-    setOpen("p:" + c.name);
+    const s = skills.find((x) => chapterSlug(x.name) === h.slice(8));
+    if (!c && !s) return;
+    setOpen(c ? "p:" + c.name : "s:" + s!.name);
     requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
   }, []);
   const showCond = useShowConditions();
@@ -163,7 +165,7 @@ function Index() {
   };
   let no = 0; // chapter numbers follow what is shown, with no gaps
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-5xl px-4 py-8" onClickCapture={(e) => { const sec = (e.target as HTMLElement).closest?.("section[id^='chapter-']"); if (sec && (e.target as HTMLElement).closest("a")) rememberChapter(sec.id); }}>
       <header className="sheet-header mb-6">
         <img src={emblem.url} alt="Vita Clinical Education" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" draggable={false} />
         <div>

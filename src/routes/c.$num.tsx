@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { splitDdx } from "@/lib/ddxTiers";
 import { GreenDrugs } from "@/components/GreenDrugs";
@@ -91,7 +92,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
     <main className="mx-auto max-w-6xl px-4 py-6">
       <OwnerToolbar kind="condition" id={String(base.n)} source={base} />
       <nav className="no-print mb-4 flex flex-wrap gap-2 sm:gap-4">
-        <Link to="/book" className="underline">← Back to book</Link>
+        <BackToChapter className="underline" />
         {(() => { const condOrder = conditions.map((x) => x.n).sort((a, b) => a - b); const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">
           {prev != null && <Link to="/c/$num" params={{ num: String(prev) }} className="rounded border px-3 py-1 font-semibold">‹ Previous</Link>}
           {next != null && <Link to="/c/$num" params={{ num: String(next) }} className="rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next ›</Link>}

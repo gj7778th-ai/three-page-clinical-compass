@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SIGN_IMAGES } from "@/lib/signs";
@@ -36,7 +37,7 @@ function Page() {
     <main className="mx-auto max-w-6xl px-4 py-6" onDoubleClick={(e) => { if (e.target instanceof HTMLImageElement) setPicture({ src: e.target.src, title: e.target.alt }); }}>
       <Dialog open={!!picture} onOpenChange={(open) => { if (!open) setPicture(null); }}><DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>{picture?.title}</DialogTitle></DialogHeader>{picture && <img src={picture.src} alt={picture.title} className="max-h-[72vh] w-full object-contain" />}</DialogContent></Dialog>
       <nav className="no-print mb-4 flex gap-4">
-        <Link to="/book" className="underline">← Back to book</Link>
+        <BackToChapter className="underline" />
         <Link to="/exam" className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next › Physical examination</Link>
       </nav>
 

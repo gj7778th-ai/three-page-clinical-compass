@@ -22,3 +22,5 @@
 - Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
 - Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.
 - Owner 14 Dec: internal error report on /guide/clinical-picture-atlas — investigate.
+- Owner 14 Dec: every page needs a 'Back to chapter' button (not 'Back to Book').
+- Owner 14 Dec: real patient photos with visible eyes need black eye bars (Atlas and plates).

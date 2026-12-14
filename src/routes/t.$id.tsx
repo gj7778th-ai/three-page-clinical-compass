@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { topicFiles, topicMeta } from "@/lib/topics";
 import { useShowProcedures } from "@/lib/devPreview";
@@ -37,7 +38,7 @@ function TopicPage() {
   );
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
+      <BackToChapter className="text-sm underline" />
       <p className="mt-2 text-sm text-muted-foreground">{d.part} · {d.chapter} · {id}</p>
       <h1 className="font-display text-3xl font-bold text-primary">{d.title}</h1>
       <article className="ref-doc mt-4" dangerouslySetInnerHTML={{ __html: d.html ?? "" }} />
