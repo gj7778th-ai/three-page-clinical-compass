@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import data from "@/data/refs/amc-topics.json";
 import numbers from "@/data/presentation-numbers.json";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/amc-topics")({
 function AmcTopics() {
   const groups = [...new Set(topics.map((t) => t.discipline))];
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-5xl px-4 py-8"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/book" className="text-sm underline text-muted-foreground">Contents</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Misc topics</h1>
       <p className="mt-2 text-sm text-muted-foreground">Topics by discipline. Focused examinations are on the <Link to="/exam/$slug" params={{ slug: "amc-stations" }} className="underline">misc examination stations</Link> page; practise stations in the Misc topics bank in <Link to="/exam-studio" className="underline">Exam Studio</Link>.</p>

@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { Fragment } from "react";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
@@ -73,7 +74,7 @@ function EmergencySheet() {
   const meds = (Array.isArray(s["medications"]) ? s["medications"] : []).filter((m): m is Row => !!m && typeof m === "object");
   const drugNames = meds.map((m) => String(m["drug"] ?? "")).filter(Boolean);
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+    <main className="mx-auto max-w-5xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/emergencies" className="text-sm text-muted-foreground hover:underline">← Emergencies in Primary Care</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{s.id} · {s.title}</h1>
       <p className="text-sm text-muted-foreground">{s.category}</p>

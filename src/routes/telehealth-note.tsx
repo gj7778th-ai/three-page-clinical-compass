@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -58,7 +59,7 @@ function NotePage() {
   const text = () => ["TELECONSULTATION NOTE — " + new Date().toLocaleString("en-AU"), ...SECTIONS.map((s) => `\n${s.title.toUpperCase()}\n` + s.fields.map((f) => `${f.label}: ${v[f.k]?.trim() || "—"}`).join("\n"))].join("\n");
   const copy = async () => { try { await navigator.clipboard.writeText(text()); setMsg("Note copied — paste into your clinical software."); } catch { setMsg("Copy failed — select the preview text below and copy manually."); } };
   return (
-    <main className="mx-auto max-w-4xl px-4 py-6">
+    <main className="mx-auto max-w-4xl px-4 py-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/guide" className="text-sm underline">← Clinical Guides</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">Teleconsultation Note Template</h1>
       <p className="mb-3 rounded border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900">Nothing you type is saved or sent; it stays on this page until you leave.</p>

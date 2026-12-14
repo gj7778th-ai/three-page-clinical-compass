@@ -50,6 +50,7 @@ if (import.meta.main) {
   const root = process.cwd(); let jobs = process.argv.slice(2);
   if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))))
     .filter((id) => { try { const sh = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${id.padStart(4, '0')}.json`), 'utf8')); if (process.env.TPL_NEW_ONLY && sh.template?.historyQuestions?.length) return false; return !isComplete(sh.template, sh.presentation); } catch { return false; } });
+  if (jobs.length > 1) { try { const pr = JSON.parse(readFileSync(resolve(root, 'drafts/ai-generated/priority.json'), 'utf8')).map(String); jobs.sort((x, y) => ((pr.indexOf(x) + 1 || 1e9) - (pr.indexOf(y) + 1 || 1e9))); } catch {} }
   if (process.env.TPL_LIMIT) jobs = jobs.slice(0, Number(process.env.TPL_LIMIT));
   const { consultTemplate } = await import('../src/lib/nonClinical.ts');
   const res = [];
