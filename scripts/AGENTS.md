@@ -61,3 +61,4 @@
 - Owner genetics chapter: build-genetics-gp-chapter.py (drafts/chat-extracts/raw/genetics-gp-chapter.txt → public/chat-guides/genetics-gp-chapter.html; FORCE table fixes checked by eye; every source word kept) — why: owner wants nothing omitted.
 - Imaging pathways guide: build-imaging-pathways.py (own words, cited) — why: static, bundle-free.
 - template-rewrite.mjs: skip and pre-write gate share isComplete(); run in TPL_LIMIT batches to TPL_OUT, then scripts/merge-template-batch.mjs <dir> adds them — why: a wiped long run lost all output on 13 Dec.
+- template-rewrite.mjs batch runs write straight into src/data/pres (TPL_NOBACKUP=1, no TPL_OUT) so work survives a credit stop — why: owner 14 Dec, save work if credit runs out.

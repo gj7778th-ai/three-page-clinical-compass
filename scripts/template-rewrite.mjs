@@ -36,7 +36,7 @@ export async function rewriteOne(root, id, tpl) {
     input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
   const t = JSON.parse(textOf(r)); t.template = tpl;
   const held = checkTemplate(t, sheet.presentation); if (held.length) return { id, held };
-  const bk = process.env.TPL_OUT ? null : resolve(root, 'drafts/ai-generated/enrich-backup');
+  const bk = process.env.TPL_OUT || process.env.TPL_NOBACKUP ? null : resolve(root, 'drafts/ai-generated/enrich-backup');
   if (bk) { mkdirSync(bk, { recursive: true });
   const bkFile = resolve(bk, `${String(id).padStart(4, '0')}.json`); if (!existsSync(bkFile)) copyFileSync(file, bkFile); }
   sheet.template = sheet.template && !t.ddxRows && !t.issues ? { ...sheet.template, historyQuestions: t.historyQuestions } : t; sheet.aiDrafted = sheet.aiDrafted?.includes('*') ? sheet.aiDrafted : [...new Set([...(sheet.aiDrafted ?? []), 'template'])];
@@ -54,7 +54,7 @@ if (import.meta.main) {
   const res = [];
   for (let i = 0; i < jobs.length; i += 6) res.push(...await Promise.all(jobs.slice(i, i + 6).map(async (j) => {
     const id = Number(j); const s = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${String(id).padStart(4, '0')}.json`), 'utf8'));
-    try { const r = await rewriteOne(root, id, consultTemplate(id, s.presentation)); console.error(JSON.stringify(r)); return r; } catch (e) { if (/payment|402/i.test(e.message)) { console.error('payment_required'); process.exit(3); } return { id, error: String(e.message).slice(0, 120) }; }
+    try { const r = await rewriteOne(root, id, consultTemplate(id, s.presentation)); console.error(JSON.stringify(r)); return r; } catch (e) { if (/payment|402/i.test(e.message)) { console.error('payment_required'); if (!process.env.TPL_OUT) syncSheetAssets(root); process.exit(3); } return { id, error: String(e.message).slice(0, 120) }; }
   })));
   if (!process.env.TPL_OUT) syncSheetAssets(root);
   console.log(JSON.stringify(res));
