@@ -22,3 +22,15 @@
 - Run `scripts/template-rewrite.mjs --all` in background batches with `TPL_OUT=/tmp/tpl/<batch>`, `TPL_LIMIT`, priority order from `drafts/ai-generated/priority.json`; merge staged results into `src/data/pres` in the foreground, ≤50 per merge, then sync sheet assets.
 - Small fix first (known gotcha): share one completeness check so an empty `historyQuestions` list or missing `ddxRows` never counts as finished, in both the skip decision and pre-write validation.
 - Stop on payment_required (exit 3); commit after each merged block.
+
+## Pending jobs carried alongside (no writing credit)
+While the sheet run works in the background, these open items get finished:
+- "Back to chapter" button on the remaining pages (templates, AMC topics, ECG, clinical plates, posters, emergencies, procedures, GP domains, telehealth note).
+- Black eye bars on real patient photos with visible eyes.
+- Internal error on the clinical picture atlas guide page.
+- Step 11 stacked cards on phones.
+- Atlas home tiles with preview pictures and side contents list on guide pages.
+- Fix double banner on recaptioned plates.
+- Check the new plates show on sheets, plus the vertigo sheet and the ENT and Mental Health picture chapters.
+- Recover lost batch-3 sheets at no cost.
+Items needing credit (exam explanations, longer case stems, new presentations) wait until after the sheet run, and only if credit remains.
