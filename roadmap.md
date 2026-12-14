@@ -11,6 +11,10 @@
 - [ ] Step 11 Clinical Decision Matrix (5 coloured groups × 5 columns, owner upload 14 Dec) — needs AI writing credit for per-row columns; background sheet run stopped (exit 3).
 
 ## Open (14 Dec 2026)
+- Done 14 Dec: owner genetics chapter (12 Dec upload) in full at /guide/genetics-gp-chapter, tables rebuilt, every word kept; consultation/Step 11 uploads kept word for word in docs/.
+- Done 14 Dec: imaging pathways guide, bulk picture uploader on /owner, sheet picture spaces limited to Examination/Investigations + owner plate, 13 open-licence dislocation X-rays.
+- Build new presentations (owner 14 Dec) — needs AI writing credit for new sheets.
+- Still open: eye signs 045–049 (no pictures supplied), college topic gap questions.
 - Pull open-licence (public domain / CC-BY) pictures to illustrate sheets, guides and exam material, with source and licence noted.
 - Dislocation pictures (shoulder, knee, hip, ankle) and exam look-alikes from open-licence sources — Wikimedia rate-limited the sandbox on 14 Dec; retry.
 - Done 14 Dec: shingles/HZO pictures in atlas + 3 picture MCQs and a KFP; step bands taller/bold; station checklists as bullet points.

@@ -58,3 +58,5 @@
 - Owner teaching pictures: pointers in src/assets/uploaded-teaching; guide placements by scripts/add-teaching-pictures.py (idempotent markers, rerun after rebuilding those guides); sheet placements in presentationPictures.ts — why: one place per kind, nothing in the bundle.
 - Owner template fields: scripts/template-rewrite.mjs adds only sheet.template (A/B/C fields + historyQuestions), shown in TemplateDetails and HistoryFull; TPL_OUT=<dir> --all collects outside the project for later merge — why: owner 13 Dec 2026, adapt without changing existing words.
 - Exam picture items: img/caption on MCQ/KFP entries in public/exam/recovered.json become illustration in import-exam-studio.py — why: owner pictures in questions, IDs unchanged.
+- Owner genetics chapter: build-genetics-gp-chapter.py (drafts/chat-extracts/raw/genetics-gp-chapter.txt → public/chat-guides/genetics-gp-chapter.html; FORCE table fixes checked by eye; every source word kept) — why: owner wants nothing omitted.
+- Imaging pathways guide: build-imaging-pathways.py (own words, cited) — why: static, bundle-free.

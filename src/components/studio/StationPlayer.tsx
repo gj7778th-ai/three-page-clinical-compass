@@ -272,7 +272,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           const prompted = taskDraft[`${st.key}-prompted`] === "1";
           return current ? (
             <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
-              <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
+              <h4 className="text-base font-bold text-primary">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
               {st.task && <Points text={st.task} className="text-base text-foreground" />}
               <textarea
                 rows={6}
