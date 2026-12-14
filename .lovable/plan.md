@@ -19,6 +19,7 @@ Most of yesterday's (13 Dec) orders are already built and saved: adaptive histor
 ## 4. Bulk picture uploader with dark-green banner
 - A drag-and-drop uploader on the Owner dashboard: 50–100 pictures at once, matched to sheets and stations by filename or a chosen destination, with progress and retry.
 - Every picture gets the dark-green "GP ATLAS" banner with its own title, stamped into the file and repeated as a header above it in the app.
+- Place every picture you have uploaded (earlier archives included) where it belongs, mainly: physical examination sheets and exam modules, the main Atlas page (visual signs, dermatology, genetics), the Radiology Album (X-rays, CT, MRI, ultrasound, ECG) and the pathology atlas on the main Atlas page (pathology pictures stay out of the pathology guides). Duplicates are skipped; procedure diagrams go to procedures only.
 - Stamp and place the pictures you have already sent: the 9 unique posters, the 37 pictures in medical_images_01–10, the gut–brain picture, and add eye signs 045–049 (ptosis, ectropion, entropion, hordeolum, chalazion) to Signs.
 
 ## 5. Open-licence pictures for questions and stations
