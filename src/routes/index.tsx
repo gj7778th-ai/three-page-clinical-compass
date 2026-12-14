@@ -33,8 +33,11 @@ function Card({ p, i = 0 }: { p: HubProject; i?: number }) {
       {p.coming_soon && <div className="mt-3 inline-block rounded-full border px-3 py-0.5 text-xs uppercase tracking-widest">Coming soon</div>}
     </>
   );
-  const style = { background: `linear-gradient(135deg, ${ACCENTS[i % ACCENTS.length]}, ${ACCENTS[(i + 1) % ACCENTS.length]})` };
-  const cls = "block h-full min-h-56 rounded-xl p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5";
+  const atlas = p.title === "GP Atlas";
+  const style = atlas
+    ? { background: "radial-gradient(circle at 85% 10%, rgba(255,255,255,0.22), transparent 45%), linear-gradient(135deg, #065f46, #0f766e)" }
+    : { background: `linear-gradient(135deg, ${ACCENTS[i % ACCENTS.length]}, ${ACCENTS[(i + 1) % ACCENTS.length]})` };
+  const cls = "block h-full min-h-56 rounded-xl p-8 text-left text-primary-foreground shadow-lg transition hover:-translate-y-0.5" + (atlas ? " ring-1 ring-emerald-300/40 hover:shadow-xl hover:brightness-110" : "");
   if (!p.url) return <div className={cls + " opacity-90"} style={style}>{inner}</div>;
   if (p.url.startsWith("/")) return <a href={p.url} className={cls} style={style}>{inner}</a>;
   return <a href={p.url} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>;
