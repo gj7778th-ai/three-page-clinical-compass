@@ -16,8 +16,7 @@ export function TemplateDetails({ t, withHistory }: { t?: Row; withHistory?: boo
         {t.questionLinks?.length ? <div><b>Discriminating questions → what the answer means</b>
           <table className="grid-t"><tbody>{t.questionLinks.map((q: Row, i: number) => q.answers?.map((a: Row, j: number) => <tr key={i + "-" + j}>{j === 0 ? <td className="lbl" rowSpan={q.answers.length}>{q.q}</td> : null}<td>{a.answer}</td><td className="text-sec-blue">{a.pointsTo}</td><td>{a.why}</td></tr>))}</tbody></table></div> : null}
         {t.investigationRationale?.length ? <div><b>Why each test</b><T head={["Test", "Why", "Positive result", "Changes care"]} rows={t.investigationRationale} keys={["test", "why", "positive", "changes"]} /></div> : null}
-        {t.ddxRows?.length ? <div><b>Differentials – features, clues, tests, care</b>
-          <table className="grid-t"><tbody>{TIERS.flatMap(([k, label, c]) => t.ddxRows.filter((r: Row) => r.tier === k).map((r: Row, i: number) => <tr key={k + i}><td className={`lbl ${c}`}>{label}: {r.condition}</td><td>{r.features}</td><td>{r.discriminator}</td><td>{r.tests}</td><td className="text-sec-green">{r.management}</td></tr>))}</tbody></table></div> : null}
+        {/* Differentials now render as the Step 11 matrix in the sheet itself. */}
         {t.medicines?.length ? <div><b>Medicine details</b><T head={["Medicine", "Dose", "Route", "How often", "Duration", "Side effects", "Avoid if", "Monitor"]} rows={t.medicines} keys={["drug", "dose", "route", "frequency", "duration", "adverse", "contraindications", "monitoring"]} /></div> : null}
         {t.issues?.length ? <div><b>Issue → need → solution</b><T head={["Issue", "Need", "Solution"]} rows={t.issues} keys={["issue", "need", "solution"]} /></div> : null}
         {t.duties?.length ? <div><b>Legal, ethical and professional duties</b><T head={["Duty", "Detail", "Source"]} rows={t.duties} keys={["duty", "detail", "source"]} /></div> : null}

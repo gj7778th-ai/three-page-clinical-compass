@@ -698,6 +698,335 @@
  ],
  "n": 54,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Reason for review",
+    "q": "What prompted the review, and is there a particular result or family event worrying you?",
+    "why": "Identifies priorities and previous information."
+   },
+   {
+    "area": "Known cardiovascular disease",
+    "q": "Have you ever had a heart attack, angina, stroke, TIA, peripheral artery disease or a vascular procedure?",
+    "why": "Established CVD requires secondary prevention, not primary-prevention risk calculation."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "Have you had chest pressure or pain? When did it start, what brings it on, how long does it last, and does rest relieve it?",
+    "why": "Distinguishes possible acute or exertional ischaemia from an asymptomatic review."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you noticed breathlessness with activity, when lying flat or at night, or new ankle swelling?",
+    "why": "Identifies possible cardiac disease requiring assessment."
+   },
+   {
+    "area": "Neurological and limb symptoms",
+    "q": "Have you had sudden weakness, facial droop or speech loss, or calf pain brought on by walking and relieved by rest?",
+    "why": "Identifies possible cerebrovascular or peripheral arterial disease."
+   },
+   {
+    "area": "Palpitations and syncope",
+    "q": "Have you had a racing or irregular heartbeat, fainting or near-fainting, especially during exertion?",
+    "why": "Identifies possible arrhythmia or structural heart disease."
+   },
+   {
+    "area": "Medical history",
+    "q": "Have you been told you have high blood pressure, diabetes, kidney disease, high cholesterol or an inflammatory condition?",
+    "why": "Identifies calculator inputs and risk modifiers."
+   },
+   {
+    "area": "Family history",
+    "q": "Have close relatives had early heart disease, stroke, very high cholesterol, tendon lumps or unexplained sudden death? At what ages?",
+    "why": "Raises suspicion of inherited risk or familial hypercholesterolaemia."
+   },
+   {
+    "area": "Smoking and vaping",
+    "q": "Do you smoke or vape now, or have you previously? How much and for how long? Would you like help to stop?",
+    "why": "Smoking affects risk estimation and guides cessation support."
+   },
+   {
+    "area": "Alcohol and other substances",
+    "q": "How many standard drinks do you usually have, and do you use stimulants, anabolic steroids or other non-prescribed substances?",
+    "why": "Identifies exposures that may affect blood pressure and cardiovascular risk."
+   },
+   {
+    "area": "Lifestyle and impact",
+    "q": "What does a usual day of eating and activity look like, and do pain, breathlessness, work or caring responsibilities limit activity?",
+    "why": "Supports a feasible, individualised prevention plan."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you snore loudly, stop breathing during sleep or feel sleepy during the day?",
+    "why": "Suggests obstructive sleep apnoea, particularly with hypertension."
+   },
+   {
+    "area": "Medicines and reproductive history",
+    "q": "What prescribed medicines, supplements and over-the-counter drugs do you take? Where relevant, are you pregnant, breastfeeding or planning pregnancy, or have you had pre-eclampsia or gestational diabetes?",
+    "why": "Identifies interactions, treatment constraints and additional risk information."
+   },
+   {
+    "area": "Identity, preferences and access",
+    "q": "Do you identify as Aboriginal or Torres Strait Islander? What would help you understand and act on your results, including an interpreter, costs or follow-up access?",
+    "why": "Supports appropriate assessment and culturally safe shared decision-making."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you already had a heart attack, stroke or other vascular disease?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Established cardiovascular disease",
+      "why": "Use secondary-prevention management rather than the primary-prevention calculator."
+     },
+     {
+      "answer": "No known disease",
+      "pointsTo": "Primary-prevention assessment",
+      "why": "Check eligibility and clinically determined high-risk conditions before calculation."
+     }
+    ]
+   },
+   {
+    "q": "Does chest pressure occur with exertion or persist at rest?",
+    "answers": [
+     {
+      "answer": "New, persistent or occurring at rest",
+      "pointsTo": "Possible acute coronary syndrome",
+      "why": "Requires emergency assessment."
+     },
+     {
+      "answer": "Reproducibly with exertion and relieved by rest",
+      "pointsTo": "Possible stable angina",
+      "why": "Requires prompt diagnostic assessment rather than screening alone."
+     }
+    ]
+   },
+   {
+    "q": "Have you or close relatives had very high cholesterol or early heart disease?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with tendon lumps",
+      "pointsTo": "Familial hypercholesterolaemia",
+      "why": "An inherited lipid disorder may require specialist assessment and family testing."
+     }
+    ]
+   },
+   {
+    "q": "Have you been told you have diabetes or kidney disease?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetes or chronic kidney disease",
+      "why": "Review eGFR and urine albumin; some findings confer clinically determined high risk."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore, stop breathing in sleep or feel excessively sleepy by day?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible obstructive sleep apnoea",
+      "why": "Sleep assessment may be warranted, especially with difficult-to-control blood pressure."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Lipid profile",
+    "why": "Total cholesterol and HDL-C inform the risk calculator; LDL-C guides lipid management.",
+    "positive": "Markedly elevated LDL-C or total cholesterol suggests possible inherited dyslipidaemia, but does not alone confirm familial hypercholesterolaemia.",
+    "changes": "Assess secondary causes and family history; consider specialist referral and lipid-lowering treatment according to risk."
+   },
+   {
+    "test": "HbA1c or fasting plasma glucose",
+    "why": "Detects diabetes when indicated and informs cardiovascular risk assessment.",
+    "positive": "A result in the diabetic range generally requires confirmation on another day if unequivocal hyperglycaemia is absent.",
+    "changes": "Confirm the diagnosis and provide diabetes-specific cardiovascular and kidney care."
+   },
+   {
+    "test": "Creatinine, eGFR and urine albumin-to-creatinine ratio",
+    "why": "Assesses kidney disease and provides a baseline for selected medicines.",
+    "positive": "Reduced eGFR or albuminuria may indicate kidney disease; persistence must be established to diagnose chronic disease.",
+    "changes": "Confirm abnormalities, review guideline-defined high-risk criteria and adjust treatment and monitoring."
+   },
+   {
+    "test": "Home or ambulatory blood pressure monitoring",
+    "why": "Confirms elevated clinic readings and assesses white-coat or masked hypertension.",
+    "positive": "Persistently elevated out-of-office readings support hypertension.",
+    "changes": "Guide treatment decisions and assess response."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Investigates symptoms, an irregular pulse or suspected cardiac disease; not a routine substitute for risk assessment.",
+    "positive": "An arrhythmia, ischaemic changes or possible previous infarction needs clinical interpretation.",
+    "changes": "Urgency and further testing depend on symptoms and findings; Q waves alone do not confirm a prior infarction."
+   },
+   {
+    "test": "Coronary artery calcium score",
+    "why": "May help selected intermediate-risk adults when the preventive treatment decision remains uncertain.",
+    "positive": "Coronary calcium indicates calcified plaque; a zero score does not exclude non-calcified plaque.",
+    "changes": "Discuss the result alongside other risk factors and patient preferences; do not use it to exclude acute coronary syndrome."
+   },
+   {
+    "test": "Thyroid-stimulating hormone",
+    "why": "Consider when dyslipidaemia is unexplained or symptoms suggest hypothyroidism.",
+    "positive": "An elevated result may suggest hypothyroidism and requires interpretation with thyroid hormone testing.",
+    "changes": "Assess and treat thyroid dysfunction where appropriate, then reassess lipids."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Primary hypertension",
+    "features": "Often asymptomatic; persistently elevated blood pressure.",
+    "discriminator": "Elevated readings persist outside the clinic.",
+    "tests": "Standardised clinic and home or ambulatory blood pressure; kidney function and urine ACR.",
+    "management": "Lifestyle measures and individualised blood pressure-lowering therapy."
+   },
+   {
+    "tier": "common",
+    "condition": "Polygenic dyslipidaemia",
+    "features": "Elevated atherogenic lipids, often without symptoms.",
+    "discriminator": "Lipid elevation without a convincing familial hypercholesterolaemia phenotype.",
+    "tests": "Lipid profile; assess secondary causes when indicated.",
+    "management": "Dietary support and lipid-lowering treatment according to absolute risk and patient preferences."
+   },
+   {
+    "tier": "common",
+    "condition": "Type 2 diabetes",
+    "features": "Often asymptomatic; may present with thirst, polyuria or weight loss.",
+    "discriminator": "Persistent glucose or HbA1c elevation in the diagnostic range.",
+    "tests": "HbA1c or plasma glucose, with confirmation when required.",
+    "management": "Individualised diabetes care and cardiovascular and kidney risk reduction."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic kidney disease",
+    "features": "Often asymptomatic, with reduced eGFR or albuminuria.",
+    "discriminator": "Kidney abnormalities persist for at least 3 months.",
+    "tests": "Repeat eGFR and urine ACR; investigate cause.",
+    "management": "Address cause, cardiovascular risk and kidney-protective care; refer when indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heterozygous familial hypercholesterolaemia",
+    "features": "Marked LDL-C elevation, family history of premature coronary disease or tendon xanthomas.",
+    "discriminator": "Inherited pattern and persistent marked LDL-C elevation after assessment of secondary causes.",
+    "tests": "Lipid profile and clinical diagnostic assessment; consider genetic testing through a specialist.",
+    "management": "Lipid-lowering treatment, specialist input and cascade testing of relatives."
+   },
+   {
+    "tier": "rare",
+    "condition": "Primary aldosteronism",
+    "features": "Hypertension that is difficult to control, sometimes with hypokalaemia.",
+    "discriminator": "Inappropriately high aldosterone relative to renin.",
+    "tests": "Aldosterone-to-renin ratio under appropriate preparation; specialist-directed confirmatory testing.",
+    "management": "Specialist-directed treatment according to subtype."
+   },
+   {
+    "tier": "veryRare",
+    "condition": "Homozygous familial hypercholesterolaemia",
+    "features": "Very high LDL-C and xanthomas or atherosclerotic disease from childhood.",
+    "discriminator": "Severe early-onset phenotype, often with affected relatives.",
+    "tests": "Lipid profile and specialist genetic assessment.",
+    "management": "Urgent lipid specialist care and intensive lipid lowering."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New or persistent chest pressure, sometimes with sweating, nausea or breathlessness.",
+    "discriminator": "Symptoms may occur at rest or persist and require emergency assessment.",
+    "tests": "Emergency ECG and serial troponin testing.",
+    "management": "Call 000 for suspected acute symptoms; arrange emergency assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypertensive emergency",
+    "features": "Severely elevated blood pressure with acute neurological, cardiac, renal or visual symptoms.",
+    "discriminator": "Acute target-organ injury, not the blood pressure reading alone.",
+    "tests": "Emergency assessment targeted to suspected organ injury.",
+    "management": "Call 000 for suspected acute end-organ damage; hospital treatment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "atorvastatin",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated; review response",
+    "adverse": "Myalgia, gastrointestinal symptoms; rarely serious muscle injury.",
+    "contraindications": "Active liver disease, pregnancy or breastfeeding; check interactions before prescribing.",
+    "monitoring": "Baseline lipids and liver function; repeat lipids after starting or changing dose. Check CK if significant muscle symptoms occur.",
+    "source": "Australian Medicines Handbook; Australian guideline for assessing and managing cardiovascular disease risk, 2023"
+   },
+   {
+    "drug": "ezetimibe",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated; review response",
+    "adverse": "Abdominal discomfort, diarrhoea; liver enzyme elevations can occur with a statin.",
+    "contraindications": "Hypersensitivity; consider pregnancy and breastfeeding status and the contraindications of any accompanying statin.",
+    "monitoring": "Repeat lipid profile after initiation; monitor liver function as indicated with statin therapy.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "perindopril",
+    "dose": "5 mg perindopril arginine; a lower starting dose may be appropriate in older people or kidney impairment",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated; titrate to response",
+    "adverse": "Cough, dizziness, hyperkalaemia, kidney function deterioration; rarely angioedema.",
+    "contraindications": "Pregnancy, previous ACE inhibitor-associated angioedema and bilateral renal artery stenosis.",
+    "monitoring": "Blood pressure, creatinine and potassium at baseline and 1–2 weeks after starting or increasing the dose.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "amlodipine",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated; titrate to response",
+    "adverse": "Ankle oedema, flushing, headache and dizziness.",
+    "contraindications": "Severe hypotension or cardiogenic shock.",
+    "monitoring": "Blood pressure, postural symptoms and ankle oedema.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new or persistent chest pressure, sudden stroke symptoms, severe breathlessness, or collapse.",
+    "Severe blood pressure elevation with acute chest pain, breathlessness, neurological symptoms or visual loss needs emergency assessment.",
+    "Seek urgent medical assessment for severe muscle pain or weakness, particularly with dark urine while taking a statin."
+   ],
+   "amber": [
+    "Arrange prompt assessment for new exertional chest discomfort, worsening breathlessness or calf pain on walking.",
+    "Contact the practice for troublesome muscle symptoms, dizziness, medication side effects or consistently high home blood pressure.",
+    "Discuss pregnancy or pregnancy plans promptly when taking lipid-lowering or blood pressure medicines; do not change prescribed treatment without advice."
+   ],
+   "green": [
+    "Agree on a written prevention plan, practical lifestyle goals and a review date.",
+    "After starting or changing treatment, review blood pressure, tolerance and relevant blood tests.",
+    "Reassess cardiovascular risk sooner if major risk factors or health status change."
+   ]
+  },
+  "pearls": [
+   "Check for established CVD and guideline-defined clinically determined high risk before using the primary-prevention calculator.",
+   "Use the current Australian CVD Risk Calculator and guideline; interpret the estimate alongside risk modifiers and the person's preferences.",
+   "High absolute risk supports preventive pharmacotherapy, but blood pressure treatment must be individualised; do not prescribe an antihypertensive automatically when blood pressure is low or normal.",
+   "A calcium score of zero does not exclude non-calcified plaque or automatically justify deferring statins.",
+   "Do not diagnose diabetes from a single abnormal result in an asymptomatic person without appropriate confirmation.",
+   "Urine ACR thresholds in the existing sheet are inconsistent; use current guideline criteria and confirm persistent abnormalities.",
+   "The existing sheet contains inconsistent Heart Health Check item numbers and superseded care-plan items; verify current eligibility, descriptors and claiming rules with Services Australia and MBS Online.",
+   "A resting ECG does not reliably exclude coronary disease, and pathological Q waves alone do not confirm previous myocardial infarction."
+  ]
+ }
 }

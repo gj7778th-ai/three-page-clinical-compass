@@ -24,3 +24,4 @@
 - Owner 14 Dec: internal error report on /guide/clinical-picture-atlas — investigate.
 - Owner 14 Dec: every page needs a 'Back to chapter' button (not 'Back to Book').
 - Owner 14 Dec: real patient photos with visible eyes need black eye bars (Atlas and plates).
+- Owner 14 Dec: no more credit-using writing until owner says; recover lost batch-3 sheets at no cost.

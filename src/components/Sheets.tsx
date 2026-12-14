@@ -21,6 +21,9 @@ export function FitSheet({ children }: { children: ReactNode }) {
 }
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
+import { SheetOpening } from "./SheetOpening";
+import { patientWords } from "@/lib/sheetHeader";
+import { Step11Matrix } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
@@ -91,7 +94,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
     <header className="sheet-header">
       <span className="text-[22pt]">❤</span>
       <div>
-        <div className="sheet-title">“{(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
+        <div className="sheet-title">“{patientWords(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
         <div className="font-display text-[10pt] font-semibold">{sub}</div>
         {/* AI-drafted notice hidden: owner reviews each sheet (6 Dec 2026) */}
         <div className="text-[7pt] font-semibold">{TEMPLATE_LABEL[consultTemplate(p.number, p.presentation)]}</div>
@@ -112,6 +115,7 @@ export function SheetOne({ p }: { p: Presentation }) {
     <>
     <FitSheet>
       <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
+      <SheetOpening p={p} triage={!nc && triage} />
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="sheet-triage grid grid-cols-[1fr_2.6fr] items-start gap-[1.5mm]">
           {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
@@ -227,7 +231,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
-      <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
+      {(p as any).template?.ddxRows?.length && (p as any).template.template !== "B" ? <Sec n="11" title="Differential diagnosis, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template.ddxRows} masquerades={p.masquerades} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">
           {(() => { const c = splitDdx(d.common), l = splitDdx(d.lessCommon), r = splitDdx(d.rare); const nm = [...c.mustNotMiss, ...l.mustNotMiss, ...r.mustNotMiss]; return [["Common / Likely", c.other, "bg-sec-green"], ["Less Common", l.other, "bg-sec-orange"], ["Rare / Very Rare", r.other, "bg-sec-purple"], ["Must Not Miss", nm, "bg-sec-red"]].filter(([, list]) => (list as string[]).length); })().map(([t, list, bg]) => (
             <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
@@ -236,7 +240,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
             </div>
           ))}
         </div>
-      </Sec>
+      </Sec>}
       {(p.masquerades?.length || p.notToBeMissed?.length) ? (
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
           <Sec title="Masquerades to Rule Out (Murtagh)" color="orange">
