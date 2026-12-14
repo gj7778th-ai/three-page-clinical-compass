@@ -25,10 +25,13 @@ export function checkTemplate(t, title) {
   return p;
 }
 
+// One completeness rule for skipping and for the pre-write gate (codebase gotcha 1).
+export function isComplete(t, title) { return !!(t && t.template && Array.isArray(t.historyQuestions) && t.historyQuestions.length && !checkTemplate(t, title).length); }
+
 export async function rewriteOne(root, id, tpl) {
   const file = resolve(root, 'src/data/pres', `${String(id).padStart(4, '0')}.json`);
   const sheet = JSON.parse(readFileSync(file, 'utf8'));
-  if (sheet.template?.historyQuestions && !process.env.FORCE) return { id, skipped: 'has template' };
+  if (isComplete(sheet.template, sheet.presentation) && !process.env.FORCE) return { id, skipped: 'has template' };
   const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } },
     input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
   const t = JSON.parse(textOf(r)); t.template = tpl;
@@ -44,7 +47,9 @@ export async function rewriteOne(root, id, tpl) {
 
 if (import.meta.main) {
   const root = process.cwd(); let jobs = process.argv.slice(2);
-  if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))));
+  if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))))
+    .filter((id) => { try { const sh = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${id.padStart(4, '0')}.json`), 'utf8')); return !isComplete(sh.template, sh.presentation); } catch { return false; } });
+  if (process.env.TPL_LIMIT) jobs = jobs.slice(0, Number(process.env.TPL_LIMIT));
   const { consultTemplate } = await import('../src/lib/nonClinical.ts');
   const res = [];
   for (let i = 0; i < jobs.length; i += 6) res.push(...await Promise.all(jobs.slice(i, i + 6).map(async (j) => {

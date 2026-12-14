@@ -60,3 +60,4 @@
 - Exam picture items: img/caption on MCQ/KFP entries in public/exam/recovered.json become illustration in import-exam-studio.py — why: owner pictures in questions, IDs unchanged.
 - Owner genetics chapter: build-genetics-gp-chapter.py (drafts/chat-extracts/raw/genetics-gp-chapter.txt → public/chat-guides/genetics-gp-chapter.html; FORCE table fixes checked by eye; every source word kept) — why: owner wants nothing omitted.
 - Imaging pathways guide: build-imaging-pathways.py (own words, cited) — why: static, bundle-free.
+- template-rewrite.mjs: skip and pre-write gate share isComplete(); run in TPL_LIMIT batches to TPL_OUT, then scripts/merge-template-batch.mjs <dir> adds them — why: a wiped long run lost all output on 13 Dec.
