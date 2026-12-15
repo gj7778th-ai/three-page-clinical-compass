@@ -30,3 +30,11 @@ describe("no false genetics referrals", () => {
  it("suppresses generic drug menus for sciatica", async () => { const {findAllDrugs}=await import("./standardTx"); expect(findAllDrugs("Sciatica")).toBeUndefined(); });
  it("suppresses back care for spinal emergencies", () => expect(specialActionsFor("Back pain with cauda equina syndrome").some(s=>s.key==="Back care")).toBe(false));
  });
+
+describe("Cardiovascular safety audit 2026-12-15", () => {
+  it("ACS limits GTN and checks contraindications", () => expect(findStandardTx("Acute coronary syndrome")?.tx).toContain("up to 3 doses"));
+  it("AF checks pre-excitation and valve disease", () => {expect(findStandardTx("Atrial fibrillation")?.tx).toContain("pre-excited AF"); expect(findStandardTx("Atrial fibrillation")?.tx).toContain("vitamin K antagonist");});
+  it("PE requires urgent assessment", () => expect(findStandardTx("Pulmonary embolism")?.refer).toContain("Urgent same-day"));
+  it("DVT includes food and pregnancy precautions", () => {expect(findStandardTx("DVT")?.tx).toContain("with food");expect(findStandardTx("DVT")?.tx).toContain("LMWH");});
+  it("distinguishes stable AAA and dissection", () => {expect(findStandardTx("AAA")?.tx).toContain("Stable asymptomatic");expect(findStandardTx("Aortic dissection")?.refer).toContain("Call 000");});
+});
