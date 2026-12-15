@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "public/exam-studio";
-const reviewed = new Set(["CBD-001", "CBD-002", "CBD-003", "CBD-004", "CBD-005", "CBD-006", "CBD-007", "CBD-008", "CBD-009", "PESCI-098"]);
+const reviewed = new Set(["CBD-001", "CBD-002", "CBD-003", "CBD-004", "CBD-005", "CBD-006", "CBD-007", "CBD-008", "CBD-009", "PESCI-003", "PESCI-004", "PESCI-098"]);
 const failures = [];
 const report = {};
 for (const bank of ["cbd", "pesci"]) {
@@ -30,5 +30,18 @@ for (const bank of ["cbd", "pesci"]) {
   }
   report[bank] = { indexed: ids.size, reviewedChecked: checked };
 }
+const stamps = JSON.parse(readFileSync(join(root, "stamps-original-rewrite.json"), "utf8"));
+for (const id of ["STAMPS-B45-045", "STAMPS-165"]) {
+  const item = stamps[id];
+  if (!item || item.tasks?.length !== 3 || item.marking?.length !== 9) {
+    failures.push(`${id}: missing StAMPS tasks or marking`);
+    continue;
+  }
+  for (const group of ["Task 1", "Task 2", "Task 3"]) {
+    const points = item.marking.filter(p => p.group === group);
+    if (points.length !== 3 || points.some(p => !p.criterion?.trim() || !p.detail?.trim() || p.marks !== 1)) failures.push(`${id}: invalid ${group}`);
+  }
+}
+report.stamps = { authoredRubricsChecked: 2 };
 console.log(JSON.stringify({ report, failures, note: "Structural checks do not establish clinical accuracy." }, null, 2));
 if (failures.length) process.exitCode = 1;
