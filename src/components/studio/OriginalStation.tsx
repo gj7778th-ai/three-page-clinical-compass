@@ -3,6 +3,7 @@ import { saveAttempt } from "@/lib/exam-engine";
 import { buildStationRubric } from "@/lib/stationScoring";
 import { asList, text, type Format, type Item } from "@/lib/examStudio";
 import { recordAttempt } from "@/lib/examPractice";
+import { stationClock } from "@/lib/examProfiles";
 import type { CceStation, OsceStation, AttemptRecord } from "@/lib/exam-types";
 
 export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it: Item; fmt: Format; number: number; total: number; onPrev: () => void; onNext: () => void }) {
@@ -23,9 +24,13 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
   const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord };
   if (fmt === 'stamps') {
     const viva = stampsAsViva(base);
-    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: viva?.tasks ?? groupInto(asList(base['tasks'] ?? base['candidateTasks']), 3), patientPrompts: [], mode: 'discussion', durationMinutes: 15, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
+    // ACRRM StAMPS: ten-minute viva with three questions (examProfiles.ts). Questions are shown as authored; they are never joined together.
+    const clock = stationClock('stamps');
+    const tasks = viva?.tasks ?? asList(base['tasks'] ?? base['candidateTasks']).map(String).filter((t) => !NOT_A_QUESTION.test(t));
+    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: [], mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
     return <>
       <h2 className="mb-3 text-xl font-bold text-sec-teal">StAMPS · Rural consultation</h2>
+      {tasks.length !== 3 && <p className="mb-3 rounded-md border-l-4 border-sec-red bg-card p-3 text-sm">Practice station: this case has {tasks.length} questions. The ACRRM StAMPS has three questions per scenario, so treat it as extra practice, not as an exam-format scenario.</p>}
       <StationPlayer key={it.sid} format="cce" item={station} {...common} />
     </>;
   }
@@ -47,23 +52,21 @@ function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, un
   return { ...row, checklist: [...r.checklist, ...list.map((c) => ({ ...c, group: 'Overall competency domains' }))], caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
 }
 
-/** Join adjacent questions so StAMPS always has 3 viva tasks; nothing is deleted. */
-function groupInto(list: string[], n: number): string[] {
-  if (list.length <= n) return list;
-  return Array.from({ length: n }, (_, i) => list.slice(Math.floor(i * list.length / n), Math.floor((i + 1) * list.length / n)).join("\n"));
-}
+/** Lines stored among a station's tasks that are instructions about timing, not questions. */
+const NOT_A_QUESTION = /^\s*timing\s*:/i;
 
-/** Original multiple-choice StAMPS parts become free-answer viva questions; the best option and explanation become hidden marking points. */
-function stampsAsViva(base: Record<string, unknown>) {
+/** Original multiple-choice StAMPS parts are asked as free-answer viva questions; the best option and its explanation become hidden marking points.
+ *  A station with three authored questions shows those. Without them each source part is its own question: prompts are never joined into one. */
+export function stampsAsViva(base: Record<string, unknown>) {
   const parts = base['parts'] as { partNumber?: number; prompt: string; options: string[]; correctIndex: number; explanation?: string }[] | undefined;
   if (!Array.isArray(parts) || !parts.length) return null;
-  const n = Math.min(3, parts.length);
-  const groups = Array.from({ length: n }, (_, i) => parts.slice(Math.floor(i * parts.length / n), Math.floor((i + 1) * parts.length / n)));
   const rewritten = base['rewriteTasks'] as string[] | undefined;
+  const authored = Array.isArray(rewritten) && rewritten.length === 3;
+  const groupOf = (i: number) => (authored ? Math.min(2, Math.floor(i * 3 / parts.length)) : i);
   return {
-    // Three clear viva questions (owner 11 Dec 2026); never show joined source prompts or "Part N —" labels.
-    tasks: rewritten?.length === n ? rewritten : groups.map((g) => g.map((p) => p.prompt.replace(/^Part \d+\s*[—-]\s*/, "")).join(" Then: ")),
-    checklist: groups.flatMap((g, i) => g.map((p) => ({ criterion: p.options[p.correctIndex] ?? "", detail: p.explanation ?? "", marks: 2, group: `Task ${i + 1}` }))),
+    tasks: authored ? rewritten : parts.map((p) => p.prompt.replace(/^Part \d+\s*[—-]\s*/, "")),
+    authored,
+    checklist: parts.map((p, i) => ({ criterion: p.options[p.correctIndex] ?? "", detail: p.explanation ?? "", marks: 2, group: `Task ${groupOf(i) + 1}` })),
   };
 }
 

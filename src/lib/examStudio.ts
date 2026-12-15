@@ -8,7 +8,7 @@ export const FORMATS = [
 export type Format = (typeof FORMATS)[number]["id"];
 export const LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;
 export const TARGETS: Record<Format, number> = { mcq: 5000, emq: 5000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 };
-export const EXAMS_WORLDWIDE = "Suitable for postgraduate primary-care and family-medicine exams worldwide — RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS), AMC, MRCGP (AKT, SCA), CCFP, ABFM, RNZCGP, MCPS/FCPS, ICFP/MRCGP International and similar. Australian guidelines remain the reference standard.";
+export const EXAMS_WORLDWIDE = "Questions are written to Australian guidelines for RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS) and AMC practice. For UK, New Zealand and Canadian exams, an exam bank shows only questions tagged for that exam that do not rely on Australian-only rules; everything else stays available under All exams as general practice. Each exam’s official format, source and the date it was checked are shown when you choose it.";
 
 export type StudioIndex = { formats: Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }> };
 export type Item = Record<string, unknown> & { sid: string; title?: string; level: string };
@@ -25,11 +25,15 @@ export async function loadStudioIndex(): Promise<StudioIndex> {
   }
   return index;
 }
-/** Owner 15 Dec 2026: items opening with the same scenario wording show once; the first (original-first) copy wins. */
+/** Owner 15 Dec 2026: only true duplicates show once (first, original-first copy wins). The key is the WHOLE case wording plus its task
+ *  and its answer choices, so two items that share an opening but ask a different question, or offer different choices, both stay. */
+const squash = (v: unknown): string => (typeof v === "string" ? v : Array.isArray(v) ? v.map(squash).join(" ") : v && typeof v === "object" ? Object.values(v).map(squash).join(" ") : v == null ? "" : String(v)).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export function scenarioKey(item: Item): string {
-  const v = item['scenario'] ?? item['stem'] ?? item['case'] ?? item['brief'];
-  const t = typeof v === "string" ? v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : "";
-  return t.length > 40 ? t.slice(0, 160) : "";
+  const stem = squash(item['scenario'] ?? item['stem'] ?? item['case'] ?? item['brief']);
+  if (stem.length <= 40) return "";
+  const task = squash([item['lead_in'], item['leadIn'], item['task'], item['tasks'], item['candidate_task'], item['candidate_tasks'], item['candidateTasks'], item['candidateTask']]);
+  const options = Array.isArray(item['options']) ? item['options'].map(squash).sort().join("|") : "";
+  return `${stem}#${task}#${options}`;
 }
 export function dropDuplicateScenarios(items: Item[]): Item[] {
   const seen = new Set<string>();

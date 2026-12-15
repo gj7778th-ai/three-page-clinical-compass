@@ -1,6 +1,7 @@
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
+import { stationClock } from "@/lib/examProfiles";
 import {
   AlertTriangle,
   BookOpen,
@@ -48,8 +49,9 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
   const fmt = String(format).toLowerCase();
   const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
-  // Fixed per-format times: OSCE 2+8, CCE 15 total (4 reading inside), StAMPS 7 reading + 10 viva + 3 marking (ACRRM candidate instructions, owner upload 3 Dec 2026)
-  const TIMES = isStamps ? { reading: 7, consult: 10 } : fmt === "osce" ? { reading: 2, consult: 8 } : { reading: 4, consult: 11 };
+  // Reading and station minutes come from the verified exam profiles (examProfiles.ts): AMC Clinical 2+8, RACGP CCE 5+15, ACRRM StAMPS 5+10.
+  const clock = stationClock(isStamps ? "stamps" : fmt === "osce" ? "osce" : "cce");
+  const TIMES = { reading: clock.readingMinutes, consult: clock.stationMinutes };
   const readingMin = TIMES.reading;
   const consultMin = TIMES.consult;
   const totalMin = readingMin + consultMin;
@@ -192,7 +194,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <dl className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Reading time</dt><dd className="text-xl font-semibold">{readingMin} min</dd></div>
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">{isStamps ? "Viva time" : "Consultation time"}</dt><dd className="text-xl font-semibold">{consultMin} min</dd></div>
-            {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Marking time (after the viva)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
+            {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Self-marking (practice only, not part of the exam)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
             <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin + markingMin} min</dd></div>
           </dl>
           <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
