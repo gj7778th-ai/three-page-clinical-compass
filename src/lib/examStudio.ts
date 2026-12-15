@@ -89,3 +89,17 @@ export function scoreKfpPick(picked: number[], keyed: number[]): number {
   if (picked.length > keyed.length) return 0;
   return picked.filter((p) => keyed.includes(p)).length / Math.max(keyed.length, 1);
 }
+
+export type KfpSelectionGroup = { options: number[]; max: number };
+
+/** Score each stage independently when a case specifies separate selection limits. */
+export function scoreKfpGroups(picked: number[], keyed: number[], groups: KfpSelectionGroup[]): number {
+  if (!groups.length) return scoreKfpPick(picked, keyed);
+  let correct = 0;
+  for (const group of groups) {
+    const chosen = picked.filter(i => group.options.includes(i));
+    if (chosen.length > group.max) continue;
+    correct += chosen.filter(i => keyed.includes(i)).length;
+  }
+  return correct / Math.max(1, keyed.length);
+}
