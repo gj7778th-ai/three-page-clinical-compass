@@ -1,0 +1,503 @@
+# Emergencies in Primary Care — clinical review batch, 15 December 2026
+
+**Status: AI comparison against published sources. Not clinician approved.** Every sheet keeps the internal review record "AI-drafted, unreviewed". The structural audit (drafts/emergency-audit.json) only checks that sections exist.
+
+- Sheets in Part 2: 182
+- Compared field-by-field with a source and corrected: 12
+- Minor wording fix only (explicit call 000), no source comparison: 5
+- Pattern scan only: 170
+- Approved by a clinician: 0
+- Individual corrections logged: 108
+
+## Sources read
+- Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026). https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- ASCIA. ASCIA Initial Management of Anaphylaxis flowchart. 2026. https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- ASCIA. ASCIA Management of Refractory Anaphylaxis flowchart. 2026 v2. https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- ASCIA. ASCIA Adrenaline (Epinephrine) Doses for Anaphylaxis. 2026. https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- ASCIA. Tick Allergy. page updated December 2026 (content April 2024). https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+- Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. approved April 2021. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- ANZCOR. ANZCOR Guideline 8 – Cardiopulmonary Resuscitation (CPR). approved April 2021. https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- ANZCOR. ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. approved April 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+## Corrections (before → after)
+
+### EMG-003
+- **first5Minutes.2** — 15:2 depends on paediatric life-support training, not on having two rescuers
+  - Before: If two trained healthcare providers are available, use 15 compressions to 2 breaths; otherwise use 30:2. Change compressors approximately every 2 minutes with minimal interruption.
+  - After: Clinicians trained in paediatric basic life support use 15 compressions to 2 breaths (whether one or two rescuers), giving 2 initial breaths first if a bag-mask is immediately at hand; otherwise use 30:2. Change compressors approximately every 2 minutes with minimal interruption.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-005
+- **first5Minutes.3** — Refractory threshold is 2 doses, not 2–3
+  - Before: Escalate early to ambulance or retrieval clinician if symptoms persist after 2–3 adrenaline doses.
+  - After: If airway, breathing or circulation problems persist after 2 adrenaline doses, treat as refractory anaphylaxis: call for expert help now (ambulance clinician, retrieval or emergency/critical-care specialist) and keep giving intramuscular adrenaline every 5 minutes.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **management.1.detail** — Positioning made complete; added the stable-before-standing rule
+  - Before: Lay flat. Do not allow standing or walking, even if improved. If breathing is difficult, allow sitting with legs extended; if unconscious and breathing, place on side. In pregnancy use left lateral positioning. Do not hold an infant upright.
+  - After: Lay flat; consider raising the legs if circulation is compromised. If breathing is difficult, allow sitting with legs outstretched (not on a chair); if unconscious, vomiting or pregnant, place on the side — left side in pregnancy. Hold an infant or young child flat, never upright or over the shoulder. No standing or walking until haemodynamically stable — usually at least 1 hour after one adrenaline dose and 4 hours after more than one; move by stretcher or trolley.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **management.3.detail** — Refractory threshold 2 doses; continue intramuscular doses until infusion; bolus wording aligned
+  - Before: Repeat IM adrenaline every 5 minutes for persistent symptoms. If refractory after 2–3 doses, urgently seek retrieval or specialist support; a titrated IV adrenaline infusion requires appropriate expertise, pump and continuous monitoring. Do not give an IV adrenaline bolus for anaphylaxis unless in cardiac arrest or directed by an expert.
+  - After: Repeat intramuscular adrenaline every 5 minutes while airway, breathing or circulation problems persist. If there is no improvement after 2 doses this is refractory anaphylaxis: call for expert help (emergency, intensive care, anaesthetics or retrieval) and continue intramuscular adrenaline every 5 minutes until an expert-led, pump-controlled, continuously monitored intravenous adrenaline infusion is running under a local protocol. Intravenous adrenaline boluses are not recommended for anaphylaxis outside cardiac arrest or specialist critical-care direction.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- **reassessment.2** — Refractory threshold is 2 doses
+  - Before: Persistent compromise after 2–3 IM adrenaline doses requires urgent specialist or retrieval support.
+  - After: Persistent compromise after 2 intramuscular adrenaline doses is refractory anaphylaxis and requires urgent specialist or retrieval support.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.1.adult** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg); the fixed 1 L figure is not in the guideline
+  - Before: Sodium chloride 0.9%: give up to 1 L rapidly IV or IO, then reassess and repeat as required with expert advice; no fixed maximum during resuscitation.
+  - After: Sodium chloride 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.1.child** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: Sodium chloride 0.9%: 20 mL/kg rapidly IV or IO; reassess and repeat for persistent shock with expert advice. No fixed maximum during resuscitation.
+  - After: Sodium chloride 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **medications.2.adult** — Adult adjunct salbutamol range aligned with ASCIA (8–12 puffs)
+  - Before: 100 micrograms per puff by metered-dose inhaler and spacer: 4–12 puffs; or 5 mg nebulised. Repeat according to response and clinical advice.
+  - After: 100 micrograms per puff by metered-dose inhaler and spacer: 8–12 puffs; or 5 mg nebulised. Repeat according to response and clinical advice.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **disposition.1** — Overnight observation is "strongly recommended", with the ASCIA risk list
+  - Before: Observe for at least 4 hours after the last adrenaline dose; longer or overnight observation may be needed after severe or recurrent symptoms, repeated adrenaline, severe asthma or difficult access to emergency care.
+  - After: Observe in hospital for at least 4 hours after the last adrenaline dose. Overnight observation is strongly recommended after severe or refractory anaphylaxis (repeated adrenaline, intravenous fluid resuscitation or infusion), previous severe, refractory or biphasic anaphylaxis, severe asthma, arrhythmia or mast-cell disorder, living alone or far from medical care, or presentation late in the evening.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references.0** — Dated, linked source
+  - Before: Australasian Society of Clinical Immunology and Allergy. Guidelines: Acute Management of Anaphylaxis. Current version.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references (added)** — Action plan link added
+  - Before: (none)
+  - After: ASCIA. Action Plan for Anaphylaxis (linked from the 2026 guideline; checked 15 December 2026). https://allergy.org.au/hp/anaphylaxis/ascia-action-plan-for-anaphylaxis
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-006
+- **management.1.detail** — Added dedicated line, monitoring, the no-infusion pathway and explicit bolus warning
+  - Before: After two appropriate IM doses with persistent airway, breathing or circulatory compromise, obtain critical-care advice and start a titratable IV adrenaline infusion only with an infusion pump, continuous monitoring and a clinician competent in its use. Continue IM doses until the infusion is running.
+  - After: After two appropriate intramuscular doses with persistent airway, breathing or circulatory compromise, call for expert help (emergency, intensive care, anaesthetics or retrieval). Start an intravenous adrenaline infusion only under that expert direction and a local protocol, on a dedicated line (not piggybacked, and not on the blood-pressure-cuff arm), with continuous ECG and oxygen saturation and frequent blood pressure. Continue intramuscular adrenaline every 5 minutes until the infusion is running. If an infusion cannot be provided, keep giving intramuscular adrenaline, fluids and oxygen and transfer urgently. Intravenous adrenaline boluses are not recommended.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf ; https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/ ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- **management.2.detail** — Nebulised adrenaline for upper-airway obstruction added
+  - Before: Use bag-mask ventilation if required. Give inhaled salbutamol for persistent bronchospasm, in addition to—not instead of—adrenaline.
+  - After: Use bag-mask ventilation if required. For stridor or partial upper-airway obstruction give nebulised adrenaline (5 mL of 1 mg/mL) while expert airway help is called. Give inhaled salbutamol for persistent bronchospasm, in addition to — not instead of — adrenaline.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf ; https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **medications.1.adult** — Starting rate corrected from 0.6 to 0.5 mL/kg/hour as published; non-tertiary dilution added for rural use
+  - Before: Example preparation: 1 mg in 100 mL of 0.9% sodium chloride to give 10 micrograms/mL; start at 0.1 microgram/kg/min by infusion pump, equivalent to 0.6 mL/kg/hour. Titrate to response under specialist direction; no fixed maximum applicable to all patients.
+  - After: Expert-directed only. Emergency department or tertiary setting: 1 mg (1 mL of 1 mg/mL) in 100 mL of 0.9% sodium chloride; start at 0.5 mL/kg/hour (about 0.1 microgram/kg/minute) by infusion pump only. Non-tertiary or pre-hospital setting, in consultation with a senior clinician and critical-care or retrieval service: 1 mg in 1,000 mL of 0.9% sodium chloride; start at about 5 mL/kg/hour (about 0.1 microgram/kg/minute). Titrate to response; no fixed maximum applicable to all patients.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.1.child** — Starting rate corrected from 0.6 to 0.5 mL/kg/hour as published
+  - Before: Same concentration and starting rate: 0.1 microgram/kg/min IV, equivalent to 0.6 mL/kg/hour; titrate under paediatric critical-care direction. No fixed universal maximum.
+  - After: Same preparations and starting rates as for adults (0.5 mL/kg/hour of 1 mg in 100 mL, or about 5 mL/kg/hour of 1 mg in 1,000 mL; each about 0.1 microgram/kg/minute); titrate under paediatric critical-care or retrieval direction. No fixed universal maximum.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- **medications.1.notes** — Line, monitoring and fluid-overload cautions added
+  - Before: Use a locally approved protocol and independent concentration/rate check. Continuous ECG, SpO2 and frequent blood pressure are essential. IV adrenaline errors can cause fatal arrhythmia or severe hypertension. Do not give an IV bolus for anaphylaxis outside specialist or cardiac-arrest protocols.
+  - After: Use a locally approved protocol and independent concentration and rate check. Dedicated intravenous line; do not use the arm with the blood-pressure cuff. Continuous ECG, oxygen saturation and frequent blood pressure are essential. The dilute (1 mg in 1,000 mL) protocol is temporary because prolonged use risks fluid overload. Intravenous adrenaline errors can cause fatal arrhythmia or severe hypertension. Intravenous boluses are not recommended for anaphylaxis outside specialist critical-care or cardiac-arrest protocols.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.2.adult** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% solution, 1 L rapid IV bolus; reassess and repeat for persistent shock. No fixed maximum during resuscitation; monitor response and fluid overload.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.2.child** — Same wording for adult and child
+  - Before: 0.9% solution, 10–20 mL/kg rapid IV bolus; reassess and repeat for persistent shock under expert guidance.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **disposition.1** — Stable-before-standing rule added
+  - Before: Do not allow the patient to walk or travel by private vehicle.
+  - After: Do not allow the patient to walk or travel by private vehicle. No standing or walking until haemodynamically stable — usually at least 1 hour after one adrenaline dose and 4 hours after more than one; move by stretcher or trolley.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **disposition.3** — Minimum observation and overnight recommendation stated explicitly
+  - Before: Hospital observation must be individualised; refractory or severe reactions require prolonged observation or admission because symptoms can recur.
+  - After: Observe in hospital for at least 4 hours after the last adrenaline dose. Overnight observation is strongly recommended after severe or refractory anaphylaxis (repeated adrenaline, intravenous fluid resuscitation or infusion), previous severe, refractory or biphasic anaphylaxis, severe asthma, arrhythmia or mast-cell disorder, living alone or far from medical care, or presentation late in the evening.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references.0** — Dated, linked source
+  - Before: ASCIA. Acute Management of Anaphylaxis Guidelines. n.d.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references (added)** — Flowchart link added
+  - Before: (none)
+  - After: ASCIA Management of Refractory Anaphylaxis flowchart. 2026 v2; checked 15 December 2026. https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **references (added)** — Dose sheet link added
+  - Before: (none)
+  - After: ASCIA Adrenaline (Epinephrine) Doses for Anaphylaxis. 2026; checked 15 December 2026. https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- **references (added)** — Action plan link added
+  - Before: (none)
+  - After: ASCIA. Action Plan for Anaphylaxis (linked from the 2026 guideline; checked 15 December 2026). https://allergy.org.au/hp/anaphylaxis/ascia-action-plan-for-anaphylaxis
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-007
+- **management.1.detail** — Check after each, stop when relieved, thrust point and no abdominal thrusts stated in the management step
+  - Before: Lean forward; give up to 5 back blows between the shoulder blades. If unsuccessful, give up to 5 chest thrusts on the lower half of the sternum. Check after each manoeuvre and alternate cycles.
+  - After: Lean forward; give up to 5 sharp back blows between the shoulder blades, checking after each. If unsuccessful, give up to 5 chest thrusts at the same point as CPR compressions — sharper and slower than compressions — checking after each. Stop as soon as the obstruction is relieved; otherwise keep alternating while the person remains responsive. Do not use abdominal thrusts.
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **management (added)** — Makes clear the medicine rows are not choking treatment
+  - Before: (none)
+  - After: {"step":"Medicines","detail":"No medicine relieves a mechanical obstruction. The adrenaline doses listed are only for a different diagnosis (anaphylaxis) or for cardiac arrest during advanced life support."}
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **medications.1.indication** — Medicine row clearly separated as an alternative diagnosis
+  - Before: Suspected anaphylaxis with airway, breathing or circulatory compromise; not routine treatment for an isolated foreign body.
+  - After: ALTERNATIVE DIAGNOSIS ONLY — suspected anaphylaxis with airway, breathing or circulatory compromise. Not a treatment for a foreign body.
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **medications.2.indication** — Medicine row clearly separated as arrest-only
+  - Before: Cardiac arrest during advanced life support by clinicians competent in intravenous or intraosseous resuscitation.
+  - After: CARDIAC ARREST ONLY — during advanced life support by clinicians competent in intravenous or intraosseous resuscitation. Not a treatment for a foreign body.
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **references.0** — Wrong citation: ANZCOR 9.2.9 is the diabetic-emergency guideline; choking guidance is in Guideline 4
+  - Before: Australian and New Zealand Committee on Resuscitation. Guideline 9.2.9: First Aid Management of a Choking Victim. n.d.
+  - After: Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **references.1** — Dated, linked source
+  - Before: Australian and New Zealand Committee on Resuscitation. Guideline 8: Cardiopulmonary Resuscitation. n.d.
+  - After: ANZCOR Guideline 8 – Cardiopulmonary Resuscitation (CPR). Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+
+### EMG-008
+- **first30Seconds.3** — Check after each, stop when relieved, infant head-down
+  - Before: If cough is ineffective or the child cannot cry, speak or breathe: give up to 5 back blows, then up to 5 chest thrusts. Repeat until relieved or unresponsive.
+  - After: If cough is ineffective or the child cannot cry, speak or breathe: give up to 5 back blows, then up to 5 chest thrusts (infant: head supported and lower than the chest). Check after each one and stop as soon as the obstruction clears; otherwise repeat until relieved or unresponsive.
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway ; https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **first30Seconds.4** — General versus paediatric-trained CPR ratio distinguished
+  - Before: If unresponsive and not breathing normally, start CPR immediately: 30 chest compressions followed by 2 breaths.
+  - After: If unresponsive and not breathing normally, start CPR immediately: 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- **primarySurvey.5.act** — CPR ratio made consistent with the first 30 seconds
+  - Before: If unresponsive and not breathing normally, give CPR at 30:2 and use the AED as soon as available.
+  - After: If unresponsive and not breathing normally, give CPR (30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand) and use the AED as soon as available.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **management.1.detail** — Head-down for both manoeuvres, thrust point and technique, check after each
+  - Before: Support the head and jaw, keeping the head lower than the body. Give up to 5 firm back blows between the shoulder blades. If unsuccessful, turn face-up while supporting the head and give up to 5 chest thrusts on the lower half of the sternum. Repeat; avoid pressure on the throat.
+  - After: Support the head and jaw, keeping the head lower than the body (across your lap or forearm). Give up to 5 sharp back blows between the shoulder blades, checking after each. If unsuccessful, turn the infant onto their back across your thigh, head still down and supported, and give up to 5 chest thrusts at the same point as CPR compressions — sharper and slower; the two-thumb encircling grip or the heel of one hand may give more force. Check after each; stop as soon as the obstruction clears, otherwise repeat. Avoid pressure on the throat. No abdominal thrusts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **management.2.detail** — Check after each, stop when relieved
+  - Before: Lean the child forward and give up to 5 firm back blows between the shoulder blades. If unsuccessful, give up to 5 chest thrusts to the lower half of the sternum. Repeat until relieved or unresponsive.
+  - After: Lean the child forward and give up to 5 sharp back blows between the shoulder blades, checking after each. If unsuccessful, give up to 5 chest thrusts at the same point as CPR compressions, sitting or standing, checking after each. Stop as soon as the obstruction clears; otherwise repeat until relieved or unresponsive. No abdominal thrusts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **management.3.detail** — CPR ratio distinguished; infant neutral head position
+  - Before: Lay on a firm surface and start CPR: 30 compressions followed by 2 breaths, at 100–120 compressions per minute and approximately one-third chest depth. Look for and remove a visible loose object before breaths. Attach AED as soon as available; follow prompts.
+  - After: Lay on a firm surface and start CPR: 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand; 100–120 compressions per minute to approximately one-third chest depth. Open an infant's airway in the neutral position. Look for and remove a visible loose object before breaths. Attach AED as soon as available; follow prompts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **management (added)** — Makes clear the medicine row is not choking treatment
+  - Before: (none)
+  - After: {"step":"Medicines","detail":"No medicine relieves a mechanical obstruction. The adrenaline doses listed are only for a different diagnosis (anaphylaxis) or for cardiac arrest during advanced life support."}
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **medications.1.indication** — Medicine row clearly separated as an alternative diagnosis
+  - Before: Suspected anaphylaxis with airway, breathing or circulatory compromise; not a treatment for mechanical foreign-body obstruction.
+  - After: ALTERNATIVE DIAGNOSIS ONLY — suspected anaphylaxis with airway, breathing or circulatory compromise. Not a treatment for mechanical foreign-body obstruction.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references.0** — Dated, linked source
+  - Before: Australian and New Zealand Committee on Resuscitation. Guideline 4: Airway. n.d.
+  - After: Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-036
+- **primarySurvey.8.act** — CPR ratio distinguished
+  - Before: Start infant CPR at 100–120 compressions/minute, depth one-third of chest, with 30:2 compressions to breaths. Attach AED as soon as available; follow prompts. Use paediatric pads if available.
+  - After: Start infant CPR at 100–120 compressions/minute, depth one-third of chest: 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand. Attach AED as soon as available; follow prompts. Use paediatric pads if available.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-057
+- **first30Seconds.0** — Explicit call 000
+  - Before: DRSABCD: check danger and response; call for help, ambulance and AED.
+  - After: DRSABCD: check danger and response; call 000 for an ambulance, call for help and bring the AED.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **first30Seconds.1** — Infant and young-child positioning
+  - Before: Lay child flat; do not let them stand or walk.
+  - After: Lay child flat; do not let them stand or walk. Hold a young child flat, never upright or over the shoulder.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **first30Seconds.3** — General versus paediatric-trained CPR ratio distinguished
+  - Before: If unresponsive and not breathing normally, start CPR 30:2 and attach AED.
+  - After: If unresponsive and not breathing normally, start CPR (30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand) and attach AED.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- **first5Minutes.1** — Early refractory escalation was missing from the first 5 minutes
+  - Before: Repeat intramuscular adrenaline every 5 minutes if symptoms persist.
+  - After: Repeat intramuscular adrenaline every 5 minutes while airway, breathing or circulation problems persist. No improvement after 2 doses is refractory anaphylaxis: call for expert help now and keep giving adrenaline every 5 minutes.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **management.0.detail** — Positioning completed
+  - Before: Lay flat; if breathing is difficult, allow sitting with legs outstretched. Carry infants flat.
+  - After: Lay flat; if breathing is difficult, allow sitting with legs outstretched. Hold infants and young children flat, never upright or over the shoulder. No standing or walking until haemodynamically stable — usually at least 1 hour after one adrenaline dose and 4 hours after more than one; move by stretcher or trolley.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **management.3.detail** — Continue intramuscular doses until infusion; infant caution added
+  - Before: After two adrenaline doses, urgently seek expert help for refractory anaphylaxis and protocol-guided intravenous infusion.
+  - After: After two adrenaline doses without improvement, call for expert help for refractory anaphylaxis; continue intramuscular adrenaline every 5 minutes until an expert-led, monitored intravenous infusion is running under a local protocol. Intravenous boluses are not recommended. In infants, more than two doses can cause hypertension and tachycardia that mimic ongoing anaphylaxis — use blood pressure to guide further doses.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf ; https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **medications.1.adult** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg); the 1 L cap is not in the guideline
+  - Before: 0.9% intravenous, 20 mL/kg rapidly, maximum 1 L per bolus; reassess and repeat for persistent shock.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **medications.1.child** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% intravenous, 20 mL/kg rapidly, maximum 1 L per bolus; reassess and repeat for persistent shock.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **medications.2.adult** — Adult adjunct salbutamol range aligned with ASCIA (8–12 puffs)
+  - Before: 100 micrograms/puff inhaled via spacer, 4–12 puffs; repeat after 20 minutes if needed; supervised dosing.
+  - After: 100 micrograms/puff inhaled via spacer, 8–12 puffs, or 5 mg nebulised, for persistent wheeze after adrenaline; repeat after 20 minutes if needed.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **disposition.2** — Overnight observation is "strongly recommended", with the ASCIA risk list
+  - Before: Consider overnight admission after severe or recurrent symptoms, repeated adrenaline, uncontrolled asthma or remote residence.
+  - After: Overnight observation is strongly recommended after severe or refractory anaphylaxis (repeated adrenaline, intravenous fluid resuscitation or infusion), previous severe, refractory or biphasic anaphylaxis, severe asthma, arrhythmia or mast-cell disorder, living alone or far from medical care, or presentation late in the evening.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references.0** — Dated, linked source
+  - Before: ASCIA. Guidelines: Acute management of anaphylaxis. n.d.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references (added)** — Action plan link added
+  - Before: (none)
+  - After: ASCIA. Action Plan for Anaphylaxis (linked from the 2026 guideline; checked 15 December 2026). https://allergy.org.au/hp/anaphylaxis/ascia-action-plan-for-anaphylaxis
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-058
+- **first30Seconds.0** — First 30 seconds had no explicit call 000
+  - Before: DRSABCD: check danger and response; send for help, open airway and assess breathing.
+  - After: DRSABCD: check danger and response; call 000 for an ambulance and send for help; open airway and assess breathing.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **first5Minutes.3** — Sting and tick handled differently
+  - Before: Remove any visible stinger promptly; do not delay adrenaline.
+  - After: Bee sting: flick out a visible sting promptly. Tick: do not pull, squeeze or tweezer it — freeze it (ether-containing spray) and let it drop off. Never delay adrenaline for either.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+- **first5Minutes.4** — Continue intramuscular doses until infusion
+  - Before: If persistent after two adrenaline doses, escalate for expert-led adrenaline infusion.
+  - After: No improvement after two adrenaline doses is refractory anaphylaxis: call for expert help and keep giving intramuscular adrenaline every 5 minutes until an expert-led infusion is running.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **primarySurvey.4.act** — Sting and tick handled differently
+  - Before: Remove stinger; prevent heat loss and repeat ABCDE.
+  - After: Flick out a bee sting; freeze a tick rather than pulling it; prevent heat loss and repeat ABCDE.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+- **discriminatingQuestions.0.consider** — Tick included; insect-specific abdominal sign added
+  - Before: Hymenoptera anaphylaxis, multiple-sting toxicity or another exposure.
+  - After: Bee, wasp or ant (Hymenoptera) anaphylaxis, tick-bite anaphylaxis, multiple-sting toxicity or another exposure. After an insect sting, abdominal pain or vomiting alone counts as a sign of anaphylaxis.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/ ; https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+- **management.0.detail** — Stable-before-standing rule added
+  - Before: Lay flat; if breathing is difficult, allow sitting with legs extended. Avoid sudden posture changes.
+  - After: Lay flat; if breathing is difficult, allow sitting with legs extended. No standing or walking until haemodynamically stable — usually at least 1 hour after one adrenaline dose and 4 hours after more than one; move by stretcher or trolley.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **management.3.detail** — Infusion is expert-led per protocol; continue intramuscular doses meanwhile
+  - Before: After two intramuscular doses, seek critical-care help; start expert-led infusion and fluids.
+  - After: After two intramuscular doses with persisting airway, breathing or circulation compromise, call for critical-care help; continue intramuscular adrenaline every 5 minutes and fluids until an expert-led, monitored infusion is running under a local protocol. Intravenous boluses are not recommended.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.1.adult** — Starting rate corrected from 0.5–1 to 0.5 mL/kg/hour as published
+  - Before: Refractory: intravenous infusion 10 micrograms/mL; start 0.5–1 mL/kg/hour; specialist titrates; no fixed maximum.
+  - After: Refractory, expert-directed only: intravenous infusion of 1 mg in 100 mL of 0.9% sodium chloride (10 micrograms/mL); start 0.5 mL/kg/hour by infusion pump; specialist titrates; no fixed maximum. Non-tertiary alternative on critical-care advice: 1 mg in 1,000 mL, start about 5 mL/kg/hour.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.2.adult** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% intravenous, up to 1 L rapidly for hypotension; reassess and repeat; no fixed cumulative maximum.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **medications.2.child** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% intravenous, 20 mL/kg rapidly; reassess and repeat for persistent shock; no fixed cumulative maximum.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **disposition.2** — Overnight observation is "strongly recommended", with the ASCIA risk list
+  - Before: Longer observation or admission for severe, refractory or recurrent symptoms, or significant risk factors.
+  - After: Overnight observation is strongly recommended after severe or refractory anaphylaxis (repeated adrenaline, intravenous fluid resuscitation or infusion), previous severe, refractory or biphasic anaphylaxis, severe asthma, arrhythmia or mast-cell disorder, living alone or far from medical care, or presentation late in the evening.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references.0** — Superseded 2024 citation replaced by the 2026 guideline
+  - Before: ASCIA. Acute Management of Anaphylaxis. 2024.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references (added)** — Tick source added
+  - Before: (none)
+  - After: Tick Allergy. Page updated December 2026 (content April 2024); checked 15 December 2026. https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+  - Source: https://www.allergy.org.au/patients/insect-allergy-bites-and-stings/tick-allergy
+- **references (added)** — Action plan link added
+  - Before: (none)
+  - After: ASCIA. Action Plan for Anaphylaxis (linked from the 2026 guideline; checked 15 December 2026). https://allergy.org.au/hp/anaphylaxis/ascia-action-plan-for-anaphylaxis
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-059
+- **first5Minutes.4** — Refractory threshold made explicit
+  - Before: Arrange urgent ambulance transfer; escalate early for persistent symptoms.
+  - After: Arrange urgent ambulance transfer. No improvement after 2 adrenaline doses is refractory anaphylaxis: call for expert help and keep giving adrenaline every 5 minutes.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf ; https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **management.0.detail** — Positioning completed
+  - Before: Lay flat; if breathing is difficult, sit with legs extended. Place unconscious breathing patients on their side.
+  - After: Lay flat; if breathing is difficult, sit with legs extended. Place unconscious, vomiting or pregnant patients on their side (left side in pregnancy); hold young children flat. No standing or walking until haemodynamically stable — usually at least 1 hour after one adrenaline dose and 4 hours after more than one; move by stretcher or trolley.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **management.2.detail** — Continue intramuscular doses until infusion; bolus warning
+  - Before: After two appropriate adrenaline doses, seek expert help for refractory anaphylaxis and intravenous infusion.
+  - After: After two appropriate adrenaline doses without improvement, call for expert help for refractory anaphylaxis; continue intramuscular adrenaline every 5 minutes until an expert-led, monitored intravenous infusion is running under a local protocol. Intravenous boluses are not recommended.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf
+- **medications.1.adult** — Pump and expert direction stated; non-tertiary dilution added
+  - Before: Expert intravenous infusion: 1 mg in 100 mL saline; start 0.5 mL/kg/hour; titrate with monitoring.
+  - After: Expert-directed intravenous infusion only: 1 mg in 100 mL of 0.9% sodium chloride; start 0.5 mL/kg/hour by infusion pump; titrate with continuous monitoring. Non-tertiary alternative on critical-care advice: 1 mg in 1,000 mL, start about 5 mL/kg/hour.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Adrenaline_Doses_Anaphylaxis_2026.pdf
+- **medications.3.adult** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% intravenous solution; give 1 L rapidly for hypotension; reassess and repeat as needed.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **medications.3.child** — Fluid bolus stated as in ASCIA 2026 (10–20 mL/kg)
+  - Before: 0.9% intravenous solution; give 20 mL/kg rapidly for hypotension; reassess and repeat as needed.
+  - After: 0.9% intravenous or intraosseous: 10–20 mL/kg rapid bolus for hypotension or shock; reassess and repeat according to response, with expert advice.
+  - Source: https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf
+- **disposition.2** — ASCIA risk list for overnight observation
+  - Before: Arrange overnight admission for biphasic recurrence, repeated adrenaline or severe symptoms.
+  - After: Overnight observation is strongly recommended for biphasic recurrence, repeated adrenaline or severe symptoms, and for those with severe asthma, arrhythmia, mast-cell disorder, living alone or far from medical care.
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references.0** — Superseded 2024 citation replaced by the 2026 guideline
+  - Before: ASCIA. Guidelines: Acute management of anaphylaxis. 2024.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+- **references (added)** — Action plan link added
+  - Before: (none)
+  - After: ASCIA. Action Plan for Anaphylaxis (linked from the 2026 guideline; checked 15 December 2026). https://allergy.org.au/hp/anaphylaxis/ascia-action-plan-for-anaphylaxis
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-060
+- **first30Seconds.2** — "Up to" five, check after each, head-down
+  - Before: If unable to cough, cry or breathe effectively, give five back blows, then five chest thrusts.
+  - After: If unable to cough, cry or breathe effectively: head supported and lower than the chest, give up to five back blows, then up to five chest thrusts. Check after each; stop as soon as the obstruction clears.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **first5Minutes.0** — "Up to" five
+  - Before: Continue alternating five back blows and five chest thrusts while responsive and obstruction persists.
+  - After: Continue alternating up to five back blows and up to five chest thrusts while responsive and obstruction persists.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **first5Minutes.1** — General versus paediatric-trained CPR ratio distinguished
+  - Before: For CPR, use 30 compressions to two breaths; attach the AED and follow its prompts.
+  - After: For CPR, use 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand; attach the AED and follow its prompts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- **management.1.detail** — Head-down position; check after each
+  - Before: Support jaw and head, face down; give up to five blows between the shoulder blades.
+  - After: Support jaw and head, face down across your lap or forearm with the head lower than the chest; give up to five sharp blows between the shoulder blades, checking after each.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **management.2.detail** — Head-down for chest thrusts; thrust point and technique
+  - Before: Turn face up, support head; give up to five sharp thrusts on the lower sternum.
+  - After: Turn onto the back across your thigh, head down and supported; give up to five chest thrusts at the same point as CPR compressions — sharper and slower — checking after each. Two-thumb encircling grip or heel of one hand.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **management.4.detail** — CPR ratio distinguished; neutral head; two-thumb technique
+  - Before: If unresponsive and not breathing normally, compress one-third chest depth at 100–120/min; give 30:2.
+  - After: If unresponsive and not breathing normally, open the airway with the head neutral and start CPR: compress one-third chest depth at 100–120/min (two-thumb encircling technique); 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **management (added)** — Makes clear the medicine rows are not choking treatment
+  - Before: (none)
+  - After: {"step":"Medicines","detail":"No medicine relieves a mechanical obstruction. The adrenaline doses listed are only for a different diagnosis (anaphylaxis) or for cardiac arrest during advanced life support."}
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **medications.1.adult** — Medicine row clearly separated as an alternative diagnosis
+  - Before: For suspected anaphylaxis: 0.5 mg IM, 1 mg/mL; repeat every 5 minutes if needed.
+  - After: ALTERNATIVE DIAGNOSIS ONLY — suspected anaphylaxis, not choking: 0.5 mg intramuscularly, 1 mg/mL; repeat every 5 minutes if needed.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **medications.1.child** — Medicine row clearly separated as an alternative diagnosis
+  - Before: For suspected anaphylaxis: 0.01 mg/kg IM, 1 mg/mL; maximum 0.5 mg; repeat every 5 minutes.
+  - After: ALTERNATIVE DIAGNOSIS ONLY — suspected anaphylaxis, not choking: 0.01 mg/kg intramuscularly, 1 mg/mL; maximum 0.5 mg per dose; repeat every 5 minutes.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **medications.2.adult** — Medicine row clearly separated as arrest-only
+  - Before: For cardiac arrest: 1 mg IV/IO, 0.1 mg/mL; repeat every 3–5 minutes during advanced life support.
+  - After: CARDIAC ARREST ONLY — 1 mg intravenous or intraosseous, 0.1 mg/mL; repeat every 3–5 minutes during advanced life support.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **medications.2.child** — Medicine row clearly separated as arrest-only
+  - Before: For cardiac arrest: 0.01 mg/kg IV/IO, 0.1 mg/mL; maximum 1 mg per dose; repeat every 3–5 minutes.
+  - After: CARDIAC ARREST ONLY — 0.01 mg/kg intravenous or intraosseous, 0.1 mg/mL; maximum 1 mg per dose; repeat every 3–5 minutes during advanced life support.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references.0** — Dated, linked source
+  - Before: ANZCOR. Guideline 4: Airway. 2021.
+  - After: Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **references.1** — Dated, linked source
+  - Before: ANZCOR. Guideline 8: Cardiopulmonary Resuscitation. 2021.
+  - After: ANZCOR Guideline 8 – Cardiopulmonary Resuscitation (CPR). Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references.3** — Superseded 2024 citation replaced by the 2026 guideline
+  - Before: ASCIA. Acute management of anaphylaxis. 2024.
+  - After: Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026); checked 15 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+  - Source: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+
+### EMG-061
+- **first30Seconds.2** — "Up to" five, check after each
+  - Before: If ineffective cough or unable to breathe: give five back blows, then five chest thrusts; alternate.
+  - After: If ineffective cough or unable to breathe: give up to five back blows, then up to five chest thrusts, checking after each; alternate until relieved.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **first30Seconds.3** — CPR ratio distinguished; "not breathing normally" added
+  - Before: If unresponsive: start CPR 30:2; attach AED and follow prompts.
+  - After: If unresponsive and not breathing normally: start CPR (30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand); attach AED and follow prompts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **primarySurvey.0.act** — "Up to" five
+  - Before: Effective cough: observe. Ineffective cough: alternate five back blows and five chest thrusts.
+  - After: Effective cough: observe. Ineffective cough: alternate up to five back blows and up to five chest thrusts, checking after each.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **management.1.detail** — "Up to" five chest thrusts; thrust point
+  - Before: Give up to five back blows, then five chest thrusts; alternate until relieved or unresponsive.
+  - After: Give up to five back blows, then up to five chest thrusts at the CPR compression point, checking after each; alternate until relieved or unresponsive. No abdominal thrusts.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **management.3.detail** — CPR ratio distinguished
+  - Before: Start CPR: 30 compressions to two breaths, at 100–120 compressions per minute; use AED.
+  - After: Start CPR: 30 compressions to 2 breaths; clinicians trained in paediatric basic life support use 15 compressions to 2 breaths, giving 2 initial breaths first if a bag-mask is immediately at hand; 100–120 compressions per minute; use AED.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **references.0** — Dated, linked source
+  - Before: ANZCOR. Guideline 4: Airway. n.d.
+  - After: Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. Approved April 2021; checked 15 December 2026. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+  - Source: https://www.anzcor.org/home/basic-life-support/guideline-4-airway
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-065
+- **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
+  - Before: DRSABCD: check danger, response, send for help, airway and breathing; start CPR if unresponsive and not breathing normally.
+  - After: DRSABCD: check danger, response; call 000 for an ambulance and send for help; airway and breathing; start CPR if unresponsive and not breathing normally.
+
+### EMG-076
+- **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
+  - Before: DRSABCD: ensure safety, assess response, send for help, open airway, assess breathing, commence CPR if indicated.
+  - After: DRSABCD: ensure safety, assess response, call 000 for an ambulance and send for help, open airway, assess breathing, commence CPR if indicated.
+
+### EMG-095
+- **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
+  - Before: DRSABCD: ensure safety, assess response, call for help and attach defibrillator.
+  - After: DRSABCD: ensure safety, assess response, call 000 for an ambulance, call for help and attach defibrillator.
+
+### EMG-100
+- **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
+  - Before: DRSABCD: ensure safety, assess response, send for help, open airway, assess breathing, commence CPR/AED if indicated.
+  - After: DRSABCD: ensure safety, assess response, call 000 for an ambulance and send for help, open airway, assess breathing, commence CPR/AED if indicated.
+
+### EMG-105
+- **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
+  - Before: DRSABCD: ensure safety, assess responsiveness, call for help and attach defibrillator.
+  - After: DRSABCD: ensure safety, assess responsiveness, call 000 for an ambulance, call for help and attach defibrillator.
+
+### EMG-127
+- **management.0.detail** — Untrained rescuers use 30:2
+  - Before: If unresponsive and not breathing normally, deliver CPR at 100–120 compressions/minute, ratio 15:2.
+  - After: If unresponsive and not breathing normally, deliver CPR at 100–120 compressions/minute: 15 compressions to 2 breaths if trained in paediatric basic life support, otherwise 30:2.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals ; https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
+- **references (added)** — Paediatric life support source added
+  - Before: (none)
+  - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+## Remaining uncertainties
+- Glucagon for beta-blocker-associated refractory anaphylaxis (EMG-005, 006, 058, 059) is not in the ASCIA 2026 web guideline or flowcharts read; doses left unchanged and need checking against AMH / Therapeutic Guidelines (paywalled, not accessed).
+- Child salbutamol puff counts by age (EMG-005, 057, 058) follow asthma first-aid convention; ASCIA states 8–12 puffs or 5 mg nebulised without an age split. Left unchanged.
+- ASCIA gives fluid boluses as 10–20 mL/kg without a per-bolus volume cap; local protocols may cap adult boluses. Clinician to confirm.
+- Tryptase sampling times (EMG-005, 006, 058, 059) were not checked against a laboratory source.
+- Cetirizine age bands (EMG-005) and all cardiac-arrest adrenaline rows were not re-verified in this batch (ANZCOR 11.5 / 12.x medication guidelines not read).
+- Adrenaline device weight bands: ASCIA 2026 lists 150 microgram devices for 7.5–20 kg, 300 microgram for 20 kg and over, 500 microgram for 50 kg and over, and a nasal spray; EMG-005 wording is close but does not mention the nasal device.
+- AED use in infants under 1 year: ANZCOR 12.1 says attach a manual defibrillator or AED as soon as available; pad-size and lay-rescuer evidence is limited. Wording left unchanged.
+- ANZCOR Guideline 9.2.7 (first aid anaphylaxis) dates quoted in existing references were not corrected.
+- Royal Children's Hospital, Therapeutic Guidelines, AMH and Australian Immunisation Handbook entries in the reference lists remain undated where they were undated; they were not opened in this batch (RCH anaphylaxis guideline shows "Last updated October 2025").
+- EMG-054, 075 and 098 open with a conditional or already-placed 000 call and their first 30 seconds do not repeat it; left for clinician judgement.
+
+## Pattern scan of all sheets (prompts for review, not confirmed errors)
+- no linked source: 170 — 001 002 051 052 053 054 055 011 062 063 064 056 009 010 012 016 017 065 066 067 068 069 070 004 121 122 123 124 125 126 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 077 078 021 022 084 085 086 087 088 089 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 132 133 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
+- undated reference: 150 — 001 002 003 051 053 054 055 007 008 011 061 062 063 064 005 006 057 010 012 016 017 065 066 068 069 004 036 121 122 123 124 125 126 127 018 019 020 079 081 082 083 013 014 015 072 073 075 076 078 021 022 084 085 086 087 088 025 026 097 098 100 033 034 035 115 117 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 023 024 091 092 046 047 128 130 131 132 133 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 112 113 114 150 151 152 153 154 156 157 158 159 160 161 163 165 166 167 168 169 170 171 172 173 174 175 178 179 181 182
+- child weight-based dose without a stated maximum: 74 — 001 003 053 054 062 005 005 006 057 058 059 009 012 017 068 122 122 123 124 126 126 079 082 083 013 073 077 022 084 085 085 087 089 026 098 033 033 034 034 034 034 034 116 038 140 141 143 146 146 030 104 107 091 093 094 095 046 131 032 039 041 042 043 043 108 109 113 114 114 114 153 153 164 177
+- adult dose has no number: 29 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 101 114 114 114 162
+- investigations do not say tests must not delay treatment or transfer: 27 — 051 053 061 122 020 081 076 077 078 097 098 099 100 140 141 143 147 149 101 103 104 105 096 152 171 179 180
+- first 30 seconds do not name 000 or an ambulance: 3 — 054 075 098

@@ -2,3 +2,5 @@
 - Topics after EMG-050 use the short crisp format (SHORT_SECTIONS in generate-emergency-sheets.mjs) — why: owner (2 Dec 2026) wants remaining emergencies shorter.
 - ECG strips: scripts/build-emergency-ecg-tracings.py writes schematic SVGs into emergency-ecg.html — why: deterministic.
 - scripts/audit-emergency-sheets.mjs checks every EMG sheet against its format's sections, thin text and chapter category (report: drafts/emergency-audit.json) — why: read-only check before any rewrite.
+- Clinical corrections to existing EMG sheets go only through scripts/emergency-corrections.mjs (guarded by expected wording, idempotent, sources in SRC, log and REPORT.md in drafts/emergency-review); sheets keep review "AI-drafted, unreviewed" and sourceCheck says "Not clinician approved" — why: every change is traceable to a dated source and never mistaken for clinician sign-off.
+- scripts/audit-emergency-clinical.mjs is a pattern scan (flags are review prompts); src/test/emergencySafety.test.ts holds the anaphylaxis/choking/paediatric CPR rules — why: structural audit ≠ clinical check.

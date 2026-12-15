@@ -42,6 +42,11 @@ const TITLES: [string, string][] = [
   ["criticalErrors", "Critical errors"], ["checklist", "Checklist"], ["references", "References"],
 ];
 
+/** Turns a web address inside a line (a dated source) into a link that opens in a new tab. */
+function Linked({ text }: { text: string }) {
+  return <>{text.split(/(https?:\/\/[^\s)]+)/).map((t, i) => i % 2 ? <a key={i} href={t} target="_blank" rel="noopener noreferrer" className="break-all underline">{t}</a> : t)}</>;
+}
+
 function Value({ v }: { v: unknown }) {
   if (Array.isArray(v)) {
     if (v.length && typeof v[0] === "object") {
@@ -53,7 +58,7 @@ function Value({ v }: { v: unknown }) {
         </table></div>
       );
     }
-    return <ul className="list-disc space-y-0.5 pl-5">{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
+    return <ul className="list-disc space-y-0.5 pl-5">{v.map((x, i) => <li key={i}><Linked text={String(x)} /></li>)}</ul>;
   }
   if (v && typeof v === "object") return <dl className="grid grid-cols-[2rem_minmax(0,1fr)] gap-1">{Object.entries(v as Row).map(([k, x]) => <Fragment key={k}><dt className="font-bold text-primary">{k}</dt><dd>{String(x)}</dd></Fragment>)}</dl>;
   return <p>{String(v ?? "")}</p>;
