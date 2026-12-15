@@ -24,7 +24,11 @@ Working branch: `audit/exam-integrity-2026-12-15`, PR #28. Keep draft until inde
 - [x] Replace generic marking in CCE-00001 and CCE-00002 with case specific criteria. Physician review pending.
 - [x] Fix station answer storage identity and reset state on case changes.
 - [x] Add `scripts/audit-exam-integrity.mjs` for ID, index and reviewed case structure checks.
-- [ ] Confirm this batch's automated audit, tests and build.
+- [x] Expand CBD-008 and CBD-009 with alcohol withdrawal and paediatric skin infection safety criteria. Physician review pending.
+- [x] Expand postgraduate OSCE-B42-006, OSCE-B46-054 and OSCE-B43-002 using the scenario overlay. Licensing allocation unchanged.
+- [x] Improve wrapping and accessible previous/next labels in chapter and sheet navigation.
+- [x] Structural audit, tests and build passed on earlier batch commits [run 19](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49528898918) and [run 21](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49528993274).
+- [ ] Confirm final checks after the additional OSCE and CBD changes.
 
 Guidance consulted for this batch includes the Australian CVD Risk Guideline (https://www.cvdcheck.org.au/overview), Australian pregnancy testing information (https://www.health.gov.au/sites/default/files/2025-09/fact-sheet-health-tests-during-your-pregnancy.pdf), eviQ neutropenic fever guidance (https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as), Queensland early pregnancy loss guidance (https://www.health.qld.gov.au/__data/assets/pdf_file/0033/139947/g-epl.pdf), and American Thyroid Association postpartum thyroiditis information (https://www.thyroid.org/postpartum-thyroiditis/).
 
