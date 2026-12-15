@@ -6,9 +6,10 @@ import { resolve } from 'node:path';
 import { generateResponse } from '@lovable.dev/ai-gateway';
 import { MODEL } from './generate-presentations.mjs';
 import { syncSheetAssets } from './sheet-assets.mjs';
+import { AGE_SEX_RULE, mergeAgeSex, hasAgeSex, validAgeSex } from './age-sex-variants.mjs';
 
 const BRANDS = /\b(panadol|nurofen|voltaren|ventolin|augmentin|keflex|lipitor|nexium|somac|endone|valium|xarelto|eliquis|clexane|cardizem|ural|hiprex)\b/i;
-const A = `Step 11 decision matrix (owner standard): five tiers A common/likely, B uncommon but important, C rare/very rare, D not to be missed, E masquerades/atypical; at least one row per tier, 8-15 rows; keep the conditions already on the sheet and add missing ones. Each row only about its own condition: discriminating cardinal features and clues (not generic), tests WITH the expected positive finding (or "Clinical diagnosis – no routine investigations required"), condition-specific brief management with generic drug names and doses, and disposition and follow-up (GP review interval / refer to specialty with urgency / ED). Template A (clinical). Return JSON {"template":"A","questionLinks":[{"q","answers":[{"answer","pointsTo","why"}]}],"investigationRationale":[{"test","why","positive","changes"}],"ddxRows":[{"tier":"common|uncommon|rare|mustNotMiss|masquerade","condition","features","discriminator","tests","expected","management","disposition"}],"medicines":[{"drug","dose","route","frequency","duration","adverse","contraindications","monitoring","source"}],"safetyNet":{"red":[],"amber":[],"green":[]},"pearls":[]}. Each ddx row only about its own condition. 6-12 ddx rows across all four tiers.`;
+const A = `Step 11 decision matrix (owner standard): five tiers A common/likely, B uncommon but important, C rare/very rare, D not to be missed, E masquerades/atypical; at least one row per tier, 8-15 rows; keep the conditions already on the sheet and add missing ones. Each row only about its own condition: discriminating cardinal features and clues (not generic), tests WITH the expected positive finding (or "Clinical diagnosis – no routine investigations required"), condition-specific brief management with generic drug names and doses, and disposition and follow-up (GP review interval / refer to specialty with urgency / ED). Template A (clinical). Return JSON {"template":"A","questionLinks":[{"q","answers":[{"answer","pointsTo","why"}]}],"investigationRationale":[{"test","why","positive","changes"}],"ddxRows":[{"tier":"common|uncommon|rare|mustNotMiss|masquerade","condition","features","discriminator","tests","expected","management","disposition"}],"medicines":[{"drug","dose","route","frequency","duration","adverse","contraindications","monitoring","source"}],"safetyNet":{"red":[],"amber":[],"green":[]},"pearls":[]}. Each ddx row only about its own condition. 6-12 ddx rows across all four tiers. ${AGE_SEX_RULE}`;
 const B = `Template B (non-clinical/advisory). Return JSON {"template":"B","context":[{"step","ask"}],"issues":[{"issue","need","solution"}],"duties":[{"duty","detail","source"}],"sampleWording":[],"documents":[],"actions":[{"action","who","when"}],"switchToClinical":[]}. No examination, tests, differentials or medicines.`;
 const C = `Template C (mixed). Return both: {"template":"C", ...all Template A keys..., ...Template B keys issues, duties, documents, actions}.`;
 const RULES = (t) => `You add owner-template fields to an existing Australian GP presentation sheet. ${t === 'A' ? A : t === 'B' ? B : C}
@@ -32,6 +33,13 @@ export function isComplete(t, title) { return !!(t && t.template && Array.isArra
 export async function rewriteOne(root, id, tpl) {
   const file = resolve(root, 'src/data/pres', `${String(id).padStart(4, '0')}.json`);
   const sheet = JSON.parse(readFileSync(file, 'utf8'));
+  if (process.env.TPL_VARIANTS) {
+    if (tpl !== 'A' || hasAgeSex(sheet)) return { id, skipped: 'variants n/a' };
+    const rv = await generateResponse({ model: MODEL, instructions: `Australian GP reference editor. ${AGE_SEX_RULE} Return JSON {"ageSexVariants":[...]}.`, text: { format: { type: 'json_object' } },
+      input: [{ role: 'user', content: `Return JSON. SHEET: ${JSON.stringify({ presentation: sheet.presentation, differentials: sheet.differentials, notToBeMissed: sheet.notToBeMissed, variantDdx: sheet.variantDdx })}` }] });
+    const rows = validAgeSex(JSON.parse(textOf(rv)).ageSexVariants); if (BRANDS.test(JSON.stringify(rows))) return { id, held: ['brand name'] };
+    mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify({ ageSexVariants: rows })); return { id, ok: 'variants', n: rows.length };
+  }
   if (isComplete(sheet.template, sheet.presentation) && !process.env.FORCE) return { id, skipped: 'has template' };
   const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } },
     input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
@@ -42,6 +50,7 @@ export async function rewriteOne(root, id, tpl) {
   const bkFile = resolve(bk, `${String(id).padStart(4, '0')}.json`); if (!existsSync(bkFile)) copyFileSync(file, bkFile); }
   sheet.template = sheet.template && !t.ddxRows && !t.issues ? { ...sheet.template, historyQuestions: t.historyQuestions } : t; sheet.aiDrafted = sheet.aiDrafted?.includes('*') ? sheet.aiDrafted : [...new Set([...(sheet.aiDrafted ?? []), 'template'])];
   if (process.env.TPL_OUT) { mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify(sheet.template)); return { id, ok: tpl }; }
+  if (tpl === 'A') sheet.variantDdx = mergeAgeSex(sheet.variantDdx, t.ageSexVariants, false);
   writeFileSync(file, JSON.stringify(sheet, null, 1) + '\n');
   return { id, ok: tpl };
 }
@@ -49,7 +58,7 @@ export async function rewriteOne(root, id, tpl) {
 if (import.meta.main) {
   const root = process.cwd(); let jobs = process.argv.slice(2);
   if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))))
-    .filter((id) => { try { const sh = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${id.padStart(4, '0')}.json`), 'utf8')); if (process.env.TPL_NEW_ONLY && sh.template?.historyQuestions?.length) return false; return !isComplete(sh.template, sh.presentation); } catch { return false; } });
+    .filter((id) => { try { const sh = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${id.padStart(4, '0')}.json`), 'utf8')); if (process.env.TPL_NEW_ONLY && sh.template?.historyQuestions?.length) return false; if (process.env.TPL_VARIANTS) return sh.template?.template === 'A' && !hasAgeSex(sh); return !isComplete(sh.template, sh.presentation); } catch { return false; } });
   if (jobs.length > 1) { try { const pr = JSON.parse(readFileSync(resolve(root, 'drafts/ai-generated/priority.json'), 'utf8')).map(String); jobs.sort((x, y) => ((pr.indexOf(x) + 1 || 1e9) - (pr.indexOf(y) + 1 || 1e9))); } catch {} }
   if (process.env.TPL_LIMIT) jobs = jobs.slice(0, Number(process.env.TPL_LIMIT));
   const { consultTemplate } = await import('../src/lib/nonClinical.ts');

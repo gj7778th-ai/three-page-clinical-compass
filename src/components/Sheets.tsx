@@ -234,7 +234,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
           {!isNonClinical(p.number, p.presentation) && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
             <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
-              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
+              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.kind === "age-sex" && <span className="mr-1 rounded bg-sec-orange/15 px-1 text-[0.65rem] font-semibold uppercase tracking-wide">Patient group</span>}{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
             </tbody></table>
           </Sec> : null}
           {!isNonClinical(p.number, p.presentation) && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">

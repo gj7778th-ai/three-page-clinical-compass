@@ -49,3 +49,4 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - clinical-medicine-3nbsped-9780198812968-0198812965_compress-4.pdf
 - oxford-assess-and-progress-clinical-specialties-4nbsped-…_compress_1-3.pdf
 - oxford-assess-and-progress-clinical-surgery-9780199696420_compress-3.pdf
+- Patient-group variant rows (age, sex, ethnicity, migrant/traveller, occupation/activity) on clinical sheets — writing in background

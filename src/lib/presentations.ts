@@ -49,7 +49,7 @@ export interface Presentation {
   /** High-yield closing questions (biggest change, worry, why today...). */
   closingQuestions?: string[];
   /** Differentials by presentation variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
-  variantDdx?: { variant: string; ddx: string; clue: string }[];
+  variantDdx?: { variant: string; ddx: string; clue: string; kind?: "age-sex" }[];
   /** Optional description mnemonics (e.g. PMSPETAL for rashes): [letter, label, detail]. */
   lesionMnemonics?: { name: string; items: [string, string, string][] }[];
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
