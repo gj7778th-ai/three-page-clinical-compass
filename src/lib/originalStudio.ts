@@ -29,5 +29,13 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
     const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario } : row, fmt); });
   }
+  if (fmt === 'osce') {
+    // Reviewed expansion drafts are keyed by stable original station ID; preserve raw source and exam tags.
+    const rw = await fetch('/exam-studio/osce-scenario-expansions.json').then(r => r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {}).catch(() => ({}));
+    return rows.map(row => {
+      const patch = (rw as Record<string, Record<string, unknown>>)[String(row['id'])];
+      return originalItem(patch ? { ...row, ...patch, id: row['id'], exams: row['exams'], original_scenario: row['scenario'] } : row, fmt);
+    });
+  }
   return rows.map((row) => originalItem(row, fmt));
 }
