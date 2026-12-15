@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 134,
-    "proposals": 670,
-    "remainingFlagged": 177,
+    "changedDrafts": 138,
+    "proposals": 710,
+    "remainingFlagged": 175,
     "matrixRows": 1966,
     "completeMatrixRows": 1966
   },
@@ -160,6 +160,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Serotonin syndrome",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Alcohol withdrawal",
+          "value": "Severe withdrawal can progress to delirium and requires emergency care.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -291,11 +298,16 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Serotonin syndrome",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Urgent emergency and psychosocial assessment",
+          "value": "Intentional ingestion requires medical assessment even when initially asymptomatic.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 6
@@ -313,8 +325,37 @@
       "title": "My family is concerned about my substance use.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Opioid withdrawal",
+          "value": "Offer opioid agonist treatment and overdose prevention.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "High overdose risk",
+          "value": "Offer naloxone where opioids may be involved and plan safer use.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Immediate mental health emergency",
+          "value": "Arrange urgent ED assessment; call 000 if immediate danger.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Collaborative treatment planning",
+          "value": "Assess withdrawal risk before advising abrupt cessation.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -349,6 +390,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Pica associated with iron deficiency or pregnancy",
           "value": "Review results within 1–2 weeks; urgent assessment for suspected toxic ingestion, obstruction or severe symptoms.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Gambling disorder or another behavioural disorder",
+          "value": "Assess impaired control and consequences without assuming addiction.",
           "requiresReview": true
         }
       ],
@@ -386,6 +434,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Opioid overdose",
           "value": "Emergency hospital assessment and observation even after naloxone response.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Chronic pain with undertreatment, medication toxicity or opioid dependence",
+          "value": "Pain and medication effects need assessment alongside substance use.",
           "requiresReview": true
         }
       ],
@@ -645,6 +700,13 @@
           "condition": "Severe sedative withdrawal",
           "value": "Seizure, delirium or severe withdrawal: ambulance/ED. Previous withdrawal seizures or unsafe supports: urgent specialist or inpatient assessment.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Unwitnessed overdose and treatment-access barriers",
+          "value": "Arrange naloxone, practical support and a warm treatment referral without requiring abstinence.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -774,6 +836,13 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Nicotine withdrawal",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Pneumothorax or acute coronary syndrome",
+          "value": "Acute chest symptoms require urgent assessment, not attribution to vaping.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -816,6 +885,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Nicotine withdrawal",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Depressive or anxiety disorder",
+          "value": "Symptoms may need assessment and treatment independently of withdrawal.",
           "requiresReview": true
         }
       ],
@@ -1095,6 +1171,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Wernicke encephalopathy",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Unsafe community withdrawal",
+          "value": "Arrange a supported setting rather than an unsupervised home taper.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1343,6 +1426,27 @@
           "condition": "Seizure with postictal state",
           "value": "ED for a first seizure, prolonged or recurrent seizure, significant injury or incomplete recovery; otherwise arrange prompt GP review and neurology referral as indicated.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Suspected opioid overdose or another resuscitation emergency",
+          "value": "Call 000, support breathing and give naloxone if opioid overdose is possible.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Head injury or intracranial haemorrhage; stroke",
+          "value": "These require urgent assessment even if substance exposure is also suspected.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Responder training",
+          "value": "Offer device demonstration and teach-back to the likely responder with consent.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1372,6 +1476,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Opioid poisoning",
           "value": "ED immediately; observe for recurrent respiratory depression after naloxone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Delayed toxicity",
+          "value": "Call 13 11 26; significant or unknown overdose requires urgent emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Stimulant or serotonin toxicity",
+          "value": "Hyperthermia and seizures can develop rapidly and require emergency care.",
           "requiresReview": true
         }
       ],
@@ -1457,11 +1575,16 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Stimulant withdrawal",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Immediate suicide risk",
+          "value": "Arrange emergency assessment; do not leave the person alone.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 7
@@ -1727,6 +1850,27 @@
           "condition": "Femoral artery pseudoaneurysm",
           "value": "Immediate ED transfer; call 000 for bleeding, rapid expansion or circulatory compromise.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Acute emergency",
+          "value": "Assess airway and breathing and call 000.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Infective endocarditis or septic pulmonary emboli",
+          "value": "These require urgent hospital assessment even if cardiac examination is normal.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "HCV, HBV and HIV testing",
+          "value": "Offer consent-based testing and discuss test windows.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1764,6 +1908,34 @@
           "condition": "Wernicke encephalopathy",
           "value": "Immediate ED transfer; call 000 if confused, unstable or unable to travel safely.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Opioid dependence and withdrawal",
+          "value": "Arrange same-day addiction and maternity advice and maintain access to treatment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Severe alcohol or benzodiazepine withdrawal",
+          "value": "Withdrawal can rapidly become life-threatening and requires emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Placental abruption or another obstetric emergency",
+          "value": "Call 000; visible bleeding can be absent with abruption.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Possible fetal compromise",
+          "value": "Contact maternity assessment immediately.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1800,6 +1972,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Substance-induced anxiety, depression or psychotic disorder",
           "value": "Urgent mental health assessment for significant symptoms; ED if psychosis or behaviour is unsafe.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Alcohol or benzodiazepine withdrawal",
+          "value": "Withdrawal can progress to seizures or delirium and needs prompt assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Substance use disorder",
+          "value": "Impaired control and continued use despite harm warrant diagnostic assessment.",
           "requiresReview": true
         }
       ],
@@ -1874,6 +2060,13 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Acute coronary syndrome",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Reflux, oesophageal disease or biliary disease",
+          "value": "These patterns need assessment and do not exclude cardiac pain.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1896,8 +2089,16 @@
       "title": "MBS 80/20 rule for provider volume",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Possible telephone 30/20 pattern",
+          "value": "Check covered items and count qualifying days separately.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -1999,6 +2200,20 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Established relationship",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Exemption or alternative service",
+          "value": "Check the record and applicable exemptions before claiming.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 8",
+          "condition": "Further sensitive discussion or alternative pathway",
+          "value": "Avoid assumptions and check eligibility without making care conditional on disclosure.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2034,6 +2249,20 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Stroke or transient ischaemic attack",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Severe respiratory distress",
+          "value": "Call 000; do not delay transfer for further video examination.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Incomplete remote examination",
+          "value": "Arrange in-person assessment at an urgency determined by the clinical problem.",
           "requiresReview": true
         }
       ],
@@ -2084,6 +2313,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Herpes zoster",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Severe cutaneous adverse drug reaction",
+          "value": "Skin pain, mucosal involvement and systemic symptoms require emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2127,6 +2363,13 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Bipolar disorder",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Depressive disorder",
+          "value": "Persistent mood or interest change with impairment warrants diagnostic assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2149,8 +2392,16 @@
       "title": "Video vs Phone: Clinical safety differences",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Emergency response",
+          "value": "Do not delay emergency help to establish video.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2184,6 +2435,20 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Hypoglycaemia",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Possible stroke or transient ischaemic attack",
+          "value": "Sudden focal symptoms require emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Immediate mental health or poisoning emergency",
+          "value": "Call 000 and maintain contact where safe.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2206,8 +2471,23 @@
       "title": "Telehealth: Chronic disease management items",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "Existing GPCCMP review",
+          "value": "Review may be more appropriate than preparing a new plan.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 8",
+          "condition": "MBS verification",
+          "value": "Check current descriptors and exemptions before claiming.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
