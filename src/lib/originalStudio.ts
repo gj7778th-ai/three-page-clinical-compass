@@ -24,6 +24,14 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
     const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>> : {})).catch(() => ({}));
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks, rewriteMarking: o.marking } : row, fmt); });
   }
+  if (fmt === 'cce') {
+    // Authored rubrics preserve the original case identifiers.
+    const rw = await fetch('/exam-studio/cce-original-rewrite.json').then(r => r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {}).catch(() => ({}));
+    return rows.map(row => {
+      const patch = (rw as Record<string, Record<string, unknown>>)[String(row['id'])];
+      return originalItem(patch ? { ...row, ...patch, id: row['id'], original_brief: row['brief'] } : row, fmt);
+    });
+  }
   if (fmt === 'kfp') {
     // Reviewed KFP case and feedback patches preserve the source row and its identifier.
     const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {})).catch(() => ({}));
