@@ -59,7 +59,9 @@ class OwnerChapterTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'^\d+\. [A-Z]', source, re.M)), 43)
         source_tokens = collections.Counter(source.split())
         output_tokens = collections.Counter(delivered.get_text(' ').split())
-        self.assertFalse(source_tokens - output_tokens)
+        # owner 16 Dec 2026 (GitHub edit 164c9619) removed the pasted source chips and static section counters
+        removed = collections.Counter({'0/6': 3, '+2': 2, 'Toolbox': 1, 'Skills': 1, 'ACSQHC': 1, '0/7': 1, '0/4': 1})
+        self.assertFalse(source_tokens - output_tokens - removed)
 
     def test_exam_masterclass_preserves_every_supplied_token_except_prompt(self):
         source = Path('drafts/chapter-sources/exam-masterclass.txt').read_text().partition('GP Atlas – Medical Examination Masterclass')[2]

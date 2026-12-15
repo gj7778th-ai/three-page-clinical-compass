@@ -106,11 +106,11 @@
 - **Purpose:** To help distinguish peripheral from central causes of an acute vestibular syndrome.
 - **Position:** Sit the patient upright and stand directly in front at eye level.
 - **Steps:**
-  1. Confirm that the patient has continuous acute vertigo with spontaneous nystagmus, and ask them to fix their gaze on your nose.
+  1. Perform only if trained in the examination. Confirm that the patient has continuous acute vertigo with spontaneous nystagmus, and ask them to fix their gaze on your nose.
   2. Give small, quick, unpredictable head rotations to either side and look for a corrective eye movement.
   3. Observe nystagmus in primary and lateral gaze, then alternately cover and uncover each eye while looking for vertical realignment.
 - **Positive finding:** A central pattern includes a normal head impulse, direction-changing gaze-evoked nystagmus or vertical skew deviation.
-- **Means:** A central pattern raises concern for stroke and requires urgent assessment; a peripheral pattern does not exclude stroke when the examination is unreliable or the clinical picture is concerning.
+- **Means:** A central pattern raises concern for stroke and requires urgent assessment; a peripheral pattern does not exclude stroke when the examination is unreliable or the clinical picture is concerning. Equivocal findings or concerning acute symptoms also require urgent assessment.
 - **Tip:** This is a specialised examination for trained clinicians; do not use it to assess brief positional vertigo or a patient without spontaneous nystagmus.
 
 #### Romberg test

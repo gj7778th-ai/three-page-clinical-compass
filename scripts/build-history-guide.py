@@ -63,3 +63,6 @@ open(OUT, "w", encoding="utf-8").write("\n".join(out) + "\n")
 src_words = sum(len(l.split()) for l in lines)
 txt = re.sub(r"<[^>]+>", " ", "\n".join(out)); txt = html.unescape(txt)
 print({"lines": len(lines), "srcWords": src_words, "outWords": len(txt.split())})
+# owner 16 Dec 2026: GitHub clinical edits re-applied after every rebuild
+import owner_corrections
+print({"ownerCorrections": owner_corrections.apply("public/chat-guides/history-beyond-socrates.html", OUT)})

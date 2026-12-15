@@ -71,3 +71,6 @@ page = re.sub(r'<h2 class="ac-part" (id="consult-\d+">Part VII)', r'<h2 class="a
 page = STEP_STYLE + page
 Path('public/chat-guides/art-of-consultation.html').write_text(page)
 print('Coloured 12 consultation steps')
+# owner 16 Dec 2026: GitHub clinical edits re-applied after every rebuild
+import owner_corrections
+print("Owner corrections applied:", owner_corrections.apply('public/chat-guides/art-of-consultation.html'))

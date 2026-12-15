@@ -83,7 +83,7 @@
   3. Press gently and feel whether the pulsation expands outward against both hands.
 - **Positive finding:** A broad, expansile pulsation is felt between the hands.
 - **Means:** This suggests a possible abdominal aortic aneurysm, which requires imaging for confirmation and sizing.
-- **Tip:** An aorta may be palpable in a thin person, and palpation cannot reliably exclude an aneurysm.
+- **Tip:** An aorta may be palpable in a thin person, and palpation cannot reliably exclude an aneurysm. Abdominal or back pain, collapse or haemodynamic instability with a suspected aneurysm requires emergency transfer (call 000); do not arrange routine outpatient imaging.
 
 #### Auscultation of peripheral bruits
 - **Purpose:** To detect turbulent arterial flow that may accompany arterial narrowing.

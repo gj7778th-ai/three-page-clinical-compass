@@ -12,6 +12,10 @@ for s, t in mods:
     if not os.path.exists(p): continue
     body = open(p, encoding="utf-8").read()
     body = re.sub(r"<(/?)h1\b", r"<\1h3", body)
+    # ids repeat across modules (special-tests-how, before-you-examine): prefix them with the module slug so every anchor is unique
+    ids = set(re.findall(r'\bid="([^"]+)"', body))
+    body = re.sub(r'\bid="([^"]+)"', lambda m: f'id="exam-{s}-{m.group(1)}"', body)
+    body = re.sub(r'href="#([^"]+)"', lambda m: f'href="#exam-{s}-{m.group(1)}"' if m.group(1) in ids else m.group(0), body)
     out.append(f'<h2 id="exam-{s}">{html.escape(t)}</h2>\n{body}\n<p><a href="/exam/{s}">Open individual examination module</a></p>'); n += 1
 open("public/chat-guides/examination-compendium.html", "w", encoding="utf-8").write("\n".join(out) + "\n")
 print({"modules": n})

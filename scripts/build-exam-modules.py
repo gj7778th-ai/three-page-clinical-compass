@@ -46,7 +46,7 @@ for f in sorted(SRC.glob("message-*.md")):
         for slug in SLUGS[mid]: (OUT / f"{slug}.html").open("a").write("<hr/>" + th)
 # owner 4 Dec 2026: merge the step-by-step cardiovascular guide into S15 (guide URL kept)
 STEP = pathlib.Path("public/chat-guides/cvs-examination.html")
-if STEP.exists(): (OUT / "cvs.html").open("a").write('<hr/><h2 id="step-by-step">Cardiovascular examination – step by step</h2>' + STEP.read_text())
+if STEP.exists(): (OUT / "cvs.html").open("a").write('<hr/><h2 id="step-by-step">Cardiovascular examination – step by step</h2>' + STEP.read_text().replace('href="/exam/cardiovascular-examination"', 'href="/exam/cvs"'))  # 16 Dec 2026: dead self-link
 # owner 9 Dec 2026: regional spine, shoulder and joint special-test supplements
 SUP = SRC / "supplements"
 for f in sorted(SUP.glob("*.md")):
@@ -100,3 +100,11 @@ for f in OUT.glob("*.html"):
     if f.stem == "history": continue
     t = f.read_text()
     if 'id="before-you-examine"' not in t: f.write_text(t + NOTE)
+# owner 16 Dec 2026: clinical corrections made on GitHub (history, general, male) re-applied on every rebuild; a missing built line stops the build
+for slug, pairs in json.loads((SRC / "owner-corrections.json").read_text(encoding="utf-8"))["pairs"].items():
+    o = OUT / f"{slug}.html"; t = o.read_text(encoding="utf-8")
+    for a, b in pairs:
+        if b in t: continue
+        if t.count(a) != 1: raise SystemExit(f"owner correction no longer matches {slug}.html: {a[:70]}")
+        t = t.replace(a, b)
+    o.write_text(t, encoding="utf-8")
