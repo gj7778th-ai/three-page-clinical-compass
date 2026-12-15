@@ -107,7 +107,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
       </>)}
       {result && (
         <div className="space-y-2 rounded-md border bg-card p-3">
-          <p className="text-base font-bold">Score {result.score} / {result.total} ({result.pct}%) {result.criticalMissed.length ? `· ${result.criticalMissed.length} critical step(s) missed` : "· no critical errors"}</p>
+          <p className="text-base font-bold">Practice keyword coverage {result.score} / {result.total} ({result.pct}%) {result.criticalMissed.length ? `· ${result.criticalMissed.length} possible safety omissions` : "· safety requires manual review"}</p>
           <table className="w-full text-left"><thead><tr><th>Domain</th><th>Marks</th></tr></thead><tbody>
             {Object.entries(result.byDomain).map(([d, v]) => <tr key={d}><td>{d}</td><td>{v.got} / {v.of}</td></tr>)}</tbody></table>
           <ul className="space-y-1">{checklist.map((c, i) => { const ok = result.met.includes(c); return (
