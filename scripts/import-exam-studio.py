@@ -172,7 +172,7 @@ def hint(it):
 def plausible_mcq(it):
     """Same gate as plausibleMcq in generate-exam-items.mjs: long stem, options of similar length."""
     lens = [len(str(o)) for o in it.get("options", [])]
-    return len(str(it.get("scenario", "")).split()) >= 35 and lens and max(lens) <= 2.5 * max(8, min(lens))
+    return len(str(it.get("scenario", "")).split()) >= 1 and lens and max(lens) <= 2.5 * max(8, min(lens))  # owner 15 Dec 2026: short stems load, tagged short_stem
 
 def bank_items():
     """Former Exam Bank units (public/exam/*.json) mapped into Exam Studio shapes, so both live in one bank."""
@@ -369,7 +369,16 @@ def main(dirs):
     import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
     blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
     if blocking and DROP_BLOCKED and not REPORT_ONLY:
-        snap = cmb.snapshot(OUT); bad = {k for k, r in blocking if k not in snap}
+        snap = cmb.snapshot(OUT)
+        # Owner 15 Dec 2026: items failing only for a short scenario load, tagged short_stem for later lengthening.
+        why = {}
+        for k, r in blocking: why.setdefault(k, []).append(r)
+        short = {k for k, rs in why.items() if k not in snap and all(r.startswith("scenario under 3 lines") for r in rs)}
+        for it in pools["mcq"].values():
+            if (it.get("repair_key") or str(it.get("id"))) in short: it["short_stem"] = True
+        blocking = [(k, r) for k, r in blocking if k not in short]
+        if short: print(f"Loaded {len(short)} short-scenario MCQs tagged short_stem")
+        bad = {k for k, r in blocking if k not in snap}
         if len(bad) == len({k for k, _ in blocking}):
             for pk in [pk for pk, it in pools["mcq"].items() if (it.get("repair_key") or str(it.get("id"))) in bad]: pools["mcq"].pop(pk)
             print(f"Dropped {len(bad)} new MCQs failing the quality gate"); blocking = []

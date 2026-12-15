@@ -42,7 +42,7 @@ export function plausibleMcq(i) {
   const words = String(i.scenario ?? '').trim().split(/\s+/).length;
   const lens = (i.options ?? []).map((o) => String(o).length);
   const tab = !!i.img || /\|.*\||\breport\b|\bresults?:/i.test(String(i.scenario ?? ''));
-  return words >= 35 && words <= (tab || (i.facts ?? []).length ? 120 : 60) && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
+  return words >= 1 && words <= (tab || (i.facts ?? []).length ? 120 : 60) && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
 }
 const words = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
 const ok = {
