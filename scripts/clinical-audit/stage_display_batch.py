@@ -1,4 +1,4 @@
-"""Stage displayed P1–P200 from existing GP Atlas content, without paid APIs.
+"""Stage a displayed batch of GP Atlas presentations, without paid APIs.
 Draft only: do not apply to src/data or present as clinical sign-off.
 """
 import argparse, copy, hashlib, json, pathlib, re
@@ -17,7 +17,7 @@ def build(doc):
     draft=copy.deepcopy(doc); t=draft.get("template")
     if not isinstance(t,dict): t={};draft["template"]=t
     category=doc.get("presentationCategory") or {"A":"A","B":"C","C":"B"}.get(t.get("template"),"unknown")
-    professional=category=="C"
+    professional=category=="C" or (category=="B" and bool(t.get("decisionRows")) and not t.get("ddxRows"))
     matrix=t.get("decisionRows" if professional else "ddxRows") or []
     by={}
     for row in matrix:

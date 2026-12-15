@@ -22,13 +22,13 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts/clinical-audit -p 'test_*.py'
       - run: python scripts/clinical-audit/step2_step11.py
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 201 --end 400 --out audit-output/second-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 401 --end 600 --out audit-output/third-200
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-step2-step11-inventory
           path: audit-output/
           retention-days: 90
-  commit-second-200-review-drafts:
+  commit-third-200-review-drafts:
     if: github.event_name == 'push' && github.ref == 'refs/heads/review/whole-atlas-clinical-audit'
     needs: inventory
     runs-on: ubuntu-latest
@@ -41,12 +41,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 201 --end 400 --out drafts/clinical-audit/second-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 401 --end 600 --out drafts/clinical-audit/third-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 325 --end 325 --out audit-output/refresh-325
+      - name: Update P325 draft and its manifest entry
+        run: python scripts/clinical-audit/refresh_manifest_entry.py drafts/clinical-audit/second-200 audit-output/refresh-325
       - name: Commit draft-only batch to review branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/clinical-audit/second-200
+          git add -f drafts/clinical-audit/third-200 drafts/clinical-audit/second-200
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Stage displayed P201–P400 review drafts and provenance"
+          git commit -m "Stage displayed P401–P600 review drafts and provenance"
           git push origin HEAD:review/whole-atlas-clinical-audit
