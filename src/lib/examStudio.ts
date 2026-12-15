@@ -103,3 +103,11 @@ export function scoreKfpGroups(picked: number[], keyed: number[], groups: KfpSel
   }
   return correct / Math.max(1, keyed.length);
 }
+
+/** Explicit option labels that disagree with the answer key require review. */
+export function hasConflictingKfpFeedback(notes: unknown, keyed: number[]): boolean {
+  return Array.isArray(notes) && notes.some((note, i) =>
+    typeof note === "string" &&
+    ((/^correct\s*:/i.test(note) && !keyed.includes(i)) ||
+     (/^incorrect\s*:/i.test(note) && keyed.includes(i))));
+}
