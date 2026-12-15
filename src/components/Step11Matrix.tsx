@@ -1,6 +1,7 @@
 import { GreenDrugs } from "@/components/GreenDrugs";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
 import { Points } from "@/components/studio/Points";
+import { uniqueClinicalMatch } from "@/lib/clinicalExactMatch";
 export type Row = { tier: string; condition: string; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
 
 const GROUPS: [string, string, string, string][] = [
@@ -8,17 +9,15 @@ const GROUPS: [string, string, string, string][] = [
   ["D", "D. Serious – not to be missed", "bg-sec-red", "text-sec-red"], ["E", "E. Masquerades and atypical presentations", "bg-sec-blue", "text-sec-blue"],
 ];
 
-const key = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9 ]+/g, " ").trim();
 const DISPO: Record<string, string> = {}; // Never infer disposition from frequency tier alone.
 type Src = { differentials?: { common?: string[]; lessCommon?: string[]; rare?: string[] }; notToBeMissed?: { condition: string; why?: string; ruleOut?: string }[]; conditionMgmt?: { condition: string; medicines?: string }[] };
 /** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only on a full normalised condition-name match; never infer urgency from frequency. */
 export function buildRows(p: Src, split: (l?: string[]) => { other: string[]; mustNotMiss: string[] }): Row[] {
-  const mg = new Map((p.conditionMgmt ?? []).map((c) => [key(c.condition), c.medicines ?? ""]));
-  const m = (c: string) => mg.get(key(c)) || undefined;
+  const m = (c: string) => uniqueClinicalMatch(c, p.conditionMgmt, row=>row.condition)?.medicines || undefined;
   const d = p.differentials ?? {}; const rows: Row[] = []; const nm = new Set<string>();
   for (const [tier, list] of [["common", d.common], ["uncommon", d.lessCommon], ["veryRare", d.rare]] as const) {
     const sp = split(list as string[] | undefined);
-    for (const c of sp.other) { const mm = /^(.*?)\s*\(([^()]{12,})\)\s*$/.exec(c); rows.push({ tier, condition: mm ? mm[1]! : c, features: mm ? mm[2]!.replace(/,\s+/g, "; ") : undefined, management: m(c), disposition: DISPO[tier] }); }
+    for (const c of sp.other) rows.push({ tier, condition: c, management: m(c), disposition: DISPO[tier] });
     for (const c of sp.mustNotMiss) nm.add(c);
   }
   for (const x of p.notToBeMissed ?? []) { rows.push({ tier: "mustNotMiss", condition: x.condition, features: x.why, tests: x.ruleOut, management: m(x.condition), disposition: DISPO["mustNotMiss"] }); nm.delete(x.condition); }

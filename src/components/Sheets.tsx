@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
 import { Link } from "@tanstack/react-router";
-import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { highlight } from "@/lib/highlight";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
@@ -38,7 +37,7 @@ import { useAllOverrides } from "@/lib/owner";
 import { ConsultDomains } from "@/components/ConsultDomains";
 import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
-import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
+import { uniqueClinicalMatch, unmatchedClinicalLabels } from "@/lib/clinicalExactMatch";
 import { presentationModules } from "@/lib/presentationClassification";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
@@ -65,25 +64,19 @@ export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?:
   <ul className={cross ? "crosses" : check ? "ticks checklist" : "ticks"}>{items?.map((t, i) => <li key={i}><span>{drugs ? <GreenDrugs text={t} /> : t}</span></li>)}</ul>
 );
 
-const words = (t: string | undefined | null) => new Set(((t ?? "").toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
-const STOP = new Set(["with", "your", "have", "does", "what", "when", "there", "that", "this", "from", "been", "pain", "patient", "check", "look", "signs", "about", "any", "other", "and", "the", "for", "due", "not", "per"]);
-/** Investigation results pair only with a result for the same test, never on one shared word. */
+/** Match only the same fully named test; ambiguous or partial results remain unlinked. */
 function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
-  const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-  if (!t) return undefined;
-  return list?.find((x) => { const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
+  return uniqueClinicalMatch(test, list, key);
 }
 
-/** One management row for every differential not already covered in conditionMgmt, matched to sheet drugs and procedures by shared words. */
+/** Preserve existing authored treatment rows. Missing plans must not receive inferred medicines. */
 function ddxRows(p: Presentation) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
-  const all = [...(d.common ?? []), ...(d.lessCommon ?? []), ...(d.rare ?? [])];
-  const covered = (x: string) => (p.conditionMgmt ?? []).some((c) => { const w = words(c.condition); return [...words(x)].some((k) => w.has(k)); });
-  return all.filter((x) => !covered(x)).map((ddx) => {
-    const w = words(ddx);
-    const hit = (t: string) => [...words(t)].some((k) => w.has(k));
-    return { ddx, drugs: (p.drugs ?? []).filter((x) => hit(x.indication)), proc: (p.procedures ?? []).filter((x) => hit(x.procedure + " " + x.indication)) };
-  });
+  const matrix = (p as Presentation & { template?: { ddxRows?: import("./Step11Matrix").Row[] } }).template?.ddxRows ?? [];
+  const labels = [...(d.common ?? []), ...(d.lessCommon ?? []), ...(d.rare ?? []), ...matrix.map(row=>row.condition)];
+  return unmatchedClinicalLabels(labels, p.conditionMgmt, row=>row.condition).map(ddx=>({
+    ddx, authored: uniqueClinicalMatch(ddx, matrix, row=>row.condition),
+  }));
 }
 
 export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: number | string; sub: string; total?: number }) {
@@ -262,24 +255,23 @@ export function SheetTwo({ p }: { p: Presentation }) {
           </Sec>
         </div>
       ) : null}
-      <Sec n="12" title="Treatment of Each Condition – Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
+      <Sec n="12" title="Treatment of Each Condition – Authored Management, Medicines & Monitoring" color="blue">
+        <p className="mb-2 text-sm">Only condition-specific authored plans are shown. Check current guidance and patient factors before prescribing. Missing or ambiguous entries require clinical review.</p>
         <table className="grid-t">
-          <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
+          <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Authored management / medicines</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td><GreenDrugs text={c.medicines} names={drugNames} />{findAllDrugs(c.condition) ? <div><b>All drug options:</b> <GreenDrugs text={findAllDrugs(c.condition) ?? ""} names={drugNames} /></div> : null}</td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td><GreenDrugs text={c.medicines} names={drugNames} /></td><td>{c.sideEffects}</td><td>{c.contraindications}</td><td>{c.monitoring}</td><td className="text-[0.8em]">{c.evidence || "Row-specific reference not documented — verify"}</td></tr>
           ))}
           {ddxRows(p).map((r, i) => (
-            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> <GreenDrugs text={r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} /> – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> <GreenDrugs text={findAllDrugs(r.ddx)} /> </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> <GreenDrugs text={t.tx} />. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> <GreenDrugs text={t.all} /></> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
+            <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={3}>{r.authored?.management ? <GreenDrugs text={r.authored.management} /> : "No uniquely matched authored plan — clinical review required."}</td><td>{r.authored?.disposition || "Disposition not individually documented — assess and verify"}</td><td className="text-[0.8em]">Row-specific reference not documented — verify</td></tr>
           ))}</tbody>
         </table>
       </Sec>
       {(() => {
-        const sa = specialActionsFor(p.title ?? "").slice(0, 4);
         const cols = [
           p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td><GreenDrugs text={x.indication} /></td></tr>)}</tbody></table>] : null,
           p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} drugs />] : null,
           p.homeCare?.length ? ["Home Care & Monitoring", <Ticks items={p.homeCare} />] : null,
-          sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
         ].filter(Boolean) as [string, ReactNode][];
         return cols.length ? (
           <Sec n="13" title="Treatment Extras – Procedures, Home Remedies, Home Care & Special Actions" color="purple">

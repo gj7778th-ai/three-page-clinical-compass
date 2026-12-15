@@ -18,7 +18,7 @@ export function ClinicalModules({ p }: { p: Presentation }) {
   const drugs = substantive(p.drugs);
   const ddx = substantive([...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? []), ...(p.differentials?.rare ?? [])]);
   return <>
-    {has("triage") && (substantive(p.triage?.abcde).length > 0 || substantive(p.triage?.call000).length > 0) && <Sec title="Emergency assessment — prioritise immediate safety" color="red"><Ticks items={p.triage.abcde.map(r => `${r.letter}. ${r.label}: ${r.detail}`)} />{substantive(p.triage.call000).length > 0 && <Ticks items={substantive(p.triage.call000)} />}</Sec>}
+    {has("triage") && (substantive(p.triage?.abcde).length > 0 || substantive(p.triage?.call000).length > 0) && <Sec title="Emergency assessment — prioritise immediate safety" color="red"><Ticks items={(p.triage?.abcde ?? []).map(r => `${r.letter}. ${r.label}: ${r.detail}`)} />{substantive(p.triage?.call000).length > 0 && <Ticks items={substantive(p.triage?.call000)} />}</Sec>}
     {has("history") && history.length > 0 && <Sec title="Focused clinical history" color="blue"><Ticks items={history.map(r => `${r.label}: ${r.question}`)} /></Sec>}
     {has("examination") && examination.length > 0 && <Sec title="Indicated focused examination" color="teal"><Ticks items={examination.map(r => `${r.area}: ${r.detail}`)} /></Sec>}
     {has("investigations") && tests.length > 0 && <Sec title="Indicated investigations and interpretation" color="green"><Ticks items={tests.map(r => `${r.test}: ${r.detail}${r.positive ? ` — ${r.positive}` : ""}`)} /></Sec>}
