@@ -22,3 +22,11 @@ describe("no false genetics referrals", () => {
   it("arthritis gets no empirical antibiotic", () => expect(findStandardTx("Rheumatoid arthritis")?.tx ?? "").not.toMatch(/antibiotic/i));
   it("special advice comes from the title only", () => expect(specialActionsFor("Ankle swelling").map((s) => s.key)).not.toContain("Pelvic floor"));
 });
+
+ describe("Spinal safety audit 2026-12-15", () => {
+ it("prioritises cauda equina over sciatica", () => expect(findStandardTx("Sciatica with cauda equina syndrome")?.refer).toContain("Immediate ED"));
+ it("separates malignant cord compression", () => expect(findStandardTx("Metastatic spinal cord compression")?.tx).toContain("dexamethasone"));
+ it("avoids routine carpal tunnel procedures for radiculopathy", () => expect(findStandardTx("Lumbar radiculopathy")?.proc).toBeUndefined());
+ it("suppresses generic drug menus for sciatica", async () => { const {findAllDrugs}=await import("./standardTx"); expect(findAllDrugs("Sciatica")).toBeUndefined(); });
+ it("suppresses back care for spinal emergencies", () => expect(specialActionsFor("Back pain with cauda equina syndrome").some(s=>s.key==="Back care")).toBe(false));
+ });
