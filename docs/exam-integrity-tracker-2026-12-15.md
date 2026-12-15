@@ -17,6 +17,17 @@ Working branch: `audit/exam-integrity-2026-12-15`, PR #28. Keep draft until inde
 - [x] Review CP-K1 and CP-K2 chest pain KFP scenarios, answer keys and option counts. Align reperfusion and exercise advice with checked guidance. Physician review pending.
 - [x] Check Australian ACS guidance at https://www.heartfoundation.org.au/for-professionals/acs-guideline and ESC myocarditis guidance at https://www.escardio.org/news/news-room/congress-news/2025-guidelines-myocarditis-pericarditis/.
 
+## Batch 3 continuation
+
+- [x] Expand CBD-006 and CBD-007 with antenatal and cardiovascular findings, management and escalation criteria. Physician review pending.
+- [x] Correct EN-K1 and EN-K2 endocrine KFP keys and expand EN-C1 and EN-C2 CCE scenarios and marking.
+- [x] Replace generic marking in CCE-00001 and CCE-00002 with case specific criteria. Physician review pending.
+- [x] Fix station answer storage identity and reset state on case changes.
+- [x] Add `scripts/audit-exam-integrity.mjs` for ID, index and reviewed case structure checks.
+- [ ] Confirm this batch's automated audit, tests and build.
+
+Guidance consulted for this batch includes the Australian CVD Risk Guideline (https://www.cvdcheck.org.au/overview), Australian pregnancy testing information (https://www.health.gov.au/sites/default/files/2025-09/fact-sheet-health-tests-during-your-pregnancy.pdf), eviQ neutropenic fever guidance (https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as), Queensland early pregnancy loss guidance (https://www.health.qld.gov.au/__data/assets/pdf_file/0033/139947/g-epl.pdf), and American Thyroid Association postpartum thyroiditis information (https://www.thyroid.org/postpartum-thyroiditis/).
+
 ## Remaining work
 
 - [ ] Inventory and clinically review remaining CBD, PESCI, CCE, StAMPS, KFP and OSCE cases in batches by ID.
