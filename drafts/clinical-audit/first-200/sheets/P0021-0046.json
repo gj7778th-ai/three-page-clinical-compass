@@ -207,7 +207,7 @@
     "Identify device type (PPM, ICD, CRT), indication, implant date, and whether the patient is pacemaker-dependent using their CIED registration card.",
     "If patient presents with >=2 ICD shocks (storm), single shock with syncope/chest pain, or unstable bradycardia -> Dial 000 for emergency transfer.",
     "If asymptomatic single ICD shock -> Perform 12-lead ECG, arrange urgent pacing clinic interrogation within 24 hours, and advise strict driving cessation.",
-    "If local pocket erythema, pain, or erosion is present -> Do NOT needle aspirate pocket; obtain 3 blood culture sets and refer immediately to electrophysiology for extraction.",
+    "Suspected pocket infection or erosion: urgent hospital/device specialist assessment; do not aspirate. Blood cultures before antibiotics if feasible without delaying sepsis care. Specialist team determines extraction and antimicrobial strategy.",
     "Screen for external electromagnetic interference (EMI) or recent medical/surgical procedures; educate regarding phone distance (>15 cm) and appliance safety.",
     "Check Austroads fitness-to-drive criteria: unconditional licences prohibited with ICD; enforce mandatory driving stand-down periods post-implant and post-shock.",
     "Engage in advance care planning: document ICD shock deactivation pathways for palliative patients when comfort becomes the primary goal of care."
@@ -238,7 +238,7 @@
   "conditionMgmt": [
     {
       "condition": "CIED Pocket Infection / Lead-Associated Endocarditis",
-      "medicines": "Complete hardware removal (generator and leads) is essential for cure; medical therapy alone has >50% relapse/mortality. Empirical IV therapy: Vancomycin (AU: Vancocin) IV 15-20 mg/kg (actual body weight) q8-12h (max 2g/dose) targeting trough 15-20 mg/L (Child: IV 15 mg/kg q6h; Pregnancy: Category H, safe if monitored) PLUS Cefazolin (AU: Cefazolin Sandoz) IV 2g q8h (Child: 25-50 mg/kg q8h; Pregnancy: Category A). If MRSA suspected or beta-lactam anaphylaxis, combine Vancomycin with Gentamicin (AU: Gentamicin DBL) IV 4-5 mg/kg once daily (Child: 7.5 mg/kg daily; Pregnancy: Category D, monitor peak/trough).",
+      "medicines": "Urgent hospital and device extraction team assessment; blood cultures before antibiotics if feasible without delaying sepsis treatment. Definitive management generally requires complete system removal for established device infection. Empiric and targeted IV antibiotics depend on cultures, device involvement, renal function and infectious diseases guidance; no routine aminoglycoside combination.",
       "sideEffects": "Vancomycin: Red-man syndrome, nephrotoxicity, ototoxicity. Cefazolin: Rash, diarrhea, anaphylaxis. Gentamicin: Vestibulotoxicity, acute kidney injury.",
       "contraindications": "Vancomycin: Severe hypersensitivity. Cefazolin: Severe immediate beta-lactam anaphylaxis. Gentamicin: Pre-existing severe renal failure, myasthenia gravis.",
       "monitoring": "Serum vancomycin troughs before 4th dose (target 15-20 mg/L), daily UEC, serial blood cultures until negative, TTE/TOE for vegetations.",
@@ -254,7 +254,7 @@
     },
     {
       "condition": "Recurrent Ventricular Arrhythmias / ICD Electrical Storm",
-      "medicines": "Immediate emergency hospital transfer. Sympathetic attenuation and antiarrhythmic therapy: Metoprolol tartrate (AU: metoprolol) IV 2.5-5 mg over 2 minutes, repeated q5min up to 15 mg (Pregnancy: Category C). Concurrent antiarrhythmic: Amiodarone (AU: amiodarone) IV 300 mg (or 5 mg/kg) infused over 20-60 minutes, followed by continuous infusion of 900 mg over 24 hours (Child: IV 5 mg/kg; Pregnancy: Category C). Alternative: lidocaine (AU: Xylocard) IV bolus 1-1.5 mg/kg over 2 minutes, then infusion at 1-4 mg/min (Child: IV 1 mg/kg; Pregnancy: Category A). Acute sedation to break autonomic catecholamine surge: Midazolam (AU: Hypnovel) IV 1-2.5 mg slow bolus titrated to light sedation (Child: IV 0.05-0.1 mg/kg; Pregnancy: Category C).",
+      "medicines": "Repeated ICD therapies or electrical storm: call 000, ABCDE, ECG monitoring and resuscitation per local protocol. Acute antiarrhythmics, sedation, reprogramming and ablation are specialist-directed; no generic outpatient IV dosing regimen.",
       "sideEffects": "IV Amiodarone: Hypotension, phlebitis, bradycardia. IV Metoprolol: Acute hypotension, cardiogenic shock. IV lidocaine: Tremor, confusion, seizures. Midazolam: Respiratory depression, hypoventilation.",
       "contraindications": "Amiodarone: Cardiogenic shock, severe sinus node disease. lidocaine: High-grade AV block without functional ventricular pacing. Midazolam: Unprotected airway, acute narrow-angle glaucoma.",
       "monitoring": "Continuous cardiac telemetry, continuous pulse oximetry, intra-arterial blood pressure monitoring, serum potassium and magnesium levels.",
@@ -450,7 +450,9 @@
     "Heart Rhythm Society (HRS) / EHRA Expert Consensus Statement on CIED Management, 2023",
     "Australian Medicines Handbook (AMH): Antiarrhythmic agents, 2024",
     "AJGP: Management of cardiac implantable electronic devices in general practice, 2020",
-    "National Heart Foundation of Australia: Implantable Cardioverter Defibrillator Clinical Guidelines"
+    "National Heart Foundation of Australia: Implantable Cardioverter Defibrillator Clinical Guidelines",
+    "Austroads cardiovascular licensing standards: https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/cardiovascular-conditions/medical-standards-for-licensing-1",
+    "Victorian cardiology referral criteria: https://www.health.vic.gov.au/statewide-referral-criteria/cardiology"
   ],
   "presentation": "I have an implanted pacemaker or defibrillator.",
   "discriminators": [
@@ -785,12 +787,14 @@
           {
             "answer": "Yes",
             "pointsTo": "Possible unstable arrhythmia or device problem",
-            "why": "Call 000 for emergency assessment."
+            "why": "Call 000 for emergency assessment.",
+            "action": "Call 000 for recurrent shocks or associated severe symptoms; monitor and follow resuscitation protocol."
           },
           {
             "answer": "One shock, now completely well",
             "pointsTo": "Single ICD shock",
-            "why": "Contact the device team urgently for assessment and interrogation; symptoms alone cannot establish whether therapy was appropriate."
+            "why": "Contact the device team urgently for assessment and interrogation; symptoms alone cannot establish whether therapy was appropriate.",
+            "action": "Contact device service urgently for interrogation, stop driving pending assessment; call 000 if symptoms recur or shocks repeat."
           }
         ]
       },
@@ -800,7 +804,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Pocket infection or erosion",
-            "why": "Urgent specialist assessment is needed; do not aspirate the pocket."
+            "why": "Urgent specialist assessment is needed; do not aspirate the pocket.",
+            "action": "Urgent hospital/device specialist assessment; do not aspirate the pocket."
           }
         ]
       },
@@ -810,7 +815,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Possible pacing failure or bradyarrhythmia",
-            "why": "Emergency assessment is needed for symptomatic bradycardia; obtain an ECG only if it does not delay transfer."
+            "why": "Emergency assessment is needed for symptomatic bradycardia; obtain an ECG only if it does not delay transfer.",
+            "action": "Call 000 for symptomatic severe bradycardia or suspected pacing failure."
           }
         ]
       },
@@ -821,7 +827,7 @@
             "answer": "Yes",
             "pointsTo": "Lead-associated upper-limb venous thrombosis",
             "why": "Prompt assessment and venous imaging are needed.",
-            "action": "Same-day assessment and imaging; ED if severe swelling, breathlessness or instability."
+            "action": "Arrange prompt venous imaging and specialist assessment; emergency care for severe symptoms or PE concern."
           }
         ]
       }
@@ -1092,6 +1098,5 @@
       "clue": "Shock or symptoms after chest trauma: arrange ECG and urgent device interrogation.",
       "kind": "age-sex"
     }
-  ],
-  "review": "AI-assisted draft; source-derived proposed changes, clinical review required"
+  ]
 }
