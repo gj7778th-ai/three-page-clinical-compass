@@ -23,3 +23,5 @@ subprocess.run([sys.executable,"scripts/clinical-audit/next_200_adaptive_review_
 subprocess.run([sys.executable,"scripts/clinical-audit/next_200_adaptive_review_batch5.py"],check=True)
 
 subprocess.run([sys.executable,"scripts/clinical-audit/next_200_adaptive_review_batch6.py"],check=True)
+
+subprocess.run([sys.executable,"scripts/clinical-audit/next_200_adaptive_review_batch7.py"],check=True)
