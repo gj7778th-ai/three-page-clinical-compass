@@ -4,6 +4,13 @@ export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all
 type Entry = [RegExp, Tx];
 
 const T: Entry[] = [
+  // ACSQHC Low Back Pain Clinical Care Standard (2022); eviQ 296.
+  [/cauda equina/i, { tx: "Suspected cauda equina syndrome: emergency neurological assessment and urgent MRI/spinal surgical review. Do not delay transfer for routine analgesia or steroids.", refer: "Immediate ED/spinal surgical assessment; ambulance if required for safe transfer." }],
+  [/(?:malignant|metastatic) (?:spinal )?cord compression/i, { tx: "Oncological emergency: urgent MRI and specialist management; discuss prompt dexamethasone with oncology/spinal team (eviQ up to 16 mg/day in divided doses), taking account of suspected tumour type.", refer: "Immediate ED and oncology/spinal surgical assessment." }],
+  [/(?:spinal )?cord compression|spinal epidural abscess/i, { tx: "Emergency assessment, urgent MRI and cause-specific specialist treatment; no blanket corticosteroid regimen.", refer: "Immediate ED/spinal surgical assessment." }],
+  [/sciatica|radiculopath|radicular pain/i, { tx: "Focused neurological examination and red-flag assessment. For uncomplicated lumbar radicular pain, support activity as tolerated and functional recovery; avoid routine gabapentinoids, antidepressants, benzodiazepines, oral corticosteroids or opioids for sciatica. Individualise analgesia and review.", refer: "Immediate ED/spinal review for suspected cauda equina, cord compression or severe/progressive neurological deficit; specialist review for persistent disabling symptoms." }],
+  [/carpal tunnel/i, { tx: "Neutral-position night splint; consider trained clinician local corticosteroid injection for short-term relief.", refer: "Hand surgeon for persistent symptoms or objective weakness/thenar wasting; emergency assessment for acute traumatic compression." }],
+  [/ulnar nerve entrapment|cubital tunnel/i, { tx: "Modify pressure and aggravating activities; consider splinting and hand therapy.", refer: "Hand specialist for persistent symptoms or progressive weakness." }],
   // Cardiovascular
   [/acute coronary|myocardial infarct|\bstemi\b|nstemi|unstable angina/i, { tx: "Aspirin 300 mg chewed; GTN 400 microg SL q5min; O2 only if SpO2 <90%; fentanyl/morphine IV titrated", proc: "12-lead ECG within 10 min; PCI/thrombolysis", refer: "Call 000 – ED/cath lab" }],
   [/stable angina|\bangina\b/i, { tx: "GTN spray 400 microg PRN; aspirin 100 mg daily; atorvastatin 40–80 mg; metoprolol 25–50 mg bd", home: "Graded exercise, quit smoking", refer: "Cardiology (routine/urgent if new)" }],
@@ -146,7 +153,7 @@ const T: Entry[] = [
   [/multiple sclerosis|\bms\b/i, { tx: "Relapse: methylprednisolone 1 g IV ×3 d; DMT per neurologist", refer: "Neurology" }],
   [/bell|facial palsy|facial nerve/i, { tx: "Prednisolone 50 mg × 10 d (within 72 h) ± valaciclovir 1 g tds × 7 d", home: "Eye protection: lubricant drops by day, ointment + taping at night" }],
   [/trigeminal neuralgia/i, { tx: "Carbamazepine 100 mg bd → 200–400 mg bd", refer: "Neurology/neurosurgery if refractory" }],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, { tx: "Neuropathic pain: pregabalin 75 mg bd → 300 mg bd, amitriptyline 10–50 mg, duloxetine 30–60 mg; CTS: night splint, steroid injection", proc: "Carpal tunnel release / decompression", home: "Splinting, activity modification, foot care if diabetic", refer: "Neurosurgery if motor deficit" }],
+
   [/guillain|myasthenia|motor neurone/i, { tx: "Specialist-led", refer: "Neurology urgent (ED if respiratory/bulbar involvement)" }],
   [/brain tumou?r|glioma|space.?occupying/i, { tx: "Dexamethasone 4–8 mg if oedema", refer: "Urgent CT/MRI and neurosurgery" }],
   [/restless legs/i, { tx: "Iron if ferritin <75; pramipexole 0.125–0.5 mg nocte", home: "Stretching, avoid caffeine/alcohol" }],
@@ -157,7 +164,7 @@ const T: Entry[] = [
   [/lupus|\bsle\b|vasculitis|scleroderma|sjogren/i, { tx: "Hydroxychloroquine 200–400 mg daily; steroids per specialist", refer: "Rheumatology" }],
   [/septic arthritis|osteomyelitis/i, { tx: "IV flucloxacillin 2 g 6-hrly after cultures", proc: "Joint aspiration / washout", refer: "ED/orthopaedics same day" }],
   [/low back|lumbar strain|mechanical back|back pain/i, { tx: "Paracetamol/NSAID short course; avoid opioids/benzos", home: "Stay active, heat, graded exercise, ergonomic advice", refer: "Urgent if cauda equina/red flags" }],
-  [/cauda equina|cord compression/i, { tx: "Dexamethasone 16 mg (malignant compression)", refer: "Call 000 – emergency MRI/neurosurgery" }],
+
   [/neck pain|whiplash|cervical spond/i, { tx: "Simple analgesia", home: "Keep moving, posture, heat, exercises" }],
   [/fracture/i, { tx: "Analgesia, immobilise", proc: "Splint/cast; reduction / ORIF", home: "RICE, elevation", refer: "Fracture clinic/ED; check ADT status if open" }],
   [/dislocation/i, { tx: "Analgesia", proc: "Closed reduction then immobilise", refer: "ED if neurovascular compromise" }],
@@ -265,10 +272,10 @@ const ALL: [RegExp, string][] = [
   [/osteoporosis|osteopenia/i, "Bisphosphonates: alendronate 70 mg weekly, risedronate 35 mg weekly/150 mg monthly, zoledronic acid 5 mg IV yearly; denosumab 60 mg 6-monthly (don't stop abruptly); raloxifene 60 mg; MHT; anabolic: teriparatide, romosozumab (specialist); calcium + vitamin D."],
   [/hyperlipid|dyslipid|cholesterol/i, "Statins: atorvastatin 10–80, rosuvastatin 5–40, simvastatin 10–40, pravastatin 10–80; ezetimibe 10 mg; PCSK9: evolocumab, alirocumab, inclisiran; fenofibrate 145 mg (TG); fish oil (icosapent ethyl); bile acid resins."],
   [/obesity|overweight/i, "Semaglutide 2.4 mg weekly, tirzepatide 5–15 mg weekly, liraglutide 3 mg daily, phentermine 15–40 mg, naltrexone/bupropion, orlistat 120 mg tds; see Bariatrics chapter."],
-  [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
+
   [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
 ];
-export function findAllDrugs(condition: string): string | undefined { for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
+export function findAllDrugs(condition: string): string | undefined { if (/sciatica|radiculopath|radicular pain|cauda equina|cord compression|spinal epidural abscess|carpal tunnel|ulnar nerve entrapment|cubital tunnel/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
 /** Acquired compression neuropathies get conservative care and surgical referral, never genetics. */
 const ENTRAPMENT: Entry[] = [
@@ -304,5 +311,5 @@ export const SPECIAL_ACTIONS: { key: string; triggers: RegExp; items: string[] }
 ];
 
 export function specialActionsFor(text: string) {
-  return SPECIAL_ACTIONS.filter((s) => s.triggers.test(text));
+  return SPECIAL_ACTIONS.filter((s) => s.triggers.test(text) && !(s.key === "Back care" && /cauda equina|cord compression|spinal epidural abscess|spinal infection|spinal fracture|vertebral fracture|spinal tumour|spinal tumor/i.test(text)));
 }
