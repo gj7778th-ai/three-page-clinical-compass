@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Build the original, source-linked orthopaedic emergency module. No AI, network or copied artwork."""
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+from emergency_fracture_rows import LOWER, UPPER, render  # noqa: E402
 
 OUT = Path("public/chat-guides/emergency-orthopaedic-care.html")
 HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; original wording and schematic SVGs. -->
@@ -13,7 +17,7 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <li>No blind forceful reduction, no repeated failed attempts and no routine office procedural sedation. Threatened skin or perfusion requires immediate action by a competent clinician in an appropriate emergency setting while urgent transfer is arranged.</li>
 <li>Palpable pulses do not exclude arterial injury or compartment syndrome. Normal initial imaging does not exclude every fracture or ligament injury.</li>
 </ul>
-<nav aria-label="Orthopaedic guide contents"><strong>On this page:</strong> <a href="#dislocations">Dislocations</a> · <a href="#upper-matrix">Upper-limb immobilisation</a> · <a href="#lower-matrix">Lower-limb immobilisation</a> · <a href="#splint-cast">Splint versus cast</a> · <a href="#equipment">Equipment</a> · <a href="#procedure-cards">Procedure cards</a> · <a href="#special-groups">Adults, children and rural practice</a> · <a href="#practice-questions">Practice questions</a> · <a href="#atlas-links">Related Atlas sheets and procedures</a> · <a href="#references">References</a></nav>
+<nav aria-label="Orthopaedic guide contents"><strong>On this page:</strong> <a href="#dislocations">Dislocations</a> · <a href="#upper-matrix">Upper-limb immobilisation</a> · <a href="#lower-matrix">Lower-limb immobilisation</a> · <a href="#splint-cast">Splint versus cast</a> · <a href="#plaster-layers">Plaster layers and padding</a> · <a href="#cast-review-removal">Review and removal</a> · <a href="#referral-tiers">Referral tiers</a> · <a href="#equipment">Equipment</a> · <a href="#procedure-cards">Procedure cards</a> · <a href="#special-groups">Adults, children and rural practice</a> · <a href="#practice-questions">Practice questions</a> · <a href="#atlas-links">Related Atlas sheets and procedures</a> · <a href="#references">References</a></nav>
 
 <section id="dislocations">
 <h2>1. Dislocations: recognition, safe first response and scope</h2>
@@ -108,20 +112,9 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 
 <section id="upper-matrix">
 <h2>2. Upper-limb fracture immobilisation matrix</h2>
+<p><strong>How to read each fracture:</strong> every fracture below has the same nine lines. A duration, review time or numeric threshold is shown only where the named source states it for that pattern and age group; otherwise the line says the checked sources give no figure. Plaster layer ranges are general technique guides, never fracture-specific (see <a href="#plaster-layers">plaster layers, padding and water</a>).</p>
 <p>These are initial support options, not automatic definitive treatment. Choose the pattern-specific device through a local pathway, immobilise the joint above and below when indicated, and obtain urgent orthopaedic advice for unstable, open, intra-articular, rotational or neurovascular injury.</p>
-<div style="overflow-x:auto"><table>
-<thead><tr><th>Region or pattern</th><th>Initial immobilisation</th><th>Escalation and caveats</th></tr></thead><tbody>
-<tr><td>Clavicle</td><td>Sling for comfort and support.</td><td>Assess skin, neurovascular status and associated injuries; refer displaced, open, tenting or unstable patterns.</td></tr>
-<tr><td>Proximal humerus</td><td>Sling; avoid forced movement.</td><td>Assess axillary nerve and perfusion; urgent referral for fracture-dislocation or compromise.</td></tr>
-<tr><td>Humeral shaft</td><td>Coaptation splint by trained staff; sling support as appropriate.</td><td>Document radial nerve and vascular findings before/after; orthopaedic review.</td></tr>
-<tr><td>Elbow or supracondylar injury</td><td>Posterior above-elbow slab in a position dictated by injury, swelling and perfusion.</td><td><strong>Do not force 90° flexion.</strong> Avoid a circumferential cast in swelling; urgent specialist assessment for supracondylar injury or compromise.</td></tr>
-<tr><td>Both-bone forearm shafts; Monteggia or Galeazzi pattern</td><td>Long-arm splint by trained staff.</td><td>Urgent orthopaedics; assess elbow and wrist joints and neurovascular function.</td></tr>
-<tr><td>Distal radius or ulna</td><td>Sugar-tong or below-elbow backslab according to stability and local protocol.</td><td>Post-reduction films when reduced; review for swelling, median-nerve symptoms and loss of position.</td></tr>
-<tr><td>Suspected scaphoid fracture</td><td>Wrist immobilisation with or without thumb spica according to the local pathway.</td><td>Initial X-rays can be normal; arrange timely MRI/CT or specialist-directed repeat imaging and follow-up rather than premature clearance.</td></tr>
-<tr><td>Relevant thumb metacarpal or phalangeal fracture</td><td>Thumb spica when pattern-appropriate.</td><td>Intra-articular, unstable or rotational injuries need hand/orthopaedic review.</td></tr>
-<tr><td>Metacarpal or suitable hand fracture</td><td>Radial or ulnar gutter, or neutral hand splint: MCP joints 70–90° flexed and IP joints extended when appropriate.</td><td>Check rotation and tendon function; never use a one-position-fits-all approach.</td></tr>
-<tr><td>Stable phalangeal injury</td><td>Buddy tape with padding between digits when appropriate.</td><td>Refer rotational deformity, unstable/intra-articular injury, fight bite, open nailbed injury, tendon or neurovascular deficit.</td></tr>
-</tbody></table></div>
+<!--UPPER_ROWS-->
 <figure>
 <svg viewBox="0 0 760 280" width="100%" role="img" aria-labelledby="hand-svg-title hand-svg-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="hand-svg-title">Neutral hand splint position schematic</title><desc id="hand-svg-desc">Original schematic showing slight wrist extension, metacarpophalangeal joints flexed 70 to 90 degrees and interphalangeal joints extended for suitable hand injuries.</desc>
@@ -142,20 +135,8 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 
 <section id="lower-matrix">
 <h2>3. Lower-limb fracture immobilisation matrix</h2>
-<div style="overflow-x:auto"><table>
-<thead><tr><th>Region or pattern</th><th>Initial immobilisation</th><th>Escalation and caveats</th></tr></thead><tbody>
-<tr><td>Hip or femoral shaft</td><td>Emergency ambulance support. Traction splint only by a trained service under protocol when indicated and no contraindication exists.</td><td>ABCDE, haemorrhage control and serial neurovascular observations; urgent trauma/orthopaedic care.</td></tr>
-<tr><td>Patellar injury</td><td>Knee immobiliser in extension when appropriate.</td><td>Assess extensor mechanism, osteochondral fracture and post-reduction imaging; orthopaedic follow-up.</td></tr>
-<tr><td>Tibial shaft</td><td>Long-leg backslab by trained staff with padding and exposed digits.</td><td>Urgent orthopaedics; monitor swelling, perfusion and compartment symptoms.</td></tr>
-<tr><td>Stable ankle pattern</td><td>Posterior below-knee slab or boot according to pattern and local protocol.</td><td>Weight-bearing advice is pattern-specific; scheduled fracture review.</td></tr>
-<tr><td>Unstable ankle or fracture-dislocation</td><td>Posterior slab plus stirrup when appropriate; non-weight-bearing.</td><td>Urgent referral; threatened skin/perfusion needs immediate competent emergency reduction without transfer delay.</td></tr>
-<tr><td>Fifth metatarsal base avulsion</td><td>Support/boot according to pattern and local pathway.</td><td>Distinguish from Jones fracture; follow-up and weight-bearing depend on the exact zone.</td></tr>
-<tr><td>Jones fracture (proximal fifth metatarsal metaphyseal–diaphyseal region)</td><td>Non-weight-bearing support as directed.</td><td>High non-union risk: prompt orthopaedic assessment.</td></tr>
-<tr><td>Suspected Lisfranc injury</td><td>Non-weight-bearing immobilisation.</td><td>Plantar ecchymosis and midfoot pain can indicate occult injury; urgent assessment even if initial X-rays appear normal.</td></tr>
-<tr><td>Talus or calcaneus</td><td>Padded posterior lower-leg support; non-weight-bearing.</td><td>Urgent orthopaedic assessment; assess hindfoot, skin and neurovascular status.</td></tr>
-<tr><td>Stable lesser-toe injury</td><td>Buddy tape with padding and rigid sole when appropriate.</td><td>Check alignment, skin and perfusion; refer unstable or open injury.</td></tr>
-<tr><td>Great-toe injury</td><td>Specific assessment and pattern-appropriate support.</td><td>Do not treat automatically as a minor lesser-toe injury; obtain fracture/joint assessment and follow-up.</td></tr>
-</tbody></table></div>
+<p>Assess venous thromboembolism risk whenever a lower limb is immobilised (NSW ACI). Each fracture has the same nine lines as the upper-limb section.</p>
+<!--LOWER_ROWS-->
 <figure>
 <svg viewBox="0 0 760 300" width="100%" role="img" aria-labelledby="ankle-svg-title ankle-svg-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="ankle-svg-title">Posterior slab and stirrup schematic</title><desc id="ankle-svg-desc">Original schematic of a padded lower leg showing a posterior slab, an optional U-shaped stirrup and exposed toes.</desc>
@@ -184,6 +165,39 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <tr><td>Checks</td><td>Neurovascular assessment and documentation before/after and at every deterioration.</td><td>The same checks plus pressure-area review, written care and scheduled clinical/imaging review.</td></tr>
 <tr><td>Reduction</td><td>A splint does not prove adequate reduction.</td><td>A cast does not replace required post-reduction films or orthopaedic review.</td></tr>
 </tbody></table></div>
+<article id="plaster-layers">
+<h3>Plaster layers, padding and water — general technique guides, not fracture-specific</h3>
+<p><strong>No source gives a layer count for an individual fracture.</strong> The number of layers depends on technique, the product, slab width and the size of the person. The figures below are what each checked source states.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>What the source states</th><th>Source and scope</th></tr></thead><tbody>
+<tr><td>Adult plaster backslab — upper limb</td><td>6–10 layers for an average-size adult; forearm backslab about 6–8 layers.</td><td>AAFP 2009 (US); UK Defence guideline (UK).</td></tr>
+<tr><td>Adult plaster backslab — lower limb</td><td>10–15 layers overall: below-knee about 10–12; above-knee (long-leg) about 12–15. AAFP 2009 states 12–15 for the lower limb.</td><td>UK Defence guideline (UK); AAFP 2009 (US).</td></tr>
+<tr><td>Circumferential cast</td><td>Typically 8–10 layers of plaster, or 2–4 layers of fibreglass, each turn overlapping the last by half.</td><td>MSD Manual Professional.</td></tr>
+<tr><td>Children — plaster backslab</td><td>10–12 layers. <strong>This is the Royal Children’s Hospital Melbourne local paediatric nursing protocol; it is not a universal requirement and must not be extrapolated to adults or other services.</strong> Padded fibreglass is the commonly used material there.</td><td>RCH Cast Care (paediatric, local).</td></tr>
+<tr><td>Fibreglass, pre-padded and preformed splints, boots, slings, buddy tape</td><td>Follow the product instructions; a plaster layer count does not apply.</td><td>Product and local policy.</td></tr>
+<tr><td>Padding</td><td>Wrap with 50% overlap (gives two layers); RCH uses 2–3 layers; MSD describes typically 4 layers under a cast. Add separate extra pieces over bony prominences, keep it smooth, and extend it a few centimetres beyond the slab ends. Padding wrapped too tightly can itself cause compartment syndrome.</td><td>AAFP 2009; RCH Cast Care; MSD Manual.</td></tr>
+<tr><td>Water and heat</td><td>Use cool or room-temperature water as the manufacturer directs (RCH: no warmer than 20–25 °C). Warmer water, more layers and tight outer wraps all increase heat and the risk of a thermal burn. Squeeze gently; do not wring plaster.</td><td>RCH Cast Care; UK Defence guideline; AAFP 2009; MSD Manual.</td></tr>
+<tr><td>More is not safer</td><td>Extra layers add strength but also weight, bulk and heat. Avoid heavily overlapped or doubled slabs; adapt to the product and local policy.</td><td>AAFP 2009.</td></tr>
+</tbody></table></div>
+</article>
+<article id="cast-review-removal">
+<h3>Early review, repeat imaging and cast removal</h3>
+<ul>
+<li><strong>Swelling phase:</strong> use a non-circumferential slab first. Reassess fit, skin and neurovascular status early.</li>
+<li><strong>First review:</strong> use the time on the fracture’s own line. Where that line gives no figure, arrange early review through the local fracture pathway, commonly within 3–7 days. The checked general sources say most splints and casts need first follow-up within one to two weeks.</li>
+<li><strong>Repeat imaging:</strong> according to fracture pattern and stability, and immediately after any reduction where indicated.</li>
+<li><strong>Removal:</strong> only according to the treatment plan and clinical healing, with X-ray alignment or union where indicated — never automatically on a calendar date. No arbitrary removal date applies to complex fractures.</li>
+<li><strong>Who removes:</strong> rigid casts are removed by trained staff with the correct saw technique. No home cutting. The stated exceptions are removable devices, such as a child’s buckle-fracture splint removed by the parent at three weeks (RCH).</li>
+</ul>
+</article>
+<article id="referral-tiers">
+<h3>Referral tiers</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Tier</th><th>Features</th></tr></thead><tbody>
+<tr><td><strong>Emergency — 000 or emergency department now</strong></td><td>Open injury; threatened or tented skin; vascular deficit; progressive neurological deficit; suspected compartment syndrome; major trauma; hip or femoral fracture; fracture-dislocation; irreducible or gross deformity; unstable injuries.</td></tr>
+<tr><td><strong>Urgent emergency review of anyone already in a splint or cast</strong></td><td>Worsening pain despite analgesia, pain on passive stretch, cool or pale digits, pins and needles, numbness or weakness. <strong>Present pulses do not rule out compartment syndrome.</strong> Split or remove the cast and all padding down to skin while arranging transfer.</td></tr>
+<tr><td><strong>Early hand or orthopaedic referral</strong></td><td>Malrotation; joint incongruity; tendon injury; displaced or unstable fractures; growth-plate injuries according to age and type; scaphoid proximal-pole or displaced fracture; Jones fracture; suspected Lisfranc injury; loss of reduction; delayed union.</td></tr>
+</tbody></table></div>
+<p>Numeric alignment and referral thresholds appear only on the fracture lines where a named source states them for that pattern and age. There are no blanket cut-offs.</p>
+</article>
 <p class="refs">Source: <a href="https://www.rch.org.au/fracture-education/management_principles/Management_Principles/">RCH management principles (paediatric)</a>, adapted as general safety concepts; adult casting decisions follow local casting and orthopaedic protocols.</p>
 </section>
 
@@ -313,11 +327,18 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <li>British Orthopaedic Association. <a href="https://www.boa.ac.uk/resource/boast-10-pdf.html">BOAST — Diagnosis and Management of Compartment Syndrome of the Extremities</a> (UK).</li>
 <li>Royal Children’s Hospital Melbourne. <a href="https://www.rch.org.au/clinicalguide/guideline_index/fractures/Phalangeal_Finger_Fractures/">Phalangeal Finger Fractures</a> (paediatric).</li>
 </ol>
+<h3>Sources for the fracture-specific lines, plaster guidance and removal rules</h3>
+<p>Opened 15–16 December 2026. Each fracture lists its own sources. United States and United Kingdom sources are labelled and do not replace Australian protocols. <strong>Not opened:</strong> Queensland Health Clinical Prioritisation Criteria — Orthopaedics (<a href="https://www.health.qld.gov.au/cpc/orthopaedics">link</a>) blocked automated access, so nothing in this guide is drawn from it. For AAFP 2024 only the summary and key recommendations were readable.</p>
+<!--FX_REFS-->
+
 <p><strong>Review boundaries:</strong> structural checks and targeted wording tests do not constitute clinician approval. Subtalar-specific reduction, detailed fifth-metatarsal/Lisfranc/talus/calcaneus definitive treatment, every region-specific splint indication and all medicine choices require clinician review against current local protocols.</p>
 </section>
 <p><a href="#dislocations">↑ Back to dislocations</a> · <a href="/emergencies">Back to Emergencies in Primary Care</a></p>
 """
 
+from emergency_fracture_rows import SRC  # noqa: E402
+HTML = (HTML.replace("<!--UPPER_ROWS-->", render(UPPER)).replace("<!--LOWER_ROWS-->", render(LOWER))
+        .replace("<!--FX_REFS-->", "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in SRC.values()) + "</ul>"))
 old = OUT.read_text() if OUT.exists() else None
 if old != HTML:
     OUT.write_text(HTML)

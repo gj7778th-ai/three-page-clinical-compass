@@ -145,3 +145,56 @@ describe("orthopaedic guide and links", () => {
     for (const m of all.matchAll(/\/procedures\/([a-z0-9-]+)/g)) expect(procedures, m[1]).toContain(`"${m[1]}"`);
   });
 });
+
+describe("fracture-specific immobilisation rows (owner specification 15 Dec 2026)", () => {
+  const rows = [...guide.matchAll(/<article id="(fx-[a-z0-9-]+)" data-fracture-row>([\s\S]*?)<\/article>/g)].map((m) => ({ id: m[1]!, html: m[2]! }));
+  const row = (id: string) => rows.find((r) => r.id === id)!.html;
+  const LABELS = ["Initial immobilisation, position and joints", "Plaster layer range", "Padding and material", "Weight-bearing or limb use", "First review and repeat imaging", "Usual duration for stable non-operative patterns", "Removal criteria and location", "Referral: emergency, same day, early", "Children"];
+
+  it("has a separate row for each of the 31 requested fracture patterns, each with all nine lines filled", () => {
+    expect(rows.map((r) => r.id)).toEqual(["fx-clavicle", "fx-proximal-humerus", "fx-humeral-shaft", "fx-olecranon", "fx-radial-head", "fx-supracondylar", "fx-both-bone", "fx-ulna-shaft", "fx-distal-radius-adult", "fx-distal-radius-buckle", "fx-distal-radius-complete", "fx-scaphoid-suspected", "fx-scaphoid-confirmed", "fx-thumb-base", "fx-metacarpal", "fx-phalanx", "fx-mallet", "fx-hip-femur", "fx-patella", "fx-tibial-shaft", "fx-fibula", "fx-ankle-stable", "fx-ankle-unstable", "fx-talus", "fx-calcaneus", "fx-lisfranc", "fx-metatarsal", "fx-fifth-avulsion", "fx-jones", "fx-great-toe", "fx-lesser-toes"]);
+    for (const r of rows) {
+      for (const label of LABELS) expect(r.html.split(`<th scope="row">${label}</th><td>`)[1]?.split("</td>")[0]?.replace(/<[^>]+>/g, "").trim().length ?? 0, `${r.id}: ${label}`).toBeGreaterThan(8);
+      expect(r.html, r.id).toMatch(/Sources: <a href="https:|No fracture-specific source was opened/);
+    }
+  });
+
+  it("never gives a fracture-specific plaster layer count: sling, tape, boot and prefabricated rows say not applicable", () => {
+    for (const id of ["fx-clavicle", "fx-proximal-humerus", "fx-mallet", "fx-hip-femur", "fx-patella", "fx-fifth-avulsion", "fx-lesser-toes"]) expect(row(id), id).toMatch(/Plaster layer range<\/th><td>Not applicable/);
+    for (const r of rows) {
+      const cell = r.html.match(/Plaster layer range<\/th><td>([\s\S]*?)<\/td>/)![1]!;
+      if (/\d+–\d+ layers/.test(cell) && !/circumferential plaster typically 8–10/.test(cell)) expect(cell, r.id).toMatch(/not specific to this fracture|No fracture-specific number|one hospital.s local protocol, not a universal rule/);
+    }
+    expect(guide).toContain("No source gives a layer count for an individual fracture.");
+    expect(guide).toMatch(/6–10 layers for an average-size adult; forearm backslab about 6–8/);
+    expect(guide).toMatch(/below-knee about 10–12; above-knee \(long-leg\) about 12–15/);
+    expect(guide).toMatch(/Typically 8–10 layers of plaster/);
+    expect(guide).toMatch(/10–12 layers\. <strong>This is the Royal Children’s Hospital Melbourne local paediatric nursing protocol; it is not a universal requirement/);
+  });
+
+  it("states the owner-specified durations only on the matching pattern", () => {
+    expect(row("fx-distal-radius-adult")).toContain("3–6 weeks depending on pattern");
+    expect(row("fx-distal-radius-buckle")).toMatch(/Usual duration[^<]*<\/th><td>3 weeks \(RCH\)/);
+    expect(row("fx-distal-radius-complete")).toMatch(/Usual duration[^<]*<\/th><td>6 weeks \(RCH\)/);
+    expect(row("fx-distal-radius-complete")).toContain("Fracture clinic within 7 days");
+    expect(row("fx-phalanx")).toContain("buddy tape 3–4 weeks");
+    expect(row("fx-phalanx")).toContain("end-joint splint 4–6 weeks");
+    expect(row("fx-mallet")).toContain("8 weeks continuous extension");
+    expect(row("fx-metatarsal")).toContain("About 6 weeks");
+    expect(row("fx-lesser-toes")).toContain("2–6 weeks");
+    for (const id of ["fx-talus", "fx-calcaneus", "fx-tibial-shaft", "fx-humeral-shaft", "fx-patella", "fx-scaphoid-confirmed"]) expect(row(id), id).toContain("The checked sources give no fixed duration for this pattern");
+  });
+
+  it("keeps removal, referral and compartment syndrome safety rules", () => {
+    expect(guide).toContain("never automatically on a calendar date");
+    expect(guide).toContain("No home cutting.");
+    expect(guide).toContain("Present pulses do not rule out compartment syndrome.");
+    expect(guide).toContain("use a non-circumferential slab first");
+    expect(guide).toContain("There are no blanket cut-offs.");
+    for (const term of ["scaphoid proximal-pole or displaced fracture", "Jones fracture", "suspected Lisfranc injury", "Malrotation", "loss of reduction", "delayed union"]) expect(guide).toContain(term);
+    expect(row("fx-jones")).toContain("Non-weight-bearing");
+    expect(row("fx-supracondylar")).toContain("Never force flexion");
+    expect(guide).toContain("Queensland Health Clinical Prioritisation Criteria");
+    expect(guide).toContain("nothing in this guide is drawn from it");
+  });
+});
