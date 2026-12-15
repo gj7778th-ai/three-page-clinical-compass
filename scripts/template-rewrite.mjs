@@ -30,9 +30,9 @@ export function checkTemplate(t, title) {
 // One completeness rule for skipping and for the pre-write gate (codebase gotcha 1).
 // TPL_PARTS=1: write the template in small separate calls (no truncation), then merge and check once.
 const PARTS = {
-  A: [['historyQuestions','safetyNet'], ['ddxRows']],
-  B: [['historyQuestions','context','issues'], ['duties','sampleWording','documents','actions','switchToClinical']],
-  C: [['historyQuestions','safetyNet','issues'], ['ddxRows'], ['duties','documents','actions']],
+  A: [['historyQuestions'], ['safetyNet'], ['ddxRows']],
+  B: [['historyQuestions'], ['context','issues'], ['duties','sampleWording','documents','actions','switchToClinical']],
+  C: [['historyQuestions'], ['safetyNet','issues'], ['ddxRows'], ['duties','documents','actions']],
 };
 const brief = (s) => JSON.stringify({ presentation: s.presentation, subtitle: s.subtitle, differentials: s.differentials, notToBeMissed: s.notToBeMissed, masquerades: s.masquerades, redFlags: s.redFlags, pathway: s.pathway, referral: s.referral, objectives: s.objectives });
 async function writeParts(sheet, tpl) {
@@ -40,9 +40,9 @@ async function writeParts(sheet, tpl) {
   for (const keys of PARTS[tpl]) {
     let ok = false;
     for (let a = 0; a < 2 && !ok; a++) {
-      try { const r = await generateResponse({ model: MODEL, instructions: RULES(tpl) + ` THIS CALL: return ONLY the keys ${keys.join(', ')}.`, text: { format: { type: 'json_object' } }, max_output_tokens: 12000,
+      try { const r = await generateResponse({ model: process.env.TPL_MODEL || MODEL, instructions: RULES(tpl) + ` THIS CALL: return ONLY the keys ${keys.join(', ')}.`, text: { format: { type: 'json_object' } }, max_output_tokens: 32000, reasoning: { effort: 'low' },
         input: [{ role: 'user', content: `Return JSON. SHEET SUMMARY:\n${brief(sheet)}` }] });
-        const o = JSON.parse(textOf(r)); for (const k of keys) if (o[k] !== undefined) t[k] = o[k]; ok = true; } catch (e) { if (/payment|402/i.test(e.message)) throw e; }
+        if (r.status === 'incomplete') console.error('incomplete', JSON.stringify(r.incomplete_details)); const o = JSON.parse(textOf(r)); for (const k of keys) if (o[k] !== undefined) t[k] = o[k]; ok = true; } catch (e) { if (/payment|402/i.test(e.message)) throw e; console.error('part err', keys[0], String(e.message).slice(0,200)); }
     }
     if (!ok) throw new Error('part failed: ' + keys.join(','));
   }
