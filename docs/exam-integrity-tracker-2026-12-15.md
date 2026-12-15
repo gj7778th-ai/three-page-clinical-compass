@@ -108,3 +108,11 @@ Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-gu
 | StAMPS | 501 | 747 | 500 |
 
 CBD has 170 indexed cases and PESCI has 100. Raw rows include overlaps and precede scenario deduplication. The 150 licensing IDs are covered by allocation tests. These counts describe inventory, and do not indicate clinical review completion.
+
+## Batch 8 continuation
+
+- [x] Add a heuristic feedback scan in `scripts/triage-exam-feedback.mjs`. [Run 50](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49533630104) passed the scan, audit, tests and build.
+- [ ] Review 721 generated KFP rows flagged for a mismatch between explicit feedback labels and answer indices. This raw count includes rows that overlap originals and requires manual triage.
+- [x] Add displayed-original KFP overlays for KFP-B44-055, KFP-B36-011, KFP-B44-068 and KFP-B44-069. Align clinical options and feedback, preserve IDs and record sources. Physician review pending.
+- [x] Add tests for the KFP overlay IDs, option counts and answer bounds.
+- [ ] Confirm latest checks for KFP overlays.
