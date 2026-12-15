@@ -165,5 +165,5 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Expand OSCE-013, 018, 025, 026, 027, 028, 043 and 047 with clinical findings, actor prompts, targeted marking and guidance links.
 - [x] Preserve original station identifiers and examination tags. These edits leave the 150-ID licensing allocation unchanged.
-- [ ] Confirm the latest structural checks, tests and build.
+- [x] Inventory, triage, audit, tests and build passed in [run 88](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49551987244).
 - [ ] Obtain physician review and calibrate station difficulty against AMC/PLAB and postgraduate expectations.
