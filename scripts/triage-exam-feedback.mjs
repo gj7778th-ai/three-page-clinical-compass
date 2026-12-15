@@ -33,4 +33,30 @@ for (const format of ["kfp", "cce", "osce", "stamps"]) {
     result.stationRubrics[format] = { rows: rows.length, repeatedRubricGroups: repeated.length, rowsInRepeatedGroups: repeated.reduce((a, x) => a + x.count, 0), examples: repeated.slice(0, 10) };
   }
 }
+// Match the original-first selection used by loadFormat before scenario deduplication.
+const originals = read("public/studio-original/kfp.json");
+const patches = read(join(root, "kfp-original-rewrite.json"));
+const originalIds = new Set(originals.map(row => row.id));
+const generated = readdirSync(root).filter(f => /^kfp-[0-9]+\\.json$/.test(f))
+  .flatMap(f => read(join(root, f)).items).filter(row => !row.id || !originalIds.has(row.id));
+const displayed = [
+  ...originals.map(row => ({ ...row, ...(patches[row.id] ?? {}), correct_indices: patches[row.id]?.correctIndices ?? row.correctIndices })),
+  ...generated,
+];
+const visible = { candidatesBeforeScenarioDeduplication: displayed.length, originalOverlays: Object.keys(patches).length,
+  missingFeedback: 0, conflictingFeedback: 0, conflictExamples: [], missingExamples: [] };
+for (const row of displayed) {
+  const notes = row.option_by_option_v4;
+  if (!Array.isArray(notes) || notes.length !== row.options?.length || notes.some(n => typeof n !== "string" || !n.trim())) {
+    visible.missingFeedback++;
+    if (visible.missingExamples.length < 25) visible.missingExamples.push(row.id ?? row.sid);
+    continue;
+  }
+  const keys = row.correct_indices ?? [];
+  if (notes.some((n, i) => (/^correct\\s*:/i.test(n) && !keys.includes(i)) || (/^incorrect\\s*:/i.test(n) && keys.includes(i)))) {
+    visible.conflictingFeedback++;
+    if (visible.conflictExamples.length < 25) visible.conflictExamples.push(row.id ?? row.sid);
+  }
+}
+result.kfpDisplayedCandidates = visible;
 console.log(JSON.stringify({ ...result, note: "Heuristic flags require manual review. Repeated rubrics may be appropriate. Raw generated rows include original-ID overlaps." }, null, 2));
