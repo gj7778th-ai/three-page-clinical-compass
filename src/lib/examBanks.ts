@@ -3,6 +3,7 @@
 // Owner 15 Dec 2026: membership comes only from an item's own exam tags and jurisdiction, never from keywords in its text,
 // and Australian-referenced items are never presented as UK, New Zealand or Canadian exam content.
 import type { Format, Item } from "./examStudio";
+import { osceTrainingLevel } from "./osceTrainingLevel";
 import { EXAM_PROFILES, type ExamProfile, type Region } from "./examProfiles";
 
 export type BankPart = { label: string; format: Format; clinical?: boolean; profile: ExamProfile };
@@ -73,6 +74,8 @@ export type Membership = "exam" | "shared" | null;
 export function bankMembership(bank: ExamBank, fmt: Format, item: Item): Membership {
   if (!bank.formats.includes(fmt)) return null;
   const tags = examTags(item);
+  // OSCE training tier is separate from exam jurisdiction and verified exam tags.
+  if (fmt === "osce" && osceTrainingLevel(item) !== (bank.level === "entry" ? "licensing" : "postgraduate")) return null;
   if (bank.region === "AU") {
     if (tags.includes(bank.id)) return "exam";
     return bank.level === "postgraduate" && tags.length === 0 ? "shared" : null;
