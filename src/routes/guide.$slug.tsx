@@ -56,8 +56,8 @@ function GuideSheet() {
     const container = ref.current;
     let runtime: HTMLScriptElement | null = null;
     const initialise = () => {
-      const chapter = container.querySelector<HTMLElement>("#ebm25-chapter");
-      if (!chapter || chapter.dataset["ebmBound"] === "true" || runtime) return;
+      const chapter = container.querySelector<HTMLElement & { __gpAtlasEbmBound?: boolean }>("#ebm25-chapter");
+      if (!chapter || chapter.closest('[contenteditable="true"]') || chapter.__gpAtlasEbmBound || runtime) return;
       runtime = document.createElement("script");
       runtime.src = "/tools/medical-statistics-ebm-chapter.js";
       runtime.async = true;
