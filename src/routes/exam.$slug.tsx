@@ -66,7 +66,7 @@ function ExamSheet() {
               {imageIds.length > 0 && <div className="mt-3 grid gap-3 sm:grid-cols-2">{imageIds.map(id => {
                 const img = OPEN_EXAM_IMAGES[id]; if (!img) return null;
                 return <figure key={id} className="min-w-0 rounded border bg-background p-2">
-                  <a href={"https://commons.wikimedia.org/wiki/File:" + img.file} target="_blank" rel="noreferrer"><img src={img.src} alt={img.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="max-h-64 w-full object-contain" /></a>
+                  <a href={"https://commons.wikimedia.org/wiki/File:" + img.file} target="_blank" rel="noreferrer"><img src={img.src} alt={img.title} width={img.width} height={img.height} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-auto max-h-64 w-full object-contain" /></a>
                   <figcaption className="mt-2 text-sm"><strong>{img.title}</strong><p>{img.note}</p><p className="text-xs text-muted-foreground">{img.author} · <a className="underline" href={img.licenseUrl} target="_blank" rel="noreferrer">{img.license}</a> · <a className="underline" href={"https://commons.wikimedia.org/wiki/File:" + img.file} target="_blank" rel="noreferrer">Original source</a> · unchanged</p></figcaption>
                 </figure>;
               })}</div>}

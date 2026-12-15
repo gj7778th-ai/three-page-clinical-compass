@@ -6,8 +6,8 @@ const index = JSON.parse(readFileSync("public/emergency/index.json", "utf8")) as
 const ids = (q: string, c = "") => emergencySearch(index, q, c).map((e) => e.id);
 
 describe("emergency index (Part 2)", () => {
-  it("lists 202 sheets, EMG-001 to EMG-202, each with a packaged file", () => {
-    expect(index.length).toBe(202);
+  it("lists 210 sheets, EMG-001 to EMG-210, each with a packaged file", () => {
+    expect(index.length).toBe(210);
     index.forEach((e, i) => {
       expect(e.id).toBe(`EMG-${String(i + 1).padStart(3, "0")}`);
       expect(existsSync(`public/emergency/${e.id}.json`)).toBe(true);
@@ -39,6 +39,12 @@ describe("emergency finder search", () => {
     expect(ids("cva")).toContain("EMG-023");
     expect(ids("low sugar")).toContain("EMG-199");
     expect(ids("allergic reaction")).toContain("EMG-005");
+    expect(ids("locked jaw")).toEqual(["EMG-203"]);
+    expect(ids("tmj")).toContain("EMG-203");
+    expect(ids("hip replacement")).toContain("EMG-204");
+    expect(ids("patella")).toContain("EMG-206");
+    expect(ids("broken bone")).toContain("EMG-132");
+    expect(ids("splint")).toEqual(expect.arrayContaining(["EMG-132", "EMG-133", "EMG-207"]));
   });
   it("requires every typed word to match", () => {
     expect(ids("choking infant")).toEqual(expect.arrayContaining(["EMG-008", "EMG-060"]));

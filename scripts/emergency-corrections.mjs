@@ -14,6 +14,11 @@ export const SRC = {
   ANZCOR4: { title: 'ANZCOR Guideline 4 – Airway', org: 'Australian and New Zealand Committee on Resuscitation', version: 'approved April 2021', url: 'https://www.anzcor.org/home/basic-life-support/guideline-4-airway' },
   ANZCOR8: { title: 'ANZCOR Guideline 8 – Cardiopulmonary Resuscitation (CPR)', org: 'ANZCOR', version: 'approved April 2021', url: 'https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/' },
   ANZCOR121: { title: 'ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals', org: 'ANZCOR', version: 'approved April 2026', url: 'https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals' },
+  ACI_LIMB: { title: 'Isolated limb injury – adult', org: 'NSW Agency for Clinical Innovation', version: 'checked 15 December 2026', url: 'https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury' },
+  ACI_NV: { title: 'Neurovascular and skin assessment – adult', org: 'NSW Agency for Clinical Innovation', version: 'checked 15 December 2026', url: 'https://aci.health.nsw.gov.au/ecat/adult/assessment/neurovascular-skin' },
+  RCH_FRACTURES: { title: 'Clinical Practice Guidelines – Fractures (paediatric)', org: 'Royal Children’s Hospital Melbourne', version: 'checked 15 December 2026', url: 'https://www.rch.org.au/clinicalguide/fractures/' },
+  BOAST4: { title: 'BOAST – Open Fractures (UK supplemental guidance)', org: 'British Orthopaedic Association', version: 'checked 15 December 2026', url: 'https://www.boa.ac.uk/resource/boast-4-pdf.html' },
+  BOAST10: { title: 'BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities (UK supplemental guidance)', org: 'British Orthopaedic Association', version: 'checked 15 December 2026', url: 'https://www.boa.ac.uk/resource/boast-10-pdf.html' },
 };
 const ref = (k) => `${SRC[k].org === 'ASCIA' || SRC[k].org === 'ANZCOR' ? '' : SRC[k].org + '. '}${SRC[k].title}. ${SRC[k].version[0].toUpperCase()}${SRC[k].version.slice(1)}; checked ${CHECKED}. ${SRC[k].url}`;
 const R = Object.fromEntries(Object.keys(SRC).map((k) => [k, ref(k)]));
@@ -155,6 +160,22 @@ export const EDITS = [
     ['EMG-100', 'send for help, open airway', 'DRSABCD: ensure safety, assess response, call 000 for an ambulance and send for help, open airway, assess breathing, commence CPR/AED if indicated.'],
     ['EMG-105', 'call for help and attach defibrillator', 'DRSABCD: ensure safety, assess responsiveness, call 000 for an ambulance, call for help and attach defibrillator.'],
   ].map(([id, was, now]) => [id, 'set', ['first30Seconds', 0], was, now, 'The sheet opens with "Call 000" but the first 30 seconds only said "send for help"', []]),
+
+  // ───────── Orthopaedic module: expand existing sheets, never duplicate their IDs
+  ['EMG-132', 'insert', ['crosslinks'], null, { label: 'Dislocations, fractures, splinting and casting guide', href: '/guide/emergency-orthopaedic-care' }, 'Link the existing open-fracture sheet to the dedicated module', []],
+  ['EMG-132', 'insert', ['crosslinks'], null, { label: 'Procedure: Plaster Splints and Casts (Part 4 access rules apply)', href: '/procedures/det-014-plaster-splints-casts' }, 'Link the existing casting procedure', []],
+  ['EMG-132', 'insert', ['crosslinks'], null, { label: 'Presentation: pain under a cast', href: '/p/3010' }, 'Link the related existing presentation', []],
+  ['EMG-132', 'ref', null, R.ACI_LIMB, 'Adult Australian limb-injury source added', ['ACI_LIMB']],
+  ['EMG-132', 'ref', null, R.RCH_FRACTURES, 'Paediatric fracture guideline index added', ['RCH_FRACTURES']],
+  ['EMG-132', 'ref', null, R.BOAST4, 'Open-fracture procedure source added', ['BOAST4']],
+  ['EMG-133', 'insert', ['crosslinks'], null, { label: 'Dislocations, fractures, splinting and casting guide', href: '/guide/emergency-orthopaedic-care' }, 'Link the existing compartment-syndrome sheet to the dedicated module', []],
+  ['EMG-133', 'insert', ['crosslinks'], null, { label: 'Presentation: cast-related neurovascular compromise', href: '/p/3076' }, 'Link the related existing presentation', []],
+  ['EMG-133', 'ref', null, R.ACI_NV, 'Adult neurovascular assessment source added', ['ACI_NV']],
+  ['EMG-133', 'ref', null, R.BOAST10, 'Compartment-syndrome source added', ['BOAST10']],
+  ['EMG-192', 'set', ['management', 1, 'detail'], 'ED or credentialed service', 'Emergency department or credentialed service with imaging, monitoring and sedation capability; urgent specialist advice if the limb is threatened. No blind forceful reduction, repeated attempts or routine office sedation.', 'Explicit safe reduction scope', ['ACI_LIMB']],
+  ['EMG-192', 'insert', ['crosslinks'], null, { label: 'Dislocations, fractures, splinting and casting guide', href: '/guide/emergency-orthopaedic-care' }, 'Link the existing shoulder sheet to the dedicated module', []],
+  ['EMG-192', 'insert', ['crosslinks'], null, { label: 'Procedure: Reduce dislocations of shoulder, elbow and hip (Part 4 access rules apply)', href: '/procedures/safpm-114-reduce-dislocations-of-the-shoulder-elbow-and-hip' }, 'Link the existing reduction procedure', []],
+  ['EMG-192', 'ref', null, R.ACI_LIMB, 'Adult Australian limb-injury source added', ['ACI_LIMB']],
 ];
 
 export const UNCERTAIN = [
@@ -168,6 +189,9 @@ export const UNCERTAIN = [
   'ANZCOR Guideline 9.2.7 (first aid anaphylaxis) dates quoted in existing references were not corrected.',
   'Royal Children\'s Hospital, Therapeutic Guidelines, AMH and Australian Immunisation Handbook entries in the reference lists remain undated where they were undated; they were not opened in this batch (RCH anaphylaxis guideline shows "Last updated October 2025").',
   'EMG-054, 075 and 098 open with a conditional or already-placed 000 call and their first 30 seconds do not repeat it; left for clinician judgement.',
+  'Orthopaedic module: ACI links are adult guidance, RCH links are paediatric only, and BOAST documents are UK supplemental standards; Australian local protocols and clinician review remain required.',
+  'EMG-208 subtalar dislocation contains recognition, transfer and immobilisation only; no subtalar-specific reduction technique was independently verified.',
+  'Region-specific splint versus definitive cast selection, fifth-metatarsal/Lisfranc/talus/calcaneus definitive treatment, and medicine doses require current local protocols and clinician review.',
 ];
 
 const get = (o, p) => p.reduce((a, k) => a?.[k], o);
@@ -190,7 +214,8 @@ export function applyEdits(load) {
       put(s, path, value); changes.push({ id, field: path.join('.'), before: cur, after: value, reason, sources: src });
     } else if (op === 'insert') {
       const [, , path, , value, reason] = e;
-      const list = get(s, path);
+      let list = get(s, path);
+      if (list == null) { list = []; put(s, path, list); }
       if (list.some((x) => same(x, value))) continue;
       list.push(value); changes.push({ id, field: `${path.join('.')} (added)`, before: null, after: value, reason, sources: src });
     } else if (op === 'ref') {

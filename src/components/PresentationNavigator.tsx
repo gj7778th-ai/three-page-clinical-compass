@@ -18,7 +18,7 @@ export function PresentationNavigator({ scope, sheetKey }: { scope: RefObject<HT
     const root = scope.current;
     if (!root) return;
     const read = () => {
-      setEntries(Array.from(root.querySelectorAll<HTMLElement>("[data-sheet-section]")).map(node => ({ node, title: node.dataset.sheetSection ?? "", step: node.dataset.step ?? "", additional: !!node.closest("#additional-sheet") })));
+      setEntries(Array.from(root.querySelectorAll<HTMLElement>("[data-sheet-section]")).map(node => ({ node, title: node.dataset["sheetSection"] ?? "", step: node.dataset["step"] ?? "", additional: !!node.closest("#additional-sheet") })));
       setSelected("");
     };
     read();

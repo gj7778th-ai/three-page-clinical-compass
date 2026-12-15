@@ -1,3 +1,10 @@
+import lachmanAsset from "@/assets/exam-open-images/lachman-test.jpg.asset.json";
+import normalTmAsset from "@/assets/exam-open-images/normal-tympanic-membrane.jpg.asset.json";
+import aomAsset from "@/assets/exam-open-images/acute-otitis-media.jpg.asset.json";
+import rinneAsset from "@/assets/exam-open-images/rinne-test.png.asset.json";
+import clubbingAsset from "@/assets/exam-open-images/digital-clubbing.jpg.asset.json";
+import jvpAsset from "@/assets/exam-open-images/jugular-venous-distension.jpg.asset.json";
+import papilloedemaAsset from "@/assets/exam-open-images/papilloedema-fundus.jpg.asset.json";
 // Original GP Atlas concise clinical teaching summaries; detailed modules remain the authoritative article within the app.
 export type ExamStep = [title: string, technique: string, interpretation: string, platePattern: string, ...imageIds: string[]];
 export const EXAM_STEPS: Record<string, ExamStep[]> = {
@@ -371,10 +378,13 @@ export const EXAM_STEPS: Record<string, ExamStep[]> = {
     ]
   ]
 };
-export type OpenExamImage = {src:string;file:string;title:string;author:string;license:string;licenseUrl:string;note:string};
+/** Unchanged open-licence pictures stored with the app (CDN pointers in src/assets/exam-open-images); `file` names the Wikimedia Commons source page. */
+export type OpenExamImage = {src:string;width:number;height:number;file:string;title:string;author:string;license:string;licenseUrl:string;note:string};
 export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
   "lachman": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/ACLI_17.jpg",
+    "src": lachmanAsset.url,
+    "width": 1200,
+    "height": 782,
     "file": "ACLI_17.jpg",
     "title": "Lachman test – clinical photograph",
     "author": "Lam et al., 2009",
@@ -383,7 +393,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Unmodified source image. Compare translation and endpoint with the opposite knee."
   },
   "normal-tm": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/TM_RIGHT_NORMAL.jpg",
+    "src": normalTmAsset.url,
+    "width": 2299,
+    "height": 2279,
     "file": "TM_RIGHT_NORMAL.jpg",
     "title": "Normal right tympanic membrane",
     "author": "Michael Hawke MD",
@@ -392,7 +404,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Normal otoscopic appearance."
   },
   "aom": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Acute_Otitis_Media_Stage_of_Resolution.jpg",
+    "src": aomAsset.url,
+    "width": 2299,
+    "height": 2279,
     "file": "Acute_Otitis_Media_Stage_of_Resolution.jpg",
     "title": "Acute otitis media – resolving stage",
     "author": "Michael Hawke MD",
@@ -401,7 +415,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Bulging membrane with middle ear exudate and vascular injection; clinical correlation required."
   },
   "rinne": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/9/96/Rinneversuch.png",
+    "src": rinneAsset.url,
+    "width": 2192,
+    "height": 2212,
     "file": "Rinneversuch.png",
     "title": "Rinne test – bone conduction position",
     "author": "Ziyun518",
@@ -410,7 +426,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Drawing shows mastoid placement only; compare with air conduction near the ear canal."
   },
   "clubbing": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/ClubbingCF.JPG",
+    "src": clubbingAsset.url,
+    "width": 2331,
+    "height": 1743,
     "file": "ClubbingCF.JPG",
     "title": "Digital clubbing – clinical photograph",
     "author": "Jerry Nick, MD",
@@ -419,7 +437,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Bulbous distal digits; inspect nail profile and assess the Schamroth window. Clubbing has multiple possible causes."
   },
   "jvp": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Elevated_JVP1.jpg",
+    "src": jvpAsset.url,
+    "width": 2304,
+    "height": 3072,
     "file": "Elevated_JVP1.jpg",
     "title": "Marked jugular venous distension",
     "author": "James Heilman, MD",
@@ -428,7 +448,9 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "note": "Visible jugular distension is a clinical sign, not a calibrated measurement of central venous pressure."
   },
   "papilloedema": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Fundal_photograph_showing_severe_papilloedema_in_the_right_eye.jpg",
+    "src": papilloedemaAsset.url,
+    "width": 640,
+    "height": 480,
     "file": "Fundal_photograph_showing_severe_papilloedema_in_the_right_eye.jpg",
     "title": "Severe papilloedema – fundus photograph",
     "author": "Shveta Bansal, Timothy Dabbs and Vernon Long (2008), doi:10.1186/1752-1947-2-86",

@@ -7,6 +7,7 @@ const PHRASES: [RegExp, string][] = [
   [/heart attack/g, "mi"], [/low (blood )?sugar/g, "hypo"], [/high (blood )?sugar/g, "hyperglycaemia"],
   [/short(ness)? of breath/g, "sob"], [/can'?t breathe/g, "sob"], [/blood clot/g, "pe"], [/allergic reaction/g, "allergy"],
   [/passed out/g, "collapse"], [/nose ?bleed/g, "epistaxis"], [/blood pressure/g, "shock"], [/self[ -]?harm/g, "suicide"],
+  [/locked (?:open )?jaw/g, "temporomandibular"], [/hip replacement/g, "prosthetic hip"], [/broken bone/g, "fracture"],
 ];
 
 /** Typed word → words that count as a match in the sheet title or category. */
@@ -25,6 +26,8 @@ const ALIASES: Record<string, string[]> = {
   svt: ["supraventricular"], af: ["atrial fibrillation"], vt: ["tachycardia", "vt"], vf: ["vf", "cardiac arrest"], afib: ["atrial fibrillation"],
   nai: ["non-accidental"], meningitis: ["meningococcal", "non-blanching"], sting: ["sting", "envenomation", "jellyfish"], bite: ["bite", "envenomation"],
   eye: ["eye", "glaucoma", "retinal", "orbital", "vision"], tooth: ["tooth", "dental"], heat: ["heat stroke"], cold: ["hypotherm"],
+  jaw: ["temporomandibular"], tmj: ["temporomandibular"], prosthesis: ["prosthetic"], patella: ["patellar"],
+  backslab: ["fracture", "dislocation"], splint: ["fracture", "dislocation", "compartment"], cast: ["fracture", "compartment"],
 };
 
 export function emergencySearch(entries: EmgEntry[], query: string, category = ""): EmgEntry[] {

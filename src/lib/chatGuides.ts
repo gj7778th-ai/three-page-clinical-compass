@@ -80,6 +80,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-reception-triage", title: "Reception & Telephone Triage Script", group: "Emergencies in Primary Care" },
   { slug: "emergency-drills", title: "Practice Emergency Drills & Trolley Checklist", group: "Emergencies in Primary Care" },
   { slug: "emergency-rural-retrieval", title: "Rural & Remote Emergencies and Retrieval", group: "Emergencies in Primary Care" },
+  { slug: "emergency-orthopaedic-care", title: "Dislocations, Fractures, Splinting and Casting – Emergency and GP Guide", group: "Emergencies in Primary Care" },
   { slug: "rural-remote-medicine", title: "Rural & Remote Medicine – Reading Chapter (170 cases, 17 areas)", group: "Rural & Remote Medicine" },
   { slug: "adolescent-gender-health", title: "Adolescent Health and Gender Dysphoria in General Practice", group: "Adolescent Health" },
   { slug: "genetics-consultation-referral", title: "How to Conduct a Genetic Consultation and Referral in General Practice", group: "Genetics, Genomics & Genetic Counselling", owner: true },

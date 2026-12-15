@@ -2,12 +2,12 @@
 
 **Status: AI comparison against published sources. Not clinician approved.** Every sheet keeps the internal review record "AI-drafted, unreviewed". The structural audit (drafts/emergency-audit.json) only checks that sections exist.
 
-- Sheets in Part 2: 202
-- Compared field-by-field with a source and corrected: 32
-- Minor wording fix only (explicit call 000), no source comparison: -15
-- Pattern scan only: 170
+- Sheets in Part 2: 210
+- Compared field-by-field with a source and corrected: 42
+- Minor wording fix only (explicit call 000), no source comparison: -22
+- Pattern scan only: 168
 - Approved by a clinician: 0
-- Individual corrections logged: 108
+- Individual corrections logged: 122
 
 ## Sources read
 - Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026). https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
@@ -18,6 +18,11 @@
 - Australian and New Zealand Committee on Resuscitation. ANZCOR Guideline 4 – Airway. approved April 2021. https://www.anzcor.org/home/basic-life-support/guideline-4-airway
 - ANZCOR. ANZCOR Guideline 8 – Cardiopulmonary Resuscitation (CPR). approved April 2021. https://www.anzcor.org/home/basic-life-support/guideline-8-cardiopulmonary-resuscitation-cpr/
 - ANZCOR. ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. approved April 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- NSW Agency for Clinical Innovation. Isolated limb injury – adult. checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+- NSW Agency for Clinical Innovation. Neurovascular and skin assessment – adult. checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/assessment/neurovascular-skin
+- Royal Children’s Hospital Melbourne. Clinical Practice Guidelines – Fractures (paediatric). checked 15 December 2026. https://www.rch.org.au/clinicalguide/fractures/
+- British Orthopaedic Association. BOAST – Open Fractures (UK supplemental guidance). checked 15 December 2026. https://www.boa.ac.uk/resource/boast-4-pdf.html
+- British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities (UK supplemental guidance). checked 15 December 2026. https://www.boa.ac.uk/resource/boast-10-pdf.html
 
 ## Corrections (before → after)
 
@@ -482,6 +487,61 @@
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
 
+### EMG-132
+- **crosslinks (added)** — Link the existing open-fracture sheet to the dedicated module
+  - Before: (none)
+  - After: {"label":"Dislocations, fractures, splinting and casting guide","href":"/guide/emergency-orthopaedic-care"}
+- **crosslinks (added)** — Link the existing casting procedure
+  - Before: (none)
+  - After: {"label":"Procedure: Plaster Splints and Casts (Part 4 access rules apply)","href":"/procedures/det-014-plaster-splints-casts"}
+- **crosslinks (added)** — Link the related existing presentation
+  - Before: (none)
+  - After: {"label":"Presentation: pain under a cast","href":"/p/3010"}
+- **references (added)** — Adult Australian limb-injury source added
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation. Isolated limb injury – adult. Checked 15 December 2026; checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+  - Source: https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+- **references (added)** — Paediatric fracture guideline index added
+  - Before: (none)
+  - After: Royal Children’s Hospital Melbourne. Clinical Practice Guidelines – Fractures (paediatric). Checked 15 December 2026; checked 15 December 2026. https://www.rch.org.au/clinicalguide/fractures/
+  - Source: https://www.rch.org.au/clinicalguide/fractures/
+- **references (added)** — Open-fracture procedure source added
+  - Before: (none)
+  - After: British Orthopaedic Association. BOAST – Open Fractures (UK supplemental guidance). Checked 15 December 2026; checked 15 December 2026. https://www.boa.ac.uk/resource/boast-4-pdf.html
+  - Source: https://www.boa.ac.uk/resource/boast-4-pdf.html
+
+### EMG-133
+- **crosslinks (added)** — Link the existing compartment-syndrome sheet to the dedicated module
+  - Before: (none)
+  - After: {"label":"Dislocations, fractures, splinting and casting guide","href":"/guide/emergency-orthopaedic-care"}
+- **crosslinks (added)** — Link the related existing presentation
+  - Before: (none)
+  - After: {"label":"Presentation: cast-related neurovascular compromise","href":"/p/3076"}
+- **references (added)** — Adult neurovascular assessment source added
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation. Neurovascular and skin assessment – adult. Checked 15 December 2026; checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/assessment/neurovascular-skin
+  - Source: https://aci.health.nsw.gov.au/ecat/adult/assessment/neurovascular-skin
+- **references (added)** — Compartment-syndrome source added
+  - Before: (none)
+  - After: British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities (UK supplemental guidance). Checked 15 December 2026; checked 15 December 2026. https://www.boa.ac.uk/resource/boast-10-pdf.html
+  - Source: https://www.boa.ac.uk/resource/boast-10-pdf.html
+
+### EMG-192
+- **management.1.detail** — Explicit safe reduction scope
+  - Before: ED or credentialed service with imaging, monitoring and sedation capability; urgent specialist advice if limb threatened.
+  - After: Emergency department or credentialed service with imaging, monitoring and sedation capability; urgent specialist advice if the limb is threatened. No blind forceful reduction, repeated attempts or routine office sedation.
+  - Source: https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+- **crosslinks (added)** — Link the existing shoulder sheet to the dedicated module
+  - Before: (none)
+  - After: {"label":"Dislocations, fractures, splinting and casting guide","href":"/guide/emergency-orthopaedic-care"}
+- **crosslinks (added)** — Link the existing reduction procedure
+  - Before: (none)
+  - After: {"label":"Procedure: Reduce dislocations of shoulder, elbow and hip (Part 4 access rules apply)","href":"/procedures/safpm-114-reduce-dislocations-of-the-shoulder-elbow-and-hip"}
+- **references (added)** — Adult Australian limb-injury source added
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation. Isolated limb injury – adult. Checked 15 December 2026; checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+  - Source: https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+
 ## Remaining uncertainties
 - Glucagon for beta-blocker-associated refractory anaphylaxis (EMG-005, 006, 058, 059) is not in the ASCIA 2026 web guideline or flowcharts read; doses left unchanged and need checking against AMH / Therapeutic Guidelines (paywalled, not accessed).
 - Child salbutamol puff counts by age (EMG-005, 057, 058) follow asthma first-aid convention; ASCIA states 8–12 puffs or 5 mg nebulised without an age split. Left unchanged.
@@ -493,13 +553,16 @@
 - ANZCOR Guideline 9.2.7 (first aid anaphylaxis) dates quoted in existing references were not corrected.
 - Royal Children's Hospital, Therapeutic Guidelines, AMH and Australian Immunisation Handbook entries in the reference lists remain undated where they were undated; they were not opened in this batch (RCH anaphylaxis guideline shows "Last updated October 2025").
 - EMG-054, 075 and 098 open with a conditional or already-placed 000 call and their first 30 seconds do not repeat it; left for clinician judgement.
+- Orthopaedic module: ACI links are adult guidance, RCH links are paediatric only, and BOAST documents are UK supplemental standards; Australian local protocols and clinician review remain required.
+- EMG-208 subtalar dislocation contains recognition, transfer and immobilisation only; no subtalar-specific reduction technique was independently verified.
+- Region-specific splint versus definitive cast selection, fifth-metatarsal/Lisfranc/talus/calcaneus definitive treatment, and medicine doses require current local protocols and clinician review.
 
 ## Pattern scan of all sheets (prompts for review, not confirmed errors)
 - undated reference: 170 — 001 002 003 051 053 054 055 007 008 011 061 062 063 064 005 006 057 010 012 016 017 065 066 068 069 004 036 121 122 123 124 125 126 127 018 019 020 079 081 082 083 013 014 015 072 073 075 076 078 021 022 084 085 086 087 088 025 026 097 098 100 033 034 035 115 117 037 038 139 140 141 142 143 144 145 146 147 148 149 185 186 187 188 189 194 195 196 197 198 199 027 028 029 030 101 102 103 104 105 106 023 024 091 092 046 047 128 130 131 132 133 134 135 136 137 138 183 184 191 192 193 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 112 113 114 150 151 152 153 154 156 157 158 159 160 161 163 165 166 167 168 169 170 171 172 173 174 175 178 179 181 182 190 200 201 202
-- no linked source: 170 — 001 002 051 052 053 054 055 011 062 063 064 056 009 010 012 016 017 065 066 067 068 069 070 004 121 122 123 124 125 126 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 077 078 021 022 084 085 086 087 088 089 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 132 133 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
+- no linked source: 168 — 001 002 051 052 053 054 055 011 062 063 064 056 009 010 012 016 017 065 066 067 068 069 070 004 121 122 123 124 125 126 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 077 078 021 022 084 085 086 087 088 089 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
 - child weight-based dose without a stated maximum: 74 — 001 003 053 054 062 005 005 006 057 058 059 009 012 017 068 122 122 123 124 126 126 079 082 083 013 073 077 022 084 085 085 087 089 026 098 033 033 034 034 034 034 034 116 038 140 141 143 146 146 030 104 107 091 093 094 095 046 131 032 039 041 042 043 043 108 109 113 114 114 114 153 153 164 177
-- adult dose has no number: 48 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 114 114 114 162 190 200 201 202
+- adult dose has no number: 56 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 204 205 206 207 208 209 210 114 114 114 162 190 200 201 202 203
 - investigations do not say tests must not delay treatment or transfer: 32 — 051 053 061 122 020 081 076 077 078 097 098 099 100 140 141 143 147 149 186 188 194 195 199 101 103 104 105 096 152 171 179 180
-- disposition names no ambulance, hospital, transfer or retrieval: 6 — 195 196 184 193 200 202
+- disposition names no ambulance, hospital, transfer or retrieval: 7 — 195 196 184 193 210 200 202
 - first 30 seconds do not name 000 or an ambulance: 3 — 054 075 098
 - no 000 or ambulance in the opening or first 30 seconds: 1 — 193
