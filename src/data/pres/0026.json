@@ -40,8 +40,9 @@
       }
     ],
     "call000": [
+      "Suspected ACS or another time-critical chest-pain cause, including concerning symptoms with a normal initial ECG or resolved pain: arrange urgent ambulance transfer; do not wait for ECG, troponin, response to GTN or a risk score.",
       "Chest pain with haemodynamic instability (systolic BP <90 mmHg, heart rate >120 bpm or <40 bpm, cold clammy extremities)",
-      "12-lead ECG demonstrating ST-segment elevation (>=1 mm in contiguous limb leads, >=2 mm in precordial leads) or new LBBB",
+      "ECG evidence of acute coronary occlusion or dynamic ischaemia, or concerning symptoms with bundle branch block: emergency expert assessment; new LBBB alone is not diagnostic of STEMI.",
       "Sudden-onset severe 'tearing' or 'ripping' chest pain radiating through to the mid-scapular back (suspected aortic dissection)",
       "Acute dyspnoea with unilateral absent breath sounds, tracheal deviation, and hypotension (tension pneumothorax)",
       "Syncope or pre-syncope associated with acute central chest pain or pleurisy (suspected massive pulmonary embolism or aortic dissection)",
@@ -121,12 +122,12 @@
   "investigations": [
     {
       "test": "12-Lead Electrocardiogram (ECG)",
-      "detail": "Mandatory within 10 minutes of arrival. Repeat every 15-30 minutes if ongoing symptoms or high clinical suspicion.",
-      "positive": "ST elevation >=1mm in contiguous limb leads, >=2mm in precordial leads, or new LBBB -> Acute STEMI requiring immediate reperfusion; ST depression or dynamic T-wave inversion -> NSTE-ACS."
+      "detail": "ECG within 10 minutes when feasible and interpreted by a trained clinician; do not delay ambulance transfer.",
+      "positive": "Acute coronary occlusion patterns (including STEMI and equivalents) or dynamic ischaemic changes require emergency assessment. Lead-, age- and sex-specific thresholds apply; a normal initial ECG does not exclude ACS."
     },
     {
       "test": "High-Sensitivity Cardiac Troponin (hs-cTnI / hs-cTnT)",
-      "detail": "Serial troponin testing using accredited 0/1-hour, 0/2-hour, or 0/3-hour validated emergency protocols. In GP setting without point-of-care, urgent hospital transfer required for suspected ACS.",
+      "detail": "Suspected ACS in primary care requires prompt transfer to a facility capable of definitive assessment. Do not delay transfer for troponin. Hospital uses assay-specific validated serial hs-cTn pathways.",
       "positive": "Value exceeding the sex-specific 99th percentile upper reference limit (URL) with dynamic rise or fall -> Acute myocardial injury or infarction."
     },
     {
@@ -146,7 +147,7 @@
     }
   ],
   "riskTool": {
-    "name": "HEART Score (for Suspected Acute Coronary Syndrome)",
+    "name": "HEART score — acute-care decision pathway teaching; not a stand-alone GP rule-out",
     "columns": [
       "Component",
       "Criteria",
@@ -182,24 +183,25 @@
     "actions": [
       {
         "band": "0-3 (Low risk)",
-        "action": "Low MACE risk (<2%). Candidate for early discharge/outpatient functional testing or CT coronary angiography."
+        "action": "Low score alone does not exclude ACS. Disposition only after an appropriate validated acute-care pathway and clinician assessment; if ACS suspected in primary care, transfer promptly."
       },
       {
         "band": "4-6 (Moderate risk)",
-        "action": "Intermediate risk (12-17%). Requires hospital observation, serial troponins, and non-invasive functional or anatomical testing."
+        "action": "Hospital observation and assessment under an assay-specific clinical decision pathway."
       },
       {
         "band": "7-10 (High risk)",
-        "action": "High risk (50-65%). Urgent hospital admission, early invasive coronary angiography, and intensive medical therapy."
+        "action": "Urgent acute-care and cardiology assessment."
       }
     ]
   },
   "pathway": [
-    "Immediate assessment: Vitals, focused history, and 12-lead ECG recorded and interpreted within 10 minutes.",
-    "If STEMI, new LBBB, or haemodynamic instability: Call 000 immediately for lights-and-sirens transfer; administer chewable aspirin 300mg, SL GTN (if SBP >100 mmHg), and high-flow oxygen only if SpO2 <92%.",
-    "If ECG non-diagnostic but clinical suspicion of ACS remains: Arrange urgent transfer to ED for serial high-sensitivity troponin protocol; do not delay transfer for blood collection in the clinic.",
-    "If non-cardiac emergency identified (PE, aortic dissection, pneumothorax): Immediate supportive stabilisation and 000 ambulance dispatch.",
-    "If life-threatening causes excluded and patient clinically stable with normal ECG: Stratify cardiovascular risk (Australian CVD Risk Calculator); evaluate for stable angina, GORD, costochondritis, or anxiety."
+    "Assess ABCDE, record observations and obtain an ECG for expert interpretation within 10 minutes where feasible; do not delay emergency transfer.",
+    "Suspected ACS or another time-critical cause: arrange prompt ambulance transfer for definitive assessment. Normal initial ECG, symptom resolution or a single clinic troponin does not exclude ACS.",
+    "For suspected ACS, aspirin 300 mg orally chewed or dissolved once unless contraindicated, including when acute aortic dissection is suspected. GTN for ongoing pain only if haemodynamics and contraindications permit; do not delay transfer to administer it. Do not routinely give oxygen when SpO2 is at least 90% in ACS; titrate oxygen for hypoxaemia and other clinical indications.",
+    "PE, acute aortic syndrome, tension pneumothorax and other emergencies need immediate appropriate stabilisation and ambulance transfer; do not wait for clinic imaging when unstable.",
+    "Hospital: serial assay-specific hs-cTn and ECGs within validated clinical decision pathways. Reperfusion, anticoagulation and P2Y12 treatment are directed by the acute-care team or an approved regional protocol, not a generic GP prescribing bundle.",
+    "When time-critical causes are no longer suspected after appropriate assessment, investigate likely stable or non-cardiac causes and arrange timely follow-up and explicit safety-netting."
   ],
   "differentials": {
     "common": [
@@ -235,11 +237,11 @@
     },
     {
       "condition": "Non-ST-Elevation Acute Coronary Syndrome (NSTE-ACS)",
-      "medicines": "Aspirin (Aspro, aspirin) 300mg PO loading dose, then 100mg PO daily; Ticagrelor (ticagrelor) 180mg PO loading dose, then 90mg PO BD (or Clopidogrel 300mg load then 75mg daily if contraindication to ticagrelor); Enoxaparin (enoxaparin) 1mg/kg SC BD (dose-reduced if eGFR <30 mL/min); Glyceryl trinitrate 400mcg SL PRN; Metoprolol (metoprolol, Minax) 25-50mg PO BD (if no acute heart failure or bradycardia); Atorvastatin (atorvastatin) 80mg PO nocte.",
+      "medicines": "Initial GP care: aspirin 300 mg orally chewed or dissolved once if suspected ACS and not contraindicated; withhold if suspected acute aortic dissection. GTN only for ongoing pain when appropriate and not contraindicated. Arrange emergency transfer. P2Y12 inhibitors, heparin/other anticoagulation, opioid analgesia, reperfusion and ongoing secondary prevention are selected by the acute-care team according to diagnosis, bleeding risk, renal function and local protocol.",
       "sideEffects": "Bleeding, bruising, dyspepsia, dyspnoea (ticagrelor), bradycardia, hypotension, myopathy.",
-      "contraindications": "Active bleeding, severe hepatic impairment, acute decompensated heart failure, cardiogenic shock.",
+      "contraindications": "Assess aspirin allergy, active bleeding and suspected dissection before antiplatelets. Check blood pressure, suspected right ventricular infarction and interacting medicines before nitrates. Hospital therapies require agent-specific contraindication and dose review.",
       "monitoring": "Serial high-sensitivity troponins, 12-lead ECG, full blood count, renal function, bleeding signs.",
-      "evidence": "NHMRC Level I; National Heart Foundation of Australia / CSANZ ACS Guidelines"
+      "evidence": "Australian ACS guideline 2025: initial therapeutic management, primary care transfer and hospital antithrombotic strategy. https://www.heartfoundation.org.au/for-professionals/acs-guideline?tab=2"
     },
     {
       "condition": "Stable Angina Pectoris",
@@ -279,9 +281,9 @@
       "drug": "Aspirin",
       "class": "Antiplatelet (Irreversible COX-1 inhibitor)",
       "indication": "Acute coronary syndromes, secondary prevention of atherothrombotic disease",
-      "dose": "Acute load: 300mg PO chewed/dispersed stat. Maintenance: 100mg PO once daily.",
+      "dose": "Suspected ACS: 300 mg orally chewed or dissolved once unless contraindicated. Maintenance, when indicated after confirmed diagnosis: typically 100 mg orally daily according to the discharge plan.",
       "sideEffects": "Dyspepsia, gastrointestinal ulceration, bleeding, bronchospasm in aspirin-sensitive asthmatics.",
-      "contraindications": "Active pathological bleeding, severe thrombocytopenia, true aspirin hypersensitivity. Withhold if aortic dissection is suspected (tearing pain to the back, inter-arm systolic difference >20 mmHg, pulse deficit, focal neurology, new aortic regurgitation murmur).",
+      "contraindications": "Active pathological bleeding, severe thrombocytopenia, true aspirin hypersensitivity. Withhold if aortic dissection is suspected (tearing pain to the back, inter-arm systolic difference >20 mmHg, pulse deficit, focal neurology, new aortic regurgitation murmur). Withhold antithrombotics if acute aortic dissection is suspected pending emergency assessment.",
       "interactions": "NSAIDs (attenuate antiplatelet effect, increase GI bleeding), anticoagulants, SSRIs.",
       "monitoring": "Signs of bleeding, FBC (haemoglobin, platelets), renal function.",
       "pbs": "PBS General (aspirin, aspirin, Aspro)"
@@ -300,7 +302,7 @@
     {
       "drug": "Ticagrelor (ticagrelor)",
       "class": "P2Y12 Platelet Inhibitor (Reversible)",
-      "indication": "Acute coronary syndrome (STEMI and NSTE-ACS) combined with aspirin",
+      "indication": "Hospital/cardiology-directed P2Y12 inhibition when indicated after ACS or PCI; not routine empiric loading for undifferentiated chest pain. Loading, agent and duration depend on treatment strategy and bleeding risk.",
       "dose": "Loading dose: 180mg PO stat. Maintenance: 90mg PO twice daily for up to 12 months.",
       "sideEffects": "Bleeding, dyspnoea (usually self-limiting, non-bronchospastic), ventricular pauses, hyperuricaemia.",
       "contraindications": "Active pathological bleeding, history of intracranial haemorrhage, moderate-to-severe hepatic impairment.",
@@ -311,7 +313,7 @@
     {
       "drug": "Clopidogrel (clopidogrel, Iscover)",
       "class": "P2Y12 Platelet Inhibitor (Thienopyridine, Irreversible)",
-      "indication": "ACS when ticagrelor contraindicated, elective PCI, secondary prevention post-stroke/PAD",
+      "indication": "Hospital/cardiology-directed P2Y12 inhibition when indicated after ACS or PCI; not routine empiric loading for undifferentiated chest pain. Loading, agent and duration depend on treatment strategy and bleeding risk.",
       "dose": "Loading dose: 300-600mg PO stat. Maintenance: 75mg PO once daily.",
       "sideEffects": "Haemorrhage, purpura, rash, diarrhoea, rarely thrombotic thrombocytopenic purpura (TTP).",
       "contraindications": "Active pathological bleeding (e.g., active peptic ulcer, ICH).",
@@ -450,7 +452,8 @@
     "RACGP: Guidelines for preventive activities in general practice (Red Book, 10th Ed), 2024",
     "Australian Cardiovascular Disease Risk Assessment Guidelines (auscvdrisk.com.au), 2023",
     "AJGP: Approach to acute chest pain in general practice, 2022",
-    "Healthdirect Australia. Chest pain. https://www.healthdirect.gov.au/symptoms/aches-and-pains/chest-pain (checked 15 Dec 2026)."
+    "Healthdirect Australia. Chest pain. https://www.healthdirect.gov.au/symptoms/aches-and-pains/chest-pain (checked 15 Dec 2026).",
+    "Australian ACS guideline 2025, assessment/initial care: https://www.heartfoundation.org.au/for-professionals/acs-guideline?tab=2 ; hospital reperfusion/antithrombotic strategy: https://www.heartfoundation.org.au/for-professionals/acs-guideline?tab=3 (selected sections checked 15 Dec 2026; remaining medicines and claims require review)."
   ],
   "presentation": "I have chest pain.",
   "discriminators": [
@@ -677,7 +680,7 @@
     {
       "condition": "Acute Aortic Dissection",
       "why": "Mortality increases 1-2% per hour from symptom onset; thrombolysis or anticoagulants administered in error are catastrophic.",
-      "ruleOut": "Absence of tearing interscapular pain, symmetric pulses and BPs, normal mediastinum on imaging, contrast CT aortogram."
+      "ruleOut": "Normal pulses, equal arm pressures, non-tearing pain or normal chest radiograph cannot exclude acute aortic syndrome. Emergency definitive imaging if suspected."
     },
     {
       "condition": "Massive Pulmonary Embolism",
