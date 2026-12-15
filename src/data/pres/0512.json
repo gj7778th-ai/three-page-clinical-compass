@@ -432,7 +432,10 @@
   "Brukner & Khan's Clinical Sports Medicine, 5th Ed.",
   "AAFP (2024). Carpal Tunnel Syndrome. https://www.aafp.org/afp/2024/0600/pocg-carpal-tunnel-syndrome",
   "Dabbagh et al. (2021). Diagnostic accuracy of sensory and motor tests for CTS: systematic review. https://link.springer.com/article/10.1186/s12891-021-04202-y",
-  "AAOS (2024). Management of Carpal Tunnel Syndrome clinical practice guideline. https://www.aaos.org/globalassets/quality-and-practice-resources/carpal-tunnel/cts-cpg.pdf"
+  "AAOS (2024). Management of Carpal Tunnel Syndrome clinical practice guideline. https://www.aaos.org/globalassets/quality-and-practice-resources/carpal-tunnel/cts-cpg.pdf",
+  "Victorian Department of Health: Carpal tunnel and other nerve compression syndromes — https://www.health.vic.gov.au/statewide-referral-criteria/carpal-tunnel-and-other-nerve-compression-syndromes",
+  "Safer Care Victoria: Carpal tunnel release for mild symptoms — https://www.safercare.vic.gov.au/best-practice-improvement/clinical-guidance/non-urgent-elective-surgery/carpal-tunnel-release-for-mild-symptoms",
+  "AAOS/ASSH clinical practice guideline summary: Management of carpal tunnel syndrome — https://pmc.ncbi.nlm.nih.gov/articles/PMC11928260/"
  ],
  "presentation": "Doctor, I have carpal tunnel symptoms related to my occupation.",
  "discriminators": [
@@ -679,7 +682,8 @@
  ],
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "A",
@@ -757,57 +761,125 @@
   ],
   "questionLinks": [
    {
-    "q": "Which fingers are affected and when?",
+    "q": "Which fingers are affected, and when are symptoms worst?",
     "answers": [
      {
-      "answer": "Thumb, index and middle fingers, especially at night; shaking helps",
+      "answer": "Thumb, index, middle and radial ring fingers; nocturnal symptoms relieved by shaking",
       "pointsTo": "Carpal tunnel syndrome",
-      "why": "A typical median-nerve symptom pattern supports the diagnosis."
+      "why": "Median distribution and nocturnal pattern support CTS.",
+      "nextQuestion": "Is numbness now constant, or has thumb strength declined?",
+      "action": "Check median sensation, thenar bulk and thumb abduction."
      },
      {
       "answer": "Little finger and ulnar half of ring finger",
       "pointsTo": "Ulnar neuropathy",
-      "why": "The distribution follows the ulnar nerve."
+      "why": "Symptoms localise to the ulnar nerve rather than the median nerve.",
+      "nextQuestion": "Are symptoms worse with elbow flexion or leaning on the elbow?",
+      "action": "Examine ulnar motor and sensory function."
      },
      {
-      "answer": "Thenar palm and median digits with proximal forearm ache",
-      "pointsTo": "Pronator syndrome",
-      "why": "The palmar cutaneous branch is usually spared in CTS."
+      "answer": "Thenar palm numbness plus proximal forearm ache",
+      "pointsTo": "Proximal median neuropathy including pronator syndrome",
+      "why": "Palmar cutaneous sensation is usually spared in CTS.",
+      "nextQuestion": "Does forceful pronation or gripping reproduce the ache?",
+      "action": "Assess proximal median nerve; consider EMG/NCS if atypical."
      }
     ]
    },
    {
-    "q": "Is there pain or weakness outside the wrist?",
+    "q": "What has changed about symptom severity or hand function?",
     "answers": [
      {
-      "answer": "Neck movement provokes arm pain",
-      "pointsTo": "Cervical radiculopathy",
-      "why": "Neck-dependent radiating pain suggests a nerve-root source."
+      "answer": "Rapidly progressive severe pain and numbness after injury or swelling",
+      "pointsTo": "Acute carpal tunnel syndrome",
+      "why": "Acute progressive compression threatens nerve function.",
+      "nextQuestion": "Any fracture, bleeding or infection?",
+      "action": "Immediate ED/hand-surgical assessment; do not delay for NCS."
      },
      {
-      "answer": "Sudden severe shoulder pain followed by weakness",
-      "pointsTo": "Neuralgic amyotrophy",
-      "why": "The pain-then-weakness sequence is characteristic."
+      "answer": "Constant numbness, dropping objects or thumb weakness",
+      "pointsTo": "Advanced CTS or other motor neuropathy",
+      "why": "Persistent sensory or motor deficit requires prompt assessment.",
+      "nextQuestion": "Any visible thenar wasting or progressive loss of pinch?",
+      "action": "Expedite specialist assessment."
+     },
+     {
+      "answer": "Intermittent symptoms, no weakness",
+      "pointsTo": "Milder CTS possible",
+      "why": "Intermittent symptoms may respond to conservative care.",
+      "nextQuestion": "What activities trigger symptoms, and does a neutral night splint help?",
+      "action": "Clinical assessment; conservative care if uncomplicated."
+     }
+    ]
+   },
+   {
+    "q": "Are symptoms provoked by the neck, elbow, shoulder or a specific task?",
+    "answers": [
+     {
+      "answer": "Neck movement reproduces radiating arm pain",
+      "pointsTo": "Cervical radiculopathy",
+      "why": "A root distribution is more likely than isolated wrist compression.",
+      "nextQuestion": "Any gait change, bilateral hand clumsiness or bowel/bladder change?",
+      "action": "Examine reflexes, dermatomes, myotomes and myelopathy signs."
      },
      {
       "answer": "Weak pinch without sensory loss",
-      "pointsTo": "Anterior interosseous nerve syndrome",
-      "why": "This is a motor median-nerve branch syndrome."
+      "pointsTo": "Anterior interosseous neuropathy",
+      "why": "Pure motor weakness localises away from a typical sensory CTS pattern.",
+      "nextQuestion": "Was there preceding severe shoulder pain?",
+      "action": "Examine pinch and refer if persistent or progressive."
+     },
+     {
+      "answer": "Repeated forceful gripping, wrist posture or vibration at work",
+      "pointsTo": "Work-related aggravation possible",
+      "why": "Temporal association informs occupational assessment, not proof of causation.",
+      "nextQuestion": "Are symptoms different on days off? What are task duration and exposures?",
+      "action": "Document tasks, function and modified duties; assess non-work risk factors too."
      }
     ]
    },
    {
-    "q": "How quickly did severe symptoms develop?",
+    "q": "Are symptoms bilateral or accompanied by numbness in the feet or systemic symptoms?",
     "answers": [
      {
-      "answer": "Rapidly increasing pain and numbness after injury or swelling",
-      "pointsTo": "Acute carpal tunnel syndrome",
-      "why": "Progressive compression can threaten nerve function."
+      "answer": "Feet affected as well, symmetrical distal numbness",
+      "pointsTo": "Polyneuropathy",
+      "why": "Length-dependent distribution is atypical for isolated CTS.",
+      "nextQuestion": "Diabetes, alcohol, nutritional risks or relevant medicines?",
+      "action": "Targeted neuropathy assessment and tests guided by findings."
      },
      {
-      "answer": "Gradual progression with constant numbness or thumb weakness",
-      "pointsTo": "Advanced carpal tunnel syndrome",
-      "why": "Persistent sensory loss or motor deficit warrants prompt surgical assessment."
+      "answer": "Multiple swollen joints and prolonged morning stiffness",
+      "pointsTo": "Inflammatory arthritis",
+      "why": "Synovitis can cause secondary nerve compression.",
+      "nextQuestion": "Which joints are swollen and how long is morning stiffness?",
+      "action": "Examine for synovitis and refer if persistent inflammatory arthritis suspected."
+     }
+    ]
+   },
+   {
+    "q": "Was onset sudden, with loss of limb function or other neurological symptoms?",
+    "answers": [
+     {
+      "answer": "Sudden hand weakness with speech or facial changes",
+      "pointsTo": "Stroke/TIA",
+      "why": "Acute focal neurological symptoms require emergency assessment.",
+      "nextQuestion": "When was the patient last known well?",
+      "action": "Call 000 immediately for suspected stroke."
+     },
+     {
+      "answer": "Cold pale painful hand or markedly reduced pulse",
+      "pointsTo": "Acute limb ischaemia",
+      "why": "Perfusion compromise is not explained by routine CTS.",
+      "nextQuestion": "When did symptoms begin?",
+      "action": "Immediate ED/vascular emergency assessment."
+     },
+     {
+      "answer": "Progressive bilateral hand clumsiness with gait change",
+      "pointsTo": "Cervical myelopathy",
+      "why": "Cord dysfunction may masquerade as peripheral nerve disease.",
+      "nextQuestion": "Any new bladder/bowel dysfunction?",
+      "action": "Urgent spinal assessment; ED for acute or rapidly progressive deficits."
      }
     ]
    }
@@ -970,6 +1042,42 @@
     "expected": "Low B12 or confirmatory evidence of functional deficiency.",
     "management": "Replace vitamin B12 and investigate and address the cause.",
     "disposition": "GP review within 2–4 weeks; prompt neurology assessment for progressive weakness or gait impairment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Anterior interosseous neuropathy",
+    "features": "Weak thumb–index pinch with preserved cutaneous sensation",
+    "tests": "Focused motor exam; EMG/NCS if persistent or unclear",
+    "expected": "Weak flexor pollicis longus/index FDP; EMG may show denervation",
+    "management": "Reduce aggravating load, assess cause; specialist-directed rehabilitation",
+    "disposition": "Prompt neurology or hand specialist for progressive or persistent weakness"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical myelopathy",
+    "features": "Bilateral hand clumsiness, gait imbalance, hyperreflexia or upper motor neurone signs",
+    "tests": "Neurological examination; urgent cervical MRI via specialist pathway",
+    "expected": "Cord compression or signal change may correlate with signs",
+    "management": "Urgent spinal specialist assessment; avoid cervical manipulation",
+    "disposition": "ED for acute or rapidly progressive deficits; urgent spinal referral otherwise"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute limb ischaemia",
+    "features": "Sudden painful, cold or pale hand, sensory or motor loss, reduced pulses",
+    "tests": "Immediate vascular examination; ED-directed imaging",
+    "expected": "Impaired perfusion or arterial occlusion",
+    "management": "Emergency vascular assessment; do not delay for office imaging",
+    "disposition": "Immediate emergency department; 000 if severe or unsafe transport"
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Length-dependent peripheral neuropathy",
+    "features": "Symmetric distal sensory symptoms, typically feet before hands",
+    "tests": "Neurological examination; targeted HbA1c, B12 and other tests according to history",
+    "expected": "Distal sensory loss; cause-specific laboratory or NCS findings",
+    "management": "Treat identified cause and protect insensate limbs; avoid attributing all symptoms to CTS",
+    "disposition": "GP follow-up; urgent neurology if rapidly progressive or motor-predominant"
    }
   ],
   "medicines": [
@@ -1033,5 +1141,6 @@
    "clue": "Bilateral or recurrent carpal tunnel symptoms with unexplained heart failure or proteinuria raise suspicion of amyloidosis; joint-line tenderness and pain with movement suggest osteoarthritis.",
    "kind": "age-sex"
   }
- ]
+ ],
+ "review": "AI-drafted, unreviewed"
 }

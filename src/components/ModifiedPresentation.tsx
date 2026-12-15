@@ -4,6 +4,7 @@ import type { Presentation } from "@/lib/presentations";
 import { CATEGORY_LABELS, classifyPresentation, presentationModules, substantive } from "@/lib/presentationClassification";
 import { ConsultDomains } from "./ConsultDomains";
 import { Sec, Ticks } from "./Sheets";
+import { AdaptiveHistory } from "./AdaptiveHistory";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -45,6 +46,7 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
     <div className="mt-5 space-y-5">
       <SafeTop><AdminOpening p={p} /></SafeTop>
       <ClinicalModules p={p} />
+      <AdaptiveHistory p={p} />
       {purpose.length > 0 && <Sec title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
       {questions.length > 0 && <Sec title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
       {background.length > 0 && <Sec title="Relevant background and risk assessment" color="purple"><Ticks items={background.map(r => `${r.group}: ${r.detail}`)} /></Sec>}

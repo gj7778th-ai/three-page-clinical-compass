@@ -8,15 +8,15 @@ const GROUPS: [string, string, string, string][] = [
   ["D", "D. Serious – not to be missed", "bg-sec-red", "text-sec-red"], ["E", "E. Masquerades and atypical presentations", "bg-sec-blue", "text-sec-blue"],
 ];
 
-const key = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).slice(0, 2).join(" ");
-const DISPO: Record<string, string> = { common: "Manage in general practice; review in 1–2 weeks or sooner if worse", uncommon: "Confirm with targeted tests; refer if confirmed or not improving", rare: "Specialist referral when suspected", mustNotMiss: "Same-day emergency assessment or urgent referral", masquerade: "Treat the underlying cause; review when results return" };
+const key = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9 ]+/g, " ").trim();
+const DISPO: Record<string, string> = {}; // Never infer disposition from frequency tier alone.
 type Src = { differentials?: { common?: string[]; lessCommon?: string[]; rare?: string[] }; notToBeMissed?: { condition: string; why?: string; ruleOut?: string }[]; conditionMgmt?: { condition: string; medicines?: string }[] };
-/** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only when the condition name matches exactly on its first two words. */
+/** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only on a full normalised condition-name match; never infer urgency from frequency. */
 export function buildRows(p: Src, split: (l?: string[]) => { other: string[]; mustNotMiss: string[] }): Row[] {
   const mg = new Map((p.conditionMgmt ?? []).map((c) => [key(c.condition), c.medicines ?? ""]));
   const m = (c: string) => mg.get(key(c)) || undefined;
   const d = p.differentials ?? {}; const rows: Row[] = []; const nm = new Set<string>();
-  for (const [tier, list] of [["common", d.common], ["uncommon", d.lessCommon], ["rare", d.rare]] as const) {
+  for (const [tier, list] of [["common", d.common], ["uncommon", d.lessCommon], ["veryRare", d.rare]] as const) {
     const sp = split(list as string[] | undefined);
     for (const c of sp.other) { const mm = /^(.*?)\s*\(([^()]{12,})\)\s*$/.exec(c); rows.push({ tier, condition: mm ? mm[1]! : c, features: mm ? mm[2]!.replace(/,\s+/g, "; ") : undefined, management: m(c), disposition: DISPO[tier] }); }
     for (const c of sp.mustNotMiss) nm.add(c);
@@ -38,7 +38,7 @@ export function groupOf(tier: string, fiveTier: boolean): string {
 }
 
 export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined }) {
-  const five = rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
+  const five = rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
   const all = [...rows];
   if (!rows.some((r) => r.tier === "masquerade")) for (const m of masquerades ?? []) all.push({ tier: "masquerade", condition: m.masquerade, features: m.clue, disposition: DISPO["masquerade"] });
   return (
@@ -56,8 +56,8 @@ export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?:
                   <td className={`lbl font-bold ${tc}`}>{r.condition}</td>
                   <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}</td>
                   <td>{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
-                  <td>{r.management ? <GreenDrugs text={r.management} /> : "See Step 12"}</td>
-                  <td>{r.disposition}</td>
+                  <td>{r.management ? <GreenDrugs text={r.management} /> : "Not individually documented — verify before use"}</td>
+                  <td>{r.disposition || "Not individually documented — assess urgency; check guidance"}</td>
                 </tr>
               ))}</tbody>
             </table>

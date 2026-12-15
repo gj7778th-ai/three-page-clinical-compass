@@ -1,0 +1,12 @@
+# GP Atlas Step 2 and Step 11 upgrade
+Priority: all existing numbered presentation source files, including cardiology. Run the read-only inventory with python scripts/clinical-audit/step2_step11.py. The Actions workflow uploads a risk-ordered list of files and exact structural gaps. No model charges, no production deployment, no automatic merge. Scheduled scans begin only after workflow merges to the default branch.
+
+Step 2: retain existing history, opening questions, appropriate mnemonic and discriminators. Author questionLinks with a clinical question, multiple plausible answers where relevant, condition or issue, reasoning, nextQuestion and/or action. Display these in the consultation itself. For professional topics use clarification, decision and escalation branches rather than symptom history. Never infer a diagnosis from a single selected response.
+
+Step 11: preserve all relevant differential diagnoses and add missing ones; use complete features, tests, expected result, management and individual disposition. Consider five categories; never invent diseases to hit a count. For professional-only topics use an assessment/decision/action matrix. Legacy rows lacking verified management or disposition now show an explicit gap instead of a guessed time interval. A normalized full condition match is safer than matching two words. This does not certify legacy data.
+
+The existing template-rewrite script now requests and validates adaptive branches in split mode and checks every matrix cell. Use targeted review batches only, preferably TPL_OUT to stage drafts. Do not run paid generation until the owner-approved external budget and gateway access are confirmed. Its AI output is not independent guideline verification. The owner-preserved original 12 sheets are handled separately in PR #23; do not bulk overwrite them. Audit-only missing sections should be reviewed against the live owner's edits. Do not replace complete correct sections unnecessarily.
+
+Pilot: catalogue 512 (occupational CTS) extends existing adaptive branches and the matrix. References are public supporting sources, not a comprehensive clinician sign-off. All new material remains AI-drafted/unreviewed. Existing data and static assets otherwise preserved.
+
+The scan is structural triage only. No full-library clinical correction, automatic claim-level source verification, or paid AI batch has run as part of this PR. A review branch and explicit clinician approval are required before publishing clinical changes.
