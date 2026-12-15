@@ -636,6 +636,419 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism, Congestive Cardiac Failure (Pulmonary congestion)",
+   "clue": "Sudden breathlessness, chest pain or syncope requires urgent assessment; coordinate with obstetric and palliative teams.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Congestive Cardiac Failure (Pulmonary congestion), Opioid-induced respiratory depression (over-sedation)",
+   "clue": "Compare function and alertness with baseline; check renal function and recent sedative dose changes.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did breathlessness start suddenly, and is there chest pain, fainting or one-sided chest pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary Embolism; Pneumothorax",
+      "why": "Sudden deterioration warrants urgent assessment consistent with the person's goals of care."
+     },
+     {
+      "answer": "No; it has progressed gradually",
+      "pointsTo": "COPD; Congestive Cardiac Failure; Pleural Effusion",
+      "why": "Progressive disease or accumulating fluid may cause a gradual decline."
+     }
+    ]
+   },
+   {
+    "q": "Is there new facial swelling or noisy breathing?",
+    "answers": [
+     {
+      "answer": "Facial swelling or distended neck veins",
+      "pointsTo": "Superior Vena Cava Obstruction",
+      "why": "Impaired venous drainage can cause facial and upper-body congestion."
+     },
+     {
+      "answer": "Inspiratory noise or difficulty breathing in",
+      "pointsTo": "Tracheal compression by tumor",
+      "why": "Stridor suggests upper or central airway narrowing."
+     }
+    ]
+   },
+   {
+    "q": "Is breathing worse when lying flat, with new ankle swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Congestive Cardiac Failure",
+      "why": "Orthopnoea and peripheral oedema suggest congestion."
+     }
+    ]
+   },
+   {
+    "q": "Has drowsiness increased after a medicine change?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with slow or shallow breathing",
+      "pointsTo": "Opioid-induced respiratory depression",
+      "why": "Sedation with reduced respiratory rate can indicate opioid toxicity."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry",
+    "why": "Assess hypoxaemia when the result will guide oxygen or escalation.",
+    "positive": "Low SpO2 compared with the person's baseline.",
+    "changes": "Consider oxygen for hypoxaemia and monitor comfort; a normal result does not exclude severe breathlessness."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Identify a potentially treatable thoracic cause if imaging aligns with goals.",
+    "positive": "Pleural fluid, focal consolidation, pulmonary oedema or pneumothorax.",
+    "changes": "May guide drainage, antibiotics, diuresis or urgent pneumothorax management."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess anaemia when treatment would be considered.",
+    "positive": "Reduced haemoglobin.",
+    "changes": "Consider the cause and whether transfusion or other treatment offers meaningful benefit."
+   },
+   {
+    "test": "Urea, electrolytes and creatinine",
+    "why": "Assess renal function and diuretic safety when results will change treatment.",
+    "positive": "Reduced eGFR or abnormal potassium.",
+    "changes": "Adjust diuretics and opioid selection or dosing; seek specialist advice for significant renal impairment."
+   },
+   {
+    "test": "Point-of-care thoracic ultrasound",
+    "why": "Assess suspected pleural fluid when a trained operator is available.",
+    "positive": "A pleural fluid collection.",
+    "changes": "May guide a decision about ultrasound-guided drainage."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chronic Obstructive Pulmonary Disease (Exacerbation or end-stage)",
+    "features": "Chronic breathlessness with cough or sputum; an exacerbation may increase sputum volume or purulence.",
+    "discriminator": "Known airflow obstruction with prolonged expiration or wheeze.",
+    "tests": "Clinical assessment; chest X-ray if an alternative cause is suspected and imaging would change care.",
+    "expected": "Hyperinflation may be present; a new infiltrate suggests an additional diagnosis.",
+    "management": "Optimise inhalers and technique; for bronchospasm, salbutamol 100 micrograms, 2–4 puffs via spacer as needed. Consider exacerbation treatment according to severity and goals.",
+    "disposition": "Urgent same-day review for a significant change; GP review within 24–48 hours after treatment changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Congestive Cardiac Failure (Pulmonary congestion)",
+    "features": "Orthopnoea, paroxysmal nocturnal dyspnoea and peripheral oedema.",
+    "discriminator": "Raised JVP and dependent oedema support fluid overload.",
+    "tests": "Chest X-ray and renal function if results will guide treatment.",
+    "expected": "Pulmonary vascular congestion or oedema; renal dysfunction may coexist.",
+    "management": "For congestion, consider furosemide 20–40 mg orally daily, individualised to prior diuretic use, blood pressure and renal function.",
+    "disposition": "Same-day review if rapidly worsening; reassess symptoms, blood pressure and renal function within days of diuretic change."
+   },
+   {
+    "tier": "common",
+    "condition": "Pleural Effusion (Malignant or transudative)",
+    "features": "Progressive breathlessness with reduced breath sounds and dullness over the affected area.",
+    "discriminator": "A unilateral fluid collection may be amenable to symptom-relieving drainage.",
+    "tests": "Chest X-ray or thoracic ultrasound.",
+    "expected": "Pleural fluid, often with a dependent meniscus on X-ray.",
+    "management": "Offer ultrasound-guided drainage if likely to relieve symptoms and consistent with goals; consider an indwelling catheter for recurrent symptomatic malignant effusion.",
+    "disposition": "Respiratory or pleural service referral; urgent assessment for severe or rapidly worsening symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety / Panic (Dyspnoea-anxiety-dyspnoea cycle)",
+    "features": "Episodes of fear, air hunger and sometimes tingling or rapid breathing.",
+    "discriminator": "Fear and breathlessness reinforce each other; anxiety can coexist with physical deterioration.",
+    "tests": "Clinical diagnosis – no routine investigations required once concerning concurrent causes have been assessed.",
+    "expected": "Episodes linked to panic or fear, without a necessary abnormal oxygen reading.",
+    "management": "Use reassurance, positioning, fan and breathing support; consider lorazepam 0.5 mg orally as needed for distressing anxiety, with caution if also using opioids.",
+    "disposition": "Review response within 24–48 hours; involve palliative care or psychological support if persistent."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia of chronic disease",
+    "features": "Fatigue, pallor and exertional breathlessness with palpitations.",
+    "discriminator": "Breathlessness and tachycardia may be disproportionate to chest findings.",
+    "tests": "Full blood count if treatment is being considered.",
+    "expected": "Reduced haemoglobin.",
+    "management": "Discuss likely benefit and burden of transfusion; address a treatable cause if consistent with goals.",
+    "disposition": "GP review when results are available; urgent assessment for severe symptoms, syncope or active bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Superior Vena Cava Obstruction (SVCO)",
+    "features": "Facial or neck swelling, distended neck veins and upper-body venous congestion.",
+    "discriminator": "Facial plethora or swelling that worsens on bending forward or lying flat.",
+    "tests": "Contrast CT chest if consistent with goals and appropriate to renal function.",
+    "expected": "Superior vena cava compression or obstruction, sometimes with thrombosis.",
+    "management": "Urgent specialist assessment for stenting, radiotherapy or tumour-directed treatment; corticosteroid use depends on the cause and specialist advice.",
+    "disposition": "Same-day oncology or acute-care assessment; ED or call 000 for stridor, neurological symptoms or severe distress if transfer aligns with goals."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphangitis Carcinomatosis",
+    "features": "Progressive breathlessness in known malignancy, sometimes with dry cough.",
+    "discriminator": "Diffuse tumour spread through pulmonary lymphatics may cause breathlessness without a large focal effusion.",
+    "tests": "CT chest if the result will guide care.",
+    "expected": "Interlobular septal and peribronchovascular thickening, sometimes nodular.",
+    "management": "Discuss cancer-directed treatment if appropriate; provide fan, positioning and individually titrated opioid for refractory distress.",
+    "disposition": "Prompt oncology and palliative care review; same-day assessment for rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ascites (Diaphragmatic splinting)",
+    "features": "Abdominal distension, early satiety and breathlessness that worsens as fluid accumulates.",
+    "discriminator": "Tense abdomen with clinically apparent ascites.",
+    "tests": "Abdominal ultrasound if the diagnosis or a drainage site is uncertain.",
+    "expected": "Free intraperitoneal fluid.",
+    "management": "Consider therapeutic paracentesis for tense symptomatic ascites, in line with goals.",
+    "disposition": "Prompt referral to a clinician or service able to drain ascites; urgent assessment for severe pain, fever or rapid deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pericardial Effusion",
+    "features": "Breathlessness with possible chest discomfort, tachycardia or raised JVP.",
+    "discriminator": "Hypotension with raised JVP raises concern for tamponade, although classic findings may be absent.",
+    "tests": "Echocardiography if intervention is consistent with goals.",
+    "expected": "Pericardial fluid; chamber collapse or impaired filling may indicate tamponade.",
+    "management": "Urgent cardiology assessment for drainage if tamponade is suspected and intervention aligns with goals.",
+    "disposition": "ED immediately for suspected tamponade if transfer is desired; otherwise urgent palliative symptom support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary Embolism",
+    "features": "Sudden or unexplained worsening breathlessness, pleuritic pain or haemoptysis; leg swelling may be present.",
+    "discriminator": "Acute change in a person with malignancy or reduced mobility.",
+    "tests": "CT pulmonary angiography when diagnosis and treatment are consistent with goals.",
+    "expected": "Pulmonary arterial filling defect.",
+    "management": "Discuss anticoagulation against bleeding risk, prognosis and patient preferences; specialist input for choice and dose.",
+    "disposition": "Same-day acute assessment; call 000 for collapse or severe distress if emergency transfer aligns with goals."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phrenic nerve palsy",
+    "features": "Breathlessness and orthopnoea, sometimes after thoracic tumour involvement or surgery.",
+    "discriminator": "An elevated hemidiaphragm with reduced movement suggests unilateral diaphragmatic weakness.",
+    "tests": "Chest X-ray and diaphragmatic ultrasound if confirmation would change management.",
+    "expected": "Elevated hemidiaphragm and reduced or paradoxical movement.",
+    "management": "Position for comfort and consider respiratory physiotherapy; address an underlying compressive cause if appropriate.",
+    "disposition": "Respiratory or palliative care review according to symptom severity."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tracheal compression by tumor",
+    "features": "Progressive noisy breathing, cough, voice change or difficulty lying flat.",
+    "discriminator": "Inspiratory stridor indicates significant central airway narrowing.",
+    "tests": "CT chest or bronchoscopy if safe and consistent with goals.",
+    "expected": "Tracheal narrowing or intraluminal tumour.",
+    "management": "Urgent airway and oncology assessment for possible stent or tumour-directed treatment; do not delay emergency management for imaging in severe obstruction.",
+    "disposition": "Call 000 for stridor with distress if transfer aligns with goals; otherwise urgent palliative crisis support."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Opioid-induced respiratory depression (over-sedation)",
+    "features": "Increasing drowsiness followed by slow or shallow breathing, particularly after dose escalation or with renal impairment.",
+    "discriminator": "Reduced arousal and respiratory rate rather than breathlessness alone.",
+    "tests": "Clinical diagnosis – no routine investigations required for immediate recognition; renal function may help explain accumulation.",
+    "expected": "Reduced responsiveness and respiratory rate; renal impairment may be present.",
+    "management": "Withhold further sedating medicines, support airway and breathing, and seek urgent advice; consider carefully titrated naloxone when appropriate to goals.",
+    "disposition": "Call 000 for unresponsiveness or markedly reduced breathing if escalation aligns with goals; otherwise urgently contact palliative care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumothorax",
+    "features": "Sudden unilateral pleuritic pain and breathlessness with reduced breath sounds on the affected side.",
+    "discriminator": "Rapid deterioration or shock suggests tension pneumothorax; tracheal deviation is a late and unreliable sign.",
+    "tests": "Chest X-ray or thoracic ultrasound if stable; tension pneumothorax is a clinical emergency.",
+    "expected": "Pleural air with a visible pleural line or absent lung sliding.",
+    "management": "Immediate decompression by an appropriately trained clinician for suspected tension pneumothorax; do not wait for imaging.",
+    "disposition": "Call 000 and transfer to ED if aligned with goals; otherwise seek immediate palliative crisis support."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "GORD",
+    "features": "Nocturnal cough or wheeze with heartburn or regurgitation.",
+    "discriminator": "Symptoms follow meals or lying flat and may improve with head-of-bed elevation.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical symptoms without alarm features.",
+    "expected": "Characteristic reflux symptoms linked to meals or recumbency.",
+    "management": "Avoid late meals and elevate the head of the bed; consider acid suppression if symptoms persist.",
+    "disposition": "GP review within 2–4 weeks; urgent assessment for significant dysphagia, bleeding or weight loss beyond the expected illness course."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "morphine",
+    "dose": "1–2.5 mg",
+    "route": "oral",
+    "frequency": "every 2–4 hours as needed",
+    "duration": "Initial trial; individualise after review",
+    "adverse": "Constipation, nausea, sedation and respiratory depression.",
+    "contraindications": "Hypersensitivity; do not give to a patient with significant opioid toxicity or unassessed reduced consciousness.",
+    "monitoring": "Breathlessness, alertness, respiratory rate, bowel function and renal function; consider a laxative. Use extra caution with renal impairment or concurrent sedatives.",
+    "source": "Therapeutic Guidelines: Palliative Care; Australian Medicines Handbook"
+   },
+   {
+    "drug": "lorazepam",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "as needed for anxiety",
+    "duration": "Short trial with review",
+    "adverse": "Sedation, falls, confusion and respiratory depression, especially with opioids.",
+    "contraindications": "Hypersensitivity; use particular caution with respiratory insufficiency, frailty or concurrent opioids.",
+    "monitoring": "Anxiety, alertness, respiratory rate and falls.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "furosemide",
+    "dose": "20–40 mg",
+    "route": "oral",
+    "frequency": "daily initially; individualise to prior treatment and clinical status",
+    "duration": "Review after initiation or change",
+    "adverse": "Dehydration, hypotension and electrolyte disturbance.",
+    "contraindications": "Anuria and severe volume depletion.",
+    "monitoring": "Breathlessness, weight or fluid balance, blood pressure, electrolytes and renal function.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per puff; 2–4 puffs",
+    "route": "inhaled via spacer",
+    "frequency": "as needed",
+    "duration": "Review response and ongoing need",
+    "adverse": "Tremor and tachycardia.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Symptom response, pulse and inhaler technique.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Sudden severe breathlessness, stridor, collapse, massive haemoptysis or markedly reduced responsiveness: call 000 if emergency transfer matches the person's goals.",
+    "If hospital transfer is not desired, urgently call the 24-hour palliative team and follow the individual crisis plan; do not leave the person alone.",
+    "After sedating medicines, slow or shallow breathing with difficulty waking requires immediate assessment; withhold further sedating doses."
+   ],
+   "amber": [
+    "Contact the GP or palliative team the same day for rapidly worsening breathlessness, new facial swelling, chest pain, fever or new confusion.",
+    "Seek review within 24 hours if a new opioid causes excessive drowsiness or does not provide relief."
+   ],
+   "green": [
+    "For stable symptoms, use the agreed fan, positioning, pacing and prescribed as-needed plan.",
+    "Keep the written crisis plan, medicine instructions and 24-hour contact number accessible; arrange review after treatment changes."
+   ]
+  },
+  "pearls": [
+   "Ask what the person wants if breathing suddenly worsens, including preferred place of care and hospital transfer; document and share the plan.",
+   "Breathlessness is subjective: normal SpO2 does not exclude distress. A fan and positioning can help whether or not oxygen is prescribed.",
+   "Consider oxygen for hypoxaemia or a documented individual benefit; assess comfort and fire risk rather than relying on saturation alone.",
+   "Opioids may relieve refractory breathlessness but require individual titration, constipation prevention and monitoring. Established opioid use and renal impairment alter the starting plan.",
+   "Benzodiazepines are for associated anxiety or specialist-managed refractory distress, not a substitute for assessing and treating breathlessness.",
+   "Obesity-related hypoventilation can contribute to breathlessness, especially with daytime somnolence and morning headaches; consider blood gas assessment or respiratory input if consistent with goals.",
+   "Palliative sedation for truly refractory distress requires specialist assessment, proportional dosing and consent or appropriate substitute decision-making."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pulmonary Embolism, Congestive Cardiac Failure (Pulmonary congestion)",
+    "clue": "Sudden breathlessness, chest pain or syncope requires urgent assessment; coordinate with obstetric and palliative teams."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Congestive Cardiac Failure (Pulmonary congestion), Opioid-induced respiratory depression (over-sedation)",
+    "clue": "Compare function and alertness with baseline; check renal function and recent sedative dose changes."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the breathlessness start, and was the change sudden or gradual?",
+    "why": "A sudden change raises concern for an acute treatable event."
+   },
+   {
+    "area": "Pattern and severity",
+    "q": "Is it present at rest, with activity or in episodes, and how severe is it now compared with your usual breathing?",
+    "why": "Establishes baseline, distress and urgency."
+   },
+   {
+    "area": "Position",
+    "q": "Is it worse lying flat or on one side, and how many pillows do you need?",
+    "why": "May suggest congestion, effusion or diaphragmatic weakness."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "Do you have chest pain, pain on breathing, palpitations or fainting?",
+    "why": "Identifies possible embolism, pneumothorax or cardiac compromise."
+   },
+   {
+    "area": "Airway",
+    "q": "Have you noticed noisy breathing, a changed voice, difficulty swallowing or facial or neck swelling?",
+    "why": "Screens for airway compression or superior vena cava obstruction."
+   },
+   {
+    "area": "Cough and infection",
+    "q": "Has your cough or sputum changed, and have you had fever or coughed up blood?",
+    "why": "Assesses infection, COPD exacerbation and haemoptysis."
+   },
+   {
+    "area": "Fluid retention",
+    "q": "Have your ankles or abdomen become more swollen, or has your weight changed quickly?",
+    "why": "Suggests congestion or ascites."
+   },
+   {
+    "area": "Clot risk",
+    "q": "Have you noticed a painful swollen leg, or had recent immobility, surgery or a previous clot?",
+    "why": "Assesses the context for pulmonary embolism."
+   },
+   {
+    "area": "Underlying illness",
+    "q": "What have you been told about your cancer, lung or heart disease, and have you had an effusion or similar episode before?",
+    "why": "Identifies likely mechanisms and previously effective treatments."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which opioids, sleeping tablets, anxiety medicines, inhalers and diuretics are you taking, including recent dose changes?",
+    "why": "Guides safe treatment and identifies possible sedation or undertreated disease."
+   },
+   {
+    "area": "Function and sleep",
+    "q": "Can you speak, eat, sleep and get to the toilet as usual, or do you need more help?",
+    "why": "Measures impact and immediate support needs."
+   },
+   {
+    "area": "Fear and distress",
+    "q": "What worries you most when you cannot catch your breath, and what has helped during previous episodes?",
+    "why": "Identifies the distress cycle and useful coping strategies."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you been exposed to smoke, vaping, respiratory infections or other triggers that worsen your breathing?",
+    "why": "Identifies potentially modifiable triggers."
+   },
+   {
+    "area": "Preferences and support",
+    "q": "If breathing worsens, where would you prefer to be cared for, would you want hospital transfer, and who should be involved?",
+    "why": "Aligns investigations and crisis care with the person's goals."
+   },
+   {
+    "area": "Access to care",
+    "q": "Do you and your carers have the prescribed as-needed medicines, a written plan and someone to call at any hour?",
+    "why": "Identifies gaps in practical crisis support."
+   }
+  ]
+ }
 }

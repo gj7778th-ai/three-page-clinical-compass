@@ -742,9 +742,421 @@
     "Incipient Pulmonary Oedema",
     "Systemic Thromboembolism"
    ]
+  },
+  {
+   "variant": "Child",
+   "ddx": "Diabetic Ketoacidosis (DKA), Acute Breakthrough Seizures",
+   "clue": "Confirm current weight, formulation and usual doses with the caregiver and treating service; check glucose and ketones promptly if insulin is interrupted.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Diabetic Ketoacidosis (DKA), Acute Breakthrough Seizures",
+   "clue": "Check pregnancy status and urgently involve maternity and relevant specialist teams when insulin or antiseizure treatment is interrupted.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Decompensated Chronic Disease, Acute Hyperglycaemia or Hypoglycaemia, Dehydration / Heat Exhaustion",
+   "clue": "Confusion or falls may be the presenting sign; check capillary glucose, hydration and the medicine regimen.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Diabetic Ketoacidosis (DKA), Acute Adrenal Crisis",
+   "clue": "Confirm immediate access to emergency medicines, transport and a receiving service; arrange transfer early if critical supplies are unavailable.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which essential medicines have you missed, and when was the last dose?",
+    "answers": [
+     {
+      "answer": "Insulin missed, with thirst or vomiting",
+      "pointsTo": "Diabetic Ketoacidosis (DKA)",
+      "why": "Insulin interruption can rapidly cause ketosis, especially in type 1 diabetes."
+     },
+     {
+      "answer": "Adrenal replacement missed, with vomiting or dizziness",
+      "pointsTo": "Acute Adrenal Crisis",
+      "why": "Glucocorticoid deficiency can cause circulatory collapse."
+     },
+     {
+      "answer": "Antiseizure medicine missed, with aura or jerking",
+      "pointsTo": "Acute Breakthrough Seizures",
+      "why": "Interruption increases seizure risk."
+     }
+    ]
+   },
+   {
+    "q": "What regular sedatives, alcohol or opioid treatment have been interrupted?",
+    "answers": [
+     {
+      "answer": "Benzodiazepine or alcohol stopped, with tremor and confusion",
+      "pointsTo": "Severe Benzodiazepine or Alcohol Withdrawal Delirium",
+      "why": "Withdrawal can progress to seizures and delirium."
+     },
+     {
+      "answer": "Methadone or buprenorphine doses missed",
+      "pointsTo": "Substance or Medication Withdrawal",
+      "why": "Contact the dosing service urgently; tolerance and restart dosing may have changed."
+     }
+    ]
+   },
+   {
+    "q": "What symptoms or exposures occurred during evacuation?",
+    "answers": [
+     {
+      "answer": "Heat exposure followed by thirst and exhaustion",
+      "pointsTo": "Dehydration / Heat Exhaustion",
+      "why": "Heat and fluid loss can explain weakness independently of missed medication."
+     },
+     {
+      "answer": "Rigors or a contaminated wound",
+      "pointsTo": "Early Sepsis / Flood Contamination",
+      "why": "Infection may be mistaken for withdrawal or stress."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using packets, patient or carer, dispensing pharmacy, usual prescriber and available My Health Record",
+    "why": "Confirm medicine, formulation, dose, timing and last administration; records may be incomplete.",
+    "positive": "A consistent recent dispensing record or confirmation of the current regimen.",
+    "changes": "Enables safer interim prescribing; resolve discrepancies before choosing a dose."
+   },
+   {
+    "test": "State or territory real-time prescription monitoring, where available and applicable",
+    "why": "Check monitored medicines and recent supply alongside pharmacy and prescriber contact.",
+    "positive": "A recent recorded dispensing or relevant prescribing alert.",
+    "changes": "Helps prevent duplication and guides urgent coordination; absence of a record does not establish non-use."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Assess insulin interruption or symptoms of hypo- or hyperglycaemia.",
+    "positive": "Low glucose supports hypoglycaemia; elevated ketones with hyperglycaemia suggest possible DKA.",
+    "changes": "Treat hypoglycaemia immediately; suspected DKA requires emergency assessment."
+   },
+   {
+    "test": "INR",
+    "why": "Assess anticoagulation after interrupted warfarin or changes in diet or medicines.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Arrange urgent individualised dosing advice; mechanical valve patients may need specialist-directed bridging."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess palpitations, chest pain or suspected electrolyte disturbance.",
+    "positive": "Irregularly irregular rhythm without discrete P waves in atrial fibrillation, or ischaemic changes.",
+    "changes": "Directs urgent rhythm management or emergency assessment."
+   },
+   {
+    "test": "Electrolytes, creatinine and venous blood gas when clinically indicated",
+    "why": "Assess dehydration, renal function, acidosis and possible adrenal crisis or hyperglycaemic emergency.",
+    "positive": "Acidosis in DKA; hyponatraemia or hyperkalaemia may occur in adrenal crisis.",
+    "changes": "Guides urgent hospital treatment; normal electrolytes do not exclude adrenal crisis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Discontinuation / Rebound Syndrome",
+    "features": "After abrupt SSRI interruption: dizziness, nausea, vivid dreams or electric-shock sensations.",
+    "discriminator": "Symptoms begin after missed doses and may improve after restarting the verified medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A consistent interruption and symptom timeline.",
+    "management": "If appropriate, restart the verified previous SSRI and dose; plan any subsequent taper individually.",
+    "disposition": "GP review within 2–3 days; urgent mental health assessment for suicidality or severe deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Decompensated Chronic Disease",
+    "features": "Heart failure deterioration after missed diuretics: orthopnoea, weight gain and dependent oedema.",
+    "discriminator": "New pulmonary congestion or increasing oedema compared with the patient's usual state.",
+    "tests": "Chest X-ray and renal function when indicated.",
+    "expected": "Pulmonary vascular congestion or oedema; renal dysfunction may be present.",
+    "management": "Assess oxygenation and fluid status; arrange the verified usual diuretic if appropriate and adjust only after clinical assessment.",
+    "disposition": "ED for respiratory distress, hypoxia or pulmonary oedema; otherwise same-day assessment and early GP review."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute Hyperglycaemia or Hypoglycaemia",
+    "features": "Hypoglycaemia can cause sweating, hunger, confusion or impaired consciousness after insulin with inadequate food.",
+    "discriminator": "Symptoms accompany a low capillary glucose.",
+    "tests": "Immediate capillary glucose.",
+    "expected": "Glucose below 4 mmol/L supports hypoglycaemia.",
+    "management": "If conscious and able to swallow, give 15 g rapid-acting oral carbohydrate and recheck glucose after 15 minutes; repeat if still below 4 mmol/L.",
+    "disposition": "Call 000 for impaired consciousness, seizure or inability to swallow; GP review within 24 hours after recovery to address the cause."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Bronchospasm / Asthma Exacerbation",
+    "features": "Increasing wheeze, cough and chest tightness after loss of inhalers.",
+    "discriminator": "Variable airflow obstruction with improvement after bronchodilator.",
+    "tests": "Peak expiratory flow if feasible, and oxygen saturation.",
+    "expected": "Reduced peak flow compared with personal best; improvement after bronchodilator supports reversible obstruction.",
+    "management": "Give salbutamol via spacer according to the patient's action plan and severity; replace the verified inhalers and spacer.",
+    "disposition": "Call 000 for severe breathlessness, inability to speak normally or deterioration; otherwise same-day assessment and GP review within 1–2 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Breakthrough Seizures",
+    "features": "Typical aura or seizure after interruption of the patient's antiseizure medicine.",
+    "discriminator": "Event resembles the patient's established seizure pattern and follows missed doses.",
+    "tests": "Capillary glucose and electrolytes when indicated.",
+    "expected": "Glucose and electrolytes may be normal; an abnormal result may identify an additional precipitant.",
+    "management": "Restore the verified antiseizure regimen promptly, accounting for missed-dose guidance and formulation; use the patient's seizure action plan.",
+    "disposition": "Call 000 for a seizure lasting 5 minutes or more, repeated seizures without recovery, injury or a first seizure; otherwise same-day review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Transplant Rejection",
+    "features": "After missed immunosuppression, graft dysfunction may be asymptomatic or cause reduced urine output in a kidney recipient.",
+    "discriminator": "Recent interruption of transplant immunosuppression and deterioration in graft function.",
+    "tests": "For a kidney transplant, creatinine and urine testing; transplant team may arrange drug levels and biopsy.",
+    "expected": "Rising creatinine from baseline may indicate graft dysfunction; biopsy can show rejection.",
+    "management": "Contact the transplant service immediately to verify and restore immunosuppression; do not independently change doses.",
+    "disposition": "Same-day transplant-team assessment; ED if unwell or urgent specialist assessment is unavailable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Thyroid Storm",
+    "features": "Known or untreated thyrotoxicosis with fever, marked tachycardia and agitation or delirium.",
+    "discriminator": "Severe systemic decompensation with evidence of thyrotoxicosis.",
+    "tests": "Thyroid function tests and ECG; do not delay transfer for results.",
+    "expected": "Suppressed TSH with elevated free thyroid hormones; ECG may show tachyarrhythmia.",
+    "management": "Urgent supportive care and specialist-directed antithyroid treatment.",
+    "disposition": "Call 000 for emergency hospital assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic Ketoacidosis (DKA)",
+    "features": "Missed insulin with thirst, vomiting, abdominal pain, deep breathing or confusion.",
+    "discriminator": "Ketonaemia and metabolic acidosis in an insulin-deficient patient; glucose may not always be markedly elevated.",
+    "tests": "Capillary glucose and blood ketones; hospital venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis, usually with hyperglycaemia.",
+    "management": "Arrange immediate transfer; hospital treatment includes intravenous fluids, insulin and potassium guided by monitoring.",
+    "disposition": "Call 000 for suspected DKA; do not delay transfer for confirmatory laboratory results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Adrenal Crisis",
+    "features": "Steroid-dependent patient with vomiting, severe weakness, hypotension or confusion.",
+    "discriminator": "Known adrenal insufficiency or steroid dependence with acute illness or missed replacement.",
+    "tests": "Electrolytes and glucose if available; do not delay treatment.",
+    "expected": "Hyponatraemia, hyperkalaemia or hypoglycaemia may occur, but normal results do not exclude crisis.",
+    "management": "Give hydrocortisone 100 mg IM or IV immediately in adults and arrange intravenous saline; follow the patient's emergency plan.",
+    "disposition": "Call 000 for emergency hospital treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe Benzodiazepine or Alcohol Withdrawal Delirium",
+    "features": "Agitation, tremor, sweating, hallucinations, confusion or seizures after cessation.",
+    "discriminator": "Autonomic hyperactivity and delirium after interruption of sustained benzodiazepine or alcohol use.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A compatible exposure and withdrawal timeline; glucose and electrolytes should also be checked for contributing problems.",
+    "management": "Urgent monitored withdrawal treatment; benzodiazepine dosing and thiamine for alcohol withdrawal should follow local hospital protocol.",
+    "disposition": "Call 000 for delirium, seizures or autonomic instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Dehydration / Heat Exhaustion",
+    "features": "Thirst, headache, weakness and dizziness after heat exposure or inadequate fluid intake.",
+    "discriminator": "Symptoms follow heat exposure; heat stroke is suggested by altered mental state or severe hyperthermia.",
+    "tests": "Temperature, orthostatic observations when safe, and electrolytes and creatinine if significant dehydration.",
+    "expected": "Postural symptoms or renal impairment may be present; electrolyte abnormalities depend on fluid losses.",
+    "management": "Move to a cool place and give oral fluids if alert and able to drink; assess for heat stroke.",
+    "disposition": "Call 000 for confusion, collapse or suspected heat stroke; otherwise same-day review if symptoms persist."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Early Sepsis / Flood Contamination",
+    "features": "Rigors, fever or hypothermia, confusion or worsening pain after contaminated water or wound exposure.",
+    "discriminator": "A possible infection source with systemic deterioration rather than a clear medication interruption timeline.",
+    "tests": "Vital signs, lactate and blood cultures when available without delaying transfer.",
+    "expected": "Elevated lactate or positive cultures may occur; normal early results do not exclude sepsis.",
+    "management": "Arrange urgent resuscitation and prompt antibiotics according to the suspected source and local sepsis protocol.",
+    "disposition": "Call 000 for suspected sepsis with hypotension, confusion or rapid deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg in suspected adult adrenal crisis",
+    "route": "IM or IV",
+    "frequency": "Immediately as a single initial dose",
+    "duration": "Further doses in hospital under the emergency protocol",
+    "adverse": "Hyperglycaemia, fluid retention",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis.",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "insulin glargine",
+    "dose": "Verified individual basal dose; seek urgent diabetes advice if uncertain",
+    "route": "Subcutaneous",
+    "frequency": "As prescribed",
+    "duration": "Ongoing replacement",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia requires immediate treatment; seek urgent advice about subsequent dosing.",
+    "monitoring": "Capillary glucose and ketones when unwell",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Verified individual maintenance dose; adjust to the patient's documented INR target",
+    "route": "Oral",
+    "frequency": "As prescribed",
+    "duration": "According to indication",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding; pregnancy requires specialist assessment.",
+    "monitoring": "INR, bleeding and interacting medicines; confirm the patient's usual product because warfarin products may not be interchangeable.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "levetiracetam",
+    "dose": "Verified individual dose; seek advice if the regimen or restart is uncertain",
+    "route": "Oral",
+    "frequency": "As prescribed",
+    "duration": "Ongoing seizure prevention",
+    "adverse": "Somnolence, irritability",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Seizures, mood and renal function",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, collapse, a prolonged or repeated seizure, severe breathlessness, chest pain or stroke symptoms.",
+    "Call 000 for suspected DKA, adrenal crisis, severe withdrawal, sepsis or heat stroke."
+   ],
+   "amber": [
+    "Arrange same-day assessment for missed insulin, adrenal replacement, transplant immunosuppression, antiseizure medicine, mechanical-valve anticoagulation or opioid pharmacotherapy.",
+    "Seek urgent advice for vomiting, rising ketones, recurrent hypoglycaemia, worsening wheeze or inability to obtain a critical medicine."
+   ],
+   "green": [
+    "Keep a written schedule and record doses taken; do not double up unless specifically instructed.",
+    "Arrange review within 24–48 hours for high-risk medicine replacement, and reconnect with the usual GP and pharmacy."
+   ]
+  },
+  "pearls": [
+   "Prioritise clinical risk and time since the last dose, not the administrative availability of a prescription.",
+   "Verify the actual formulation and dose with multiple sources where possible; My Health Record and monitoring systems may be incomplete.",
+   "A mechanical valve with interrupted warfarin warrants urgent individualised advice; do not automatically bridge solely on an INR threshold.",
+   "Continued Dispensing and emergency supply are distinct pharmacist pathways with eligibility and jurisdictional requirements; check current Services Australia and local rules.",
+   "Protect insulin from heat and freezing and follow the product-specific storage instructions; replace needles, monitoring supplies and other required devices.",
+   "Obtain consent before sharing health information with shelter staff, except where disclosure is legally permitted or required."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Diabetic Ketoacidosis (DKA), Acute Breakthrough Seizures",
+    "clue": "Confirm current weight, formulation and usual doses with the caregiver and treating service; check glucose and ketones promptly if insulin is interrupted."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Diabetic Ketoacidosis (DKA), Acute Breakthrough Seizures",
+    "clue": "Check pregnancy status and urgently involve maternity and relevant specialist teams when insulin or antiseizure treatment is interrupted."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Decompensated Chronic Disease, Acute Hyperglycaemia or Hypoglycaemia, Dehydration / Heat Exhaustion",
+    "clue": "Confusion or falls may be the presenting sign; check capillary glucose, hydration and the medicine regimen."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Diabetic Ketoacidosis (DKA), Acute Adrenal Crisis",
+    "clue": "Confirm immediate access to emergency medicines, transport and a receiving service; arrange transfer early if critical supplies are unavailable."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Are you safe now, and do you have chest pain, severe breathlessness, confusion, vomiting or a recent seizure?",
+    "why": "Identifies emergencies before reconciliation."
+   },
+   {
+    "area": "Medicine inventory",
+    "q": "Which prescribed, over-the-counter, complementary and as-needed medicines were you taking before evacuation?",
+    "why": "Builds a complete list and identifies interactions."
+   },
+   {
+    "area": "Timing",
+    "q": "For each interrupted medicine, what was the last dose and when was it taken?",
+    "why": "Determines urgency and safe restart options."
+   },
+   {
+    "area": "Critical dependencies",
+    "q": "Do you use insulin, steroid replacement, seizure medicines, anticoagulants or transplant medicines?",
+    "why": "Identifies potentially life-critical interruption."
+   },
+   {
+    "area": "Regimen verification",
+    "q": "Do you have packets, photos, a dose administration aid, prescriptions, or contact details for your usual pharmacy or GP?",
+    "why": "Helps verify formulation, dose and recent supply."
+   },
+   {
+    "area": "Diabetes",
+    "q": "What type of diabetes do you have, what insulin and doses do you use, and have you had thirst, vomiting, low glucose or ketones?",
+    "why": "Identifies hypoglycaemia and possible DKA."
+   },
+   {
+    "area": "Steroid dependence",
+    "q": "Are steroids prescribed for adrenal or pituitary disease or taken regularly, and do you have an emergency steroid plan or injection?",
+    "why": "Identifies adrenal crisis risk and available rescue treatment."
+   },
+   {
+    "area": "Anticoagulation",
+    "q": "Why do you take a blood thinner, do you have a mechanical valve, and what was your last dose and usual INR target?",
+    "why": "Guides urgency, testing and specialist advice."
+   },
+   {
+    "area": "Seizures",
+    "q": "Have you had an aura, seizure or missed antiseizure doses, and do you have a seizure action plan?",
+    "why": "Identifies breakthrough seizures and rescue arrangements."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "What alcohol, benzodiazepines, opioids or other substances do you use regularly, when was the last use, and have you had withdrawal seizures before?",
+    "why": "Identifies potentially severe withdrawal and restart risks."
+   },
+   {
+    "area": "Opioid pharmacotherapy",
+    "q": "Are you receiving methadone or buprenorphine, where was your last supervised dose, and may we contact that service?",
+    "why": "Allows safe verification and transfer of dosing."
+   },
+   {
+    "area": "Evacuation exposures",
+    "q": "Were you exposed to smoke, extreme heat, contaminated water or injuries, and did symptoms start during or after exposure?",
+    "why": "Identifies illness that may mimic medication withdrawal."
+   },
+   {
+    "area": "Practical access",
+    "q": "Can you reach an open pharmacy, pay for supplies, store medicines safely and use your devices in your current accommodation?",
+    "why": "Identifies barriers to taking replacement treatment."
+   },
+   {
+    "area": "Food and hydration",
+    "q": "Have you been able to eat and drink normally, and have you had diarrhoea or vomiting?",
+    "why": "Changes hypoglycaemia, dehydration and medication-safety risks."
+   },
+   {
+    "area": "Pregnancy and contraception",
+    "q": "Could you be pregnant, breastfeeding or have missed contraception during the evacuation?",
+    "why": "Changes medicine safety and the urgency of contraception advice."
+   },
+   {
+    "area": "Function and support",
+    "q": "Who helps you organise or administer medicines, and what communication, interpreter or accessibility support would you like?",
+    "why": "Supports accurate reconciliation and a workable plan."
+   }
+  ]
+ }
 }

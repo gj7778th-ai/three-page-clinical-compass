@@ -665,9 +665,476 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Anxiety disorder; depression; situational stress; sleep disorder; polypharmacy; frailty-related causes · Less common: Bipolar disorder; substance-induced disorder; thyroid disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Suicide risk; psychosis with unsafe behaviour; delirium; encephalitis; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Nutritional Deficiency (vegan/vegetarian/poor diet)",
+   "clue": "Ask about prematurity, feeding and excess cow's milk; an unwell infant or severe anaemia needs urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Heavy Menstrual Bleeding (menorrhagia), Nutritional Deficiency (vegan/vegetarian/poor diet)",
+   "clue": "Ask confidentially about flooding, restrictive eating and growth; consider a bleeding disorder when heavy bleeding began at menarche.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy / Increased physiological demand",
+   "clue": "Check gestation and obstetric blood loss; coordinate treatment and timing of review with maternity care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Gastrointestinal Malignancy (Colorectal, Gastric), Peptic Ulcer Disease (chronic occult loss)",
+   "clue": "Iron deficiency anaemia warrants gastrointestinal investigation unless a clear alternative plan is agreed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Gastrointestinal Malignancy (Colorectal, Gastric), Peptic Ulcer Disease (chronic occult loss)",
+   "clue": "Arrange gastrointestinal investigation for iron deficiency anaemia; do not attribute it to past menstrual loss.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Hookworm, Thalassemia Minor",
+   "clue": "Ask about country-specific exposure and family history; use a qualified interpreter and select stool or haemoglobin testing accordingly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Hookworm",
+   "clue": "Ask about endemic-area residence and barefoot soil exposure before ordering stool parasite testing.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are your periods heavy, with flooding, clots or bleeding through clothing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Heavy Menstrual Bleeding",
+      "why": "Sustained menstrual loss can deplete iron stores."
+     }
+    ]
+   },
+   {
+    "q": "Have you seen blood in your stool, had black tarry stools, or noticed a persistent bowel change?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastrointestinal Malignancy; Peptic Ulcer Disease; Inflammatory Bowel Disease",
+      "why": "Gastrointestinal bleeding needs assessment; brisk bleeding or instability requires ED care."
+     }
+    ]
+   },
+   {
+    "q": "Have you had chronic diarrhoea, bloating or a family history of coeliac disease?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Coeliac Disease",
+      "why": "Malabsorption may cause iron deficiency even without anaemia."
+     }
+    ]
+   },
+   {
+    "q": "Have you had gastric bypass surgery or donated blood frequently?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastric bypass surgery; Regular blood donation / excessive venesection",
+      "why": "Reduced absorption or repeated blood loss can deplete iron."
+     }
+    ]
+   },
+   {
+    "q": "Have you lived or walked barefoot in a region where hookworm is endemic?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hookworm",
+      "why": "Chronic intestinal blood loss can follow exposure."
+     }
+    ]
+   },
+   {
+    "q": "Has microcytosis or anaemia persisted despite adequate iron replacement, or is there a family history?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Thalassemia Minor; Iron-refractory iron deficiency anaemia",
+      "why": "A haemoglobinopathy or rare inherited iron disorder may coexist with or mimic iron deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Do you have recurrent spontaneous nosebleeds, visible lip or oral telangiectasias, or relatives with these features?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Osler-Weber-Rendu syndrome",
+      "why": "Hereditary haemorrhagic telangiectasia can cause recurrent nasal or gastrointestinal blood loss."
+     }
+    ]
+   },
+   {
+    "q": "Have you had episodes of dark urine, jaundice, unusual-site thrombosis or unexplained low blood counts?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Intravascular haemolysis (Paroxysmal nocturnal haemoglobinuria)",
+      "why": "Intravascular haemolysis with urinary iron loss is a rare cause of iron deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Is fatigue accompanied by cold intolerance, constipation or persistent low mood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothyroidism; Depression",
+      "why": "These can cause fatigue independently of iron deficiency and require their own assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Establish whether anaemia is present and assess the pattern.",
+    "positive": "Low haemoglobin establishes anaemia; low MCV and MCH support iron-restricted erythropoiesis but are not specific.",
+    "changes": "Severity and symptoms determine urgency; other cytopenias or atypical film findings prompt broader assessment."
+   },
+   {
+    "test": "Ferritin, transferrin saturation and CRP",
+    "why": "Confirm depleted stores and interpret ferritin in the presence of inflammation.",
+    "positive": "Ferritin below 30 micrograms/L supports iron deficiency; inflammation can raise ferritin despite deficiency, and low transferrin saturation supports restricted iron availability.",
+    "changes": "Replace iron and investigate the cause; interpret borderline or raised ferritin in clinical context."
+   },
+   {
+    "test": "Coeliac serology: tissue transglutaminase IgA and total IgA",
+    "why": "Identify a treatable cause of impaired absorption.",
+    "positive": "Elevated tissue transglutaminase IgA while eating gluten supports coeliac disease; IgA deficiency requires IgG-based testing.",
+    "changes": "Refer for diagnostic confirmation, usually including duodenal biopsy, before starting a gluten-free diet."
+   },
+   {
+    "test": "Gastroscopy and colonoscopy when indicated",
+    "why": "Identify gastrointestinal bleeding, malignancy or other mucosal disease, particularly in men and postmenopausal women with iron deficiency anaemia.",
+    "positive": "A bleeding lesion, ulcer or tumour; biopsy establishes malignancy.",
+    "changes": "Treat the identified cause; refer urgently when cancer is suspected."
+   },
+   {
+    "test": "Urinalysis",
+    "why": "Identify urinary blood loss as a possible contributor.",
+    "positive": "Persistent haematuria on repeat testing.",
+    "changes": "Investigate haematuria and refer according to risk and local pathways."
+   },
+   {
+    "test": "Stool ova and parasite examination when exposure supports it",
+    "why": "Investigate possible hookworm in an appropriate migration or travel context.",
+    "positive": "Hookworm ova identified in stool.",
+    "changes": "Treat the infection and replace iron; seek infectious diseases advice if needed."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Heavy Menstrual Bleeding (menorrhagia)",
+    "features": "Flooding, clots, prolonged bleeding or leakage through clothing.",
+    "discriminator": "Iron loss tracks with heavy menstrual flow.",
+    "tests": "FBC and ferritin; pregnancy test if relevant; pelvic ultrasound when structural pathology is suspected.",
+    "expected": "Low ferritin; ultrasound may show fibroids or other structural pathology.",
+    "management": "Ferrous sulfate 325 mg orally daily or on alternate days; consider tranexamic acid 1 g orally three times daily for up to 4 days during menses if appropriate.",
+    "disposition": "GP review in 2–4 weeks; refer to gynaecology for persistent bleeding or suspected pathology. ED for heavy ongoing bleeding with instability or syncope."
+   },
+   {
+    "tier": "common",
+    "condition": "Nutritional Deficiency (vegan/vegetarian/poor diet)",
+    "features": "Low intake of iron-rich foods, restrictive eating or poor food access.",
+    "discriminator": "Dietary history shows inadequate available iron; diet alone should not be assumed to explain deficiency.",
+    "tests": "FBC and ferritin; consider B12 and folate according to diet.",
+    "expected": "Low ferritin, with or without low haemoglobin.",
+    "management": "Ferrous sulfate 325 mg orally daily or on alternate days; improve dietary iron and address food access.",
+    "disposition": "GP review and FBC in about 4 weeks if anaemic; consider dietitian referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Pregnancy / Increased physiological demand",
+    "features": "Pregnancy, especially later gestation, with increased iron requirement.",
+    "discriminator": "Pregnancy-related demand and obstetric blood loss history.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low ferritin, with or without anaemia.",
+    "management": "Ferrous sulfate 325 mg orally daily or on alternate days if tolerated; coordinate replacement with maternity care.",
+    "disposition": "Review response in about 4 weeks; discuss severe anaemia, late gestation or oral iron failure promptly with the maternity team."
+   },
+   {
+    "tier": "common",
+    "condition": "Coeliac Disease (impaired absorption)",
+    "features": "Iron deficiency with diarrhoea, bloating, family history or poor response to oral iron; gastrointestinal symptoms may be absent.",
+    "discriminator": "Iron deficiency from small-bowel malabsorption while consuming gluten.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten; diagnostic duodenal biopsy as advised.",
+    "expected": "Positive coeliac serology and compatible villous injury on biopsy.",
+    "management": "Replace iron; start a strict gluten-free diet after diagnostic testing, with dietitian support.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review of iron response in about 4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Peptic Ulcer Disease (chronic occult loss)",
+    "features": "Epigastric pain or NSAID exposure; chronic bleeding may be painless.",
+    "discriminator": "Ulcer identified as a source of upper gastrointestinal blood loss.",
+    "tests": "Gastroscopy; Helicobacter pylori testing by an appropriate method.",
+    "expected": "Gastric or duodenal ulcer; positive Helicobacter pylori test if infection is present.",
+    "management": "Stop NSAIDs where possible; treat with acid suppression and eradicate Helicobacter pylori when present, using a guideline regimen.",
+    "disposition": "Gastroenterology assessment; ED for haematemesis, melaena with instability, syncope or severe pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory Bowel Disease (IBD)",
+    "features": "Persistent diarrhoea, abdominal pain, rectal bleeding or weight loss.",
+    "discriminator": "Chronic intestinal inflammation with mucosal bleeding and sometimes impaired absorption.",
+    "tests": "CRP, stool calprotectin and gastroenterology-directed endoscopy with biopsy.",
+    "expected": "Raised stool calprotectin and inflammatory changes on endoscopy and histology.",
+    "management": "Replace iron and treat intestinal inflammation with a gastroenterologist; consider IV iron when oral treatment is unsuitable.",
+    "disposition": "Refer to gastroenterology; urgent assessment for severe pain, dehydration or significant bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Regular blood donation / excessive venesection",
+    "features": "Frequent whole-blood donation or therapeutic venesection.",
+    "discriminator": "Repeated documented blood removal without adequate time for iron repletion.",
+    "tests": "FBC and ferritin; review donation or venesection frequency.",
+    "expected": "Low ferritin, sometimes before haemoglobin falls.",
+    "management": "Pause or modify donation or venesection in consultation with the responsible service; ferrous sulfate 325 mg orally daily or on alternate days if appropriate.",
+    "disposition": "GP review in about 4 weeks if anaemic and repeat ferritin after replacement; investigate other causes when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hookworm",
+    "features": "Iron deficiency after residence or travel in an endemic area, particularly with barefoot soil exposure.",
+    "discriminator": "Exposure history and intestinal parasite evidence.",
+    "tests": "Stool ova and parasite examination.",
+    "expected": "Hookworm ova in stool.",
+    "management": "Give an appropriate anthelmintic regimen and replace iron; seek infectious diseases advice if uncertain.",
+    "disposition": "GP review of treatment and haemoglobin response in about 4 weeks; refer if infection or anaemia persists."
+   },
+   {
+    "tier": "rare",
+    "condition": "Iron-refractory iron deficiency anaemia (IRIDA - genetic)",
+    "features": "Lifelong microcytic anaemia with very low transferrin saturation and poor response to oral iron.",
+    "discriminator": "Persistent iron-restricted anaemia from childhood despite adequate treatment, sometimes with family history.",
+    "tests": "Iron studies and specialist-directed genetic testing.",
+    "expected": "Low transferrin saturation; a disease-causing TMPRSS6 variant may be identified.",
+    "management": "Haematologist-directed iron replacement; response to IV iron can be incomplete.",
+    "disposition": "Refer to haematology for persistent unexplained or treatment-refractory anaemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Gastrointestinal Malignancy (Colorectal, Gastric)",
+    "features": "Iron deficiency anaemia, sometimes with weight loss, bowel habit change, dysphagia or occult bleeding; symptoms may be absent.",
+    "discriminator": "A malignant gastrointestinal lesion on endoscopy and biopsy.",
+    "tests": "Colonoscopy and gastroscopy with biopsy as clinically indicated.",
+    "expected": "Suspicious lesion with malignancy confirmed histologically.",
+    "management": "Replace iron while arranging prompt investigation; cancer treatment is determined by site and stage.",
+    "disposition": "Urgent gastroenterology or colorectal referral when suspected; ED for major bleeding or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thalassemia Minor",
+    "features": "Microcytosis out of proportion to anaemia, sometimes with a relatively high red-cell count.",
+    "discriminator": "Microcytosis persists after iron repletion; iron deficiency and thalassemia can coexist.",
+    "tests": "FBC, ferritin and haemoglobin analysis; genetic testing when indicated.",
+    "expected": "Ferritin may be normal; raised HbA2 supports beta-thalassemia trait. Haemoglobin analysis can be normal in alpha-thalassemia trait.",
+    "management": "Replace iron only if deficient; offer genetic counselling when reproductive implications are relevant.",
+    "disposition": "GP review of results; refer to haematology if diagnosis is uncertain or for reproductive counselling."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia of Chronic Disease",
+    "features": "Anaemia in the setting of chronic inflammatory disease, infection, malignancy or kidney disease.",
+    "discriminator": "Iron is restricted despite preserved or increased stores; true iron deficiency may coexist.",
+    "tests": "FBC, ferritin, transferrin saturation, CRP and kidney function.",
+    "expected": "Low serum iron and transferrin saturation with normal or raised ferritin and evidence of inflammation.",
+    "management": "Treat the underlying disease; use iron replacement when coexisting deficiency is established or indicated in the relevant disease pathway.",
+    "disposition": "GP review of results and underlying illness; refer to the relevant specialty or haematology if unexplained."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg, containing approximately 105 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Daily or on alternate days",
+    "duration": "Continue after haemoglobin normalises to replenish stores; reassess ferritin.",
+    "adverse": "Nausea, abdominal discomfort, constipation and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "FBC at about 4 weeks if anaemic; ferritin after approximately 3 months. Keep out of reach of children.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Ferric carboxymaltose",
+    "dose": "Calculate the iron deficit and dose according to the product information and local protocol.",
+    "route": "Intravenous",
+    "frequency": "As determined by calculated deficit and product limits",
+    "duration": "According to the replacement plan",
+    "adverse": "Hypersensitivity, hypophosphataemia and potentially permanent skin staining after extravasation.",
+    "contraindications": "Hypersensitivity to the product, iron overload or anaemia not attributable to iron deficiency.",
+    "monitoring": "Give in an appropriately equipped service; observe during and for at least 30 minutes after infusion. Consider phosphate monitoring with repeated treatment or risk factors.",
+    "source": "Australian product information; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Tranexamic acid",
+    "dose": "1 g",
+    "route": "Oral",
+    "frequency": "Three times daily during heavy menses",
+    "duration": "Up to 4 days per menstrual period",
+    "adverse": "Nausea and diarrhoea.",
+    "contraindications": "Active thromboembolic disease; assess thrombotic history and renal function before prescribing.",
+    "monitoring": "Menstrual blood loss and FBC; review if bleeding persists.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for fainting, chest pain, severe breathlessness, haemodynamic instability, vomiting blood or brisk gastrointestinal bleeding.",
+    "Seek emergency help for breathing difficulty, collapse or widespread reaction during or after IV iron."
+   ],
+   "amber": [
+    "Arrange prompt review for new rectal bleeding, persistent bowel change, unexplained weight loss, worsening fatigue or failure to respond to iron.",
+    "Black stools can occur with oral iron, but tarry stools, especially with dizziness or abdominal pain, need urgent assessment.",
+    "Do not let iron replacement delay indicated investigation for the cause."
+   ],
+   "green": [
+    "Take iron as agreed and separate it from tea, coffee and calcium; alternate-day dosing may improve tolerance.",
+    "Keep iron tablets out of children's reach.",
+    "Attend the planned blood-test and referral appointments even if symptoms improve."
+   ]
+  },
+  "pearls": [
+   "Low ferritin indicates iron deficiency even when haemoglobin is normal; ferritin can be misleadingly normal or high during inflammation.",
+   "A positive faecal occult blood test is not required before investigating symptomatic patients or high-risk iron deficiency anaemia.",
+   "For suspected coeliac disease, continue eating gluten until diagnostic testing is complete.",
+   "Gastric bypass can cause long-term iron malabsorption: arrange lifelong nutritional monitoring and consider IV iron if oral replacement fails.",
+   "Recurrent epistaxis and telangiectasias suggest Osler-Weber-Rendu syndrome; refer for specialist assessment.",
+   "Dark urine, haemolysis or unexplained cytopenias can suggest paroxysmal nocturnal haemoglobinuria; arrange urgent haematology advice when suspected.",
+   "Hypothyroidism and depression may explain fatigue but do not explain a genuinely low ferritin; assess both problems when relevant."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Nutritional Deficiency (vegan/vegetarian/poor diet)",
+    "clue": "Ask about prematurity, feeding and excess cow's milk; an unwell infant or severe anaemia needs urgent paediatric assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Heavy Menstrual Bleeding (menorrhagia), Nutritional Deficiency (vegan/vegetarian/poor diet)",
+    "clue": "Ask confidentially about flooding, restrictive eating and growth; consider a bleeding disorder when heavy bleeding began at menarche."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy / Increased physiological demand",
+    "clue": "Check gestation and obstetric blood loss; coordinate treatment and timing of review with maternity care."
+   },
+   {
+    "variant": "Adult man",
+    "ddx": "Gastrointestinal Malignancy (Colorectal, Gastric), Peptic Ulcer Disease (chronic occult loss)",
+    "clue": "Iron deficiency anaemia warrants gastrointestinal investigation unless a clear alternative plan is agreed."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Gastrointestinal Malignancy (Colorectal, Gastric), Peptic Ulcer Disease (chronic occult loss)",
+    "clue": "Arrange gastrointestinal investigation for iron deficiency anaemia; do not attribute it to past menstrual loss."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Hookworm, Thalassemia Minor",
+    "clue": "Ask about country-specific exposure and family history; use a qualified interpreter and select stool or haemoglobin testing accordingly."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Hookworm",
+    "clue": "Ask about endemic-area residence and barefoot soil exposure before ordering stool parasite testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Results and course",
+    "q": "Which iron or blood count result was low, when was it measured, and have previous results changed?",
+    "why": "Distinguishes iron deficiency from anaemia and establishes duration."
+   },
+   {
+    "area": "Symptoms and impact",
+    "q": "When did fatigue, reduced exercise tolerance or difficulty concentrating start, and what activities can you no longer do?",
+    "why": "Assesses functional impact and trajectory."
+   },
+   {
+    "area": "Severity",
+    "q": "Have you had chest pain, breathlessness at rest, palpitations, dizziness or fainting?",
+    "why": "Identifies potentially severe symptomatic anaemia."
+   },
+   {
+    "area": "Menstrual loss",
+    "q": "If you menstruate, how long does bleeding last, how often do you change protection, and do you flood, pass clots or bleed between periods?",
+    "why": "Characterises menstrual blood loss and abnormal bleeding."
+   },
+   {
+    "area": "Pregnancy and obstetric loss",
+    "q": "Are you pregnant, recently postpartum or breastfeeding, and was there significant bleeding during pregnancy or delivery?",
+    "why": "Identifies increased demand and obstetric blood loss."
+   },
+   {
+    "area": "Gastrointestinal bleeding",
+    "q": "Have you noticed red blood, black tarry stools, vomiting blood or persistent abdominal pain?",
+    "why": "Identifies overt gastrointestinal bleeding and urgent presentations."
+   },
+   {
+    "area": "Cancer symptoms",
+    "q": "Have you had unexplained weight loss, a persistent change in bowel habit, difficulty swallowing or a family history of gastrointestinal cancer?",
+    "why": "Guides urgency of gastrointestinal investigation."
+   },
+   {
+    "area": "Malabsorption",
+    "q": "Do you have chronic diarrhoea or bloating, a family history of coeliac disease, or previous gastric or bowel surgery?",
+    "why": "Identifies possible impaired iron absorption."
+   },
+   {
+    "area": "Diet",
+    "q": "What do you usually eat in a day, including meat, legumes and fortified foods, and are there restrictions or barriers to obtaining food?",
+    "why": "Assesses iron intake without assuming diet is the only cause."
+   },
+   {
+    "area": "Medicines",
+    "q": "How often do you take aspirin, anti-inflammatories, anticoagulants or acid-suppressing medicines?",
+    "why": "Identifies bleeding risks and factors that may affect absorption."
+   },
+   {
+    "area": "Other blood loss",
+    "q": "Do you donate blood, have venesections, recurrent nosebleeds or blood in your urine?",
+    "why": "Identifies non-menstrual sources of iron loss."
+   },
+   {
+    "area": "Exposure",
+    "q": "Where have you lived or travelled, and have you walked barefoot on soil in a hookworm-endemic area?",
+    "why": "Guides parasite testing."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "What iron preparations or infusions have you tried, for how long, with what side effects and blood-test response?",
+    "why": "Distinguishes intolerance, inadequate treatment and refractory deficiency."
+   },
+   {
+    "area": "Family and childhood history",
+    "q": "Was anaemia or a small red-cell size present in childhood, or do relatives have thalassemia, persistent anaemia or recurrent nosebleeds?",
+    "why": "Identifies inherited haemoglobin or bleeding disorders."
+   }
+  ]
+ }
 }

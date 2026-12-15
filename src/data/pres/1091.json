@@ -559,9 +559,416 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Medication effect; diabetes; thyroid dysfunction; polypharmacy; frailty-related causes · Less common: Pituitary disease; hyperparathyroidism; adrenal disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Thyroid storm; adrenal crisis; severe electrolyte disturbance; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Provoked VTE, Pulmonary embolism",
+   "clue": "Ask about prior VTE and a documented familial deficiency; arrange early obstetric assessment of pregnancy and postpartum prophylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Combined OCP use, Factor V Leiden",
+   "clue": "Discuss contraception privately and clarify the exact familial diagnosis before considering targeted testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Malignancy-associated hypercoagulability, Provoked VTE",
+   "clue": "Review acquired risks, mobility and cancer symptoms rather than assuming a familial clot is inherited.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Homocystinuria",
+   "clue": "A serious known familial metabolic diagnosis or unexplained neonatal thrombosis warrants paediatric specialist assessment.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which relative had a clot, and do they have a confirmed diagnosis?",
+    "answers": [
+     {
+      "answer": "First-degree relative with documented antithrombin, protein C or protein S deficiency",
+      "pointsTo": "High-risk inherited thrombophilia",
+      "why": "Targeted testing may change pregnancy, hormone or prophylaxis decisions; discuss with haematology."
+     },
+     {
+      "answer": "Relative with factor V Leiden or prothrombin G20210A",
+      "pointsTo": "Known familial variant",
+      "why": "Routine testing of asymptomatic relatives is usually not helpful; consider whether the result would change care."
+     },
+     {
+      "answer": "Clot after major surgery in an older relative, with no known thrombophilia",
+      "pointsTo": "Provoked VTE",
+      "why": "A strong transient trigger is a plausible explanation; routine familial testing is not indicated."
+     }
+    ]
+   },
+   {
+    "q": "Do you currently have new leg swelling, chest pain or breathlessness?",
+    "answers": [
+     {
+      "answer": "Sudden breathlessness, pleuritic chest pain, fainting or collapse",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Possible acute PE requires emergency assessment; call 000 for severe or sudden symptoms."
+     },
+     {
+      "answer": "New unilateral leg swelling or pain",
+      "pointsTo": "Possible DVT",
+      "why": "Requires same-day assessment and a diagnostic pathway, not a thrombophilia screen."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant, recently postpartum, or considering oestrogen-containing treatment?",
+    "answers": [
+     {
+      "answer": "Yes, with a personal VTE or a known high-risk familial deficiency",
+      "pointsTo": "Pregnancy or hormone-related VTE prevention",
+      "why": "Arrange individualised specialist advice; a family history alone does not automatically require anticoagulation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Relative's documented thrombophilia result",
+    "why": "Confirms the familial diagnosis before considering targeted testing.",
+    "positive": "A specified pathogenic variant or confirmed antithrombin, protein C or protein S deficiency.",
+    "changes": "May guide targeted testing if the patient's result would alter management."
+   },
+   {
+    "test": "Targeted factor V Leiden or prothrombin G20210A genetic test",
+    "why": "Consider only when the result will affect a decision after counselling.",
+    "positive": "The specified familial variant is present.",
+    "changes": "Informs individual counselling; a positive result alone does not mandate long-term anticoagulation."
+   },
+   {
+    "test": "Antithrombin, protein C or protein S activity",
+    "why": "Targeted assessment when a relevant familial deficiency is documented or strongly suspected.",
+    "positive": "Persistently reduced activity, interpreted against laboratory ranges and clinical circumstances.",
+    "changes": "Seek haematology interpretation; acute thrombosis, pregnancy, liver disease and anticoagulants can affect assays."
+   },
+   {
+    "test": "Antiphospholipid antibodies",
+    "why": "Test when personal thrombosis or relevant obstetric history makes antiphospholipid syndrome plausible, not solely for a relative's VTE.",
+    "positive": "Lupus anticoagulant, anticardiolipin or anti-beta-2-glycoprotein I antibodies persistently positive at least 12 weeks apart.",
+    "changes": "Persistent positivity plus appropriate clinical criteria may alter anticoagulant choice and pregnancy care."
+   },
+   {
+    "test": "Compression venous duplex ultrasound",
+    "why": "Investigate suspected acute DVT according to clinical probability and local pathway.",
+    "positive": "A non-compressible vein containing thrombus.",
+    "changes": "Confirmed DVT prompts anticoagulation assessment and evaluation for PE."
+   },
+   {
+    "test": "CT pulmonary angiography or ventilation-perfusion scan",
+    "why": "Investigate suspected PE in an appropriate acute-care pathway.",
+    "positive": "Pulmonary arterial filling defect on CT or a diagnostic perfusion defect on ventilation-perfusion scanning.",
+    "changes": "Confirmed PE requires urgent treatment and disposition according to severity."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Provoked VTE",
+    "features": "A relative's DVT or PE occurred soon after surgery, trauma or immobilisation.",
+    "discriminator": "A major transient provoking event provides an explanation without establishing an inherited disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required for an asymptomatic relative.",
+    "expected": "Documented provoking event and clot in the affected relative.",
+    "management": "Assess the patient's own future surgical and immobilisation risks; do not prescribe long-term anticoagulation for family history alone.",
+    "disposition": "GP review when records are available or before an upcoming risk period."
+   },
+   {
+    "tier": "common",
+    "condition": "Combined OCP use",
+    "features": "Current oestrogen-containing contraception increases VTE risk, particularly with other risk factors.",
+    "discriminator": "Risk is linked to oestrogen exposure rather than proof of inherited thrombophilia.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Current combined hormonal contraceptive use.",
+    "management": "Discuss absolute risk and alternatives, including progestogen-only or non-hormonal contraception; assess eligibility individually.",
+    "disposition": "GP contraceptive review before starting or continuing treatment; urgent assessment if acute VTE symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Obesity-related venous stasis",
+    "features": "Chronic dependent, often bilateral leg swelling in a person with obesity.",
+    "discriminator": "Gradual dependent swelling differs from a new acutely swollen unilateral leg.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "Dependent oedema associated with obesity.",
+    "management": "Support sustainable weight management and mobility; consider compression if appropriate after vascular assessment.",
+    "disposition": "GP review within 2–4 weeks; new unilateral swelling requires same-day assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Superficial thrombophlebitis",
+    "features": "Localised tender, red, palpable cord along a superficial vein.",
+    "discriminator": "A cord follows the course of a superficial vein.",
+    "tests": "Venous duplex ultrasound when extent, proximity to deep veins or concurrent DVT is uncertain.",
+    "expected": "Thrombus confined to a superficial vein, with its extent and junction proximity identified.",
+    "management": "Provide analgesia and mobilisation; consider anticoagulation for extensive thrombosis according to the ultrasound and local guideline.",
+    "disposition": "Same-day assessment if extensive, progressing or near a deep-vein junction; otherwise GP review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Antiphospholipid syndrome",
+    "features": "Personal venous or arterial thrombosis or characteristic pregnancy morbidity, sometimes with lupus.",
+    "discriminator": "Persistent antiphospholipid antibodies and a qualifying clinical event are required; family history alone is insufficient.",
+    "tests": "Lupus anticoagulant, anticardiolipin and anti-beta-2-glycoprotein I antibodies, repeated at least 12 weeks apart if positive.",
+    "expected": "Persistent qualifying antibody positivity.",
+    "management": "For confirmed thrombotic disease, specialist-directed anticoagulation, commonly warfarin titrated to INR 2–3; pregnancy management differs.",
+    "disposition": "Refer to haematology; involve obstetrics promptly if pregnant or planning pregnancy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Malignancy-associated hypercoagulability",
+    "features": "Personal VTE with unexplained weight loss, bleeding or other cancer-specific symptoms.",
+    "discriminator": "A new clot plus focal or systemic cancer clues warrants targeted assessment.",
+    "tests": "Symptom-directed examination and investigation, plus due age-appropriate cancer screening.",
+    "expected": "A suspicious lesion or abnormality confirmed by appropriate imaging or biopsy.",
+    "management": "Treat confirmed VTE and investigate the suspected cancer; anticoagulant choice depends on tumour and bleeding risk.",
+    "disposition": "Urgent suspected-cancer referral when indicated; acute VTE requires same-day assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Nephrotic syndrome",
+    "features": "Generalised oedema, frothy urine and heavy proteinuria.",
+    "discriminator": "Marked protein loss with hypoalbuminaemia identifies the renal syndrome.",
+    "tests": "Urine protein quantification, serum albumin and renal function.",
+    "expected": "Nephrotic-range proteinuria and low serum albumin.",
+    "management": "Treat the underlying renal disease and oedema; nephrology assesses thrombosis and bleeding risk before prophylaxis.",
+    "disposition": "Prompt nephrology referral; ED for suspected acute thrombosis or severe complications."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Factor V Leiden",
+    "features": "A documented familial variant or personal VTE, especially with a provoking risk factor.",
+    "discriminator": "A specific genetic result establishes carrier status; family history alone does not.",
+    "tests": "Targeted factor V Leiden genetic test only if the result will change management.",
+    "expected": "Heterozygous or homozygous factor V Leiden variant.",
+    "management": "Discuss situational VTE prevention and hormone choices; an asymptomatic heterozygote does not routinely need long-term anticoagulation.",
+    "disposition": "GP review of any result; haematology advice for complex risk or uncertain implications."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paroxysmal nocturnal haemoglobinuria",
+    "features": "Thrombosis at an unusual site, haemolytic anaemia or episodic dark urine.",
+    "discriminator": "Unexplained haemolysis or cytopenias accompanying thrombosis suggests a PNH clone.",
+    "tests": "FBC, haemolysis studies and flow cytometry for PNH clones.",
+    "expected": "Evidence of haemolysis and a blood-cell population deficient in GPI-anchored proteins.",
+    "management": "Haematology-directed treatment of thrombosis and the PNH clone.",
+    "disposition": "Urgent haematology referral; ED for acute thrombosis or severe haemolysis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Myeloproliferative neoplasm",
+    "features": "Splanchnic thrombosis or persistent elevation of platelets, haematocrit or white cells.",
+    "discriminator": "Persistent blood-count abnormalities or unusual-site thrombosis prompt investigation for a clonal disorder.",
+    "tests": "FBC and targeted JAK2 mutation testing when clinically indicated.",
+    "expected": "Persistent characteristic count abnormality and, in some cases, a JAK2 variant.",
+    "management": "Haematology-directed treatment of the neoplasm and any thrombosis.",
+    "disposition": "Prompt haematology referral; ED for acute symptomatic thrombosis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Homocystinuria",
+    "features": "Early thrombosis with developmental, skeletal or ocular abnormalities.",
+    "discriminator": "Markedly raised homocysteine with a compatible lifelong phenotype suggests an inherited metabolic disorder.",
+    "tests": "Plasma total homocysteine and amino acids, followed by specialist-directed genetic testing.",
+    "expected": "Marked hyperhomocysteinaemia with a compatible biochemical or genetic result.",
+    "management": "Metabolic specialist-directed diet and vitamin therapy according to the defect and responsiveness.",
+    "disposition": "Refer to a metabolic specialist; urgent assessment for acute thrombosis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or syncope.",
+    "discriminator": "A normal oxygen saturation does not exclude PE.",
+    "tests": "Clinical probability assessment followed by D-dimer when appropriate and CT pulmonary angiography or ventilation-perfusion scan.",
+    "expected": "A pulmonary arterial filling defect or diagnostic ventilation-perfusion abnormality.",
+    "management": "Urgent acute-care assessment and anticoagulation when appropriate; resuscitate unstable patients.",
+    "disposition": "Call 000 for sudden severe symptoms, syncope or instability; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heparin-induced thrombocytopenia",
+    "features": "Platelet fall and possible new thrombosis after recent heparin exposure.",
+    "discriminator": "A clinically significant platelet fall after heparin exposure, even if the count remains within the laboratory reference range.",
+    "tests": "FBC trend, clinical probability assessment and HIT antibody testing with confirmatory testing as indicated.",
+    "expected": "Platelet fall from baseline with a positive HIT immunoassay, supported by functional testing when needed.",
+    "management": "If suspected, stop all heparin and arrange urgent specialist-directed non-heparin anticoagulation.",
+    "disposition": "Immediate ED or inpatient haematology assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Episodic hyperventilation, palpitations and fear, sometimes linked to worry about clotting.",
+    "discriminator": "An anxiety episode may mimic PE, but neither normal oxygen saturation nor anxiety history excludes PE.",
+    "tests": "Clinical diagnosis – no routine investigations required after appropriate assessment for acute causes.",
+    "expected": "A compatible history without findings requiring further acute investigation.",
+    "management": "Explain symptoms and offer psychological support or therapy tailored to the patient's needs.",
+    "disposition": "GP review within 1–2 weeks; urgent acute assessment if PE is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Oral-contraceptive side effects",
+    "features": "Subjective leg heaviness or fluid retention temporally related to starting hormonal contraception.",
+    "discriminator": "Bilateral, non-progressive symptoms without objective swelling may be medicine-related; new unilateral swelling needs DVT assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required when symptoms are typical and acute thrombosis is not suspected.",
+    "expected": "Temporal relationship to the medicine without objective evidence of thrombosis.",
+    "management": "Review the contraceptive and discuss alternatives if symptoms are troublesome.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment for new unilateral swelling."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "enoxaparin",
+    "dose": "40 mg",
+    "route": "subcutaneous",
+    "frequency": "once daily",
+    "duration": "For the prescribed high-risk period",
+    "adverse": "Bleeding, bruising, heparin-induced thrombocytopenia",
+    "contraindications": "Active major bleeding; current or previous heparin-induced thrombocytopenia",
+    "monitoring": "Renal function, haemoglobin and platelets as clinically indicated; dose adjustment may be needed in renal impairment.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to target INR",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Specialist-directed for confirmed thrombotic antiphospholipid syndrome",
+    "adverse": "Bleeding; rare skin necrosis",
+    "contraindications": "Active major bleeding; generally avoided in pregnancy",
+    "monitoring": "INR, bleeding and interacting medicines; a common target for venous thrombotic antiphospholipid syndrome is INR 2–3.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden severe breathlessness, chest pain, collapse, syncope or stroke symptoms.",
+    "Attend ED urgently for suspected PE or a rapidly worsening swollen, painful limb.",
+    "If heparin-induced thrombocytopenia is suspected, stop heparin and arrange immediate assessment."
+   ],
+   "amber": [
+    "New unilateral leg pain or swelling needs same-day assessment for DVT.",
+    "Arrange prompt review before pregnancy, oestrogen treatment or major surgery if there is a personal clot or a known high-risk familial deficiency."
+   ],
+   "green": [
+    "Obtain the affected relative's diagnosis and test report if available.",
+    "Tell treating teams about personal VTE and known familial thrombophilia before surgery or prolonged immobilisation.",
+    "During long travel, move regularly and perform calf exercises."
+   ]
+  },
+  "pearls": [
+   "An asymptomatic person with a family history does not routinely need a thrombophilia panel or anticoagulation.",
+   "A negative thrombophilia result does not erase the risk associated with a strong family history.",
+   "Young age or an unusual clot site alone does not automatically mandate testing; ask whether the result would change management.",
+   "Anticoagulants and acute illness can interfere with some assays; discuss timing and interpretation with the laboratory or haematologist.",
+   "ASPIRE studied aspirin for VTE recurrence prevention; it is not a thrombophilia testing criterion.",
+   "Combined hormonal contraception decisions require individual risk assessment; do not treat a family history alone as proof of factor V Leiden."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Provoked VTE, Pulmonary embolism",
+    "clue": "Ask about prior VTE and a documented familial deficiency; arrange early obstetric assessment of pregnancy and postpartum prophylaxis."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Combined OCP use, Factor V Leiden",
+    "clue": "Discuss contraception privately and clarify the exact familial diagnosis before considering targeted testing."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Malignancy-associated hypercoagulability, Provoked VTE",
+    "clue": "Review acquired risks, mobility and cancer symptoms rather than assuming a familial clot is inherited."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Homocystinuria",
+    "clue": "A serious known familial metabolic diagnosis or unexplained neonatal thrombosis warrants paediatric specialist assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Family relationship",
+    "q": "Which relatives had a clot, and are they on the same side of the family?",
+    "why": "Establishes closeness and clustering."
+   },
+   {
+    "area": "Family event",
+    "q": "How old was each relative when the clot happened, and was it a leg DVT, lung PE or an unusual-site clot?",
+    "why": "Identifies early, recurrent or unusual thrombosis."
+   },
+   {
+    "area": "Family triggers",
+    "q": "Did the clot occur after surgery, injury, immobility, pregnancy, hormones or during cancer treatment?",
+    "why": "Distinguishes major transient and acquired triggers."
+   },
+   {
+    "area": "Confirmed diagnosis",
+    "q": "Was a specific inherited deficiency or genetic variant confirmed, and can you obtain the result?",
+    "why": "Allows targeted rather than indiscriminate testing."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you ever had a DVT, PE or clot in another site, and what treatment did you receive?",
+    "why": "Personal VTE changes prevention and testing decisions."
+   },
+   {
+    "area": "Current limb symptoms",
+    "q": "Have you developed new one-sided leg swelling, pain, warmth or redness, and how quickly did it start?",
+    "why": "Screens for acute DVT."
+   },
+   {
+    "area": "Current chest symptoms",
+    "q": "Have you had sudden breathlessness, pain on breathing, coughing blood, fainting or collapse?",
+    "why": "Screens for potentially life-threatening PE."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Are you pregnant, recently postpartum or planning pregnancy, and have you had thrombosis or significant pregnancy complications?",
+    "why": "Guides obstetric risk assessment."
+   },
+   {
+    "area": "Hormones",
+    "q": "Are you using or considering contraception, menopausal hormone therapy or other oestrogen treatment?",
+    "why": "Identifies an actionable VTE risk exposure."
+   },
+   {
+    "area": "Upcoming triggers",
+    "q": "Do you have planned surgery, hospital admission, prolonged immobility or long-distance travel?",
+    "why": "Identifies periods when prophylaxis may need assessment."
+   },
+   {
+    "area": "Acquired risks",
+    "q": "Do you have cancer, inflammatory bowel disease, kidney disease or an autoimmune condition?",
+    "why": "Identifies acquired causes of increased VTE risk."
+   },
+   {
+    "area": "Bleeding and medicines",
+    "q": "Have you had major bleeding, low platelets or a reaction to heparin, and do you take anticoagulants or antiplatelet medicines?",
+    "why": "Assesses treatment safety and potential test interference."
+   },
+   {
+    "area": "Lifestyle and mobility",
+    "q": "Do you smoke, and have pain, illness or disability substantially reduced your usual mobility?",
+    "why": "Identifies modifiable risks and prevention needs."
+   },
+   {
+    "area": "Concerns and decisions",
+    "q": "What concerns you most about your family history, and is there a specific decision you hope testing will help with?",
+    "why": "Supports informed, decision-focused counselling."
+   }
+  ]
+ }
 }

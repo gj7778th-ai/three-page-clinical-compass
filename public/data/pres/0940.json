@@ -632,9 +632,422 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Anxiety disorder; depression; situational stress; sleep disorder; polypharmacy; frailty-related causes · Less common: Bipolar disorder; substance-induced disorder; thyroid disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Suicide risk; psychosis with unsafe behaviour; delirium; encephalitis; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Alcohol use disorder, Iatrogenic dependence, Acute alcohol or benzodiazepine withdrawal",
+   "clue": "Ask about pregnancy and feeding; arrange specialist obstetric and AOD advice before withdrawal or treatment changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Iatrogenic dependence, Opioid toxicity",
+   "clue": "Review all prescribed and non-prescribed sedatives, falls and renal and liver function.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Stimulant-induced psychosis, Unrecognised primary mental health disorder",
+   "clue": "Assess confidentiality, exploitation, immediate safety and mental health privately.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Infective endocarditis, Acute hepatitis C infection, Acute HIV seroconversion",
+   "clue": "Ask about equipment sharing; offer blood-borne virus testing and assess fever urgently.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you taken opioids with alcohol, benzodiazepines or other sedatives?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Opioid toxicity",
+      "why": "The combination increases the risk of fatal respiratory depression."
+     }
+    ]
+   },
+   {
+    "q": "What happens if you delay or miss alcohol or benzodiazepines?",
+    "answers": [
+     {
+      "answer": "Tremor, sweating or a previous seizure",
+      "pointsTo": "Acute alcohol or benzodiazepine withdrawal",
+      "why": "Physiological dependence makes abrupt cessation potentially dangerous."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever or a new murmur after injecting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Infective endocarditis",
+      "why": "Injecting can introduce bacteria into the bloodstream."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed agitation, fever or muscle jerks after taking medicines or drugs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Serotonin syndrome",
+      "why": "Clonus and hyperreflexia after serotonergic exposure are concerning."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Altered consciousness or sweating may be caused by hypoglycaemia.",
+    "positive": "Low glucose.",
+    "changes": "Treat immediately and arrange emergency assessment if severe or consciousness is impaired."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess stimulant-associated chest pain or arrhythmia and QT risk with methadone.",
+    "positive": "Ischaemic changes, arrhythmia or prolonged QTc.",
+    "changes": "Urgent ED assessment for acute abnormalities; review QT-prolonging medicines."
+   },
+   {
+    "test": "Hepatitis B surface antigen, surface antibody and core antibody",
+    "why": "Identify infection or immunity in someone with exposure risk.",
+    "positive": "Surface antigen suggests current infection; isolated protective surface antibody suggests vaccine immunity.",
+    "changes": "Assess infection or offer vaccination if susceptible."
+   },
+   {
+    "test": "Hepatitis C antibody and RNA",
+    "why": "Identify hepatitis C after injecting or other blood exposure.",
+    "positive": "Detectable RNA confirms current infection; antibody alone does not.",
+    "changes": "Arrange treatment assessment; consider RNA testing for recent exposure despite a negative antibody."
+   },
+   {
+    "test": "HIV antigen/antibody test",
+    "why": "Assess blood or sexual exposure with informed consent.",
+    "positive": "Reactive screening test requiring confirmatory testing.",
+    "changes": "Arrange prompt confirmation and HIV specialist care; assess recent exposure for urgent post-exposure prophylaxis."
+   },
+   {
+    "test": "Full blood count, electrolytes, renal function and liver tests",
+    "why": "Assess medical complications and suitability for treatment when clinically indicated.",
+    "positive": "Anaemia, electrolyte or renal abnormalities, or elevated liver enzymes.",
+    "changes": "Correct abnormalities and adapt treatment or refer according to severity."
+   },
+   {
+    "test": "Urine drug testing",
+    "why": "May help answer a specific clinical question with the patient's consent; it is not required for every assessment.",
+    "positive": "Detected drug or metabolite, interpreted against the assay and timing.",
+    "changes": "Discuss unexpected results and confirm when needed; a negative screen does not exclude all drugs or recent use."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alcohol use disorder",
+    "features": "Loss of control over drinking, continued use despite harm and possible morning withdrawal symptoms.",
+    "discriminator": "Craving or withdrawal relieved by further alcohol suggests dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required; liver tests if clinically indicated.",
+    "expected": "Liver enzymes may be elevated but can be normal.",
+    "management": "Agree on harm-reduction goals; avoid abrupt cessation if dependent. Offer thiamine 300 mg orally daily for 3–5 days when appropriate and assess withdrawal setting.",
+    "disposition": "Review within one week; same-day AOD assessment if withdrawal risk is significant."
+   },
+   {
+    "tier": "common",
+    "condition": "Nicotine dependence",
+    "features": "Craving, difficulty cutting down and withdrawal irritability.",
+    "discriminator": "Smoking soon after waking suggests stronger dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Dependence is established from the history.",
+    "management": "Offer behavioural support and nicotine replacement or varenicline if suitable.",
+    "disposition": "GP review within 2–4 weeks; offer Quitline support."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic pain",
+    "features": "Persistent pain with functional limitations and repeated analgesic use.",
+    "discriminator": "Pain onset, functional impact and analgesic benefit persist outside episodes of intoxication.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted tests only if indicated by examination.",
+    "expected": "No single test confirms chronic pain.",
+    "management": "Set functional goals and offer active rehabilitation and a tailored multimodal pain plan.",
+    "disposition": "GP review within 2–4 weeks; refer to a pain service if complex or function remains impaired."
+   },
+   {
+    "tier": "common",
+    "condition": "Unrecognised primary mental health disorder",
+    "features": "Persistent mood or anxiety symptoms, impaired function or substance use to manage distress.",
+    "discriminator": "Symptoms predating substance use or persisting during sustained abstinence suggest a primary disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Mental health assessment identifies a syndrome and its functional impact.",
+    "management": "Offer psychological support and treat the identified disorder using shared decision-making.",
+    "disposition": "Review within one week if symptomatic; urgent mental health assessment for immediate suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stimulant-induced psychosis",
+    "features": "Paranoia, persecutory beliefs or hallucinations after stimulant use.",
+    "discriminator": "Psychotic symptoms begin during or soon after stimulant exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Temporal relationship between stimulant exposure and psychosis.",
+    "management": "Provide a calm, low-stimulation environment and urgent assessment; avoid confrontation.",
+    "disposition": "Same-day ED or acute mental health assessment if unsafe, severely agitated or unable to care for self."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Iatrogenic dependence",
+    "features": "Dependence develops during ongoing prescribed opioid or benzodiazepine treatment.",
+    "discriminator": "Withdrawal emerges when a prescribed medicine is delayed or reduced.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Prescription and dose history supports physiological dependence.",
+    "management": "Coordinate with prescribers and agree on a gradual, individualised taper when appropriate; do not stop benzodiazepines abruptly.",
+    "disposition": "GP review within one week; refer to AOD or pain services for complex tapering."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, sweating, palpitations and hypertension.",
+    "discriminator": "Recurrent stereotyped attacks independent of stimulant exposure.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines when clinically indicated.",
+    "expected": "Elevated metanephrines.",
+    "management": "Arrange specialist-directed confirmation and treatment; avoid empiric beta-blockade without appropriate assessment.",
+    "disposition": "Refer to endocrinology; ED for severe hypertension with acute symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute HIV seroconversion",
+    "features": "Fever, rash, sore throat and lymphadenopathy after a recent blood or sexual exposure.",
+    "discriminator": "A recent compatible exposure followed by a mononucleosis-like illness.",
+    "tests": "HIV antigen/antibody test; HIV RNA when early infection is suspected.",
+    "expected": "Reactive antigen/antibody test or detectable HIV RNA, with confirmatory testing.",
+    "management": "Arrange prompt confirmatory testing and specialist-directed antiretroviral treatment.",
+    "disposition": "Urgent sexual health or infectious diseases referral; assess recent exposure for HIV post-exposure prophylaxis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute hepatitis C infection",
+    "features": "Often asymptomatic; possible fatigue, nausea or jaundice after blood exposure.",
+    "discriminator": "Recent exposure with new detectable hepatitis C RNA or antibody seroconversion.",
+    "tests": "Hepatitis C RNA, antibody and liver tests.",
+    "expected": "Detectable RNA, sometimes before antibody becomes positive; ALT may be elevated.",
+    "management": "Arrange assessment for antiviral treatment and advice to prevent blood-borne transmission.",
+    "disposition": "Prompt GP or hepatitis service follow-up; urgent assessment for jaundice with confusion or bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid toxicity",
+    "features": "Reduced consciousness and slow or absent breathing, often with pinpoint pupils.",
+    "discriminator": "Respiratory depression after opioid exposure; pupils are not diagnostic on their own.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reduced respiratory rate or responsiveness; improvement may follow naloxone.",
+    "management": "Call 000, give naloxone 1.8 mg intranasally and repeat every 2–3 minutes if needed; provide CPR if not breathing normally.",
+    "disposition": "Emergency ambulance and ED assessment even if consciousness returns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute alcohol or benzodiazepine withdrawal",
+    "features": "Tremor, sweating, agitation and tachycardia after reduction; severe withdrawal can cause seizures or delirium.",
+    "discriminator": "Symptoms follow reduction after sustained use; prior withdrawal seizures predict higher risk.",
+    "tests": "Clinical diagnosis – no routine investigations required; blood glucose and electrolytes when clinically indicated.",
+    "expected": "Withdrawal signs on examination; electrolytes may be abnormal.",
+    "management": "Do not stop abruptly without a supervised plan; arrange medically supervised withdrawal and thiamine where alcohol-related.",
+    "disposition": "ED for seizure, confusion, severe symptoms or high-risk withdrawal; otherwise arrange same-day withdrawal assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wernicke-Korsakoff syndrome",
+    "features": "Confusion, gait ataxia or abnormal eye movements in a person at risk of thiamine deficiency.",
+    "discriminator": "Suspect Wernicke encephalopathy even if the full triad is absent.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible neurological signs in a patient at risk; the complete triad is often absent.",
+    "management": "Give urgent parenteral thiamine using a hospital protocol; do not delay treatment for testing.",
+    "disposition": "Immediate ED transfer for parenteral treatment and assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serotonin syndrome",
+    "features": "Agitation, sweating, hyperthermia, tremor and increased reflexes after serotonergic exposure.",
+    "discriminator": "Clonus or hyperreflexia, particularly in the lower limbs, after a serotonergic drug change or combination.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment; check temperature and creatine kinase in severe illness.",
+    "expected": "Clonus and hyperreflexia; creatine kinase may be elevated with severe muscle activity.",
+    "management": "Stop serotonergic agents and arrange urgent supportive treatment and cooling.",
+    "disposition": "Call 000 for hyperthermia, rigidity or severe agitation; urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Fever, malaise or a new murmur, particularly after injecting.",
+    "discriminator": "Persistent fever or bacteraemia with a new murmur or embolic signs.",
+    "tests": "Multiple blood cultures before antibiotics when feasible, and echocardiography.",
+    "expected": "Positive blood cultures and/or valvular vegetation.",
+    "management": "Arrange urgent hospital assessment for blood cultures and intravenous antibiotics.",
+    "disposition": "Same-day ED referral; call 000 if septic or unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyrotoxicosis",
+    "features": "Persistent palpitations, tremor, heat intolerance and weight loss.",
+    "discriminator": "Symptoms persist independently of intoxication or withdrawal.",
+    "tests": "TSH and free T4.",
+    "expected": "Suppressed TSH with elevated free T4 in overt thyrotoxicosis.",
+    "management": "Assess severity and arrange cause-specific treatment with specialist advice.",
+    "disposition": "Prompt GP review and endocrinology referral; ED for fever, delirium or cardiovascular instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg per spray; repeat with a new device every 2–3 minutes if needed",
+    "route": "Intranasal",
+    "frequency": "Immediately for suspected opioid overdose, then as needed while awaiting ambulance",
+    "duration": "Until the person responds or emergency services take over",
+    "adverse": "May precipitate withdrawal, vomiting or agitation.",
+    "contraindications": "Do not withhold in a suspected opioid overdose.",
+    "monitoring": "Breathing and responsiveness; recurrence of toxicity is possible.",
+    "source": "Australian Government Take Home Naloxone program; product information"
+   },
+   {
+    "drug": "Thiamine",
+    "dose": "300 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "3–5 days for an appropriate low-risk prevention regimen; reassess ongoing need",
+    "adverse": "Occasional gastrointestinal upset.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Nutrition and neurological signs; suspected Wernicke encephalopathy requires urgent parenteral treatment.",
+    "source": "NSW Health alcohol withdrawal guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, slow or abnormal breathing, blue lips, seizure, severe chest pain, severe hyperthermia or immediate suicidal intent.",
+    "For suspected opioid overdose, give naloxone, call 000, give CPR if not breathing normally and repeat naloxone if needed.",
+    "Go to ED for confusion, severe withdrawal, fever with a new murmur, or suspected Wernicke encephalopathy."
+   ],
+   "amber": [
+    "Seek same-day advice for worsening withdrawal, fever after injecting, new psychosis or a recent high-risk HIV exposure.",
+    "Do not abruptly stop regular alcohol or benzodiazepines if dependent; arrange a supervised plan."
+   ],
+   "green": [
+    "Arrange an agreed GP review, usually within one week initially.",
+    "Carry naloxone and teach trusted people how to use it; use sterile injecting equipment and access a needle and syringe program.",
+    "Contact a local alcohol and other drug service or DirectLine for support."
+   ]
+  },
+  "pearls": [
+   "Harm reduction is a valid goal without a requirement to stop all substances.",
+   "Tolerance falls after abstinence, increasing overdose risk on return to use.",
+   "A negative urine drug screen does not exclude intoxication or exposure to substances outside the assay.",
+   "Offer hepatitis B vaccination if susceptible and hepatitis A vaccination when indicated.",
+   "Housing instability and social isolation can increase risk; offer practical support without treating them as diagnoses.",
+   "Check glucose in acute altered consciousness: hypoglycaemia can mimic intoxication."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Alcohol use disorder, Iatrogenic dependence, Acute alcohol or benzodiazepine withdrawal",
+    "clue": "Ask about pregnancy and feeding; arrange specialist obstetric and AOD advice before withdrawal or treatment changes."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Iatrogenic dependence, Opioid toxicity",
+    "clue": "Review all prescribed and non-prescribed sedatives, falls and renal and liver function."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Stimulant-induced psychosis, Unrecognised primary mental health disorder",
+    "clue": "Assess confidentiality, exploitation, immediate safety and mental health privately."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Infective endocarditis, Acute hepatitis C infection, Acute HIV seroconversion",
+    "clue": "Ask about equipment sharing; offer blood-borne virus testing and assess fever urgently."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What would you most like help with: staying safer, cutting down, stopping, or something else?",
+    "why": "Builds a patient-directed plan."
+   },
+   {
+    "area": "Substances",
+    "q": "What prescribed medicines, alcohol, tobacco, recreational drugs and over-the-counter products have you used recently?",
+    "why": "Identifies substances and interactions."
+   },
+   {
+    "area": "Pattern",
+    "q": "How much of each do you use, how often, by which route, and when was the last dose?",
+    "why": "Assesses intoxication, dependence and withdrawal timing."
+   },
+   {
+    "area": "Combinations",
+    "q": "Which substances do you take together or close together, including medicines taken for sleep or pain?",
+    "why": "Identifies additive sedation and other interaction risks."
+   },
+   {
+    "area": "Course and triggers",
+    "q": "When did your use change, and what situations, symptoms or feelings trigger use?",
+    "why": "Identifies drivers and opportunities for change."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "What happens when you miss a dose or cut down, and have you ever had a withdrawal seizure or delirium?",
+    "why": "Determines withdrawal risk and safe treatment setting."
+   },
+   {
+    "area": "Overdose",
+    "q": "Have you or anyone with you had an overdose, needed naloxone, or had breathing problems after using?",
+    "why": "Identifies previous severe toxicity and prevention needs."
+   },
+   {
+    "area": "Using circumstances",
+    "q": "Do you use alone, and has your tolerance changed after a period in hospital, custody or abstinence?",
+    "why": "Identifies circumstances associated with fatal overdose."
+   },
+   {
+    "area": "Injecting",
+    "q": "Do you inject, and have you shared needles, syringes or other equipment or noticed painful, red injecting sites?",
+    "why": "Assesses blood-borne virus and bacterial infection risks."
+   },
+   {
+    "area": "Sexual health",
+    "q": "Have substances affected condom use, consent or your ability to stay safe during sex, and was there a recent possible HIV exposure?",
+    "why": "Identifies STI testing, safeguarding and time-sensitive prevention needs."
+   },
+   {
+    "area": "Acute symptoms",
+    "q": "Have you had chest pain, fever, severe agitation, confusion, muscle jerks or trouble breathing?",
+    "why": "Screens for toxicity, infection and other emergencies."
+   },
+   {
+    "area": "Mental health and safety",
+    "q": "How has your mood been, and have you had thoughts of suicide or a plan to harm yourself?",
+    "why": "Identifies immediate mental health risk."
+   },
+   {
+    "area": "Pain and treatment",
+    "q": "Are you treating pain, anxiety or sleep problems with substances, and what medicines or treatments have helped or caused problems?",
+    "why": "Identifies underlying needs and treatment experience."
+   },
+   {
+    "area": "Impact and supports",
+    "q": "How is use affecting your housing, relationships, work or finances, and who could support you safely?",
+    "why": "Identifies practical risks and feasible follow-up."
+   },
+   {
+    "area": "Health and pregnancy",
+    "q": "Do you have liver or kidney disease, and is pregnancy possible or are you pregnant or breastfeeding?",
+    "why": "Changes medication and withdrawal planning."
+   }
+  ]
+ }
 }

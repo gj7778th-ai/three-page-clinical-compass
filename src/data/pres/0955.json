@@ -710,6 +710,445 @@
  "number": 955,
  "presentation": "I have a positive chlamydia test.",
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Uncomplicated chlamydia, Ectopic pregnancy, Pelvic inflammatory disease",
+   "clue": "Use pregnancy-appropriate treatment; pain or bleeding requires urgent pregnancy-location assessment, and test of cure is required.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Lymphogranuloma venereum, Concurrent gonorrhoea",
+   "clue": "Ask about receptive anal exposure and test exposed sites; severe proctitis warrants LGV assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Testicular torsion",
+   "clue": "Sudden scrotal pain requires immediate surgical assessment, even with a positive STI test.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the sample collected, from which site, and have you already had treatment?",
+    "answers": [
+     {
+      "answer": "Positive site-specific NAAT without previous treatment",
+      "pointsTo": "Uncomplicated chlamydia",
+      "why": "A credible positive result generally warrants treatment."
+     },
+     {
+      "answer": "NAAT repeated less than four weeks after treatment",
+      "pointsTo": "Residual NAAT positivity",
+      "why": "Non-viable organisms can remain detectable."
+     }
+    ]
+   },
+   {
+    "q": "Any pelvic pain, bleeding, fever or possibility of pregnancy?",
+    "answers": [
+     {
+      "answer": "Pelvic pain with cervical motion or adnexal tenderness",
+      "pointsTo": "Pelvic inflammatory disease",
+      "why": "Ascending infection requires a longer, broader regimen."
+     },
+     {
+      "answer": "Possible pregnancy with pain, bleeding or faintness",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Positive chlamydia does not exclude a potentially life-threatening pregnancy complication."
+     }
+    ]
+   },
+   {
+    "q": "Did scrotal pain start suddenly, and is there nausea or swelling?",
+    "answers": [
+     {
+      "answer": "Sudden severe unilateral pain",
+      "pointsTo": "Testicular torsion",
+      "why": "Time-critical surgical assessment is required."
+     },
+     {
+      "answer": "Gradually developing unilateral epididymal pain and swelling",
+      "pointsTo": "Epididymo-orchitis",
+      "why": "The pattern supports inflammation, but does not independently exclude torsion."
+     }
+    ]
+   },
+   {
+    "q": "Any rectal pain, bloody discharge, ulcers or tenesmus?",
+    "answers": [
+     {
+      "answer": "Severe proctitis with a positive rectal chlamydia NAAT",
+      "pointsTo": "Lymphogranuloma venereum",
+      "why": "LGV requires genotyping and extended treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have symptoms persisted after treatment, or has there been sex with an untreated partner?",
+    "answers": [
+     {
+      "answer": "Sex with an untreated partner after treatment",
+      "pointsTo": "Chlamydia reinfection",
+      "why": "Re-exposure is a common explanation for a subsequent positive result."
+     },
+     {
+      "answer": "Persistent urethritis or cervicitis despite adequate treatment and no re-exposure",
+      "pointsTo": "Mycoplasma genitalium infection",
+      "why": "Symptom-directed testing is appropriate."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review original chlamydia NAAT report",
+    "why": "Confirm identity, collection date, anatomical site and treatment timing.",
+    "positive": "Chlamydia trachomatis detected at the sampled site.",
+    "changes": "Treat a credible untreated result; discuss discordant results with the laboratory and interpret early post-treatment NAAT cautiously."
+   },
+   {
+    "test": "Exposure-directed gonorrhoea and chlamydia NAAT",
+    "why": "Identify coinfection and infection at exposed anatomical sites.",
+    "positive": "Neisseria gonorrhoeae or Chlamydia trachomatis detected at a sampled site.",
+    "changes": "Add site-appropriate gonorrhoea treatment and arrange culture when indicated; do not delay necessary treatment."
+   },
+   {
+    "test": "HIV antigen/antibody and syphilis serology",
+    "why": "Offer testing for concurrent infections and assess the need for window-period repeat testing.",
+    "positive": "Reactive HIV or syphilis screening result.",
+    "changes": "Arrange confirmatory testing, interpretation and prompt linkage to appropriate care."
+   },
+   {
+    "test": "Urine or serum hCG",
+    "why": "Assess pregnancy when possible, especially with pelvic pain or before treatment selection.",
+    "positive": "Detectable hCG.",
+    "changes": "Use pregnancy-appropriate treatment; pain or bleeding requires urgent assessment of pregnancy location."
+   },
+   {
+    "test": "Rectal chlamydia LGV genotyping",
+    "why": "Investigate severe proctitis or relevant exposure in a patient with positive rectal chlamydia.",
+    "positive": "LGV-associated chlamydia genotype detected.",
+    "changes": "Supports extended treatment and sexual health specialist follow-up; do not delay treatment when suspicion is high."
+   },
+   {
+    "test": "Mycoplasma genitalium NAAT with resistance testing where available",
+    "why": "Investigate persistent or recurrent urethritis or cervicitis.",
+    "positive": "M. genitalium detected, with resistance marker if tested.",
+    "changes": "Guide resistance-directed treatment rather than repeated empirical azithromycin."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Assess for bacterial UTI when urinary symptoms suggest it.",
+    "positive": "A uropathogen grows on culture, with susceptibility results.",
+    "changes": "Select or adjust UTI treatment to susceptibilities."
+   },
+   {
+    "test": "Pelvic ultrasound",
+    "why": "Assess suspected ectopic pregnancy, abscess or another pelvic diagnosis.",
+    "positive": "Extrauterine pregnancy or a complex adnexal collection.",
+    "changes": "Urgent gynaecology assessment; a normal scan does not exclude PID."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Uncomplicated chlamydia",
+    "features": "Often asymptomatic; may cause mucopurulent discharge, dysuria or mild rectal symptoms.",
+    "discriminator": "A credible site-specific positive NAAT without features of ascending or severe infection.",
+    "tests": "Chlamydia NAAT from the exposed site.",
+    "expected": "Chlamydia trachomatis detected.",
+    "management": "Outside pregnancy, doxycycline 100 mg orally twice daily for 7 days. In pregnancy, azithromycin 1 g orally once. Address partners and abstinence.",
+    "disposition": "GP contact in about 1 week; retest at 3 months. In pregnancy, test of cure at least 4 weeks after treatment completion."
+   },
+   {
+    "tier": "common",
+    "condition": "Chlamydia reinfection",
+    "features": "A subsequent positive result or recurrent symptoms after treatment, particularly after sex with an untreated or new partner.",
+    "discriminator": "Documented re-exposure after treatment, rather than an isolated early repeat NAAT.",
+    "tests": "Site-specific chlamydia NAAT, interpreted with treatment and exposure dates.",
+    "expected": "Chlamydia trachomatis detected after a new exposure.",
+    "management": "Treat confirmed or clinically suspected reinfection with the site- and pregnancy-appropriate regimen; arrange partner assessment and treatment.",
+    "disposition": "GP review in about 1 week for adherence and partner management; retest at 3 months."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Concurrent gonorrhoea",
+    "features": "May be asymptomatic or cause purulent urethral or cervical discharge, dysuria or proctitis.",
+    "discriminator": "Gonorrhoea detected at an exposed site; chlamydia treatment alone is not reliable gonorrhoea treatment.",
+    "tests": "Exposure-site gonorrhoea NAAT; culture before antibiotics when feasible.",
+    "expected": "Neisseria gonorrhoeae detected on NAAT or grown on culture.",
+    "management": "For uncomplicated infection, ceftriaxone 500 mg intramuscularly once; check current local guidance, allergy and resistance information.",
+    "disposition": "GP or sexual health review of results and partner management; arrange site-specific follow-up according to current guidance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sexually acquired epididymo-orchitis",
+    "features": "Usually gradual unilateral epididymal pain and swelling, sometimes with urethral discharge or dysuria.",
+    "discriminator": "Tender swollen epididymis after sexual exposure; this does not exclude torsion.",
+    "tests": "First-pass urine chlamydia and gonorrhoea NAAT; urine culture when enteric infection is possible.",
+    "expected": "Chlamydia or gonorrhoea detected when sexually acquired; culture may identify an enteric pathogen.",
+    "management": "After urgent exclusion of torsion, ceftriaxone 500 mg intramuscularly once plus doxycycline 100 mg orally twice daily for 14 days; tailor to results and enteric risk.",
+    "disposition": "Review within 48–72 hours; ED immediately if torsion is possible, pain is severe or illness is worsening."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lymphogranuloma venereum",
+    "features": "Severe rectal pain, bloody discharge, tenesmus or rectal ulcers after receptive anal exposure.",
+    "discriminator": "Severe proctitis with a positive rectal chlamydia NAAT raises suspicion for an LGV genotype.",
+    "tests": "Rectal chlamydia NAAT and laboratory-requested LGV genotyping.",
+    "expected": "Rectal chlamydia detected with an LGV-associated genotype.",
+    "management": "Doxycycline 100 mg orally twice daily for 21 days; seek specialist advice for pregnancy or tetracycline allergy.",
+    "disposition": "Prompt sexual health referral and specialist-directed clinical and test-of-cure follow-up."
+   },
+   {
+    "tier": "rare",
+    "condition": "Reactive arthritis",
+    "features": "New asymmetric lower-limb arthritis after genital infection, sometimes with enthesitis or conjunctivitis.",
+    "discriminator": "Inflammatory joint symptoms developing after chlamydial infection rather than a primary genital symptom alone.",
+    "tests": "Clinical diagnosis; joint aspiration when septic arthritis is suspected.",
+    "expected": "A sterile inflammatory joint aspirate supports the diagnosis; an infected joint requires a different pathway.",
+    "management": "Treat active chlamydia if present; consider an NSAID if suitable and seek rheumatology advice for persistent arthritis.",
+    "disposition": "GP review promptly; urgent ED assessment for a hot swollen joint, fever or concern for septic arthritis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pelvic inflammatory disease",
+    "features": "Lower abdominal or pelvic pain, deep dyspareunia or abnormal bleeding, with cervical motion, uterine or adnexal tenderness.",
+    "discriminator": "Pelvic tenderness in a compatible clinical context warrants a low threshold for empirical treatment; normal ultrasound does not exclude PID.",
+    "tests": "Pregnancy test, exposure-site STI NAAT and pelvic assessment; ultrasound if abscess or another pathology is suspected.",
+    "expected": "Cervical motion, uterine or adnexal tenderness; ultrasound may show an adnexal collection if complicated.",
+    "management": "For mild–moderate outpatient PID: ceftriaxone 500 mg intramuscularly once plus doxycycline 100 mg orally twice daily and metronidazole 400 mg orally twice daily, both for 14 days.",
+    "disposition": "Review within 48–72 hours; ED or urgent gynaecology for pregnancy, severe illness, suspected abscess, vomiting or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Possible pregnancy with pelvic pain or vaginal bleeding; shoulder-tip pain, syncope or collapse suggest haemorrhage.",
+    "discriminator": "A positive pregnancy test with pain or bleeding requires assessment of pregnancy location, regardless of chlamydia status.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound, with serial hCG as directed.",
+    "expected": "Positive hCG with an extrauterine pregnancy on ultrasound; a pregnancy of unknown location remains indeterminate.",
+    "management": "Urgent gynaecology-directed management; resuscitation and surgery may be required if unstable.",
+    "disposition": "ED immediately; call 000 for collapse, shock or severe symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Testicular torsion",
+    "features": "Sudden severe unilateral testicular pain, often with nausea or vomiting.",
+    "discriminator": "Abrupt onset is time-critical; a positive chlamydia test or epididymal tenderness does not rule torsion out.",
+    "tests": "Immediate surgical assessment; Doppler ultrasound only if it does not delay assessment.",
+    "expected": "Reduced or absent testicular blood flow on Doppler may support torsion; imaging must not delay surgery.",
+    "management": "Immediate surgical exploration when suspected; do not wait for STI results or antibiotic response.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if safe rapid transport is unavailable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mycoplasma genitalium infection",
+    "features": "Persistent or recurrent urethritis or cervicitis after appropriate chlamydia treatment.",
+    "discriminator": "Ongoing discharge or dysuria despite adequate treatment and no re-exposure prompts symptom-directed testing.",
+    "tests": "M. genitalium NAAT with resistance testing where available.",
+    "expected": "M. genitalium detected, with resistance marker if tested.",
+    "management": "Use resistance-guided treatment under current Australian guidance; avoid repeated empirical azithromycin.",
+    "disposition": "GP review of results; refer to sexual health for resistance, persistent symptoms or treatment uncertainty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Residual NAAT positivity after treatment",
+    "features": "A repeat chlamydia NAAT remains positive soon after completed treatment despite symptom resolution.",
+    "discriminator": "Testing less than four weeks after treatment completion can detect non-viable nucleic acid.",
+    "tests": "Review original and repeat NAAT dates, regimen, adherence and subsequent exposure.",
+    "expected": "Positive NAAT collected less than four weeks after treatment completion.",
+    "management": "Do not automatically retreat solely for an early positive NAAT; assess adherence, symptoms and re-exposure. Repeat at an appropriate interval if a test of cure is indicated.",
+    "disposition": "GP review after assessment; sexual health or laboratory advice if interpretation remains uncertain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bacterial urinary tract infection",
+    "features": "Dysuria with urinary frequency or urgency, sometimes suprapubic discomfort.",
+    "discriminator": "A uropathogen on urine culture supports UTI as a cause of urinary symptoms; chlamydia and UTI can coexist.",
+    "tests": "Urine microscopy and culture.",
+    "expected": "Growth of a urinary pathogen with susceptibility results.",
+    "management": "Treat according to syndrome, pregnancy status and culture; for suitable uncomplicated cystitis in a non-pregnant adult, cefalexin 500 mg orally twice daily for 5 days.",
+    "disposition": "GP review if not improving within 48 hours; urgent assessment for fever, flank pain, vomiting, pregnancy or systemic illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia; 14 days as part of PID or sexually acquired epididymo-orchitis treatment; 21 days for LGV",
+    "adverse": "Nausea, oesophagitis and photosensitivity.",
+    "contraindications": "Tetracycline hypersensitivity; avoid routine chlamydia treatment in pregnancy.",
+    "monitoring": "Check adherence and tolerance; take with water while upright and separate from mineral supplements and antacids.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook."
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose",
+    "adverse": "Gastrointestinal upset; rare QT prolongation and arrhythmia.",
+    "contraindications": "Macrolide allergy; assess significant QT risk and interacting medicines.",
+    "monitoring": "Assess vomiting after dosing and interactions; arrange pregnancy test of cure at least 4 weeks after completion.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook."
+   },
+   {
+    "drug": "ceftriaxone",
+    "dose": "500 mg",
+    "route": "intramuscular",
+    "frequency": "once",
+    "duration": "single dose in the listed adult syndromic regimens",
+    "adverse": "Injection pain, diarrhoea, rash; rare anaphylaxis.",
+    "contraindications": "Cephalosporin hypersensitivity; assess severe immediate beta-lactam allergy and diluent suitability.",
+    "monitoring": "Observe for immediate allergy; review cultures and clinical response.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook."
+   },
+   {
+    "drug": "metronidazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "14 days as part of outpatient PID treatment",
+    "adverse": "Nausea, metallic taste and diarrhoea; rare neuropathy.",
+    "contraindications": "Nitroimidazole hypersensitivity; seek advice in severe hepatic impairment.",
+    "monitoring": "Check tolerance and clinical response; monitor INR when taken with warfarin.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook."
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5 days for suitable uncomplicated cystitis in a non-pregnant adult",
+    "adverse": "Nausea, diarrhoea and rash; rare serious hypersensitivity.",
+    "contraindications": "Cephalosporin hypersensitivity; assess severe immediate beta-lactam allergy.",
+    "monitoring": "Review response and urine culture; adjust for renal function when indicated.",
+    "source": "Therapeutic Guidelines: urinary tract infection."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, confusion or suspected sepsis.",
+    "Possible pregnancy with severe pelvic pain, shoulder-tip pain, fainting or significant bleeding: immediate ED assessment.",
+    "Sudden severe testicular pain: immediate ED and surgical assessment.",
+    "Breathing difficulty or facial swelling after medicine: call 000."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for worsening pelvic or scrotal pain, fever, vomiting, significant rectal bleeding or inability to take treatment.",
+    "Review PID or epididymo-orchitis within 48–72 hours; escalate if not clearly improving.",
+    "Return for persistent discharge, dysuria or rectal symptoms, or possible re-exposure."
+   ],
+   "green": [
+    "Arrange confidential contact in about one week to review treatment, results and partner management.",
+    "Book a three-month reinfection test; this is different from a test of cure.",
+    "Avoid sex until the required treatment interval is complete, symptoms have resolved and partners have completed their treatment interval."
+   ]
+  },
+  "pearls": [
+   "A positive result cannot determine when infection occurred or prove infidelity.",
+   "A positive chlamydia test does not exclude torsion, ectopic pregnancy or another acute abdominal diagnosis.",
+   "Routine test of cure is unnecessary after appropriate uncomplicated treatment; when indicated, test no earlier than four weeks after treatment completion.",
+   "Discuss partners from the preceding six months and assess safety before notification.",
+   "Offer exposure-directed gonorrhoea testing, HIV and syphilis screening, and vaccination review."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Uncomplicated chlamydia, Ectopic pregnancy, Pelvic inflammatory disease",
+    "clue": "Use pregnancy-appropriate treatment; pain or bleeding requires urgent pregnancy-location assessment, and test of cure is required."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Lymphogranuloma venereum, Concurrent gonorrhoea",
+    "clue": "Ask about receptive anal exposure and test exposed sites; severe proctitis warrants LGV assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Testicular torsion",
+    "clue": "Sudden scrotal pain requires immediate surgical assessment, even with a positive STI test."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result",
+    "q": "When and where was the test taken, which body site was sampled, and can we review the laboratory report?",
+    "why": "Confirms identity, timing, site and result."
+   },
+   {
+    "area": "Treatment history",
+    "q": "Have you taken antibiotics for this result or a previous STI, and when did you finish? Were any doses missed or vomited?",
+    "why": "Distinguishes untreated infection from adherence problems or early residual NAAT positivity."
+   },
+   {
+    "area": "Course",
+    "q": "Have you noticed any symptoms, when did they start, and are they improving or worsening?",
+    "why": "Identifies symptomatic or progressing infection."
+   },
+   {
+    "area": "Genital symptoms",
+    "q": "Any discharge, painful urination, bleeding after sex or between periods, or pain during sex?",
+    "why": "Identifies urethritis, cervicitis or possible ascending infection."
+   },
+   {
+    "area": "Pelvic and abdominal red flags",
+    "q": "Any lower abdominal or pelvic pain, fever, vomiting, shoulder-tip pain, faintness or heavy bleeding?",
+    "why": "Screens for PID, ectopic pregnancy and other urgent pathology."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, when was your last period, and are you breastfeeding?",
+    "why": "Guides pregnancy testing, urgency and medicine selection."
+   },
+   {
+    "area": "Scrotal symptoms",
+    "q": "Any testicular or scrotal pain or swelling; did it start suddenly, and is there nausea?",
+    "why": "Identifies possible torsion or epididymo-orchitis."
+   },
+   {
+    "area": "Rectal symptoms",
+    "q": "Any rectal pain, discharge, bleeding, ulcers or an urgent need to pass stool?",
+    "why": "Identifies proctitis and possible LGV."
+   },
+   {
+    "area": "Other associated symptoms",
+    "q": "Any red or painful eyes, light sensitivity, visual change, swollen joints or heel pain?",
+    "why": "Identifies eye complications or reactive arthritis."
+   },
+   {
+    "area": "Exposure sites",
+    "q": "Which body sites have been involved in oral, vaginal or anal sex, and when was your most recent contact?",
+    "why": "Guides site-specific testing and exposure timing."
+   },
+   {
+    "area": "Partners and reinfection",
+    "q": "Which partners have you had in the past six months, and has anyone been tested or treated? Have you had sex since treatment?",
+    "why": "Supports safe partner management and assessment of reinfection."
+   },
+   {
+    "area": "Protection and prevention",
+    "q": "What barriers and contraception do you use, and was there a recent HIV exposure or need for emergency contraception?",
+    "why": "Identifies time-sensitive prevention and ongoing needs."
+   },
+   {
+    "area": "Medicine suitability",
+    "q": "Any medicine allergies, regular medicines, supplements, heart rhythm problems or difficulty completing a seven-day course?",
+    "why": "Checks treatment safety, interactions and adherence barriers."
+   },
+   {
+    "area": "Safety and impact",
+    "q": "What concerns you most about the result, and is it safe to contact partners or receive confidential messages?",
+    "why": "Addresses distress, coercion risk and a safe follow-up plan."
+   }
+  ]
+ }
 }

@@ -378,6 +378,36 @@
    "variant": "Torture survivor with chronic disabling spinal and pelvic pain unresponsive to analgesics",
    "clue": "History of physical beatings in detention; severe nightmare disturbance; marked physical guarding during exam.",
    "action": "Validate trauma history without forced disclosure; refer to specialized torture/trauma service (e.g. STARTTS/Foundation House); avoid aggressive opioid prescribing."
+  },
+  {
+   "variant": "Child",
+   "ddx": "Iron deficiency anaemia, Latent tuberculosis infection",
+   "clue": "Assess growth, diet and TB contacts; use age-appropriate TB testing and arrange vaccination catch-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Iron deficiency anaemia, Chronic hepatitis B",
+   "clue": "Arrange timely antenatal or postnatal care, blood count and hepatitis B screening; discuss medication safety with the maternity service.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a Strongyloides-endemic region",
+   "ddx": "Strongyloidiasis",
+   "clue": "Ask about lifetime residence and planned immunosuppression; screen or seek specialist advice even without eosinophilia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee with freshwater exposure in a schistosomiasis-endemic region",
+   "ddx": "Schistosomiasis",
+   "clue": "Ask about swimming, bathing or wading in freshwater and consider serology.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller or recent arrival from a malaria-endemic region",
+   "ddx": "Imported malaria",
+   "clue": "Fever requires immediate hospital testing even if preventive medication was taken.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -782,6 +812,424 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What language and dialect would you prefer for your care?",
+    "answers": [
+     {
+      "answer": "I need an interpreter",
+      "pointsTo": "Language and health-system navigation barrier",
+      "why": "Arrange a credentialed interpreter and confirm any gender or privacy preference."
+     }
+    ]
+   },
+   {
+    "q": "Have you run out of a medicine you normally take?",
+    "answers": [
+     {
+      "answer": "Yes, including diabetes medicine",
+      "pointsTo": "Interrupted type 2 diabetes treatment",
+      "why": "Check the medicine, last dose, glucose and access to a replacement."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a fever since leaving or travelling through a malaria area?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Imported malaria",
+      "why": "Malaria can deteriorate rapidly and requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a persistent cough, night sweats or unexplained weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Active pulmonary tuberculosis",
+      "why": "Arrange same-day assessment and infection-control advice."
+     }
+    ]
+   },
+   {
+    "q": "Are distressing memories or sleep problems affecting daily life?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Post-traumatic stress disorder",
+      "why": "Offer a trauma-informed assessment without requiring a detailed trauma narrative."
+     }
+    ]
+   },
+   {
+    "q": "Have you lived in an area where intestinal worms are common, and are steroids planned?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Strongyloidiasis",
+      "why": "Immunosuppression can precipitate life-threatening hyperinfection."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full blood examination and ferritin",
+    "why": "Assess anaemia and eosinophilia as part of an individualised post-arrival assessment.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency; eosinophilia may suggest helminth infection.",
+    "changes": "Treat iron deficiency and investigate its cause; select parasite testing according to exposure."
+   },
+   {
+    "test": "Strongyloides IgG",
+    "why": "Screen people with relevant endemic exposure, especially before immunosuppression.",
+    "positive": "Positive IgG supports current or previous infection; a negative result does not reliably exclude infection in immunosuppression.",
+    "changes": "Arrange treatment or infectious-diseases advice; do not delay urgently needed immunosuppression while awaiting a result."
+   },
+   {
+    "test": "Schistosoma serology",
+    "why": "Assess relevant freshwater exposure in endemic regions.",
+    "positive": "Positive serology supports current or past infection.",
+    "changes": "Arrange species-directed assessment and treatment; urine or stool microscopy may detect eggs."
+   },
+   {
+    "test": "TB interferon-gamma release assay or tuberculin skin test",
+    "why": "Screen for TB infection when indicated by age, exposure and local guidance.",
+    "positive": "A positive result indicates TB infection but cannot distinguish latent from active disease.",
+    "changes": "Assess symptoms and obtain chest imaging; refer suspected active disease urgently to the TB service."
+   },
+   {
+    "test": "Chest X-ray and sputum TB nucleic acid amplification and culture",
+    "why": "Investigate suspected pulmonary TB.",
+    "positive": "Cavitation or infiltrates may be present; sputum TB PCR or culture may identify Mycobacterium tuberculosis.",
+    "changes": "Arrange infection-control precautions and urgent TB-service management; negative initial tests do not exclude TB."
+   },
+   {
+    "test": "Hepatitis B surface antigen, surface antibody and core antibody",
+    "why": "Distinguish current infection, prior infection and vaccine-associated immunity.",
+    "positive": "Reactive surface antigen indicates current infection; persistence for at least six months establishes chronic infection.",
+    "changes": "Assess liver disease and HBV DNA if infected; offer vaccination when susceptible."
+   },
+   {
+    "test": "HIV antigen/antibody, hepatitis C antibody and syphilis serology",
+    "why": "Offer confidential, consent-based screening guided by post-arrival recommendations and exposure.",
+    "positive": "Reactive screening requires confirmatory testing; detectable HCV RNA confirms current HCV infection.",
+    "changes": "Link confirmed infection to appropriate treatment, partner services and follow-up."
+   },
+   {
+    "test": "Malaria thick and thin blood films and rapid antigen test",
+    "why": "Investigate fever after exposure in a malaria-endemic area.",
+    "positive": "Parasites on blood film or a positive rapid test support malaria.",
+    "changes": "Urgent hospital treatment; repeat films under hospital guidance if initial tests are negative but suspicion remains."
+   },
+   {
+    "test": "Stool Giardia antigen or nucleic acid test",
+    "why": "Investigate persistent diarrhoea with compatible water or sanitation exposure.",
+    "positive": "Giardia antigen or nucleic acid detected.",
+    "changes": "Treat confirmed infection and address hydration."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Language and health-system navigation barrier",
+    "features": "Difficulty booking, understanding referrals or paying for care; preferred language may differ from country of origin.",
+    "discriminator": "The person identifies communication, cost or service access as the main obstacle.",
+    "tests": "Clinical assessment – no routine investigations required",
+    "expected": "A stated language, booking, transport, insurance or cost barrier.",
+    "management": "Book a credentialed interpreter; check Medicare or insurance eligibility with the relevant service, discuss likely costs and link to a refugee health nurse or social worker.",
+    "disposition": "Arrange the needed appointment and review access within 1–2 weeks; confirm state-specific fee arrangements rather than assuming a waiver."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Intrusive memories, avoidance, hyperarousal and sleep disturbance after trauma, with functional impairment.",
+    "discriminator": "Symptoms are linked to traumatic experiences and persist beyond the immediate aftermath.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A culturally informed clinical assessment supports the diagnosis.",
+    "management": "Offer choice and safety, trauma-focused psychological treatment and referral to a FASSTT service; consider sertraline 25–50 mg orally daily for an adult when appropriate.",
+    "disposition": "Review within 1–2 weeks, sooner after starting medicine or if risk increases; immediate crisis assessment for imminent self-harm."
+   },
+   {
+    "tier": "common",
+    "condition": "Interrupted type 2 diabetes treatment",
+    "features": "Known diabetes with missed medicines, thirst, polyuria or rising glucose.",
+    "discriminator": "Recent interruption of a verified diabetes regimen or inability to obtain supplies.",
+    "tests": "Capillary glucose, HbA1c and renal function",
+    "expected": "Raised glucose or HbA1c; renal function guides medicine choice.",
+    "management": "Reconcile prior medicines and restore an affordable regimen; metformin 500 mg orally once daily with food may be restarted in an appropriate adult and titrated to tolerance.",
+    "disposition": "Review within 1 week; send to ED immediately for suspected ketoacidosis, marked dehydration or altered consciousness."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor or reduced exercise tolerance; dietary restriction, menstrual loss or gastrointestinal blood loss may be present.",
+    "discriminator": "Low ferritin supports depleted iron stores.",
+    "tests": "Full blood examination and ferritin",
+    "expected": "Low haemoglobin and ferritin, often with microcytosis.",
+    "management": "Treat the cause and offer oral ferrous sulfate providing 65 mg elemental iron once daily or on alternate days if appropriate.",
+    "disposition": "Review tolerance and blood count in 2–4 weeks; urgently assess severe symptoms or active bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic hepatitis B",
+    "features": "Often asymptomatic; exposure may have occurred at birth or in childhood in an endemic region.",
+    "discriminator": "Hepatitis B surface antigen remains positive for at least six months.",
+    "tests": "Hepatitis B serology, liver tests and HBV DNA",
+    "expected": "Persistent HBsAg positivity; HBV DNA quantifies viral replication.",
+    "management": "Stage liver disease, assess household contacts and offer vaccination to susceptible contacts; antiviral treatment depends on disease assessment.",
+    "disposition": "Arrange GP or hepatitis-service review within 2–4 weeks; refer urgently for jaundice, confusion or other decompensation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Latent tuberculosis infection",
+    "features": "TB exposure or birth in a high-incidence setting without symptoms of active TB.",
+    "discriminator": "Positive TB infection test after active disease has been excluded.",
+    "tests": "IGRA or tuberculin skin test and chest X-ray",
+    "expected": "Positive IGRA or tuberculin test with no evidence of active TB on clinical assessment and imaging.",
+    "management": "Discuss preventive treatment with the TB service after excluding active disease; check drug interactions before a rifampicin-based regimen.",
+    "disposition": "Refer to the local TB service routinely; expedite if immunosuppression is planned."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Schistosomiasis",
+    "features": "Prior freshwater contact in an endemic region; haematuria or eosinophilia may occur.",
+    "discriminator": "Freshwater exposure with schistosoma serology or egg detection.",
+    "tests": "Schistosoma serology and exposure-directed urine or stool microscopy",
+    "expected": "Positive serology or characteristic eggs in urine or stool.",
+    "management": "Arrange species-directed praziquantel treatment and assess for urinary or hepatic complications.",
+    "disposition": "Review results within 2–4 weeks and refer to infectious diseases for treatment planning."
+   },
+   {
+    "tier": "rare",
+    "condition": "Leprosy",
+    "features": "Persistent pale or reddish skin patch with reduced sensation, sometimes with thickened peripheral nerves.",
+    "discriminator": "Sensory loss in a chronic skin lesion after residence in an endemic area.",
+    "tests": "Specialist skin assessment and skin biopsy or slit-skin smear",
+    "expected": "Biopsy or smear may demonstrate findings consistent with Mycobacterium leprae infection.",
+    "management": "Protect insensate skin and arrange specialist multidrug treatment; avoid starting an unverified regimen.",
+    "disposition": "Refer to infectious diseases or dermatology promptly, particularly if there is nerve weakness or eye involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active pulmonary tuberculosis",
+    "features": "Persistent cough, weight loss, night sweats or haemoptysis; symptoms may be subtle.",
+    "discriminator": "Compatible symptoms with pulmonary imaging or microbiology suggestive of TB.",
+    "tests": "Chest X-ray and sputum TB PCR, smear and culture",
+    "expected": "Infiltrates or cavitation may be present; sputum PCR or culture may be positive.",
+    "management": "Apply local airborne precautions, notify the TB service and arrange TB-directed multidrug treatment through that service.",
+    "disposition": "Same-day TB-service or hospital assessment; ED for severe haemoptysis or respiratory distress."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Imported malaria",
+    "features": "Fever after residence or travel in a malaria-endemic area, sometimes with headache, rigors or vomiting.",
+    "discriminator": "Recent endemic exposure with fever, even if prophylaxis was taken.",
+    "tests": "Urgent thick and thin blood films and malaria rapid antigen test",
+    "expected": "Malaria parasites on film or a positive antigen test; initial testing can be negative.",
+    "management": "Arrange immediate hospital assessment and species- and severity-directed antimalarial treatment.",
+    "disposition": "ED immediately; call 000 for confusion, collapse or severe illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Strongyloidiasis",
+    "features": "May be asymptomatic or present with intermittent abdominal symptoms, eosinophilia or a rapidly migrating urticarial rash.",
+    "discriminator": "Endemic exposure with positive Strongyloides serology; systemic steroids can trigger hyperinfection.",
+    "tests": "Strongyloides IgG; stool testing when symptomatic or hyperinfection is suspected",
+    "expected": "Positive IgG or larvae detected in stool; eosinophilia may be absent.",
+    "management": "For uncomplicated infection, ivermectin 200 micrograms/kg orally as a single dose may be used; confirm the regimen and repeat dosing with local guidance. Obtain specialist advice before treatment if Loa loa exposure is possible.",
+    "disposition": "Review treatment and arrange serological follow-up at 6–12 months; suspected hyperinfection requires emergency hospital care."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Giardiasis",
+    "features": "Persistent loose, greasy or foul-smelling stools, bloating and weight loss after contaminated water or food exposure.",
+    "discriminator": "Stool testing detects Giardia in a person with compatible symptoms.",
+    "tests": "Stool Giardia antigen or nucleic acid test",
+    "expected": "Giardia detected.",
+    "management": "Provide oral rehydration and prescribe an appropriate antigiardial regimen using current Australian guidance.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for severe dehydration or inability to drink."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ivermectin",
+    "dose": "200 micrograms/kg",
+    "route": "oral",
+    "frequency": "single dose; confirm whether repeat dosing is indicated",
+    "duration": "uncomplicated strongyloidiasis: regimen guided by local advice",
+    "adverse": "Dizziness, nausea, itching or rash.",
+    "contraindications": "Hypersensitivity; seek specialist advice in pregnancy, small children or possible Loa loa co-infection.",
+    "monitoring": "Clinical response and Strongyloides serology at 6–12 months.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "65 mg elemental iron",
+    "route": "oral",
+    "frequency": "once daily or on alternate days",
+    "duration": "Continue after haemoglobin normalises to replenish stores, guided by ferritin.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Full blood examination and ferritin; assess tolerance and response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "once daily with food initially",
+    "duration": "Ongoing if appropriate; titrate to response and tolerance.",
+    "adverse": "Gastrointestinal upset; rare lactic acidosis.",
+    "contraindications": "eGFR below 30 mL/min/1.73 m²; temporarily withhold during significant acute illness or dehydration.",
+    "monitoring": "Renal function, glucose and HbA1c; assess vitamin B12 with long-term use when indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25–50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise and review response.",
+    "adverse": "Nausea, sleep disturbance, sexual dysfunction and initial agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; check interactions and bipolar history.",
+    "monitoring": "Mood, agitation and suicidal thoughts, especially after starting or changing dose; consider sodium monitoring in older adults.",
+    "source": "Australian Medicines Handbook; Phoenix Australia PTSD Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, major haemoptysis, confusion or immediate danger of self-harm; request an interpreter.",
+    "Go to ED immediately for fever after malaria exposure, suspected diabetes ketoacidosis or severe dehydration.",
+    "Seek emergency assessment for suspected Strongyloides hyperinfection, especially after immunosuppression."
+   ],
+   "amber": [
+    "Arrange same-day assessment for persistent cough with weight loss or night sweats; tell the service before arrival if TB is suspected.",
+    "Contact the GP promptly if essential medicines are running out, symptoms worsen or a referral cannot be accessed."
+   ],
+   "green": [
+    "Book a follow-up with an interpreter to review results, costs, referrals and the vaccination plan.",
+    "Keep copies of prescriptions, vaccination records and appointment details; ask the clinic if transport or medicine costs are a barrier."
+   ]
+  },
+  "pearls": [
+   "Ask permission before discussing traumatic experiences; disclosure of details is not required to offer support.",
+   "Use a credentialed interpreter for clinical discussions. TIS funding depends on service and eligibility; confirm arrangements rather than promising all interpreting is free.",
+   "A missing Medicare card does not by itself establish ineligibility. Check current eligibility, insurance and local hardship or fee-waiver policies.",
+   "Explain confidentiality and its legal limits; do not promise that information can never be disclosed.",
+   "Select screening by age, exposure, prior treatment and clinical need. A normal eosinophil count or negative Strongyloides serology does not reliably exclude infection.",
+   "A positive IGRA does not distinguish latent from active TB; a BCG scar is not a reliable test of TB immunity or disease.",
+   "Translate and assess documented overseas vaccinations, create an individual catch-up schedule and record eligible verified doses on the AIR."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Iron deficiency anaemia, Latent tuberculosis infection",
+    "clue": "Assess growth, diet and TB contacts; use age-appropriate TB testing and arrange vaccination catch-up."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Iron deficiency anaemia, Chronic hepatitis B",
+    "clue": "Arrange timely antenatal or postnatal care, blood count and hepatitis B screening; discuss medication safety with the maternity service."
+   },
+   {
+    "variant": "Migrant or refugee from a Strongyloides-endemic region",
+    "ddx": "Strongyloidiasis",
+    "clue": "Ask about lifetime residence and planned immunosuppression; screen or seek specialist advice even without eosinophilia."
+   },
+   {
+    "variant": "Migrant or refugee with freshwater exposure in a schistosomiasis-endemic region",
+    "ddx": "Schistosomiasis",
+    "clue": "Ask about swimming, bathing or wading in freshwater and consider serology."
+   },
+   {
+    "variant": "Returned traveller or recent arrival from a malaria-endemic region",
+    "ddx": "Imported malaria",
+    "clue": "Fever requires immediate hospital testing even if preventive medication was taken."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate request",
+    "q": "What care or service are you hoping to access, and what is most urgent for you today?",
+    "why": "Prioritises the person's own goals."
+   },
+   {
+    "area": "Communication",
+    "q": "Which language and dialect do you prefer, and do you have an interpreter gender or confidentiality preference?",
+    "why": "Enables safe, acceptable communication."
+   },
+   {
+    "area": "Current access",
+    "q": "Do you already have a GP, specialist, refugee health nurse or caseworker, and where has the process become difficult?",
+    "why": "Identifies the specific navigation gap."
+   },
+   {
+    "area": "Costs and eligibility",
+    "q": "What Medicare, visa, insurance or hospital documents do you have, and are consultation, medicine or transport costs a barrier?",
+    "why": "Guides an individual eligibility and affordability check without assuming entitlement."
+   },
+   {
+    "area": "Migration and exposure",
+    "q": "Where have you lived or travelled, including transit countries, and when did you arrive in Australia?",
+    "why": "Guides exposure-based screening and referral."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you had fever, persistent cough, coughing blood, night sweats or unexplained weight loss, and when did these start?",
+    "why": "Identifies possible malaria or active TB and urgency."
+   },
+   {
+    "area": "Digestive and urinary symptoms",
+    "q": "Have you had persistent diarrhoea, abdominal pain, blood in urine or contact with freshwater in an endemic area?",
+    "why": "Guides testing for giardiasis and schistosomiasis."
+   },
+   {
+    "area": "Existing conditions",
+    "q": "Which health conditions were being treated before arrival, and have symptoms changed since treatment was interrupted?",
+    "why": "Identifies destabilised chronic disease."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, injections, traditional remedies or supplements do you use, when was the last dose, and can you obtain more?",
+    "why": "Supports reconciliation, interaction checks and continuity."
+   },
+   {
+    "area": "Prior care",
+    "q": "Do you have vaccination records, test results or details of treatments given before departure or during transit?",
+    "why": "Avoids unnecessary duplication and informs catch-up care."
+   },
+   {
+    "area": "Immunosuppression",
+    "q": "Have you taken steroids or other medicines that suppress immunity, or are any planned?",
+    "why": "Changes the urgency of Strongyloides and TB assessment."
+   },
+   {
+    "area": "Emotional safety",
+    "q": "Would you like to talk about sleep, distressing memories or the effect of past events on daily life, without going into details?",
+    "why": "Offers a trauma-informed assessment with patient control."
+   },
+   {
+    "area": "Immediate mental health risk",
+    "q": "Have you felt unsafe or had thoughts of harming yourself, and do you need help staying safe now?",
+    "why": "Identifies need for immediate crisis support."
+   },
+   {
+    "area": "Social and practical needs",
+    "q": "Do you have safe housing, enough food, transport and someone you trust to help with appointments if you want support?",
+    "why": "Identifies barriers that may prevent care."
+   },
+   {
+    "area": "Privacy and follow-up",
+    "q": "What is a safe way to contact you about results, and are there people with whom you do or do not want information shared?",
+    "why": "Supports confidential, reliable follow-up."
+   }
+  ]
+ }
 }

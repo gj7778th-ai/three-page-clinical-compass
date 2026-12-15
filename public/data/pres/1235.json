@@ -260,6 +260,24 @@
    "variant": "Police Request for Medical Records Without Patient Consent",
    "presentation": "Police officer attends clinic presenting a badge and requesting medical notes of a patient involved in an assault earlier that morning.",
    "discriminator": "Absence of valid search warrant, court order, or written patient consent; GP must decline immediate release under Australian Privacy Principles and escalate to MDO/practice principal."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Child Abuse / Non-accidental injury in paediatric patients, Mongolian Spots (Congenital Dermal Melanocytosis)",
+   "clue": "Bruising in a non-mobile infant needs urgent paediatric assessment; stable blue-grey pigmentation present since birth may be congenital.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Elder Abuse (Physical assault, intentional neglect, financial exploitation), Pathological Fractures / Spontaneous Bruising mistaken for assault (Coagulopathy)",
+   "clue": "Ask privately about safety and care needs, and review anticoagulants and bleeding history without assuming either abuse or a medical cause.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Intimate Partner Violence (IPV) / Domestic Violence Physical Assault, Acute Sexual Assault / Drug-facilitated sexual assault",
+   "clue": "Assess maternal and fetal concerns when relevant and arrange urgent obstetric assessment for abdominal injury, bleeding or reduced fetal movements.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -790,6 +808,376 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who requested the documentation, and what information do they need?",
+    "answers": [
+     {
+      "answer": "The patient or their lawyer requests a factual report",
+      "pointsTo": "Factual medico-legal report",
+      "why": "Clarify scope, recipient, consent and whether existing records are needed."
+     },
+     {
+      "answer": "Police request records without consent or an apparent legal authority",
+      "pointsTo": "Confidentiality and legal advice",
+      "why": "Do not disclose solely because an officer asks; check for applicable legal authority and seek advice."
+     }
+    ]
+   },
+   {
+    "q": "Was pressure applied to your neck or was your breathing restricted?",
+    "answers": [
+     {
+      "answer": "Yes, with voice change, swallowing difficulty, neck pain or neurological symptoms",
+      "pointsTo": "Non-Fatal Strangulation / Asphyxial Assault",
+      "why": "Urgent emergency assessment is needed for airway and vascular injury."
+     },
+     {
+      "answer": "Yes, but no visible marks",
+      "pointsTo": "Non-Fatal Strangulation / Asphyxial Assault",
+      "why": "Absence of visible injury does not exclude serious harm; assess symptoms and safety."
+     }
+    ]
+   },
+   {
+    "q": "Did the incident involve sexual contact you did not agree to?",
+    "answers": [
+     {
+      "answer": "Yes, recently",
+      "pointsTo": "Acute Sexual Assault / Drug-facilitated sexual assault",
+      "why": "Time-sensitive forensic care, infection prevention and pregnancy prevention may be available."
+     }
+    ]
+   },
+   {
+    "q": "Was there a head injury, loss of consciousness, vomiting or a worsening headache?",
+    "answers": [
+     {
+      "answer": "Yes, with worsening symptoms, confusion or a neurological deficit",
+      "pointsTo": "Traumatic Intracranial Haematoma",
+      "why": "Urgent emergency assessment and brain imaging may be required."
+     }
+    ]
+   },
+   {
+    "q": "Are you or any children in immediate danger?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate safety",
+      "why": "Call 000 when there is immediate danger; arrange a private safety response."
+     },
+     {
+      "answer": "No immediate danger, but violence or coercion is ongoing",
+      "pointsTo": "Intimate Partner Violence / Domestic Violence Physical Assault",
+      "why": "Offer a confidential safety plan and specialist support."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Consented body map and scaled photographs",
+    "why": "Record location, dimensions and appearance of injuries contemporaneously.",
+    "positive": "Visible lesion documented with anatomical location, measurements and description.",
+    "changes": "Supports an accurate factual record; appearance alone does not establish perpetrator or precise injury age."
+   },
+   {
+    "test": "CT angiography of the neck",
+    "why": "Emergency clinicians select imaging when findings after neck compression raise concern for vascular injury.",
+    "positive": "Arterial intimal flap, luminal narrowing, occlusion or pseudoaneurysm.",
+    "changes": "Urgent specialist management of suspected dissection; imaging is not automatic for every presentation."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Assess concerning traumatic head-injury features using applicable emergency imaging criteria.",
+    "positive": "Extra-axial or intracranial haemorrhage.",
+    "changes": "Emergency observation and neurosurgical consultation as indicated."
+   },
+   {
+    "test": "Forensic blood or urine sampling",
+    "why": "Consider promptly after suspected drug-facilitated assault, with consent and advice from the forensic service.",
+    "positive": "Detection of a substance in a properly collected specimen.",
+    "changes": "May inform clinical care and forensic interpretation; a negative result does not exclude exposure."
+   },
+   {
+    "test": "Full blood count and coagulation studies",
+    "why": "Investigate unexplained or disproportionate bruising when clinically indicated.",
+    "positive": "Thrombocytopenia or prolonged clotting time may suggest a bleeding disorder.",
+    "changes": "Directs further investigation or haematology referral; normal results do not exclude all bleeding disorders or abuse."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Intimate Partner Violence (IPV) / Domestic Violence Physical Assault",
+    "features": "Reported assault or coercive control; injuries may occur at multiple sites.",
+    "discriminator": "Private disclosure of partner violence or escalating threats; injury pattern alone cannot identify the perpetrator.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Record the patient's account and any findings separately; absence of visible injury does not exclude violence.",
+    "management": "Treat injuries; for suitable adults, paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g in 24 hours. Offer confidential safety planning and 1800RESPECT.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange a safe GP review within 48–72 hours and offer specialist family violence referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Motor Vehicle Collision (MVC) / Compulsory Third Party (CTP) / WorkCover Injury",
+    "features": "Pain or functional limitation after a collision or workplace mechanism.",
+    "discriminator": "Document the reported mechanism, examination findings and specific work or daily activity limitations.",
+    "tests": "Targeted radiography when fracture is suspected.",
+    "expected": "Acute cortical disruption or displacement if a fracture is present.",
+    "management": "Treat the identified injury, encourage appropriate activity and rehabilitation, and provide a factual capacity certificate when requested.",
+    "disposition": "ED for major trauma or neurovascular compromise; otherwise GP review within one week."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychological Injury / Acute Stress Disorder / PTSD secondary to crime",
+    "features": "Intrusive memories, avoidance, disturbed sleep or hyperarousal after trauma.",
+    "discriminator": "Document symptom duration, functional impact and suicide risk; do not assume PTSD from distress immediately after an event.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Trauma-related symptoms and impairment assessed against the relevant diagnostic criteria.",
+    "management": "Provide supportive care and offer trauma-focused psychological treatment when indicated; avoid compulsory psychological debriefing.",
+    "disposition": "Immediate crisis or ED assessment for imminent suicide risk; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Sexual Assault / Drug-facilitated sexual assault",
+    "features": "Reported non-consensual sexual contact, with or without injury, amnesia or suspected intoxication.",
+    "discriminator": "Time since contact affects forensic sampling, HIV post-exposure prophylaxis and pregnancy-prevention options.",
+    "tests": "Offer pregnancy testing, infection testing and consented forensic sampling guided by the specialist service.",
+    "expected": "A pregnancy test may be positive for an existing pregnancy; a negative immediate test does not exclude pregnancy from the recent event.",
+    "management": "Offer urgent specialist care without requiring police reporting. If pregnancy is possible, consider ulipristal acetate 30 mg orally once within 120 hours when appropriate; assess HIV prophylaxis urgently within 72 hours.",
+    "disposition": "Same-day sexual assault service or ED; arrange follow-up for results, repeat testing and support."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Child Abuse / Non-accidental injury in paediatric patients",
+    "features": "Unexplained injury, neglect or an account inconsistent with developmental ability.",
+    "discriminator": "Bruising or fracture in a non-mobile infant warrants urgent assessment; document the account without assuming causation.",
+    "tests": "Paediatric-directed imaging and bleeding-disorder investigations when indicated.",
+    "expected": "Imaging may demonstrate an acute fracture or additional injuries; findings require specialist interpretation.",
+    "management": "Treat injuries, protect the child and consult the local child protection team; comply with jurisdiction-specific reporting duties.",
+    "disposition": "Urgent same-day paediatric hospital assessment for a non-mobile infant with suspicious injury or any serious injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Elder Abuse (Physical assault, intentional neglect, financial exploitation)",
+    "features": "Reported mistreatment, unmet care needs, injuries or a controlling caregiver.",
+    "discriminator": "A private discussion may reveal coercion, withheld care or financial control; capacity is decision-specific.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Document the person's account, observed injuries and relevant care needs objectively.",
+    "management": "Treat injuries and unmet medical needs; support decision-making and offer safeguarding or elder-abuse service referral.",
+    "disposition": "ED for serious injury or unsafe acute medical condition; otherwise arrange a safe GP review within 48–72 hours."
+   },
+   {
+    "tier": "rare",
+    "condition": "Extrinsic Chemical or Biological Poisoning",
+    "features": "Unexpected sedation, confusion or other acute toxicity after a suspected exposure.",
+    "discriminator": "A sudden unexplained change in consciousness or symptoms after a specific exposure warrants urgent toxicology assessment.",
+    "tests": "Clinical toxicology tests and consented forensic specimens as advised by the treating and forensic services.",
+    "expected": "A specific substance may be detected; routine screens can miss relevant agents.",
+    "management": "Stabilise airway and breathing; do not induce vomiting. Contact the Poisons Information Centre on 13 11 26.",
+    "disposition": "Call 000 for reduced consciousness, breathing difficulty or deterioration; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Traumatic Asphyxia / Positional Asphyxia in police custody",
+    "features": "Breathing restriction during restraint or compression, with collapse or altered consciousness.",
+    "discriminator": "Respiratory distress or cyanosis during or after restraint is an emergency, even if external injury is limited.",
+    "tests": "Emergency blood gas, ECG and renal function testing as clinically indicated.",
+    "expected": "Hypoxaemia or acidosis may be present; elevated creatine kinase may indicate associated muscle injury.",
+    "management": "Remove restrictive pressure, initiate resuscitation and provide oxygen as clinically indicated.",
+    "disposition": "Call 000 for immediate ED transfer and possible intensive care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-Fatal Strangulation (NFS) / Asphyxial Assault",
+    "features": "Reported neck compression with neck pain, voice change, dysphagia, breathing difficulty or neurological symptoms.",
+    "discriminator": "Serious airway or vascular injury can occur without visible neck marks.",
+    "tests": "Emergency airway and neurological assessment; CT angiography when indicated by the emergency assessment.",
+    "expected": "An arterial flap or narrowing may indicate dissection; imaging can be normal despite symptoms.",
+    "management": "Prioritise airway and neurological assessment; do not delay transfer for documentation.",
+    "disposition": "Call 000 for stridor, breathing compromise, neurological deficit or deterioration; symptomatic patients require urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Traumatic Intracranial Haematoma (Extradural / Subdural)",
+    "features": "Head injury followed by worsening headache, vomiting, confusion, reduced consciousness or focal deficit.",
+    "discriminator": "Deterioration may follow an initially alert period; anticoagulant use increases concern.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "An extra-axial or intracranial collection consistent with haemorrhage.",
+    "management": "Maintain airway and circulation and arrange emergency neurosurgical assessment as indicated.",
+    "disposition": "Call 000 for reduced consciousness, focal deficit or deterioration; urgent ED assessment for concerning symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pathological Fractures / Spontaneous Bruising mistaken for assault (Coagulopathy)",
+    "features": "Spontaneous or disproportionate bruising, mucosal bleeding, or a personal or family bleeding history.",
+    "discriminator": "Bleeding symptoms or anticoagulant use may suggest a bleeding disorder but do not exclude inflicted injury.",
+    "tests": "Full blood count, coagulation studies and further tests guided by history.",
+    "expected": "Thrombocytopenia or abnormal coagulation may be found; normal initial tests do not exclude von Willebrand disease or all platelet disorders.",
+    "management": "Treat significant bleeding and seek haematology advice; do not empirically reverse anticoagulation without assessing the situation.",
+    "disposition": "ED for major bleeding; otherwise GP review of results within days and haematology referral when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mongolian Spots (Congenital Dermal Melanocytosis)",
+    "features": "Flat blue-grey macules, often over the lumbosacral area, present from birth or early infancy.",
+    "discriminator": "Stable, non-tender pigmentation without swelling is characteristic; examine for other injuries when indicated.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic stable pigmentation on examination.",
+    "management": "Document location, size and appearance; no treatment is usually required.",
+    "disposition": "Routine child-health follow-up; urgent paediatric assessment if separate concerning injuries are identified."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4000 mg in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review if pain persists",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in significant liver disease or low body weight.",
+    "monitoring": "Check total intake from all products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ulipristal acetate",
+    "dose": "30 mg",
+    "route": "Oral",
+    "frequency": "Once, as soon as possible within 120 hours of intercourse",
+    "duration": "Single dose",
+    "adverse": "Nausea, headache and altered menstrual timing.",
+    "contraindications": "Known pregnancy; assess drug interactions and suitability before use.",
+    "monitoring": "Arrange pregnancy testing and contraception follow-up; discuss timing of progestogen contraception.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence or threats, breathing difficulty, stridor, collapse, reduced consciousness, focal weakness or severe active bleeding.",
+    "After neck compression, urgent ED assessment is needed for voice or swallowing changes, neck pain or neurological symptoms.",
+    "Seek immediate crisis or ED assessment for active suicidal intent."
+   ],
+   "amber": [
+    "Arrange same-day sexual assault service or ED assessment when recent assault may require forensic care, HIV prophylaxis or emergency contraception.",
+    "Arrange urgent paediatric assessment for injury in a non-mobile infant or suspected serious child abuse.",
+    "Seek prompt review for worsening pain, headache, vomiting, wound redness or new functional impairment."
+   ],
+   "green": [
+    "Agree on a safe way to contact the patient and arrange a review, usually within 48–72 hours after recent injury.",
+    "Offer 1800RESPECT on 1800 737 732 and a confidential safety plan; police reporting is not required to access clinical care."
+   ]
+  },
+  "pearls": [
+   "Identify the treating clinician's role and separate the patient's quoted account, observed facts and clinical opinions.",
+   "Do not date bruises by colour or infer a perpetrator from an injury pattern.",
+   "Obtain consent for examination, photography and disclosure; document who may receive the report and explain possible onward disclosure.",
+   "A subpoena is not a request to send records directly to police: check its terms, production requirements and any grounds to object, with medico-legal advice.",
+   "Mandatory reporting and other disclosure duties vary by jurisdiction, profession and circumstances; check the applicable law.",
+   "A risk-screen score cannot establish safety or precisely predict homicide; respond to specific threats and clinical judgement.",
+   "Forensic care remains available after washing or changing clothes; do not delay medical care to preserve evidence.",
+   "Do not apply a universal CT angiography rule after strangulation; urgent clinical assessment determines imaging and observation.",
+   "Correct or qualify unsupported sensitivity, specificity and likelihood-ratio figures in the existing sheet before relying on them."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Child Abuse / Non-accidental injury in paediatric patients, Mongolian Spots (Congenital Dermal Melanocytosis)",
+    "clue": "Bruising in a non-mobile infant needs urgent paediatric assessment; stable blue-grey pigmentation present since birth may be congenital."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Elder Abuse (Physical assault, intentional neglect, financial exploitation), Pathological Fractures / Spontaneous Bruising mistaken for assault (Coagulopathy)",
+    "clue": "Ask privately about safety and care needs, and review anticoagulants and bleeding history without assuming either abuse or a medical cause."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Intimate Partner Violence (IPV) / Domestic Violence Physical Assault, Acute Sexual Assault / Drug-facilitated sexual assault",
+    "clue": "Assess maternal and fetal concerns when relevant and arrange urgent obstetric assessment for abdominal injury, bleeding or reduced fetal movements."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What document has been requested, by whom, for what legal process and by when?",
+    "why": "Defines the report's scope and deadline."
+   },
+   {
+    "area": "Consent and disclosure",
+    "q": "Who would you like to receive the report, and have you signed an authority specifying what may be released?",
+    "why": "Establishes consent and disclosure boundaries."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Are you and any children safe now, and can we speak privately without the person involved present?",
+    "why": "Identifies immediate danger and enables confidential discussion."
+   },
+   {
+    "area": "Chronology",
+    "q": "When did the event or events occur, and what happened in your own words?",
+    "why": "Creates a contemporaneous account without imposing an interpretation."
+   },
+   {
+    "area": "Mechanism",
+    "q": "What contact or force occurred, where on your body, and was an object or weapon involved?",
+    "why": "Guides examination and injury documentation."
+   },
+   {
+    "area": "Neck and breathing",
+    "q": "Was pressure applied to your neck or was your breathing restricted, and have you noticed voice, swallowing or breathing changes?",
+    "why": "Identifies potentially serious asphyxial injury."
+   },
+   {
+    "area": "Head injury",
+    "q": "Did you strike your head, lose consciousness, vomit or have memory loss, headache, confusion or weakness?",
+    "why": "Identifies concerning traumatic brain injury."
+   },
+   {
+    "area": "Pain and course",
+    "q": "Where is the pain or injury, when did it start, and is it improving, spreading or worsening?",
+    "why": "Guides clinical assessment and follow-up."
+   },
+   {
+    "area": "Sexual contact",
+    "q": "Did any sexual touching or penetration occur without your agreement, and when did it happen?",
+    "why": "Identifies time-sensitive care and forensic options."
+   },
+   {
+    "area": "Pregnancy and contraception",
+    "q": "If relevant, could you be pregnant, when was your last period, and what contraception are you using?",
+    "why": "Guides pregnancy testing and prevention options."
+   },
+   {
+    "area": "Substances and medications",
+    "q": "Had you taken alcohol, medicines or other substances, or noticed unexpected drowsiness or gaps in memory?",
+    "why": "Assesses intoxication, possible exposure and sampling needs without judgement."
+   },
+   {
+    "area": "Bleeding and medical history",
+    "q": "Do you take anticoagulants, bruise easily, have a bleeding disorder or have relevant previous injuries?",
+    "why": "Identifies bleeding risk and relevant clinical context."
+   },
+   {
+    "area": "Function and distress",
+    "q": "How have symptoms affected sleep, concentration, work and daily activities, and have you felt unsafe with yourself?",
+    "why": "Documents functional impact and identifies suicide risk."
+   },
+   {
+    "area": "Ongoing risk",
+    "q": "Have threats, violence, stalking or control escalated, or is there access to weapons?",
+    "why": "Informs an individualised safety plan."
+   },
+   {
+    "area": "Examination and support",
+    "q": "Would you like an examination, photographs, an interpreter or a support person, and is there a safe way for us to contact you?",
+    "why": "Supports informed choice, accessibility and confidential follow-up."
+   }
+  ]
+ }
 }

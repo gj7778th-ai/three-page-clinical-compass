@@ -703,9 +703,397 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Anxiety disorder; depression; situational stress; sleep disorder; polypharmacy; frailty-related causes · Less common: Bipolar disorder; substance-induced disorder; thyroid disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Suicide risk; psychosis with unsafe behaviour; delirium; encephalitis; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Immune thrombocytopenia, Haemolytic uraemic syndrome, Acute leukaemia",
+   "clue": "Ask about a recent viral illness or bloody diarrhoea; fever with a non-blanching rash requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Gestational thrombocytopenia, HELLP syndrome, Immune thrombocytopenia",
+   "clue": "Check blood pressure, urine protein, FBC, liver enzymes and haemolysis markers; symptoms or abnormal results may require immediate maternity assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Drug-induced thrombocytopenia, Acute leukaemia",
+   "clue": "Review all medicines and the blood film; additional cytopenias or dysplasia also raise concern for myelodysplastic syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Viral infection-associated thrombocytopenia, Cirrhosis with hypersplenism",
+   "clue": "Offer confidential HIV, hepatitis B and hepatitis C testing based on exposure and previous testing.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the low count present on previous blood tests?",
+    "answers": [
+     {
+      "answer": "New or rapidly falling",
+      "pointsTo": "Acute drug-induced thrombocytopenia, infection or thrombotic microangiopathy",
+      "why": "The rate of decline changes urgency and the likely causes."
+     },
+     {
+      "answer": "Stable for years",
+      "pointsTo": "Chronic ITP, liver disease or inherited thrombocytopenia",
+      "why": "Previous counts and family history help distinguish longstanding causes."
+     }
+    ]
+   },
+   {
+    "q": "Have you had heparin in the past few weeks, and do you have a new painful swollen limb or breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Heparin-induced thrombocytopenia",
+      "why": "HIT can cause thrombosis despite a low platelet count and needs immediate assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or recently postpartum, and have you had headache, visual symptoms or upper abdominal pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "HELLP syndrome",
+      "why": "HELLP can evolve rapidly and requires emergency obstetric assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bloody diarrhoea or noticed reduced urine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Haemolytic uraemic syndrome",
+      "why": "A diarrhoeal prodrome and acute kidney injury suggest HUS."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Repeat FBC and peripheral blood film; citrate sample if clumping is present",
+    "why": "Confirm the count and assess other cell lines and morphology.",
+    "positive": "EDTA platelet clumps with a normal citrate count indicate pseudothrombocytopenia; blasts, schistocytes or other cytopenias suggest serious pathology.",
+    "changes": "Escalate urgently for blasts, schistocytes or significant additional cytopenias; a normal citrate count avoids unnecessary thrombocytopenia treatment."
+   },
+   {
+    "test": "LDH, bilirubin, haptoglobin, reticulocytes and creatinine",
+    "why": "Assess for haemolysis and kidney injury when thrombotic microangiopathy is suspected.",
+    "positive": "Raised LDH and indirect bilirubin, low haptoglobin and schistocytes support microangiopathic haemolysis; creatinine may be elevated.",
+    "changes": "Suspected TTP or HUS requires immediate ED and specialist assessment; do not wait for all results."
+   },
+   {
+    "test": "PT, APTT, fibrinogen and D-dimer",
+    "why": "Assess for consumptive coagulopathy in a systemically unwell patient.",
+    "positive": "Prolonged clotting times, raised D-dimer and falling fibrinogen support DIC.",
+    "changes": "Urgent hospital management of the underlying trigger and bleeding risk."
+   },
+   {
+    "test": "Liver function tests and abdominal ultrasound when indicated",
+    "why": "Assess liver disease and splenic sequestration.",
+    "positive": "Features of chronic liver disease and splenomegaly support cirrhosis with hypersplenism.",
+    "changes": "Investigate the liver disease and arrange gastroenterology review."
+   },
+   {
+    "test": "HIV, hepatitis B and hepatitis C testing",
+    "why": "Identify infections associated with thrombocytopenia or liver disease, with consent.",
+    "positive": "HIV antigen/antibody, hepatitis B surface antigen or hepatitis C antibody with detectable HCV RNA.",
+    "changes": "Arrange infection-specific assessment and treatment; a positive HCV antibody alone does not establish current infection."
+   },
+   {
+    "test": "Vitamin B12 and folate",
+    "why": "Assess a reversible cause of marrow impairment, particularly with macrocytosis or dietary risk.",
+    "positive": "Low B12 or folate, sometimes with macrocytosis or additional cytopenias.",
+    "changes": "Replace the deficient vitamin and investigate its cause; assess B12 before giving folate alone."
+   },
+   {
+    "test": "ANA and anti-dsDNA when lupus is clinically suspected",
+    "why": "Investigate a possible secondary cause of immune thrombocytopenia.",
+    "positive": "Positive ANA with disease-specific antibodies and compatible clinical features supports SLE.",
+    "changes": "Arrange rheumatology and haematology assessment; a positive ANA alone does not diagnose SLE."
+   },
+   {
+    "test": "H. pylori stool antigen or urea breath test when indicated",
+    "why": "Identify a treatable infection in selected patients with ITP.",
+    "positive": "Positive stool antigen or urea breath test indicates active infection.",
+    "changes": "Treat with an appropriate Australian eradication regimen and confirm eradication after treatment."
+   },
+   {
+    "test": "Bone marrow assessment by haematology",
+    "why": "Investigate unexplained additional cytopenias or abnormal cells suggesting marrow disease.",
+    "positive": "Hypocellular marrow supports aplastic anaemia; dysplasia may support myelodysplastic syndrome; blasts may identify acute leukaemia.",
+    "changes": "Directs disease-specific specialist treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Immune thrombocytopenia",
+    "features": "Isolated thrombocytopenia, sometimes with petechiae or mucosal bleeding and sometimes following a viral illness.",
+    "discriminator": "Otherwise normal blood count and film, without another evident cause; ITP is a diagnosis of exclusion.",
+    "tests": "FBC, blood film and targeted secondary-cause testing.",
+    "expected": "Low platelets with otherwise preserved cell lines and no clumping or blasts.",
+    "management": "Observe if appropriate; for adults requiring treatment, haematology may use prednisolone 1 mg/kg orally daily with a planned taper.",
+    "disposition": "Urgent haematology or ED for significant bleeding or very low platelets; otherwise arrange haematology review and repeat FBC according to count and trajectory."
+   },
+   {
+    "tier": "common",
+    "condition": "Gestational thrombocytopenia",
+    "features": "Mild thrombocytopenia arising in later pregnancy in an otherwise well patient.",
+    "discriminator": "Usually platelet count above 70 × 10^9/L, with no pre-pregnancy thrombocytopenia or other concerning findings.",
+    "tests": "FBC and blood film; assess blood pressure and pregnancy-specific causes.",
+    "expected": "Isolated mild thrombocytopenia without haemolysis or abnormal liver tests.",
+    "management": "Observation and serial FBC through pregnancy; no specific drug treatment is usually needed.",
+    "disposition": "Discuss with the maternity team; earlier obstetric or haematology review for a falling count, count below 100 × 10^9/L or atypical features."
+   },
+   {
+    "tier": "common",
+    "condition": "Drug-induced thrombocytopenia",
+    "features": "A fall after a new drug or re-exposure, including quinine, sulfonamides or heparin.",
+    "discriminator": "Temporal relationship to exposure; heparin-induced thrombocytopenia can cause new thrombosis rather than bleeding.",
+    "tests": "Serial FBC and film; if HIT is suspected, clinical probability assessment and HIT testing with specialist advice.",
+    "expected": "Platelet recovery after withdrawal supports drug causation; HIT testing may detect platelet factor 4 antibodies.",
+    "management": "Stop the suspected causative drug after urgent clinical assessment. If HIT is suspected, stop all heparin and obtain immediate specialist advice about non-heparin anticoagulation.",
+    "disposition": "Suspected HIT or new thrombosis: immediate ED assessment. Otherwise repeat FBC within 2–3 days and review sooner for bleeding or a falling count."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral infection-associated thrombocytopenia",
+    "features": "Thrombocytopenia with a compatible acute viral illness or chronic HIV, hepatitis B or hepatitis C infection.",
+    "discriminator": "Viral symptoms, exposure history or evidence of chronic infection directs testing.",
+    "tests": "FBC and targeted HIV, hepatitis B, hepatitis C or EBV/CMV testing.",
+    "expected": "Evidence of the relevant acute or chronic viral infection.",
+    "management": "Treat the identified infection when indicated and avoid unnecessary platelet-impairing medicines.",
+    "disposition": "GP review with repeat FBC within days to a week according to severity; refer to the appropriate infection specialist for confirmed chronic infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cirrhosis with hypersplenism",
+    "features": "Thrombocytopenia with splenomegaly or signs of chronic liver disease.",
+    "discriminator": "Splenic enlargement and evidence of portal hypertension support sequestration.",
+    "tests": "Liver tests, coagulation profile and abdominal ultrasound.",
+    "expected": "Cirrhotic liver morphology and splenomegaly, sometimes with abnormal liver tests or INR.",
+    "management": "Treat the underlying liver disease and avoid alcohol; specialist planning is needed before invasive procedures.",
+    "disposition": "Arrange gastroenterology or hepatology review; ED for gastrointestinal bleeding, confusion or other acute decompensation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin B12 or folate deficiency",
+    "features": "Macrocytosis, dietary risk or additional cytopenias; B12 deficiency may also cause neuropathy.",
+    "discriminator": "Low vitamin level and a compatible blood film distinguish nutritional marrow impairment.",
+    "tests": "FBC, film, vitamin B12 and folate.",
+    "expected": "Low B12 or folate, often with macrocytosis and hypersegmented neutrophils.",
+    "management": "Replace the deficient vitamin and investigate the cause; do not treat suspected B12 deficiency with folate alone.",
+    "disposition": "GP review and repeat FBC in 1–2 weeks; urgent assessment for severe cytopenias or progressive neurological symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pseudothrombocytopenia",
+    "features": "An unexpectedly low automated count in an otherwise well patient.",
+    "discriminator": "EDTA-dependent platelet clumping causes a falsely low count.",
+    "tests": "Peripheral film and repeat platelet count in a citrate tube, with laboratory correction as appropriate.",
+    "expected": "Platelet clumps in the EDTA sample and a normal count in citrate.",
+    "management": "No platelet-directed treatment; document the laboratory artefact.",
+    "disposition": "GP review when the repeat result is available; investigate further if the count remains low."
+   },
+   {
+    "tier": "rare",
+    "condition": "Haemolytic uraemic syndrome",
+    "features": "Thrombocytopenia and haemolysis with acute kidney injury, often after diarrhoea that may be bloody.",
+    "discriminator": "Prominent kidney injury and a compatible diarrhoeal prodrome.",
+    "tests": "FBC and film, haemolysis markers, creatinine and stool testing for Shiga toxin when indicated.",
+    "expected": "Schistocytes, haemolysis and raised creatinine; stool testing may identify Shiga toxin.",
+    "management": "Urgent hospital supportive care with renal and haematology input.",
+    "disposition": "Immediate ED transfer; do not wait for stool results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thrombotic thrombocytopenic purpura",
+    "features": "Thrombocytopenia with microangiopathic haemolysis; neurological symptoms, fever or kidney abnormalities may occur.",
+    "discriminator": "Schistocytes and haemolysis with thrombocytopenia; the full classic symptom pattern need not be present.",
+    "tests": "Urgent FBC and film, LDH, bilirubin, haptoglobin, creatinine and ADAMTS13 testing.",
+    "expected": "Schistocytes and biochemical haemolysis; severely reduced ADAMTS13 activity supports TTP.",
+    "management": "Immediate haematology-directed plasma exchange and corticosteroids; do not delay treatment for ADAMTS13 results.",
+    "disposition": "Immediate ED transfer and haematology contact; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Disseminated intravascular coagulation",
+    "features": "Thrombocytopenia in severe systemic illness, with bleeding, thrombosis or both.",
+    "discriminator": "Consumption of platelets and clotting factors in a compatible setting such as sepsis.",
+    "tests": "FBC and film, PT, APTT, fibrinogen and D-dimer.",
+    "expected": "Falling platelets, raised D-dimer, prolonged clotting times and potentially low fibrinogen.",
+    "management": "Urgently treat the trigger in hospital; blood products are guided by bleeding and specialist advice.",
+    "disposition": "Immediate ED transfer; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "Fatigue, infection, bruising, bone pain or constitutional symptoms with thrombocytopenia.",
+    "discriminator": "Blasts or additional cytopenias raise concern for marrow infiltration; their absence does not reliably exclude leukaemia.",
+    "tests": "Urgent FBC and blood film; haematology-directed bone marrow assessment.",
+    "expected": "Blasts may be seen on blood film or marrow examination; anaemia or neutropenia may coexist.",
+    "management": "Urgent haematology-directed assessment and treatment; avoid delaying referral for confirmatory tests.",
+    "disposition": "Same-day haematology discussion; ED for fever, significant bleeding or clinical instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "HELLP syndrome",
+    "features": "Pregnancy or postpartum thrombocytopenia with haemolysis and liver injury; headache, visual symptoms or right upper abdominal pain may occur.",
+    "discriminator": "Haemolysis and elevated liver enzymes distinguish it from uncomplicated gestational thrombocytopenia.",
+    "tests": "Blood pressure, urine protein, FBC and film, liver enzymes, LDH and renal function.",
+    "expected": "Low platelets with elevated liver enzymes and evidence of haemolysis; hypertension or proteinuria may be present.",
+    "management": "Immediate obstetric-led hospital stabilisation and delivery planning.",
+    "disposition": "Immediate maternity emergency or ED assessment; call 000 if unstable."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "prednisolone",
+    "dose": "1 mg/kg daily, maximum 80 mg daily",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Specialist-directed short course and taper for ITP; avoid a prolonged course.",
+    "adverse": "Hyperglycaemia, insomnia, mood change and infection risk.",
+    "contraindications": "Systemic fungal infection; assess other infection risks before treatment.",
+    "monitoring": "FBC, blood glucose, blood pressure and adverse effects.",
+    "source": "Australian Medicines Handbook, prednisolone; Therapeutic Guidelines, haematology."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for uncontrolled bleeding, collapse, a sudden severe headache, new neurological symptoms or suspected shock.",
+    "Immediate ED or maternity emergency assessment for significant mucosal bleeding, suspected TTP, HUS, DIC, HIT with thrombosis or HELLP.",
+    "A platelet count below 10 × 10^9/L requires emergency assessment even without obvious bleeding."
+   ],
+   "amber": [
+    "Same-day clinical assessment and haematology discussion for platelets below 20 × 10^9/L, a rapidly falling count, new mucosal bleeding, schistocytes, blasts or additional cytopenias.",
+    "Arrange prompt review for new petechiae, increasing bruising, fever or a concerning result; timing depends on count, trend and clinical state."
+   ],
+   "green": [
+    "For stable mild thrombocytopenia, agree on a dated repeat FBC and result-review plan.",
+    "Avoid non-prescribed aspirin and NSAIDs and activities with a high risk of head injury; seek advice before changing prescribed antiplatelet or anticoagulant therapy."
+   ]
+  },
+  "pearls": [
+   "A normal initial film does not reliably exclude early TTP; repeat testing and urgent specialist assessment are warranted if suspicion remains high.",
+   "Normal blood pressure or absent proteinuria does not reliably exclude HELLP.",
+   "Alcohol can directly suppress marrow; ask about intake and reassess the count after reduction or abstinence.",
+   "Consider SLE, active H. pylori infection or recent vaccination as potential associations with immune thrombocytopenia when the history supports them.",
+   "Consider aplastic anaemia or myelodysplastic syndrome when thrombocytopenia accompanies other cytopenias or abnormal film findings.",
+   "Inherited thrombocytopenia is a consideration with lifelong low counts or a family history, even without major bleeding."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Immune thrombocytopenia, Haemolytic uraemic syndrome, Acute leukaemia",
+    "clue": "Ask about a recent viral illness or bloody diarrhoea; fever with a non-blanching rash requires emergency assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Gestational thrombocytopenia, HELLP syndrome, Immune thrombocytopenia",
+    "clue": "Check blood pressure, urine protein, FBC, liver enzymes and haemolysis markers; symptoms or abnormal results may require immediate maternity assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Drug-induced thrombocytopenia, Acute leukaemia",
+    "clue": "Review all medicines and the blood film; additional cytopenias or dysplasia also raise concern for myelodysplastic syndrome."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Viral infection-associated thrombocytopenia, Cirrhosis with hypersplenism",
+    "clue": "Offer confidential HIV, hepatitis B and hepatitis C testing based on exposure and previous testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When was the low platelet count first found, what was the value, and have previous counts been normal?",
+    "why": "Establishes severity, duration and rate of change."
+   },
+   {
+    "area": "Skin and mucosal bleeding",
+    "q": "Have you noticed pinpoint spots, unexplained bruises, gum bleeding, nosebleeds or blood blisters in your mouth?",
+    "why": "Identifies platelet-type bleeding and high-risk wet purpura."
+   },
+   {
+    "area": "Major bleeding",
+    "q": "Have you had black stools, blood in vomit or urine, heavy menstrual bleeding, or bleeding that is difficult to stop?",
+    "why": "Detects potentially significant blood loss."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed a sudden severe headache, confusion, weakness, visual change or a seizure?",
+    "why": "Raises concern for intracranial bleeding or TTP."
+   },
+   {
+    "area": "Infection and systemic illness",
+    "q": "Have you had fever, a recent viral illness, a rapidly spreading rash or felt acutely very unwell?",
+    "why": "Identifies infection-related thrombocytopenia and possible sepsis."
+   },
+   {
+    "area": "Diarrhoea and kidney function",
+    "q": "Have you recently had diarrhoea, especially bloody diarrhoea, or noticed reduced urine output?",
+    "why": "Suggests HUS or acute kidney injury."
+   },
+   {
+    "area": "Medication exposure",
+    "q": "What prescription, over-the-counter and herbal products have you started or stopped recently, including quinine or tonic water?",
+    "why": "Identifies a possible drug trigger and bleeding-risk medicines."
+   },
+   {
+    "area": "Heparin and thrombosis",
+    "q": "Have you received heparin during a recent admission or procedure, and have you had a swollen painful limb, chest pain or breathlessness?",
+    "why": "Identifies possible HIT and thrombosis."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or have you recently given birth? Have you had headache, visual symptoms or upper abdominal pain?",
+    "why": "Identifies possible HELLP and the need for urgent obstetric assessment."
+   },
+   {
+    "area": "Marrow disease",
+    "q": "Have you had persistent fatigue, recurrent infections, night sweats, weight loss or bone pain?",
+    "why": "Raises concern for marrow disease or malignancy."
+   },
+   {
+    "area": "Liver disease and alcohol",
+    "q": "How many standard drinks do you have in a typical week, and have you had jaundice, abdominal swelling or known liver disease?",
+    "why": "Assesses alcohol-related marrow suppression and cirrhosis."
+   },
+   {
+    "area": "Diet and neurological symptoms",
+    "q": "What is your usual diet, and have you had numbness, imbalance or previous B12 or folate deficiency?",
+    "why": "Assesses nutritional deficiency and B12-related neurological injury."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Have you had prior hepatitis or HIV testing, injecting exposures, relevant sexual exposures, transfusions or recent travel?",
+    "why": "Guides confidential infection testing and travel-related assessment."
+   },
+   {
+    "area": "Personal and family history",
+    "q": "Have you or relatives had lifelong low platelets, excessive bleeding after procedures, autoimmune disease or splenomegaly?",
+    "why": "Helps identify inherited thrombocytopenia or a secondary cause."
+   },
+   {
+    "area": "Impact and follow-up",
+    "q": "Are bleeding or bruising affecting daily activities, and can you access repeat blood tests and urgent care if symptoms change?",
+    "why": "Supports a practical safety and follow-up plan."
+   }
+  ]
+ }
 }

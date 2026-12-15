@@ -677,6 +677,354 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "First Nations patient not registered for Closing the Gap",
+   "clue": "Ask respectfully about registration and offer culturally safe support; check current eligibility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Medicare ineligibility, Limited English proficiency or difficulty reading medicine instructions, Stigma, shame or fear of government data sharing",
+   "clue": "Check individual entitlement and preferred language; offer confidential interpreter and local refugee-service support.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Geographic isolation / pharmacy access",
+   "clue": "Check stock, travel, delivery and how long the current supply will last.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Covert financial coercion or elder abuse",
+   "clue": "When control of funds or medicines is concerning, offer a private conversation and assess safety.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you delayed filling a prescription or taken less medicine because of its cost?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Financial hardship / PBS co-payment burden",
+      "why": "Identifies a direct affordability barrier."
+     }
+    ]
+   },
+   {
+    "q": "Which language would you prefer for discussing your medicines, and would an interpreter help?",
+    "answers": [
+     {
+      "answer": "I need help understanding the instructions",
+      "pointsTo": "Limited English proficiency or difficulty reading medicine instructions",
+      "why": "Identifies a communication barrier and the need for accessible instructions."
+     }
+    ]
+   },
+   {
+    "q": "Do you have Medicare or other cover that helps pay for your medicines?",
+    "answers": [
+     {
+      "answer": "I am unsure or have no Medicare",
+      "pointsTo": "Medicare ineligibility",
+      "why": "Eligibility and local funding options need checking individually."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone prevented you from using your money or collecting your medicines?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Covert financial coercion or elder abuse",
+      "why": "May identify an immediate safety issue."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed insulin and developed vomiting, abdominal pain or rapid breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "This combination requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicine and dispensing-history reconciliation",
+    "why": "Identify what was prescribed, obtained and actually taken, including overseas and non-prescription products.",
+    "positive": "An unfilled prescription, dispensing gap or discrepancy with the patient's account.",
+    "changes": "Prioritise the missing medicine and address the stated barrier; a dispensing gap alone does not establish why doses were missed."
+   },
+   {
+    "test": "Teach-back with an interpreter when needed",
+    "why": "Check whether instructions have been communicated understandably.",
+    "positive": "The patient cannot demonstrate the intended dose or timing after explanation.",
+    "changes": "Revise the explanation, use a suitable visual or audio aid and repeat teach-back."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Assess an unwell person with diabetes, particularly after insulin interruption.",
+    "positive": "Elevated glucose and ketones suggest diabetic ketoacidosis; glucose may be less elevated with an SGLT2 inhibitor.",
+    "changes": "Arrange immediate ED assessment if ketoacidosis is suspected; do not delay transfer for testing."
+   },
+   {
+    "test": "Medicine-specific monitoring",
+    "why": "Assess the clinical effect or safety of interrupted or erratic treatment when indicated.",
+    "positive": "For example, an INR below the individual target in a person taking warfarin.",
+    "changes": "Obtain timely condition-specific advice; a result alone does not prove non-adherence or its cause."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Financial hardship / PBS co-payment burden",
+    "features": "Unfilled prescriptions or rationed doses because medicine competes with food, rent or transport.",
+    "discriminator": "Ask for the actual out-of-pocket price, including brand premiums and dose-packing fees.",
+    "tests": "Clinical assessment; review pharmacy prices and PBS Safety Net records.",
+    "expected": "Patient identifies a cost they cannot meet or a charging component that can be reduced.",
+    "management": "Check concession and Safety Net eligibility; discuss a lower-cost substitutable brand and eligible 60-day dispensing if clinically appropriate. Discuss packing fees with the pharmacy.",
+    "disposition": "Arrange access today if an essential medicine is interrupted; otherwise review dispensing and cost within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Limited English proficiency or difficulty reading medicine instructions",
+    "features": "Instructions are not understood, or the patient relies on tablet appearance rather than the label.",
+    "discriminator": "Ask preferred spoken language and preferred format; difficulty reading may persist even when material is translated.",
+    "tests": "Clinical assessment with teach-back, using a professional interpreter when needed.",
+    "expected": "Difficulty explaining or demonstrating the intended regimen.",
+    "management": "Arrange an interpreter; use demonstrated dosing and suitable pictorial, audio or translated instructions, then repeat teach-back.",
+    "disposition": "Review understanding and medicine access within 1–2 weeks; sooner for a high-risk medicine."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicare ineligibility",
+    "features": "Private medicine charges prevent treatment because PBS eligibility is absent or uncertain.",
+    "discriminator": "Check current entitlement and any insurance benefits individually; visa category alone does not establish eligibility.",
+    "tests": "Clinical assessment and entitlement or insurance verification with the patient's consent.",
+    "expected": "No current PBS entitlement or an uncovered medicine cost.",
+    "management": "Ask pharmacy for the private price and clinically suitable alternatives; contact local refugee health, hospital pharmacy or social work services about available assistance.",
+    "disposition": "Same-day assistance if essential treatment has run out; otherwise review the access plan within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Fear of adverse effects or misunderstanding chronic treatment",
+    "features": "Medicine is not started or is stopped because of a feared or experienced effect or uncertainty about why it is needed.",
+    "discriminator": "Ask which effect occurred, its timing and what the patient believes the medicine does.",
+    "tests": "Clinical assessment; investigate a suspected adverse effect only when clinically indicated.",
+    "expected": "A specific concern or adverse effect temporally linked to the medicine.",
+    "management": "Discuss benefits and harms, assess the reported effect and agree on a tolerable, affordable regimen rather than escalating treatment automatically.",
+    "disposition": "Review within 1–2 weeks, sooner for a serious adverse effect or interruption of essential treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "First Nations patient not registered for Closing the Gap",
+    "features": "An Aboriginal or Torres Strait Islander patient who may be eligible is paying more for PBS medicines than necessary.",
+    "discriminator": "Ask respectfully about registration and check eligibility and current status rather than inferring them from price.",
+    "tests": "Clinical assessment and registration check.",
+    "expected": "Eligible patient is not registered or registration cannot be confirmed.",
+    "management": "With the patient's agreement, register an eligible patient through Services Australia and confirm pharmacy access; offer Aboriginal health worker or ACCHO support.",
+    "disposition": "Arrange registration promptly and confirm dispensing within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cultural incongruence / use of traditional remedies",
+    "features": "A traditional or imported remedy is preferred to, or taken alongside, a prescribed medicine.",
+    "discriminator": "Ask what the product is intended to treat and request its container or a photograph.",
+    "tests": "Clinical assessment and product-specific interaction review.",
+    "expected": "An identified product, ingredient or belief affecting the treatment plan.",
+    "management": "Respectfully reconcile products, check known interactions and agree on safe use or alternatives; arrange targeted tests if toxicity is suspected.",
+    "disposition": "Review the reconciled regimen within 1–2 weeks; urgent assessment for suspected poisoning."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stigma, shame or fear of government data sharing",
+    "features": "The patient avoids discussing costs or using services because of embarrassment or concerns about confidentiality or immigration consequences.",
+    "discriminator": "Ask privately what information-sharing concern is preventing access; do not assume it is unfounded.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Patient identifies a particular privacy or disclosure concern.",
+    "management": "Explain confidentiality and its limits accurately, seek consent before sharing information and offer independent legal or refugee-service advice where relevant.",
+    "disposition": "Offer confidential social work or refugee-service referral promptly; review the agreed plan within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Geographic isolation / pharmacy access",
+    "features": "Travel, pharmacy hours, stock or delivery barriers prevent collection despite an affordable prescription.",
+    "discriminator": "Ask when the supply will run out and whether the pharmacy can obtain and deliver the particular medicine.",
+    "tests": "Clinical assessment and pharmacy stock or delivery check with consent.",
+    "expected": "A specific transport, stock or delivery gap.",
+    "management": "Coordinate supply with the pharmacy, plan prescriptions ahead and consider delivery or eligible 60-day dispensing where appropriate.",
+    "disposition": "Resolve an imminent interruption the same day; otherwise confirm supply within 1 week."
+   },
+   {
+    "tier": "rare",
+    "condition": "Covert financial coercion or elder abuse",
+    "features": "A carer controls funds or withholds medicines, and the patient cannot obtain treatment independently.",
+    "discriminator": "Speak to the patient alone and ask who controls money and medicine collection.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Disclosure of withheld funds, medicines or threats.",
+    "management": "Assess immediate safety, document the patient's account and preferences, and offer social work or elder-abuse support; check local reporting obligations.",
+    "disposition": "Same-day safeguarding response if danger is current; call 000 for immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Counterfeit or substandard overseas medicine",
+    "features": "Medicine obtained from an uncertain online or overseas source has unclear ingredients, labelling or quality.",
+    "discriminator": "Inspect the packaging and establish the source and actual product taken.",
+    "tests": "Clinical assessment and product identification; targeted toxicity tests if indicated.",
+    "expected": "Unverifiable source, inconsistent labelling or a suspected toxic ingredient.",
+    "management": "Discuss stopping a suspect product safely and arrange a verified supply or clinically appropriate alternative; contact the Poisons Information Centre if exposure is concerning.",
+    "disposition": "Urgent ED assessment for significant toxicity; otherwise review replacement supply within 1 week."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration or deep rapid breathing in a person with diabetes, particularly after insulin interruption.",
+    "discriminator": "An unwell patient with diabetes and elevated blood ketones needs urgent assessment even if glucose is not markedly elevated.",
+    "tests": "Capillary glucose and blood ketones; ED blood gas and electrolytes.",
+    "expected": "Ketonaemia with metabolic acidosis, usually with elevated glucose.",
+    "management": "Call 000 for suspected ketoacidosis; ED treatment includes intravenous fluids, insulin and electrolyte monitoring.",
+    "disposition": "Immediate ED transfer; do not delay for tests or funding arrangements."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication sharing and dose rationing",
+    "features": "Apparent early refill requests or persistent disease despite prescriptions because medicine is shared or stretched between household members.",
+    "discriminator": "Ask non-judgementally whether anyone else uses the medicine and whether each person has their own prescription.",
+    "tests": "Clinical assessment and medicine reconciliation.",
+    "expected": "Patient describes sharing, alternating doses or an early supply gap.",
+    "management": "Explain the risks without blame; arrange individual clinical assessment, prescriptions and affordability support for each person.",
+    "disposition": "Address interruption of high-risk treatment the same day; review separate supplies within 1 week."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, sudden weakness or confusion, a prolonged seizure, or suspected diabetic ketoacidosis.",
+    "Suspected poisoning or a severe medicine reaction requires urgent assessment; call 000 for severe symptoms."
+   ],
+   "amber": [
+    "Contact the GP or pharmacist today if insulin, an anticoagulant, an antiplatelet after stenting, an antiseizure medicine or another essential medicine has run out or is about to run out.",
+    "Ask the pharmacy about lawful emergency supply or continued dispensing; availability and eligibility depend on the medicine, circumstances and jurisdiction.",
+    "Do not double doses, share medicines or switch treatment without advice."
+   ],
+   "green": [
+    "Bring medicines, packaging and relevant receipts to review; request an interpreter or accessible format if needed.",
+    "Confirm that the agreed supply was actually obtained and that instructions make sense."
+   ]
+  },
+  "pearls": [
+   "Ask about access without assuming that a missed medicine reflects unwillingness to take it.",
+   "PBS Safety Net thresholds, concession status, 60-day eligibility and medicine prices change: check current PBS and Services Australia information.",
+   "TIS National provides interpreting services for eligible medical practitioners and pharmacies; confirm service eligibility and booking arrangements.",
+   "A Home Medicines Review may help with complex regimens when eligibility criteria are met.",
+   "Do not use the sheet's proposed ALRS score or invented test characteristics as validated evidence.",
+   "Sources for current access rules: PBS, Services Australia, TIS National and the relevant state or territory health service."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "First Nations patient not registered for Closing the Gap",
+    "clue": "Ask respectfully about registration and offer culturally safe support; check current eligibility."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Medicare ineligibility, Limited English proficiency or difficulty reading medicine instructions, Stigma, shame or fear of government data sharing",
+    "clue": "Check individual entitlement and preferred language; offer confidential interpreter and local refugee-service support."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Geographic isolation / pharmacy access",
+    "clue": "Check stock, travel, delivery and how long the current supply will last."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Covert financial coercion or elder abuse",
+    "clue": "When control of funds or medicines is concerning, offer a private conversation and assess safety."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and priorities",
+    "q": "Which medicine are you having trouble obtaining, and what would you most like help with today?",
+    "why": "Establishes the patient's immediate need."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the difficulty start, how much medicine remains, and when is the next dose due?",
+    "why": "Identifies imminent interruption."
+   },
+   {
+    "area": "Use and omissions",
+    "q": "Which doses have you missed, reduced, split or delayed, and what happened when you did?",
+    "why": "Assesses exposure and urgency without blame."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you had chest pain, severe breathlessness, confusion, seizures, or vomiting and abdominal pain since missing treatment?",
+    "why": "Identifies possible emergency complications."
+   },
+   {
+    "area": "Cost",
+    "q": "What did the pharmacy ask you to pay, and did that mean going without food, rent, transport or another essential?",
+    "why": "Identifies financial hardship and the actual cost barrier."
+   },
+   {
+    "area": "Coverage",
+    "q": "Do you have Medicare, a concession card or insurance, and do you know what medicine costs it covers?",
+    "why": "Guides an individual eligibility check."
+   },
+   {
+    "area": "Safety Net",
+    "q": "Have you kept PBS receipts or checked your family's Safety Net progress this calendar year?",
+    "why": "Identifies potential PBS cost relief."
+   },
+   {
+    "area": "Language and communication",
+    "q": "What language and format work best for discussing medicines, and would you like a professional interpreter?",
+    "why": "Supports informed and accessible communication."
+   },
+   {
+    "area": "Understanding and practical use",
+    "q": "Can you show me how you use each medicine and explain what you understand it is for?",
+    "why": "Identifies unclear instructions or technique problems."
+   },
+   {
+    "area": "Concerns and preferences",
+    "q": "Are there side effects, beliefs or previous experiences that make any medicine difficult to take?",
+    "why": "Identifies concerns that may need a shared treatment decision."
+   },
+   {
+    "area": "Supply and transport",
+    "q": "Can you reach a pharmacy, and has it been able to stock or deliver the medicine when needed?",
+    "why": "Identifies geographic and availability barriers."
+   },
+   {
+    "area": "Other products",
+    "q": "Do you use medicines, herbs or supplements from overseas, online or from someone else? Can you show me the packaging?",
+    "why": "Identifies sharing, interactions and uncertain products."
+   },
+   {
+    "area": "Privacy and control",
+    "q": "Is anyone controlling your money or medicines, or are privacy or visa concerns stopping you from seeking help?",
+    "why": "Identifies coercion and concerns requiring confidential support."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How is this difficulty affecting your health and daily life, and who would you like involved in the plan?",
+    "why": "Establishes impact, preferences and consent for coordination."
+   }
+  ]
+ }
 }

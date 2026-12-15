@@ -270,6 +270,36 @@
    "variant": "Dementia patient with paranoid persecutory delusions claiming carer is stealing items/money",
    "discriminatingFeatures": "Accusations of stolen worthless items or money hidden in unrealistic places; bank statements verify normal balance and intact funds; carer provides transparent receipts.",
    "managementPriority": "Validate distress without challenging delusion; optimize anti-dementia treatment (Donepezil/Memantine); provide reassurance and respite support to distressed carer."
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Enduring Power of Attorney abuse and breach of fiduciary duty, Persecutory delusions regarding theft in dementia or psychotic illness",
+   "clue": "Assess the specific financial decision with support; cognitive impairment and genuine exploitation can coexist.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Inheritance impatience and coercive intergenerational financial transfer, Coercive control and financial domestic abuse",
+   "clue": "Offer culturally safe support, including an Aboriginal Health Worker if desired; distinguish voluntary sharing from pressure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Coercive control and financial domestic abuse, Exploitation by a formal care provider or support worker",
+   "clue": "Offer an independent professional interpreter; do not use the suspected person to interpret.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Coercive control and financial domestic abuse",
+   "clue": "Ask privately whether financial or transport control prevents access to antenatal or postnatal care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Neglect and financial starvation, Coercive control and financial domestic abuse",
+   "clue": "Assess dependence on the carer for transport and communications; arrange advocacy through a safe device or private telehealth.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -756,6 +786,384 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who controls your money, and what has changed?",
+    "answers": [
+     {
+      "answer": "My appointed attorney spends my money and will not show me statements.",
+      "pointsTo": "Enduring Power of Attorney abuse",
+      "why": "The authority and transactions may not match the person's wishes or benefit."
+     },
+     {
+      "answer": "A relative asks for money because they expect to inherit it.",
+      "pointsTo": "Inheritance impatience and coercive transfer",
+      "why": "A transfer may be driven by pressure rather than a voluntary gift."
+     }
+    ]
+   },
+   {
+    "q": "What happens if you refuse to give them money?",
+    "answers": [
+     {
+      "answer": "They threaten to stop caring for me, hurt me or make me leave.",
+      "pointsTo": "Coercive control and financial domestic abuse",
+      "why": "Threats linked to care or housing indicate an immediate safety concern."
+     },
+     {
+      "answer": "They say I owe them payment for care or accommodation.",
+      "pointsTo": "Carer sense of entitlement",
+      "why": "Clarify whether payment was freely agreed and what services were provided."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed food, heating or medicines because you cannot access your money?",
+    "answers": [
+     {
+      "answer": "Yes, and I have missed essential treatment or feel physically unwell.",
+      "pointsTo": "Neglect and financial starvation",
+      "why": "Deprivation may require urgent medical treatment and replacement care."
+     }
+    ]
+   },
+   {
+    "q": "What makes you concerned that money or medicines have been taken?",
+    "answers": [
+     {
+      "answer": "There are transactions or missing medicines I did not authorise.",
+      "pointsTo": "Financial exploitation or medication diversion",
+      "why": "Review records and access without assuming who was responsible."
+     },
+     {
+      "answer": "I cannot find money I hid, and I have also been forgetting other things.",
+      "pointsTo": "Persecutory delusions in dementia",
+      "why": "Cognitive assessment and independent checking may help; abuse can coexist."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy",
+    "q": "Is it safe to speak alone, and would you like an independent interpreter or support person?",
+    "why": "Allows disclosure without the suspected person's influence."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a problem, and is money still being taken or access being restricted?",
+    "why": "Identifies ongoing loss and urgency."
+   },
+   {
+    "area": "Transactions",
+    "q": "Which payments, withdrawals, transfers or purchases concern you, and did you agree to them?",
+    "why": "Distinguishes disputed transactions from agreed spending."
+   },
+   {
+    "area": "Access",
+    "q": "Who holds your cards, phone, passwords and statements, and can you use your accounts independently?",
+    "why": "Identifies the mechanism of control and safe options."
+   },
+   {
+    "area": "Authority",
+    "q": "Has anyone asked you to sign an attorney appointment, will, loan, guarantee or property transfer? What did you understand it would do?",
+    "why": "Identifies legal risk and the specific decision needing support."
+   },
+   {
+    "area": "Coercion",
+    "q": "What happens if you say no? Has anyone threatened to stop care, evict you, hurt you or isolate you?",
+    "why": "Identifies coercive control and retaliation risk."
+   },
+   {
+    "area": "Care arrangements",
+    "q": "What care or accommodation is being provided, and what payment, if any, did you freely agree to?",
+    "why": "Clarifies disputed care costs without assuming entitlement or abuse."
+   },
+   {
+    "area": "Basic needs",
+    "q": "Have you gone without food, heating, transport, housing or health care because you could not access funds?",
+    "why": "Identifies deprivation and practical support needs."
+   },
+   {
+    "area": "Medicines",
+    "q": "Who manages your medicines? Have doses been withheld, tablets gone missing or unfamiliar sedating medicines been given to you?",
+    "why": "Identifies possible diversion, withdrawal or sedation."
+   },
+   {
+    "area": "Violence",
+    "q": "Has anyone restrained, hit, choked or sexually touched you without consent?",
+    "why": "Identifies coexisting assault requiring urgent care and safety planning."
+   },
+   {
+    "area": "Mood and suicide",
+    "q": "How has this affected your sleep and mood? Have you thought about ending your life, and do you have a plan or means?",
+    "why": "Assesses immediate distress and suicide risk."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or someone you trust noticed recent confusion, memory change or difficulty managing bills? Did it develop suddenly?",
+    "why": "Distinguishes possible delirium from longer-term cognitive change."
+   },
+   {
+    "area": "Scams and demands",
+    "q": "Has anyone online or by phone requested secret payments, or has someone close to you repeatedly demanded money for debts or gambling?",
+    "why": "Identifies scam and extortion mechanisms."
+   },
+   {
+    "area": "Impact and preferences",
+    "q": "What are you most worried about, what would you like to happen, and who can safely help?",
+    "why": "Centers the person's goals and existing supports."
+   },
+   {
+    "area": "Safe follow-up",
+    "q": "Is it safe to return home, and how can we contact you without the other person seeing the message or call?",
+    "why": "Reduces the risk of retaliation during follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private, supported decision-specific capacity assessment",
+    "why": "Assess the particular financial or attorney decision, using communication aids and an independent interpreter as needed.",
+    "positive": "The person cannot understand, retain, use or weigh relevant information or communicate a decision despite support.",
+    "changes": "Seek appropriate capacity and legal advice; consider jurisdiction-specific safeguarding or tribunal pathways. A cognitive score alone does not establish legal capacity."
+   },
+   {
+    "test": "Bank statements, receipts and relevant authority documents, with consent",
+    "why": "Compare disputed transactions and authority with the person's account.",
+    "positive": "Unexplained withdrawals, transfers or spending inconsistent with the documented authority or person's instructions.",
+    "changes": "With consent, assist contact with the bank and independent legal or advocacy services; preserve records safely."
+   },
+   {
+    "test": "Medication reconciliation and pharmacy dispensing history, with consent",
+    "why": "Investigate reported missing doses, early depletion or unfamiliar medicines.",
+    "positive": "A discrepancy between prescribed, dispensed and available medicines.",
+    "changes": "Review safe supply, withdrawal risk and pharmacy support; a discrepancy alone does not establish theft."
+   },
+   {
+    "test": "Targeted clinical examination and blood tests",
+    "why": "If clinically indicated, assess dehydration, malnutrition, missed treatment or acute confusion.",
+    "positive": "For example, electrolyte disturbance, acute kidney injury or marked hyperglycaemia.",
+    "changes": "Treat the abnormality and arrange urgent care when indicated; results do not establish the cause or prove neglect."
+   },
+   {
+    "test": "Delirium assessment and targeted investigations",
+    "why": "Sudden or fluctuating confusion requires prompt assessment for a medical cause.",
+    "positive": "Acute fluctuating inattention with a change from baseline.",
+    "changes": "Arrange same-day medical assessment, usually ED if acutely unwell; investigate causes according to findings."
+   },
+   {
+    "test": "Toxicology testing only when clinically indicated",
+    "why": "Consider after suspected poisoning, in consultation with the treating service or toxicology laboratory.",
+    "positive": "A detected substance consistent with the clinical presentation.",
+    "changes": "Guides clinical management; immunoassay limitations, timing and prescribed medicines mean results do not alone prove administration or diversion."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Enduring Power of Attorney abuse and breach of fiduciary duty",
+    "features": "An attorney controls accounts, conceals statements or uses funds for personal expenses.",
+    "discriminator": "Spending or decisions appear inconsistent with the authority and the person's interests or instructions.",
+    "tests": "Review attorney document and transactions with consent.",
+    "expected": "Disputed transactions or actions outside the apparent authority.",
+    "management": "No medicine treats the exploitation. Support independent banking and legal advice; discuss revocation only if the person has capacity for that decision and local law permits.",
+    "disposition": "GP review within 24–48 hours if loss is ongoing; urgent independent legal advice and jurisdiction-specific safeguarding advice when needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Inheritance impatience and coercive intergenerational financial transfer",
+    "features": "A relative seeks an early inheritance or repeated large gifts.",
+    "discriminator": "The person reports pressure or a transfer they would not otherwise choose.",
+    "tests": "Review transfer records and the person's account, with consent.",
+    "expected": "A disputed transfer corresponding to the reported pressure.",
+    "management": "Support a private, unpressured decision and independent legal advice; do not confront the relative without a safety plan.",
+    "disposition": "GP review within 24–48 hours if further transfer is imminent; urgent legal referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Carer sense of entitlement linked to informal care burden or co-residence",
+    "features": "A carer takes payment or household contributions said to be owed for care or accommodation.",
+    "discriminator": "Payment was not freely agreed, is excessive or cannot be accounted for.",
+    "tests": "Review any agreement and receipts with the person's consent.",
+    "expected": "Unagreed or unexplained deductions compared with the stated arrangement.",
+    "management": "Clarify the person's wishes, offer independent financial and legal advice, and discuss alternative care if wanted.",
+    "disposition": "GP review within one week, sooner if access to necessities or safety is threatened."
+   },
+   {
+    "tier": "common",
+    "condition": "Coercive control and financial domestic abuse",
+    "features": "A partner or relative controls money while threatening abandonment, eviction or harm.",
+    "discriminator": "The person cannot refuse financial demands without fear of retaliation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Private disclosure of controlling behaviour or threats.",
+    "management": "Develop a discreet safety plan; offer 1800RESPECT and independent family violence support. Avoid alerting the suspected perpetrator.",
+    "disposition": "Immediate danger: call 000. Otherwise arrange urgent support and GP review within 24–48 hours by a safe contact method."
+   },
+   {
+    "tier": "common",
+    "condition": "Neglect and financial starvation",
+    "features": "The person lacks food, heating or medicines despite money being available or controlled by another person.",
+    "discriminator": "Unmet basic needs correspond to restricted access to funds or care.",
+    "tests": "Clinical assessment; electrolytes, renal function and glucose if clinically indicated.",
+    "expected": "Unmet needs and possibly dehydration, electrolyte disturbance or hyperglycaemia.",
+    "management": "Arrange immediate food, medication access and alternative care; treat clinical abnormalities according to their cause.",
+    "disposition": "Same-day assessment for significant deprivation; ED for severe dehydration, acute illness or missed life-sustaining treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Third-party scam or predatory cyber romance fraud",
+    "features": "Secret payments to an online contact or caller, often with an urgent demand for more money.",
+    "discriminator": "Payments follow a remote relationship or deceptive request rather than an agreed care expense.",
+    "tests": "Review messages and transactions with consent.",
+    "expected": "Transfers to the alleged scammer or payment instructions inconsistent with the stated purpose.",
+    "management": "With consent, contact the bank fraud team promptly and obtain independent scam and legal advice.",
+    "disposition": "Same-day bank contact if transfers are ongoing; GP review within one week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance-driven or gambling-related extortion",
+    "features": "A carer repeatedly demands money for drugs, gambling or debts.",
+    "discriminator": "Financial demands are accompanied by threats or pressure and linked to the carer's stated debt or use.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Disclosure of repeated demands and any associated threats.",
+    "management": "Plan safe access to money and alternative care; offer family violence and legal support without confronting the carer.",
+    "disposition": "Call 000 for immediate danger; otherwise urgent safety review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Theft or diversion of prescribed controlled medicines",
+    "features": "Medicines disappear, doses are withheld or supplies run out unexpectedly.",
+    "discriminator": "A discrepancy persists after checking dosing, storage and dispensing records.",
+    "tests": "Reconcile prescription, pharmacy dispensing and medicines on hand with consent.",
+    "expected": "Unexplained discrepancy between expected and available supply.",
+    "management": "Assess pain and withdrawal risk; agree a secure supply plan with the patient and pharmacy. Avoid abrupt cessation of dependent medicines.",
+    "disposition": "Same-day review if withdrawal, uncontrolled pain or missed essential treatment; otherwise review within 48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Exploitation by a formal care provider or support worker",
+    "features": "A worker uses the person's card, makes unexplained charges or threatens to stop shifts.",
+    "discriminator": "Disputed transactions or charges are associated with a provider or worker's access.",
+    "tests": "Review invoices, service agreement and transactions with consent.",
+    "expected": "Charges for unauthorised purchases or services not received.",
+    "management": "Offer independent disability or aged-care advocacy, safe replacement care and a complaint to the relevant regulator. Check applicable reporting duties.",
+    "disposition": "Urgent alternative care and advocacy if essential support is at risk; GP review within 24–48 hours."
+   },
+   {
+    "tier": "rare",
+    "condition": "Predatory marriage or civil partnership coercion",
+    "features": "A new partner isolates the person and presses for marriage or property transfers.",
+    "discriminator": "The person describes pressure or cannot make the specific decision freely despite support.",
+    "tests": "Supported decision-specific assessment and independent legal review of relevant documents.",
+    "expected": "Evidence of coercion or inability to understand and communicate the relevant decision despite support.",
+    "management": "Arrange confidential, independent legal and advocacy advice; assess safety without assuming a relationship is exploitative because of age difference.",
+    "disposition": "Urgent legal referral if marriage or transfer is imminent; GP review within 24–48 hours."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder",
+    "features": "A reported problem may involve deliberate falsification, but inconsistencies alone are not diagnostic.",
+    "discriminator": "Evidence of intentional deception remains after independent assessment; the person's report may still reflect genuine harm.",
+    "tests": "Specialist psychiatric assessment and corroboration with consent.",
+    "expected": "Evidence meeting diagnostic requirements for intentional falsification without an obvious external reward.",
+    "management": "Maintain a nonjudgmental therapeutic relationship and continue safeguarding assessment; do not label the person on suspicion alone.",
+    "disposition": "Routine psychiatric referral if clinically indicated; earlier review if safety or mental state is concerning."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute retaliatory physical assault or intimate partner violence",
+    "features": "Assault, strangulation, confinement or threats after financial demands or disclosure.",
+    "discriminator": "Current danger, injury or fear of returning to the suspected perpetrator.",
+    "tests": "Clinical assessment of injuries and immediate safety; targeted imaging or other tests if indicated.",
+    "expected": "Injury or findings consistent with the disclosed event; absence of visible injury does not exclude assault.",
+    "management": "Arrange emergency safety and medical care; document the person's words and findings, and offer specialist family violence support.",
+    "disposition": "Call 000 for immediate danger or significant injury; urgent ED assessment after strangulation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coerced property transfer or testamentary document execution",
+    "features": "Pressure to sign a property transfer, guarantee, will or attorney document.",
+    "discriminator": "A signing or transfer is imminent, or the person says they cannot refuse.",
+    "tests": "Obtain the document for independent legal review if safe and with consent.",
+    "expected": "A proposed or completed document corresponding to the disputed transaction.",
+    "management": "Arrange urgent independent legal advice and a supported assessment of the particular decision; a lawyer can advise on available protective steps.",
+    "disposition": "Same-day legal referral if signing or transfer is imminent; immediate safety response if threats or confinement are present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Persecutory delusions regarding theft in dementia or psychotic illness",
+    "features": "Persistent theft beliefs occur alongside cognitive decline or other psychotic symptoms.",
+    "discriminator": "Independent evidence may not support a particular allegation, but dementia or psychosis does not exclude real exploitation.",
+    "tests": "Mental state and cognitive assessment; targeted assessment for delirium and reversible causes.",
+    "expected": "Cognitive or psychotic symptoms consistent with the clinical assessment; acute fluctuating inattention suggests delirium instead.",
+    "management": "Validate distress, investigate the reported loss and treat the underlying condition; use non-drug support first.",
+    "disposition": "Same-day assessment for acute confusion or immediate risk; otherwise GP review within one week and geriatric or psychiatric referral as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bipolar mania with disinhibited spending",
+    "features": "Reduced need for sleep, increased energy and unusually extravagant or risky spending.",
+    "discriminator": "A sustained change in mood and activity accompanies the person's own spending.",
+    "tests": "Clinical mental state assessment and collateral history with consent.",
+    "expected": "A manic syndrome with characteristic mood, activity and functional change.",
+    "management": "Arrange urgent psychiatric assessment; protect immediate safety and finances with the person's involvement where possible.",
+    "disposition": "Same-day mental health assessment; ED or 000 if immediate danger, severe behavioural disturbance or inability to remain safe."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, confinement, serious injury, imminent suicide risk or life-threatening medication deprivation.",
+    "Arrange urgent ED assessment after strangulation, severe dehydration, acute confusion or suspected serious poisoning."
+   ],
+   "amber": [
+    "Arrange a safe review within 24–48 hours for ongoing financial loss, threats, eviction risk, missing medicines or unmet basic needs.",
+    "Seek urgent independent legal advice if a property transfer or document signing is imminent."
+   ],
+   "green": [
+    "Agree a safe contact method and follow-up; do not leave messages or written material where the suspected perpetrator may find them.",
+    "Offer 1800ELDERHelp on 1800 353 331, 1800RESPECT on 1800 737 732, or OPAN on 1800 700 600 for aged-care advocacy."
+   ]
+  },
+  "pearls": [
+   "Interview privately, use an independent interpreter when needed, document the person's words and seek permission before sharing information unless a lawful exception applies.",
+   "Capacity is decision-specific and may improve with support. An unwise decision or low cognitive screening score alone does not establish incapacity.",
+   "Respect a capable adult's choices, including declining a referral. Reporting, confidentiality exceptions and tribunal powers vary by jurisdiction and setting; seek local advice rather than assuming universal mandatory reporting.",
+   "The existing sheet's laboratory abnormalities, toxicology results and cognitive scores do not by themselves prove neglect, diversion, chemical restraint or legal incapacity.",
+   "Consider misplaced money, legitimate fee increases and frontotemporal dementia with disinhibition when relevant; verify concerns without dismissing possible abuse.",
+   "Clinical source: RACGP, Abuse and violence: Working with our patients in general practice. Legal and safeguarding processes require current state or territory guidance."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Enduring Power of Attorney abuse and breach of fiduciary duty, Persecutory delusions regarding theft in dementia or psychotic illness",
+    "clue": "Assess the specific financial decision with support; cognitive impairment and genuine exploitation can coexist."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Inheritance impatience and coercive intergenerational financial transfer, Coercive control and financial domestic abuse",
+    "clue": "Offer culturally safe support, including an Aboriginal Health Worker if desired; distinguish voluntary sharing from pressure."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Coercive control and financial domestic abuse, Exploitation by a formal care provider or support worker",
+    "clue": "Offer an independent professional interpreter; do not use the suspected person to interpret."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Coercive control and financial domestic abuse",
+    "clue": "Ask privately whether financial or transport control prevents access to antenatal or postnatal care."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Neglect and financial starvation, Coercive control and financial domestic abuse",
+    "clue": "Assess dependence on the carer for transport and communications; arrange advocacy through a safe device or private telehealth."
+   }
+  ]
+ }
 }

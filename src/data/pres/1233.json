@@ -275,6 +275,18 @@
    "mostLikely": "Sexual Assault / Abuse of Dependent Adult",
    "ruleOut": "Atrophic vaginitis, fungal intertrigo, poor personal hygiene technique",
    "immediateAction": "Urgent forensic medical service referral (if within 72h), STI screening, crisis trauma counselling, contact Police"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Caregiver Neglect, Subdural Haematoma, Severe Co-morbid Diogenes Syndrome / Severe Squalor",
+   "clue": "Ask about baseline function and recent falls; new neurological change after head injury warrants urgent assessment, especially with anticoagulant use.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Physical Abuse / Non-Accidental Trauma, Sexual Abuse / Non-consensual sexual activity with a vulnerable adult",
+   "clue": "Ask privately about reproductive coercion; arrange urgent maternity assessment after abdominal trauma or pregnancy-related symptoms.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -785,6 +797,360 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you safe to return to where you live today?",
+    "answers": [
+     {
+      "answer": "No, or the person causing harm is waiting",
+      "pointsTo": "Immediate safety planning",
+      "why": "The person may face further harm on leaving."
+     },
+     {
+      "answer": "Immediate violence or danger",
+      "pointsTo": "Police and ambulance via 000",
+      "why": "Urgent protection and medical assistance may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone hurt you, restrained you, or touched you sexually without your agreement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Physical Abuse / Non-Accidental Trauma; Unauthorised Physical Restraint; Sexual Abuse / Non-consensual sexual activity with a vulnerable adult",
+      "why": "A disclosure directs injury care, safeguarding and, if wanted, forensic support."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed food, fluids, medicines or essential personal care because help was unavailable?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Caregiver Neglect; Caregiver Burnout / Unintentional Neglect; Systemic Institutional Neglect",
+      "why": "Establish what was missed, its effects and who was responsible without assuming intent."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone pressured you to hand over money, sign documents or change your arrangements?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Financial Exploitation / Coercive Economic Abuse",
+      "why": "Pressure or transactions inconsistent with the person's wishes may indicate exploitation or misuse of authority."
+     }
+    ]
+   },
+   {
+    "q": "Did your sleepiness start after a medicine was added or a dose changed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Unauthorised Chemical Restraint",
+      "why": "Medication timing and administration records may identify excess sedation, although other acute causes still need assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed a new headache, vomiting, confusion or weakness after a head injury or fall?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Subdural Haematoma",
+      "why": "Intracranial bleeding requires urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Targeted examination and consented body map or photographs",
+    "why": "Document injuries objectively, including site, size, appearance and the person's account.",
+    "positive": "Patterned bruising, burns, tenderness or other injury.",
+    "changes": "Guides injury treatment and safeguarding; appearance alone does not establish who caused an injury."
+   },
+   {
+    "test": "Full blood count, electrolytes, urea and creatinine when clinically indicated",
+    "why": "Assess complications of suspected deprivation, bleeding or infection.",
+    "positive": "Anaemia, leukocytosis, electrolyte disturbance or acute kidney injury.",
+    "changes": "Guides medical treatment and need for hospital assessment; results do not establish intentional neglect."
+   },
+   {
+    "test": "Medication reconciliation and administration record review",
+    "why": "Investigate unexplained sedation or a suspected restrictive practice.",
+    "positive": "A sedating drug, dose or administration inconsistent with the prescription or documented indication.",
+    "changes": "Prompts urgent clinical review and the appropriate safeguarding pathway."
+   },
+   {
+    "test": "Non-contrast CT brain when head injury or new neurological symptoms warrant it",
+    "why": "Identify intracranial bleeding.",
+    "positive": "Crescentic extra-axial blood or fluid consistent with subdural haematoma.",
+    "changes": "Urgent emergency and neurosurgical assessment."
+   },
+   {
+    "test": "Targeted X-ray of a painful or tender site",
+    "why": "Assess a suspected fracture.",
+    "positive": "Fracture at the symptomatic site.",
+    "changes": "Immobilisation and urgent orthopaedic assessment as indicated; mechanism requires separate assessment."
+   },
+   {
+    "test": "Forensic examination and samples after suspected sexual assault, with informed consent",
+    "why": "Offer time-sensitive evidence collection and assess injury and infection risk.",
+    "positive": "Injury, forensic evidence or an STI may be found; normal findings do not exclude assault.",
+    "changes": "Guides treatment, follow-up and evidence handling according to the person's choices and local law."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Physical Abuse / Non-Accidental Trauma",
+    "features": "Disclosure of being struck, grabbed or burned; painful or patterned injuries.",
+    "discriminator": "The account, injury pattern and timing may be inconsistent; no bruise pattern alone proves abuse.",
+    "tests": "Clinical examination and consented body map; targeted X-ray if fracture suspected.",
+    "expected": "Documented bruises, burns or a fracture corresponding to the symptomatic site.",
+    "management": "Treat injuries; for mild pain consider paracetamol 500 mg orally every 4–6 hours as needed, maximum 4 g per 24 hours; lower limits may be needed in frailty or low body weight.",
+    "disposition": "ED for serious injury or unsafe discharge; otherwise arrange a safe GP review within 48 hours and offer social work or specialist family-violence support."
+   },
+   {
+    "tier": "common",
+    "condition": "Caregiver Neglect",
+    "features": "Dependence on another person with missed meals, fluids, medicines or essential hygiene.",
+    "discriminator": "A specific unmet need and its duration are identified; clinical findings alone do not establish intent.",
+    "tests": "Clinical assessment; electrolytes and renal function if dehydration is suspected.",
+    "expected": "Documented missed care; possible electrolyte disturbance or acute kidney injury.",
+    "management": "Restore access to fluids, food, medicines and personal care; treat wounds and arrange a safe alternative care plan.",
+    "disposition": "ED for severe dehydration, sepsis or inability to meet immediate needs; otherwise GP and community-care review within 48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Caregiver Burnout / Unintentional Neglect",
+    "features": "A carer reports exhaustion, inadequate sleep or inability to complete required care.",
+    "discriminator": "Specific care tasks exceed available capacity or support; burnout does not exclude deliberate abuse.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Carer and patient accounts identify unmet care needs and unavailable supports.",
+    "management": "Arrange replacement care or respite without leaving the adult unsupported; offer the carer assessment and Carer Gateway support.",
+    "disposition": "Same-day social work or care-coordinator contact if care cannot continue; GP review within one week."
+   },
+   {
+    "tier": "common",
+    "condition": "Financial Exploitation / Coercive Economic Abuse",
+    "features": "Unexplained withdrawals, missing money or pressure to sign financial documents.",
+    "discriminator": "Transactions or use of an enduring power of attorney conflict with the person's wishes.",
+    "tests": "Clinical assessment and, with permission, review relevant statements or authority documents.",
+    "expected": "Unexplained transactions or documented authority used contrary to the person's instructions.",
+    "management": "Offer independent legal and financial advice; support contact with the bank or police according to the person's wishes and applicable law.",
+    "disposition": "Urgent legal or public advocate advice if losses are ongoing; GP safety review within one week."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychological & Emotional Abuse",
+    "features": "Threats, humiliation, intimidation or deliberate isolation.",
+    "discriminator": "The person describes fear of a particular individual or threats to withdraw care.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Private disclosure of coercive behaviour or fear.",
+    "management": "Validate the disclosure, assess immediate danger and suicide risk, and develop a safe contact and support plan.",
+    "disposition": "Immediate crisis or ED assessment for imminent danger or suicidal intent; otherwise GP review within 48–72 hours and offer specialist family-violence support."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unauthorised Chemical Restraint",
+    "features": "New excessive drowsiness, slurred speech or reduced mobility after sedating medicines are given.",
+    "discriminator": "The medicine appears to be used to control behaviour rather than for a documented clinical indication.",
+    "tests": "Medication reconciliation and administration record review; assess vital signs and glucose if acutely altered.",
+    "expected": "Sedating medication or dosing inconsistent with the prescription, indication or required authorisation.",
+    "management": "Assess airway and breathing; urgently review the medicine and prescribing plan. Avoid abrupt withdrawal of regular dependence-forming medicines without clinical advice.",
+    "disposition": "000 and ED for respiratory depression or markedly reduced consciousness; otherwise same-day prescriber review and applicable provider safeguarding escalation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unauthorised Physical Restraint",
+    "features": "A belt, locked barrier or other device prevents the person moving freely.",
+    "discriminator": "The restriction is not consented to or authorised under the applicable framework.",
+    "tests": "Clinical assessment and review of consent, care and restraint records.",
+    "expected": "A restrictive practice or inadequate authorisation is documented or directly observed.",
+    "management": "Arrange safe supervised release, assess injury and replace restraint with an individualised support plan.",
+    "disposition": "Same-day care-team and safeguarding review; ED for significant injury or immediate danger."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sexual Abuse / Non-consensual sexual activity with a vulnerable adult",
+    "features": "Disclosure of unwanted sexual contact, genital pain or bleeding, or distress during intimate care.",
+    "discriminator": "Consent was absent or could not be freely given; a normal examination does not exclude assault.",
+    "tests": "Offer specialist forensic examination and STI testing with consent.",
+    "expected": "Injury, forensic evidence or infection may be found; all may be absent.",
+    "management": "Provide trauma-informed care; discuss time-sensitive HIV post-exposure prophylaxis, emergency contraception and STI care with the sexual assault service.",
+    "disposition": "Contact a sexual assault service urgently, including after 72 hours; ED or 000 for significant injury or immediate danger. Arrange follow-up with the service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Systemic Institutional Neglect",
+    "features": "Repeated missed care, untreated deterioration or recurrent unmet needs across a service.",
+    "discriminator": "Records reveal a pattern of service-level care failures rather than a single isolated event.",
+    "tests": "Clinical assessment and review of care, incident and escalation records.",
+    "expected": "Documented omissions or delayed responses to identified needs.",
+    "management": "Treat the person's unmet needs, secure reliable alternative care and escalate concerns through the appropriate service and regulator.",
+    "disposition": "Same-day escalation if safety is at risk; ED for acute deterioration; GP review within 48–72 hours."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another adult",
+    "features": "Illness reports or episodes repeatedly arise in the presence of a particular caregiver.",
+    "discriminator": "Reliable observations or records suggest symptoms are fabricated or induced by another person.",
+    "tests": "Targeted medical assessment and review of records from multiple sources.",
+    "expected": "Clinically significant discrepancies between reported episodes and independently observed findings.",
+    "management": "Protect the adult and treat any induced illness; document facts and seek senior multidisciplinary safeguarding advice without confronting the suspected person alone.",
+    "disposition": "Urgent hospital safeguarding assessment when ongoing induction or immediate harm is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural Haematoma",
+    "features": "Head injury or fall followed by headache, confusion, reduced consciousness or focal weakness.",
+    "discriminator": "Neurological deterioration may be delayed, particularly in an older person or someone taking anticoagulants.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Crescentic extra-axial blood collection.",
+    "management": "Stabilise airway, breathing and circulation; avoid delaying transfer for community investigations.",
+    "disposition": "Immediate ED transfer; call 000 for neurological deterioration or serious injury."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe Co-morbid Diogenes Syndrome / Severe Squalor",
+    "features": "Marked self-neglect, domestic squalor or hoarding, sometimes with cognitive impairment.",
+    "discriminator": "The person may live alone and decline assistance; assess capacity and independently assess for third-party abuse, which can coexist.",
+    "tests": "Clinical assessment, decision-specific capacity assessment and home assessment with permission.",
+    "expected": "Observed severe self-neglect or unsafe living conditions.",
+    "management": "Address immediate medical and environmental hazards using supported decision-making and coordinated community care.",
+    "disposition": "Urgent social work or community assessment if basic needs are unmet; ED if acutely unwell or immediately unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg; maximum 4 g in 24 hours",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term; review ongoing need",
+    "adverse": "Hepatotoxicity in overdose; rash",
+    "contraindications": "Hypersensitivity or severe active hepatic impairment",
+    "monitoring": "Count all paracetamol-containing products; use a lower maximum where indicated by frailty, low body weight, malnutrition or liver disease.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, serious injury, severe drowsiness or breathing difficulty.",
+    "New neurological symptoms after head injury, severe dehydration, suspected sepsis or an unsafe discharge require urgent ED assessment.",
+    "Contact a sexual assault service urgently; care and forensic advice remain available after 72 hours."
+   ],
+   "amber": [
+    "Arrange same-day review if essential care is unavailable, sedation is new, or a restraint remains in place.",
+    "Agree on a safe way to contact the person and a review within 48–72 hours when concerns persist.",
+    "If the person lacks capacity for a specific decision and the proposed substitute decision-maker is implicated, seek urgent jurisdiction-specific advice."
+   ],
+   "green": [
+    "With the person's agreement, connect them with a trusted advocate, social worker or elder abuse service.",
+    "Offer 1800 ELDERHelp on 1800 353 374 or 1800RESPECT on 1800 737 732 when safe to do so."
+   ]
+  },
+  "pearls": [
+   "Interview privately using an independent accredited interpreter or communication support; ask what the person wants and whether it is safe to leave information with them.",
+   "Presume capacity and assess it for the particular decision, providing support to communicate. A capable adult may decline services; explain confidentiality limits and applicable reporting duties.",
+   "Record observations and verbatim statements separately from conclusions. Obtain consent for photographs and forensic procedures.",
+   "Reporting duties depend on jurisdiction, role, provider and incident. Aged care and registered NDIS provider obligations do not automatically make every GP a mandatory reporter; check current requirements.",
+   "Consider human trafficking or modern slavery when movement, identity documents, work or finances are controlled; offer specialist support and address immediate danger.",
+   "Romance scams and predatory fraud may cause losses without a caregiver's involvement; offer independent fraud and legal advice.",
+   "Senile purpura, anticoagulants, falls and terminal skin changes can explain some findings but do not exclude coexisting abuse.",
+   "The existing sheet's bruise accuracy estimates, urea-to-creatinine threshold and routine adult skeletal survey should not be used as proof of abuse. Toxicology screens have important false-negative and interpretation limitations."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Caregiver Neglect, Subdural Haematoma, Severe Co-morbid Diogenes Syndrome / Severe Squalor",
+    "clue": "Ask about baseline function and recent falls; new neurological change after head injury warrants urgent assessment, especially with anticoagulant use."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Physical Abuse / Non-Accidental Trauma, Sexual Abuse / Non-consensual sexual activity with a vulnerable adult",
+    "clue": "Ask privately about reproductive coercion; arrange urgent maternity assessment after abdominal trauma or pregnancy-related symptoms."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy and communication",
+    "q": "Can we speak alone, and would an independent interpreter or communication aid help you tell me what is happening?",
+    "why": "Supports a safe and accessible account."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe returning home or to your service today? Is anyone threatening you or waiting for you?",
+    "why": "Identifies immediate danger and safe discharge needs."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first become worried, and have incidents become more frequent or severe?",
+    "why": "Identifies escalation."
+   },
+   {
+    "area": "Physical harm",
+    "q": "Has anyone hit, pushed, grabbed, burned or otherwise hurt you? What happened before and after your injuries?",
+    "why": "Links an account to injuries without assuming their cause."
+   },
+   {
+    "area": "Head injury",
+    "q": "Have you fallen or been hit on the head, and since then had headache, vomiting, confusion or weakness?",
+    "why": "Screens for urgent intracranial injury."
+   },
+   {
+    "area": "Essential care",
+    "q": "Have you been left without food, water, toileting, washing, mobility help or medicines? For how long?",
+    "why": "Identifies specific unmet needs and their urgency."
+   },
+   {
+    "area": "Medication exposure",
+    "q": "Who gives you your medicines, and did unusual sleepiness or confusion begin after any medicine or dose changed?",
+    "why": "Identifies possible medication toxicity or chemical restraint."
+   },
+   {
+    "area": "Physical restriction",
+    "q": "Has anyone tied you, used a belt or rail, locked a door, or stopped you leaving when you wanted to?",
+    "why": "Identifies potentially unauthorised restraint."
+   },
+   {
+    "area": "Sexual safety",
+    "q": "Has anyone touched your private areas or involved you in sexual activity when you did not want them to?",
+    "why": "Offers an opportunity to disclose sexual abuse."
+   },
+   {
+    "area": "Coercion and isolation",
+    "q": "Does anyone frighten, threaten or humiliate you, or stop you seeing people or using your phone?",
+    "why": "Identifies psychological abuse and barriers to help."
+   },
+   {
+    "area": "Financial control",
+    "q": "Has anyone taken your money or card, pressured you to sign papers, or used an authority over your finances against your wishes?",
+    "why": "Identifies exploitation and possible misuse of authority."
+   },
+   {
+    "area": "Baseline and impact",
+    "q": "What help do you normally need, and what has changed in your mobility, memory, sleep, appetite or daily life?",
+    "why": "Distinguishes new deterioration from baseline dependence."
+   },
+   {
+    "area": "Care arrangements",
+    "q": "Who helps you each day, what happens when they cannot come, and are there tasks that are being missed?",
+    "why": "Identifies gaps in care and replacement support."
+   },
+   {
+    "area": "Preferences and safe follow-up",
+    "q": "What would you like to happen next, whom do you trust, and how can we contact you without increasing risk?",
+    "why": "Keeps the safety plan directed by the person."
+   }
+  ]
+ }
 }
