@@ -91,3 +91,9 @@ Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-gu
 - [x] Check Royal Children's Hospital guidance on pyloric stenosis and seriously unwell neonates https://www.rch.org.au/clinicalguide/guideline_index/Pyloric_Stenosis/ and https://www.rch.org.au/clinicalguide/guideline_index/Recognition_of_the_seriously_unwell_neonate_and_young_infant/
 - [x] Check pregnancy VTE guidance https://wnhs.health.wa.gov.au/~/media/HSPs/NMHS/Hospitals/WNHS/Documents/Clinical-guidelines/Obs-Gyn-Guidelines/Venous-Thrombosis-and-Embolism-Prevention-and-Management.pdf
 - [ ] Confirm checks for the latest KFP feedback changes.
+
+## Inventory and verification
+
+- [x] Add `scripts/report-exam-inventory.mjs` and run it in branch checks. It reports raw source and generated counts, indexed CBD/PESCI counts, licensing IDs and authored StAMPS marking drafts. Displayed totals can differ after scenario deduplication.
+- [ ] Confirm latest inventory, audit, tests and build.
+- [ ] Continue case-by-case clinical review. Structural checks and draft marking do not establish clinical approval.
