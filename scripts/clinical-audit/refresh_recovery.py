@@ -1,0 +1,12 @@
+"""Refresh only explicitly consolidated high-priority recovery sheets."""
+import json, pathlib, hashlib, subprocess, sys
+root=pathlib.Path(".")
+targets={237,239,972,1021,1793,1817,1818,1824,1826,1894,2070,2211,2369}
+for manifest in sorted((root/"drafts/clinical-audit").glob("*/manifest.json")):
+    for row in json.loads(manifest.read_text())["records"]:
+        n=int(row["displayNumber"][1:])
+        if n not in targets: continue
+        if hashlib.sha256((root/row["source"]).read_bytes()).hexdigest()==row["sha256"]: continue
+        out=f"audit-output/recovery-{n}"
+        subprocess.run([sys.executable,"scripts/clinical-audit/stage_display_batch.py","--start",str(n),"--end",str(n),"--out",out],check=True)
+        subprocess.run([sys.executable,"scripts/clinical-audit/refresh_manifest_entry.py",str(manifest.parent),out],check=True)

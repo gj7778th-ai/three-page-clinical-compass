@@ -408,3 +408,41 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .gp-banner-tag { flex: none; font-size: 0.65rem; opacity: 0.85; }
 .gp-banner-badge { flex: none; padding: 0.05rem 0.4rem; border-radius: 0.25rem; background: var(--atlas-banner-foreground); color: var(--atlas-banner); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; }
 .gp-banner + img, .gp-banner + button img { border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* GP Atlas reader: resilient tables and accessible visual hierarchy. */
+@media screen {
+  .atlas-clinical-reader { background: color-mix(in oklab,var(--muted) 58%,var(--background)); }
+  .atlas-clinical-reader .sheet { width:min(100%,76rem);max-width:76rem;padding:clamp(.65rem,2vw,1.5rem);border:1px solid var(--border);border-radius:1rem;box-shadow:0 6px 22px -18px color-mix(in oklab,var(--foreground) 70%,transparent);font-size:.94rem;line-height:1.55; }
+  .atlas-clinical-reader .sec { border-radius:.65rem;overflow:visible;min-width:0; }
+  .atlas-clinical-reader .sec-h { padding:.65rem .85rem;font-size:.98rem;line-height:1.35;border-radius:.55rem .55rem 0 0; }
+  .atlas-clinical-reader .sec-h > span:first-child { flex:none;font-weight:800; }
+  .atlas-clinical-reader .sec-b { padding:.75rem .9rem;min-width:0; }
+  .atlas-clinical-reader .grid-t { font-size:.86rem;line-height:1.5;table-layout:auto; }
+  .atlas-clinical-reader .grid-t th { font-weight:750;text-align:left; }
+  .atlas-clinical-reader .grid-t td,.atlas-clinical-reader .grid-t th { padding:.5rem .6rem;overflow-wrap:break-word;word-break:normal; }
+  .atlas-clinical-reader .grid-t th:first-child { min-width:8rem; }
+  .atlas-clinical-reader .grid-t tr:hover td { background:color-mix(in oklab,var(--muted) 75%,var(--card)); }
+  .atlas-clinical-reader .sec-b img { max-width:100%;height:auto;object-fit:contain;border-radius:.45rem; }
+  .atlas-clinical-reader .sheet-folio { letter-spacing:.025em;margin-bottom:.5rem;padding:.4rem .6rem; }
+  .atlas-clinical-reader .sheet-exam-flow { column-count:1; }
+  .atlas-clinical-reader .abcde-panel .sec-h { font-size:.9rem; }
+  .atlas-clinical-reader .abcde-panel .sec-b { font-size:.87rem;line-height:1.45; }
+  .atlas-clinical-reader .atlas-matrix-scroll,.atlas-clinical-reader .atlas-history-scroll { overflow-x:auto;overscroll-behavior-x:contain;border-radius:.5rem; }
+  .atlas-clinical-reader .atlas-matrix-scroll table { min-width:51rem; }
+  .atlas-clinical-reader .atlas-history-scroll table { min-width:35rem; }
+  .atlas-clinical-reader .atlas-branch-action { margin-top:.3rem;padding:.3rem .5rem;border-inline-start:3px solid var(--sec-green);background:color-mix(in oklab,var(--sec-green) 8%,var(--card));border-radius:.2rem; }
+  .atlas-clinical-reader .atlas-branch-gap { margin-top:.3rem;color:var(--muted-foreground);font-size:.82rem; }
+  .atlas-clinical-reader .atlas-branch-button { border:1px solid var(--border);padding:.18rem .48rem;border-radius:.4rem;font-size:.75rem;font-weight:650; }
+  .atlas-clinical-reader .atlas-branch-button[aria-pressed="true"] { border-color:var(--sec-green);background:color-mix(in oklab,var(--sec-green) 15%,var(--card)); }
+  .atlas-clinical-reader :focus-visible { outline:2px solid var(--primary);outline-offset:3px; }
+  @media(max-width:640px) {
+    .atlas-clinical-reader .sheet { padding:.55rem;border-radius:.5rem; }
+    .atlas-clinical-reader .sec-b { padding:.6rem;overflow-x:auto; }
+    .atlas-clinical-reader .sec-h { font-size:.9rem; }
+    .atlas-clinical-reader .grid-t { font-size:.83rem; }
+  }
+}
+@media print {
+  .atlas-clinical-reader .atlas-matrix-scroll,.atlas-clinical-reader .atlas-history-scroll { overflow:visible; }
+  .atlas-clinical-reader .grid-t tr,.atlas-clinical-reader figure { break-inside:avoid; }
+}

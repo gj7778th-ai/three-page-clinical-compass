@@ -11,8 +11,8 @@ export function ReviewBox({ num, kind = "presentation", id }: { num?: number; ki
   const tone = state === "current" ? "border-emerald-600 bg-emerald-50 text-emerald-950" : state === "overdue" ? "border-red-600 bg-red-50 text-red-950" : "border-border bg-muted text-foreground";
   return (
     <div className={`no-print mx-auto mt-3 max-w-5xl rounded-md border px-3 py-2 text-sm ${tone}`} data-testid="review-box">
-      {at ? <><b>Last reviewed:</b> {fmt(at)} · <b>Reviewed by:</b> GP Atlas clinical team · <b>Next review due:</b> {fmt(nextReviewDue(at))}{state === "overdue" && " — overdue"}</>
-        : <>Check the citations below against current guidance before clinical use.</>}
+      {at ? <><b>Last reviewed:</b> {fmt(at)} · <b>Review recorded by:</b> GP Atlas owner workflow · <b>Next review due:</b> {fmt(nextReviewDue(at))}{state === "overdue" && " — overdue"}</>
+        : <>Clinical review not recorded. Verify diagnosis, treatment, medicine doses and source guidance before clinical use.</>}
     </div>
   );
 }

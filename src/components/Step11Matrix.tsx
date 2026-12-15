@@ -47,7 +47,7 @@ export function Step11Matrix({ rows, masquerades, professional = false }: { rows
         const list = all.filter((r) => groupOf(r.tier, five) === g);
         if (!list.length) return null;
         return (
-          <div key={g} className="min-w-0 overflow-x-auto">
+          <div key={g} className="atlas-matrix-scroll min-w-0 overflow-x-auto">
             <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{professional ? professionalLabels[g] : label}</div>
             <table className="grid-t w-full">
               <thead><tr><th>{professional ? "Issue / situation" : "Condition"}</th><th>{professional ? "Recognition and context" : "Cardinal features and distinguishing clues"}</th><th>{professional ? "Verification → findings" : "Investigations → expected positive findings"}</th><th>{professional ? "Recommended action" : "Brief management"}</th><th>Disposition and follow-up</th></tr></thead>
