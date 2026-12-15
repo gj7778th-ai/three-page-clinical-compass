@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 114,
-    "proposals": 685,
-    "remainingFlagged": 158,
+    "changedDrafts": 116,
+    "proposals": 716,
+    "remainingFlagged": 154,
     "matrixRows": 1484,
     "completeMatrixRows": 1484
   },
@@ -5179,8 +5179,30 @@
       "title": "I cannot afford the treatment or investigation recommended to me.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Medication access",
+          "value": "Check whether doses are being missed and whether a clinically equivalent PBS-listed option is available.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Investigation or referral access",
+          "value": "Check the total quote and whether a suitable bulk-billing or public pathway exists.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[2].action",
+          "source": "same draft answer, template.questionLinks[2].answers[2].why; verbatim existing author instruction; batch 10",
+          "condition": "Cost-sensitive care planning",
+          "value": "Confirm the underlying indication and clinically acceptable timeframe.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -5313,6 +5335,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Health anxiety",
           "value": "GP review within 2–4 weeks; offer psychologist referral. Escalate immediately if there is imminent self-harm risk.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Diagnostic uncertainty",
+          "value": "Discuss referral options, likely waits and interim care.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Delirium",
+          "value": "An acute fluctuating change requires assessment for an underlying cause.",
           "requiresReview": true
         }
       ],
@@ -5505,6 +5541,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Unresolved critical result or referral",
           "value": "Same-day clinician review for a potentially critical item; arrange specialty or ED assessment according to the finding.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate clinical or personal safety risk",
+          "value": "Needs assessment before routine re-engagement.",
           "requiresReview": true
         }
       ],
@@ -5793,11 +5836,16 @@
           "condition": "Result-related anxiety or health anxiety",
           "value": "Arrange GP review within 1–2 weeks if distress persists; urgent mental health assessment for immediate safety concerns.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate mental health risk",
+          "value": "Assess safety and arrange urgent mental health care.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -5865,11 +5913,16 @@
           "condition": "Miscommunication or expectation mismatch",
           "value": "Agree a written plan; offer a second GP opinion or complaint pathway if wanted.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Watchful waiting",
+          "value": "Check whether a review date and escalation triggers were agreed.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 3
@@ -6045,6 +6098,13 @@
           "condition": "Worsening mental health where risk assessment is incomplete",
           "value": "Same-day mental health crisis or in-person assessment if risk remains uncertain; call 000 for immediate danger or inability to ensure safety.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible emergency",
+          "value": "Call 000; remote assessment must not delay emergency care.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -6186,6 +6246,13 @@
           "field": "template.questionLinks[3]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Delayed diagnosis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Psychological impact",
+          "value": "Assess distress and offer support alongside disclosure.",
           "requiresReview": true
         }
       ],
@@ -6716,6 +6783,20 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Anaphylaxis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Cardiac ischaemia",
+          "value": "Obtain an ECG and escalate for possible acute coronary syndrome.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Hyperglycaemic crisis",
+          "value": "Check glucose and ketones if available and urgently discuss transfer.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -6915,8 +6996,16 @@
       "title": "I need a plan for a patient who may deteriorate before retrieval arrives.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Active deterioration",
+          "value": "Repeat ABCDE, call for help and update retrieval immediately.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -7173,6 +7262,13 @@
           "condition": "Asthma exacerbation",
           "value": "ED and retrieval for severe symptoms, deterioration or inadequate response; otherwise arrange prompt GP review and a specific follow-up time.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Higher-risk remote disposition",
+          "value": "Discuss early transfer with the regional clinician or retrieval service.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -7312,6 +7408,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Alcohol or other substance misuse",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Moral injury / traumatic workplace exposure",
+          "value": "Moral distress needs attention to the event and workplace context, alongside assessment for mental illness.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -7416,6 +7519,13 @@
           "field": "template.questionLinks[8]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Obstructive sleep apnoea",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate suicide risk",
+          "value": "Arrange emergency assessment and do not leave the person alone.",
           "requiresReview": true
         }
       ],
@@ -7642,11 +7752,44 @@
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Boundary, conduct, or professionalism breach",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate patient safety",
+          "value": "Arrange another clinician to take over and alert the responsible senior person immediately.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Workplace and clinical governance review",
+          "value": "Document specific incidents and escalate promptly without waiting for a diagnosis.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Acute medical emergency",
+          "value": "Arrange emergency assessment; call 000 if urgently needed.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Emergency mental health assessment",
+          "value": "Do not leave them alone; arrange urgent emergency assistance.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Ahpra notification assessment",
+          "value": "Check the applicable legal threshold and jurisdiction; refusal of help is not a prerequisite.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -7727,6 +7870,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Procedural complication",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Near miss",
+          "value": "Record and review the event; determine disclosure in context and under local policy.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Venous thromboembolism",
+          "value": "A missed prevention or treatment step may require urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -7884,6 +8041,13 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Hindsight or outcome bias",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Structured decision review",
+          "value": "Review the decision and arrange patient contact according to clinical urgency.",
           "requiresReview": true
         }
       ],
@@ -8275,6 +8439,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Measles",
           "value": "Telephone the public health unit immediately without waiting for results; arrange urgent assessment using a pathway that avoids exposing others.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Influenza or COVID-19",
+          "value": "Respiratory symptoms in linked cases warrant targeted testing and source control.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Tuberculosis",
+          "value": "Prolonged close contact and constitutional symptoms warrant urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -8677,11 +8855,16 @@
           "condition": "Coercion or financial exploitation",
           "value": "Arrange same-day safeguarding or social-work advice when safety is at risk; emergency services for immediate danger.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Health anxiety or another mental health concern",
+          "value": "Assess distress and function when suggested; an unusual belief alone is not a diagnosis.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -8720,6 +8903,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Technology substitute for clinical review",
           "value": "Arrange GP review promptly; use ED or 000 if symptoms indicate an emergency.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Potentially useful test",
+          "value": "Check validation, clinical utility and the follow-up pathway.",
           "requiresReview": true
         }
       ],
@@ -8778,6 +8968,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Prescribing cascade",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Potentially low-value investigation",
+          "value": "Discuss deferral, uncertainty and a review trigger.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -8821,6 +9018,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Apparent closure without completed action",
           "value": "Escalate by clinical risk and keep the task open until completion or an explicit disposition is documented.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Documented closure",
+          "value": "Record communication, decisions and completion or the agreed disposition.",
           "requiresReview": true
         }
       ],
@@ -8934,6 +9138,13 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Procedure-related complication",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Open disclosure and recovery plan",
+          "value": "Discuss known facts, uncertainty, immediate needs and a named contact.",
           "requiresReview": true
         }
       ],

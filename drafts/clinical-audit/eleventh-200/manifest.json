@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 139,
-    "proposals": 719,
-    "remainingFlagged": 173,
+    "changedDrafts": 148,
+    "proposals": 797,
+    "remainingFlagged": 166,
     "matrixRows": 1854,
     "completeMatrixRows": 1854
   },
@@ -110,6 +110,20 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Typographical or transcription error",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Medication reconciliation error or allergy list error",
+          "value": "An active prescribing risk may need same-day review.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Privacy incident assessment",
+          "value": "Disclosure concerns require review even when the entry is accurate.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -178,6 +192,13 @@
           "field": "template.questionLinks[7]",
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Unable to access records or portal",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Major bleeding, diabetic ketoacidosis, adrenal crisis or lithium toxicity",
+          "value": "Assess urgently rather than waiting for transferred records.",
           "requiresReview": true
         }
       ],
@@ -423,8 +444,23 @@
       "title": "I need a plan for urgent results when a patient cannot be contacted.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Direct handover",
+          "value": "Confirm acceptance rather than assuming the result is covered.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Contact failure",
+          "value": "Check alternate numbers and agreed channels without delaying risk-based escalation.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -548,6 +584,27 @@
           "condition": "Delirium",
           "value": "Arrange urgent same-day medical assessment; send to ED or call 000 if acutely unwell, unsafe or unable to be assessed safely.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Dysarthria",
+          "value": "A speech motor problem needs assessment, urgently if new.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[2].action",
+          "source": "same draft answer, template.questionLinks[2].answers[2].why; verbatim existing author instruction; batch 10",
+          "condition": "Functional neurological disorder",
+          "value": "Requires assessment for positive functional signs and appropriate neurological evaluation.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible coercion or abuse",
+          "value": "Offer a private discussion with independent communication support.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -620,11 +677,37 @@
           "condition": "False reassurance from AI",
           "value": "Call 000 for a medical emergency or arrange immediate ED assessment as clinically indicated.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[2].action",
+          "source": "same draft answer, template.questionLinks[0].answers[2].why; verbatim existing author instruction; batch 10",
+          "condition": "AI used for patient education only or AI used for drafting clinical documents",
+          "value": "The material still needs review before it is shared or filed.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Privacy risk assessment",
+          "value": "Check whether the remaining details could still identify the person.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Human verification",
+          "value": "Document the final decision and the source used.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Risk and governance review",
+          "value": "Review the output, any action taken and the appropriate next step.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -749,6 +832,13 @@
           "field": "template.questionLinks[9]",
           "source": "discriminators[6] + exact authored Step 11 condition",
           "condition": "Substance use disorder",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Skin cancer",
+          "value": "A changing or bleeding lesion requires prompt assessment.",
           "requiresReview": true
         }
       ],
@@ -1014,11 +1104,23 @@
           "condition": "Alcohol use disorder",
           "value": "GP review within one week; refer to alcohol and other drug services. ED for severe withdrawal, seizures or confusion.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate safety assessment",
+          "value": "Arrange emergency assistance; do not leave the person alone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Suicide risk assessment and safety planning",
+          "value": "Assess access to means, past attempts, supports and changing risk; determine urgency individually.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -1169,11 +1271,16 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Inflammatory arthritis or spondyloarthritis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Opioid-induced hyperalgesia",
+          "value": "This pattern raises suspicion, but tolerance and new pathology also need assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 9
@@ -1459,6 +1566,13 @@
           "condition": "Obstructive sleep apnoea",
           "value": "GP review within 1–2 weeks and refer to a sleep service; advise against driving while excessively sleepy.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Alternative or additional cause",
+          "value": "Do not automatically attribute new or progressive symptoms to an old injury.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1723,6 +1837,13 @@
           "condition": "Medication-induced akathisia",
           "value": "Same-day prescriber or psychiatric review; ED if severe distress or safety cannot be maintained.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Major depressive disorder",
+          "value": "Assess associated symptoms, function and past mania.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1806,11 +1927,16 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Orange Card",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Continuity of care",
+          "value": "Arrange clinically necessary care while funding is clarified.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 6
@@ -1828,8 +1954,23 @@
       "title": "I need medical evidence for a Department of Veterans’ Affairs (DVA) claim.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "New onset or uncertain chronology",
+          "value": "Record the best estimate and its source; seek relevant records with consent.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Support and agreed follow-up",
+          "value": "Offer trauma-informed care and reassess if circumstances change.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2179,6 +2320,34 @@
           "condition": "Hearing loss",
           "value": "Refer for audiology; GP review within 1–2 weeks to coordinate results and supports.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Permanent impairment assessment",
+          "value": "Confirm the applicable Act and current impairment guide; DVA determines the rating.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Musculoskeletal injury or persistent pain",
+          "value": "Examine the relevant region and document task duration, symptoms and recovery.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[2].action",
+          "source": "same draft answer, template.questionLinks[1].answers[2].why; verbatim existing author instruction; batch 10",
+          "condition": "Obstructive sleep apnoea or medication adverse effects",
+          "value": "Assess each possible contributor rather than assuming a single cause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Same-day clinical assessment",
+          "value": "Assess intent, means, supports and the ability to remain safe.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2407,8 +2576,23 @@
       "title": "Doctor, my partner monitors where I go, who I talk to, and checks my phone constantly.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate consultation safety",
+          "value": "Arrange a private conversation without alerting the partner.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Potentially lethal violence",
+          "value": "Assess immediacy, location and access; arrange urgent specialist safety support.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2444,11 +2628,23 @@
           "condition": "Direct Child Abuse",
           "value": "Call 000 for immediate danger; urgent paediatric assessment for injury or suspected sexual abuse.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate danger",
+          "value": "Arrange a private safe space; call 000 for imminent danger and involve the patient in decisions where possible.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Physical and Sexual Intimate Partner Violence, Reproductive Coercion",
+          "value": "Offer time-sensitive emergency contraception, infection prevention and forensic care without requiring a police report.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -2488,8 +2684,30 @@
       "title": "Doctor, I have been sexually coerced or assaulted by my partner.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate safety risk",
+          "value": "Offer a private room and call 000 if there is imminent danger.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Emergency contraception",
+          "value": "Offer an appropriate oral method or urgent copper IUD assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Significant anogenital injury",
+          "value": "Requires urgent assessment for bleeding, deep injury or urinary retention.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2543,6 +2761,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Reproductive coercion",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Child safety assessment",
+          "value": "Assess immediate safety and applicable state or territory reporting duties.",
           "requiresReview": true
         }
       ],
@@ -2968,6 +3193,13 @@
           "condition": "Medication non-adherence due to patient refusal rather than deliberate carer withholding",
           "value": "GP review within one week, sooner if an essential medicine has been interrupted.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate safety assessment",
+          "value": "Arrange a private, accessible safety plan; call 000 for immediate danger.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3111,8 +3343,30 @@
       "title": "I am being coerced into giving money, signing documents or changing my will.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible impaired decision-making capacity",
+          "value": "Assess understanding, retention, use and weighing, and communication for this particular decision.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Delirium",
+          "value": "Acute fluctuating inattention requires urgent medical assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate suicide risk",
+          "value": "Arrange emergency assessment and do not leave the person alone.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3161,6 +3415,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Elder abuse and neglect, including financial elder abuse",
           "value": "Urgent safeguarding or ED assessment if unsafe or medically unwell; otherwise safe GP review within 48–72 hours.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate safety planning",
+          "value": "Contact, transport or returning home may expose the patient to retaliation.",
           "requiresReview": true
         }
       ],
@@ -3236,11 +3497,23 @@
           "condition": "Concealed Non-Fatal Strangulation",
           "value": "ED urgently.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Delirium in the older adult",
+          "value": "An acute fluctuating change warrants urgent medical assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Imminent suicide risk",
+          "value": "Intent and access to means require emergency assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -3367,6 +3640,41 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Psychosis in carer",
           "value": "Call 000 if imminent danger; otherwise same-day crisis mental health or ED assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate safeguarding",
+          "value": "Arrange safe supervision now; call 000 if danger is imminent.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Supported safety planning",
+          "value": "Confirm the arrangement directly and plan what happens when that support ends.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Obsessional thoughts or distress",
+          "value": "Assess compulsions and function as well as risk; thoughts alone do not establish intent.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Imminent harm",
+          "value": "Arrange immediate safe separation and emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Generalized anxiety disorder with somatic panic attacks",
+          "value": "Assess duration, impairment and panic symptoms; consider psychological treatment.",
           "requiresReview": true
         }
       ],
@@ -3688,6 +3996,13 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Undue influence / coercive control",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Normal pressure hydrocephalus",
+          "value": "This pattern warrants assessment and brain imaging; it is not diagnostic on its own.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3724,6 +4039,27 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Coercive control or undue influence",
           "value": "Review privately within 48–72 hours when safe; call 000 for immediate danger.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible decision-specific incapacity",
+          "value": "Assess understanding, retention, weighing and communication for this particular decision.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Delirium",
+          "value": "Acute inattention warrants urgent assessment for a reversible medical cause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Emergency",
+          "value": "Call 000; assess capacity, consent and the applicable emergency legal authority rather than assuming danger automatically removes the right to refuse.",
           "requiresReview": true
         }
       ],
@@ -3933,6 +4269,13 @@
           "condition": "Psychological distress associated with serious illness or prior healthcare experiences",
           "value": "Review within 1–2 weeks, sooner if worsening; offer psychology or social work referral if wanted.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Diagnostic confirmation and care coordination",
+          "value": "Obtain the relevant reports with consent and clarify ownership.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4099,8 +4442,16 @@
       "title": "My cancer was diagnosed after several consultations for the same symptoms.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible metastatic spinal cord compression",
+          "value": "Neurological deterioration needs immediate emergency assessment.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -4162,6 +4513,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Pulmonary embolism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible acute coronary syndrome",
+          "value": "Call 000 and arrange an immediate ECG without delaying transfer.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4198,6 +4556,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Hypoglycaemia",
           "value": "Call 000 if swallowing is unsafe, recovery is incomplete or stroke remains possible; arrange prompt review of the cause and medicines.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "TIA",
+          "value": "A resolved deficit still needs emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -4241,6 +4606,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Acute coronary syndrome",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible system or communication issue",
+          "value": "Review contemporaneous records and the result-management process.",
           "requiresReview": true
         }
       ],
@@ -4286,6 +4658,13 @@
           "condition": "Necrotising soft-tissue infection",
           "value": "Call 000 and alert the receiving ED to the need for urgent surgical assessment.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Unresolved infection or another diagnosis",
+          "value": "Repeat observations and review the diagnosis and response to treatment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4329,6 +4708,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Heterotopic pregnancy",
           "value": "Same-day ED or gynaecology assessment; 000 if unstable or rupture is suspected.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Tubal ectopic pregnancy or pregnancy of unknown location",
+          "value": "Offer pregnancy testing; contraception does not exclude pregnancy.",
           "requiresReview": true
         }
       ],
@@ -4378,6 +4764,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Subarachnoid haemorrhage",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Post-infection review",
+          "value": "Review the diagnostic timeline, complications, outstanding results and support needs.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Herpes simplex encephalitis",
+          "value": "New brain dysfunction with infection requires emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -4437,6 +4837,13 @@
           "condition": "Septic arthritis",
           "value": "Immediate ED assessment, with emergency transport if systemically unwell.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Hip fracture",
+          "value": "Requires same-day emergency assessment even if the X-ray is normal.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4482,8 +4889,23 @@
       "title": "An abnormal investigation result was not followed up.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Result-specific diagnostic pathway",
+          "value": "A screening result or suspicious finding needs further assessment, even without symptoms.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Discuss with the laboratory and confirm when appropriate",
+          "value": "Artefact is possible, but a critical result still requires immediate clinical assessment.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -4651,6 +5073,27 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Hyperthyroidism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Confirmed medical condition",
+          "value": "Review the report, current treatment and whether it explains the present symptoms.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Diagnostic uncertainty",
+          "value": "Obtain records with consent and reassess without treating either label as definitive.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Structured reassessment",
+          "value": "Review the timeline, diagnostic evidence and outstanding care.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4701,6 +5144,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Cauda equina syndrome",
           "value": "Immediate ED transfer; call 000 if unable to transfer safely.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Significant gastrointestinal bleeding",
+          "value": "Assess haemodynamic stability and arrange emergency care.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Colorectal cancer or another gastrointestinal cause",
+          "value": "Symptoms require diagnostic investigation, not screening alone.",
           "requiresReview": true
         }
       ],
@@ -4760,6 +5217,20 @@
           "condition": "Withdrawal or rebound illness after stopping treatment",
           "value": "ED for seizures, severe confusion or instability; otherwise same-day prescriber assessment if significant withdrawal is suspected.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Incorrect diagnosis or diagnostic error",
+          "value": "Review the result and what information was available at the time.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate danger",
+          "value": "Arrange emergency transfer and assess for serious illness or treatment harm.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4782,8 +5253,30 @@
       "title": "I developed complications because a diagnosis was delayed.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Active progression, a complication or a new condition",
+          "value": "The current problem needs assessment independently of the earlier diagnostic pathway.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Spinal cord or cauda equina compression",
+          "value": "New neurological or bladder symptoms require emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Immediate suicide risk",
+          "value": "Arrange emergency assessment and do not leave the person alone if safe to remain.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -4840,11 +5333,16 @@
           "condition": "Immediate suicide risk",
           "value": "Call 000 or arrange emergency mental-health assessment.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Medicine adverse effect or withdrawal",
+          "value": "A medicine-related cause warrants assessment without assuming causation.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -4942,6 +5440,13 @@
           "condition": "Potentially inherited cause of sudden death",
           "value": "Refer to cardiology or clinical genetics; urgency depends on findings and symptoms in relatives.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Bereavement support and safety planning",
+          "value": "Assess functioning and agree timely follow-up.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4993,6 +5498,27 @@
           "condition": "Diagnostic error involving premature closure or anchoring",
           "value": "ED if current risk is time-critical; otherwise diagnosis-specific GP or specialist review.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Evolving illness or diagnostic error",
+          "value": "Arrange reassessment within a diagnosis-specific timeframe.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Imminent clinician suicide risk",
+          "value": "Arrange immediate emergency support and do not leave the clinician alone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Clinician error distress or mental disorder",
+          "value": "Arrange independent assessment, support and clinical cover if needed.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -5015,8 +5541,23 @@
       "title": "I need to disclose a diagnostic error to a patient.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 10",
+          "condition": "Communication may have occurred elsewhere",
+          "value": "Confirm what was explained and what action was agreed.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 10",
+          "condition": "Possible outstanding clinical action",
+          "value": "Assess urgency and contact the receiving service directly.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
