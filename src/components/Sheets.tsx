@@ -124,11 +124,11 @@ export function SheetOne({ p }: { p: Presentation }) {
             <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
           </Sec><div className="step-arrow flex flex-col items-center py-[2mm] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2"><span aria-hidden="true" className="h-[12mm] w-[1.5mm] rounded-t bg-current" /><span aria-hidden="true" className="h-0 w-0 border-x-[3mm] border-t-[4mm] border-x-transparent border-t-current" /><span className="mt-[1mm] text-[0.85em]">Step 2</span></div></div>}
           {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red" className="abcde-panel">
-            <span className="text-sec-red">Call for help / 000. Follow the relevant emergency pathway for oxygen, access, monitoring and transfer.</span>
+            <span><b className="text-sec-red">Call for help / 000.</b> Follow the relevant emergency pathway for oxygen, access, monitoring and transfer.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid gap-y-[0.3mm]">
               {p.triage.abcde.map((t, i) => <li key={i}><span className="letter mr-1">{t.letter}</span><b>{t.label}:</b> {t.detail}</li>)}
             </ul> : null}
-            {p.triage?.call000?.length ? <div className="mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
+            {p.triage?.call000?.length ? <div className="tight mt-[0.4mm]"><b className="text-sec-red">000 / transfer if ANY:</b> {p.triage.call000.join(" · ")}</div> : null}
           </Sec>}
       </div>
           {!nc && <HistoryFull p={p} nc={nc} />}
@@ -239,7 +239,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           </Sec> : null}
           {!isNonClinical(p.number, p.presentation) && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
-            <p className="text-sec-red"><b>Disposition:</b> {f.mgmt}</p>
+            <p><b className="text-sec-red">Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
       {(p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && ((p as any).template?.ddxRows?.length || d.common?.length || p.notToBeMissed?.length) ? <Sec n="11" title="Differential diagnosis, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">

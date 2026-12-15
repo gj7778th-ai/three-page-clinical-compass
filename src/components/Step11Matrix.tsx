@@ -1,3 +1,4 @@
+import { GreenDrugs } from "@/components/GreenDrugs";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
 import { Points } from "@/components/studio/Points";
 export type Row = { tier: string; condition: string; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
@@ -48,14 +49,14 @@ export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?:
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
             <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{label}</div>
-            <table className="grid-t w-full text-[0.8em] leading-[1.18] [&_td]:px-[0.5mm] [&_td]:py-[0.2mm] [&_th]:px-[0.5mm] [&_th]:py-[0.2mm]">
+            <table className="grid-t w-full">
               <thead><tr><th>Condition</th><th>Cardinal features and distinguishing clues</th><th>Investigations → expected positive findings</th><th>Brief management</th><th>Disposition and follow-up</th></tr></thead>
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
                   <td className={`lbl font-bold ${tc}`}>{r.condition}</td>
                   <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}</td>
-                  <td>{r.tests ? <span className="text-sec-blue"><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
-                  <td className="text-sec-green">{r.management ? <Points text={r.management} /> : "See Step 12"}</td>
+                  <td>{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
+                  <td>{r.management ? <GreenDrugs text={r.management} /> : "See Step 12"}</td>
                   <td>{r.disposition}</td>
                 </tr>
               ))}</tbody>

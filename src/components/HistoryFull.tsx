@@ -8,7 +8,7 @@ import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
-  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td>{q}</td><td className="text-sec-red">{a ? <>If yes → {a}</> : null}</td></tr>
+  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td>{q}</td><td>{a ? <>If yes → {a}</> : null}</td></tr>
 );
 const Group = ({ t, children }: { t: string; children: React.ReactNode }) => (
   <div className="mb-[0.8mm] break-inside-avoid"><b className="text-navy">{t}</b><table className="grid-t"><tbody>{children}</tbody></table></div>
@@ -47,7 +47,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           const rows = mergeDiscriminatingQuestions(p);
           const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);
           const head = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
-          const body = (list: typeof rows) => list.map((d, i) => <tr key={i}><td><b>{d.question}</b></td><td className="lbl">{d.cause}</td><td className="text-sec-red">{d.positive}{d.followUp ? <> → <i>then ask:</i> {d.followUp}</> : null}</td></tr>);
+          const body = (list: typeof rows) => list.map((d, i) => <tr key={i}><td><b>{d.question}</b></td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> {d.followUp}</> : null}</td></tr>);
           return <>
             <Group t="Discriminating questions (ask → possible condition → what a yes means)">{head}{body(by("discriminator"))}</Group>
             {by("pmh").length ? <Group t="Past medical & surgical history">{head}{body(by("pmh"))}</Group> : null}
