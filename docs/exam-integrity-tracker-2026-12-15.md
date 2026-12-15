@@ -83,4 +83,11 @@ Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-gu
 - [x] Correct KFP-00501 option placement and stage-specific scoring for suspected ketoacidosis during SGLT2 inhibitor treatment.
 - [x] Check Australian Diabetes Society emergency guidance https://www.diabetessociety.com.au/guideline/emergency-management-of-hyperglycaemia-in-primary-care/ and TGA product information https://www.tga.gov.au/sites/default/files/2024-08/auspar-sidapvia-240814-pi.pdf.
 - [x] Add tests for the 150 unique licensing OSCE IDs and their presence in the packaged banks. This allocation remains provisional pending clinical calibration.
-- [ ] Confirm checks for staged KFP scoring and OSCE allocation tests.
+- [x] Staged KFP scoring and OSCE allocation tests passed in [run 47](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49531957909).
+
+## Batch 7 continuation
+
+- [x] Correct option feedback and explanations for KFP-00502 through KFP-00505.
+- [x] Check Royal Children's Hospital guidance on pyloric stenosis and seriously unwell neonates https://www.rch.org.au/clinicalguide/guideline_index/Pyloric_Stenosis/ and https://www.rch.org.au/clinicalguide/guideline_index/Recognition_of_the_seriously_unwell_neonate_and_young_infant/
+- [x] Check pregnancy VTE guidance https://wnhs.health.wa.gov.au/~/media/HSPs/NMHS/Hospitals/WNHS/Documents/Clinical-guidelines/Obs-Gyn-Guidelines/Venous-Thrombosis-and-Embolism-Prevention-and-Management.pdf
+- [ ] Confirm checks for the latest KFP feedback changes.
