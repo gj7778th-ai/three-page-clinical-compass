@@ -10,3 +10,6 @@ for manifest in sorted((root/"drafts/clinical-audit").glob("*/manifest.json")):
         out=f"audit-output/recovery-{n}"
         subprocess.run([sys.executable,"scripts/clinical-audit/stage_display_batch.py","--start",str(n),"--end",str(n),"--out",out],check=True)
         subprocess.run([sys.executable,"scripts/clinical-audit/refresh_manifest_entry.py",str(manifest.parent),out],check=True)
+
+# Review-only targeted batch runs after source refresh; never promotes draft edits.
+subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review.py"],check=True)
