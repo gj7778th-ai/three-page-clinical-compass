@@ -160,3 +160,10 @@ References are linked in each case overlay. The revisions are educational drafts
 - [ ] Obtain independent physician review of all revised cases and local medication protocols. Remaining cases and full clinical calibration of the 150 licensing stations remain open.
 
 Clinical references are recorded in the case overlays. Reviewed source material includes Australian ACS, heart failure, delirium, alcohol withdrawal, bowel investigation, acute asthma, major trauma, paediatric sepsis, stroke, postpartum haemorrhage and severe pre-eclampsia guidance. All marking changes are educational drafts.
+
+## Batch 13 continuation
+
+- [x] Expand OSCE-013, 018, 025, 026, 027, 028, 043 and 047 with clinical findings, actor prompts, targeted marking and guidance links.
+- [x] Preserve original station identifiers and examination tags. These edits leave the 150-ID licensing allocation unchanged.
+- [ ] Confirm the latest structural checks, tests and build.
+- [ ] Obtain physician review and calibrate station difficulty against AMC/PLAB and postgraduate expectations.
