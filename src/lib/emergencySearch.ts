@@ -8,10 +8,12 @@ const PHRASES: [RegExp, string][] = [
   [/short(ness)? of breath/g, "sob"], [/can'?t breathe/g, "sob"], [/blood clot/g, "pe"], [/allergic reaction/g, "allergy"],
   [/passed out/g, "collapse"], [/nose ?bleed/g, "epistaxis"], [/blood pressure/g, "shock"], [/self[ -]?harm/g, "suicide"],
   [/locked (?:open )?jaw/g, "temporomandibular"], [/hip replacement/g, "prosthetic hip"], [/broken bone/g, "fracture"],
+  [/car (crash|accident)/g, "mvc"], [/road (crash|accident|trauma)/g, "mvc"], [/motor vehicle (accident|crash)/g, "mvc"], [/foreign body in (the )?eye/g, "corneal"], [/corneal fb/g, "corneal"], [/something in (my |the )?eye/g, "corneal"], [/scratched eye/g, "corneal"],
 ];
 
 /** Typed word → words that count as a match in the sheet title or category. */
 const ALIASES: Record<string, string[]> = {
+  mvc: ["motor vehicle", "major trauma"], mva: ["motor vehicle", "major trauma"], crash: ["motor vehicle", "major trauma"], whiplash: ["motor vehicle"], cut: ["laceration", "wound"], gash: ["laceration", "wound"], stitches: ["laceration"], suture: ["laceration"],
   mi: ["coronary", "stemi", "chest pain"], ami: ["coronary", "stemi"], acs: ["coronary", "stemi"], angina: ["coronary", "chest pain"],
   cva: ["stroke"], tia: ["transient ischaemic", "tia"], sah: ["subarachnoid"], fit: ["seizure", "convuls", "epilepticus"], fits: ["seizure", "convuls", "epilepticus"], fitting: ["seizure", "convuls", "epilepticus"],
   convulsion: ["seizure", "convuls", "epilepticus"], epilepsy: ["seizure", "epilepticus"],

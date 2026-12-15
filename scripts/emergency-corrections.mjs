@@ -174,6 +174,13 @@ export const EDITS = [
   ['EMG-133', 'ref', null, R.BOAST10, 'Compartment-syndrome source added', ['BOAST10']],
   ['EMG-192', 'set', ['management', 1, 'detail'], 'ED or credentialed service', 'Emergency department or credentialed service with imaging, monitoring and sedation capability; urgent specialist advice if the limb is threatened. No blind forceful reduction, repeated attempts or routine office sedation.', 'Explicit safe reduction scope', ['ACI_LIMB']],
   ['EMG-192', 'insert', ['crosslinks'], null, { label: 'Dislocations, fractures, splinting and casting guide', href: '/guide/emergency-orthopaedic-care' }, 'Link the existing shoulder sheet to the dedicated module', []],
+  ['EMG-019', 'insert', ['crosslinks'], null, { label: 'EMG-211 Acute traumatic wound or laceration', href: '/emergency/EMG-211' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-132', 'insert', ['crosslinks'], null, { label: 'EMG-211 Acute traumatic wound or laceration', href: '/emergency/EMG-211' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-184', 'insert', ['crosslinks'], null, { label: 'EMG-211 Acute traumatic wound or laceration', href: '/emergency/EMG-211' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-138', 'insert', ['crosslinks'], null, { label: 'EMG-212 Corneal foreign body or abrasion', href: '/emergency/EMG-212' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-128', 'insert', ['crosslinks'], null, { label: 'EMG-213 Motor vehicle collision: major trauma and stable minor collision', href: '/emergency/EMG-213' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-130', 'insert', ['crosslinks'], null, { label: 'EMG-213 Motor vehicle collision: major trauma and stable minor collision', href: '/emergency/EMG-213' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
+  ['EMG-191', 'insert', ['crosslinks'], null, { label: 'EMG-213 Motor vehicle collision: major trauma and stable minor collision', href: '/emergency/EMG-213' }, 'Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)', []],
   ['EMG-192', 'insert', ['crosslinks'], null, { label: 'Procedure: Reduce dislocations of shoulder, elbow and hip (Part 4 access rules apply)', href: '/procedures/safpm-114-reduce-dislocations-of-the-shoulder-elbow-and-hip' }, 'Link the existing reduction procedure', []],
   ['EMG-192', 'ref', null, R.ACI_LIMB, 'Adult Australian limb-injury source added', ['ACI_LIMB']],
 ];

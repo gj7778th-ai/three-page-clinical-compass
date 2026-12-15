@@ -2,12 +2,12 @@
 
 **Status: AI comparison against published sources. Not clinician approved.** Every sheet keeps the internal review record "AI-drafted, unreviewed". The structural audit (drafts/emergency-audit.json) only checks that sections exist.
 
-- Sheets in Part 2: 210
-- Compared field-by-field with a source and corrected: 42
-- Minor wording fix only (explicit call 000), no source comparison: -22
+- Sheets in Part 2: 213
+- Compared field-by-field with a source and corrected: 45
+- Minor wording fix only (explicit call 000), no source comparison: -19
 - Pattern scan only: 168
 - Approved by a clinician: 0
-- Individual corrections logged: 122
+- Individual corrections logged: 129
 
 ## Sources read
 - Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026). https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
@@ -199,6 +199,11 @@
   - Before: (none)
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-019
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-211 Acute traumatic wound or laceration","href":"/emergency/EMG-211"}
 
 ### EMG-036
 - **primarySurvey.8.act** — CPR ratio distinguished
@@ -487,6 +492,16 @@
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
 
+### EMG-128
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-213 Motor vehicle collision: major trauma and stable minor collision","href":"/emergency/EMG-213"}
+
+### EMG-130
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-213 Motor vehicle collision: major trauma and stable minor collision","href":"/emergency/EMG-213"}
+
 ### EMG-132
 - **crosslinks (added)** — Link the existing open-fracture sheet to the dedicated module
   - Before: (none)
@@ -509,6 +524,9 @@
   - Before: (none)
   - After: British Orthopaedic Association. BOAST – Open Fractures (UK supplemental guidance). Checked 15 December 2026; checked 15 December 2026. https://www.boa.ac.uk/resource/boast-4-pdf.html
   - Source: https://www.boa.ac.uk/resource/boast-4-pdf.html
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-211 Acute traumatic wound or laceration","href":"/emergency/EMG-211"}
 
 ### EMG-133
 - **crosslinks (added)** — Link the existing compartment-syndrome sheet to the dedicated module
@@ -525,6 +543,21 @@
   - Before: (none)
   - After: British Orthopaedic Association. BOAST – Diagnosis and Management of Compartment Syndrome of the Extremities (UK supplemental guidance). Checked 15 December 2026; checked 15 December 2026. https://www.boa.ac.uk/resource/boast-10-pdf.html
   - Source: https://www.boa.ac.uk/resource/boast-10-pdf.html
+
+### EMG-138
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-212 Corneal foreign body or abrasion","href":"/emergency/EMG-212"}
+
+### EMG-184
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-211 Acute traumatic wound or laceration","href":"/emergency/EMG-211"}
+
+### EMG-191
+- **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
+  - Before: (none)
+  - After: {"label":"EMG-213 Motor vehicle collision: major trauma and stable minor collision","href":"/emergency/EMG-213"}
 
 ### EMG-192
 - **management.1.detail** — Explicit safe reduction scope
@@ -561,7 +594,7 @@
 - undated reference: 170 — 001 002 003 051 053 054 055 007 008 011 061 062 063 064 005 006 057 010 012 016 017 065 066 068 069 004 036 121 122 123 124 125 126 127 018 019 020 079 081 082 083 013 014 015 072 073 075 076 078 021 022 084 085 086 087 088 025 026 097 098 100 033 034 035 115 117 037 038 139 140 141 142 143 144 145 146 147 148 149 185 186 187 188 189 194 195 196 197 198 199 027 028 029 030 101 102 103 104 105 106 023 024 091 092 046 047 128 130 131 132 133 134 135 136 137 138 183 184 191 192 193 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 112 113 114 150 151 152 153 154 156 157 158 159 160 161 163 165 166 167 168 169 170 171 172 173 174 175 178 179 181 182 190 200 201 202
 - no linked source: 168 — 001 002 051 052 053 054 055 011 062 063 064 056 009 010 012 016 017 065 066 067 068 069 070 004 121 122 123 124 125 126 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 077 078 021 022 084 085 086 087 088 089 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
 - child weight-based dose without a stated maximum: 74 — 001 003 053 054 062 005 005 006 057 058 059 009 012 017 068 122 122 123 124 126 126 079 082 083 013 073 077 022 084 085 085 087 089 026 098 033 033 034 034 034 034 034 116 038 140 141 143 146 146 030 104 107 091 093 094 095 046 131 032 039 041 042 043 043 108 109 113 114 114 114 153 153 164 177
-- adult dose has no number: 56 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 204 205 206 207 208 209 210 114 114 114 162 190 200 201 202 203
+- adult dose has no number: 65 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 204 205 206 207 208 209 210 211 211 211 213 213 213 114 114 114 162 190 200 201 202 203 212 212 212
 - investigations do not say tests must not delay treatment or transfer: 32 — 051 053 061 122 020 081 076 077 078 097 098 099 100 140 141 143 147 149 186 188 194 195 199 101 103 104 105 096 152 171 179 180
 - disposition names no ambulance, hospital, transfer or retrieval: 7 — 195 196 184 193 210 200 202
 - first 30 seconds do not name 000 or an ambulance: 3 — 054 075 098

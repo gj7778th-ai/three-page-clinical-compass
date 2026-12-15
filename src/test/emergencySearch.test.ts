@@ -6,8 +6,8 @@ const index = JSON.parse(readFileSync("public/emergency/index.json", "utf8")) as
 const ids = (q: string, c = "") => emergencySearch(index, q, c).map((e) => e.id);
 
 describe("emergency index (Part 2)", () => {
-  it("lists 210 sheets, EMG-001 to EMG-210, each with a packaged file", () => {
-    expect(index.length).toBe(210);
+  it("lists 213 sheets, EMG-001 to EMG-213, each with a packaged file", () => {
+    expect(index.length).toBe(213);
     index.forEach((e, i) => {
       expect(e.id).toBe(`EMG-${String(i + 1).padStart(3, "0")}`);
       expect(existsSync(`public/emergency/${e.id}.json`)).toBe(true);
