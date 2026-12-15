@@ -21,15 +21,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts/clinical-audit -p 'test_*.py'
+      - run: python scripts/clinical-audit/recover_held_numbers.py
       - run: python scripts/clinical-audit/step2_step11.py
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1801 --end 2000 --out audit-output/tenth-200
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 2001 --end 2200 --out audit-output/eleventh-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 2201 --end 2388 --out audit-output/final-188
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-step2-step11-inventory
           path: audit-output/
           retention-days: 90
-  commit-tenth-eleventh-review-drafts:
+  commit-final-188-review-drafts:
     if: github.event_name == 'push' && github.ref == 'refs/heads/review/whole-atlas-clinical-audit'
     needs: inventory
     runs-on: ubuntu-latest
@@ -42,19 +42,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1801 --end 2000 --out drafts/clinical-audit/tenth-200
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 2001 --end 2200 --out drafts/clinical-audit/eleventh-200
-      - name: Recover seven held identity-checked drafts in batch 8
+      - run: python scripts/clinical-audit/recover_held_numbers.py
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 2201 --end 2388 --out drafts/clinical-audit/final-188
+      - name: Refresh identity-verified held records
         run: |
-          for p in 1464 1466 1470 1474 1475 1491 1494; do
-            python scripts/clinical-audit/stage_display_batch.py --start "$p" --end "$p" --out "audit-output/refresh-$p"
-            python scripts/clinical-audit/refresh_manifest_entry.py drafts/clinical-audit/eighth-200 "audit-output/refresh-$p"
-          done
+          python - <<'PY'
+          import json, pathlib, subprocess
+          for r in json.loads(pathlib.Path("audit-output/recovered-numbers.json").read_text()):
+              if r["status"] != "repaired": continue
+              p=str(r["display"]); out=f"audit-output/refresh-{p}"
+              subprocess.run(["python","scripts/clinical-audit/stage_display_batch.py","--start",p,"--end",p,"--out",out],check=True)
+              subprocess.run(["python","scripts/clinical-audit/refresh_manifest_entry.py","drafts/clinical-audit/"+r["folder"],out],check=True)
+          PY
       - name: Commit draft-only batch to review branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/clinical-audit/tenth-200 drafts/clinical-audit/eleventh-200 drafts/clinical-audit/eighth-200
+          git add -f drafts/clinical-audit/final-188 drafts/clinical-audit/tenth-200 drafts/clinical-audit/eleventh-200
+          git add src/data/pres
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Stage displayed P1801–P2200 and recover seven held drafts"
+          git commit -m "Stage final displayed P2201–P2388 and recover verified held records"
           git push origin HEAD:review/whole-atlas-clinical-audit
