@@ -1,3 +1,4 @@
+import { ClinicalExhibits } from "@/components/studio/ClinicalExhibits";
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { useMemo, useState } from "react";
 import { asList, asNums, text, scoreKfpPick, LEVELS, type Item } from "@/lib/examStudio";
@@ -68,7 +69,7 @@ function Quiz({ items, onExit }: { items: Item[]; onExit: () => void }) {
       <article className="sec blue mt-3 p-4">
         <p className="whitespace-pre-line">{text(it["scenario"])}</p>
         {asList(it["facts"]).length > 0 && <ul className="mt-2 list-disc pl-5 text-sm">{asList(it["facts"]).map((f, i) => <li key={i}>{f}</li>)}</ul>}
-        <p className="mt-2 text-sm font-semibold">{text(it["task"])}</p>
+        <ClinicalExhibits key={it.sid} value={it["clinical_exhibits"]} legacy={it["illustration"]} review={checked} /><p className="mt-2 text-sm font-semibold">{text(it["task"])}</p>
         {qs?.length ? <KfpQuestions questions={qs} opts={opts} renderOption={btn} /> : <ul className="mt-3 space-y-1">{opts.map((_, i) => <li key={i}>{btn(i, String.fromCharCode(65 + i))}</li>)}</ul>}
       </article>
       {checked && <section className="sec green mt-3 p-4 text-sm" aria-label="Answer">
