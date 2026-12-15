@@ -59,3 +59,9 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [ ] PRIORITY: finish 22 remaining presentation updates and 22 missing presentations (missing-sheet drafts still running at /tmp/presentation-resume). Seven existing drafts fail import validation and remain excluded; the missing-sheet run skips them to avoid repeat charges. Run7's 8 validated updates are merged; save missing-sheet drafts after completion. Exam-writing runs remain paused while presentations take priority.
 - 15 Dec: 9 of 22 updated in parts (P1829, P1832, P2039, P2042, P2046, P2057, P2141, P244, P1675). 12 blocked by the writer’s content filter (assault/abuse topics), P2369 held for too few differential rows; owner chose to keep the 12 original (keepOriginal.ts).
 - 15 Dec: 12 failed sheets keep original body + new top; failed top falls back to original (SafeTop).
+
+## Exam Studio quality upgrade (owner 15 Dec 2026)
+- [x] Batch 1: exam profiles, verified timings, tag-only bank membership, full-item dedup, six-format review flags, 1,846 repairs (+ EMQ-00655 follow-up), change log, tests.
+- [ ] Re-read RACGP examinations guide PDF and RCGP AKT page (did not load 15 Dec) before marking FRACGP AKT / FACRRM MCQ lengths as verified.
+- [ ] Stations: 500 CCE + 500 OSCE originals still on four generic domains; use SCA three domains and CCE discussion vs encounter marking in the player.
+- [ ] Work through 234 structurally broken items (MCQ 83, KFP 79, StAMPS 46, EMQ 24, CCE 2) on /exam-review; apply difficulty targets only after items are calibrated.

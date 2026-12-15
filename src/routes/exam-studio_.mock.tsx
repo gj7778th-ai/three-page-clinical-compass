@@ -94,6 +94,7 @@ function Mock() {
   return (
     <>{short != null && <p role="status" className="mx-auto max-w-5xl px-4 pt-3 text-sm text-muted-foreground">This area has {short} questions, so the paper uses all of them.</p>}
     <main className="mx-auto max-w-4xl px-4 py-6">
+      {basis && <p role="note" className="mb-2 rounded-md border bg-card px-3 py-2 text-sm">{basis === "exam" ? "Practice paper drawn from this exam's own tagged questions. Original practice material, not an official paper." : "General practice paper: this exam does not yet have enough of its own questions, so the paper is drawn from the shared general practice bank. It is not a mock of this exam."}</p>}
       <div className="sticky top-0 z-10 mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border bg-card p-3">
         <span className="min-w-0 truncate font-semibold">{section.label} · Question {at + 1} of {items.length} · {answered} answered</span>
         <span className={`shrink-0 font-mono text-lg ${left < 300 ? "text-destructive" : ""}`} aria-label="Time left">{Math.floor(left / 3600)}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</span>

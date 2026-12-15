@@ -24,10 +24,15 @@ def strip_index_note(text):
 
 # Hand-checked single corrections: applied only when the stored value still equals `before`.
 MANUAL = [
-    {"fmt": "emq", "match": {"theme_starts": "Anxiety", "stem_starts": "Nina, aged 57 years, tells her GP that her main concern is a perceived deformity of her nose"},
-     "field": "answer_text", "before": "Agoraphobia", "after": "Body dysmorphic disorder",
-     "reason": "The written answer named a different option from the keyed one. The case (preoccupation with a perceived nose deformity that others cannot see) is body dysmorphic disorder, which is the keyed option; the written answer text was wrong, the key was right.",
-     "evidence": "Keyed option text and the case wording; DSM-5-TR body dysmorphic disorder criteria (manual check)."},
+    # Order matters: the stem entry is last because the match uses the stem's opening words.
+    {"fmt": "emq", "match": {"theme_starts": "Diagnosis of anxiety", "stem_starts": "Nina, aged 57 years, tells her GP that her main concern is a perceived deformity of her nose"},
+     "field": "answer_index", "before": 3, "after": 2,
+     "reason": "The item was authored as agoraphobia (written answer and explanation both say so) but the key pointed one place down the list, at body dysmorphic disorder. The key is moved to the agoraphobia option.",
+     "evidence": "The item's own answer_text and brief_explanation; original draft drafts/ai-generated/exam/emq-1795983323125.json."},
+    {"fmt": "emq", "match": {"theme_starts": "Diagnosis of anxiety", "stem_starts": "Nina, aged 57 years, tells her GP that her main concern is a perceived deformity of her nose"},
+     "field": "stem", "before": 'Nina, aged 57 years, tells her GP that her main concern is a perceived deformity of her nose, although examination reveals no noticeable abnormality. For a year she has spent several hours daily checking mirrors and seeking reassurance. She also avoids buses, shopping centres and queues because she fears being unable to escape or get help if faint; she travels only when accompanied. She has occasional panic symptoms there, but no unexpected attacks. She takes no regular medicines; her pulse is 76 beats/min. What best explains her predominant appearance concern?', "after": 'Nina, aged 57 years, avoids buses, shopping centres and queues because she fears she could not escape or get help if she felt faint. She travels only when accompanied. She has had occasional panic symptoms in these settings but no unexpected attacks.',
+     "reason": "A later lengthening pass added a nose-deformity story to fit the wrong key, leaving a case with two diagnoses and an explanation about agoraphobia. The originally authored case is restored word for word; a second vignette in the same set already covers body dysmorphic disorder.",
+     "evidence": "Original draft drafts/ai-generated/exam/emq-1795983323125.json (vignette 3); lengthened text from emq-lengthen-1796828069955.json."},
 ]
 
 def repair_item(fmt, it):
