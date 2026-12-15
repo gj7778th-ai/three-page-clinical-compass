@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { EXAM_BANKS, bankById, inBank, bankMembership, banksForFormat } from "@/lib/examBanks";
 import { profileById, stationClock, EXAM_PROFILES } from "@/lib/examProfiles";
 import { paperPool } from "@/lib/examPractice";
+import { LICENSING_OSCE_IDS, osceTrainingLevel } from "@/lib/osceTrainingLevel";
 import type { Item } from "@/lib/examStudio";
 const item = (o: Record<string, unknown>) => ({ sid: "x", level: "Moderate", ...o }) as Item;
 describe("exam banks", () => {
@@ -10,7 +11,7 @@ describe("exam banks", () => {
   });
   it("never puts an item in an overseas exam by keywords", () => {
     expect(inBank(bankById("plab2")!, "osce", item({ scenario: "suspected ectopic pregnancy" }))).toBe(false);
-    expect(inBank(bankById("plab2")!, "osce", item({ scenario: "knee sprain", exams: ["plab2"] }))).toBe(true);
+    expect(inBank(bankById("plab2")!, "osce", item({ id: LICENSING_OSCE_IDS[0], scenario: "knee sprain", exams: ["plab2"] }))).toBe(true);
   });
   it("keeps Australian-only content out of overseas exams even when tagged", () => {
     expect(bankMembership(bankById("mrcgp")!, "mcq", item({ scenario: "A PBS authority script is needed", exams: ["MRCGP"] }))).toBeNull();
@@ -43,5 +44,15 @@ describe("exam banks", () => {
     const pool = [item({ sid: "a", exams: ["plab2"] }), item({ sid: "b" })];
     expect(paperPool(1, pool, (i) => i.sid === "a")).toMatchObject({ basis: "exam" });
     expect(paperPool(5, pool, (i) => i.sid === "a")).toMatchObject({ basis: "general" });
+  });
+});
+
+describe("OSCE training allocation", () => {
+  it("allocates exactly 150 unique licensing IDs, with every other OSCE a postgraduate target", () => {
+    expect(new Set(LICENSING_OSCE_IDS).size).toBe(150);
+    expect(osceTrainingLevel({id: LICENSING_OSCE_IDS[0]})).toBe("licensing");
+    expect(osceTrainingLevel({sid: "ORIGINAL-" + LICENSING_OSCE_IDS[0]})).toBe("licensing");
+    expect(osceTrainingLevel({id: "unallocated"})).toBe("postgraduate");
+    expect(inBank(bankById("amc")!, "osce", item({id: "unallocated", exams: ["AMC"]}))).toBe(false);
   });
 });
