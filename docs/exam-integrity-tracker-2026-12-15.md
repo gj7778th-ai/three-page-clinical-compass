@@ -115,4 +115,7 @@ CBD has 170 indexed cases and PESCI has 100. Raw rows include overlaps and prece
 - [ ] Review 721 generated KFP rows flagged for a mismatch between explicit feedback labels and answer indices. This raw count includes rows that overlap originals and requires manual triage.
 - [x] Add displayed-original KFP overlays for KFP-B44-055, KFP-B36-011, KFP-B44-068 and KFP-B44-069. Align clinical options and feedback, preserve IDs and record sources. Physician review pending.
 - [x] Add tests for the KFP overlay IDs, option counts and answer bounds.
-- [ ] Confirm latest checks for KFP overlays.
+- [x] KFP overlay audit, tests and build passed in [run 55](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49539185734).
+
+- [x] Refine KFP-00006 emergency assessment and safety planning after non-fatal strangulation. Check NSW ACI guidance https://aci.health.nsw.gov.au/networks/eci/clinical/tools/non-fatal-strangulation. Physician review pending.
+- [ ] Confirm latest checks after KFP-00006 changes.
