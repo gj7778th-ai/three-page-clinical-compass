@@ -71,3 +71,4 @@
 - Owner 15 Dec 2026: MCQs failing only the short-scenario check load tagged short_stem (import-exam-studio.py); --lengthen (stems under 45 words) improves them later — why: bank grows now, quality later.
 - Owner 15 Dec 2026: new MCQs failing option checks load as hard (Very difficult) items tagged needs_option_fix — why: owner wants them in the bank, repaired later.
 - Normalise blank history mnemonic/letters with scripts/normalize-pres-drafts.mjs (deterministic, no clinical text) before importing AI presentation drafts; generate-presentations.mjs runs the import validator inside its retry loop — why: drafts failed import only at load time on blank fields.
+- Sheet template updates that truncate: rerun with TPL_PARTS=1 (small per-section calls, merged then checked once) — why: one large answer gets cut off.

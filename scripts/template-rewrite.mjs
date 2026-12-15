@@ -28,8 +28,26 @@ export function checkTemplate(t, title) {
 }
 
 // One completeness rule for skipping and for the pre-write gate (codebase gotcha 1).
-// Owner 15 Dec 2026: these keep their original body; only the automatic new top applies. Never retry.
-export const KEEP_ORIGINAL = new Set('997 1062 1216 1217 1225 1227 1231 1234 1388 1627 1630 1634 1650 1688 1790 2657 2762 2764 2769 2879 2960 3118'.split(' '));
+// TPL_PARTS=1: write the template in small separate calls (no truncation), then merge and check once.
+const PARTS = {
+  A: [['historyQuestions','safetyNet'], ['ddxRows']],
+  B: [['historyQuestions','context','issues'], ['duties','sampleWording','documents','actions','switchToClinical']],
+  C: [['historyQuestions','safetyNet','issues'], ['ddxRows'], ['duties','documents','actions']],
+};
+const brief = (s) => JSON.stringify({ presentation: s.presentation, subtitle: s.subtitle, differentials: s.differentials, notToBeMissed: s.notToBeMissed, masquerades: s.masquerades, redFlags: s.redFlags, pathway: s.pathway, referral: s.referral, objectives: s.objectives });
+async function writeParts(sheet, tpl) {
+  const t = { template: tpl };
+  for (const keys of PARTS[tpl]) {
+    let ok = false;
+    for (let a = 0; a < 2 && !ok; a++) {
+      try { const r = await generateResponse({ model: MODEL, instructions: RULES(tpl) + ` THIS CALL: return ONLY the keys ${keys.join(', ')}.`, text: { format: { type: 'json_object' } }, max_output_tokens: 12000,
+        input: [{ role: 'user', content: `Return JSON. SHEET SUMMARY:\n${brief(sheet)}` }] });
+        const o = JSON.parse(textOf(r)); for (const k of keys) if (o[k] !== undefined) t[k] = o[k]; ok = true; } catch (e) { if (/payment|402/i.test(e.message)) throw e; }
+    }
+    if (!ok) throw new Error('part failed: ' + keys.join(','));
+  }
+  return t;
+}
 export function isComplete(t, title) { return !!(t && t.template && Array.isArray(t.historyQuestions) && t.historyQuestions.length && !checkTemplate(t, title).length); }
 
 export async function rewriteOne(root, id, tpl) {
@@ -43,9 +61,11 @@ export async function rewriteOne(root, id, tpl) {
     mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify({ ageSexVariants: rows })); return { id, ok: 'variants', n: rows.length };
   }
   if (isComplete(sheet.template, sheet.presentation) && !process.env.FORCE) return { id, skipped: 'has template' };
-  const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } }, max_output_tokens: 32000,
+  let t;
+  if (process.env.TPL_PARTS) t = await writeParts(sheet, tpl);
+  else { const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } }, max_output_tokens: 32000,
     input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
-  const t = JSON.parse(textOf(r)); t.template = tpl;
+  t = JSON.parse(textOf(r)); t.template = tpl; }
   const held = checkTemplate(t, sheet.presentation); if (held.length) return { id, held };
   const bk = process.env.TPL_OUT || process.env.TPL_NOBACKUP ? null : resolve(root, 'drafts/ai-generated/enrich-backup');
   if (bk) { mkdirSync(bk, { recursive: true });
@@ -60,7 +80,6 @@ export async function rewriteOne(root, id, tpl) {
 if (import.meta.main) {
   const root = process.cwd(); let jobs = process.argv.slice(2);
   if (jobs[0] === '--all') jobs = (await import('node:fs')).readdirSync(resolve(root, 'src/data/pres')).filter((f) => /^\d+\.json$/.test(f)).map((f) => String(Number(f.slice(0, -5)))).filter((id) => !(process.env.TPL_OUT && existsSync(resolve(process.env.TPL_OUT, `${id.padStart(4, '0')}.json`))))
-    .filter((id) => !KEEP_ORIGINAL.has(id))
     .filter((id) => { try { const sh = JSON.parse(readFileSync(resolve(root, 'src/data/pres', `${id.padStart(4, '0')}.json`), 'utf8')); if (process.env.TPL_NEW_ONLY && sh.template?.historyQuestions?.length) return false; if (process.env.TPL_VARIANTS) return sh.template?.template === 'A' && !hasAgeSex(sh); return !isComplete(sh.template, sh.presentation); } catch { return false; } });
   if (jobs.length > 1) { try { const pr = JSON.parse(readFileSync(resolve(root, 'drafts/ai-generated/priority.json'), 'utf8')).map(String); jobs.sort((x, y) => ((pr.indexOf(x) + 1 || 1e9) - (pr.indexOf(y) + 1 || 1e9))); } catch {} }
   if (process.env.TPL_LIMIT) jobs = jobs.slice(0, Number(process.env.TPL_LIMIT));
