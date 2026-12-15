@@ -1,3 +1,4 @@
+import { KEEP_ORIGINAL } from "@/lib/keepOriginal";
 import formats from "@/data/refs/admin-formats.json";
 import { TemplateDetails } from "@/components/TemplateDetails";
 import type { Presentation } from "@/lib/presentations";
@@ -15,7 +16,7 @@ export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
   const steps = f.pages.flatMap(pg => pg.steps);
   return (
     <article className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
-      <AdminOpening p={p} kind={kind} />
+      {!KEEP_ORIGINAL.has(p.number) && <AdminOpening p={p} kind={kind} />}
       <header className="border-b pb-5">
         <p className="font-semibold text-primary">{f.label}</p>
         <h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>
