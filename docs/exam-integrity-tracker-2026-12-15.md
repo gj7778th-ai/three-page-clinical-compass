@@ -57,7 +57,7 @@ These edits are educational drafts and require independent physician review befo
 - [x] Review PESCI-003 through PESCI-008. Add targeted findings and immediate escalation guidance for acute heart failure, high-risk syncope, suspected DVT and pulmonary embolism. Physician review pending.
 - [x] Add task-specific marking drafts for STAMPS-B45-045 and STAMPS-165. The player uses authored criteria when present and retains its existing fallback for other cases.
 - [x] Extend structural checks to the reviewed PESCI cases and the two StAMPS rubrics.
-- [ ] Confirm the latest branch checks, including the StAMPS player changes.
+- [x] StAMPS player changes passed audit, tests and build in [run 38](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49530687659).
 - [ ] Obtain physician review of the emergency cases and confirm local medication protocols.
 
 Sources checked on 15 December 2026
@@ -69,3 +69,11 @@ Sources checked on 15 December 2026
 - Austroads fitness to drive guidance https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/cardiovascular-conditions/general-assessment-and-management-guidelines
 
 Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-guidelines-thrombosis-and-haemostasis-society-australia-and-new-zealand
+
+## Batch 5 continuation
+
+- [x] Refine CCE-039 medication and driving safety, and the BRCA2 uncertain-variant case with Australian life insurance protections.
+- [x] Check Dementia Australia assessment guidance https://www.dementia.org.au/professionals/assessment-and-diagnosis-dementia
+- [x] Check eviQ genetic testing guidance https://www.eviq.org.au/cancer-genetics/adult/genetic-testing-for-heritable-pathogenic-variants/620-brca1-brca2-and-palb2-genetic-testing
+- [x] Check Genomics Australia insurance guidance https://www.genomicsaustralia.gov.au/individuals/genetic-testing-and-life-insurance and the 2026 legislation https://www.legislation.gov.au/C2026A00035/asmade/text
+- [ ] Confirm latest checks for CCE and VTE changes. Physician review remains pending.
