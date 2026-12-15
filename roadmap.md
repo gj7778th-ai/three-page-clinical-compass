@@ -32,3 +32,5 @@
 - Show one sample sheet with an open-licence picture before writing more sheets (owner 15 Dec)
 - Step 11 five groups on every clinical sheet (built from existing data, no credit) — done 15 Dec
 
+
+- OSCE/CCE naming: replace ISCE/VCE wording (done 15 Dec)

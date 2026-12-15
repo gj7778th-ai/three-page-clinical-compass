@@ -684,6 +684,343 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Reason and goals",
+    "q": "What prompted the request now, and would you most value fewer tablets, injections, side effects or costs?",
+    "why": "Identifies the patient's priorities and treatment burden."
+   },
+   {
+    "area": "Diabetes type and course",
+    "q": "When and how was diabetes diagnosed? Have you ever had ketoacidosis or been told you need lifelong insulin?",
+    "why": "Identifies possible insulin deficiency and unsafe insulin withdrawal."
+   },
+   {
+    "area": "Medicine reconciliation",
+    "q": "Can we check the names, doses and timing of everything you actually take, including combination tablets, insulin and non-prescription products?",
+    "why": "Identifies current exposure, duplication and opportunities to simplify."
+   },
+   {
+    "area": "Self-directed changes",
+    "q": "Have you already missed, reduced or stopped any medicine? What happened to your glucose afterwards?",
+    "why": "Distinguishes prescribed treatment from actual use without judgement."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "Have you had shaking, sweating, hunger, nightmares, confusion or falls? What was your glucose, and did anyone need to help you?",
+    "why": "Identifies hypoglycaemia severity and impaired awareness."
+   },
+   {
+    "area": "Hypoglycaemia triggers",
+    "q": "Do low readings occur overnight, after exercise or alcohol, or when you delay meals or fast? Have they occurred while driving?",
+    "why": "Links episodes to treatment and immediate safety risks."
+   },
+   {
+    "area": "Glucose pattern",
+    "q": "What have your fasting, pre-meal and overnight glucose or sensor readings shown recently? Have you had thirst, frequent urination or blurred vision?",
+    "why": "Identifies low-glucose patterns and symptomatic hyperglycaemia."
+   },
+   {
+    "area": "Weight and lifestyle",
+    "q": "Has your weight changed, over what period, and was it intentional? Have you changed your diet, activity or had bariatric surgery?",
+    "why": "Distinguishes possible lifestyle-related improvement from unexplained weight loss."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Did diarrhoea, nausea, genital infections, dizziness or swelling start after a particular medicine or dose change?",
+    "why": "Connects specific symptoms with potentially modifiable treatment."
+   },
+   {
+    "area": "Acute illness and ketosis",
+    "q": "Are you vomiting, unable to drink, unusually drowsy, short of breath or experiencing abdominal pain? Are you fasting or eating very little carbohydrate?",
+    "why": "Identifies possible dehydration or ketoacidosis, including with an SGLT2 inhibitor."
+   },
+   {
+    "area": "Comorbidity",
+    "q": "Have you had kidney disease, heart failure, heart attack or stroke, and have you been told any diabetes medicine also protects your heart or kidneys?",
+    "why": "Identifies non-glycaemic indications and renal dosing considerations."
+   },
+   {
+    "area": "Function and support",
+    "q": "Have falls, memory, vision, appetite or difficulty using injections or testing equipment affected your ability to manage treatment?",
+    "why": "Assesses frailty, hypoglycaemia risk and practical regimen complexity."
+   },
+   {
+    "area": "Exposures",
+    "q": "How much alcohol do you drink, and have recent illness, steroid changes, fasting or new medicines changed your eating or glucose?",
+    "why": "Identifies reversible causes of changing glucose requirements."
+   },
+   {
+    "area": "Reproductive health and access",
+    "q": "Is pregnancy possible or planned, or are you breastfeeding? Can you access monitoring supplies, follow-up and an interpreter or support person if needed?",
+    "why": "Identifies medicine-safety and monitoring barriers."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you had a measured low glucose or needed help during an episode?",
+    "answers": [
+     {
+      "answer": "Yes, particularly while taking insulin or a sulfonylurea",
+      "pointsTo": "Treatment-associated hypoglycaemia",
+      "why": "These medicines can cause clinically important lows; severe or recurrent episodes need urgent review."
+     },
+     {
+      "answer": "No, but readings are low without symptoms",
+      "pointsTo": "Possible impaired hypoglycaemia awareness",
+      "why": "Review the glucose record and safety of the regimen."
+     }
+    ]
+   },
+   {
+    "q": "Was weight loss intentional, and are you still taking glucose-lowering medicines?",
+    "answers": [
+     {
+      "answer": "Intentional weight loss, with improved readings on treatment",
+      "pointsTo": "Possible opportunity for supervised de-intensification",
+      "why": "Normal readings on treatment do not establish remission."
+     },
+     {
+      "answer": "Unintentional weight loss",
+      "pointsTo": "Unexplained weight loss requiring assessment",
+      "why": "Malignancy, hyperglycaemia and other illness may change treatment needs."
+     }
+    ]
+   },
+   {
+    "q": "Have you stopped or missed medicines, or are side effects making them difficult to take?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Treatment burden, intolerance or access difficulty",
+      "why": "Reconcile actual use and address the patient's reasons before changing the plan."
+     }
+    ]
+   },
+   {
+    "q": "Do you have vomiting, abdominal pain or rapid breathing while taking an SGLT2 inhibitor?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible ketoacidosis",
+      "why": "Ketoacidosis can occur even when glucose is not markedly elevated; urgent assessment is needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "HbA1c",
+    "why": "Assess average glycaemia against the agreed individual target.",
+    "positive": "Below the individual target on insulin or a sulfonylurea supports possible overtreatment; a value below 6.5% at least 3 months after stopping glucose-lowering drugs supports remission.",
+    "changes": "Guides de-intensification alongside glucose readings; do not diagnose remission while glucose-lowering treatment continues."
+   },
+   {
+    "test": "Home glucose or CGM record",
+    "why": "Detect hypoglycaemia and patterns that HbA1c can conceal.",
+    "positive": "Glucose below 4 mmol/L, especially recurrent or nocturnal readings.",
+    "changes": "Treat lows promptly and review insulin or sulfonylurea urgently."
+   },
+   {
+    "test": "Creatinine, eGFR and urine albumin-to-creatinine ratio",
+    "why": "Assess kidney disease and medicine safety.",
+    "positive": "Reduced eGFR or persistent albuminuria.",
+    "changes": "Adjust renal-dependent treatment and assess whether a medicine has a kidney-protective indication."
+   },
+   {
+    "test": "Blood ketones and venous blood gas when ketoacidosis is suspected",
+    "why": "Assess vomiting, abdominal pain or abnormal breathing, especially with SGLT2 inhibitor exposure.",
+    "positive": "Raised ketones with metabolic acidosis, potentially without marked hyperglycaemia.",
+    "changes": "Urgent ED management; do not exclude ketoacidosis based on glucose alone."
+   },
+   {
+    "test": "Full blood count and ferritin when clinically indicated",
+    "why": "Investigate symptoms of anaemia or discordance between HbA1c and glucose readings.",
+    "positive": "Anaemia with low ferritin supports iron deficiency.",
+    "changes": "Investigate and treat the cause; use glucose data cautiously when interpreting HbA1c."
+   },
+   {
+    "test": "Morning serum cortisol when adrenal insufficiency is suspected",
+    "why": "Investigate unexplained recurrent hypoglycaemia with suggestive systemic symptoms.",
+    "positive": "Low morning cortisol raises suspicion but requires context-specific confirmation.",
+    "changes": "Arrange urgent endocrine advice; suspected adrenal crisis needs immediate emergency treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Type 2 diabetes remission",
+    "features": "Sustained intentional weight loss or metabolic surgery followed by improved glycaemia.",
+    "discriminator": "Normal glucose while still taking glucose-lowering drugs is not sufficient to diagnose remission.",
+    "tests": "HbA1c at least 3 months after stopping glucose-lowering drugs.",
+    "expected": "HbA1c below 6.5% supports remission.",
+    "management": "If appropriate, agree a supervised staged withdrawal and monitoring plan; consider other indications for medicines before stopping.",
+    "disposition": "Review glucose within 1–2 weeks after each change; assess HbA1c after at least 3 months off treatment and continue long-term surveillance."
+   },
+   {
+    "tier": "common",
+    "condition": "Overtreatment with hypoglycaemia risk",
+    "features": "Recurrent low glucose on insulin or sulfonylurea, particularly with frailty, falls or reduced food intake.",
+    "discriminator": "Glucose below target or recurrent hypoglycaemia despite treatment burden.",
+    "tests": "Glucose meter or CGM record and HbA1c.",
+    "expected": "Readings below 4 mmol/L and/or HbA1c below the person's agreed target.",
+    "management": "Treat a conscious person's low with 15 g fast-acting glucose orally and recheck in 15 minutes; individualise reduction of the implicated medicine.",
+    "disposition": "Severe hypoglycaemia or inability to swallow: call 000. Review recurrent lows urgently and routine dose changes within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic kidney disease",
+    "features": "Falling insulin requirements or hypoglycaemia with deteriorating kidney function.",
+    "discriminator": "Reduced eGFR or persistent albuminuria identifies kidney disease.",
+    "tests": "Creatinine and eGFR; urine albumin-to-creatinine ratio.",
+    "expected": "Reduced eGFR and/or persistent albuminuria.",
+    "management": "Review renal dosing and hypoglycaemia-prone medicines; stop metformin if eGFR is below 30 mL/min/1.73 m² and assess other medicines individually.",
+    "disposition": "Review promptly if kidney function is deteriorating or hypoglycaemia occurs; refer to nephrology according to severity and trajectory."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diabetic gastroparesis",
+    "features": "Early satiety, nausea, vomiting and delayed post-meal glucose rise with early post-meal lows on insulin.",
+    "discriminator": "Meal-related symptoms and glucose–insulin timing mismatch.",
+    "tests": "Gastric emptying study after assessment for obstruction and medicine effects.",
+    "expected": "Delayed gastric emptying without mechanical obstruction.",
+    "management": "Arrange dietary support and individualise insulin timing with the diabetes team; review medicines that delay gastric emptying.",
+    "disposition": "Refer to gastroenterology and the diabetes team; urgent assessment if unable to maintain hydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Insulinoma",
+    "features": "Recurrent fasting or exercise-related neuroglycopenic episodes, including after withdrawal of hypoglycaemia-causing medicines.",
+    "discriminator": "Documented low plasma glucose with inappropriately persistent endogenous insulin secretion.",
+    "tests": "During a supervised hypoglycaemic episode: plasma glucose, insulin, C-peptide and sulfonylurea screen.",
+    "expected": "Low plasma glucose with inappropriately detectable insulin and C-peptide and a negative sulfonylurea screen.",
+    "management": "Prevent fasting and seek specialist assessment; do not attempt an unsupervised diagnostic fast.",
+    "disposition": "Urgent endocrinology referral; ED for severe or persistent hypoglycaemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious hypoglycaemia",
+    "features": "Unexplained recurrent documented hypoglycaemia with a biochemical pattern inconsistent with the reported regimen.",
+    "discriminator": "Biochemistry during hypoglycaemia can indicate exposure to exogenous insulin or an insulin secretagogue; intent cannot be inferred from results alone.",
+    "tests": "During hypoglycaemia: plasma glucose, insulin, C-peptide and sulfonylurea screen.",
+    "expected": "Exogenous insulin may produce high insulin with suppressed C-peptide; a positive sulfonylurea screen indicates exposure.",
+    "management": "Treat hypoglycaemia, review all possible exposures without accusation and involve appropriate specialist and mental health support.",
+    "disposition": "Urgent endocrinology assessment for recurrent unexplained episodes; ED for severe hypoglycaemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult malignancy, including pancreatic cancer",
+    "features": "Unintentional progressive weight loss, anorexia, jaundice or persistent back or abdominal pain.",
+    "discriminator": "Weight loss is unexplained rather than the result of a planned lifestyle change.",
+    "tests": "Targeted examination, blood tests and imaging based on the clinical findings; abdominal imaging if pancreatic cancer is suspected.",
+    "expected": "A pancreatic mass or biliary obstruction may be identified on imaging.",
+    "management": "Investigate promptly and address nutrition and symptom burden; adjust diabetes treatment to actual intake and glucose.",
+    "disposition": "Urgent specialist referral for suspicious findings; ED for acute deterioration or significant obstructive symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal insufficiency",
+    "features": "Fatigue, weight loss, postural dizziness and recurrent hypoglycaemia; primary disease may cause hyperpigmentation.",
+    "discriminator": "Hypoglycaemia accompanied by hypotension, hyponatraemia or characteristic systemic symptoms.",
+    "tests": "Morning cortisol and electrolytes; confirmatory testing with endocrine advice.",
+    "expected": "Low morning cortisol and possibly hyponatraemia; primary disease may also cause hyperkalaemia.",
+    "management": "Suspected adrenal crisis requires immediate emergency treatment; do not delay treatment for confirmatory results.",
+    "disposition": "Call 000 for collapse, severe hypotension or vomiting with suspected crisis; otherwise arrange urgent endocrine assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, fatigue and weight gain.",
+    "discriminator": "Symptoms and thyroid tests indicate thyroid dysfunction rather than remission.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Treat confirmed hypothyroidism with individualised levothyroxine and review glucose as clinical status changes.",
+    "disposition": "GP review after results and following treatment initiation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor or exertional breathlessness with HbA1c that does not match glucose readings.",
+    "discriminator": "Iron deficiency can make HbA1c misleading and does not itself establish improved glucose control.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Anaemia with low ferritin.",
+    "management": "Replace iron and investigate the cause, including gastrointestinal blood loss when indicated; use glucose readings alongside HbA1c.",
+    "disposition": "GP review after results; urgent assessment for significant bleeding or haemodynamic compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression or diabetes distress",
+    "features": "Low mood, loss of interest or treatment-related distress; medicines may already be missed or stopped.",
+    "discriminator": "The desire to reduce treatment reflects emotional burden or difficulty taking it rather than proven remission.",
+    "tests": "Clinical assessment of mood, function, medicine use and suicide risk; use a validated questionnaire where helpful.",
+    "expected": "Persistent depressive symptoms or significant diabetes-related distress on assessment.",
+    "management": "Address the person's concerns without blame, simplify treatment where safe and offer psychological support.",
+    "disposition": "Arrange GP follow-up within 1–2 weeks if symptomatic; urgent mental health assessment for immediate suicide risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol-associated hypoglycaemia",
+    "features": "Low glucose after heavy alcohol intake, particularly overnight or when drinking without food.",
+    "discriminator": "Episodes have a temporal relationship to alcohol and reduced food intake.",
+    "tests": "Glucose measurement during symptoms and a non-judgemental alcohol history.",
+    "expected": "Glucose below 4 mmol/L during an episode associated with alcohol exposure.",
+    "management": "Treat hypoglycaemia with 15 g oral fast-acting glucose if safe to swallow; discuss alcohol reduction, food intake and medicine-related risk.",
+    "disposition": "Review promptly after recurrent episodes; call 000 if unconscious, seizing or unable to swallow."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g fast-acting carbohydrate",
+    "route": "Oral",
+    "frequency": "For glucose below 4 mmol/L; recheck after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "Until glucose recovers; follow with longer-acting carbohydrate if the next meal is not due",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely.",
+    "monitoring": "Recheck glucose after 15 minutes and assess for recurrence.",
+    "source": "Diabetes Australia: hypoglycaemia management"
+   },
+   {
+    "drug": "Metformin",
+    "dose": "500 mg modified-release",
+    "route": "Oral",
+    "frequency": "Once daily with the evening meal, as an individualised low-dose option",
+    "duration": "Review tolerability and glycaemia after the change",
+    "adverse": "Diarrhoea, nausea and vitamin B12 deficiency",
+    "contraindications": "eGFR below 30 mL/min/1.73 m² or metabolic acidosis",
+    "monitoring": "Gastrointestinal symptoms, glucose and renal function; assess vitamin B12 when indicated.",
+    "source": "Australian Medicines Handbook: metformin"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unconsciousness, seizure or hypoglycaemia with inability to swallow; do not give oral food or fluid.",
+    "Call 000 for severe illness with vomiting, abdominal pain, abnormal breathing, confusion or profound dehydration; ketoacidosis can occur with near-normal glucose on an SGLT2 inhibitor.",
+    "Do not stop essential insulin in type 1 diabetes or suspected insulin-deficient diabetes; seek urgent diabetes-team advice."
+   ],
+   "amber": [
+    "Seek urgent same-day review for recurrent lows, impaired awareness or a fall associated with suspected hypoglycaemia.",
+    "Contact the GP within 48 hours for persistently elevated glucose after reduction, or sooner if symptomatic.",
+    "Seek prompt assessment for unexplained weight loss, persistent vomiting or inability to maintain usual intake."
+   ],
+   "green": [
+    "Agree on an individual glucose target, a written medicine-change plan and how often to check glucose.",
+    "Review readings within 1–2 weeks after a change and repeat HbA1c about 3 months after a stable regimen is reached.",
+    "Continue diabetes complication surveillance even if remission is achieved."
+   ]
+  },
+  "pearls": [
+   "Prioritise medicines causing hypoglycaemia or burdensome adverse effects, but individualise rather than automatically stopping every medicine.",
+   "Some SGLT2 inhibitors and GLP-1 receptor agonists may have heart or kidney indications beyond glucose lowering; consider those benefits before stopping.",
+   "Change one medicine at a time when clinically safe, document who will adjust it, and provide a plan for rising glucose or recurrent lows.",
+   "HbA1c can be misleading when red-cell turnover is altered; compare it with measured glucose.",
+   "A sustained low HbA1c off glucose-lowering medicines supports remission, not permanent cure.",
+   "Provide an individual sick-day plan; do not give blanket advice to stop insulin."
+  ]
+ }
 }

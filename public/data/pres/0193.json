@@ -694,6 +694,374 @@
   "Before your next dose, do you have your insulin plan, glucose-checking supplies and someone you trust who could help if you are unsure what you have taken?"
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the difficulty start, and has it been sudden, fluctuating or gradually worsening?",
+    "why": "Distinguishes an acute change from a progressive or routine-related problem."
+   },
+   {
+    "area": "Nature of the difficulty",
+    "q": "Do you forget to inject, forget afterwards whether you injected, or forget the number of units?",
+    "why": "Separates missed doses from uncertain or potentially duplicated doses."
+   },
+   {
+    "area": "Insulin regimen",
+    "q": "What type of diabetes do you have, and can you show me each insulin, prescribed dose, timing and delivery device?",
+    "why": "Identifies basal, meal-dose or pump interruption and product confusion."
+   },
+   {
+    "area": "Recent doses",
+    "q": "When was each insulin dose last definitely taken? Could any dose have been missed or repeated today?",
+    "why": "Establishes immediate hyperglycaemia and hypoglycaemia risks."
+   },
+   {
+    "area": "Glucose and ketones",
+    "q": "What have your recent glucose and ketone readings been? Have you had thirst, frequent urination, vomiting, abdominal pain or rapid breathing?",
+    "why": "Identifies possible insulin deficiency and ketoacidosis."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "Have you had shaking, sweating, confusion, overnight lows or episodes needing another person's help? Do you still notice warning symptoms?",
+    "why": "Identifies severe hypoglycaemia and impaired awareness."
+   },
+   {
+    "area": "Routine and triggers",
+    "q": "Which doses are hardest on workdays, shift changes, travel or days when meals are delayed?",
+    "why": "Locates practical opportunities for reminders and regimen adjustment."
+   },
+   {
+    "area": "Knowledge and technique",
+    "q": "Can you show me how you choose the dose and inject, and explain what you would do for a missed or uncertain dose?",
+    "why": "Checks technique and understanding without assuming nonadherence."
+   },
+   {
+    "area": "Physical barriers",
+    "q": "Can you read the insulin label and dose display, handle the device and reach your injection sites? Are there painful or lumpy areas?",
+    "why": "Identifies sensory, dexterity and injection-site barriers."
+   },
+   {
+    "area": "Cognition and function",
+    "q": "Are appointments, other medicines, bills or familiar tasks also becoming difficult? Has someone close to you noticed a change?",
+    "why": "Assesses whether broader impairment affects safe insulin administration."
+   },
+   {
+    "area": "Intentional omission",
+    "q": "Do you ever leave insulin out because of fear of lows, weight concerns, injection discomfort or feeling overwhelmed?",
+    "why": "Identifies potentially treatable reasons for intentional omission."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How have your mood and interest in usual activities been? Have you had thoughts of harming yourself or using insulin to do so?",
+    "why": "Screens for depression and immediate self-harm risk."
+   },
+   {
+    "area": "Access and support",
+    "q": "Can you obtain and store insulin, needles and glucose supplies reliably? Does cost, housing, language or lack of support make this difficult?",
+    "why": "Identifies remediable access and communication barriers."
+   },
+   {
+    "area": "Exposures and impact",
+    "q": "How much alcohol do you drink, have medicines recently changed, and how is this problem affecting work, sleep and confidence?",
+    "why": "Identifies contributors to lapses and the impact on daily life."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Could you have taken the same dose twice?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Possible insulin overdose",
+      "why": "Hypoglycaemia may be delayed or prolonged, particularly with long-acting insulin."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed basal insulin or had a pump interruption, and are you unwell or ketones elevated?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible diabetic ketoacidosis",
+      "why": "Insulin deficiency, particularly in type 1 diabetes, can cause rapid ketosis."
+     }
+    ]
+   },
+   {
+    "q": "Do you omit insulin because you fear lows or weight gain?",
+    "answers": [
+     {
+      "answer": "Fear of lows",
+      "pointsTo": "Fear of hypoglycaemia",
+      "why": "Previous hypoglycaemia can lead to deliberate dose avoidance."
+     },
+     {
+      "answer": "Weight or shape concerns",
+      "pointsTo": "Insulin restriction associated with an eating disorder",
+      "why": "Insulin omission for weight control carries a high risk of ketoacidosis."
+     }
+    ]
+   },
+   {
+    "q": "Are other tasks also affected, or did confusion start suddenly?",
+    "answers": [
+     {
+      "answer": "Gradually affecting several tasks",
+      "pointsTo": "Cognitive impairment",
+      "why": "Broader functional decline can make unsupervised dosing unsafe."
+     },
+     {
+      "answer": "Sudden or fluctuating confusion",
+      "pointsTo": "Delirium or acute metabolic illness",
+      "why": "An acute change requires urgent assessment rather than attribution to dementia."
+     }
+    ]
+   },
+   {
+    "q": "Are you unable to obtain insulin or supplies reliably?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Financial or access barrier",
+      "why": "Rationing or interrupted supply may appear to be forgetfulness."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Check immediately if symptomatic, confused or a dose may have been duplicated.",
+    "positive": "Glucose below 4 mmol/L indicates hypoglycaemia requiring treatment.",
+    "changes": "Treat promptly and reassess; severe symptoms or inability to swallow require emergency care."
+   },
+   {
+    "test": "Blood ketones",
+    "why": "Check if unwell, hyperglycaemic or insulin delivery has been interrupted, especially in type 1 diabetes.",
+    "positive": "Elevated blood ketones indicate possible insulin deficiency; 1.5 mmol/L or more requires urgent clinical assessment.",
+    "changes": "Arrange urgent assessment; vomiting, drowsiness or suspected ketoacidosis warrants ED transfer."
+   },
+   {
+    "test": "Glucose and insulin dose records or CGM download",
+    "why": "Compare glucose patterns with verified doses and look for hypoglycaemia.",
+    "positive": "Recorded low glucose or recurrent rises after a documented missed dose.",
+    "changes": "Target education, hypoglycaemia prevention and regimen review; glucose patterns alone do not prove omission."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess longer-term glycaemia alongside glucose records.",
+    "positive": "A rise from the patient's previous result indicates worsening average glycaemia.",
+    "changes": "Prompts review of the regimen and barriers; it does not establish the cause or glucose variability."
+   },
+   {
+    "test": "Full blood count, vitamin B12 and thyroid function",
+    "why": "Consider when broader cognitive symptoms, fatigue or suggestive clinical features are present.",
+    "positive": "Anaemia, low B12 or raised TSH with low free T4, respectively.",
+    "changes": "Investigate and treat the identified cause; do not assume it fully explains the dosing difficulty."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Insulin regimen complexity",
+    "features": "Several differently timed injections, changing meals or shift work; uncertainty about whether a dose was taken.",
+    "discriminator": "Difficulty clusters around particular doses or routine changes.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A dose-by-dose walkthrough identifies the problematic steps.",
+    "management": "Use an agreed dose log, reminders and educator support; consider specialist-guided simplification appropriate to diabetes type.",
+    "disposition": "GP or diabetes educator review within 1–2 weeks; sooner if current dosing is unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetes distress or burnout",
+    "features": "Emotional exhaustion and feeling overwhelmed by diabetes tasks.",
+    "discriminator": "Distress is specifically linked to diabetes management.",
+    "tests": "Clinical diagnosis – no routine investigations required; a diabetes distress questionnaire may help structure assessment.",
+    "expected": "Patient describes burdensome diabetes-related demands.",
+    "management": "Agree on one achievable change; offer diabetes educator and psychological support.",
+    "disposition": "GP review within 2–4 weeks; earlier if self-care is unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Fear of hypoglycaemia",
+    "features": "Deliberately delayed or omitted insulin, particularly after a frightening low or overnight episode.",
+    "discriminator": "The patient links avoidance to fear of glucose falling.",
+    "tests": "Review glucose or CGM records and documented hypoglycaemia.",
+    "expected": "Recorded low readings may coincide with feared times; normal readings do not exclude fear.",
+    "management": "Agree on a hypo prevention and treatment plan; review doses with the diabetes team and consider CGM alarms.",
+    "disposition": "Diabetes educator or GP review within 1–2 weeks; urgent review for recurrent severe lows."
+   },
+   {
+    "tier": "common",
+    "condition": "Poor understanding of the insulin regimen",
+    "features": "Confusion about insulin names, timing, dose or missed-dose instructions.",
+    "discriminator": "Teach-back or device demonstration reveals a specific misunderstanding.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The patient cannot accurately demonstrate or explain the relevant step.",
+    "management": "Provide plain-language, individualised written instructions and repeat teach-back; arrange a qualified interpreter if needed.",
+    "disposition": "Diabetes educator or GP review within 1 week to confirm safe use."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lipohypertrophy",
+    "features": "Repeated injections into firm or rubbery lumps and variable glucose despite apparently consistent dosing.",
+    "discriminator": "Palpable thickened tissue at frequently used injection sites.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Thickened or lumpy injection-site tissue on inspection or palpation.",
+    "management": "Avoid affected areas, rotate sites and use a new needle each time; monitor glucose closely because absorption may change.",
+    "disposition": "GP or diabetes educator review within 1–2 weeks; adjust insulin only with an individualised plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Visual impairment",
+    "features": "Difficulty reading insulin labels, dose markings or glucose displays.",
+    "discriminator": "The patient cannot reliably identify or set the intended dose by their usual method.",
+    "tests": "Visual acuity assessment and observed device use.",
+    "expected": "Reduced acuity or observed inability to read or operate the device safely.",
+    "management": "Arrange accessible devices and supervised dosing where needed; assess the cause of visual loss.",
+    "disposition": "Optometry and occupational therapy referral; urgent eye assessment for sudden visual loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Financial or supply barrier",
+    "features": "Stretching insulin, missing pharmacy collections or lacking needles or monitoring supplies.",
+    "discriminator": "The patient identifies cost or unreliable access as the reason for missed doses.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A supply history identifies a gap or rationing.",
+    "management": "Arrange an immediate insulin supply; discuss PBS and NDSS access, pharmacy delivery and social work support.",
+    "disposition": "Resolve any current supply interruption the same day; GP review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or loss of interest with impaired sleep, concentration or function.",
+    "discriminator": "Symptoms extend beyond diabetes-specific frustration and impair daily life.",
+    "tests": "Clinical assessment; PHQ-9 may support symptom assessment but is not diagnostic.",
+    "expected": "A clinical assessment identifies a depressive syndrome and its severity.",
+    "management": "Assess suicide risk; offer psychological treatment and consider antidepressant treatment when indicated.",
+    "disposition": "GP review within 1 week or sooner according to risk; immediate emergency assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder",
+    "features": "Possible deliberate production or falsification of illness without an obvious external reward.",
+    "discriminator": "Evidence of intentional deception established through careful assessment, not simply inconsistent glucose records.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A specialist assessment identifies evidence of deliberate deception and the illness behaviour.",
+    "management": "Maintain a non-confrontational therapeutic relationship and coordinate a consistent care plan.",
+    "disposition": "Refer to psychiatry; urgency depends on immediate medical or self-harm risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Missed insulin with vomiting, abdominal pain, dehydration, deep rapid breathing or drowsiness.",
+    "discriminator": "Ketonaemia with metabolic acidosis in the appropriate clinical setting; glucose may not always be markedly elevated.",
+    "tests": "Blood glucose and ketones; ED venous blood gas and electrolytes.",
+    "expected": "Elevated ketones and metabolic acidosis, often with hyperglycaemia.",
+    "management": "Call 000 for suspected ketoacidosis or significant illness; do not delay transfer for additional tests.",
+    "disposition": "Emergency ambulance to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe hypoglycaemia",
+    "features": "Confusion, seizure or reduced consciousness, or a low requiring another person's assistance.",
+    "discriminator": "Low glucose with neuroglycopenic symptoms or need for assistance.",
+    "tests": "Immediate point-of-care blood glucose.",
+    "expected": "Low glucose; treat on clinical suspicion if testing is delayed.",
+    "management": "Call 000 if unconscious, seizing or unable to swallow; give glucagon if available and trained, and place the person on their side. Do not give oral food or fluid until fully alert and able to swallow.",
+    "disposition": "Emergency assessment, especially after long-acting insulin or a possible repeated dose."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Insulin restriction associated with an eating disorder",
+    "features": "Intentional insulin omission for weight or shape control, often with weight loss and recurrent ketosis.",
+    "discriminator": "The patient describes restricting insulin to influence weight.",
+    "tests": "Blood glucose and ketones if unwell or insulin has been omitted; clinical eating-disorder assessment.",
+    "expected": "Elevated ketones may be present; assessment identifies weight-driven insulin restriction.",
+    "management": "Use a non-judgemental approach; arrange coordinated diabetes and eating-disorder care and assess immediate medical and self-harm risks.",
+    "disposition": "Same-day medical assessment if unwell or ketones elevated; urgent specialist diabetes and eating-disorder referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cognitive impairment affecting insulin safety",
+    "features": "Progressive difficulty with appointments, other medicines or familiar tasks, as well as insulin.",
+    "discriminator": "Cognitive and functional difficulties extend beyond the insulin routine.",
+    "tests": "Cognitive assessment such as GPCOG, functional assessment and collateral history with consent.",
+    "expected": "Impaired performance and corroborated loss of function; a screening result alone does not diagnose dementia.",
+    "management": "Arrange a safe supervised dosing plan and investigate reversible contributors; do not stop essential insulin.",
+    "disposition": "Same-day assessment if insulin cannot be given safely; otherwise GP review within 1 week and refer for cognitive assessment as appropriate."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Slowed thinking with cold intolerance, constipation, dry skin or fatigue.",
+    "discriminator": "Systemic hypothyroid symptoms accompany the concentration difficulty.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Confirm the diagnosis and consider levothyroxine with an individualised starting dose.",
+    "disposition": "GP review within 1–2 weeks; sooner for severe symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vitamin B12 deficiency",
+    "features": "Memory or concentration difficulty, sometimes with paraesthesia, gait change or glossitis.",
+    "discriminator": "Neurological or haematological findings suggest deficiency rather than an isolated insulin-reminder problem.",
+    "tests": "Full blood count and serum B12; further testing if the result is equivocal.",
+    "expected": "Low B12, sometimes with macrocytic anaemia; neurological involvement can occur without anaemia.",
+    "management": "Replace B12 using a regimen appropriate to the cause and investigate the cause of deficiency.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for rapidly progressive neurological symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g fast-acting carbohydrate",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "Until glucose is at least 4 mmol/L",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if the person is unconscious or unable to swallow safely.",
+    "monitoring": "Recheck glucose and, once recovered, follow with longer-acting carbohydrate if the next meal is not due soon.",
+    "source": "National Diabetes Services Scheme, hypoglycaemia advice"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg for an adult",
+    "route": "Intramuscular or subcutaneous",
+    "frequency": "Once by a trained person for severe hypoglycaemia",
+    "duration": "Emergency treatment while awaiting ambulance",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Phaeochromocytoma or insulinoma",
+    "monitoring": "Call 000, place on side and monitor breathing and response; give oral carbohydrate only when fully awake and able to swallow.",
+    "source": "Australian Medicines Handbook, glucagon monograph"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, unconsciousness, inability to swallow, severe confusion, or suspected ketoacidosis with vomiting, deep breathing or drowsiness.",
+    "If a dose may have been duplicated, seek urgent advice immediately; long-acting insulin can cause prolonged hypoglycaemia.",
+    "Do not give food or drink by mouth to someone who is unconscious or unable to swallow safely."
+   ],
+   "amber": [
+    "Seek same-day advice for elevated ketones, persistent high glucose, repeated missed insulin, recurrent lows or inability to manage doses safely.",
+    "If a dose is missed or uncertain, check glucose and contact the diabetes team for product-specific advice; do not automatically double the next dose.",
+    "If unwell or insulin delivery is interrupted, check ketones according to the individual sick-day plan; blood ketones of 1.5 mmol/L or more require urgent assessment."
+   ],
+   "green": [
+    "Keep an up-to-date written insulin schedule and record each dose immediately after administration.",
+    "Arrange GP or diabetes educator review within 1–2 weeks, sooner if the plan is not safe or workable."
+   ]
+  },
+  "pearls": [
+   "Never stop basal insulin in type 1 diabetes without urgent specialist advice; a once-daily basal-only regimen or a GLP-1 receptor agonist is not a substitute for the required insulin regimen.",
+   "A CGM trace can reveal glucose patterns but cannot establish a missed dose without reliable dose records.",
+   "Regimen changes and insulin conversion require individualised dosing and close glucose monitoring; avoid assuming products or concentrations are interchangeable.",
+   "Use a non-judgemental approach and, with consent, involve a support person when dosing safety is uncertain."
+  ]
+ }
 }

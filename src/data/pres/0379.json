@@ -644,6 +644,318 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Requested medicine",
+    "q": "What medicine, strength, formulation, dose and quantity were on the prescription?",
+    "why": "Identifies the regimen and risks of interruption or duplication."
+   },
+   {
+    "area": "Circumstances",
+    "q": "When and where was the prescription lost or stolen, and was it a paper prescription or an electronic token?",
+    "why": "Guides recovery or cancellation and replacement."
+   },
+   {
+    "area": "Supply",
+    "q": "When was the last dose taken, how much medicine remains, and when will it run out?",
+    "why": "Determines the urgency of treatment continuity."
+   },
+   {
+    "area": "Indication",
+    "q": "What is the medicine treating, and what happens when you miss it?",
+    "why": "Identifies conditions at risk of deterioration."
+   },
+   {
+    "area": "Prescribing",
+    "q": "Who usually prescribes it, when was the prescription issued, and can we contact them?",
+    "why": "Supports verification and coordinated prescribing."
+   },
+   {
+    "area": "Dispensing",
+    "q": "Which pharmacy last dispensed it, when, and were any repeats or owing supplies left?",
+    "why": "Checks the available supply and avoids duplication."
+   },
+   {
+    "area": "Actual use",
+    "q": "How have you actually been taking it, including any extra or missed doses?",
+    "why": "Identifies misunderstanding, overuse or withdrawal risk without assuming intent."
+   },
+   {
+    "area": "Current wellbeing",
+    "q": "Since reducing or stopping it, have you had worsening symptoms, tremor, sweating, vomiting, confusion or seizures?",
+    "why": "Identifies deterioration or withdrawal needing urgent care."
+   },
+   {
+    "area": "Other exposures",
+    "q": "What other prescribed medicines, alcohol or other drugs have you used, and when?",
+    "why": "Assesses intoxication, interactions and concurrent withdrawal risk."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you taken an overdose, felt unsafe, or had thoughts of harming yourself?",
+    "why": "Identifies immediate mental health and poisoning emergencies."
+   },
+   {
+    "area": "Privacy and coercion",
+    "q": "Is anyone pressuring you to obtain or hand over your medicine, and is it safe to discuss this privately?",
+    "why": "Identifies coercion and guides a safe response."
+   },
+   {
+    "area": "Access and prevention",
+    "q": "Are there problems with cost, transport, housing, phone access, memory or keeping prescriptions safe?",
+    "why": "Helps select a practical continuity and prevention plan."
+   },
+   {
+    "area": "Relevant circumstances",
+    "q": "Are you pregnant or breastfeeding, or is there a child or dependent person who relies on this medicine?",
+    "why": "Changes the urgency and safety of replacement."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was the prescription lost, or has the dispensed medicine also run out?",
+    "answers": [
+     {
+      "answer": "Prescription lost; adequate medicine remains",
+      "pointsTo": "Prescription recovery and verification",
+      "why": "There may be time to contact the original prescriber and pharmacy."
+     },
+     {
+      "answer": "Medicine unavailable or last dose missed",
+      "pointsTo": "Interruption and withdrawal assessment",
+      "why": "Urgency depends on the medicine, last dose and clinical state."
+     }
+    ]
+   },
+   {
+    "q": "How does actual use compare with the prescribed directions?",
+    "answers": [
+     {
+      "answer": "Extra doses taken unintentionally",
+      "pointsTo": "Misunderstanding of dose",
+      "why": "Clarification and a practical dosing plan may prevent recurrence."
+     },
+     {
+      "answer": "Extra doses taken for pain or emotional distress",
+      "pointsTo": "Undertreated pain or chemical coping",
+      "why": "Assess the underlying problem as well as medicine safety."
+     }
+    ]
+   },
+   {
+    "q": "Can the prescription and last supply be independently verified?",
+    "answers": [
+     {
+      "answer": "Verified by prescriber or dispensing pharmacy",
+      "pointsTo": "Individualised replacement decision",
+      "why": "Confirms the regimen but does not remove the need for clinical and legal checks."
+     },
+     {
+      "answer": "Not yet verified",
+      "pointsTo": "Further reconciliation and risk assessment",
+      "why": "Absence of verification is not proof of misuse."
+     }
+    ]
+   },
+   {
+    "q": "Are you being pressured to obtain medicine for someone else?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Coercion or family violence",
+      "why": "A private safety assessment and supported plan are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Jurisdictional real-time prescription monitoring",
+    "why": "Review monitored prescribing and dispensing and meet applicable local requirements.",
+    "positive": "Recent overlapping supplies or multiple prescribers appear in the record.",
+    "changes": "Discuss discrepancies and contact prescribers or pharmacies; an alert alone does not establish misuse or prohibit prescribing."
+   },
+   {
+    "test": "Usual prescriber and pharmacy reconciliation",
+    "why": "Verify the indication, regimen, last supply and outstanding repeats.",
+    "positive": "The medicine, dose and last dispensing are confirmed, or a discrepancy is identified.",
+    "changes": "Guides a safe replacement, staged supply or further assessment."
+   },
+   {
+    "test": "My Health Record medicines information, where available",
+    "why": "Provides supplementary medication history.",
+    "positive": "A relevant prescription or dispensing record is visible.",
+    "changes": "Helps reconciliation; an absent record does not exclude a prescription or supply."
+   },
+   {
+    "test": "Urine drug testing when clinically indicated and discussed with the patient",
+    "why": "May help assess substance exposure in an agreed treatment plan.",
+    "positive": "A relevant drug or metabolite is detected, subject to assay limitations.",
+    "changes": "Interpret in context and seek confirmatory testing when necessary; a negative result alone does not prove diversion."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Accidental prescription loss",
+    "features": "A prescription or electronic token cannot be located, with an otherwise consistent medication history.",
+    "discriminator": "The usual prescriber or pharmacy can corroborate the regimen and supply.",
+    "tests": "Prescriber and pharmacy reconciliation.",
+    "expected": "The prescribed regimen and last supply match the history.",
+    "management": "Recover or cancel the original where possible; issue an appropriate replacement only after clinical and legal checks.",
+    "disposition": "Arrange usual GP review within 7 days, sooner if interruption is unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Prescription theft",
+    "features": "Prescription lost with a stolen bag, device or other belongings.",
+    "discriminator": "Circumstances and available records support theft; a police report may assist but is not a universal replacement requirement.",
+    "tests": "Pharmacy and prescriber reconciliation; check applicable local reporting requirements.",
+    "expected": "The original prescription and last dispensing are confirmed.",
+    "management": "Consider cancellation or invalidation of the original and a verified replacement; discuss secure storage.",
+    "disposition": "Review with the usual GP within 7 days; act sooner if essential treatment is interrupted."
+   },
+   {
+    "tier": "common",
+    "condition": "Unintentional medication overuse",
+    "features": "Supply runs out early after confusion about strength, timing or directions.",
+    "discriminator": "The patient describes a dosing pattern inconsistent with the prescribed instructions.",
+    "tests": "Medication reconciliation and inspection of packaging or dosing aid.",
+    "expected": "A specific discrepancy between prescribed and actual use is identified.",
+    "management": "Correct the instructions, assess for toxicity and arrange a suitable dosing aid or pharmacy support.",
+    "disposition": "GP review within 1–2 days if further doses may be unsafe; ED for suspected serious overdose."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication use for emotional coping",
+    "features": "Extra doses are taken during distress rather than for the prescribed indication.",
+    "discriminator": "The patient links dose escalation to anxiety, low mood or stressful events.",
+    "tests": "Clinical assessment of medicine use, mental health and suicide risk.",
+    "expected": "A recurrent link between emotional distress and additional medication use is identified.",
+    "management": "Address the distress and medicine safety; agree on a coordinated prescribing and psychological support plan.",
+    "disposition": "GP review within 1 week or sooner according to risk; urgent mental health assessment for immediate safety concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diversion of prescribed medicine",
+    "features": "Medicine is reported to have been given or sold to another person.",
+    "discriminator": "The patient discloses transfer or there is independently verified evidence; early requests alone are not diagnostic.",
+    "tests": "Non-judgemental history and prescriber/pharmacy reconciliation.",
+    "expected": "Transfer to another person is disclosed or independently corroborated.",
+    "management": "Discuss safety and legal obligations; consider supervised or staged dispensing if clinically appropriate, while treating the underlying condition.",
+    "disposition": "Coordinate prompt review with the usual prescriber and pharmacy; addiction service referral if indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opioid use disorder",
+    "features": "Persistent loss of control over opioid use, craving or continued use despite harm.",
+    "discriminator": "A clinical assessment identifies a problematic pattern; tolerance or withdrawal during prescribed treatment alone is insufficient.",
+    "tests": "Clinical diagnosis and assessment of opioid use, harms and overdose risk.",
+    "expected": "A sustained pattern of impaired control or continued use despite harm is established.",
+    "management": "Offer naloxone and discuss opioid agonist treatment with an appropriately authorised or experienced prescriber.",
+    "disposition": "Arrange prompt drug and alcohol service or authorised prescriber review; ED for overdose or severe complications."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malingering for medication",
+    "features": "A false account is deliberately presented for an external benefit such as obtaining medication.",
+    "discriminator": "Intentional deception and external incentive require evidence; demanding behaviour alone is insufficient.",
+    "tests": "Clinical assessment and corroboration with records where available.",
+    "expected": "Reliable evidence identifies deliberate falsification and an external incentive.",
+    "management": "Explain prescribing decisions respectfully, document objective findings and offer care for genuine needs.",
+    "disposition": "Arrange usual GP follow-up; urgent assessment remains appropriate for any acute clinical risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or family violence",
+    "features": "Another person controls access to care or pressures the patient to obtain or surrender medication.",
+    "discriminator": "Disclosure in a private conversation or corroborated controlling behaviour.",
+    "tests": "Private safety assessment and direct questioning when safe.",
+    "expected": "The patient identifies pressure, threats or an unsafe home situation.",
+    "management": "Agree on a confidential safety plan and offer specialist family violence support; avoid unsafe contact with the alleged perpetrator.",
+    "disposition": "Immediate emergency services if danger is imminent; otherwise arrange timely supported follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid withdrawal",
+    "features": "After reduction or cessation: yawning, rhinorrhoea, dilated pupils, diarrhoea and muscle aches.",
+    "discriminator": "Symptoms follow interruption of regular opioid exposure and include characteristic autonomic and gastrointestinal features.",
+    "tests": "Clinical assessment, observations and withdrawal severity assessment.",
+    "expected": "Objective withdrawal signs such as mydriasis, piloerection or tachycardia are present.",
+    "management": "Assess hydration and complications; seek drug and alcohol advice about withdrawal treatment or opioid agonist treatment.",
+    "disposition": "Same-day clinical review; ED for severe dehydration, significant comorbidity or inability to manage safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Benzodiazepine withdrawal",
+    "features": "Anxiety, tremor, sweating, perceptual disturbance or seizures after reduction or cessation.",
+    "discriminator": "Symptoms follow interruption of sustained benzodiazepine use; seizures or delirium indicate an emergency.",
+    "tests": "Clinical assessment and observations, including mental state.",
+    "expected": "Withdrawal symptoms and signs occur in the context of recent dose reduction or cessation.",
+    "management": "Avoid abrupt cessation of established treatment; seek urgent specialist advice on a verified, individualised taper.",
+    "disposition": "Same-day assessment; call 000 for seizure, delirium or other immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Undertreated pain",
+    "features": "Pain remains functionally limiting despite the current plan, prompting requests for additional analgesia.",
+    "discriminator": "A focused history and examination identify the pain problem and its impact; persistent pain does not exclude concurrent medicine-related harm.",
+    "tests": "Focused clinical assessment; targeted investigations only if indicated by the pain presentation.",
+    "expected": "A defined pain pattern and functional impairment are identified.",
+    "management": "Reassess the cause and use an individualised multimodal pain plan rather than automatically escalating opioids.",
+    "disposition": "GP review within 1 week; refer to a pain service for persistent complex pain and urgently assess new pain red flags."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Low mood or loss of interest with impaired concentration may contribute to difficulty managing prescriptions.",
+    "discriminator": "A sustained depressive symptom pattern and associated functional impairment are identified.",
+    "tests": "Clinical mental health and suicide risk assessment.",
+    "expected": "Depressive symptoms and their impact are established; assess for suicidal thoughts.",
+    "management": "Develop a depression treatment plan and provide practical support for medicine access.",
+    "disposition": "GP review within 1 week; urgent mental health assessment or ED for imminent self-harm risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "naloxone",
+    "dose": "400 micrograms; repeat every 2–3 minutes if needed",
+    "route": "intramuscular",
+    "frequency": "As required for suspected opioid overdose while awaiting emergency assistance",
+    "duration": "Until breathing improves or emergency responders take over",
+    "adverse": "May precipitate acute opioid withdrawal",
+    "contraindications": "Do not withhold in a suspected life-threatening opioid overdose",
+    "monitoring": "Breathing and responsiveness; recurrence of opioid toxicity is possible",
+    "source": "Australian Government Take Home Naloxone program"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for reduced consciousness, slow or absent breathing, seizure, imminent self-harm or immediate violence.",
+    "For suspected opioid overdose, give naloxone if available, provide resuscitation as instructed and remain with the person; repeat naloxone if needed."
+   ],
+   "amber": [
+    "Arrange same-day assessment for suspected benzodiazepine withdrawal, significant opioid withdrawal or interruption of an essential medicine.",
+    "Seek urgent advice if the dose, recent supply or prescribing authority cannot be verified and interruption may cause harm."
+   ],
+   "green": [
+    "Agree on the next contact, supply plan and what to do if symptoms worsen.",
+    "With the patient's agreement, coordinate with the usual prescriber and pharmacy and consider an electronic prescription or Active Script List."
+   ]
+  },
+  "pearls": [
+   "Check the applicable state or territory rules for monitored medicines, prescribing authorities, reporting and RTPM; requirements vary.",
+   "A lost prescription, multiple prescribers or an RTPM alert does not by itself establish misuse or require automatic refusal.",
+   "A police report is not a universal legal prerequisite for replacement; check local requirements.",
+   "A replacement or bridging supply is not automatic: verify the regimen, assess clinical risk and document the decision.",
+   "Ask about anxiety, depression, alcohol use and medicine-related cognitive impairment without assuming that any explains the request.",
+   "The term pseudo-addiction is contested; assess pain and medicine-related harms separately.",
+   "RTPM and My Health Record may be incomplete. Urine drug screens have assay limitations and cannot alone establish diversion."
+  ]
+ }
 }
