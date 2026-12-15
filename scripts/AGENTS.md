@@ -69,3 +69,4 @@
 - Book-based items: extract-book-topics.py keeps only section + 30-word seed per book question in drafts/book-topics (never packaged), matched to amc/plab2/nac topics; generate-exam-items.mjs --book <name> writes new narratives/names, shuffles MCQ options, checkpoint key book:<name>; loop run-book-items.sh — why: owner 15 Dec 2026, book questions reworded, never copied.
 - MCCQE books: mccqe-bank seeds via extract-book-topics.py (pypdf, option lines excluded); mccqe-part1 is screenshot CDM pages whose OCR is unusable, so it is not seeded — why: bad seeds waste credit.
 - Owner 15 Dec 2026: MCQs failing only the short-scenario check load tagged short_stem (import-exam-studio.py); --lengthen (stems under 45 words) improves them later — why: bank grows now, quality later.
+- Owner 15 Dec 2026: new MCQs failing option checks load as hard (Very difficult) items tagged needs_option_fix — why: owner wants them in the bank, repaired later.

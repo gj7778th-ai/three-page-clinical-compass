@@ -380,8 +380,10 @@ def main(dirs):
         if short: print(f"Loaded {len(short)} short-scenario MCQs tagged short_stem")
         bad = {k for k, r in blocking if k not in snap}
         if len(bad) == len({k for k, _ in blocking}):
-            for pk in [pk for pk, it in pools["mcq"].items() if (it.get("repair_key") or str(it.get("id"))) in bad]: pools["mcq"].pop(pk)
-            print(f"Dropped {len(bad)} new MCQs failing the quality gate"); blocking = []
+            # Owner 15 Dec 2026: new items failing option checks load as hard items, flagged for later choice repair.
+            for it in pools["mcq"].values():
+                if (it.get("repair_key") or str(it.get("id"))) in bad: it.update(hard=True, level="Very difficult", level_hint="Very difficult", needs_option_fix=True)
+            print(f"Loaded {len(bad)} option-flagged MCQs as hard items (needs_option_fix)"); blocking = []
     if blocking and not REPORT_ONLY: sys.exit("MCQ check failed: import stopped, Exam Studio unchanged (use --report-only to inspect)")
     if REPORT_ONLY: sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
