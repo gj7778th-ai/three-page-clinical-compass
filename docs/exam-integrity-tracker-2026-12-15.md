@@ -90,10 +90,21 @@ Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-gu
 - [x] Correct option feedback and explanations for KFP-00502 through KFP-00505.
 - [x] Check Royal Children's Hospital guidance on pyloric stenosis and seriously unwell neonates https://www.rch.org.au/clinicalguide/guideline_index/Pyloric_Stenosis/ and https://www.rch.org.au/clinicalguide/guideline_index/Recognition_of_the_seriously_unwell_neonate_and_young_infant/
 - [x] Check pregnancy VTE guidance https://wnhs.health.wa.gov.au/~/media/HSPs/NMHS/Hospitals/WNHS/Documents/Clinical-guidelines/Obs-Gyn-Guidelines/Venous-Thrombosis-and-Embolism-Prevention-and-Management.pdf
-- [ ] Confirm checks for the latest KFP feedback changes.
+- [x] Inventory, structural audit, tests and production build passed in [run 49](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49532914045).
 
 ## Inventory and verification
 
 - [x] Add `scripts/report-exam-inventory.mjs` and run it in branch checks. It reports raw source and generated counts, indexed CBD/PESCI counts, licensing IDs and authored StAMPS marking drafts. Displayed totals can differ after scenario deduplication.
 - [ ] Confirm latest inventory, audit, tests and build.
 - [ ] Continue case-by-case clinical review. Structural checks and draft marking do not establish clinical approval.
+
+### Raw inventory from run 49
+
+| Format | Original rows | Generated rows | Generated rows sharing an original ID |
+| --- | ---: | ---: | ---: |
+| KFP | 951 | 1,305 | 624 |
+| CCE | 503 | 783 | 500 |
+| OSCE | 501 | 961 | 500 |
+| StAMPS | 501 | 747 | 500 |
+
+CBD has 170 indexed cases and PESCI has 100. Raw rows include overlaps and precede scenario deduplication. The 150 licensing IDs are covered by allocation tests. These counts describe inventory, and do not indicate clinical review completion.
