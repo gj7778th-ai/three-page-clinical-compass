@@ -643,9 +643,443 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Viral infection; allergic rhinitis; cerumen impaction; polypharmacy; frailty-related causes · Less common: Bacterial sinusitis; otitis media; reflux-related laryngitis; atypical infection; multimorbidity",
    "clue": "Must not miss: Head and neck malignancy; deep neck infection; sudden sensorineural hearing loss; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Localised wound infection, cellulitis, abscess",
+   "clue": "Purulent umbilical discharge or surrounding redness in a neonate requires urgent hospital assessment; fever of 38°C or higher in an infant under 3 months also requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Foreign body granuloma, abscess",
+   "clue": "Ask about an unnoticed puncture or splinter when a wound repeatedly drains.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Venous stasis dermatitis, malignant ulcer",
+   "clue": "Assess chronic bilateral oedema and skin change; biopsy a suspicious non-healing or enlarging ulcer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Abscess, cellulitis",
+   "clue": "Ask about injection sites and examine for a drainable collection and systemic illness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or animal-product exposure",
+   "ddx": "Cutaneous anthrax",
+   "clue": "A painless black eschar with marked oedema after livestock or animal-product exposure warrants urgent specialist and public health contact.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Water-related occupation or activity",
+   "ddx": "Cutaneous mycobacterial infection",
+   "clue": "Ask about water exposure and delayed nodules or draining lesions; alert the laboratory if collecting tissue.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the pain severe or worsening much faster than the wound appears to be changing?",
+    "answers": [
+     {
+      "answer": "Yes, especially with rapid spread or systemic illness",
+      "pointsTo": "Necrotising fasciitis",
+      "why": "Disproportionate pain and rapid progression require immediate surgical assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there a tender, soft or fluctuant lump beneath the wound?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Abscess",
+      "why": "A localised pus collection generally needs drainage."
+     }
+    ]
+   },
+   {
+    "q": "Has the wound repeatedly discharged since a puncture, injury or operation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Foreign body granuloma or suture abscess",
+      "why": "Retained material can maintain a draining sinus."
+     }
+    ]
+   },
+   {
+    "q": "Is the ulcer very painful, enlarging rapidly or developing a purple edge?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pyoderma gangrenosum",
+      "why": "A violaceous undermined border and worsening after trauma are suggestive."
+     }
+    ]
+   },
+   {
+    "q": "Has a deep wound discharged for weeks, or is bone visible?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Osteomyelitis",
+      "why": "A chronic deep wound or sinus over bone raises concern for bone infection."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Cleaned wound-bed swab for microscopy, culture and susceptibility",
+    "why": "Use when clinical infection is present, particularly with pus, recurrence or poor response; cleanse with saline first.",
+    "positive": "A plausible pathogen grows with reported susceptibilities; growth alone may represent colonisation.",
+    "changes": "Guide antibiotic selection alongside the clinical assessment."
+   },
+   {
+    "test": "Ultrasound of wound",
+    "why": "Assess a suspected occult abscess or radiolucent foreign body.",
+    "positive": "A drainable fluid collection or retained foreign material.",
+    "changes": "Arrange drainage or removal when indicated."
+   },
+   {
+    "test": "Plain X-ray",
+    "why": "Assess suspected radiopaque foreign body or bone involvement.",
+    "positive": "Retained metal or glass, or bone erosion or periosteal change.",
+    "changes": "Plan removal or further investigation; a normal early X-ray does not exclude osteomyelitis."
+   },
+   {
+    "test": "FBC, CRP and blood cultures",
+    "why": "Assess significant spreading infection or systemic illness; take blood cultures if febrile or septic when feasible without delaying treatment.",
+    "positive": "Raised inflammatory markers or growth of a pathogen in blood cultures.",
+    "changes": "Support severity assessment and targeted treatment; normal markers do not exclude serious infection."
+   },
+   {
+    "test": "Ankle-brachial index",
+    "why": "Assess arterial supply in a non-healing lower-limb wound before compression.",
+    "positive": "A reduced index suggests peripheral arterial disease; a falsely high result can occur with calcified vessels.",
+    "changes": "Guides vascular referral and compression decisions; consider toe pressures when the index is unreliable."
+   },
+   {
+    "test": "Wound-edge biopsy",
+    "why": "Investigate a suspicious non-healing ulcer.",
+    "positive": "Histology demonstrates malignant cells or another diagnostic pathology.",
+    "changes": "Directs urgent specialist management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal inflammatory phase of healing",
+    "features": "Small amounts of clear or blood-tinged fluid with gradually improving tenderness.",
+    "discriminator": "The wound is progressing towards healing without increasing surrounding inflammation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "No investigation required.",
+    "management": "Clean gently and use a dressing suited to exudate volume.",
+    "disposition": "GP or wound-nurse review in 48–72 hours if discharge is concerning or healing is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Localised wound infection",
+    "features": "New purulent exudate, increasing wound-edge tenderness and delayed healing.",
+    "discriminator": "Local inflammatory change is centred on the wound without extensive spreading erythema.",
+    "tests": "Cleaned wound-bed swab if clinically infected.",
+    "expected": "A plausible wound pathogen may grow; interpret with clinical findings.",
+    "management": "Clean the wound, manage devitalised tissue where appropriate and use systemic antibiotics when clinically indicated; flucloxacillin 500 mg orally four times daily for 5 days is an adult option when suitable.",
+    "disposition": "GP review in 24–48 hours; escalate sooner for spread or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Expanding, warm, tender erythema around the wound, sometimes with lymphangitis.",
+    "discriminator": "Inflammation spreads beyond the wound margins rather than remaining confined to the wound bed.",
+    "tests": "Clinical diagnosis; swab an associated infected wound if present.",
+    "expected": "Clinical evidence of spreading inflammation; a swab may identify a pathogen.",
+    "management": "Mark the margin and elevate the limb; for suitable adults, flucloxacillin 500 mg orally four times daily for 5 days.",
+    "disposition": "GP review in 24–48 hours; ED for rapid progression, systemic toxicity or inability to manage orally."
+   },
+   {
+    "tier": "common",
+    "condition": "Abscess",
+    "features": "Focal painful swelling with fluctuance or spontaneous purulent drainage.",
+    "discriminator": "A localised collection remains beneath the skin.",
+    "tests": "Clinical examination; ultrasound if the collection is uncertain; culture drained pus.",
+    "expected": "Ultrasound shows a fluid collection; pus culture may identify a pathogen.",
+    "management": "Incision and drainage by a trained clinician; add systemic antibiotics when indicated by surrounding infection or systemic illness.",
+    "disposition": "Same-day drainage assessment; ED if deep, high-risk anatomical site or systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Fungal intertrigo",
+    "features": "Moist erythematous erosion in an opposing skin fold, sometimes with satellite pustules.",
+    "discriminator": "The rash follows the fold and has peripheral satellite lesions.",
+    "tests": "Clinical diagnosis; skin scraping for fungal microscopy and culture if uncertain or persistent.",
+    "expected": "Yeast forms may be seen on microscopy or grown in culture.",
+    "management": "Keep the fold dry and reduce friction; use a topical antifungal appropriate to the diagnosis.",
+    "disposition": "GP review in 1–2 weeks if not improving."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteomyelitis",
+    "features": "Persistent deep ulcer or draining sinus over bone, sometimes with exposed bone.",
+    "discriminator": "A sterile probe reaching bone in an appropriate ulcer raises suspicion.",
+    "tests": "Plain X-ray; MRI if suspicion persists; specialist-directed deep tissue or bone culture.",
+    "expected": "Bone erosion or periosteal change on X-ray, marrow changes on MRI, or a pathogen in bone culture.",
+    "management": "Offload the affected area and arrange specialist assessment for source control and culture-directed antibiotics.",
+    "disposition": "Urgent hospital assessment for a systemic illness or a deep infected diabetic foot wound; otherwise urgent specialist referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Foreign body granuloma",
+    "features": "Persistent focal inflammation or a recurrent draining sinus after a penetrating injury.",
+    "discriminator": "A history of puncture and a focal tract suggest retained material.",
+    "tests": "X-ray for radiopaque material; ultrasound for radiolucent material.",
+    "expected": "A retained fragment is visualised.",
+    "management": "Arrange removal of the foreign body by an appropriately skilled clinician and check tetanus protection.",
+    "disposition": "Prompt GP or surgical review; same-day assessment if near vital structures or infection is spreading."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Infected epidermoid cyst",
+    "features": "Tender inflamed dermal nodule with a punctum, sometimes discharging keratinous material or pus.",
+    "discriminator": "A pre-existing cyst with a central punctum favours this diagnosis.",
+    "tests": "Clinical diagnosis; culture purulent drainage when infection is suspected.",
+    "expected": "Cyst and punctum on examination; culture may grow a pathogen.",
+    "management": "Drain a fluctuant infected collection if appropriate; consider definitive cyst excision after inflammation settles.",
+    "disposition": "GP review within 24–48 hours; arrange procedural referral if recurrent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Suture abscess",
+    "features": "Focal pustule or recurrent discharge at a surgical stitch site.",
+    "discriminator": "A visible or palpable retained suture at the centre of a small draining focus.",
+    "tests": "Inspect the wound and culture purulent discharge if clinically infected.",
+    "expected": "A retained stitch or localised stitch-site focus; culture may identify a pathogen.",
+    "management": "Contact the treating surgical team; remove an accessible retained stitch if appropriate and manage associated infection.",
+    "disposition": "Contact the surgical team promptly; same-day assessment for spreading redness, wound separation or systemic symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cutaneous mycobacterial infection",
+    "features": "Slowly progressive nodules, ulcers or draining sinuses after an exposure such as water, trauma or a procedure.",
+    "discriminator": "Delayed onset and persistence despite usual wound care suggest an atypical organism.",
+    "tests": "Deep tissue biopsy for histology and mycobacterial culture; inform the laboratory of the exposure.",
+    "expected": "Mycobacteria grow on appropriate culture or are identified on tissue testing.",
+    "management": "Seek infectious diseases advice for species-specific, prolonged antimicrobial treatment.",
+    "disposition": "Prompt infectious diseases or dermatology referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cutaneous anthrax",
+    "features": "Painless papule progressing to a black eschar with prominent surrounding oedema after animal-product exposure.",
+    "discriminator": "A painless black eschar with relevant livestock or animal-product exposure.",
+    "tests": "Urgently discuss specimen collection with infectious diseases, the laboratory and public health.",
+    "expected": "Laboratory detection of Bacillus anthracis in a lesion specimen.",
+    "management": "Arrange urgent specialist-directed antibiotics and infection-control precautions; notify public health.",
+    "disposition": "Immediate hospital assessment and public health notification."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive pain and swelling, systemic toxicity, and sometimes bullae, skin discoloration or crepitus.",
+    "discriminator": "Severe pain out of proportion to early skin findings is a key warning.",
+    "tests": "Urgent surgical assessment; blood cultures and imaging only if they do not delay surgery.",
+    "expected": "Surgical exploration may show necrotic fascia; no blood test reliably excludes the condition.",
+    "management": "Call 000, commence resuscitation and arrange immediate surgical source control and hospital-directed intravenous antibiotics.",
+    "disposition": "Immediate ED transfer by ambulance with urgent surgical involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignant ulcer",
+    "features": "A persistent or enlarging ulcer with a raised, rolled or indurated edge, bleeding or discharge.",
+    "discriminator": "Failure to heal or progressive edge change despite appropriate wound care warrants biopsy.",
+    "tests": "Biopsy of the wound edge and any suspicious area.",
+    "expected": "Histology identifies malignancy such as squamous cell carcinoma.",
+    "management": "Arrange biopsy and specialist treatment according to histology and extent.",
+    "disposition": "Urgent dermatology or surgical referral for a suspicious lesion."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pyoderma gangrenosum",
+    "features": "Very painful, rapidly enlarging ulcer with a violaceous undermined border; may be associated with inflammatory bowel disease.",
+    "discriminator": "Worsening after minor trauma or debridement suggests pathergy.",
+    "tests": "Dermatology-directed biopsy and cultures to help exclude infection and other causes.",
+    "expected": "Biopsy may show neutrophilic inflammation; findings are not diagnostic alone.",
+    "management": "Avoid unnecessary debridement; arrange specialist-directed immunosuppression after assessment for infection.",
+    "disposition": "Urgent dermatology assessment; hospital assessment if rapidly progressive or systemically unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Venous stasis dermatitis",
+    "features": "Chronic lower-leg oedema, scaling, itch and brown skin discoloration, sometimes with weeping.",
+    "discriminator": "Bilateral chronic changes with oedema favour venous disease.",
+    "tests": "Clinical assessment; ankle-brachial index before compression when arterial disease is possible.",
+    "expected": "Venous skin changes on examination; arterial testing assesses compression safety.",
+    "management": "Use emollients, manage oedema and consider compression after arterial assessment; topical corticosteroid may be used for eczema.",
+    "disposition": "GP or wound-clinic review within 1–2 weeks; vascular assessment if arterial supply is impaired."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days; reassess clinical response",
+    "adverse": "Nausea, diarrhoea, rash; rare cholestatic hepatitis.",
+    "contraindications": "Penicillin hypersensitivity or previous flucloxacillin-associated liver injury.",
+    "monitoring": "Review erythema, pain and systemic symptoms within 24–48 hours; check interactions, including methotrexate and warfarin.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Amoxicillin with clavulanic acid",
+    "dose": "875 mg/125 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days for an uncomplicated infected bite; reassess",
+    "adverse": "Diarrhoea, nausea, rash and candidiasis.",
+    "contraindications": "Penicillin hypersensitivity or previous amoxicillin-clavulanic acid-associated jaundice or hepatic dysfunction.",
+    "monitoring": "Review an infected bite within 24 hours; adjust to cultures and clinical response.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe pain out of proportion, rapidly progressive swelling or discoloration, new bullae or crepitus, confusion, collapse or suspected sepsis.",
+    "Attend ED urgently for exposed bone or tendon, a deep infected wound, or systemic illness with significant immunosuppression."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, red streaks, spreading redness, increasing pain or pus, wound separation, or failure to improve on treatment.",
+    "Contact the surgical team promptly for new discharge from a recent operation."
+   ],
+   "green": [
+    "Clean and dress the wound as instructed; change a dressing if it becomes wet, dirty or saturated.",
+    "Attend the planned review and bring the antibiotic and dressing details."
+   ]
+  },
+  "pearls": [
+   "Discharge colour or odour alone does not identify the organism or prove infection.",
+   "Do not routinely swab an uninfected wound or treat colonisation with antibiotics.",
+   "Clean the wound with saline before sampling viable wound tissue; deep tissue is preferable when deep infection is suspected.",
+   "Drainage and removal of retained material are important source-control measures; antibiotics do not replace them.",
+   "Check tetanus vaccination and need for immunoglobulin using the Australian Immunisation Handbook; recommendations depend on wound type and vaccination history.",
+   "A painless non-healing foot wound can reflect diabetic neuropathy; assess sensation, perfusion and offloading needs.",
+   "Consider medication-related ulcers, including nicorandil-associated ulcers, in a persistent unexplained wound.",
+   "Do not rely on a risk score, normal inflammatory markers or imaging to exclude suspected necrotising infection."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Localised wound infection, cellulitis, abscess",
+    "clue": "Purulent umbilical discharge or surrounding redness in a neonate requires urgent hospital assessment; fever of 38°C or higher in an infant under 3 months also requires urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Foreign body granuloma, abscess",
+    "clue": "Ask about an unnoticed puncture or splinter when a wound repeatedly drains."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Venous stasis dermatitis, malignant ulcer",
+    "clue": "Assess chronic bilateral oedema and skin change; biopsy a suspicious non-healing or enlarging ulcer."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Abscess, cellulitis",
+    "clue": "Ask about injection sites and examine for a drainable collection and systemic illness."
+   },
+   {
+    "variant": "Farming or animal-product exposure",
+    "ddx": "Cutaneous anthrax",
+    "clue": "A painless black eschar with marked oedema after livestock or animal-product exposure warrants urgent specialist and public health contact."
+   },
+   {
+    "variant": "Water-related occupation or activity",
+    "ddx": "Cutaneous mycobacterial infection",
+    "clue": "Ask about water exposure and delayed nodules or draining lesions; alert the laboratory if collecting tissue."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and cause",
+    "q": "When did the wound start, and was it caused by surgery, a cut, puncture, bite, pressure or another injury?",
+    "why": "Establishes wound type, expected healing and contamination risk."
+   },
+   {
+    "area": "Course",
+    "q": "Was it healing initially, and when did the discharge or worsening begin?",
+    "why": "Distinguishes expected healing from a new complication."
+   },
+   {
+    "area": "Discharge",
+    "q": "How much fluid is coming out, and has its colour, thickness, smell or blood content changed?",
+    "why": "Characterises exudate and guides dressing choice; appearance alone does not prove infection."
+   },
+   {
+    "area": "Pain",
+    "q": "How painful is it, and has the pain rapidly increased or become much worse than the wound looks?",
+    "why": "Disproportionate or rapidly increasing pain is a necrotising infection warning."
+   },
+   {
+    "area": "Spread",
+    "q": "Is redness, swelling or tenderness spreading, or have you noticed blisters, dark skin or red streaks?",
+    "why": "Identifies spreading infection and destructive skin changes."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, chills, shaking, dizziness, confusion or felt very unwell?",
+    "why": "Screens for systemic infection and sepsis."
+   },
+   {
+    "area": "Depth and function",
+    "q": "Can you see deeper structures, or have you developed numbness, weakness or difficulty moving the affected part?",
+    "why": "Identifies deep tissue injury and neurovascular compromise."
+   },
+   {
+    "area": "Retained material",
+    "q": "Could glass, wood, a splinter or a stitch have remained in the wound, and has it repeatedly opened or drained?",
+    "why": "A retained foreign body or suture can sustain a draining focus."
+   },
+   {
+    "area": "Exposures",
+    "q": "Was the wound exposed to soil, fresh or seawater, animals, a bite, injecting equipment or overseas healthcare?",
+    "why": "Exposure changes likely organisms, tetanus assessment and treatment."
+   },
+   {
+    "area": "Underlying health",
+    "q": "Do you have diabetes, poor circulation, reduced sensation, swelling, immune suppression or a history of slow wound healing?",
+    "why": "These factors alter infection risk, examination and urgency."
+   },
+   {
+    "area": "Treatment and allergies",
+    "q": "What dressings, creams, antibiotics or procedures have you tried, and have you had antibiotic allergies or resistant infections before?",
+    "why": "Guides wound care, antibiotic choice and interpretation of treatment failure."
+   },
+   {
+    "area": "Vaccination",
+    "q": "Have you completed your tetanus vaccinations, and when was your last booster?",
+    "why": "Determines whether tetanus prophylaxis needs review."
+   },
+   {
+    "area": "Impact and care",
+    "q": "Is the wound affecting sleep, walking, work or your ability to change dressings, and do you have help with care?",
+    "why": "Identifies functional impact and barriers to safe outpatient management."
+   },
+   {
+    "area": "Non-healing ulcer clues",
+    "q": "Has the wound been present for weeks, changed at its edges, bled easily or worsened after minor trauma or debridement?",
+    "why": "Raises suspicion of malignancy or an inflammatory ulcer such as pyoderma gangrenosum."
+   }
+  ]
+ }
 }

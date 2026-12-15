@@ -714,9 +714,432 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Venous insufficiency; dependent oedema; local injury; polypharmacy; frailty-related causes · Less common: Cellulitis; superficial thrombophlebitis; Baker cyst; atypical infection; multimorbidity",
    "clue": "Must not miss: DVT; phlegmasia; pelvic malignancy causing venous obstruction; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Tick paralysis, Systemic Anaphylaxis",
+   "clue": "Examine the scalp and skin folds for ticks if unsteady or weak; use weight-based IM adrenaline for anaphylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Snake bite envenomation, Tick paralysis",
+   "clue": "Arrange early retrieval for suspected envenoming; apply pressure immobilisation for a suspected snake bite and keep the patient still.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Tropical marine exposure",
+   "ddx": "Irukandji syndrome, Marine stings: bluebottle or stingray",
+   "clue": "Ask where the sting occurred and whether severe delayed back pain or systemic symptoms developed; use species-appropriate first aid.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there difficulty breathing, tongue swelling, faintness or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Systemic Anaphylaxis",
+      "why": "Airway, breathing or circulatory compromise after a sting requires immediate treatment."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Insect bite hypersensitivity",
+      "why": "Swelling confined to the bite site can be a large local reaction; continue to assess for deterioration."
+     }
+    ]
+   },
+   {
+    "q": "Was there a possible snake or funnel-web spider bite?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain in a plausible exposure",
+      "pointsTo": "Snake bite envenomation or Funnel-web spider bite",
+      "why": "Early findings can be subtle; immobilise and arrange emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe pain with sweating, salivation or muscle twitching?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Funnel-web spider bite",
+      "why": "These features suggest systemic neurotoxic envenoming."
+     },
+     {
+      "answer": "Pain with sweating confined to the bite region",
+      "pointsTo": "Redback spider bite",
+      "why": "Localised sweating with increasing pain is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Is the area mainly itchy, or increasingly painful and tender?",
+    "answers": [
+     {
+      "answer": "Itchy swelling developing over hours",
+      "pointsTo": "Insect bite hypersensitivity",
+      "why": "Large local reactions can enlarge for 24–48 hours."
+     },
+     {
+      "answer": "Tender, warm spreading redness, especially with fever",
+      "pointsTo": "Cellulitis with or without lymphangitis",
+      "why": "These findings raise concern for bacterial infection."
+     },
+     {
+      "answer": "Severe pain out of proportion or rapidly progressive illness",
+      "pointsTo": "Necrotising fasciitis",
+      "why": "This is a surgical emergency."
+     }
+    ]
+   },
+   {
+    "q": "Was there a marine sting, and where did it happen?",
+    "answers": [
+     {
+      "answer": "Bluebottle or stingray exposure",
+      "pointsTo": "Marine stings",
+      "why": "Hot-water immersion can reduce pain; stingray punctures also need wound assessment."
+     },
+     {
+      "answer": "Tropical water followed by severe back pain, sweating or distress",
+      "pointsTo": "Irukandji syndrome",
+      "why": "Systemic symptoms may follow a seemingly minor sting."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment and serial vital signs",
+    "why": "Most local reactions are clinical diagnoses; repeated ABC assessment detects evolving systemic illness.",
+    "positive": "Wheeze, stridor, hypotension, collapse or progressive neurological weakness.",
+    "changes": "Treat immediately and arrange emergency transfer; do not wait for tests."
+   },
+   {
+    "test": "FBC, coagulation studies including fibrinogen, creatinine and CK in ED",
+    "why": "Assess suspected snake envenoming and complications.",
+    "positive": "Prolonged clotting times or low fibrinogen, elevated creatinine or CK.",
+    "changes": "Supports targeted monitoring and toxicology-guided treatment, including antivenom when indicated; early normal results do not exclude envenoming."
+   },
+   {
+    "test": "Snake venom detection kit in ED when indicated",
+    "why": "Helps select antivenom when the snake is unidentified; it is not a screening test for envenoming.",
+    "positive": "Venom identified from an appropriate sample, preferably a bite-site swab.",
+    "changes": "Guides antivenom selection alongside clinical findings; do not wash the bite site."
+   },
+   {
+    "test": "Acute and baseline serum tryptase",
+    "why": "May support a subsequent anaphylaxis assessment; never delays adrenaline.",
+    "positive": "Acute tryptase increased relative to the patient's later baseline.",
+    "changes": "Helps specialist assessment; a normal result does not exclude anaphylaxis."
+   },
+   {
+    "test": "ECG in systemic envenoming or chest pain",
+    "why": "Assess cardiac effects of severe toxicity, including Irukandji syndrome.",
+    "positive": "Tachyarrhythmia or ischaemic ST–T changes.",
+    "changes": "Supports cardiac monitoring and urgent ED management."
+   },
+   {
+    "test": "Wound imaging when a stingray barb or abscess is suspected",
+    "why": "A retained foreign body or drainable collection changes wound management.",
+    "positive": "Retained barb on imaging or a fluid collection on ultrasound.",
+    "changes": "Arrange removal or drainage in an appropriate setting."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Insect bite hypersensitivity: large local reaction or papular urticaria",
+    "features": "Itchy swelling after a bite or sting; papular urticaria causes recurrent grouped itchy papules.",
+    "discriminator": "A large local reaction may exceed 10 cm and peak at 24–48 hours without systemic compromise.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local swelling or bite-centred papules without airway or circulatory compromise.",
+    "management": "Cold compress and elevation; for adult itch, loratadine 10 mg orally daily. Hydrocortisone 1% cream thinly twice daily for up to 7 days on intact skin.",
+    "disposition": "GP review in 24–48 hours if worsening, crossing a joint or limiting function."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis with or without lymphangitis",
+    "features": "Increasing warmth, tenderness and spreading erythema; lymphangitis causes tender red streaks towards regional nodes.",
+    "discriminator": "Pain and tenderness, rather than predominant itch, support infection; fever may be present.",
+    "tests": "Clinical diagnosis; ultrasound if an abscess is suspected.",
+    "expected": "Tender spreading erythema; ultrasound may show a drainable collection.",
+    "management": "For uncomplicated adult cellulitis, flucloxacillin 500 mg orally four times daily for 5 days if appropriate; mark the border and elevate. Check allergy and local guidance.",
+    "disposition": "GP review within 24–48 hours; ED sooner for systemic illness, rapid progression or failure of oral treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Redback spider bite",
+    "features": "Increasing local or regional pain with sweating at or near the bite; nausea may occur.",
+    "discriminator": "Localised sweating accompanying progressively severe pain is a useful clue.",
+    "tests": "Clinical diagnosis – no routine investigations required for an isolated local bite.",
+    "expected": "A compatible bite history with local pain and sweating.",
+    "management": "Cold pack and analgesia; do not apply a pressure immobilisation bandage. Seek toxicology advice for severe or persistent pain.",
+    "disposition": "ED for severe pain or systemic symptoms; call Poisons Information Centre on 13 11 26 for uncertain management."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Marine stings: bluebottle or stingray",
+    "features": "Bluebottle stings produce immediate pain and linear welts; stingrays cause a painful puncture, often to the foot.",
+    "discriminator": "A penetrating wound suggests stingray injury and possible retained barb.",
+    "tests": "Clinical assessment; wound imaging if a retained stingray barb is suspected.",
+    "expected": "Linear welts after bluebottle exposure or a puncture with possible retained material after stingray injury.",
+    "management": "Remove visible bluebottle tentacles and immerse in tolerably hot water; avoid burns. For stingray puncture, hot-water immersion and wound care are appropriate; do not remove a deeply embedded barb in the community.",
+    "disposition": "ED for stingray punctures, retained material, severe pain or systemic symptoms; otherwise GP review if not improving."
+   },
+   {
+    "tier": "rare",
+    "condition": "Necrotic arachnidism or unexplained necrotic ulcer",
+    "features": "An enlarging ulcer or necrotic lesion attributed to a bite.",
+    "discriminator": "A spider cause should not be assumed without reliable identification; white-tail spiders are not an established cause of necrotic ulcers.",
+    "tests": "Clinical assessment; wound culture if infection is suspected and biopsy if the ulcer is unexplained or persistent.",
+    "expected": "An ulcer or necrotic lesion; test findings depend on the underlying cause.",
+    "management": "Provide appropriate wound care and investigate infection, vascular disease or other ulcer causes rather than attributing necrosis to an unseen spider.",
+    "disposition": "Prompt GP review; urgent ED assessment for rapidly progressive necrosis or systemic illness; refer persistent unexplained ulcers to dermatology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Systemic Anaphylaxis",
+    "features": "After a sting, respiratory compromise, hypotension or collapse, with or without hives; severe abdominal pain or repetitive vomiting after an insect sting is also concerning.",
+    "discriminator": "Anaphylaxis can occur without skin signs.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Compatible acute airway, breathing or circulatory compromise, or severe gastrointestinal symptoms after an insect sting.",
+    "management": "Call 000; lay flat or allow sitting with legs outstretched if breathing is difficult. Give adrenaline 0.01 mg/kg IM into the outer mid-thigh, maximum 0.5 mg; repeat after 5 minutes if needed. Do not let the patient stand or walk.",
+    "disposition": "Emergency ambulance and ED observation; arrange allergy specialist follow-up and an ASCIA action plan after the event."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Snake bite envenomation",
+    "features": "Possible bite with nausea, headache, bleeding, weakness or ptosis; local marks may be minimal.",
+    "discriminator": "A plausible exposure warrants emergency assessment even when the patient initially appears well.",
+    "tests": "Serial ED coagulation studies, fibrinogen, creatinine and CK; venom detection kit when indicated.",
+    "expected": "Possible coagulopathy, low fibrinogen, renal injury or elevated CK; initial tests may be normal.",
+    "management": "Call 000; keep still, apply a pressure immobilisation bandage to the bitten limb and splint it. Do not wash the site. ED clinicians give antivenom when indicated.",
+    "disposition": "Emergency ambulance to ED for serial assessment; do not remove the bandage before ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Funnel-web spider bite",
+    "features": "Painful bite followed by sweating, salivation, muscle twitching or autonomic disturbance.",
+    "discriminator": "Rapid systemic cholinergic features after a plausible funnel-web bite are an emergency.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Compatible bite and autonomic or neuromuscular features.",
+    "management": "Call 000; keep still and apply a pressure immobilisation bandage and splint to the bitten limb. ED treatment may include antivenom.",
+    "disposition": "Emergency ambulance to ED, including for a suspected bite before systemic features develop."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tick paralysis",
+    "features": "Progressive unsteadiness or ascending weakness after tick exposure, potentially progressing to respiratory weakness.",
+    "discriminator": "An attached tick may be hidden on the scalp or in a skin fold.",
+    "tests": "Clinical diagnosis with a thorough skin and scalp examination; assess respiratory function in ED.",
+    "expected": "Progressive weakness with an attached tick or compatible recent tick exposure.",
+    "management": "Call 000 for progressive weakness or breathing difficulty; minimise tick disturbance and obtain urgent ED and toxicology advice about removal.",
+    "disposition": "Urgent ED assessment and respiratory monitoring."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Irukandji syndrome",
+    "features": "After a tropical marine sting, delayed severe back or muscle pain, sweating, nausea, agitation and hypertension.",
+    "discriminator": "The initial sting can be minor despite subsequent severe systemic symptoms.",
+    "tests": "Serial vital signs and ECG in ED.",
+    "expected": "Hypertension or tachycardia; ECG may show cardiac strain or arrhythmia.",
+    "management": "Call 000; apply vinegar to the suspected tropical jellyfish sting and arrange urgent supportive treatment and analgesia in ED.",
+    "disposition": "Emergency ambulance to ED for monitoring and management."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain and swelling, systemic toxicity, and sometimes blistering or skin discolouration.",
+    "discriminator": "Pain out of proportion to visible changes is concerning; crepitus may be absent.",
+    "tests": "Urgent surgical assessment with blood tests and blood cultures; imaging only if it will not delay surgery.",
+    "expected": "Clinical evidence of rapidly progressive deep infection; tests may show inflammatory or organ dysfunction markers.",
+    "management": "Call 000; urgent surgical review, resuscitation and IV antibiotics in hospital. Do not delay surgery for imaging.",
+    "disposition": "Immediate ED transfer for surgical management."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact dermatitis",
+    "features": "Itchy, eczematous redness or blisters after plant, adhesive or topical product exposure.",
+    "discriminator": "A sharply demarcated or patterned eruption matching the contact area favours dermatitis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Eczematous changes in the distribution of exposure.",
+    "management": "Remove the trigger; hydrocortisone 1% cream thinly twice daily for up to 7 days on intact affected skin.",
+    "disposition": "GP review if worsening or not improving within a week; consider dermatology referral for persistent or recurrent dermatitis."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if symptoms persist",
+    "duration": "Emergency treatment until response and ambulance care",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "None in anaphylaxis",
+    "monitoring": "Airway, breathing, blood pressure and response",
+    "source": "ASCIA Acute Management of Anaphylaxis"
+   },
+   {
+    "drug": "Loratadine",
+    "dose": "10 mg for adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While itching persists",
+    "adverse": "Headache, dry mouth; occasionally drowsiness",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Itch and swelling; it does not treat anaphylaxis",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "1% cream, thin layer",
+    "route": "Topical",
+    "frequency": "Twice daily",
+    "duration": "Up to 7 days",
+    "adverse": "Local irritation; skin thinning with prolonged use",
+    "contraindications": "Avoid on infected skin unless infection is being appropriately treated",
+    "monitoring": "Skin response and signs of infection",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg for adults",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days for uncomplicated cellulitis",
+    "adverse": "Nausea, diarrhoea, rash; rare cholestatic liver injury",
+    "contraindications": "Penicillin hypersensitivity",
+    "monitoring": "Clinical response and progression of erythema",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, tongue swelling, faintness or collapse; use prescribed adrenaline immediately if anaphylaxis is suspected.",
+    "Call 000 for suspected snake or funnel-web bite, progressive weakness, severe systemic symptoms after a marine sting, or rapidly worsening pain with systemic illness."
+   ],
+   "amber": [
+    "Seek same-day assessment for rapidly spreading tender redness, fever, swelling limiting function, or a stingray puncture.",
+    "If treated for cellulitis, seek earlier review if redness or pain worsens or the patient becomes unwell."
+   ],
+   "green": [
+    "For an isolated itchy local reaction, use a cold compress, elevate the limb and monitor the marked swelling border.",
+    "Check tetanus vaccination status for broken skin and update according to the Australian Immunisation Handbook."
+   ]
+  },
+  "pearls": [
+   "A large local reaction alone is not anaphylaxis; reassess for systemic symptoms.",
+   "After an insect sting, severe abdominal pain or repetitive vomiting can indicate anaphylaxis even without respiratory symptoms.",
+   "Pressure immobilisation is appropriate for suspected snake and funnel-web bites, but not for redback bites.",
+   "Do not use vinegar for a bluebottle sting; first aid differs for suspected tropical jellyfish stings.",
+   "Do not diagnose necrotic spider bite solely from an ulcer or an unseen bite.",
+   "For an attached tick without paralysis, avoid squeezing it; freeze it in situ where appropriate. A person with known tick anaphylaxis should seek emergency help rather than attempting removal.",
+   "Normal early blood tests do not exclude snake envenoming.",
+   "Call the Poisons Information Centre on 13 11 26 for exposure-specific advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Tick paralysis, Systemic Anaphylaxis",
+    "clue": "Examine the scalp and skin folds for ticks if unsteady or weak; use weight-based IM adrenaline for anaphylaxis."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Snake bite envenomation, Tick paralysis",
+    "clue": "Arrange early retrieval for suspected envenoming; apply pressure immobilisation for a suspected snake bite and keep the patient still."
+   },
+   {
+    "variant": "Tropical marine exposure",
+    "ddx": "Irukandji syndrome, Marine stings: bluebottle or stingray",
+    "clue": "Ask where the sting occurred and whether severe delayed back pain or systemic symptoms developed; use species-appropriate first aid."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the bite or sting occur, and how quickly has the swelling enlarged?",
+    "why": "Distinguishes immediate reactions from later infection and identifies rapid deterioration."
+   },
+   {
+    "area": "Source",
+    "q": "Did you see the animal or insect, and can you describe it or show a photograph without trying to catch it?",
+    "why": "A reliable identification can guide first aid and toxicology advice."
+   },
+   {
+    "area": "Location and activity",
+    "q": "Where were you and what were you doing: gardening, bushwalking, swimming or handling equipment?",
+    "why": "Identifies plausible tick, snake, spider or marine exposure."
+   },
+   {
+    "area": "Initial sensation",
+    "q": "Was there an immediate painful sting or puncture, or did you first notice itching or a mark later?",
+    "why": "Helps distinguish marine or venomous stings from hypersensitivity."
+   },
+   {
+    "area": "Local symptoms",
+    "q": "Is the site mainly itchy or painful, and is the pain worsening or unusually severe?",
+    "why": "Predominant itch suggests hypersensitivity; severe progressive pain raises concern for envenoming or deep infection."
+   },
+   {
+    "area": "Swelling distribution",
+    "q": "Is swelling confined to the bite, crossing a joint, or affecting the lips, tongue or throat?",
+    "why": "Assesses function and possible airway involvement."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Have you had a persistent cough, wheeze, noisy breathing, dizziness, faintness or collapse?",
+    "why": "Identifies anaphylaxis requiring immediate adrenaline."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had severe abdominal pain or repeated vomiting since the sting?",
+    "why": "These can indicate anaphylaxis after an insect sting."
+   },
+   {
+    "area": "Neurological and autonomic symptoms",
+    "q": "Have you noticed sweating, excess saliva, twitching, drooping eyelids, unsteadiness or weakness?",
+    "why": "Screens for neurotoxic envenoming and tick paralysis."
+   },
+   {
+    "area": "Marine symptoms",
+    "q": "After entering the water, did you develop severe back or muscle pain, sweating or a sense of impending doom?",
+    "why": "Identifies possible Irukandji syndrome."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you developed fever, increasing tenderness, pus or red streaks from the site?",
+    "why": "Raises suspicion of cellulitis, abscess or lymphangitis."
+   },
+   {
+    "area": "Previous reactions",
+    "q": "Have you had a previous systemic reaction to a sting or tick, and do you carry an adrenaline autoinjector?",
+    "why": "Identifies recurrent anaphylaxis risk and available treatment."
+   },
+   {
+    "area": "First aid",
+    "q": "What have you already applied or taken, and is a stinger, tick, tentacle or barb still present?",
+    "why": "Identifies retained material and potentially inappropriate first aid."
+   },
+   {
+    "area": "Medicines and conditions",
+    "q": "Do you take a beta-blocker or an ACE inhibitor, or have asthma, diabetes or immune suppression?",
+    "why": "These can affect the assessment or management of anaphylaxis, angioedema and infection."
+   },
+   {
+    "area": "Impact and prevention",
+    "q": "Can you use the affected limb normally, and are your tetanus vaccinations up to date?",
+    "why": "Assesses functional impact and the need for wound prophylaxis."
+   }
+  ]
+ }
 }
