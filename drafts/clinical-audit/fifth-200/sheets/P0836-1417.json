@@ -559,7 +559,9 @@
     "AJGP guidance on medical certificates and fitness for work",
     "Centrelink medical certificate guidance",
     "Insurance Council of Australia general claim documentation guidance",
-    "RACGP Standards for general practices"
+    "RACGP Standards for general practices",
+    "Medical Board of Australia, Good medical practice, section 10.9. https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct",
+    "OAIC, Using or disclosing health information. https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers/guide-to-health-privacy/chapter-3-using-or-disclosing-health-information"
   ],
   "sourceMeta": [
     {
@@ -831,6 +833,112 @@
       "The patient requests help with a current health concern or the GP identifies a need for clinical care.",
       "Urgent health or safety concerns emerge; prioritise appropriate urgent care over paperwork.",
       "An activity-specific opinion requires assessment beyond the available information; arrange a separate clinical assessment if appropriate."
+    ],
+    "decisionRows": [
+      {
+        "tier": "common",
+        "condition": "Illness-related cancellation report",
+        "features": "Request for evidence supporting a refund or cancellation.",
+        "tests": "Review booking dates, illness timeline, dated clinical records and recipient requirements.",
+        "expected": "Medical facts and activity restrictions supported for defined dates.",
+        "management": "State actual medical findings and supported inability to travel or participate; do not decide refund entitlement.",
+        "disposition": "Issue bounded evidence or explain insufficient basis; recipient decides refund."
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Incomplete or retrospective evidence",
+        "features": "Requested dates or facts are not established.",
+        "tests": "Review dated records and source of each assertion.",
+        "expected": "Evidence gaps are identifiable.",
+        "management": "Use actual issue date; label retrospective opinions; do not certify unsupported claims.",
+        "disposition": "Obtain records or reassess before finalising."
+      },
+      {
+        "tier": "rare",
+        "condition": "Disputed causation or specialist opinion",
+        "features": "Conflicting accounts or request outside treating clinician expertise.",
+        "tests": "Review exact questions and relevant evidence; identify role and expertise.",
+        "expected": "Limits of opinion established.",
+        "management": "Separate fact from inference; seek appropriate independent or specialist assessment.",
+        "disposition": "Refer or explain limitations; do not decide legal liability."
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "New urgent clinical or safety issue",
+        "features": "Deterioration or immediate danger emerges during reporting.",
+        "tests": "Pause report and assess severity or safeguarding risk.",
+        "expected": "Urgency identified.",
+        "management": "Address clinical safety first; call 000 for life-threatening illness or immediate danger.",
+        "disposition": "Emergency or urgent care as indicated."
+      },
+      {
+        "tier": "masquerade",
+        "condition": "Claim approval or disclosure pressure",
+        "features": "Expectation of guaranteed entitlement or pressure to omit facts.",
+        "tests": "Check written authority, disclosure scope and exact request.",
+        "expected": "Inaccurate or excessive request identified.",
+        "management": "Provide accurate limited opinion; do not deliberately omit material information; seek indemnity advice on disputed disclosure.",
+        "disposition": "Document authority and deliver securely."
+      }
+    ],
+    "questionLinks": [
+      {
+        "q": "What activity was cancelled and when?",
+        "answers": [
+          {
+            "answer": "Defined activity and date",
+            "pointsTo": "Illness-related cancellation report",
+            "why": "Clarifies the report scope.",
+            "action": "Assess whether the existing evidence supports an opinion for that activity and period."
+          },
+          {
+            "answer": "Unclear or incomplete",
+            "pointsTo": "Incomplete or retrospective evidence",
+            "why": "Opinion requires a reliable basis.",
+            "action": "Request records and clarification; defer unsupported conclusions."
+          }
+        ]
+      },
+      {
+        "q": "Are there conflicting accounts, new symptoms or immediate safety concerns?",
+        "answers": [
+          {
+            "answer": "New severe symptoms or immediate danger",
+            "pointsTo": "New urgent clinical or safety issue",
+            "why": "Care takes priority.",
+            "action": "Assess urgency; arrange emergency care if indicated."
+          },
+          {
+            "answer": "Disputed causation or specialist question",
+            "pointsTo": "Disputed causation or specialist opinion",
+            "why": "Opinion must remain within expertise.",
+            "action": "Explain limitations and consider independent assessment."
+          },
+          {
+            "answer": "No",
+            "pointsTo": "Illness-related cancellation report",
+            "why": "Routine reporting may proceed if evidence is adequate.",
+            "action": "Document facts, functional effects and review plan."
+          }
+        ]
+      },
+      {
+        "q": "Is disclosure authorised and wording accurate?",
+        "answers": [
+          {
+            "answer": "Yes",
+            "pointsTo": "Illness-related cancellation report",
+            "why": "Supports proportionate disclosure.",
+            "action": "Verify content and issue date; transmit securely."
+          },
+          {
+            "answer": "No or pressure to change facts",
+            "pointsTo": "Claim approval or disclosure pressure",
+            "why": "Confidentiality and honesty remain essential.",
+            "action": "Clarify lawful authority; decline misleading content; seek indemnity advice if needed."
+          }
+        ]
+      }
     ]
   }
 }
