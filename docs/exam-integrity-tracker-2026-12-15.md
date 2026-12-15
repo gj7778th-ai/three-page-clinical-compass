@@ -156,7 +156,7 @@ References are linked in each case overlay. The revisions are educational drafts
 - [x] Preserve StAMPS references and review status in the original-case loader.
 - [x] Add CCE and StAMPS overlay tests for source IDs, mark totals or task coverage.
 - [x] KFP-005 through 024 passed audit, tests and build in [run 80](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49550061637).
-- [ ] Confirm the latest [run 87](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49551132341).
+- [x] Inventory, triage, structural audit, tests and production build passed in [run 87](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49551132341).
 - [ ] Obtain independent physician review of all revised cases and local medication protocols. Remaining cases and full clinical calibration of the 150 licensing stations remain open.
 
 Clinical references are recorded in the case overlays. Reviewed source material includes Australian ACS, heart failure, delirium, alcohol withdrawal, bowel investigation, acute asthma, major trauma, paediatric sepsis, stroke, postpartum haemorrhage and severe pre-eclampsia guidance. All marking changes are educational drafts.
