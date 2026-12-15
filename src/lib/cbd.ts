@@ -32,7 +32,14 @@ export async function loadCbdCase(id: string, bank: CaseBank = "cbd"): Promise<C
   if (!CASE_BANKS[bank].re.test(id)) throw new Error("Bad case id");
   const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/${id}.json`);
   if (!r.ok) throw new Error("Case unavailable");
-  return namePatients((await r.json()) as CbdCase, id);
+  const raw = (await r.json()) as CbdCase;
+  // Legacy imported files sometimes store a single Markdown string rather than an array.
+  // Normalize without changing the source wording or disclosing examiner-only material.
+  const tasks = raw.tasks.map((task) => {
+    const material: unknown = task.material;
+    return { ...task, material: Array.isArray(material) ? material.filter((m): m is string => typeof m === "string" && !!m.trim()) : typeof material === "string" && material.trim() ? [material] : [] };
+  });
+  return namePatients({ ...raw, tasks }, id);
 }
 
 const STOP = new Set(["about", "after", "where", "which", "their", "there", "these", "those", "would", "should", "with", "from", "into", "than", "that", "this", "only", "every", "under", "while", "within", "immediate", "immediately", "patient"]);
@@ -57,11 +64,11 @@ export function cbdScore(ticked: number, totalPoints: number, ratings: number[])
 }
 
 export function cbdBand(pct: number, failGateHit: boolean): { label: string; note: string } {
-  if (failGateHit) return { label: "Below standard (critical error)", note: "A critical safety error was flagged. This would fail the case regardless of other marks." };
-  if (pct >= 80) return { label: "Clearly at fellowship standard", note: "Safe, prioritised and context-aware. Keep practising time management." };
-  if (pct >= 65) return { label: "At fellowship standard", note: "Covers the essentials. Tighten the missed points shown in red." };
-  if (pct >= 50) return { label: "Borderline", note: "Key elements are missing. Review the model answers task by task." };
-  return { label: "Below standard", note: "Major gaps. Re-read the case summary and model answers, then retry the case." };
+  if (failGateHit) return { label: "Practice safety concern", note: "A critical safety error was flagged. Review this potential safety issue with a clinician. This is an internal practice flag, not an official examination outcome." };
+  if (pct >= 80) return { label: "High practice checklist coverage", note: "Safe, prioritised and context-aware. Keep practising time management." };
+  if (pct >= 65) return { label: "Good practice checklist coverage", note: "Covers the essentials. Tighten the missed points shown in red." };
+  if (pct >= 50) return { label: "Partial practice checklist coverage", note: "Key elements are missing. Review the model answers task by task." };
+  return { label: "Low practice checklist coverage", note: "Major gaps. Re-read the case summary and model answers, then retry the case." };
 }
 
 const KEY = "gp-atlas-cbd-progress-v1";
