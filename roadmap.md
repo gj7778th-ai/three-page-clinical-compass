@@ -50,3 +50,6 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - oxford-assess-and-progress-clinical-specialties-4nbsped-…_compress_1-3.pdf
 - oxford-assess-and-progress-clinical-surgery-9780199696420_compress-3.pdf
 - Patient-group variant rows (age, sex, ethnicity, migrant/traveller, occupation/activity) on clinical sheets — writing in background
+
+## Book-based exam items (owner 15 Dec 2026)
+- Crash Course SBAs/EMQs, Crash Course research, Oxford Assess (specialties, surgery): new narratives and names, shuffled options, matched to AMC / GMC (PLAB) / MCCQE (nac) topics — in progress

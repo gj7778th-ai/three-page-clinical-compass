@@ -602,18 +602,23 @@ const GAPS = arg('--gaps', null);
 const BANK_T = GAPS && BANK ? (() => { const rows = readFileSync(GAPS, 'utf8').split('\n').map((l) => l.match(/"((?:[^"]|"")*)"/g)?.map((c) => c.slice(1, -1).replace(/""/g, '"')) ?? []); const col = rows[0].indexOf(fmt.toUpperCase()); return rows.slice(1).filter((r) => r[0] === BANK.toUpperCase() && r[col] === '0').map((r) => r[1]); })() : BANK_ALL;
 const BANK_STYLE = { amc: 'AMC Clinical station: 2 minutes reading then an 8-minute task at internship-entry standard; candidate instructions, information released only when asked, examination findings, results, model answer, marking domains and critical safety errors; Australian setting.', plab2: 'PLAB 2 station: 8 minutes, Foundation Year 2 standard, UK NHS setting, strong communication and safe-prescribing focus.', nac: 'Canadian NAC OSCE station: residency-entry standard, Canadian setting, social determinants and capacity where relevant.', nzrex: 'NZREX Clinical station: internship-entry standard, New Zealand setting, communication, professionalism and Māori/Pacific cultural safety where relevant.', mrcgp: 'MRCGP SCA consultation: 12 minutes, independent UK GP, multimorbidity, uncertainty, safeguarding and continuity.', 'mrcgp-int': 'MRCGP International clinical case: family physician in South Asia or similar region, local infections, cultural and family context.', fracgp: 'RACGP CCE case: 15 minutes, independent Australian GP, individualised management, prescribing safety and MBS/PBS context.', facrrm: 'ACRRM StAMPS scenario: you are a rural GP in a small clinic; exactly 3 progressive questions (Q1 recognition and focused history; Q2 examination, bedside tests and first treatment; Q3 change and retrieval/communication).', frnzcgp: 'RNZCGP GPEP case: New Zealand GP, equity, Hauora Māori, whānau-centred care.', ccfp: 'CCFP simulated office oral: 15 minutes, Canadian family physician, patient-centred method (feelings, ideas, function, expectations), preventive care.' };
 import { loadCp, saveCp, pending, record } from './exam-checkpoints.mjs';
-const CP = BANK ? loadCp() : null, BANK_TODO = BANK ? pending(CP, BANK, fmt, BANK_T) : [];
-if (BANK) console.log(JSON.stringify({ bank: BANK, fmt, pending: BANK_TODO.length, of: BANK_T.length }));
+// --book <name> (owner 15 Dec 2026): seeds from drafts/book-topics/<name>.json (scripts/extract-book-topics.py); new narrative, names and setting, never source wording; options shuffled; tagged with matched AMC/PLAB/NAC exams.
+const BOOK = arg('--book', null), BOOK_S = BOOK ? JSON.parse(readFileSync(`drafts/book-topics/${BOOK}.json`, 'utf8')) : [];
+const BOOK_BY = new Map(BOOK_S.map((x) => [x.seed, x]));
+const CPK = BOOK ? `book:${BOOK}` : BANK;
+const CP = CPK ? loadCp() : null, BANK_TODO = BOOK ? pending(CP, CPK, fmt, BOOK_S.map((x) => x.seed)) : BANK ? pending(CP, BANK, fmt, BANK_T) : [];
+if (CPK) console.log(JSON.stringify({ bank: CPK, fmt, pending: BANK_TODO.length }));
 const SHEET_TOPICS = TOPIC_N.filter((n) => existsSync(`src/data/pres/${n}.json`)).map(sheetTopic);
 for (let c = 0; c < calls; c++) {
-  if (BANK && c >= BANK_TODO.length) break;
-  if (!HARD && !SHEET_TOPICS.length && !BANK && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
+  if (CPK && c >= BANK_TODO.length) break;
+  if (!HARD && !SHEET_TOPICS.length && !BANK && !BOOK && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
   const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = FROM_CASES && CASE_T.length ? `a station adapted from this case (change names, ages, numbers and setting; keep the ${fmt.toUpperCase()} format): ${CASE_T[Math.floor(Math.random() * CASE_T.length)]}` : TOPICS[Math.floor(Math.random() * TOPICS.length)];
   // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
   let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
   if (SHEET_TOPICS.length) { const tp = SHEET_TOPICS[c % SHEET_TOPICS.length]; topic = tp.t; fromTag = tp.id; }
-  const bankTopic = BANK ? BANK_TODO[c] : null;
-  if (BANK) topic = `this exam topic (write an original case; do not copy wording): ${bankTopic}. Style: ${BANK_STYLE[BANK]}`;
+  const bankTopic = CPK ? BANK_TODO[c] : null;
+  if (BOOK) { const b = BOOK_BY.get(bankTopic); topic = `an ORIGINAL item testing the same teaching point as this study note (section "${b.section}"): "${b.seed}". Write a completely new narrative: new patient first name, different age, sex where clinically free, setting (Australian general practice unless the exam below says otherwise), story and wording; never reuse any phrase of the note; new options in a different order.${Object.keys(b.exams).length ? ' Exam topics: ' + Object.entries(b.exams).map(([k, v]) => k + ' – ' + v).join('; ') + '.' : ''}`; }
+  if (BANK && !BOOK) topic = `this exam topic (write an original case; do not copy wording): ${bankTopic}. Style: ${BANK_STYLE[BANK]}`;
   // 40% "step already taken → next step" MCQs (owner 3 Dec 2026, from RACGP/ACRRM samples); internal tag step_on only.
   const stepOn = fmt === 'mcq' && !HARD && (c % 5 === 1 || c % 5 === 3) ? STEP_ON[Math.floor(c / 5) % STEP_ON.length] : null;
   const qtype = stepOn ? stepOn.qtype : MCQ_ROTATION[c % MCQ_ROTATION.length];
@@ -628,12 +633,13 @@ for (let c = 0; c < calls; c++) {
     items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype, ...(stepOn ? { step_on: stepOn.key } : {}) } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic: fromTag ? (SHEET_TOPICS.find((x) => x.id === fromTag)?.g ?? (fromTag.startsWith('P') ? PRES_T : COND_T).find((x) => x.id === fromTag)?.g ?? 'mental health') : topic, ...(fromTag ? { from: fromTag } : {}), ...(BANK ? { exams: [BANK] } : {}), source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
-    console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); if (BANK) saveCp(record(CP, BANK, fmt, bankTopic, false)); continue;
+    console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); if (CPK) saveCp(record(CP, CPK, fmt, bankTopic, false)); continue;
   }
+  if (BOOK && items.length) { const b = BOOK_BY.get(bankTopic); items = items.map((i) => { const x = { ...i, exams: Object.keys(b.exams), topic: b.exams.amc ?? b.exams.plab2 ?? b.exams.nac ?? b.section }; if (fmt === 'mcq' && Array.isArray(x.options) && Number.isInteger(x.correct_index)) { const ord = x.options.map((_, n) => n).sort(() => Math.random() - 0.5); const ex = x.option_by_option_v4; x.options = ord.map((n) => i.options[n]); if (Array.isArray(ex) && ex.length === ord.length) x.option_by_option_v4 = ord.map((n) => ex[n]); x.correct_index = ord.indexOf(i.correct_index); } return x; }); }
   if (items.length) {
     writeFileSync(resolve(OUT, `${fmt}-${Date.now()}.json`), JSON.stringify({ [fmt]: items }), { flag: 'wx' });
     if (!NO_IMPORT) execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
   }
-  if (BANK) saveCp(record(CP, BANK, fmt, bankTopic, items.length > 0));  // after the draft file is on disk
+  if (CPK) saveCp(record(CP, CPK, fmt, bankTopic, items.length > 0));  // after the draft file is on disk
   console.log(JSON.stringify({ fmt, call: c + 1, added: items.length, count: have() }));
 }
