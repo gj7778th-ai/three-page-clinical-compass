@@ -196,7 +196,7 @@
     ]
   },
   "pathway": [
-    "Assess stability: If unstable (SpO2 <90%, speaking in words), call 000 and give O2/nebulisers.",
+    "Assess ABCDE, work of breathing, mental state, oxygenation and perfusion; call 000 for severe respiratory distress or suspected time-critical cause. Oxygen and bronchodilators are indication-specific, not universal.",
     "Focused Hx and Exam to narrow differential (Cardiac vs Respiratory vs Other).",
     "If chronic (>4 weeks), perform CXR and Spirometry as first-line baseline.",
     "If HF suspected: Check NT-proBNP and order Transthoracic Echocardiogram.",
@@ -229,21 +229,21 @@
   "conditionMgmt": [
     {
       "condition": "Acute Asthma (Mild-Mod)",
-      "medicines": "Salbutamol 4-12 puffs via spacer q20min for 1hr. Prednisolone 37.5-50mg PO.",
+      "medicines": "Assess severity immediately; severe/life-threatening acute asthma requires 000 while starting treatment. Use salbutamol via pMDI/spacer and repeat according to age and severity per Australian Asthma Handbook acute primary-care table; oxygen if hypoxaemic. Oral corticosteroids when indicated, age-specific dose/duration; do not delay transfer for response or completion of treatment.",
       "sideEffects": "Tachycardia, tremor, hypokalaemia.",
       "contraindications": "None in acute emergency.",
       "monitoring": "Peak flow, ability to speak, SpO2."
     },
     {
       "condition": "COPD Exacerbation",
-      "medicines": "Salbutamol 4-8 puffs via spacer q1-2h. Prednisolone 30-50mg daily (5 days). Amoxicillin 500mg TDS if purulent sputum.",
+      "medicines": "Assess severity and alternate causes. Short-acting bronchodilator; consider adult prednisolone 30–50 mg orally daily for 5 days when indicated. Consider antibiotic (e.g. amoxicillin or doxycycline according to local guidance, allergies and renal function) for clinical features of infection such as increased sputum volume with colour change and/or fever; not colour alone. For hypoxaemic COPD exacerbation titrate oxygen to SpO2 88–92% and escalate when severe.",
       "sideEffects": "Hyperglycaemia, insomnia (steroids).",
       "contraindications": "Severe steroid allergy.",
       "monitoring": "SpO2 (target 88-92%), RR."
     },
     {
       "condition": "Acute Heart Failure (GP setting)",
-      "medicines": "Frusemide 20-40mg PO or IM (if stable). Urgent ED transfer for IV therapy.",
+      "medicines": "Acute pulmonary oedema or severe decompensation: call 000, position as tolerated, titrate oxygen for hypoxaemia and follow emergency protocol. Diuretics and nitrates require diagnosis, haemodynamic assessment and monitoring; no automatic outpatient IM or oral dose.",
       "sideEffects": "Hypotension, electrolyte imbalance.",
       "contraindications": "Anuria, severe hypotension.",
       "monitoring": "Weight, UEC, BP."
@@ -476,7 +476,11 @@
     "Lung Foundation Australia: The COPD-X Plan 2023.",
     "National Heart Foundation of Australia: Heart Failure Guidelines 2018 (updated 2022).",
     "Therapeutic Guidelines: Respiratory (2023) and Cardiovascular (2022).",
-    "Australian Medicines Handbook (AMH) 2024."
+    "Australian Medicines Handbook (AMH) 2024.",
+    "Australian Asthma Handbook v3.0 (2025): https://www.asthmahandbook.org.au/whats-new (selected guidance checked 15 Dec 2026).",
+    "Australian Asthma Handbook acute primary-care asthma: https://www.asthmahandbook.org.au/acute-asthma/adults-and-adolescents/managing-acute-asthma-in-adults-and-adolescents-in-primary-care/ (selected guidance checked 15 Dec 2026).",
+    "COPD-X exacerbations: https://copdx.org.au/home/x-manage-exacerbations/ (selected guidance checked 15 Dec 2026).",
+    "ASCIA acute anaphylaxis guideline: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/ (selected guidance checked 15 Dec 2026)."
   ],
   "presentation": "Doctor, i have shortness of breath.",
   "discriminators": [
@@ -952,7 +956,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Pneumothorax or pulmonary embolism",
-            "why": "Both can cause abrupt dyspnoea and pleuritic pain and need urgent assessment."
+            "why": "Both can cause abrupt dyspnoea and pleuritic pain and need urgent assessment.",
+            "action": "Urgent emergency assessment for suspected PE or pneumothorax; call 000 for acute severe symptoms."
           }
         ]
       },
@@ -963,7 +968,7 @@
             "answer": "Yes, particularly with ankle swelling",
             "pointsTo": "Heart failure",
             "why": "Orthopnoea and fluid retention support, but do not confirm, the diagnosis.",
-            "action": "Call 000 for acute pulmonary oedema or instability; arrange prompt GP review and cardiology assessment for newly suspected heart failure."
+            "action": "Assess perfusion, oxygenation and congestion; emergency transfer for acute pulmonary oedema."
           }
         ]
       },
@@ -974,7 +979,7 @@
             "answer": "Yes",
             "pointsTo": "Asthma",
             "why": "Variable symptoms and triggers suggest variable airflow obstruction.",
-            "action": "Call 000 for severe symptoms, deterioration or inadequate first-aid response; otherwise review promptly after a flare and check inhaler technique."
+            "action": "Assess acute severity; confirm asthma objectively when stable."
           }
         ]
       },
@@ -985,7 +990,7 @@
             "answer": "Yes",
             "pointsTo": "Anaphylaxis",
             "why": "Airway, breathing or circulatory compromise after exposure requires immediate treatment; rash may be absent.",
-            "action": "Call 000 immediately; ED assessment and observation are required even if symptoms improve."
+            "action": "Give IM adrenaline immediately, call 000 and follow ASCIA positioning and repeat dosing guidance."
           }
         ]
       },
@@ -995,7 +1000,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Acute coronary syndrome or arrhythmia",
-            "why": "Dyspnoea can accompany acute cardiac disease and warrants urgent assessment."
+            "why": "Dyspnoea can accompany acute cardiac disease and warrants urgent assessment.",
+            "action": "Emergency assessment for suspected ACS or dangerous arrhythmia; do not delay transfer."
           }
         ]
       },
@@ -1006,7 +1012,7 @@
             "answer": "Yes",
             "pointsTo": "Anaemia",
             "why": "Reduced haemoglobin can cause exertional dyspnoea; investigate its cause.",
-            "action": "GP review and repeat haemoglobin in approximately 4 weeks; urgent assessment for active bleeding, severe symptoms or haemodynamic compromise."
+            "action": "Assess haemodynamic stability and bleeding; obtain FBC and investigate cause if stable."
           }
         ]
       },

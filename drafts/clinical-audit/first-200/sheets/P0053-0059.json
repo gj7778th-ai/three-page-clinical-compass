@@ -190,6 +190,7 @@
     ]
   },
   "pathway": [
+    "Significant or ongoing haemoptysis, acute dyspnoea, hypoxaemia, altered consciousness, chest pain or instability: emergency hospital assessment; ambulance as indicated. Do not delay for outpatient imaging.",
     "Assess stability: If massive or respiratory distress, call 000 immediately.",
     "Confirm haemoptysis: Exclude epistaxis or haematemesis (nausea, acidic pH, dark blood).",
     "Perform CXR for all patients presenting with true haemoptysis.",
@@ -229,7 +230,7 @@
     },
     {
       "condition": "Pneumonia (Mild)",
-      "medicines": "Amoxicillin 1g PO TDS + Doxycycline 100mg PO BD for 5 days.",
+      "medicines": "Treat confirmed community-acquired pneumonia according to clinical severity, comorbidities, allergy and current Australian antimicrobial guidance; do not routinely prescribe dual antibiotics to every mild case.",
       "sideEffects": "GI upset, photosensitivity.",
       "contraindications": "Pregnancy (doxycycline).",
       "monitoring": "Review in 48h; follow-up CXR 6 weeks."
@@ -243,14 +244,14 @@
     },
     {
       "condition": "Pulmonary Embolism",
-      "medicines": "Apixaban 10mg PO BD (7 days) then 5mg BD.",
+      "medicines": "Suspected PE with haemoptysis needs urgent hospital assessment. Active bleeding may alter suitability for anticoagulation; do not automatically start a DOAC before assessment of bleeding severity, diagnostic probability and contraindications. Treat confirmed PE according to specialist/local pathway.",
       "sideEffects": "Bleeding.",
       "contraindications": "Active major bleed.",
       "monitoring": "Renal function."
     },
     {
       "condition": "Latent/Active TB",
-      "medicines": "Specialist referral (Rifampicin, Isoniazid, Pyrazinamide, Ethambutol).",
+      "medicines": "Suspected active pulmonary TB: respiratory precautions, notify/contact local TB service as required, obtain appropriate microbiology and specialist-directed treatment. Latent TB has a distinct diagnostic and treatment pathway; do not use active TB multidrug therapy automatically.",
       "sideEffects": "Hepatotoxicity, optic neuritis.",
       "contraindications": "Severe liver disease.",
       "monitoring": "LFTs, visual acuity."
@@ -459,7 +460,8 @@
     "Therapeutic Guidelines: Respiratory (Haemoptysis), 2023",
     "Australian Family Physician: Haemoptysis - A systematic approach, 2015",
     "Australian Medicines Handbook (AMH), 2024",
-    "Cancer Council Australia: Clinical practice guidelines for the diagnosis and management of lung cancer, 2022"
+    "Cancer Council Australia: Clinical practice guidelines for the diagnosis and management of lung cancer, 2022",
+    "NSW Health adult haemoptysis referral criteria: https://www.health.nsw.gov.au/outpatients/referrals/Pages/haemoptysis-adult.aspx (selected guidance checked 15 Dec 2026)."
   ],
   "presentation": "Doctor, I am coughing up blood.",
   "discriminators": [
@@ -939,17 +941,20 @@
           {
             "answer": "After coughing, mixed with sputum",
             "pointsTo": "Likely haemoptysis",
-            "why": "Suggests a respiratory source, though appearance alone is not definitive."
+            "why": "Suggests a respiratory source, though appearance alone is not definitive.",
+            "action": "Assess severity and investigate respiratory bleeding."
           },
           {
             "answer": "After vomiting or retching",
             "pointsTo": "Possible haematemesis",
-            "why": "Suggests a gastrointestinal source requiring separate assessment."
+            "why": "Suggests a gastrointestinal source requiring separate assessment.",
+            "action": "Assess GI bleeding and haemodynamic status; emergency care for significant bleeding."
           },
           {
             "answer": "Nosebleed or blood draining into the throat",
             "pointsTo": "Possible pseudohaemoptysis",
-            "why": "Upper-airway blood can subsequently be coughed out."
+            "why": "Upper-airway blood can subsequently be coughed out.",
+            "action": "Examine oral/nasal source; assess severity and investigate unexplained bleeding."
           }
         ]
       },
@@ -959,12 +964,14 @@
           {
             "answer": "Brisk bleeding, choking, severe breathlessness or faintness",
             "pointsTo": "Life-threatening haemoptysis",
-            "why": "Airway or physiological compromise requires immediate ambulance transfer."
+            "why": "Airway or physiological compromise requires immediate ambulance transfer.",
+            "action": "Call 000 immediately; ABCDE and airway support within capability."
           },
           {
             "answer": "A small streak, now stopped, without breathlessness",
             "pointsTo": "Currently stable haemoptysis",
-            "why": "Still requires clinical assessment and investigation."
+            "why": "Still requires clinical assessment and investigation.",
+            "action": "Prompt clinical assessment and investigation; escalate for recurrent or increasing bleeding."
           }
         ]
       },
@@ -975,7 +982,7 @@
             "answer": "Yes",
             "pointsTo": "Pulmonary embolism",
             "why": "Sudden symptoms with haemoptysis warrant urgent assessment.",
-            "action": "Same-day ED assessment; call 000 for severe breathlessness, collapse or instability."
+            "action": "Urgent hospital assessment; call 000 for acute concerning symptoms or instability."
           }
         ]
       },
@@ -986,7 +993,7 @@
             "answer": "Yes",
             "pointsTo": "Bronchiectasis",
             "why": "Chronic productive cough and recurrent infections are characteristic.",
-            "action": "GP review within 48 hours for an exacerbation; respiratory referral for recurrent bleeding; ED for substantial bleeding or compromise."
+            "action": "Assess exacerbation, sputum microbiology and underlying lung disease."
           }
         ]
       },
@@ -997,7 +1004,7 @@
             "answer": "Yes, particularly with a smoking history",
             "pointsTo": "Lung cancer",
             "why": "Requires prompt investigation even if chest X-ray is normal.",
-            "action": "Urgent respiratory or lung cancer service referral; ED for substantial bleeding or compromise."
+            "action": "Prompt lung cancer diagnostic pathway; consider CT/specialist referral even with normal CXR if suspicion persists."
           }
         ]
       },
@@ -1008,7 +1015,7 @@
             "answer": "Yes",
             "pointsTo": "Pulmonary tuberculosis",
             "why": "Requires infection precautions and urgent advice about testing and referral.",
-            "action": "Urgent respiratory or tuberculosis service assessment; ED if unstable, with advance notification of suspected infection."
+            "action": "Apply respiratory infection precautions and contact TB service for diagnostic pathway."
           }
         ]
       },
