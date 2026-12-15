@@ -195,16 +195,16 @@
     ]
   },
   "pathway": [
-    "Assess vitals immediately: if SpO2 <90%, RR >30, SBP <90, or pulmonary oedema suspected, initiate high-flow O2, sit upright, call 000 for emergency MICU transfer.",
+    "Assess observations, work of breathing and perfusion immediately. Suspected acute pulmonary oedema or severe respiratory distress: call 000, position comfortably upright if tolerated, titrate oxygen for hypoxaemia and follow local emergency protocol; do not delay transfer.",
     "Perform targeted examination: assess JVP, auscultate lung fields for basal crepitations, check for S3 gallop and bilateral pitting ankle/sacral oedema.",
     "Perform 12-lead ECG in clinic: assess for ischaemia, ST changes, left bundle branch block (LBBB), atrial fibrillation, or LVH.",
     "Obtain urgent plasma NT-proBNP, UEC, LFTs, FBC, and iron studies; arrange urgent formal Transthoracic Echocardiogram (TTE) within 72 hours.",
-    "Commence decongestion for clinical hypervolaemia: Oral Furosemide 20-40 mg daily (or 1-2.5x home oral dose if already taking loop diuretics); monitor weight daily.",
-    "Phenotype heart failure based on TTE: HFrEF (LVEF <40%), HFmrEF (41-49%), or HFpEF (>=50%).",
+    "If stable with confirmed congestion, individualise loop diuretic initiation or adjustment with BP, renal function, electrolytes and timely reassessment; do not use a fixed empiric dose escalation in undifferentiated orthopnoea.",
+    "Phenotype heart failure based on TTE: HFrEF (LVEF ≤40%), HFmrEF (41-49%), or HFpEF (>=50%).",
     "For HFrEF: Rapidly initiate and sequence the 'Four Pillars' of GDMT: (1) SGLT2i, (2) ARNI/ACEi, (3) Evidence-based Beta-blocker (once euvolaemic), (4) MRA.",
     "For HFpEF: Treat hypertension, optimize volume with loop diuretics, prescribe SGLT2 inhibitor (empagliflozin/dapagliflozin), and manage comorbidities (AF, obesity, CKD).",
-    "Screen for iron deficiency (ferritin <100 or TSAT <20%): Arrange intravenous ferric carboxymaltose (oral iron is ineffective in chronic HF).",
-    "Establish multidisciplinary chronic disease management: GP Management Plan (MBS 721), Team Care Arrangement (MBS 723), heart failure disease management program."
+    "Assess ferritin and TSAT in confirmed HF. For persistent symptomatic HFrEF despite optimised treatment, consider specialist-directed IV iron if ferritin <100 micrograms/L or ferritin 100–299 with TSAT <20%; investigate other causes of iron deficiency.",
+    "Establish multidisciplinary chronic disease management: GPCCMP under current MBS eligibility; new GPMP/TCA items ceased 1 July 2025, heart failure disease management program."
   ],
   "differentials": {
     "common": [
@@ -481,7 +481,10 @@
     "Therapeutic Guidelines (eTG): Cardiovascular - Heart failure with reduced ejection fraction (HFrEF) and preserved ejection fraction (HFpEF), 2024",
     "Australian Medicines Handbook (AMH): Heart Failure, Loop Diuretics, ARNI, SGLT2 inhibitors, 2024",
     "RACGP: Chronic heart failure - Management in general practice, Australian Journal of General Practice (AJGP), 2021",
-    "McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal, 2021"
+    "McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal, 2021",
+    "Selected referral or emergency assessment guidance, checked 15 Dec 2026: https://www.health.nsw.gov.au/outpatients/referrals/Pages/heart-failure-adult.aspx",
+    "Australian heart failure pharmacological consensus 2022: https://www.mja.com.au/journal/2022/217/4/consensus-statement-current-pharmacological-prevention-and-management-heart",
+    "Current MBS chronic condition management framework: https://www9.health.gov.au/mbs/fullDisplay.cfm?q=10958&qt=ItemID&type=item"
   ],
   "presentation": "Doctor, I cannot lie flat because of breathlessness.",
   "discriminators": [
@@ -824,12 +827,14 @@
           {
             "answer": "Yes, with new swelling or weight gain",
             "pointsTo": "Heart failure with congestion",
-            "why": "Fluid retention and positional symptoms support congestion but are not diagnostic."
+            "why": "Fluid retention and positional symptoms support congestion but are not diagnostic.",
+            "action": "Assess observations and congestion; acute severe or rapidly worsening symptoms require emergency assessment."
           },
           {
             "answer": "Immediate breathlessness on lying flat with muscle weakness",
             "pointsTo": "Diaphragmatic weakness",
-            "why": "Supine breathing may depend more heavily on the diaphragm."
+            "why": "Supine breathing may depend more heavily on the diaphragm.",
+            "action": "Assess neuromuscular and respiratory function; urgent evaluation if ventilatory compromise suspected."
           }
         ]
       },
@@ -839,13 +844,14 @@
           {
             "answer": "Gasping with progressive orthopnoea and oedema",
             "pointsTo": "Heart failure",
-            "why": "Nocturnal dyspnoea can accompany pulmonary congestion."
+            "why": "Nocturnal dyspnoea can accompany pulmonary congestion.",
+            "action": "Assess acute decompensation and need for ED; stable suspected HF requires ECG, natriuretic peptide and echo as indicated."
           },
           {
             "answer": "Snoring and witnessed pauses with daytime sleepiness",
             "pointsTo": "Obstructive sleep apnoea",
             "why": "Suggests sleep-related upper airway obstruction.",
-            "action": "Refer to a sleep physician; advise against driving while excessively sleepy."
+            "action": "Assess sleep symptoms and refer for appropriate sleep testing after urgent causes are excluded."
           }
         ]
       },
@@ -855,13 +861,14 @@
           {
             "answer": "Chest pressure with sweating or breathlessness",
             "pointsTo": "Acute coronary syndrome",
-            "why": "Myocardial ischaemia may precipitate acute heart failure."
+            "why": "Myocardial ischaemia may precipitate acute heart failure.",
+            "action": "Call 000 for suspected ACS or acute pulmonary oedema."
           },
           {
             "answer": "Sudden breathlessness with pleuritic pain or unilateral leg swelling",
             "pointsTo": "Pulmonary embolism",
             "why": "These features raise concern for venous thromboembolism.",
-            "action": "ED for suspected acute pulmonary embolism; call 000 if unstable or severely breathless."
+            "action": "Urgent hospital PE assessment; ambulance if severe or unstable."
           }
         ]
       },
@@ -871,7 +878,8 @@
           {
             "answer": "Missed diuretics or recent anti-inflammatory use",
             "pointsTo": "Possible heart failure decompensation trigger",
-            "why": "Both can contribute to fluid retention."
+            "why": "Both can contribute to fluid retention.",
+            "action": "Review medication adherence and precipitating drugs; assess volume and renal function; do not blindly escalate diuretics in an unstable patient."
           }
         ]
       }
@@ -1181,6 +1189,5 @@
       "clue": "Consider rheumatic mitral stenosis, particularly with prior rheumatic fever or residence in a high-burden community; arrange echocardiography.",
       "kind": "age-sex"
     }
-  ],
-  "review": "AI-assisted draft; source-derived proposed changes, clinical review required"
+  ]
 }

@@ -215,7 +215,7 @@
       },
       {
         "band": "Score >= 2 (DVT Likely, ~25-40% prevalence)",
-        "action": "Proceed directly to compression duplex ultrasound. If ultrasound cannot be performed within 4 hours, administer a stat therapeutic dose of LMWH or DOAC while awaiting scan."
+        "action": "Urgent ultrasound. If testing delayed, assess contraindications and bleeding risk, use local interim therapeutic anticoagulation pathway and ensure timely scan and follow-up. NICE NG158 uses 4-hour and 24-hour targets."
       }
     ]
   },
@@ -224,9 +224,9 @@
     "Perform detailed leg examination: Measure calf asymmetry, palpate deep venous cords, assess distal pulses and sensation.",
     "Calculate Two-Level Wells Score: Stratify into DVT Unlikely (< 2 points) or DVT Likely (>= 2 points).",
     "If DVT Unlikely: Order high-sensitivity D-dimer. If negative, stop workup. If positive, arrange prompt duplex ultrasound within 24 hours.",
-    "If DVT Likely: Order urgent compression duplex ultrasound. If delayed > 4 hours, administer intermediate/therapeutic anticoagulation while awaiting scan.",
+    "Likely DVT: prompt ultrasound; if delayed, consider interim therapeutic anticoagulation after contraindication and bleeding-risk assessment using local protocol, with assured follow-up and imaging.",
     "Confirmed Proximal DVT (popliteal, femoral, iliac): Initiate therapeutic anticoagulation (DOAC first-line, e.g. Apixaban or Rivaroxaban) for minimum 3 months.",
-    "Isolated Distal DVT (calf veins only): Either treat with anticoagulation for 3 months OR serial repeat ultrasound in 1 week if low risk and highly symptomatic.",
+    "Isolated distal DVT: consider anticoagulation for significant symptoms or extension risk; selected low-risk patients may undergo serial ultrasound (typically over two weeks) with reliable follow-up and escalation if extension occurs.",
     "Screen for precipitating factors: Malignancy screen (age-appropriate), medication review (COCP/HRT cessation), and assess renal function/bleeding risk."
   ],
   "differentials": {
@@ -255,7 +255,7 @@
   "conditionMgmt": [
     {
       "condition": "Acute Deep Vein Thrombosis (Proximal)",
-      "medicines": "Rivaroxaban (rivaroxaban) 15 mg PO BD with food for 21 days, then 20 mg PO daily. OR Apixaban (apixaban) 10 mg PO BD for 7 days, then 5 mg PO BD. OR Enoxaparin (enoxaparin) 1.5 mg/kg SC once daily (or 1 mg/kg SC 12-hourly) bridging to Dabigatran 150 mg PO BD or Warfarin (INR 2.0-3.0). Pregnancy: Enoxaparin 1 mg/kg SC 12-hourly (DOACs strictly contraindicated). Severe renal (CrCl < 15 mL/min): Unfractionated Heparin IV infusion titrated to APTT 1.5-2.5x control, bridged to Warfarin.",
+      "medicines": "Confirmed adult proximal DVT, suitable patient: apixaban 10 mg orally twice daily for 7 days then 5 mg twice daily, OR rivaroxaban 15 mg orally twice daily with food for 21 days then 20 mg once daily with food. Usually at least 3 months, then reassess recurrence and bleeding risk. Assess Cockcroft–Gault CrCl, hepatic function, interactions, pregnancy, antiphospholipid syndrome and bleeding. Dabigatran requires at least 5 days of therapeutic parenteral anticoagulation first; warfarin requires appropriate overlap and INR monitoring. Pregnancy, severe renal impairment and complex VTE require specialist/local pathway; do not extrapolate standard DOAC regimens.",
       "sideEffects": "Major bleeding (gastrointestinal, intracranial), haematoma, epistaxis, thrombocytopenia (HIT with heparin).",
       "contraindications": "Active clinically significant bleeding, severe thrombocytopenia (<50 x 10^9/L), recent intracranial haemorrhage, severe hepatic disease with coagulopathy.",
       "monitoring": "Baseline FBE, UEC (CrCl), LFTs, PT/INR, APTT. No routine anti-Xa or clotting monitoring needed for DOACs. Monitor bleeding signs and renal function annually (or 3-6 monthly if CrCl 30-50 mL/min).",
@@ -459,7 +459,10 @@
     "RACGP: Management of deep vein thrombosis in general practice, AJGP 2022",
     "Australian Medicines Handbook (AMH): Anticoagulants and Factor Xa inhibitors, 2024",
     "Thrombosis and Haemostasis Society of Australia and New Zealand (THANZ): Guidelines for diagnosis and management of venous thromboembolism, 2019",
-    "National Institute for Health and Care Excellence (NICE) NG158: Venous thromboembolic diseases: diagnosis, management and thrombophilia testing, 2020"
+    "National Institute for Health and Care Excellence (NICE) NG158: Venous thromboembolic diseases: diagnosis, management and thrombophilia testing, 2020",
+    "Australian Prescriber: oral anticoagulation for adults with AF or VTE (2025): https://australianprescriber.tg.org.au/articles/oral-anticoagulation-for-adults-with-atrial-fibrillation-or-venous-thromboembolism.html",
+    "Victorian statewide DVT referral criteria: https://www.health.vic.gov.au/statewide-referral-criteria/deep-vein-thrombosis",
+    "NICE NG158 (UK diagnostic pathway comparator): https://www.nice.org.uk/guidance/ng158/chapter/Recommendations"
   ],
   "presentation": "Doctor, one of my legs has suddenly become swollen, tight, and painful.",
   "discriminators": [
@@ -716,13 +719,30 @@
     "template": "A",
     "questionLinks": [
       {
+        "q": "Have you had recent surgery, immobility, cancer, previous VTE, pregnancy/postpartum or oestrogen exposure, or unexplained new unilateral swelling?",
+        "answers": [
+          {
+            "answer": "Yes, or unexplained acute unilateral swelling even without a recognised risk factor",
+            "pointsTo": "Possible DVT",
+            "why": "Risk factors raise probability but their absence does not rule out DVT.",
+            "action": "Arrange prompt validated DVT assessment and ultrasound according to local pathway; assess bleeding risk and interim anticoagulation if testing is delayed."
+          },
+          {
+            "answer": "Severe pain, cyanosis, numbness or rapidly worsening swelling",
+            "pointsTo": "Limb-threatening venous or arterial disease or compartment syndrome",
+            "why": "Neurovascular compromise requires emergency assessment.",
+            "action": "Call 000; urgent hospital vascular/surgical assessment."
+          }
+        ]
+      },
+      {
         "q": "Did the swelling follow a pop during exercise?",
         "answers": [
           {
             "answer": "Yes, with focal calf pain",
             "pointsTo": "Gastrocnemius tear",
             "why": "Sudden loading can tear the calf muscle.",
-            "action": "GP or physiotherapy review within 1 week; urgent reassessment for rapidly increasing pain or tension."
+            "action": "Assess injury, neurovascular status and alternative diagnoses; investigate DVT if clinically suspected."
           }
         ]
       },
@@ -733,7 +753,7 @@
             "answer": "Yes, especially with ankle bruising",
             "pointsTo": "Ruptured Baker cyst",
             "why": "Cyst fluid can track into the calf.",
-            "action": "GP review within 1 week; consider musculoskeletal referral for persistent knee symptoms."
+            "action": "Assess for knee pathology and DVT; duplex ultrasound when indicated."
           }
         ]
       },
@@ -744,7 +764,7 @@
             "answer": "Yes",
             "pointsTo": "Cellulitis",
             "why": "A skin entry point and spreading inflammation support infection.",
-            "action": "GP review within 48 hours; urgent ED assessment if systemically unwell or rapidly worsening."
+            "action": "Assess systemic illness, rapidly progressive infection and necrotising infection features; urgent hospital care if severe."
           }
         ]
       },
@@ -755,7 +775,7 @@
             "answer": "Yes",
             "pointsTo": "Superficial venous thrombosis",
             "why": "A palpable inflamed superficial vein is characteristic.",
-            "action": "Prompt GP review of imaging; same-day thrombosis-service or ED advice for thrombus close to a deep venous junction."
+            "action": "Assess thrombus extent and proximity to deep venous junctions; ultrasound and individualise anticoagulation if indicated."
           }
         ]
       },
@@ -765,7 +785,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Septic arthritis",
-            "why": "An acutely inflamed joint requires urgent assessment and aspiration."
+            "why": "An acutely inflamed joint requires urgent assessment and aspiration.",
+            "action": "Urgent hospital assessment for joint aspiration and treatment."
           }
         ]
       },
@@ -775,7 +796,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Possible pulmonary embolism",
-            "why": "Concurrent pulmonary embolism needs emergency assessment."
+            "why": "Concurrent pulmonary embolism needs emergency assessment.",
+            "action": "Call 000 for acute concerning symptoms of PE or instability."
           }
         ]
       },
