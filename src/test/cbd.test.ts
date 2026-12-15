@@ -12,7 +12,8 @@ describe("CBD marking", () => {
     expect(cbdScore(5, 10, [])).toBe(50);
   });
   it("a critical error fails the case whatever the score", () => {
-    expect(cbdBand(95, true).label).toMatch(/critical/);
+    expect(cbdBand(95, true).label).toBe("Practice safety concern");
+    expect(cbdBand(95, true).note).toMatch(/critical safety error/i);
     expect(cbdBand(85, false).label).toMatch(/Clearly/);
   });
   it("maps marking points to examiner categories", () => {
