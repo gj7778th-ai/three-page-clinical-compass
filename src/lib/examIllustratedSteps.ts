@@ -18,7 +18,8 @@ export const EXAM_STEPS: Record<string, ExamStep[]> = {
       "Inspect hands, face and eyes",
       "Look for clubbing, pallor, jaundice, cyanosis and relevant skin changes.",
       "Clubbing may indicate thoracic, cardiac or gastrointestinal disease; pallor is not diagnostic of anaemia.",
-      "facies|face|general appearance"
+      "facies|face|general appearance",
+      "clubbing"
     ],
     [
       "Assess hydration, nodes and oedema",
@@ -38,7 +39,8 @@ export const EXAM_STEPS: Record<string, ExamStep[]> = {
       "Assess jugular venous pressure",
       "Identify right internal jugular venous pulsation, adjust bed angle and estimate vertical height above sternal angle.",
       "Raised JVP suggests raised right atrial pressure; interpret with clinical context.",
-      "cardiovascular"
+      "cardiovascular",
+      "jvp"
     ],
     [
       "Inspect and palpate precordium",
@@ -364,7 +366,8 @@ export const EXAM_STEPS: Record<string, ExamStep[]> = {
       "Eye movements and fundus",
       "Assess alignment, movements and fundus as indicated; tonometry only when safe.",
       "Acute diplopia, papilloedema or retinal vascular signs require urgent assessment.",
-      "fundoscopy"
+      "fundoscopy",
+      "papilloedema"
     ]
   ]
 };
@@ -405,5 +408,32 @@ export const OPEN_EXAM_IMAGES: Record<string, OpenExamImage> = {
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "note": "Drawing shows mastoid placement only; compare with air conduction near the ear canal."
+  },
+  "clubbing": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/ClubbingCF.JPG",
+    "file": "ClubbingCF.JPG",
+    "title": "Digital clubbing – clinical photograph",
+    "author": "Jerry Nick, MD",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "note": "Bulbous distal digits; inspect nail profile and assess the Schamroth window. Clubbing has multiple possible causes."
+  },
+  "jvp": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Elevated_JVP1.jpg",
+    "file": "Elevated_JVP1.jpg",
+    "title": "Marked jugular venous distension",
+    "author": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Visible jugular distension is a clinical sign, not a calibrated measurement of central venous pressure."
+  },
+  "papilloedema": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Fundal_photograph_showing_severe_papilloedema_in_the_right_eye.jpg",
+    "file": "Fundal_photograph_showing_severe_papilloedema_in_the_right_eye.jpg",
+    "title": "Severe papilloedema – fundus photograph",
+    "author": "Shveta Bansal, Timothy Dabbs and Vernon Long (2008), doi:10.1186/1752-1947-2-86",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "note": "Marked optic disc swelling; suspected papilloedema needs urgent assessment. Do not infer cause from appearance alone."
   }
 };
