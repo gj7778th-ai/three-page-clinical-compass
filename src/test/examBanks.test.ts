@@ -33,6 +33,9 @@ describe("exam banks", () => {
     expect(stationClock("stamps")).toMatchObject({ stationMinutes: 10, readingMinutes: 5 });
     expect(stationClock("cce")).toMatchObject({ stationMinutes: 15, readingMinutes: 5 });
     expect(stationClock("osce")).toMatchObject({ stationMinutes: 8, readingMinutes: 2 });
+    expect(stationClock("cce", "mrcgp-sca")).toMatchObject({ stationMinutes: 12, readingMinutes: 0, official: true });
+    expect(profileById("fracgp-akt")).toMatchObject({ verified: true, timing: { items: 150, minutes: 240 } });
+    expect(profileById("mrcgp-akt")!.sourceUrl).toContain("/applied-knowledge-test/akt-introduction");
     expect(profileById("fracgp-emq")!.status).toBe("supplemental");
     for (const p of EXAM_PROFILES) { expect(p.sourceUrl).toMatch(/^https:\/\//); if (!p.verified) expect(p.timing).toBeUndefined(); }
   });

@@ -14,12 +14,36 @@ OUT = "public/exam-studio"
 LOG = "drafts/exam-studio-src/quality-repairs/changelog.json"
 def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 
+_EXPLAIN = None
+def authored_notes(key):
+    """Latest preserved explanation-batch notes for one item, with their source file."""
+    global _EXPLAIN
+    if _EXPLAIN is None:
+        _EXPLAIN = {}
+        for path in sorted(glob.glob("drafts/ai-generated/exam/explain-mcq-*.json")):
+            for row in json.load(open(path)).get("explain", []): _EXPLAIN[str(row.get("key"))] = (row.get("option_by_option_v4"), path)
+    return _EXPLAIN.get(str(key), (None, ""))
+
+def note_fit(notes, options):
+    words = lambda s: {w for w in norm(s).split() if len(w) > 3 and w not in {"correct", "incorrect"}}
+    return sum(len(words(n) & words(o)) for n, o in zip(notes, options)) if isinstance(notes, list) else -1
+
 # Sentences about how the answer key is stored. They are internal notes, never part of the question.
-INDEX_NOTE = re.compile(r"\s*(?:Answer\s+)?[Ii]ndices\s+are\s+(?:zero|0|1|one)-?\s?based\s*(?:[.;]\s*|$)")
+INDEX_PATTERNS = [
+    re.compile(r"\s*\(\s*answer indices are zero-based\s*\)", re.I),
+    re.compile(r"\s*\banswer_index is zero-based\.?", re.I),
+    re.compile(r"\s*,?\s*using zero-based option indices", re.I),
+    re.compile(r"\s+from indices \d+\s*[–-]\s*\d+", re.I),
+    re.compile(r"\s*\bUse zero-based option indices\.?", re.I),
+    re.compile(r"\s*\bOptions use zero-based (?:indices|indexing);?", re.I),
+    re.compile(r"\s*\(?\s*indices are zero-based\s*\)?\.?", re.I),
+]
 def strip_index_note(text):
-    if not isinstance(text, str) or not INDEX_NOTE.search(text): return text
-    out = INDEX_NOTE.sub(" ", text).strip()
-    out = re.sub(r"\s{2,}", " ", out)
+    if not isinstance(text, str): return text
+    out = text
+    for pattern in INDEX_PATTERNS: out = pattern.sub("", out)
+    out = re.sub(r"\s{2,}", " ", out).strip()
+    out = re.sub(r"\s+([.?])", r"\1", out)
     return out[:1].upper() + out[1:] if out else out
 
 # Hand-checked single corrections: applied only when the stored value still equals `before`.
@@ -40,6 +64,27 @@ def repair_item(fmt, it):
     ch = []
     def rec(field, before, after, rule, reason, evidence):
         ch.append({"field": field, "before": before, "after": after, "rule": rule, "reason": reason, "evidence": evidence})
+    if fmt == "mcq":
+        notes, key = it.get("option_by_option_v4"), it.get("correct_index")
+        if isinstance(notes, list) and isinstance(key, int):
+            marked = [i for i, n in enumerate(notes) if isinstance(n, str) and re.match(r"\s*Correct\s*:", n, re.I)]
+            replacement, source = authored_notes(it.get("repair_key"))
+            if len(marked) == 1 and marked != [key] and isinstance(replacement, list) and len(replacement) == len(it.get("options") or []):
+                source_marked = [i for i, n in enumerate(replacement) if isinstance(n, str) and re.match(r"\s*Correct\s*:", n, re.I)]
+                if source_marked == [key] and note_fit(replacement, it.get("options")) >= note_fit(notes, it.get("options")):
+                    rec("option_by_option_v4", notes, replacement, "mcq-notes-from-authored-batch",
+                        "The live per-choice notes put their only Correct: marker on a choice other than the answer key. The preserved authored notes put it on the keyed choice and fit the choices at least as well; their wording is restored without changing the key or choices.",
+                        source)
+                    it["option_by_option_v4"] = replacement
+                    notes = replacement
+        if not str(it.get("explanation") or "").strip() and isinstance(notes, list) and isinstance(key, int) and 0 <= key < len(notes):
+            note = notes[key]
+            if isinstance(note, str) and re.match(r"\s*Correct\s*:", note, re.I):
+                explanation = re.sub(r"^\s*Correct\s*:\s*", "", note).strip()
+                rec("explanation", "", explanation, "explanation-from-keyed-note",
+                    "The explanation was empty, while the note attached to the keyed choice already contained the answer rationale. That existing wording is copied without adding clinical content.",
+                    "The item's own Correct: note at correct_index.")
+                it["explanation"] = explanation
     if fmt == "kfp":
         opts, key, texts = it.get("options"), it.get("correct_indices"), it.get("answer_texts")
         if isinstance(opts, list) and isinstance(key, list) and isinstance(texts, list) and texts:
@@ -50,6 +95,26 @@ def repair_item(fmt, it):
                     "The answer key pointed at different choices from the item's own written answers. Every written answer matches one choice word for word, so the key is set to those choices.",
                     "Exact match between each answer_texts entry and one option of the same item.")
                 it["correct_indices"] = sorted(want)
+        # A single-decision instruction can disagree with its own key. Correct the instruction only when every
+        # written answer exactly matches a keyed option and every keyed option alone carries a Correct: note.
+        task, notes = it.get("task"), it.get("option_by_option_v4")
+        match = re.match(r"^\s*(?:Decision point \d+:\s*)?Select up to (\d+)\b", task or "", re.I)
+        marked = [i for i, n in enumerate(notes or []) if isinstance(n, str) and re.match(r"\s*Correct\s*:", n, re.I)]
+        exact_texts = isinstance(opts, list) and isinstance(key, list) and isinstance(texts, list) and len(texts) == len(key) and all(norm(t) in [norm(o) for o in opts] for t in texts)
+        if match and exact_texts and len(key) != int(match.group(1)) and len(marked) == len(key) and set(marked) == set(key):
+            old_n, new_n = match.group(1), str(len(key))
+            new_task = re.sub(r"\bSelect up to " + old_n + r"\b", "Select up to " + new_n, task, count=1, flags=re.I)
+            rec("task", task, new_task, "select-count-from-written-answers",
+                f"The instruction said select {old_n}, but the item has {new_n} distinct written answers, each exactly matching a keyed choice with its own Correct: note. Only the selection limit is corrected; the key and clinical content are unchanged.",
+                "Exact agreement among answer_texts, correct_indices and per-choice Correct: markers.")
+            it["task"] = new_task
+            explanation = it.get("explanation")
+            if isinstance(explanation, str):
+                old_word = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six"}[old_n]
+                new_explanation = re.sub(r"\b(?:Over-selection beyond|more than) (?:" + old_n + "|" + old_word + r") (answers|options)", lambda m: ("Over-selection beyond " if m.group(0).lower().startswith("over") else "more than ") + new_n + " " + m.group(1), explanation, flags=re.I)
+                if new_explanation != explanation:
+                    rec("explanation", explanation, new_explanation, "select-count-from-written-answers", "Updated the over-selection limit to match the corrected instruction.", "Same item evidence as the task correction; no clinical wording changed.")
+                    it["explanation"] = new_explanation
         for f in ("task", "explanation"):
             new = strip_index_note(it.get(f))
             if new != it.get(f):

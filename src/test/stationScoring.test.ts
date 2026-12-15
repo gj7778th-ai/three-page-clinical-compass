@@ -40,4 +40,20 @@ describe("generated station rubric", () => {
   it("reports no marking guide when the station has nothing to mark against", () => {
     expect(buildStationRubric({ title: "x" }).hasGuide).toBe(false);
   });
+  it("uses observable behaviours from a structured domain guide", () => {
+    const item = {
+      candidate_tasks: ["Assess and agree a plan"],
+      examiner_checklist: {
+        scoring: "Practice only",
+        domains: [
+          { domain: "Clinical information gathering and interpretation", marks: 3, observable_behaviours: "Requests the haemoglobin and interprets the result" },
+          { domain: "Communication and consultation", marks: 3, observable_behaviours: "Explains uncertainty and agrees the next step" },
+        ],
+      },
+    };
+    expect(buildChecklist(item).map((c) => c.text)).toContain("Requests the haemoglobin and interprets the result");
+    const r = buildStationRubric(item);
+    expect(r.checklist.some((c) => c.criterion.includes("haemoglobin") && c.detail.includes("information gathering"))).toBe(true);
+    expect(r.checklist.some((c) => c.criterion.includes("Explains uncertainty") && c.detail.includes("Communication"))).toBe(true);
+  });
 });

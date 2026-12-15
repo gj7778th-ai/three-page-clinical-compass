@@ -6,7 +6,7 @@ import { recordAttempt } from "@/lib/examPractice";
 import { stationClock } from "@/lib/examProfiles";
 import type { CceStation, OsceStation, AttemptRecord } from "@/lib/exam-types";
 
-export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it: Item; fmt: Format; number: number; total: number; onPrev: () => void; onNext: () => void }) {
+export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onNext }: { it: Item; fmt: Format; number: number; total: number; profileId?: string | undefined; onPrev: () => void; onNext: () => void }) {
   const row = it['originalStation'] as Record<string, unknown> | undefined;
   const rubric = row ? null : buildStationRubric(it);
   const enriched = row ? enrichGenericRow(row, it['generatedSource'] as Record<string, unknown> | undefined) : null;
@@ -21,11 +21,11 @@ export function OriginalStation({ it, fmt, number, total, onPrev, onNext }: { it
     illustration: null, atlasLink: null,
   };
   const onRecord = (record: AttemptRecord) => { saveAttempt(record); recordAttempt(it, fmt, record.criticalError ? 0 : record.earned / Math.max(1, record.possible), record.domains); };
-  const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord };
+  const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord, profileId };
   if (fmt === 'stamps') {
     const viva = stampsAsViva(base);
     // ACRRM StAMPS: ten-minute viva with three questions (examProfiles.ts). Questions are shown as authored; they are never joined together.
-    const clock = stationClock('stamps');
+    const clock = stationClock('stamps', profileId);
     const tasks = viva?.tasks ?? asList(base['tasks'] ?? base['candidateTasks']).map(String).filter((t) => !NOT_A_QUESTION.test(t));
     const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: [], mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
     return <>

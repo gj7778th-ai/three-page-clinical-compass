@@ -1,7 +1,8 @@
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
-import { stationClock } from "@/lib/examProfiles";
+import { profileById, stationClock } from "@/lib/examProfiles";
+import { stationForProfile } from "@/lib/stationProfile";
 import {
   AlertTriangle,
   BookOpen,
@@ -29,13 +30,14 @@ type CommonStationProps = {
   onPrev: () => void;
   onNext: () => void;
   onOpenPairedCase?: (pairedCaseId: string) => void;
+  profileId?: string | undefined;
 };
 
 type StationProps =
   | ({ format: "cce"; item: CceStation } & CommonStationProps)
   | ({ format: "osce"; item: OsceStation } & CommonStationProps);
 
-export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase }: StationProps) {
+export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase, profileId }: StationProps) {
   const [draft, setDraft] = useState<WorkingPadDraft>({ ...EMPTY_PAD_DRAFT });
   const [revealedPrompts, setRevealedPrompts] = useState(0);
   const [submitted, setSubmitted] = useState(false);
@@ -45,12 +47,16 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
   const [left, setLeft] = useState<number | null>(null);
   const [examiner, setExaminer] = useState(false);
+  const fmt = String(format).toLowerCase();
+  const sourceIsStamps = fmt.includes("stamp") || sourceItem.exams.some((e) => /stamps/i.test(e));
+  const effectiveProfileId = profileId ?? (sourceIsStamps ? "facrrm-stamps" : fmt === "osce" ? "amc-clinical" : "fracgp-cce");
+  const profile = profileById(effectiveProfileId);
+  const item = stationForProfile(sourceItem, effectiveProfileId);
+  const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
   const WRAP_Q = "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)";
   const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
-  const fmt = String(format).toLowerCase();
-  const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
-  // Reading and station minutes come from the verified exam profiles (examProfiles.ts): AMC Clinical 2+8, RACGP CCE 5+15, ACRRM StAMPS 5+10.
-  const clock = stationClock(isStamps ? "stamps" : fmt === "osce" ? "osce" : "cce");
+  // Reading and station minutes follow the selected verified profile; an unverified selection falls back to practice timing.
+  const clock = stationClock(isStamps ? "stamps" : fmt === "osce" ? "osce" : "cce", effectiveProfileId);
   const TIMES = { reading: clock.readingMinutes, consult: clock.stationMinutes };
   const readingMin = TIMES.reading;
   const consultMin = TIMES.consult;
@@ -128,11 +134,11 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
 
-  const briefText = format === "cce" ? item.brief : item.scenario;
+  const briefText = "brief" in item ? item.brief : item.scenario;
   const materialFor = (st: { disclosure: string }, i: number) => { const m = stationMaterial(st.disclosure); return i === 0 ? [...caseMaterial(briefText, m), ...m] : m; };
-  const prompts = format === "cce" ? item.patientPrompts : item.actorPrompts;
-  const tasks = format === "cce" ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
-  const cceModeLabel = isStamps ? "StAMPS viva" : format === "cce" ? (item.mode === "discussion" ? "Case-Based Discussion" : "Clinical Encounter") : null;
+  const prompts = "patientPrompts" in item ? item.patientPrompts : item.actorPrompts;
+  const tasks = "candidateTasks" in item ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
+  const cceModeLabel = isStamps ? "StAMPS viva" : profile?.id === "mrcgp-sca" ? "SCA simulated consultation" : "mode" in item ? (item.mode === "discussion" ? "Case discussion" : "Clinical encounter") : null;
   const promptTotal = item.stages?.length ?? prompts.length;
   const checklistGroups = Array.from(new Set(item.checklist.map((criterion) => criterion.group ?? "Competency checklist")));
 
@@ -166,7 +172,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </h2>
           <p className="text-xs text-muted-foreground">
             Aligned: {item.exams.join(" · ")}
-            {format === "osce" && item.timing ? ` · ${item.timing}` : ""}
+            {"timing" in item && item.timing ? ` · ${item.timing}` : ""}
             {""}
           </p>
         </div>
@@ -197,6 +203,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Self-marking (practice only, not part of the exam)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
             <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin + markingMin} min</dd></div>
           </dl>
+          {profile?.domains && <p className="text-sm text-muted-foreground"><b>{profile.label} feedback areas:</b> {profile.domains.join(" · ")}. Case steps are grouped under these areas for GP Atlas practice only; this is not official college marking.</p>}
           <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
           <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
         </section>
@@ -232,7 +239,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
       {submitted && <div className="rounded-md bg-muted p-4 border border-border space-y-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Patient Scenario</h3>
         <p className="text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
-        {format === "osce" && item.patientOpening && (
+        {"patientOpening" in item && item.patientOpening && (
           <p className="text-sm italic text-muted-foreground border-l-2 border-primary pl-3">
             Simulated patient opening: “{item.patientOpening}”
           </p>
@@ -417,7 +424,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <div className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <CheckSquare className="h-3.5 w-3.5 text-primary" />
-              {item.stages ? "Stage-Based Competency Rubric" : "4-Domain Competency Rubric"}
+              {item.stages ? "Case-specific practice rubric" : profile?.domains ? `${profile.label} practice feedback` : "Practice competency rubric"}
             </h3>
             <div className="space-y-4">
               {checklistGroups.map((group) => (

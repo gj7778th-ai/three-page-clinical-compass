@@ -146,7 +146,7 @@ function Studio() {
         {!items && <p className="mt-6 text-muted-foreground">Loading questions…</p>}
         {adaptive && items && shown.length > 0 && <p className="mt-3 text-sm text-emerald-800">Adaptive order: starting at <b>{adaptiveNow}</b>. Five right in a row moves you up a level; three wrong in a row moves you back.</p>}
         {items && !shown.length && <p className="mt-6 text-muted-foreground">{bank ? "No questions for this exam yet." : "No questions match."}</p>}
-        <div className="mt-4 space-y-4">{pageItems.map((it) => stationFormat ? <OriginalStation key={it.sid} it={it} fmt={fmt} number={page + 1} total={shown.length} onPrev={() => setPage(Math.max(0, page - 1))} onNext={() => setPage(Math.min(shown.length - 1, page + 1))} /> : <Card key={it.sid} it={it} fmt={fmt} />)}</div>
+        <div className="mt-4 space-y-4">{pageItems.map((it) => stationFormat ? <OriginalStation key={it.sid} it={it} fmt={fmt} number={page + 1} total={shown.length} profileId={bank?.parts?.find((pt) => pt.format === fmt)?.profile.id} onPrev={() => setPage(Math.max(0, page - 1))} onNext={() => setPage(Math.min(shown.length - 1, page + 1))} /> : <Card key={it.sid} it={it} fmt={fmt} />)}</div>
         {shown.length > pageSize && (
           <div className="mt-6 flex items-center justify-between">
             <button disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-md border px-3 py-2 disabled:opacity-40">← Previous</button>

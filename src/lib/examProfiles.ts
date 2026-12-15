@@ -4,7 +4,7 @@
 // "supplemental" parts are practice formats that the real exam does not use (or no longer uses).
 import type { Format } from "./examStudio";
 
-export const EXAM_PROFILE_VERSION = "2026-12-15.1";
+export const EXAM_PROFILE_VERSION = "2026-12-15.2";
 export const PROFILE_CHECKED = "2026-12-15";
 
 export type Region = "AU" | "UK" | "CA" | "NZ" | "INT";
@@ -33,7 +33,7 @@ const U = {
   cce: "https://www.racgp.org.au/education/fracgp-exams/fellowship-exams/clinical-competency-exam",
   racgpGuide: "https://www.racgp.org.au/FSDEDEV/media/documents/Education/Registrars/Fellowship%20Pathways/Exams/Examinations-guide.pdf",
   acrrm: "https://curriculum.acrrm.org.au/fellowship-assessment/assessment-modalities",
-  rcgp: "https://www.rcgp.org.uk/mrcgp-exams",
+  rcgp: "https://www.rcgp.org.uk/mrcgp-exams/applied-knowledge-test/akt-introduction",
   sca: "https://www.rcgp.org.uk/mrcgp-exams/simulated-consultation-assessment",
   scaMarking: "https://www.rcgp.org.uk/mrcgp-exams/simulated-consultation-assessment/Marking-and-results",
   amcMcq: "https://www.amc.org.au/pathways/standard-pathway/amc-assessments/mcq-examination",
@@ -51,7 +51,8 @@ const p = (x: Omit<ExamProfile, "checked" | "scoringNote"> & { scoringNote?: str
 export const EXAM_PROFILES: ExamProfile[] = [
   // ---- Australia: RACGP ----
   p({ id: "fracgp-akt", bank: "fracgp", label: "AKT", format: "mcq", region: "AU", standard: "Independent GP (Fellowship)", level: "postgraduate", status: "official",
-    structure: "Applied Knowledge Test: single-best-answer questions, one correct answer each.", sourceUrl: U.racgpGuide, sourceTitle: "RACGP Examinations guide", verified: false }),
+    structure: "Applied Knowledge Test: 150 single-best-answer questions, each with 5–10 options and one correct answer; 4 hours including the 30-minute universal allowance.",
+    sourceUrl: U.racgpGuide, sourceTitle: "RACGP AKT and KFP guide (2023)", timing: { items: 150, minutes: 240 }, verified: true }),
   p({ id: "fracgp-emq", bank: "fracgp", label: "EMQ practice", format: "emq", region: "AU", standard: "Independent GP (Fellowship)", level: "postgraduate", status: "supplemental",
     structure: "GP Atlas practice sets: 12–15 options of one kind and 8–11 separately keyed cases under one lead-in; an option may be used more than once or not at all.",
     practiceNote: "Extended matching sets are a GP Atlas practice format. They are not the official RACGP AKT format.", sourceUrl: U.racgpGuide, sourceTitle: "RACGP Examinations guide", verified: false }),
@@ -88,7 +89,7 @@ export const EXAM_PROFILES: ExamProfile[] = [
     sourceUrl: U.plab2, sourceTitle: "GMC: What is the PLAB 2 exam?", timing: { stations: 16, stationMinutes: 8 }, verified: true }),
   p({ id: "mrcgp-akt", bank: "mrcgp", label: "AKT", format: "mcq", region: "UK", standard: "Independent GP (MRCGP)", level: "postgraduate", status: "official",
     structure: "Applied Knowledge Test: 160 items in 160 minutes (from October 2025); about 80% clinical knowledge, 10% evidence-based practice and 10% organisation and management.",
-    sourceUrl: U.rcgp, sourceTitle: "RCGP MRCGP exams", effective: "2025-10", timing: { items: 160, minutes: 160 }, verified: true }),
+    sourceUrl: U.rcgp, sourceTitle: "RCGP: About the AKT", effective: "2025-10", timing: { items: 160, minutes: 160 }, verified: true }),
   p({ id: "mrcgp-sca", bank: "mrcgp", label: "SCA", format: "cce", clinical: true, region: "UK", standard: "Independent GP (MRCGP)", level: "postgraduate", status: "official",
     structure: "Simulated Consultation Assessment: twelve simulated patient consultations of twelve minutes each, conducted remotely from a local GP surgery, in UK primary care.",
     sourceUrl: U.sca, sourceTitle: "RCGP Simulated Consultation Assessment", timing: { stations: 12, stationMinutes: 12 }, verified: true,
@@ -140,7 +141,8 @@ export function stationClock(fmt: "cce" | "osce" | "stamps", profileId?: string)
   const base = profileById(DEFAULT_STATION[fmt])!;
   const chosen = profileId ? profileById(profileId) : undefined;
   const use = chosen?.verified && chosen.timing?.stationMinutes ? chosen : base;
-  return { readingMinutes: use.timing?.readingMinutes ?? base.timing!.readingMinutes!, stationMinutes: use.timing!.stationMinutes!, profile: use.id, official: use === chosen || !chosen };
+  const readingMinutes = use === chosen ? (use.timing?.readingMinutes ?? 0) : base.timing!.readingMinutes!;
+  return { readingMinutes, stationMinutes: use.timing!.stationMinutes!, profile: use.id, official: use === chosen || !chosen };
 }
 
 /** Owner authoring targets for the difficulty mix (15 Dec 2026). These are GP Atlas authoring targets, NOT an official blueprint of any exam. */

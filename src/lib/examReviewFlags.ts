@@ -26,10 +26,24 @@ export function optionForAnswerText(answer: unknown, options: string[]): number 
   const second = [...scores].sort((a, b) => b - a)[1] ?? 0;
   return best >= 0.3 && best - second >= 0.15 ? scores.indexOf(best) : -1;
 }
-/** How many choices a KFP task tells the candidate to select ("Select 3…", "Choose up to two…"); null when it does not say. */
+/** Total choices a KFP task asks for across its decision points; null when it does not say.
+ * Multi-decision legacy items say "one for each stage" or "2 per stage", so reading only the first number
+ * falsely reports a key mismatch. Explicit totals win; otherwise per-decision counts are added. */
 export function statedSelectCount(task: unknown): number | null {
-  const m = /\b(?:select|choose|pick)\s+(?:up to\s+|the\s+|exactly\s+)?(\d+|one|two|three|four|five|six|seven|eight)\b/i.exec(String(task ?? ""));
-  if (!m) return null; const t = m[1]!.toLowerCase(); return NUMBER_WORD[t] ?? Number(t);
+  const text = String(task ?? "");
+  const value = (s: string) => NUMBER_WORD[s.toLowerCase()] ?? Number(s);
+  const total = /\b(\d+|one|two|three|four|five|six|seven|eight)\s+(?:[a-z-]+\s+){0,3}?in total\b/i.exec(text);
+  if (total) return value(total[1]!);
+  const leadingTotal = /^\s*(?:Decision point \d+:\s*)?Select up to (\d+|one|two|three|four|five|six|seven|eight)\b[^.\n]*:/i.exec(text);
+  if (leadingTotal) return value(leadingTotal[1]!);
+  if (/\ball three decisions\b/i.test(text) && /\bone option for each\b/i.test(text)) return 3;
+  if (!/\b(?:select|choose|pick|give)\b/i.test(text)) return null;
+  const picks = [...text.matchAll(/\b(?:select|choose|pick|give|and)\s+(?:up to\s+|the\s+|exactly\s+)?(\d+|one|two|three|four|five|six|seven|eight)\b/gi)];
+  if (!picks.length) return null;
+  const stages = new Set([...text.matchAll(/\bstage\s+([ABC])\b/gi)].map((m) => m[1]!.toUpperCase()));
+  if (picks.length === 1 && stages.size > 1 && /for each stage/i.test(text)) return value(picks[0]![1]!) * stages.size;
+  const several = picks.length > 1 && (/\b(?:(?:question|stage|decision)\s*\d|Q\d)\b/i.test(text) || /\binitial\b[\s\S]*\bafter\b/i.test(text) || /for each (?:question|stage|decision)/i.test(text));
+  return several ? picks.reduce((n, m) => n + value(m[1]!), 0) : value(picks[0]![1]!);
 }
 /** True when a candidate-visible stem already contains the wording of the keyed answer. */
 export function answerLeaks(stem: unknown, answer: unknown): boolean { const a = norm(answer); return a.length > 12 && a.split(" ").length >= 2 && norm(stem).includes(a); }
@@ -43,7 +57,7 @@ const PAYWALLED = /therapeutic guidelines|\betg\b|australian medicines handbook|
 const NON_AU_PUBLISHER = /\bnice\b|\bsign\b|\bcks\b|bnf|american|\bcdc\b|canad|\bcfpc\b|\bcmaj\b|\bnhs\b|rcgp\b|bpac|new zealand/i;
 const AU_PUBLISHER = /australia|racgp|acrrm|therapeutic guidelines|\betg\b|\bamh\b|royal children|\brch\b|ranzcog|heart foundation|\bnhmrc\b|health\.gov\.au|\.gov\.au|\.org\.au|asthma handbook|immunisation handbook|red book|kidney health|diabetes australia|cancer council|\bashm\b|austroads/i;
 const DOSE = /\b\d+(\.\d+)?\s?(mg|mcg|microg|µg|g|mL|units?|IU|mmol)(\/(kg|day|dose|h|hr|hour|min))?\b/i;
-const INDEX_WORDING = /\bind(ices|ex) (are|is) (zero|0|1|one)-?based|\b(zero|1|one)-based\b|\bfrom indices \d/i;
+const INDEX_WORDING = /\bind(ices|ex|exing)\b[^.?\n]{0,35}\b(?:zero|0|1|one)-?based\b|\bzero-based (?:option )?(?:indices|indexing)\b|\banswer_index\b|\b(?:zero|1|one)-based\b|\bfrom indices \d/i;
 const BOILERPLATE = /not supplied in the source station|source-derived key clinical priorities|adapt the approach to a consultation|as applicable\.?$/i;
 const GENERIC_DOMAIN = /^(Communication & Consultation Skills|Clinical Information Gathering & Reasoning|Clinical Management & Safety-Netting|Professionalism, Whole-Person & Ethical Practice)$/;
 
@@ -67,7 +81,9 @@ function stationFlags(f: Format, it: Item): Flag[] {
   const row = (it["originalStation"] as Record<string, unknown> | undefined) ?? undefined;
   const src = row ?? it;
   const tasks = strs(row ? (row["rewriteTasks"] ?? row["candidateTasks"] ?? row["tasks"]) : (Array.isArray(it["tasks"]) ? it["tasks"] : it["candidate_tasks"]));
-  const taskText = flat([tasks, src["candidateTask"], src["candidate_task"], src["candidate_instructions"]]);
+  const stages = Array.isArray(src["stages"]) ? (src["stages"] as Record<string, unknown>[]) : [];
+  const stageTasks = stages.map((s) => String(s["question"] ?? "")).filter(Boolean);
+  const taskText = flat([tasks, stageTasks, src["candidateTask"], src["candidate_task"], src["candidate_instructions"]]);
   const brief = flat([src["scenario"], src["brief"]]);
   const checklist = Array.isArray(src["checklist"]) ? (src["checklist"] as { criterion?: string }[]) : [];
   const guide = [src["examiner_checklist"], src["examiner_rubric"], src["examiner_essentials"], src["examinerEssentials"], src["answer_key_points"], src["marking_rubric"], src["model_answer"], src["modelAnswer"], src["model_answer_brief"], it["generatedSource"]].some((v) => flat(v).trim()) || checklist.some((c) => !GENERIC_DOMAIN.test(String(c.criterion ?? "")));
@@ -103,7 +119,8 @@ export function auditItem(f: Format, it: Item): Flag[] {
     const inRange = Number.isInteger(ci) && ci >= 0 && ci < opts.length;
     if (!inRange) out.push(S("key-range", "Answer key out of range"));
     if (new Set(opts.map(norm)).size !== opts.length) out.push(S("dup-options", "Duplicate choices"));
-    if (opts.length !== 5) out.push(S("not-five", "Not 5 choices"));
+    const racgpRange = examTags(it).includes("fracgp") && opts.length >= 5 && opts.length <= 10;
+    if (opts.length !== 5 && !racgpRange) out.push(S("not-five", "Not 5 choices"));
     if (it["needs_option_fix"]) out.push(S("option-fix", "Choices need fixing"));
     if (inRange && it["answer_text"]) { const j = optionForAnswerText(it["answer_text"], opts); if (j >= 0 && j !== ci) out.push(S("key-answer-text", "Key contradicts the written answer")); }
     const notes = strs(it["option_by_option_v4"] ?? it["optionExplanations"]);

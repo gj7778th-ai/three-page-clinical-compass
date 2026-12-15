@@ -46,10 +46,25 @@ function list(v: unknown): unknown[] {
   return [v];
 }
 
+/** Expand the { scoring, domains: [{ domain, observable_behaviours }] } guide shape used by newer stations. */
+function guideRows(v: unknown): unknown[] {
+  return list(v).flatMap((row) => {
+    if (!row || typeof row !== "object") return [row];
+    const r = row as Record<string, unknown>;
+    const domains = r["domains"];
+    if (!Array.isArray(domains)) return [row];
+    return domains.map((d) => {
+      if (!d || typeof d !== "object") return d;
+      const domain = d as Record<string, unknown>;
+      return { ...domain, expected_evidence: domain["expected_evidence"] ?? domain["observable_behaviours"] ?? domain["criterion"] ?? domain["item"] };
+    });
+  });
+}
+
 /** Build the marking checklist from whatever fields a station carries. */
 export function buildChecklist(it: Record<string, unknown>): CheckItem[] {
   const out: CheckItem[] = [];
-  for (const row of list(it["examiner_checklist"] ?? it["marking_rubric"])) {
+  for (const row of guideRows(it["examiner_checklist"] ?? it["marking_rubric"])) {
     if (row && typeof row === "object") {
       const r = row as Record<string, unknown>;
       out.push({ domain: String(r["domain"] ?? "Checklist"), text: String(r["expected_evidence"] ?? r["item"] ?? r["criterion"] ?? ""), marks: Number(r["marks"]) || 1, vital: r["vital"] === true });
@@ -106,7 +121,7 @@ const str = (v: unknown) => (v == null ? "" : Array.isArray(v) ? v.map(String).j
 export function buildStationRubric(it: Record<string, unknown>): StationRubric {
   const tasks = list(it["tasks"] ?? it["candidate_tasks"] ?? it["candidate_task"]).map(String).map((t) => t.trim()).filter(Boolean);
   const points: { text: string; marks: number; domain: string }[] = [];
-  for (const row of list(it["examiner_checklist"] ?? it["marking_rubric"])) {
+  for (const row of guideRows(it["examiner_checklist"] ?? it["marking_rubric"])) {
     if (row && typeof row === "object") { const r = row as Record<string, unknown>; points.push({ text: String(r["expected_evidence"] ?? r["item"] ?? r["criterion"] ?? ""), marks: Number(r["marks"]) || 2, domain: String(r["domain"] ?? "") }); }
     else if (String(row).trim()) points.push({ text: String(row), marks: 2, domain: "" });
   }

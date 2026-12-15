@@ -61,7 +61,9 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - 15 Dec: 12 failed sheets keep original body + new top; failed top falls back to original (SafeTop).
 
 ## Exam Studio quality upgrade (owner 15 Dec 2026)
-- [x] Batch 1: exam profiles, verified timings, tag-only bank membership, full-item dedup, six-format review flags, 1,846 repairs (+ EMQ-00655 follow-up), change log, tests.
-- [ ] Re-read RACGP examinations guide PDF and RCGP AKT page (did not load 15 Dec) before marking FRACGP AKT / FACRRM MCQ lengths as verified.
-- [ ] Stations: 500 CCE + 500 OSCE originals still on four generic domains; use SCA three domains and CCE discussion vs encounter marking in the player.
-- [ ] Work through 234 structurally broken items (MCQ 83, KFP 79, StAMPS 46, EMQ 24, CCE 2) on /exam-review; apply difficulty targets only after items are calibrated.
+- [x] Batch 1: exam profiles, verified timings, tag-only bank membership, full-item dedup, six-format review flags and 1,846 unique repaired items (+ EMQ-00655 follow-up), with change log and tests.
+- [x] Follow-up: 251 more unique items improved (207 authored MCQ note sets restored, selection limits aligned to written KFP answers, remaining index wording stripped); 2,094 unique items changed across the logged batches. Scratch rebuild preserved all 8,572 shared MCQ keys and choice sets.
+- [x] Verified RACGP AKT (150 items/240 minutes) and RCGP AKT (160/160) from official pages; CCE, SCA and StAMPS timing/domain mapping checked on screen as owner. FACRRM MCQ length remains unverified.
+- [x] Player now distinguishes CCE discussion/encounter, maps SCA to three practice-feedback domains, expands structured observable-behaviour guides and conceals marking in candidate mode. Original source station text is unchanged.
+- [ ] Work through 81 remaining structural flags on /exam-review: MCQ 25 (23 option repairs + 2 missing explanations), EMQ 10 duplicate cases, StAMPS 46 needing authored three-question vivas. These need item-level authoring or expert review, not another automatic rewrite.
+- [ ] Apply difficulty targets only after items are calibrated; current levels remain bank labels, not an official blueprint.
