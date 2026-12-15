@@ -23,8 +23,9 @@ jobs:
       - run: python scripts/clinical-audit/refresh_recovery.py
       - run: python scripts/clinical-audit/catalogue_completion.py
       - run: python scripts/clinical-audit/release_readiness.py
-      - run: python scripts/clinical-audit/clinical_evidence_audit.py --limit 200
+      - run: python scripts/clinical-audit/clinical_evidence_audit.py --limit 100
       - run: python scripts/clinical-audit/clinical_corrections.py
+      - run: python scripts/clinical-audit/clinical_batch.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -53,11 +54,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/clinical-audit/refresh_recovery.py
-      - name: Commit refreshed review copies
+      - run: python scripts/clinical-audit/clinical_batch.py --persist
+      - name: Commit refreshed review copies and requested clinical batch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/clinical-audit
+          git add -f drafts/clinical-audit drafts/clinical-evidence-review
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh consolidated clinical recovery review drafts"
+          git commit -m "Refresh recovery drafts and persist requested clinical review batch"
           git push origin HEAD:review/whole-atlas-clinical-audit
