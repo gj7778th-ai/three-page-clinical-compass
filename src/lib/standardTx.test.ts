@@ -38,3 +38,17 @@ describe("Cardiovascular safety audit 2026-12-15", () => {
   it("DVT includes food and pregnancy precautions", () => {expect(findStandardTx("DVT")?.tx).toContain("with food");expect(findStandardTx("DVT")?.tx).toContain("LMWH");});
   it("distinguishes stable AAA and dissection", () => {expect(findStandardTx("AAA")?.tx).toContain("Stable asymptomatic");expect(findStandardTx("Aortic dissection")?.refer).toContain("Call 000");});
 });
+
+describe("Obstetric and paediatric safety audit", () => {
+  it("Anaphylaxis with urticaria", () => expect(JSON.stringify(findStandardTx("Anaphylaxis with urticaria"))).toContain("0.5 mg per dose"));
+  it("Febrile seizure", () => expect(JSON.stringify(findStandardTx("Febrile seizure"))).toContain("5 minutes"));
+  it("Bronchiolitis", () => expect(JSON.stringify(findStandardTx("Bronchiolitis"))).toContain("No routine salbutamol"));
+  it("Ectopic pregnancy", () => expect(JSON.stringify(findStandardTx("Ectopic pregnancy"))).toContain("specialist protocol"));
+  it("Miscarriage", () => expect(JSON.stringify(findStandardTx("Miscarriage"))).toContain("Confirm pregnancy location"));
+  it("Pre-eclampsia", () => expect(JSON.stringify(findStandardTx("Pre-eclampsia"))).toContain("160 systolic"));
+  it("Hyperemesis gravidarum", () => expect(JSON.stringify(findStandardTx("Hyperemesis gravidarum"))).toContain("before dextrose"));
+  it("Vulvovaginal candidiasis", () => expect(JSON.stringify(findStandardTx("Vulvovaginal candidiasis"))).toContain("Pregnancy: topical"));
+  it("Croup", () => expect(JSON.stringify(findStandardTx("Croup"))).toContain("max 12 mg"));
+  it("Acute otitis media", () => expect(JSON.stringify(findStandardTx("Acute otitis media"))).toContain("middle-ear effusion"));
+  it("Tonsillitis", () => expect(JSON.stringify(findStandardTx("Tonsillitis"))).toContain("rheumatic fever risk"));
+});
