@@ -580,7 +580,7 @@ for (let c = 0; c < calls; c++) {
   // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
   let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
   if (SHEET_TOPICS.length) { const tp = SHEET_TOPICS[c % SHEET_TOPICS.length]; topic = tp.t; fromTag = tp.id; }
-  if (BANK_T.length) topic = `this exam topic (write an original case; do not copy wording): ${BANK_T[(c * 7 + (Date.now() / 1000 | 0)) % BANK_T.length]}. Style: ${BANK_STYLE[BANK]}`;
+  if (BANK_T.length) topic = `this exam topic (write an original case; do not copy wording): ${BANK_T[(c + Number(arg('--offset', 0))) % BANK_T.length]}. Style: ${BANK_STYLE[BANK]}`;
   // 40% "step already taken → next step" MCQs (owner 3 Dec 2026, from RACGP/ACRRM samples); internal tag step_on only.
   const stepOn = fmt === 'mcq' && !HARD && (c % 5 === 1 || c % 5 === 3) ? STEP_ON[Math.floor(c / 5) % STEP_ON.length] : null;
   const qtype = stepOn ? stepOn.qtype : MCQ_ROTATION[c % MCQ_ROTATION.length];
