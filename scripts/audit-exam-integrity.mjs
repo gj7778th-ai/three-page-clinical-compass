@@ -52,5 +52,11 @@ else {
     if (kfp.correct_indices.filter(i => g.options.includes(i)).length > g.max) failures.push("KFP-00501: key exceeds stage limit");
   }
 }
+const kfpRows = JSON.parse(readFileSync(join(root, "kfp-003.json"), "utf8")).items;
+for (const item of kfpRows.filter(x => ["KFP-00501", "KFP-00502", "KFP-00503", "KFP-00504", "KFP-00505"].includes(x.sid))) {
+  const keyed = item.correct_indices.map(i => item.options[i]).sort();
+  if (JSON.stringify(keyed) !== JSON.stringify([...(item.answer_texts ?? [])].sort())) failures.push(`${item.sid}: answer text mismatch`);
+  if (item.option_by_option_v4?.length !== item.options.length) failures.push(`${item.sid}: option feedback count mismatch`);
+}
 console.log(JSON.stringify({ report, failures, note: "Structural checks do not establish clinical accuracy." }, null, 2));
 if (failures.length) process.exitCode = 1;
