@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 188,
-    "proposals": 1095,
-    "remainingFlagged": 163,
+    "changedDrafts": 193,
+    "proposals": 1171,
+    "remainingFlagged": 160,
     "matrixRows": 2625,
     "completeMatrixRows": 2625
   },
@@ -68,6 +68,20 @@
           "condition": "Urinary tract infection",
           "value": "GP review if not improving within 48 hours and reassess continence after treatment; ED for sepsis or severe systemic illness.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Acute urinary retention",
+          "value": "Requires emergency assessment and bladder decompression.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Urinary tract malignancy or another haematuria cause",
+          "value": "Visible haematuria warrants investigation even if it resolves.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -112,6 +126,13 @@
           "condition": "Vesicovaginal fistula",
           "value": "Prompt referral to urology or urogynaecology.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible cauda equina syndrome",
+          "value": "New neurological symptoms with bladder dysfunction require emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -134,8 +155,16 @@
       "title": "Doctor, i cannot reach the toilet in time.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Bladder pain syndrome",
+          "value": "The characteristic pain pattern warrants assessment for other causes and consideration of urology referral.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -214,8 +243,30 @@
       "title": "Doctor, my kidney function blood test is abnormal.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible glomerulonephritis or pulmonary-renal syndrome",
+          "value": "Active urinary sediment and systemic features require urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Urinary tract infection or pyelonephritis",
+          "value": "Infection can precipitate AKI; systemic illness or obstruction requires urgent hospital assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible non-GFR influence on creatinine",
+          "value": "Repeat testing and, when appropriate, cystatin C may clarify kidney function.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -270,6 +321,13 @@
           "field": "template.questionLinks[7]",
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Orthostatic proteinuria",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Glomerulonephritis",
+          "value": "Haematuria and proteinuria together suggest glomerular injury; oliguria requires urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -371,6 +429,20 @@
           "condition": "Bladder pain syndrome",
           "value": "GP review within 4–6 weeks; refer to urology for persistent symptoms or diagnostic uncertainty.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Relapse or persistent source",
+          "value": "Consider resistance, a stone, obstruction or another reservoir.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible sepsis or acute kidney injury",
+          "value": "Requires emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -400,6 +472,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Multiple myeloma",
           "value": "Urgent haematology and nephrology referral; ED for severe hypercalcaemia, AKI or systemic illness.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible ketoacidosis",
+          "value": "Check ketones urgently; glucose can be normal or only mildly elevated.",
           "requiresReview": true
         }
       ],
@@ -617,6 +696,27 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Genitourinary syndrome of menopause",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Acute pyelonephritis",
+          "value": "Upper-tract or systemic infection requires prompt assessment; vomiting or instability may require ED.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Urethral diverticulum or caruncle",
+          "value": "Examine the urethral area; a periurethral mass or meatal lesion warrants assessment and possible urogynaecology or urology referral.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[1].action",
+          "source": "same draft answer, template.questionLinks[5].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Ketamine-associated cystitis",
+          "value": "Persistent bladder pain, frequency or haematuria warrants assessment and urology referral.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -646,6 +746,41 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Menstrual contamination",
           "value": "GP review after repeat test; investigate persistent urinary red cells or unexplained visible haematuria.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Urological bleeding",
+          "value": "Visible haematuria warrants investigation even if it clears; inability to void requires ED assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Glomerular bleeding",
+          "value": "Check microscopy, urine protein, blood pressure and kidney function.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Infected obstructed urinary tract",
+          "value": "Requires emergency assessment and possible decompression.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Exercise-induced haematuria or rhabdomyolysis",
+          "value": "Repeat urine after rest; muscle pain or weakness warrants CK and kidney function testing.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "IgA nephropathy or acute glomerulonephritis",
+          "value": "Assess blood pressure, urine protein and creatinine promptly.",
           "requiresReview": true
         }
       ],
@@ -748,6 +883,13 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Central diabetes insipidus",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Diabetes mellitus with possible ketoacidosis",
+          "value": "Check glucose and blood ketones immediately; an unwell patient needs emergency transfer.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -805,6 +947,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Low-solute hyponatraemia",
           "value": "Hospital assessment if sodium is markedly low, symptoms are present or close monitoring cannot be guaranteed; otherwise review sodium within 24 hours after dietary change.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Hyponatraemic encephalopathy",
+          "value": "Call 000; do not delay transfer for investigations.",
           "requiresReview": true
         }
       ],
@@ -1007,6 +1156,27 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Prostate cancer",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Acute urinary retention",
+          "value": "Requires immediate assessment and bladder decompression.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible urinary tract malignancy",
+          "value": "Visible haematuria needs investigation and should not be attributed to prostate enlargement alone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Clot retention",
+          "value": "Requires emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1042,6 +1212,13 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Hypogonadism",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible cardiovascular disease",
+          "value": "Requires assessment before sexual activity or erectile dysfunction treatment is considered safe.",
           "requiresReview": true
         }
       ],
@@ -1092,6 +1269,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Hypogonadism",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Possible physical contributor to erectile dysfunction",
+          "value": "Assess vascular, hormonal, medication and neurological factors.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Hypogonadism or depression",
+          "value": "Assess associated symptoms and consider morning testosterone testing.",
           "requiresReview": true
         }
       ],
@@ -1167,6 +1358,13 @@
           "field": "template.questionLinks[9]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Inguinal hernia",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Testicular tumour",
+          "value": "A solid intratesticular mass requires urgent imaging and urology assessment.",
           "requiresReview": true
         }
       ],
@@ -1274,6 +1472,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "HSV urethritis, sometimes without obvious ulcers",
           "value": "Review within one week; urgent assessment for urinary retention or inability to manage pain.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[2].action",
+          "source": "same draft answer, template.questionLinks[1].answers[2].why; verbatim existing author instruction; batch 2",
+          "condition": "Bacterial UTI or prostatitis",
+          "value": "Complicated infection or obstruction needs urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Adenovirus urethritis, sometimes with conjunctivitis",
+          "value": "This pattern suggests adenovirus; painful eye or visual change needs urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -1390,11 +1602,16 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Retrograde ejaculation",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Arteriogenic or neurogenic erectile dysfunction",
+          "value": "Consistent difficulty across settings warrants assessment for an organic cause.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -1447,6 +1664,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Physiological or mechanical PSA elevation",
           "value": "GP review with repeat result, generally within 1–3 months; investigate persistent elevation.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Asymptomatic screening request",
+          "value": "Discuss benefits, harms and preferences before ordering PSA.",
           "requiresReview": true
         }
       ],
@@ -1591,6 +1815,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Hypothyroidism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Systemic Lupus Erythematosus (SLE)",
+          "value": "A multisystem inflammatory pattern warrants targeted assessment, including urine testing.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1634,6 +1865,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Major depressive disorder",
           "value": "GP review within 1–2 weeks; same-day crisis assessment or ED for imminent self-harm risk.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Erectile dysfunction without established androgen deficiency",
+          "value": "Consider vascular, medication-related and psychological causes.",
           "requiresReview": true
         }
       ],
@@ -1691,6 +1929,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Steroid-induced cardiomyopathy",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Muscle dysmorphia",
+          "value": "Body-image distress may drive continued use and warrants assessment.",
           "requiresReview": true
         }
       ],
@@ -2568,6 +2813,20 @@
           "condition": "Premature ovarian insufficiency",
           "value": "Refer to gynaecology or endocrinology; expedite fertility discussion if pregnancy is desired.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Androgen-secreting tumour",
+          "value": "Rapid virilisation warrants urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[9].answers[0].action",
+          "source": "same draft answer, template.questionLinks[9].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Endometrial polyp or endometrial hyperplasia or carcinoma",
+          "value": "Persistent or postmenopausal bleeding requires investigation.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2699,6 +2958,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Adenomyosis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Cervical lesion or endometrial polyp",
+          "value": "These bleeding patterns warrant examination and targeted investigation.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2728,6 +2994,27 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Ectopic pregnancy",
           "value": "ED immediately if suspected; call 000 for collapse or shock.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Cervical ectropion, cervicitis or cervical cancer",
+          "value": "Contact bleeding warrants cervical examination and indicated diagnostic testing.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Cervicitis or pelvic inflammatory disease",
+          "value": "Infection may cause abnormal bleeding and requires prompt assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Endometrial pathology",
+          "value": "Bleeding after menopause needs prompt investigation.",
           "requiresReview": true
         }
       ],
@@ -2933,6 +3220,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Trichomoniasis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[2].action",
+          "source": "same draft answer, template.questionLinks[1].answers[2].why; verbatim existing author instruction; batch 2",
+          "condition": "Cervicitis or cervical pathology",
+          "value": "Requires examination and appropriate STI and cervical assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3011,6 +3305,13 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Ectopic pregnancy",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Antenatal care",
+          "value": "Arrange early booking, supplements and screening.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3033,8 +3334,37 @@
       "title": "Doctor, i need advice about contraception.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Emergency contraception",
+          "value": "Arrange same-day assessment; a copper IUD is the most effective option when eligible.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Implant or IUD",
+          "value": "Discuss benefits, bleeding changes, insertion and removal without pressuring the patient.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Combined hormonal contraception safety",
+          "value": "Avoid combined methods for migraine with aura; assess other risks using method-specific Australian MEC.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Vasectomy or tubal procedure",
+          "value": "Discuss permanence, alternatives and the need for post-vasectomy semen testing before relying on it.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3055,8 +3385,23 @@
       "title": "Doctor, i want emergency contraception.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Copper IUD, ulipristal or levonorgestrel",
+          "value": "Offer suitable options promptly; the copper IUD is most effective.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Sexual assault service",
+          "value": "Offer time-sensitive medical care, safety support and forensic options with consent.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3104,6 +3449,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Endometriosis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "PCOS or another cause of ovulatory dysfunction",
+          "value": "Oligo-ovulation with hyperandrogenic features warrants targeted assessment.",
           "requiresReview": true
         }
       ],
@@ -3211,8 +3563,23 @@
       "title": "I don’t want to have my period when I am on holiday",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Postponement may be unreliable",
+          "value": "Discuss bleeding management and practical alternatives.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Pregnancy assessment",
+          "value": "Test if indicated, consider emergency contraception and interpret the result in relation to intercourse timing.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3338,6 +3705,20 @@
           "condition": "Obstructive sleep apnoea",
           "value": "Refer for sleep assessment; advise against driving while excessively sleepy.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Endometrial polyp, endometrial neoplasia or cervical pathology",
+          "value": "Unscheduled bleeding warrants assessment rather than attribution to menopause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Phaeochromocytoma",
+          "value": "This rare existing differential needs targeted assessment rather than routine menopause treatment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3380,6 +3761,20 @@
           "field": "template.questionLinks[7]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Obstructive Sleep Apnea",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Chronic Tuberculosis or Infective Endocarditis",
+          "value": "Investigate the relevant infection urgently rather than attributing systemic symptoms to menopause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Breast Carcinoma",
+          "value": "Arrange prompt diagnostic breast assessment rather than relying on screening mammography.",
           "requiresReview": true
         }
       ],
@@ -3481,11 +3876,16 @@
           "condition": "Breast Carcinoma",
           "value": "Urgent breast clinic or breast surgeon referral.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Acute Thromboembolism",
+          "value": "Possible pulmonary embolism or DVT needs urgent assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 5
@@ -3536,6 +3936,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Premature Ovarian Insufficiency (POI)",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Intrauterine pregnancy",
+          "value": "Offer pregnancy testing and arrange pregnancy care if positive.",
           "requiresReview": true
         }
       ],
@@ -3671,6 +4078,13 @@
           "condition": "Acute pyelonephritis",
           "value": "Same-day assessment; ED for sepsis, inability to take oral treatment, pregnancy or suspected obstruction. Review within 24–48 hours.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Serious neurological compression",
+          "value": "Requires immediate emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3805,6 +4219,13 @@
           "field": "template.questionLinks[10]",
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Polymyalgia rheumatica",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Fracture, dislocation, neurovascular injury or acute cuff tear",
+          "value": "Requires urgent examination and imaging.",
           "requiresReview": true
         }
       ],
@@ -4399,6 +4820,34 @@
           "source": "discriminators[6] + exact authored Step 11 condition",
           "condition": "Reactive arthritis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Septic arthritis, including prosthetic joint infection",
+          "value": "Arrange immediate ED assessment and aspiration; fever may be absent and crystals do not exclude infection.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Systemic lupus erythematosus",
+          "value": "Check urine and renal function; suspected renal involvement needs urgent specialist assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[7].answers[0].action",
+          "source": "same draft answer, template.questionLinks[7].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Leukaemia or other malignancy",
+          "value": "Examine and obtain FBC and blood film; a normal result does not exclude malignancy.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[8].answers[0].action",
+          "source": "same draft answer, template.questionLinks[8].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Systemic vasculitis",
+          "value": "Possible pulmonary or renal involvement requires immediate hospital assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4705,11 +5154,44 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Polymyalgia rheumatica",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Obstructive sleep apnoea",
+          "value": "Arrange sleep assessment and consider a sleep study.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Depressive disorder",
+          "value": "Assess duration, function and suicide risk; depression can coexist with pain.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Iron deficiency",
+          "value": "Check FBC and ferritin and investigate the cause if deficient.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Hyperparathyroidism",
+          "value": "Check calcium and, if elevated, parathyroid hormone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Diabetes mellitus",
+          "value": "Check glucose or HbA1c and examine for neuropathy.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 10
@@ -4754,6 +5236,48 @@
           "field": "template.questionLinks[7]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Hypothyroidism",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Fibromyalgia or another cause",
+          "value": "Consider the whole symptom pattern; absence does not establish a diagnosis.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Inflammatory arthritis",
+          "value": "Examine for synovitis and arrange timely assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Depressive disorder",
+          "value": "Assess diagnostic criteria, function and treatment preferences.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[1].action",
+          "source": "same draft answer, template.questionLinks[5].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Immediate mental health emergency",
+          "value": "Arrange urgent emergency assessment and do not leave the person alone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Menopause",
+          "value": "Consider menopausal symptoms in the appropriate clinical context.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[1].action",
+          "source": "same draft answer, template.questionLinks[6].answers[1].why; verbatim existing author instruction; batch 2",
+          "condition": "Hypermobility spectrum disorder or Ehlers-Danlos syndrome",
+          "value": "Assess joint instability, skin and family features.",
           "requiresReview": true
         }
       ],
@@ -4893,6 +5417,13 @@
           "field": "template.questionLinks[7]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Septic arthritis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 2",
+          "condition": "Serious RA complication or other emergency",
+          "value": "Possible cervical cord compromise, scleritis or acute cardiopulmonary disease needs urgent assessment.",
           "requiresReview": true
         }
       ],
