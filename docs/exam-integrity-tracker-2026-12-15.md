@@ -76,4 +76,11 @@ Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-gu
 - [x] Check Dementia Australia assessment guidance https://www.dementia.org.au/professionals/assessment-and-diagnosis-dementia
 - [x] Check eviQ genetic testing guidance https://www.eviq.org.au/cancer-genetics/adult/genetic-testing-for-heritable-pathogenic-variants/620-brca1-brca2-and-palb2-genetic-testing
 - [x] Check Genomics Australia insurance guidance https://www.genomicsaustralia.gov.au/individuals/genetic-testing-and-life-insurance and the 2026 legislation https://www.legislation.gov.au/C2026A00035/asmade/text
-- [ ] Confirm latest checks for CCE and VTE changes. Physician review remains pending.
+- [x] CCE and VTE changes passed checks in [run 41](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49531213690) and [run 40](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49530902301). Physician review remains pending.
+
+## Batch 6 continuation
+
+- [x] Correct KFP-00501 option placement and stage-specific scoring for suspected ketoacidosis during SGLT2 inhibitor treatment.
+- [x] Check Australian Diabetes Society emergency guidance https://www.diabetessociety.com.au/guideline/emergency-management-of-hyperglycaemia-in-primary-care/ and TGA product information https://www.tga.gov.au/sites/default/files/2024-08/auspar-sidapvia-240814-pi.pdf.
+- [x] Add tests for the 150 unique licensing OSCE IDs and their presence in the packaged banks. This allocation remains provisional pending clinical calibration.
+- [ ] Confirm checks for staged KFP scoring and OSCE allocation tests.
