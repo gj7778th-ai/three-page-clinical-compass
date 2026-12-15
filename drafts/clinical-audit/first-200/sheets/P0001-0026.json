@@ -444,12 +444,13 @@
     "Advise family members on the location of the nearest community automated external defibrillator (AED) and basic CPR steps."
   ],
   "references": [
-    "National Heart Foundation of Australia & Cardiac Society of Australia and New Zealand: Australian Clinical Guidelines for the Management of Acute Coronary Syndromes, 2022",
+    "Heart Foundation and Cardiac Society of Australia and New Zealand. Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025. https://www.heartfoundation.org.au/for-professionals/acs-guideline-overview (checked 15 Dec 2026; selected acute assessment guidance)",
     "Therapeutic Guidelines: Cardiovascular (Acute Coronary Syndromes and Stable Angina), 2024",
     "Australian Medicines Handbook (AMH): Antiplatelet and Nitrate monographs, 2024",
     "RACGP: Guidelines for preventive activities in general practice (Red Book, 10th Ed), 2024",
     "Australian Cardiovascular Disease Risk Assessment Guidelines (auscvdrisk.com.au), 2023",
-    "AJGP: Approach to acute chest pain in general practice, 2022"
+    "AJGP: Approach to acute chest pain in general practice, 2022",
+    "Healthdirect Australia. Chest pain. https://www.healthdirect.gov.au/symptoms/aches-and-pains/chest-pain (checked 15 Dec 2026)."
   ],
   "presentation": "I have chest pain.",
   "discriminators": [
@@ -802,13 +803,14 @@
           {
             "answer": "Sudden onset at maximum intensity",
             "pointsTo": "Acute aortic dissection",
-            "why": "Abrupt severe pain warrants emergency assessment even without a tearing quality."
+            "why": "Abrupt severe pain warrants emergency assessment even without a tearing quality.",
+            "action": "Call 000 for ambulance transfer; assess ABCDE and do not delay transfer for tests."
           },
           {
             "answer": "Prolonged or recurrent pressure",
             "pointsTo": "Acute coronary syndrome",
             "why": "Ischaemic pain may be persistent or intermittent.",
-            "action": "Immediate ED transfer by ambulance."
+            "action": "If ACS is suspected, arrange emergency ambulance transfer; obtain an ECG promptly if this does not delay care."
           }
         ]
       },
@@ -819,18 +821,19 @@
             "answer": "Predictably brought on by exertion and relieved by rest",
             "pointsTo": "Stable angina",
             "why": "Suggests inducible ischaemia if the pattern is unchanged.",
-            "action": "Prompt GP and cardiology assessment; new, worsening or rest pain requires urgent assessment."
+            "action": "Assess for new, increasing or rest symptoms; treat these as possible ACS. Otherwise arrange prompt cardiac assessment."
           },
           {
             "answer": "Reproduced by local pressure or movement",
             "pointsTo": "Costochondritis",
             "why": "Supports a chest wall cause but does not exclude ACS.",
-            "action": "GP review in 1–2 weeks if not improving; earlier if symptoms change."
+            "action": "Assess urgent cardiac and pulmonary causes first; manage as chest wall pain only if supported by the assessment."
           },
           {
             "answer": "Burning after meals or when lying down",
             "pointsTo": "Gastro-oesophageal reflux disease",
-            "why": "The pattern supports reflux but is not diagnostic."
+            "why": "The pattern supports reflux but is not diagnostic.",
+            "action": "Clarify dysphagia, bleeding and alarm symptoms after urgent causes are assessed; arrange appropriate investigation and follow-up."
           }
         ]
       },
@@ -841,12 +844,13 @@
             "answer": "Pleuritic pain with sudden breathlessness or unilateral leg swelling",
             "pointsTo": "Pulmonary embolism",
             "why": "Suggests venous thromboembolism and requires urgent assessment.",
-            "action": "Urgent ED assessment; call 000 for instability, syncope or severe breathlessness."
+            "action": "Arrange urgent ED assessment; call 000 for severe breathlessness, syncope or instability."
           },
           {
             "answer": "Sudden unilateral pain with rapidly worsening breathlessness",
             "pointsTo": "Pneumothorax",
-            "why": "Deterioration or shock raises concern for tension pneumothorax."
+            "why": "Deterioration or shock raises concern for tension pneumothorax.",
+            "action": "Call 000 immediately for respiratory distress or suspected tension pneumothorax; trained clinicians manage life-threatening tension physiology within their scope while transfer is arranged."
           }
         ]
       },
@@ -856,7 +860,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Oesophageal rupture",
-            "why": "Requires immediate emergency transfer."
+            "why": "Requires immediate emergency transfer.",
+            "action": "Call 000 for urgent hospital assessment; keep nil by mouth where rupture is suspected."
           }
         ]
       },
@@ -866,7 +871,26 @@
           {
             "answer": "Recent phosphodiesterase-5 inhibitor or riociguat use",
             "pointsTo": "Nitrate contraindication",
-            "why": "Combination with glyceryl trinitrate can cause profound hypotension."
+            "why": "Combination with glyceryl trinitrate can cause profound hypotension.",
+            "action": "Establish drug name and timing; withhold nitrates when contraindicated; do not delay emergency transfer for suspected ACS."
+          }
+        ]
+      },
+      {
+        "q": "Are the symptoms new, changing, persistent or difficult to describe, even without classic chest pain?",
+        "answers": [
+          {
+            "answer": "Yes, or associated with unexplained dyspnoea, sweating, nausea or syncope",
+            "pointsTo": "Possible ACS or other time-critical disease",
+            "why": "ACS may present without classic pain; a reassuring descriptor alone does not exclude it.",
+            "action": "If suspected ACS or another time-critical cause, call 000; obtain ECG promptly if it does not delay transfer."
+          },
+          {
+            "answer": "No; symptoms have resolved",
+            "pointsTo": "Risk assessment still required",
+            "why": "Resolution does not exclude ACS or other serious causes.",
+            "nextQuestion": "When was the last episode, how long did it last, and is the pattern new or worsening?",
+            "action": "Use clinical assessment to determine urgency; do not use symptom resolution alone to rule out ACS."
           }
         ]
       },
