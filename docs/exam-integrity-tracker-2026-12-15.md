@@ -28,7 +28,7 @@ Working branch: `audit/exam-integrity-2026-12-15`, PR #28. Keep draft until inde
 - [x] Expand postgraduate OSCE-B42-006, OSCE-B46-054 and OSCE-B43-002 using the scenario overlay. Licensing allocation unchanged.
 - [x] Improve wrapping and accessible previous/next labels in chapter and sheet navigation.
 - [x] Structural audit, tests and build passed on earlier batch commits [run 19](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49528898918) and [run 21](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49528993274).
-- [ ] Confirm final checks after the additional OSCE and CBD changes.
+- [x] Additional OSCE and CBD changes passed structural audit, tests and build in [run 25](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49529805045).
 
 Guidance consulted for this batch includes the Australian CVD Risk Guideline (https://www.cvdcheck.org.au/overview), Australian pregnancy testing information (https://www.health.gov.au/sites/default/files/2025-09/fact-sheet-health-tests-during-your-pregnancy.pdf), eviQ neutropenic fever guidance (https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as), Queensland early pregnancy loss guidance (https://www.health.qld.gov.au/__data/assets/pdf_file/0033/139947/g-epl.pdf), and American Thyroid Association postpartum thyroiditis information (https://www.thyroid.org/postpartum-thyroiditis/).
 
@@ -51,3 +51,19 @@ Guidance consulted for this batch includes the Australian CVD Risk Guideline (ht
 - TSANZ bronchiectasis resources: https://thoracic.org.au/clinical-documents/bronchiectasis/
 
 These edits are educational drafts and require independent physician review before clinical use.
+
+## Batch 4 continuation
+
+- [x] Review PESCI-003 through PESCI-006. Add targeted findings and immediate escalation guidance for acute heart failure and high-risk syncope. Physician review pending.
+- [x] Add task-specific marking drafts for STAMPS-B45-045 and STAMPS-165. The player uses authored criteria when present and retains its existing fallback for other cases.
+- [x] Extend structural checks to the reviewed PESCI cases and the two StAMPS rubrics.
+- [ ] Confirm the latest branch checks, including the StAMPS player changes.
+- [ ] Obtain physician review of the emergency cases and confirm local medication protocols.
+
+Sources checked on 15 December 2026
+
+- Long QT and inherited arrhythmia guidance https://academic.oup.com/eurheartj/article/43/40/3997/6675633
+- NSW alcohol withdrawal guidance https://www.health.nsw.gov.au/aod/professionals/Publications/clinical-guidance-withdrawal-alcohol-and-other-drugs.pdf
+- NSW acute heart failure standards https://aci.health.nsw.gov.au/networks/cardiac/resources/heart-failure-standards/acute-symptoms-treatment
+- TSANZ acute oxygen position statement https://onlinelibrary.wiley.com/doi/full/10.1111/resp.14218
+- Austroads fitness to drive guidance https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/cardiovascular-conditions/general-assessment-and-management-guidelines
