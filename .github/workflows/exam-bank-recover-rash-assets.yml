@@ -1,0 +1,30 @@
+name: Recover selected clinical image files
+on:
+  push:
+    branches:
+      - exam-bank-staging-2026-12-16
+    paths:
+      - .github/workflows/exam-bank-recover-rash-assets.yml
+permissions:
+  contents: write
+concurrency:
+  group: exam-bank-rash-assets
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/exam-bank-staging-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image decoder
+        run: python3 -m pip install Pillow
+      - name: Retrieve and validate images
+        run: python3 exam-bank-staging/tools/recover-rash-image-assets.py
+      - name: Save actual images and attribution records
+        run: |
+          git add exam-bank-staging/visual/recovered-assets/ exam-bank-staging/visual/recovered-assets-report-001.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save retrieved clinical teaching images and attribution records"
+          git push origin HEAD:refs/heads/exam-bank-staging-2026-12-16
