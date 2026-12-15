@@ -880,10 +880,439 @@
    "variant": "Long-term survivor treated at a young age",
    "ddx": "Radiation-associated second cancer, premature cardiovascular disease, thyroid dysfunction, infertility and otherwise common age-related illness.",
    "clue": "Retrieve historical treatment details; absence of relapse for many years does not remove late-effect risk."
+  },
+  {
+   "variant": "Child or adolescent treated at a young age",
+   "ddx": "Radiation-associated primary hypothyroidism, Anthracycline cardiomyopathy",
+   "clue": "Retrieve cumulative treatment and radiation details; arrange paediatric or young-adult late-effects follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Neutropenic sepsis, Anthracycline cardiomyopathy",
+   "clue": "Acute infection may present without typical fever; assess function, observations and cardiac symptoms promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from an HBV-endemic region",
+   "ddx": "HBV reactivation",
+   "clue": "Check documented HBV serology and the anti-CD20 antiviral and monitoring plan; use an interpreter when needed.",
+   "kind": "age-sex"
   }
  ],
  "n": 2861,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have any lumps grown, or have your original lymphoma symptoms returned?",
+    "answers": [
+     {
+      "answer": "A new or steadily enlarging node, drenching sweats or unexplained weight loss",
+      "pointsTo": "Lymphoma relapse",
+      "why": "Progressive or recurrent symptoms warrant prompt haematology assessment."
+     },
+     {
+      "answer": "One mass is growing much faster than the others",
+      "pointsTo": "Transformation of indolent lymphoma",
+      "why": "Discordant rapid growth warrants urgent biopsy assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you feverish or acutely unwell, and are you still immunosuppressed?",
+    "answers": [
+     {
+      "answer": "Temperature 38°C or higher, rigors or acute illness during immune suppression",
+      "pointsTo": "Neutropenic sepsis",
+      "why": "Immediate assessment is needed; do not wait for a blood count."
+     }
+    ]
+   },
+   {
+    "q": "Is your fatigue improving, stable or worsening?",
+    "answers": [
+     {
+      "answer": "Gradually improving endurance without a progressive focal symptom",
+      "pointsTo": "Cancer-related fatigue and deconditioning",
+      "why": "The trajectory supports recovery, after assessment for other contributors."
+     },
+     {
+      "answer": "Cold intolerance and constipation after neck radiotherapy",
+      "pointsTo": "Radiation-associated primary hypothyroidism",
+      "why": "Thyroid irradiation can cause delayed hypothyroidism."
+     },
+     {
+      "answer": "Progressive breathlessness, orthopnoea or ankle swelling after anthracyclines",
+      "pointsTo": "Anthracycline cardiomyopathy",
+      "why": "Cardiac dysfunction can appear during or long after treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had repeated chest or sinus infections since treatment?",
+    "answers": [
+     {
+      "answer": "Recurrent bacterial infections after anti-CD20 therapy or cellular therapy",
+      "pointsTo": "Secondary hypogammaglobulinaemia",
+      "why": "B-cell depletion can cause persistent antibody deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Has treatment left numbness or pain in your hands or feet?",
+    "answers": [
+     {
+      "answer": "Symmetrical distal tingling or numbness beginning during neurotoxic chemotherapy",
+      "pointsTo": "Chemotherapy-induced peripheral neuropathy",
+      "why": "The distribution and treatment timing are characteristic."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, differential and blood film",
+    "why": "Assess suspected infection or unexplained bruising, fatigue or cytopenias.",
+    "positive": "Neutropenia, persistent cytopenias, macrocytosis or circulating blasts.",
+    "changes": "Febrile immune-suppressed patients need immediate assessment regardless of the result; blasts or significant new cytopenias require urgent haematology discussion."
+   },
+   {
+    "test": "Specialist-directed lymph-node biopsy",
+    "why": "Establish suspected relapse or transformation.",
+    "positive": "Lymphoma on histology; a change to aggressive histology establishes transformation.",
+    "changes": "Guides subtype-specific treatment; imaging or LDH alone cannot establish transformation."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess compatible symptoms and monitor after neck irradiation.",
+    "positive": "Raised TSH with low free T4 in overt primary hypothyroidism.",
+    "changes": "Supports thyroid hormone replacement and exposure-based follow-up."
+   },
+   {
+    "test": "Immunoglobulins",
+    "why": "Investigate recurrent or severe infections after B-cell-depleting or cellular therapy.",
+    "positive": "Low IgG with a clinically significant infection burden.",
+    "changes": "Refer for immune assessment; an isolated low IgG does not automatically justify immunoglobulin replacement."
+   },
+   {
+    "test": "Echocardiography and symptom-directed ECG",
+    "why": "Assess suspected cardiac dysfunction after cardiotoxic treatment.",
+    "positive": "Reduced left ventricular ejection fraction or abnormal strain; ECG may show arrhythmia or ischaemic changes.",
+    "changes": "Prompt cardiology assessment; acute chest pain, severe breathlessness or instability requires ED care."
+   },
+   {
+    "test": "HBV serology, HBV DNA and liver function tests",
+    "why": "Clarify baseline infection and assess suspected reactivation after anti-CD20 therapy.",
+    "positive": "Detectable or rising HBV DNA, sometimes with hepatitis.",
+    "changes": "Urgent specialist-directed antiviral treatment and monitoring; normal liver tests do not exclude reactivation risk."
+   },
+   {
+    "test": "MRI spine",
+    "why": "Investigate suspected malignant spinal cord compression.",
+    "positive": "An epidural lesion compressing the cord or cauda equina.",
+    "changes": "Immediate hospital-led oncology, spinal and radiotherapy management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Cancer-related fatigue and deconditioning",
+    "features": "Reduced endurance and activity after treatment, often gradually improving.",
+    "discriminator": "Functional fatigue without a progressive focal syndrome after assessment of contributing causes.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reduced functional capacity with a recovery-related trajectory.",
+    "management": "Offer paced, graded exercise, sleep support and rehabilitation; address identified contributors.",
+    "disposition": "GP review in 2–6 weeks; reassess sooner if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Chemotherapy-induced peripheral neuropathy",
+    "features": "Distal symmetrical numbness, tingling, pain or imbalance following neurotoxic treatment.",
+    "discriminator": "Symptoms began during or after neurotoxic chemotherapy, often with reduced ankle reflexes.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Symmetrical distal sensory loss; investigate alternative causes if the pattern is atypical.",
+    "management": "Foot care, falls prevention and physiotherapy; for painful neuropathy consider duloxetine 30 mg orally daily for 1 week, then 60 mg daily if tolerated.",
+    "disposition": "GP review in 2–4 weeks; refer for progressive weakness or atypical findings."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression or anxiety",
+    "features": "Anhedonia, persistent low mood, intrusive fear of recurrence or avoidance affecting function.",
+    "discriminator": "Psychological symptoms persist beyond understandable worry and impair daily life.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical assessment establishes symptoms, functional impact and safety; a screening score alone is not diagnostic.",
+    "management": "Offer psychological therapy; consider sertraline 25 mg orally daily for 1 week, then 50 mg daily when medication is appropriate.",
+    "disposition": "GP review in 1–2 weeks after starting medication; urgent mental health assessment if safety is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphoma relapse",
+    "features": "Progressive lymph nodes, recurrent original symptoms, drenching sweats, fever, weight loss or splenic fullness.",
+    "discriminator": "New progressive findings or a pattern resembling the original lymphoma.",
+    "tests": "Specialist-directed imaging and lymph-node biopsy.",
+    "expected": "New or enlarging lesions with recurrent lymphoma confirmed on tissue.",
+    "management": "Arrange tissue diagnosis with haematology; avoid empirical corticosteroids before biopsy unless the treating specialist directs emergency treatment.",
+    "disposition": "Contact haematology within days; ED for acute compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Secondary hypogammaglobulinaemia",
+    "features": "Recurrent or severe bacterial sinus and chest infections after anti-CD20 or cellular therapy.",
+    "discriminator": "Significant infection burden with impaired antibody recovery.",
+    "tests": "Serum immunoglobulins; specialist-directed vaccine-response testing where appropriate.",
+    "expected": "Low IgG, potentially with impaired specific antibody responses.",
+    "management": "Treat infections, review vaccination and prophylaxis, and discuss whether immunoglobulin replacement is appropriate.",
+    "disposition": "Prompt haematology or clinical immunology referral; same-day assessment if acutely unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Therapy-related myelodysplasia or acute myeloid leukaemia",
+    "features": "Persistent fatigue, bruising, infection or bleeding with new cytopenias after cytotoxic treatment.",
+    "discriminator": "Persistent macrocytosis or worsening cytopenias, particularly with circulating blasts.",
+    "tests": "FBC and blood film; specialist-directed bone marrow examination.",
+    "expected": "Cytopenias or blasts on blood testing; marrow shows a therapy-related myeloid neoplasm.",
+    "management": "Arrange specialist diagnostic assessment; avoid attributing persistent abnormalities solely to slow recovery.",
+    "disposition": "Urgent haematology discussion for blasts or severe cytopenias; ED for major bleeding or acute illness."
+   },
+   {
+    "tier": "rare",
+    "condition": "HBV reactivation",
+    "features": "Often initially asymptomatic; may cause hepatitis after anti-CD20 treatment.",
+    "discriminator": "Current or past HBV infection with rising HBV DNA during or after immunosuppression.",
+    "tests": "HBV serology, HBV DNA and liver function tests.",
+    "expected": "Newly detectable or rising HBV DNA, with or without elevated aminotransferases.",
+    "management": "Urgently coordinate antiviral treatment or prophylaxis and monitoring with the treating service; do not stop prescribed prophylaxis without its plan.",
+    "disposition": "Prompt haematology and hepatology or infectious diseases review; ED for jaundice with confusion, bleeding or acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever, rigors or acute deterioration during or after myelosuppressive treatment; fever may be absent.",
+    "discriminator": "Acute illness in a patient with current or plausible neutropenia, including recent chemotherapy.",
+    "tests": "Immediate hospital assessment with FBC, blood cultures and infection-directed tests.",
+    "expected": "Neutropenia and potentially positive cultures; neither is required before escalation.",
+    "management": "Immediate hospital-led sepsis care and prompt empirical intravenous antibiotics according to the local protocol.",
+    "disposition": "Immediate ED or treating-team assessment; call 000 for instability or rapid deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Transformation of indolent lymphoma",
+    "features": "Rapidly enlarging focal mass, new systemic symptoms or focal pain.",
+    "discriminator": "One lesion grows disproportionately quickly compared with other known disease.",
+    "tests": "Specialist-directed imaging, potentially PET-CT to select a biopsy site, and tissue biopsy.",
+    "expected": "Biopsy demonstrates transformation to aggressive lymphoma.",
+    "management": "Urgently coordinate biopsy and treatment with haematology; avoid empirical corticosteroids before tissue sampling unless specialist-directed.",
+    "disposition": "Urgent haematology contact; ED for airway, neurological or other acute compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignant spinal cord compression",
+    "features": "Severe or progressive back pain with weakness, sensory change or bladder or bowel dysfunction.",
+    "discriminator": "New neurological or sphincter symptoms accompanying back pain.",
+    "tests": "Emergency MRI spine.",
+    "expected": "Epidural tumour compressing the spinal cord or cauda equina.",
+    "management": "Immediate hospital-led assessment, spinal precautions and specialist-directed corticosteroids and definitive treatment.",
+    "disposition": "Call 000 for neurological deficit or sphincter symptoms; do not wait for outpatient imaging."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Radiation-associated primary hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation, dry skin or slowed thinking after neck irradiation.",
+    "discriminator": "Compatible symptoms with thyroid irradiation and biochemical thyroid failure.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in overt primary hypothyroidism.",
+    "management": "Start individualised levothyroxine; for older people or coronary disease, 12.5–25 micrograms orally daily initially, then titrate.",
+    "disposition": "GP review and TSH 6–8 weeks after starting or changing dose; ongoing exposure-based surveillance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anthracycline cardiomyopathy",
+    "features": "Progressive exertional breathlessness, orthopnoea, reduced exercise tolerance or oedema after anthracyclines.",
+    "discriminator": "Heart-failure symptoms or signs rather than stable recovery-related poor fitness.",
+    "tests": "Echocardiography, ECG and, where appropriate, BNP or NT-proBNP.",
+    "expected": "Reduced left ventricular function or abnormal strain; natriuretic peptides may be elevated.",
+    "management": "Arrange coordinated heart-failure assessment and treatment with cardiology; manage acute instability in hospital.",
+    "disposition": "Prompt cardiology or cardio-oncology referral; ED for acute severe breathlessness, chest pain, syncope or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Duloxetine",
+    "dose": "30 mg for 1 week, then 60 mg if tolerated",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Trial with benefit review after 4–6 weeks; taper when stopping",
+    "adverse": "Nausea, dizziness, sweating, sleep disturbance and withdrawal symptoms.",
+    "contraindications": "MAOI use, severe hepatic impairment or severe renal impairment; caution with serotonergic medicines.",
+    "monitoring": "Pain, function, falls, blood pressure, mood and tolerability.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Sertraline",
+    "dose": "25 mg for 1 week, then 50 mg; increase gradually if needed",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise to diagnosis and response",
+    "adverse": "Gastrointestinal upset, activation, sexual dysfunction, hyponatraemia and bleeding.",
+    "contraindications": "MAOI use; screen for bipolar disorder and review serotonergic interactions.",
+    "monitoring": "Mood, suicidality and adverse effects within 1–2 weeks; sodium in higher-risk patients.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Levothyroxine",
+    "dose": "Usually 50 micrograms initially; 12.5–25 micrograms in older people or those with coronary disease",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long term, with individualised titration",
+    "adverse": "Over-replacement can cause palpitations, atrial fibrillation, insomnia and bone loss.",
+    "contraindications": "Untreated adrenal insufficiency or thyrotoxicosis; caution with coronary disease.",
+    "monitoring": "TSH 6–8 weeks after starting or dose changes; separate iron and calcium by at least 4 hours.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Trimethoprim/sulfamethoxazole",
+    "dose": "160/800 mg three times weekly or 80/400 mg daily",
+    "route": "oral",
+    "frequency": "As directed by the treating protocol",
+    "duration": "Specialist-directed according to regimen and immune recovery",
+    "adverse": "Rash, cytopenias, hyperkalaemia and renal dysfunction; rare severe skin reactions.",
+    "contraindications": "Serious component hypersensitivity; renal impairment requires dose review. Avoid unsupervised use with methotrexate.",
+    "monitoring": "FBC, creatinine and potassium after initiation and periodically.",
+    "source": "Australian Medicines Handbook; eviQ"
+   },
+   {
+    "drug": "Aciclovir",
+    "dose": "Commonly 400 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Specialist-directed; transplant protocols may differ",
+    "adverse": "Nausea, headache, renal injury and neurotoxicity with accumulation.",
+    "contraindications": "Hypersensitivity; adjust dose in renal impairment.",
+    "monitoring": "Renal function, hydration and breakthrough lesions.",
+    "source": "Australian Medicines Handbook; eviQ"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, confusion, new neurological deficit or major bleeding.",
+    "Call 000 for severe back pain with new weakness, saddle sensory loss or bladder or bowel dysfunction.",
+    "During substantial immune suppression, temperature 38°C or higher, rigors or acute illness requires immediate treating-team or ED assessment; do not wait for blood results.",
+    "Seek urgent crisis help if unable to remain safe; call 000 for immediate danger."
+   ],
+   "amber": [
+    "Contact the GP or haematology service promptly for enlarging nodes, drenching sweats, unexplained weight loss, progressive focal pain or worsening fatigue.",
+    "Seek same-day advice for shingles near the eye, widespread vesicles, rapidly worsening cough or inability to drink.",
+    "Seek urgent advice after chickenpox or shingles exposure if non-immune or immunocompromised.",
+    "Report new bruising, recurrent serious infections or progressive breathlessness promptly."
+   ],
+   "green": [
+    "Keep the written treatment summary, medication list, fever plan and after-hours contact details accessible.",
+    "Continue agreed GP and haematology follow-up, vaccinations and exposure-specific screening.",
+    "Build activity gradually and report new or worsening symptoms rather than waiting for the next scheduled visit."
+   ]
+  },
+  "pearls": [
+   "Confirm lymphoma subtype, remission status, treatment exposures and who orders and reviews each test.",
+   "A normal blood count does not exclude relapse or serious infection.",
+   "Routine surveillance PET-CT is not indicated in an asymptomatic patient in remission; use the subtype-specific specialist plan.",
+   "Avoid empirical corticosteroids before suspected lymphoma biopsy unless a specialist directs emergency treatment.",
+   "Live vaccines require assessment of immune recovery and specialist clearance; transplant recipients need a specific revaccination plan.",
+   "Anti-CD20 exposure can confer prolonged HBV-reactivation risk; check the documented antiviral and monitoring plan.",
+   "Immunoglobulin replacement is not indicated for an isolated low IgG result alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent treated at a young age",
+    "ddx": "Radiation-associated primary hypothyroidism, Anthracycline cardiomyopathy",
+    "clue": "Retrieve cumulative treatment and radiation details; arrange paediatric or young-adult late-effects follow-up."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Neutropenic sepsis, Anthracycline cardiomyopathy",
+    "clue": "Acute infection may present without typical fever; assess function, observations and cardiac symptoms promptly."
+   },
+   {
+    "variant": "Migrant or refugee from an HBV-endemic region",
+    "ddx": "HBV reactivation",
+    "clue": "Check documented HBV serology and the anti-CD20 antiviral and monitoring plan; use an interpreter when needed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Subtype and response",
+    "q": "What lymphoma subtype did you have, and were you told you are in remission, have residual disease or remain on maintenance treatment?",
+    "why": "Establishes the appropriate relapse and follow-up context."
+   },
+   {
+    "area": "Treatment exposures",
+    "q": "When did treatment finish, and did it include anthracyclines, bleomycin, anti-CD20 treatment, radiotherapy, transplant or CAR-T therapy?",
+    "why": "Identifies exposure-specific late effects and immune risks."
+   },
+   {
+    "area": "Follow-up responsibilities",
+    "q": "What is your written follow-up plan, when is your next specialist visit, and who orders and reviews your results?",
+    "why": "Prevents gaps and duplicated testing."
+   },
+   {
+    "area": "Relapse symptoms",
+    "q": "Have you noticed new or enlarging lumps, recurring original symptoms, drenching sweats, unexplained fever, weight loss or abdominal fullness?",
+    "why": "Identifies a progressive relapse pattern."
+   },
+   {
+    "area": "Rapid focal change",
+    "q": "Has one lump grown particularly quickly, or have you developed persistent focal pain?",
+    "why": "Rapid discordant growth can suggest transformation."
+   },
+   {
+    "area": "Infection and immune recovery",
+    "q": "Have you had fever, rigors, repeated sinus or chest infections, shingles or hospital admissions, and when was your last immune-depleting treatment?",
+    "why": "Assesses urgent infection risk and possible antibody deficiency."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Has your exercise tolerance changed, and do you have breathlessness lying flat, ankle swelling, chest pain, palpitations or a persistent dry cough?",
+    "why": "Identifies cardiac and pulmonary late effects and acute red flags."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you developed numbness, burning pain, weakness, falls or severe back pain with bladder or bowel changes?",
+    "why": "Distinguishes persistent neuropathy from a neurological emergency."
+   },
+   {
+    "area": "Fatigue and function",
+    "q": "Is your energy improving or worsening, and how does it affect walking, work, sleep and daily tasks?",
+    "why": "Characterises recovery and directs rehabilitation or further assessment."
+   },
+   {
+    "area": "Endocrine and reproductive symptoms",
+    "q": "Have you noticed cold intolerance, constipation, changes in periods, hot flushes, sexual function or fertility plans?",
+    "why": "Identifies possible thyroid or gonadal treatment effects."
+   },
+   {
+    "area": "Bleeding and marrow symptoms",
+    "q": "Have you had unusual bruising, bleeding, recurrent infections or worsening pallor?",
+    "why": "May indicate new cytopenias requiring prompt assessment."
+   },
+   {
+    "area": "Medicines and prevention",
+    "q": "Which medicines, prophylactic antibiotics or antivirals, steroids and supplements are you taking, and who advised when to stop them?",
+    "why": "Detects interactions and gaps in prophylaxis."
+   },
+   {
+    "area": "Vaccination and exposures",
+    "q": "Have you restarted vaccinations, had chickenpox or shingles contact, travelled, or been told you have current or past hepatitis B?",
+    "why": "Guides vaccination timing, exposure management and HBV monitoring."
+   },
+   {
+    "area": "Psychological and practical recovery",
+    "q": "How are mood, sleep and fear of recurrence affecting your relationships, finances, work or study; have you felt unsafe or had thoughts of suicide?",
+    "why": "Identifies distress, functional needs and immediate safety concerns."
+   }
+  ]
+ }
 }

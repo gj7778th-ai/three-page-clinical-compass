@@ -579,5 +579,409 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Pneumonia, Symptomatic urinary tract infection, Medication adverse effect or toxicity, Subdural haematoma",
+   "clue": "Infection may lack fever, medicine effects may follow renal deterioration, and a subdural bleed may follow an unwitnessed fall.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Sepsis and septic shock, Stroke or transient ischaemic attack",
+   "clue": "Activate ambulance or retrieval early and follow local transfer and sepsis protocols.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the resident last at their usual baseline, and has attention fluctuated?",
+    "answers": [
+     {
+      "answer": "Change over hours or days with inattention or fluctuating alertness",
+      "pointsTo": "Delirium, including delirium superimposed on dementia",
+      "why": "The acute change distinguishes delirium from usual cognitive impairment."
+     }
+    ]
+   },
+   {
+    "q": "Is there rapid deterioration, changed breathing, low urine output or a possible infection source?",
+    "answers": [
+     {
+      "answer": "Possible infection with acute deterioration",
+      "pointsTo": "Sepsis",
+      "why": "Sepsis can present without fever; call 000."
+     }
+    ]
+   },
+   {
+    "q": "Has there been a fall, head strike or new weakness or speech change?",
+    "answers": [
+     {
+      "answer": "New focal deficit",
+      "pointsTo": "Stroke",
+      "why": "Time-critical assessment depends on the last known well time."
+     },
+     {
+      "answer": "Fall or head strike, particularly with anticoagulant use",
+      "pointsTo": "Subdural haematoma",
+      "why": "Intracranial bleeding may follow an unwitnessed or apparently minor injury."
+     }
+    ]
+   },
+   {
+    "q": "Has the resident eaten less, missed a meal or received insulin or a sulfonylurea?",
+    "answers": [
+     {
+      "answer": "Capillary glucose below 4.0 mmol/L",
+      "pointsTo": "Hypoglycaemia",
+      "why": "This is immediately treatable and may recur."
+     }
+    ]
+   },
+   {
+    "q": "Are there new urinary symptoms, rather than only a positive urine test?",
+    "answers": [
+     {
+      "answer": "New dysuria, frequency, suprapubic pain or flank pain",
+      "pointsTo": "Symptomatic urinary tract infection",
+      "why": "Bacteriuria alone is common in aged care and does not establish symptomatic infection."
+     }
+    ]
+   },
+   {
+    "q": "Were medicines or alcohol recently started, changed, missed or stopped?",
+    "answers": [
+     {
+      "answer": "Confusion followed a sedative, opioid or anticholinergic change",
+      "pointsTo": "Medication adverse effect or toxicity",
+      "why": "The administration chart can establish exposure and timing."
+     },
+     {
+      "answer": "Abrupt cessation of regular alcohol or benzodiazepines",
+      "pointsTo": "Alcohol or benzodiazepine withdrawal",
+      "why": "Withdrawal can cause delirium and seizures."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Immediate capillary glucose",
+    "why": "Find a rapidly reversible cause of confusion.",
+    "positive": "Below 4.0 mmol/L.",
+    "changes": "Treat immediately according to swallowing safety and repeat glucose after 15 minutes."
+   },
+   {
+    "test": "4AT, when stable enough",
+    "why": "Support recognition of delirium alongside collateral history.",
+    "positive": "Score of 4 or more suggests possible delirium.",
+    "changes": "Prompt assessment for precipitants; a lower score does not exclude delirium and testing must not delay transfer."
+   },
+   {
+    "test": "FBC, electrolytes, urea and creatinine",
+    "why": "Look for infection-associated changes, electrolyte disturbance and acute kidney injury.",
+    "positive": "Abnormal white cell count, electrolyte disturbance or creatinine rise from baseline.",
+    "changes": "Guides targeted treatment and medicine review; normal results do not exclude sepsis."
+   },
+   {
+    "test": "Venous lactate and blood cultures when sepsis is suspected",
+    "why": "Assess risk and identify a bloodstream pathogen where facilities permit.",
+    "positive": "Elevated lactate or growth of a pathogen in blood cultures.",
+    "changes": "Supports escalation and subsequent antibiotic tailoring; normal lactate does not exclude sepsis. Do not delay antibiotics or transfer for samples."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Identify a pathogen when symptomatic urinary infection is clinically suspected.",
+    "positive": "Growth of a urinary pathogen in a compatible clinical presentation.",
+    "changes": "Guides antibiotic choice; bacteriuria alone does not establish a UTI as the cause of delirium."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess for pneumonia when respiratory infection is suspected.",
+    "positive": "New focal infiltrate.",
+    "changes": "Supports pneumonia treatment; do not delay emergency transfer for imaging."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess suspected arrhythmia or acute coronary syndrome.",
+    "positive": "New ischaemic changes or a clinically significant arrhythmia.",
+    "changes": "Prompts urgent cardiac assessment and treatment."
+   },
+   {
+    "test": "Urgent brain CT, with vascular imaging when indicated",
+    "why": "Assess suspected stroke, intracranial bleeding or significant head injury.",
+    "positive": "Intracranial haemorrhage, ischaemic change or an occluded vessel on appropriate imaging.",
+    "changes": "Guides emergency stroke or neurosurgical management; an early normal CT does not exclude ischaemic stroke."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Pneumonia",
+    "features": "New cough, breathlessness, sputum or focal chest signs with acute confusion.",
+    "discriminator": "Respiratory symptoms or focal lung findings identify a likely chest source; fever may be absent.",
+    "tests": "Oxygen saturation and chest X-ray.",
+    "expected": "Hypoxaemia and/or a new focal infiltrate.",
+    "management": "Give oxygen if hypoxaemic and arrange source-directed antibiotics according to local guidance; do not delay transfer for imaging.",
+    "disposition": "Call 000 for suspected sepsis, respiratory distress or deterioration; otherwise same-day clinical assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Symptomatic urinary tract infection",
+    "features": "New dysuria, frequency, suprapubic discomfort or flank pain.",
+    "discriminator": "New urinary or compatible systemic features matter; a positive dipstick alone is insufficient.",
+    "tests": "Urine microscopy and culture when clinically suspected.",
+    "expected": "Urinary pathogen growth in a compatible clinical presentation.",
+    "management": "Use an antibiotic guided by the clinical syndrome, allergies, previous cultures and local guidance; review culture results.",
+    "disposition": "Call 000 if sepsis or instability is suspected; otherwise same-day assessment and review of response and culture."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration, poor oral intake or acute kidney injury",
+    "features": "Recent reduced intake, thirst, dry mouth, low urine output or postural symptoms.",
+    "discriminator": "A documented fall in intake and urine output supports volume depletion.",
+    "tests": "Urea, creatinine and electrolytes compared with baseline.",
+    "expected": "Creatinine rise from baseline and possible electrolyte disturbance.",
+    "management": "Offer oral fluids only if alert and swallowing safely; if hypoperfused and appropriately equipped, consider sodium chloride 0.9% 250 mL IV, then reassess.",
+    "disposition": "Call 000 for shock, severe deterioration or inability to maintain safe intake; otherwise same-day assessment and repeat renal function as clinically indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication adverse effect or toxicity",
+    "features": "New somnolence or inattention after starting or increasing an opioid, sedative or anticholinergic medicine.",
+    "discriminator": "Timing matches a medicine change or accumulation after renal deterioration.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A plausible exposure on the medication administration chart; check renal function or drug levels when relevant.",
+    "management": "Withhold or adjust the suspected medicine under clinician supervision and address airway or respiratory depression.",
+    "disposition": "Call 000 for reduced consciousness or respiratory compromise; otherwise same-day medication review and reassessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary retention",
+    "features": "Difficulty voiding, small frequent voids, suprapubic discomfort or new overflow incontinence.",
+    "discriminator": "Palpable or scan-confirmed distended bladder.",
+    "tests": "Bladder scan after attempted voiding.",
+    "expected": "Elevated residual bladder volume.",
+    "management": "Arrange prompt bladder decompression by a trained clinician and review precipitating medicines and obstruction.",
+    "disposition": "Same-day clinical assessment; ED if severe pain, systemic illness, renal impairment or safe decompression is unavailable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Constipation or faecal impaction",
+    "features": "Reduced bowel motions, abdominal discomfort, straining or overflow soiling.",
+    "discriminator": "Hard stool or a rectal faecal mass with a compatible bowel history.",
+    "tests": "Clinical examination, including rectal examination when appropriate and consented.",
+    "expected": "Palpable hard stool or rectal impaction.",
+    "management": "Treat impaction using an appropriate bowel regimen and review contributing medicines; assess for obstruction before laxative treatment.",
+    "disposition": "Same-day assessment for acute confusion; ED for severe abdominal pain, vomiting, distension or suspected obstruction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Non-convulsive status epilepticus",
+    "features": "Persistent unexplained altered awareness, subtle repetitive facial or limb movements or confusion following a seizure.",
+    "discriminator": "Persistent impaired awareness without a convincing alternative cause, especially after a witnessed seizure.",
+    "tests": "Urgent electroencephalogram.",
+    "expected": "Ongoing electrographic seizure activity.",
+    "management": "Arrange emergency assessment and specialist-directed antiseizure treatment; do not wait for EEG before transfer.",
+    "disposition": "Call 000 for ED transfer and urgent neurology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis and septic shock",
+    "features": "Acute confusion with suspected infection and deterioration, tachypnoea, hypotension, mottling or reduced urine output.",
+    "discriminator": "Infection plus acute physiological deterioration; fever may be absent.",
+    "tests": "Observations, lactate and blood cultures when available without delaying treatment or transfer.",
+    "expected": "Physiological abnormalities, elevated lactate or pathogen growth; normal temperature or lactate does not exclude sepsis.",
+    "management": "Call 000, assess ABCDE and glucose, give oxygen if hypoxaemic and consider sodium chloride 0.9% 250 mL IV if hypoperfused, reassessing. Give source-directed IV antibiotics only if equipped and trained and without delaying transfer; ceftriaxone 2 g IV once is an option for selected infections under local guidance, not universal cover.",
+    "disposition": "Immediate ambulance transfer to ED, unless a valid, applicable care plan directs otherwise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Acute confusion, sweating, tremor, drowsiness or seizure, especially with insulin or sulfonylurea use.",
+    "discriminator": "Low capillary glucose during symptoms.",
+    "tests": "Immediate capillary glucose.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If safe to swallow, give glucose 15 g orally; if unable to swallow and IV access and trained staff are available, give glucose 10% 100–200 mL IV according to local protocol. Recheck in 15 minutes.",
+    "disposition": "Call 000 for impaired consciousness, inability to swallow, seizure or persistent hypoglycaemia; sulfonylurea-associated episodes require hospital observation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial weakness, limb weakness, speech disturbance, visual change or impaired coordination.",
+    "discriminator": "Abrupt focal neurological change and a known last-well time; posterior circulation stroke may present atypically.",
+    "tests": "Urgent brain CT and vascular imaging when indicated.",
+    "expected": "Ischaemic change or vessel occlusion may be seen; early CT can be normal.",
+    "management": "Call 000, note last known well, assess glucose and airway, and avoid oral intake until swallowing is assessed.",
+    "disposition": "Immediate ED or stroke-service assessment, including if focal symptoms have resolved."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural haematoma",
+    "features": "Confusion after a fall or head strike, sometimes with headache, drowsiness or focal deficit.",
+    "discriminator": "Recent or unwitnessed trauma, especially with anticoagulant use.",
+    "tests": "Urgent non-contrast brain CT.",
+    "expected": "Subdural blood collection.",
+    "management": "Maintain airway and circulation, communicate anticoagulant use and arrange urgent imaging and specialist-directed management.",
+    "disposition": "Call 000 for ED transfer; urgent neurosurgical consultation if haemorrhage is identified."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delirium superimposed on dementia",
+    "features": "New inattention, withdrawal, sleepiness or fluctuating function in a person with established cognitive impairment.",
+    "discriminator": "A change over hours or days from the person's usual baseline is not explained by dementia progression alone.",
+    "tests": "Collateral baseline assessment and 4AT when stable.",
+    "expected": "Acute change with impaired attention; a 4AT score of 4 or more suggests possible delirium.",
+    "management": "Identify and treat precipitating illness; provide reassurance, familiar support and hearing or vision aids. Do not routinely sedate.",
+    "disposition": "Same-day assessment; call 000 for physiological deterioration or reduced responsiveness. Review cognition and function within 1 week after discharge or sooner if needed."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g orally if safe to swallow; alternatively glucose 10% 100–200 mL IV initially under local protocol if unable to swallow and IV access is available.",
+    "route": "Oral or intravenous",
+    "frequency": "Once initially; repeat treatment if glucose remains below 4.0 mmol/L according to protocol.",
+    "duration": "Acute treatment",
+    "adverse": "Aspiration with unsafe oral administration; IV extravasation injury and hyperglycaemia.",
+    "contraindications": "Do not give orally if consciousness or swallowing is impaired.",
+    "monitoring": "Recheck capillary glucose after 15 minutes; monitor consciousness and IV site. Hypoglycaemia may recur.",
+    "source": "Existing sheet; verify local hypoglycaemia protocol."
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "250 mL IV bolus, then reassess; further fluid guided by perfusion and local protocol.",
+    "route": "Intravenous",
+    "frequency": "Initial bolus; further doses only after reassessment.",
+    "duration": "Acute resuscitation",
+    "adverse": "Fluid overload and pulmonary oedema.",
+    "contraindications": "Use particular caution in heart failure, advanced kidney disease or existing fluid overload.",
+    "monitoring": "Reassess blood pressure, pulse, breathing, oxygen saturation and lung findings after each bolus.",
+    "source": "Existing sheet; verify local sepsis and fluid protocol."
+   },
+   {
+    "drug": "Ceftriaxone",
+    "dose": "2 g IV once initially for selected severe infections where recommended locally.",
+    "route": "Intravenous",
+    "frequency": "Once initially",
+    "duration": "Initial dose; ongoing regimen determined by source, cultures and local guidance.",
+    "adverse": "Rash, diarrhoea, anaphylaxis and Clostridioides difficile infection.",
+    "contraindications": "Previous serious immediate hypersensitivity to ceftriaxone or relevant beta-lactams; assess allergy history.",
+    "monitoring": "Observe for allergy and response; review cultures and antibiotic choice.",
+    "source": "Therapeutic Guidelines: Antibiotic; verify current local sepsis guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected sepsis with acute confusion or deterioration, reduced responsiveness, severe breathing difficulty, collapse, seizure, new focal weakness or major head injury.",
+    "Do not delay emergency transfer for a 4AT, urine test, imaging or blood tests.",
+    "Give food or fluid only if the person is alert and can swallow safely."
+   ],
+   "amber": [
+    "If initially stable, arrange same-day clinical assessment for any acute change in cognition or function.",
+    "Arrange same-day reassessment if confusion persists, intake falls or new symptoms develop; call 000 for rapid or severe deterioration.",
+    "Review pending cultures and other results, including results returned after transfer."
+   ],
+   "green": [
+    "Stay with the resident, speak calmly and provide glasses, hearing aids and familiar support.",
+    "After discharge, arrange GP review within 1 week, or sooner if clinically indicated, and compare cognition and function with baseline.",
+    "Document the episode and review hydration, bowel and bladder care, medicines, mobility and sleep."
+   ]
+  },
+  "pearls": [
+   "Hypoactive delirium may look like tiredness or depression; acute withdrawal or sleepiness is a change requiring assessment.",
+   "A positive urine dipstick or bacteriuria alone does not establish symptomatic UTI.",
+   "Sepsis may occur without fever; a normal lactate or single normal test does not exclude it.",
+   "Consider other existing differentials when guided by findings: skin infection or gastroenteritis, hyperglycaemia or electrolyte disturbance, acute coronary syndrome or arrhythmia, hypoxia from heart failure, pulmonary embolism or respiratory disease, withdrawal, hepatic encephalopathy or uraemia, postictal confusion, meningitis or encephalitis, Wernicke encephalopathy, adrenal crisis, severe thyroid dysfunction and carbon monoxide exposure.",
+   "Assess decision-specific capacity, involve the authorised substitute decision-maker when needed and check applicable advance care documents without delaying urgent care."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Pneumonia, Symptomatic urinary tract infection, Medication adverse effect or toxicity, Subdural haematoma",
+    "clue": "Infection may lack fever, medicine effects may follow renal deterioration, and a subdural bleed may follow an unwitnessed fall."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Sepsis and septic shock, Stroke or transient ischaemic attack",
+    "clue": "Activate ambulance or retrieval early and follow local transfer and sepsis protocols."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Baseline",
+    "q": "What are the resident's usual attention, memory, speech, mobility and ability to manage daily activities?",
+    "why": "Establishes the magnitude of change and detects delirium superimposed on dementia."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When were they last definitely at their usual state, and did the change develop suddenly or over several days?",
+    "why": "Establishes urgency and the last known well time for possible stroke."
+   },
+   {
+    "area": "Attention and behaviour",
+    "q": "Does alertness or attention vary, or are they unusually sleepy, withdrawn, restless or seeing things?",
+    "why": "Identifies fluctuating and hypoactive as well as hyperactive delirium."
+   },
+   {
+    "area": "Immediate deterioration",
+    "q": "Are they difficult to wake, breathing differently, fainting, passing much less urine or looking mottled?",
+    "why": "Identifies immediate threats and possible sepsis."
+   },
+   {
+    "area": "Respiratory infection",
+    "q": "Is there a new cough, sputum, breathlessness, chest discomfort, shivering or fever?",
+    "why": "Looks for pneumonia or another respiratory cause; absence of fever is not reassuring."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Is there new pain on urination, frequency, suprapubic pain or flank pain, rather than only a positive urine test?",
+    "why": "Distinguishes possible symptomatic urinary infection from asymptomatic bacteriuria."
+   },
+   {
+    "area": "Gastrointestinal and skin sources",
+    "q": "Have there been diarrhoea, vomiting, abdominal pain, a new wound, redness or a pressure injury?",
+    "why": "Identifies infection sources and fluid losses."
+   },
+   {
+    "area": "Intake and glucose risk",
+    "q": "How much have they eaten and drunk, and have they received insulin or a sulfonylurea despite missed meals?",
+    "why": "Identifies dehydration and hypoglycaemia risk."
+   },
+   {
+    "area": "Medicines and withdrawal",
+    "q": "What prescribed, non-prescribed or sedating medicines were recently started, increased, missed or stopped, and has regular alcohol use ceased?",
+    "why": "Identifies toxicity or withdrawal; confirm against the administration chart."
+   },
+   {
+    "area": "Neurology and injury",
+    "q": "Has there been a fall or head strike, new facial droop, weakness, speech or vision change, or a seizure? Are they taking an anticoagulant?",
+    "why": "Identifies stroke, intracranial bleeding and seizure-related confusion."
+   },
+   {
+    "area": "Bowel and bladder",
+    "q": "When did they last pass stool and urine normally? Is there straining, overflow soiling, difficulty voiding or new incontinence?",
+    "why": "Looks for faecal impaction or urinary retention."
+   },
+   {
+    "area": "Pain and environment",
+    "q": "Is there untreated pain, disturbed sleep, a recent hospital transfer or a change in room, carers or access to glasses or hearing aids?",
+    "why": "Identifies potentially reversible precipitants and communication barriers."
+   },
+   {
+    "area": "Function and safety",
+    "q": "Can they currently eat, drink, walk and remain safely supervised compared with their usual function?",
+    "why": "Assesses immediate support needs and whether care outside hospital is safe."
+   },
+   {
+    "area": "Preferences and decision-making",
+    "q": "What matters to the resident, who can provide collateral history, and is there an applicable advance care directive or authorised substitute decision-maker?",
+    "why": "Supports decision-specific capacity assessment, communication and proportionate care."
+   }
+  ]
+ }
 }

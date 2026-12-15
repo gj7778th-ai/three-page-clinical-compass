@@ -578,5 +578,432 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Neonatal pneumonia due to group B streptococcus or Gram-negative bacteria, bronchiolitis, pertussis or whooping cough",
+   "clue": "Fever requires urgent hospital assessment; apnoea or poor feeding may be prominent and neonatal dosing is specialist-directed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant with poor growth",
+   "ddx": "Cardiac failure",
+   "clue": "Ask about sweating and fatigue with feeds; assess urgently if respiratory distress or poor perfusion is present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "School-aged child",
+   "ddx": "Mycoplasma pneumoniae or Chlamydia pneumoniae pneumonia",
+   "clue": "A gradual course with persistent cough may raise suspicion for atypical pneumonia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Tuberculosis",
+   "clue": "Ask about tuberculosis exposure, country of origin and persistent cough or poor growth; arrange specialist assessment if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Tuberculosis",
+   "clue": "Ask about duration, destination and close tuberculosis contact when symptoms are prolonged.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the breathing difficulty begin suddenly during eating or play?",
+    "answers": [
+     {
+      "answer": "Yes, especially with choking or unilateral wheeze",
+      "pointsTo": "Foreign-body aspiration",
+      "why": "A sudden onset suggests airway obstruction even if fever develops later."
+     }
+    ]
+   },
+   {
+    "q": "Is there a runny nose followed by diffuse wheeze and feeding difficulty in an infant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bronchiolitis",
+      "why": "The age, viral prodrome and diffuse findings are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Has the child had previous episodes of wheeze that responded to a reliever?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma or viral-induced wheeze",
+      "why": "Recurrent reversible airflow obstruction favours wheeze, although pneumonia can coexist."
+     }
+    ]
+   },
+   {
+    "q": "Is breathing deep and rapid with vomiting, thirst or increased urination?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Metabolic acidosis can cause rapid breathing; check glucose immediately."
+     }
+    ]
+   },
+   {
+    "q": "Is there sweating with feeds, poor growth or reduced feeding without a clear infective prodrome?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cardiac failure",
+      "why": "These clues suggest cardiac disease, particularly in an infant; arrange urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the child immunocompromised, or was the illness recurrent in the same part of the lung?",
+    "answers": [
+     {
+      "answer": "Immunocompromised with progressive respiratory illness",
+      "pointsTo": "Pneumocystis jirovecii pneumonia or invasive fungal infection",
+      "why": "Opportunistic infection requires urgent hospital assessment and specialist testing."
+     },
+     {
+      "answer": "Recurrent focal illness",
+      "pointsTo": "Congenital airway or lung abnormality",
+      "why": "Persistent focal disease warrants paediatric respiratory assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry in room air if safe",
+    "why": "Assess oxygenation and disposition; check probe placement and signal quality.",
+    "positive": "Persistent SpO2 below 92% in this context.",
+    "changes": "Arrange urgent hospital assessment; give oxygen and use ambulance transfer if unstable."
+   },
+   {
+    "test": "Respiratory rate counted for a full minute when settled",
+    "why": "Quantify tachypnoea alongside work of breathing, fever and age.",
+    "positive": "At least 60/min under 2 months, 50/min at 2–11 months or 40/min at 12 months to 5 years.",
+    "changes": "Supports further assessment but does not diagnose pneumonia or determine disposition alone."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Not routine for uncomplicated outpatient pneumonia; consider in hospital for severe illness, uncertainty, suspected complication or failure to improve.",
+    "positive": "Consolidation, pleural fluid or another focal abnormality.",
+    "changes": "May guide hospital management or investigation of a complication; does not reliably identify the pathogen."
+   },
+   {
+    "test": "Pleural ultrasound",
+    "why": "Assess suspected pleural fluid in hospital.",
+    "positive": "Pleural fluid, possibly with septations.",
+    "changes": "Guides paediatric and procedural assessment for possible drainage."
+   },
+   {
+    "test": "Point-of-care blood glucose and blood ketones",
+    "why": "Check promptly if deep rapid breathing, dehydration, vomiting, polyuria or altered consciousness suggests diabetic ketoacidosis.",
+    "positive": "Elevated glucose and ketones.",
+    "changes": "Immediate emergency transfer for assessment and treatment; do not delay transfer for further testing."
+   },
+   {
+    "test": "Nasopharyngeal pertussis PCR",
+    "why": "Test when the cough pattern or exposure suggests pertussis, according to local guidance.",
+    "positive": "Bordetella pertussis detected.",
+    "changes": "Supports treatment, public health notification and contact management; do not delay indicated treatment while awaiting results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Bacterial community-acquired pneumonia, including Streptococcus pneumoniae",
+    "features": "Fever, cough and tachypnoea; focal crackles, bronchial breathing or reduced air entry may be present.",
+    "discriminator": "Focal chest signs and an acutely unwell child support bacterial pneumonia, but do not reliably distinguish it from viral infection.",
+    "tests": "Clinical diagnosis in uncomplicated outpatient cases; no routine chest X-ray required.",
+    "expected": "If imaging is needed for severity, uncertainty or complications, focal consolidation may be seen.",
+    "management": "If bacterial pneumonia is suspected and oral treatment is appropriate, amoxicillin 15 mg/kg orally three times daily, maximum 500 mg per dose, commonly for 5 days; verify local guidance and allergy.",
+    "disposition": "GP review within 24–48 hours; same-day hospital assessment for significant distress, hypoxaemia or inability to hydrate."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral lower respiratory tract infection, including viral pneumonia",
+    "features": "Coryza and cough with fever, often with bilateral or diffuse chest findings.",
+    "discriminator": "A viral prodrome and diffuse findings support a viral illness but do not exclude bacterial coinfection.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated illness.",
+    "expected": "If tested for a specific clinical reason, respiratory viral PCR may detect a virus; this does not exclude bacterial coinfection.",
+    "management": "Frequent fluids and comfort care; antibiotics are not routinely indicated without evidence suggesting bacterial infection.",
+    "disposition": "GP review within 24–48 hours if pneumonia is suspected; urgent assessment if breathing or hydration worsens."
+   },
+   {
+    "tier": "common",
+    "condition": "Bronchiolitis",
+    "features": "Infant with coryza followed by cough, feeding difficulty and diffuse wheeze or crackles.",
+    "discriminator": "Typical infant age and diffuse signs following an upper respiratory prodrome.",
+    "tests": "Clinical diagnosis – no routine investigations required; measure oxygen saturation when assessing severity.",
+    "expected": "Hypoxaemia may be present in severe disease; no characteristic pathogen test is required.",
+    "management": "Support feeding with small frequent feeds; oxygen and feeding support in hospital if needed. Antibiotics and bronchodilators are not routinely indicated.",
+    "disposition": "Home with safety-netting if feeding and breathing are reassuring; same-day hospital assessment for poor feeding, apnoea, significant distress or hypoxaemia."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection",
+    "features": "Nasal congestion, rhinorrhoea, sore throat and cough; chest examination is generally reassuring.",
+    "discriminator": "Predominantly upper respiratory symptoms without persistent increased work of breathing or focal chest signs.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "No investigation is needed for an uncomplicated presentation.",
+    "management": "Fluids and comfort care; antibiotics are not routinely indicated.",
+    "disposition": "Home with deterioration advice; reassess if breathing becomes persistently fast or difficult, intake falls or fever persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma or viral-induced wheeze",
+    "features": "Episodic wheeze, prolonged expiration and increased work of breathing, often with a viral trigger.",
+    "discriminator": "Previous similar episodes or improvement with inhaled bronchodilator supports reversible airflow obstruction.",
+    "tests": "Clinical diagnosis – no routine investigations required in a typical acute episode; assess oxygen saturation and treatment response.",
+    "expected": "Improved wheeze or work of breathing after bronchodilator supports airflow obstruction.",
+    "management": "Use inhaled salbutamol via spacer according to the age-specific acute asthma pathway; escalate promptly if response is inadequate.",
+    "disposition": "ED for severe distress, hypoxaemia or poor response; otherwise arrange GP review and an asthma plan when appropriate."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mycoplasma pneumoniae or Chlamydia pneumoniae pneumonia",
+    "features": "School-aged child with persistent cough, fever and sometimes headache or extrapulmonary symptoms.",
+    "discriminator": "A more gradual course and persistent cough in a school-aged child may suggest atypical pneumonia, but findings are not diagnostic.",
+    "tests": "Consider respiratory PCR if the result will guide management and is available locally.",
+    "expected": "Detection of the suspected organism supports infection in the appropriate clinical context.",
+    "management": "Consider azithromycin when atypical pneumonia is suspected: 10 mg/kg orally on day 1, maximum 500 mg, then 5 mg/kg once daily on days 2–5, maximum 250 mg daily; verify local guidance.",
+    "disposition": "Review within 24–48 hours if managed at home; hospital assessment for significant respiratory compromise or inability to drink."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aspiration pneumonitis or aspiration pneumonia",
+    "features": "Cough or respiratory difficulty after aspiration, or recurrent respiratory illness with swallowing dysfunction.",
+    "discriminator": "A witnessed aspiration event or coughing and choking with feeds points to aspiration.",
+    "tests": "Chest X-ray when indicated by severity, uncertainty or persistent symptoms.",
+    "expected": "Dependent or focal infiltrates may be present; early imaging can be normal.",
+    "management": "Support airway and oxygenation; antibiotics are not automatic for chemical pneumonitis. If aspiration pneumonia is suspected, select treatment with paediatric guidance.",
+    "disposition": "Urgent hospital assessment for respiratory compromise; arrange paediatric and feeding or swallowing assessment for recurrent aspiration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pertussis or whooping cough",
+    "features": "Paroxysmal cough, inspiratory whoop or post-tussive vomiting; young infants may present with apnoea.",
+    "discriminator": "Prolonged paroxysmal cough or a known contact, particularly with incomplete immunisation.",
+    "tests": "Nasopharyngeal pertussis PCR according to local guidance.",
+    "expected": "Bordetella pertussis detected.",
+    "management": "Treat with azithromycin when indicated; for children beyond infancy, 10 mg/kg orally on day 1, maximum 500 mg, then 5 mg/kg once daily on days 2–5, maximum 250 mg daily. Obtain infant-specific advice; notify public health and arrange contact management.",
+    "disposition": "Urgent hospital assessment for infants with apnoea, feeding difficulty or respiratory distress; otherwise review clinically and follow local exclusion guidance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tuberculosis",
+    "features": "Persistent cough, fever, weight loss or poor growth, sometimes with a known exposure.",
+    "discriminator": "Prolonged symptoms plus close contact with infectious tuberculosis or relevant migration or travel exposure.",
+    "tests": "Chest X-ray and tuberculosis testing directed by a specialist.",
+    "expected": "Hilar lymphadenopathy or other compatible chest findings; a positive immune test supports infection but does not alone establish active disease.",
+    "management": "Arrange specialist-directed investigation and multidrug treatment; follow local infection-control advice.",
+    "disposition": "Prompt paediatric or tuberculosis service referral; urgent hospital assessment if significantly unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Empyema or pleural effusion",
+    "features": "Persistent fever, pleuritic pain or worsening respiratory distress during pneumonia; unilateral reduced breath sounds or dullness may occur.",
+    "discriminator": "Persistent fever and asymmetric chest signs suggest a pleural complication.",
+    "tests": "Hospital chest X-ray and pleural ultrasound.",
+    "expected": "Pleural fluid, sometimes loculated or septated.",
+    "management": "Hospital-directed antibiotics and assessment for drainage; do not delay transfer for outpatient imaging.",
+    "disposition": "Same-day ED or paediatric assessment; ambulance if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Foreign-body aspiration",
+    "features": "Sudden cough or choking, unilateral wheeze or reduced air entry; later fever may occur with retained material.",
+    "discriminator": "Abrupt onset during eating or play, even if choking was not witnessed.",
+    "tests": "Chest X-ray may be obtained in hospital; specialist airway assessment if suspicion persists.",
+    "expected": "Air trapping, collapse or a visible object may be seen; a normal X-ray does not exclude aspiration.",
+    "management": "Keep the child calm and arrange urgent airway-capable assessment; bronchoscopy may be required.",
+    "disposition": "ED urgently; call 000 for severe obstruction, cyanosis or inability to maintain the airway."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Deep rapid breathing with vomiting, abdominal pain, dehydration, thirst or increased urination.",
+    "discriminator": "Kussmaul breathing and hyperglycaemia with ketones point to metabolic acidosis rather than primary lung infection.",
+    "tests": "Immediate capillary glucose and blood ketones if available without delaying transfer.",
+    "expected": "Elevated glucose and ketones; hospital blood gas shows metabolic acidosis.",
+    "management": "Arrange emergency transfer; hospital-led fluid, electrolyte and insulin management.",
+    "disposition": "ED immediately; call 000 if unstable, drowsy or rapidly deteriorating."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "amoxicillin",
+    "dose": "15 mg/kg per dose, maximum 500 mg per dose",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "commonly 5 days; verify local guidance",
+    "adverse": "Diarrhoea, nausea, rash; rare anaphylaxis.",
+    "contraindications": "Previous serious immediate penicillin hypersensitivity; clarify the reported reaction.",
+    "monitoring": "Check current weight, calculated volume, tolerance and clinical response within 24–48 hours.",
+    "source": "Royal Children's Hospital Melbourne antimicrobial guidelines; Australian Medicines Handbook Children's Dosing Companion. Verify current local guidance."
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "10 mg/kg on day 1, maximum 500 mg; then 5 mg/kg daily, maximum 250 mg per dose",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "5 days",
+    "adverse": "Nausea and diarrhoea; rare QT prolongation and arrhythmia.",
+    "contraindications": "Macrolide hypersensitivity; caution with QT prolongation or interacting medicines.",
+    "monitoring": "Check indication, cardiac risk, interactions and response; obtain infant-specific prescribing advice.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; Therapeutic Guidelines. Verify indication and current local regimen."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "15 mg/kg per dose, maximum 4 doses or 60 mg/kg in 24 hours; do not exceed adult maximum",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "Short term for discomfort",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; caution with liver disease or malnutrition.",
+    "monitoring": "Check liquid concentration, measured volume and other paracetamol-containing products; infants under 3 months require assessment and age-specific advice.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; verify current product and local guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for blue colour, apnoea, severe breathing difficulty, exhaustion, collapse or difficulty waking.",
+    "Call 000 for shock or rapid deterioration; do not wait for imaging or antibiotic response.",
+    "Go to ED immediately for worsening breathing, inability to drink or markedly reduced urine output.",
+    "Fever in an infant under 3 months requires urgent hospital assessment; use emergency transfer if unwell."
+   ],
+   "amber": [
+    "Seek same-day assessment if medicine or fluids cannot be retained, a new concerning rash develops or the caregiver is worried about deterioration.",
+    "Arrange urgent hospital assessment for persistent room-air SpO2 below 92%, significant chest indrawing, grunting or dehydration.",
+    "Reassess if not improving by 48 hours; consider complications, adherence and alternative diagnoses."
+   ],
+   "green": [
+    "Offer frequent small drinks or breastfeeds and monitor urine output.",
+    "Give prescribed medicines as directed and arrange GP review within 24–48 hours.",
+    "Use caregiver teach-back to confirm the warning signs and review plan."
+   ]
+  },
+  "pearls": [
+   "Work of breathing, oxygenation, alertness and hydration guide disposition more than fever alone.",
+   "A normal oxygen saturation or chest X-ray does not exclude deterioration or an aspirated foreign body.",
+   "Staphylococcus aureus pneumonia, including after influenza, should be considered in a rapidly deteriorating child and requires urgent hospital assessment.",
+   "Neonatal pneumonia, including group B streptococcal or Gram-negative infection, requires urgent hospital assessment and specialist-directed antibiotics.",
+   "Fever without convincing respiratory findings may be urinary tract infection or another source of sepsis; assess for an alternative source.",
+   "Recurrent focal pneumonia warrants paediatric review for a congenital airway or lung abnormality, aspiration or retained foreign body."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Neonatal pneumonia due to group B streptococcus or Gram-negative bacteria, bronchiolitis, pertussis or whooping cough",
+    "clue": "Fever requires urgent hospital assessment; apnoea or poor feeding may be prominent and neonatal dosing is specialist-directed."
+   },
+   {
+    "variant": "Infant with poor growth",
+    "ddx": "Cardiac failure",
+    "clue": "Ask about sweating and fatigue with feeds; assess urgently if respiratory distress or poor perfusion is present."
+   },
+   {
+    "variant": "School-aged child",
+    "ddx": "Mycoplasma pneumoniae or Chlamydia pneumoniae pneumonia",
+    "clue": "A gradual course with persistent cough may raise suspicion for atypical pneumonia."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Tuberculosis",
+    "clue": "Ask about tuberculosis exposure, country of origin and persistent cough or poor growth; arrange specialist assessment if suspected."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Tuberculosis",
+    "clue": "Ask about duration, destination and close tuberculosis contact when symptoms are prolonged."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fever, cough and fast breathing begin, and are they improving, stable or worsening?",
+    "why": "Establishes progression and urgency."
+   },
+   {
+    "area": "Breathing effort",
+    "q": "Have you seen ribs pulling in, grunting, head bobbing, pauses in breathing or a blue colour?",
+    "why": "Identifies respiratory distress or failure."
+   },
+   {
+    "area": "Function",
+    "q": "Can your child speak or cry normally, play and sleep, or are they unusually quiet, drowsy or exhausted?",
+    "why": "Assesses functional impact and severity."
+   },
+   {
+    "area": "Feeding and hydration",
+    "q": "How much are they drinking or breastfeeding compared with usual, and when was the last wet nappy or urine?",
+    "why": "Identifies dehydration and inability to manage at home."
+   },
+   {
+    "area": "Cough character",
+    "q": "Is the cough persistent or in bouts, and is there a whoop or vomiting afterwards?",
+    "why": "A paroxysmal cough pattern suggests pertussis."
+   },
+   {
+    "area": "Sudden onset",
+    "q": "Did coughing or breathing difficulty start suddenly while eating or playing with a small object?",
+    "why": "Raises suspicion of foreign-body aspiration."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Is there a runny nose, sore throat, earache, chest pain, abdominal pain, vomiting or a rash?",
+    "why": "Helps identify a viral prodrome, pleural pain or another fever source."
+   },
+   {
+    "area": "Wheeze history",
+    "q": "Has your child wheezed before, and did a reliever medicine help?",
+    "why": "Supports asthma or viral-induced wheeze."
+   },
+   {
+    "area": "Metabolic red flags",
+    "q": "Has your child been unusually thirsty, urinating more, losing weight or breathing deeply, particularly with vomiting?",
+    "why": "Raises concern for diabetic ketoacidosis."
+   },
+   {
+    "area": "Birth and medical background",
+    "q": "Was your child premature, or do they have heart or lung disease, neurological or swallowing problems, or reduced immunity?",
+    "why": "Identifies risk of severe disease, aspiration or unusual pathogens."
+   },
+   {
+    "area": "Previous and persistent illness",
+    "q": "Have there been previous pneumonias, persistent cough, poor growth or repeated infections in the same part of the chest?",
+    "why": "Suggests an underlying airway, aspiration or immune problem."
+   },
+   {
+    "area": "Infectious exposures",
+    "q": "Has anyone close had a prolonged cough, pertussis, tuberculosis or another respiratory infection; has your child travelled or lived overseas?",
+    "why": "Guides consideration of specific infections and testing."
+   },
+   {
+    "area": "Prevention and environment",
+    "q": "Are vaccinations up to date, and is your child exposed to tobacco smoke or vaping indoors or in the car?",
+    "why": "Identifies prevention needs and respiratory exposures."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "What antibiotic or fever medicines have been given, at what dose and when; has any antibiotic caused a reaction?",
+    "why": "Checks prior treatment, dosing, tolerance and allergy."
+   },
+   {
+    "area": "Caregiver context",
+    "q": "What worries you most, and can you obtain treatment, travel for urgent care if needed and return for review?",
+    "why": "Identifies concerns and practical barriers to a safe disposition."
+   }
+  ]
+ }
 }

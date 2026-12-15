@@ -861,5 +861,393 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Children",
+   "ddx": "Status epilepticus after interruption of antiseizure treatment, Adrenal crisis after interruption of steroid replacement",
+   "clue": "Verify current weight, formulation and the child's emergency plan; use paediatric-specific emergency dosing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Unintentional non-adherence, misunderstanding or recent regimen change, Medication toxicity or drug interaction mistaken for withdrawal",
+   "clue": "Check cognition, the actual administration schedule, polypharmacy and renal function when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Distance, transport cost, pharmacy opening hours or inability to pay",
+   "clue": "Confirm stock and delivery before the next essential dose; arrange urgent transfer if the safe window cannot be met.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Unintentional non-adherence, misunderstanding or recent regimen change",
+   "clue": "Offer a qualified interpreter and verify the active ingredient and strength of any medicine obtained overseas.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicine and formulation do you take, when was your last dose, and when is the next dose due?",
+    "answers": [
+     {
+      "answer": "Insulin, adrenal replacement, an antiseizure medicine or transplant immunosuppression will be unavailable for the next dose",
+      "pointsTo": "Time-critical interruption",
+      "why": "Confirm supply immediately; arrange urgent assessment or transfer if it cannot arrive safely in time."
+     },
+     {
+      "answer": "The medicine and dose cannot be verified",
+      "pointsTo": "Medication reconciliation",
+      "why": "Contact the usual prescriber and pharmacy before an unverified restart."
+     }
+    ]
+   },
+   {
+    "q": "Are you unwell now or have symptoms started since the doses were missed?",
+    "answers": [
+     {
+      "answer": "Prolonged seizure, collapse, stroke symptoms, severe vomiting or confusion",
+      "pointsTo": "Emergency assessment",
+      "why": "Call 000; do not wait for delivery or test results."
+     },
+     {
+      "answer": "Symptoms began after a dose increase or new medicine",
+      "pointsTo": "Medication toxicity or drug interaction mistaken for withdrawal",
+      "why": "Review the dose and interactions rather than assuming interruption is the cause."
+     }
+    ]
+   },
+   {
+    "q": "What is preventing you from obtaining the medicine?",
+    "answers": [
+     {
+      "answer": "Prescription is exhausted, lost or inaccessible",
+      "pointsTo": "Prescription or repeat exhausted, expired, lost or inaccessible",
+      "why": "A verified prescription may resolve the prescription barrier but does not guarantee supply."
+     },
+     {
+      "answer": "The pharmacy has a prescription but collection or delivery is not possible",
+      "pointsTo": "Distance, transport cost, pharmacy opening hours or inability to pay",
+      "why": "Confirm stock and an affordable, reliable way to get it to the patient."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Medicine",
+    "q": "What is the medicine's generic name, strength, formulation and indication? Can you show me the packet?",
+    "why": "Identifies the treatment and avoids formulation errors."
+   },
+   {
+    "area": "Regimen",
+    "q": "What dose do you actually take, by what route and at what times? Has it changed recently?",
+    "why": "Distinguishes the current regimen from an outdated label."
+   },
+   {
+    "area": "Interruption",
+    "q": "When did you last take it, how many doses have you missed, and when is the next dose due?",
+    "why": "Establishes urgency and restart risk."
+   },
+   {
+    "area": "Course",
+    "q": "Have you stopped or restarted it before, and what happened?",
+    "why": "Identifies previous withdrawal, recurrence or restart problems."
+   },
+   {
+    "area": "Symptoms",
+    "q": "How are you feeling now? If you have symptoms, when did they start and how have they changed?",
+    "why": "Relates deterioration to interruption or another cause."
+   },
+   {
+    "area": "Emergency features",
+    "q": "Any seizure, fainting, confusion, new weakness, chest pain, breathlessness, severe vomiting or major bleeding?",
+    "why": "Identifies the need for emergency transfer."
+   },
+   {
+    "area": "Condition-specific risks",
+    "q": "If relevant, do you have thirst, frequent urination, abdominal pain, rising glucose or ketones, or an adrenal sick-day plan?",
+    "why": "Identifies insulin or steroid interruption complications."
+   },
+   {
+    "area": "Restart and dependence",
+    "q": "Is this an opioid, benzodiazepine or supervised medicine? When was the last observed dose, and have you used alcohol or other sedatives?",
+    "why": "Detects withdrawal, intoxication and loss of tolerance."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Did you stop because of side effects, concerns about benefit, or a new medicine or supplement?",
+    "why": "A simple refill may not address the reason for stopping."
+   },
+   {
+    "area": "Verification",
+    "q": "Who usually prescribes and dispenses it, and may we contact them or check your records?",
+    "why": "Supports consented reconciliation; records can be incomplete."
+   },
+   {
+    "area": "Prescription",
+    "q": "Do you have a valid prescription or repeat, and can you access your electronic token?",
+    "why": "Identifies the prescription barrier and suitable lawful options."
+   },
+   {
+    "area": "Access",
+    "q": "Is the problem pharmacy stock, opening hours, transport, cost, road conditions, delivery or phone coverage?",
+    "why": "A prescription alone does not ensure medicine reaches the patient."
+   },
+   {
+    "area": "Practical safety",
+    "q": "Can you store and administer the medicine safely, including refrigeration and any devices or supplies needed?",
+    "why": "Identifies cold-chain and administration barriers."
+   },
+   {
+    "area": "Context and support",
+    "q": "Is pregnancy possible if relevant, or is anyone preventing access? Would you like an interpreter or support person involved?",
+    "why": "Identifies medicine-specific risk and safe, consented support."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation",
+    "why": "Verify the active medicine, formulation, dose, last supply and recent changes with available sources.",
+    "positive": "A discrepancy between the patient's regimen and the prescriber, discharge or dispensing record.",
+    "changes": "Resolve the discrepancy with the usual prescriber or pharmacist before an unsafe restart."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Assess insulin interruption or symptoms of hyperglycaemia.",
+    "positive": "High glucose with elevated ketones; ketones at or above 3.0 mmol/L or concerning symptoms suggest an emergency.",
+    "changes": "Arrange emergency assessment for suspected ketoacidosis; do not delay transfer for testing."
+   },
+   {
+    "test": "INR",
+    "why": "Assess anticoagulation when warfarin monitoring is due or interruption requires review.",
+    "positive": "INR outside the patient's individual target range.",
+    "changes": "Agree on warfarin dosing and repeat INR timing with the treating clinician; do not give an automatic catch-up dose."
+   },
+   {
+    "test": "Creatinine, estimated glomerular filtration rate and electrolytes",
+    "why": "Assess illness or medicine-specific renal and electrolyte risks when indicated.",
+    "positive": "Renal impairment or potassium outside the laboratory range.",
+    "changes": "Review medicine safety and urgency of assessment; testing is not required for every routine refill."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Prescription or repeat exhausted, expired, lost or inaccessible",
+    "features": "The patient has run out of a regular medicine and cannot access a current prescription or repeat.",
+    "discriminator": "The obstacle is prescription availability rather than a confirmed pharmacy stock shortage.",
+    "tests": "Clinical diagnosis – no routine investigations required; reconcile the medicine and prescription status.",
+    "expected": "No usable current prescription or repeat is located.",
+    "management": "After verification and assessment, issue an appropriate prescription or arrange another lawful supply; confirm stock and delivery.",
+    "disposition": "Confirm time-critical supply before the next dose; otherwise review receipt by the agreed delivery date and the regimen within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Distance, transport cost, pharmacy opening hours or inability to pay",
+    "features": "A prescribed medicine cannot be collected or delivered because of a practical access barrier.",
+    "discriminator": "A pharmacy can supply the medicine, but the patient cannot reliably obtain it.",
+    "tests": "Clinical diagnosis – no routine investigations required; confirm pharmacy stock and delivery arrangements.",
+    "expected": "Stock is available but transport, opening hours or cost prevents timely access.",
+    "management": "With consent, coordinate an affordable delivery or authorised local collection; check storage requirements.",
+    "disposition": "Confirm receipt before the next essential dose; escalate urgently if the safe dosing window cannot be met."
+   },
+   {
+    "tier": "common",
+    "condition": "Unintentional non-adherence, misunderstanding or recent regimen change",
+    "features": "Doses are missed because the patient misunderstood or could not organise the current schedule.",
+    "discriminator": "The patient's actual use differs from the verified prescribed regimen without a deliberate decision to stop.",
+    "tests": "Clinical diagnosis – no routine investigations required; compare the patient's account with dispensing and prescriber records.",
+    "expected": "A mismatch between actual use and the current agreed regimen.",
+    "management": "Clarify the regimen using teach-back; arrange a reminder or administration aid if suitable.",
+    "disposition": "Review within 1–2 weeks, or sooner for a time-critical medicine or symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Clonidine withdrawal or rebound",
+    "features": "Missed clonidine followed by rising blood pressure, headache, palpitations or agitation.",
+    "discriminator": "Symptoms and blood pressure rise after interruption of regular clonidine.",
+    "tests": "Blood pressure and pulse assessment.",
+    "expected": "Blood pressure elevated above the patient's baseline, sometimes with tachycardia.",
+    "management": "Urgently verify the clonidine regimen and last dose; obtain prescriber advice on restarting and any subsequent taper.",
+    "disposition": "Same-day clinical assessment; ED for severe symptoms, chest pain, neurological symptoms or suspected hypertensive emergency."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hospital discharge reconciliation error",
+    "features": "The discharge list, dispensing label and patient's understanding contain different doses or formulations.",
+    "discriminator": "The discrepancy began around a recent admission or discharge.",
+    "tests": "Compare discharge summary, current prescriptions and dispensing history with the patient.",
+    "expected": "A conflicting, duplicated or omitted medicine order.",
+    "management": "Contact the hospital team, usual prescriber and pharmacist to agree on the intended regimen before issuing a bridge.",
+    "disposition": "Resolve immediately for time-critical treatment; otherwise arrange GP review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe benzodiazepine withdrawal",
+    "features": "After abrupt interruption of regular benzodiazepine use, marked agitation, tremor, confusion or seizures may occur.",
+    "discriminator": "Symptoms follow a substantial reduction or cessation after sustained use.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A compatible withdrawal history and signs after the last dose.",
+    "management": "Assess intoxication and other substance use; contact the authorised prescriber or alcohol and other drug service for an individualised plan. Do not automatically resume an unverified dose.",
+    "disposition": "ED for severe withdrawal, confusion or seizures; call 000 for a prolonged seizure or repeated seizures without recovery."
+   },
+   {
+    "tier": "rare",
+    "condition": "Transplant rejection following interruption of immunosuppression",
+    "features": "Missed transplant immunosuppression; symptoms depend on the transplanted organ and may initially be absent.",
+    "discriminator": "A transplant recipient has interrupted an individualised immunosuppressant regimen.",
+    "tests": "Transplant-team-directed graft function tests and medicine levels.",
+    "expected": "Graft function may deteriorate or medicine levels may be low; normal findings do not exclude rejection.",
+    "management": "Contact the transplant team immediately; verify the exact immunosuppressant formulation and arrange timely supply. Do not interchange tacrolimus formulations.",
+    "disposition": "Same-day transplant-team advice; ED or urgent transfer if unwell or timely essential supply cannot be secured."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis from interrupted insulin",
+    "features": "Insulin interruption with thirst, polyuria, vomiting, abdominal pain, deep breathing or drowsiness.",
+    "discriminator": "Elevated glucose and ketones in a patient with insulin deficiency.",
+    "tests": "Capillary glucose and blood ketones if immediately available.",
+    "expected": "High glucose with elevated ketones; blood ketones at or above 3.0 mmol/L are concerning.",
+    "management": "Call 000 for suspected ketoacidosis; follow the patient's sick-day plan while awaiting help. Do not delay transfer for testing.",
+    "disposition": "Emergency department by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Status epilepticus after interruption of antiseizure treatment",
+    "features": "A seizure lasting 5 minutes or longer, or repeated seizures without recovery.",
+    "discriminator": "Prolonged or recurrent seizure activity after missed antiseizure medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency treatment.",
+    "expected": "Ongoing seizure activity or failure to recover between seizures.",
+    "management": "Call 000, protect from injury and follow the patient's emergency seizure plan if available; do not put anything in the mouth.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis after interruption of steroid replacement",
+    "features": "Known adrenal insufficiency or adrenal suppression with severe weakness, vomiting, hypotension, collapse or confusion.",
+    "discriminator": "Acute deterioration in a patient dependent on glucocorticoid replacement, especially after interruption or illness.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Compatible acute illness and replacement history; hypotension may be present.",
+    "management": "Call 000; if available and trained, give adult hydrocortisone 100 mg intramuscularly or intravenously immediately. Use the child's emergency plan for paediatric dosing.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke after interruption of anticoagulation",
+    "features": "Sudden facial droop, arm weakness or speech difficulty after anticoagulant interruption.",
+    "discriminator": "Abrupt focal neurological deficit rather than a gradual access problem.",
+    "tests": "Clinical recognition initially; urgent brain imaging in hospital.",
+    "expected": "A new focal neurological deficit; imaging is needed to distinguish stroke type.",
+    "management": "Call 000 and record symptom onset or last-known-well time; do not give an extra anticoagulant dose.",
+    "disposition": "Emergency ambulance transfer to a stroke-capable ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication toxicity or drug interaction mistaken for withdrawal",
+    "features": "New sedation, dizziness, bleeding or other adverse symptoms after a dose change, duplicate medicine or interacting drug.",
+    "discriminator": "Symptoms follow exposure or a regimen change rather than missed doses.",
+    "tests": "Medication reconciliation and targeted tests based on the implicated medicine and symptoms.",
+    "expected": "A dose discrepancy or plausible interaction; relevant tests may show toxicity, such as an above-target INR with warfarin.",
+    "management": "Review and withhold or adjust the implicated medicine when clinically indicated, with prescriber or pharmacist advice.",
+    "disposition": "Same-day assessment for significant symptoms; ED for severe sedation, respiratory depression, major bleeding or collapse."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg for an adult with suspected adrenal crisis",
+    "route": "intramuscular or intravenous",
+    "frequency": "immediately, if available and trained",
+    "duration": "Initial emergency dose; subsequent treatment in emergency care",
+    "adverse": "Hyperglycaemia; emergency treatment should not be delayed.",
+    "contraindications": "Do not withhold for a theoretical contraindication in suspected crisis.",
+    "monitoring": "Clinical response, blood pressure, glucose and electrolytes in an equipped setting.",
+    "source": "Therapeutic Guidelines: Endocrinology; Australian Medicines Handbook"
+   },
+   {
+    "drug": "tacrolimus",
+    "dose": "Individually prescribed; verify exact formulation and regimen with the transplant team.",
+    "route": "oral for the patient's verified oral regimen",
+    "frequency": "According to the verified transplant plan",
+    "duration": "As directed by the transplant team",
+    "adverse": "Nephrotoxicity, tremor, hypertension and hyperkalaemia.",
+    "contraindications": "Hypersensitivity; assess serious interactions.",
+    "monitoring": "Transplant-team-directed trough levels, renal function, potassium and blood pressure.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individual dose guided by the indication and INR; do not give an automatic catch-up dose.",
+    "route": "oral",
+    "frequency": "According to the verified individual plan",
+    "duration": "According to indication and treating clinician",
+    "adverse": "Bleeding.",
+    "contraindications": "Active major bleeding; pregnancy generally requires specialist management.",
+    "monitoring": "Individual target INR, bleeding and interacting medicines.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "clonidine",
+    "dose": "Verify the individual's dose and last dose before restart.",
+    "route": "oral",
+    "frequency": "According to the verified regimen",
+    "duration": "According to the prescriber's plan; taper if appropriate.",
+    "adverse": "Sedation, hypotension and bradycardia; abrupt interruption can cause rebound hypertension.",
+    "contraindications": "Significant bradyarrhythmia or hypersensitivity; assess hypotension.",
+    "monitoring": "Blood pressure, pulse and withdrawal symptoms.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a seizure lasting 5 minutes or longer, repeated seizures without recovery, collapse, new stroke symptoms, severe chest pain, severe breathlessness or major bleeding.",
+    "Call 000 for suspected ketoacidosis or adrenal crisis, including severe vomiting with drowsiness, deep breathing, fainting or confusion.",
+    "If a life-sustaining medicine cannot be obtained within its safe dosing window, urgently coordinate local emergency care, ambulance or retrieval."
+   ],
+   "amber": [
+    "Contact the clinic or urgent local service today if a time-critical medicine will not arrive before the next dose.",
+    "Seek same-day advice for new withdrawal symptoms, rising glucose or ketones, new bleeding or worsening symptoms without emergency features.",
+    "Do not double missed doses or restart after a prolonged interruption without medicine-specific advice."
+   ],
+   "green": [
+    "Confirm the pharmacy has stock, the delivery time and who will receive the medicine.",
+    "For a routine bridge, contact the clinic on the agreed delivery date if it has not arrived; review the regimen within 1–2 weeks.",
+    "Keep an updated medicine list and arrange refills early enough for local transport and freight delays."
+   ]
+  },
+  "pearls": [
+   "A prescription is not the same as medicine in hand: confirm stock, lawful supply, delivery and safe storage.",
+   "State or territory emergency-supply law, PBS Regulation 49 and controlled-drug rules are separate checks.",
+   "Section 100 Remote Area Aboriginal Health Services supply requires an approved service; practice accreditation alone is insufficient.",
+   "An electronic token may be sent to the patient or, with consent, a nominated pharmacy. An Active Script List requires registration and authorised access.",
+   "Document the verified regimen, last dose, legal supply route, contingency and time-bound follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Children",
+    "ddx": "Status epilepticus after interruption of antiseizure treatment, Adrenal crisis after interruption of steroid replacement",
+    "clue": "Verify current weight, formulation and the child's emergency plan; use paediatric-specific emergency dosing."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Unintentional non-adherence, misunderstanding or recent regimen change, Medication toxicity or drug interaction mistaken for withdrawal",
+    "clue": "Check cognition, the actual administration schedule, polypharmacy and renal function when relevant."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Distance, transport cost, pharmacy opening hours or inability to pay",
+    "clue": "Confirm stock and delivery before the next essential dose; arrange urgent transfer if the safe window cannot be met."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Unintentional non-adherence, misunderstanding or recent regimen change",
+    "clue": "Offer a qualified interpreter and verify the active ingredient and strength of any medicine obtained overseas."
+   }
+  ]
+ }
 }

@@ -451,5 +451,395 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Surgical site infection, including superficial incisional infection; Intra-abdominal infection, including anastomotic leak",
+   "clue": "After caesarean birth, assess the wound and abdominal symptoms and liaise promptly with the obstetric team.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Urinary tract infection, including catheter-associated infection; Respiratory infection, including postoperative pneumonia or aspiration pneumonia",
+   "clue": "New confusion or functional decline may be prominent and fever may be muted; assess observations and likely sources.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the operative site becoming more painful or discharging pus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Surgical site infection",
+      "why": "Increasing pain and purulent drainage suggest wound infection."
+     }
+    ]
+   },
+   {
+    "q": "After abdominal surgery, is there worsening abdominal pain, distension or a change in drain output?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anastomotic leak",
+      "why": "A leak can cause peritonitis and rapid deterioration."
+     }
+    ]
+   },
+   {
+    "q": "Is there new breathlessness, pleuritic pain or unilateral leg swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism or deep vein thrombosis",
+      "why": "Recent surgery increases thromboembolic risk."
+     }
+    ]
+   },
+   {
+    "q": "Did fever begin during or soon after a transfusion or triggering anaesthetic?",
+    "answers": [
+     {
+      "answer": "During or soon after transfusion",
+      "pointsTo": "Transfusion reaction",
+      "why": "Fever temporally related to transfusion requires urgent assessment and transfusion-service advice."
+     },
+     {
+      "answer": "During or soon after anaesthesia, with rigidity or rising carbon dioxide",
+      "pointsTo": "Malignant hyperthermia",
+      "why": "This is an anaesthetic emergency."
+     }
+    ]
+   },
+   {
+    "q": "After spinal or epidural anaesthesia, is there severe back pain, headache, neck stiffness, weakness or bladder dysfunction?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Epidural abscess or meningitis following neuraxial procedures",
+      "why": "Neurological or meningeal symptoms require immediate hospital assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial observations and mental state",
+    "why": "Detect deterioration and possible sepsis.",
+    "positive": "Hypotension, tachycardia, tachypnoea, hypoxia, new confusion or worsening observations.",
+    "changes": "Escalate immediately; call 000 for instability."
+   },
+   {
+    "test": "FBC, CRP, electrolytes and creatinine",
+    "why": "Assess inflammatory response and organ function when clinically indicated.",
+    "positive": "Leucocytosis or leucopenia, raised CRP or acute kidney injury; interpret against postoperative trends.",
+    "changes": "Supports assessment and treatment planning; normal early results do not exclude serious infection."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Identify bloodstream infection when sepsis or catheter-associated infection is suspected.",
+    "positive": "Growth of a clinically significant organism.",
+    "changes": "Guides targeted antimicrobials and device management; do not delay antibiotics or transfer."
+   },
+   {
+    "test": "Purulent wound specimen for microscopy and culture",
+    "why": "Identify an organism in a discharging surgical wound.",
+    "positive": "Growth of a pathogen consistent with the clinical infection.",
+    "changes": "Guides antibiotic selection; do not routinely swab a clean, dry wound."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Investigate urinary symptoms or suspected catheter-associated infection.",
+    "positive": "Pyuria and significant growth of a urinary pathogen in an appropriately collected specimen.",
+    "changes": "Guides treatment; bacteriuria alone does not establish symptomatic infection."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Investigate suspected postoperative pneumonia.",
+    "positive": "New focal or dependent pulmonary infiltrate.",
+    "changes": "Supports pneumonia treatment and assessment of severity."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Investigate a suspected postoperative collection or anastomotic leak under surgical direction.",
+    "positive": "Collection, extraluminal gas or contrast leak.",
+    "changes": "Guides urgent surgical source control; do not delay emergency transfer for outpatient imaging."
+   },
+   {
+    "test": "Pulmonary embolism diagnostic pathway and imaging",
+    "why": "Investigate suspected postoperative pulmonary embolism in an appropriate urgent-care setting.",
+    "positive": "Pulmonary arterial filling defect on CT pulmonary angiography, or a diagnostic ventilation–perfusion scan.",
+    "changes": "Guides anticoagulation or other hospital treatment."
+   },
+   {
+    "test": "Stool testing for Clostridioides difficile",
+    "why": "Investigate clinically significant diarrhoea after antibiotics or healthcare exposure.",
+    "positive": "Positive toxin or organism testing interpreted with compatible diarrhoea and local laboratory algorithm.",
+    "changes": "Supports infection-control measures and targeted treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Early postoperative inflammatory response without infection",
+    "features": "Early low-grade fever with otherwise improving recovery and no localising symptoms.",
+    "discriminator": "A benign trajectory supports this diagnosis, but timing alone cannot exclude complications.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Stable observations and reassuring focused examination.",
+    "management": "Hydration and recovery according to the discharge plan; reassess if the course is not reassuring.",
+    "disposition": "GP review within 24 hours; discuss uncertainty with the operating team."
+   },
+   {
+    "tier": "common",
+    "condition": "Surgical site infection, including superficial incisional infection",
+    "features": "Increasing incisional pain, local erythema, warmth or purulent drainage.",
+    "discriminator": "Inflammation and discharge are centred on the incision.",
+    "tests": "Examine the wound; culture purulent drainage.",
+    "expected": "Local wound inflammation or pus; culture may grow a causative organism.",
+    "management": "Discuss wound opening or drainage with the surgical team. If antibiotics are indicated, an adult option for susceptible organisms is flucloxacillin 500 mg orally every 6 hours for 5 days, subject to allergy and local guidance.",
+    "disposition": "Same-day surgical discussion for worsening wound signs; ED if systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection, including catheter-associated infection",
+    "features": "Dysuria, frequency, suprapubic pain or flank pain, sometimes after catheterisation.",
+    "discriminator": "Urinary symptoms or flank tenderness localise the source; catheter-associated symptoms can be less specific.",
+    "tests": "Urine microscopy and culture from an appropriately collected specimen.",
+    "expected": "Pyuria and growth of a urinary pathogen in a patient with compatible symptoms.",
+    "management": "Treat symptomatic infection using local guidance and culture results; review the need for or replacement of a catheter with the treating team.",
+    "disposition": "Same-day assessment for fever with flank pain or systemic symptoms; ED if unstable. Review results within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Respiratory infection, including postoperative pneumonia or aspiration pneumonia",
+    "features": "New cough, sputum, pleuritic pain, breathlessness or hypoxia.",
+    "discriminator": "New respiratory symptoms with focal chest findings or an infiltrate.",
+    "tests": "Oxygen saturation and chest X-ray.",
+    "expected": "Hypoxia or a new pulmonary infiltrate.",
+    "management": "Assess severity and provide antibiotics selected for the syndrome, aspiration risk and local guidance.",
+    "disposition": "Same-day assessment; ED for hypoxia or significant respiratory distress, and 000 if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep incisional or organ-space surgical site infection, abscess or infected haematoma",
+    "features": "Persistent fever and deep operative-site pain or swelling; the superficial wound may appear normal.",
+    "discriminator": "A deep collection or infection involving implanted material requires surgical assessment and possible source control.",
+    "tests": "Blood cultures if systemically unwell; ultrasound or CT as directed by the surgical team.",
+    "expected": "Deep collection on imaging or growth of a pathogen from blood or a deep specimen.",
+    "management": "Urgent surgical assessment for drainage or other source control and source-directed antibiotics.",
+    "disposition": "Same-day surgical or ED assessment; call 000 if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intravascular catheter-associated bloodstream infection",
+    "features": "Fever or rigors with a current or recent vascular catheter, sometimes with line-site inflammation.",
+    "discriminator": "A vascular device with bloodstream infection and no more likely source raises suspicion.",
+    "tests": "Blood cultures, including paired peripheral and line cultures when available and advised.",
+    "expected": "Growth of the same pathogen from blood cultures, with findings supporting a catheter source.",
+    "management": "Hospital-directed IV antibiotics and assessment of the need to remove the line.",
+    "disposition": "Same-day hospital assessment; call 000 for shock or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Clostridioides difficile infection after antibiotic exposure",
+    "features": "New diarrhoea after antibiotics or hospital exposure, sometimes with abdominal pain and fever.",
+    "discriminator": "Clinically significant diarrhoea following a relevant exposure.",
+    "tests": "Stool testing using the local Clostridioides difficile algorithm.",
+    "expected": "Positive test interpreted with compatible diarrhoea.",
+    "management": "Review and stop the precipitating antibiotic if appropriate; oral vancomycin 125 mg every 6 hours for 10 days is an adult option under local guidance.",
+    "disposition": "Same-day assessment if febrile or dehydrated; ED for severe abdominal pain, distension or systemic illness. Review within 24–48 hours."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malignant hyperthermia associated with triggering anaesthetic agents",
+    "features": "Rising carbon dioxide, muscle rigidity, acidosis and hyperthermia during or soon after triggering anaesthesia.",
+    "discriminator": "Rapid anaesthetic-associated hypermetabolism, particularly unexplained rising carbon dioxide and rigidity.",
+    "tests": "Anaesthetic monitoring, blood gas, potassium and creatine kinase in hospital.",
+    "expected": "Hypercapnia and acidosis; potassium and creatine kinase may be elevated.",
+    "management": "Stop triggering agents and activate the malignant hyperthermia protocol, including IV dantrolene under anaesthetic emergency guidance.",
+    "disposition": "Immediate anaesthetic emergency response; call 000 if outside hospital."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intra-abdominal infection, including anastomotic leak",
+    "features": "Worsening abdominal pain, distension, tachycardia, vomiting or abnormal drain output after abdominal surgery.",
+    "discriminator": "Peritonism or enteric drain output after an anastomosis strongly suggests a leak.",
+    "tests": "Urgent surgical assessment and CT abdomen and pelvis as directed by the surgical team.",
+    "expected": "Extraluminal contrast, gas or an intra-abdominal collection.",
+    "management": "Urgent hospital IV antibiotics and surgical or procedural source control.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising soft tissue infection",
+    "features": "Rapidly worsening severe wound pain, spreading skin changes or systemic toxicity.",
+    "discriminator": "Pain disproportionate to early visible changes or rapidly progressive tissue involvement.",
+    "tests": "Urgent surgical assessment; blood tests and imaging only if they do not delay surgery.",
+    "expected": "Operative evidence of necrotic tissue; imaging may show fascial changes or gas.",
+    "management": "Immediate surgical debridement and hospital IV antibiotics according to local guidance.",
+    "disposition": "Call 000 for immediate ED and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis or pulmonary embolism",
+    "features": "Unilateral leg swelling or pain, new breathlessness, pleuritic pain or haemoptysis.",
+    "discriminator": "Pulmonary embolism may occur without obvious leg findings.",
+    "tests": "Urgent validated diagnostic pathway; compression ultrasound for suspected deep vein thrombosis or pulmonary imaging for suspected embolism.",
+    "expected": "Venous thrombus on ultrasound or pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Hospital assessment for anticoagulation, balancing recent surgical bleeding risk; unstable pulmonary embolism needs emergency treatment.",
+    "disposition": "Same-day ED assessment for suspected pulmonary embolism; call 000 if unstable or severely breathless."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug fever or drug hypersensitivity reaction",
+    "features": "Fever after starting a medicine, sometimes with rash, after other causes have been considered.",
+    "discriminator": "A plausible medicine timeline and improvement after withdrawal support the diagnosis; timing alone is insufficient.",
+    "tests": "Clinical assessment; targeted tests to exclude infection and assess organ involvement when indicated.",
+    "expected": "No diagnostic routine test; eosinophilia or organ abnormalities may occur in hypersensitivity.",
+    "management": "Discuss stopping the suspected medicine with the treating team and document the reaction; urgently assess severe rash or organ involvement.",
+    "disposition": "Same-day review if persistent or uncertain; ED for mucosal involvement, extensive rash or systemic deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg adult dose",
+    "route": "Oral",
+    "frequency": "Every 6 hours",
+    "duration": "5 days when indicated, with clinical review",
+    "adverse": "Gastrointestinal upset, rash, hypersensitivity and rarely liver injury.",
+    "contraindications": "Serious penicillin hypersensitivity; assess previous flucloxacillin-associated liver injury.",
+    "monitoring": "Wound response, allergy and culture result.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Vancomycin",
+    "dose": "125 mg adult dose for Clostridioides difficile infection",
+    "route": "Oral",
+    "frequency": "Every 6 hours",
+    "duration": "10 days",
+    "adverse": "Gastrointestinal upset and hypersensitivity; systemic absorption is usually low.",
+    "contraindications": "Previous serious vancomycin hypersensitivity.",
+    "monitoring": "Diarrhoea, hydration and clinical deterioration.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, new confusion, persistent hypotension, severe breathlessness, severe chest pain or rapidly worsening illness.",
+    "Call 000 for rapidly spreading painful wound changes with systemic illness, major bleeding or suspected unstable pulmonary embolism.",
+    "Attend ED immediately for severe or increasing operative-site pain, abdominal distension or new neurological symptoms after neuraxial anaesthesia."
+   ],
+   "amber": [
+    "Contact the GP or operating team the same day for a new or recurrent measured fever, rigors, wound discharge, increasing pain or concerning drain output.",
+    "Seek same-day assessment for new cough or breathlessness, urinary symptoms with fever, or significant diarrhoea after antibiotics."
+   ],
+   "green": [
+    "If assessed as low risk and managed at home, follow the surgical instructions, record temperatures and attend review within 24 hours.",
+    "Return sooner if symptoms worsen; ensure a named clinician follows up outstanding results."
+   ]
+  },
+  "pearls": [
+   "Fever timing alone cannot distinguish normal inflammation from infection; do not attribute fever to atelectasis without seeking another cause.",
+   "Suspected postoperative sepsis requires urgent hospital assessment, appropriately timed antibiotics and source control; do not delay transfer for tests.",
+   "A normal superficial wound does not exclude deep infection or infected prosthetic material.",
+   "Fever during or soon after transfusion requires urgent assessment and transfusion-service advice.",
+   "Severe back pain or neurological symptoms after neuraxial procedures raise concern for epidural abscess; headache and neck stiffness raise concern for meningitis.",
+   "Consider thyroid storm or adrenal crisis when compatible endocrine history and systemic features are present; arrange emergency assessment.",
+   "Clonus and hyperreflexia after serotonergic medicines suggest serotonin toxicity; rigidity after dopamine-blocking medicines suggests neuroleptic malignant syndrome.",
+   "Perioperative myocardial infarction can present atypically; assess new chest symptoms or unexplained deterioration urgently."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Surgical site infection, including superficial incisional infection; Intra-abdominal infection, including anastomotic leak",
+    "clue": "After caesarean birth, assess the wound and abdominal symptoms and liaise promptly with the obstetric team."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Urinary tract infection, including catheter-associated infection; Respiratory infection, including postoperative pneumonia or aspiration pneumonia",
+    "clue": "New confusion or functional decline may be prominent and fever may be muted; assess observations and likely sources."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Procedure",
+    "q": "What operation did you have, when and where, and were there complications or an anastomosis?",
+    "why": "Identifies procedure-specific risks and the treating team."
+   },
+   {
+    "area": "Fever course",
+    "q": "When did the fever start, what was the highest measured temperature, and is it recurring or worsening?",
+    "why": "Establishes the trajectory without assuming timing identifies the cause."
+   },
+   {
+    "area": "Recovery",
+    "q": "Were you improving before the fever, and are you drinking, passing urine and walking as expected?",
+    "why": "Detects deterioration, dehydration and functional decline."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had rigors, marked weakness, confusion, fainting or reduced urine output?",
+    "why": "Identifies possible sepsis or organ dysfunction."
+   },
+   {
+    "area": "Wound",
+    "q": "Is wound pain increasing, or is there spreading redness, swelling, discharge, an unpleasant smell or wound opening?",
+    "why": "Identifies superficial infection or a serious wound complication."
+   },
+   {
+    "area": "Drains and implants",
+    "q": "Are drains or implanted materials present, and has drain volume, colour or smell changed?",
+    "why": "Abnormal drain output or a prosthesis can signal a deep complication."
+   },
+   {
+    "area": "Abdominal symptoms",
+    "q": "After abdominal surgery, is there worsening abdominal pain, distension, vomiting or inability to pass stool or flatus?",
+    "why": "Raises concern for leak, collection or another abdominal complication."
+   },
+   {
+    "area": "Respiratory and thromboembolic symptoms",
+    "q": "Have you developed cough, sputum, breathlessness, pleuritic pain, haemoptysis or one swollen painful leg?",
+    "why": "Distinguishes respiratory infection from possible venous thromboembolism."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Do you have dysuria, frequency, suprapubic or flank pain, retention, or a current or recent urinary catheter?",
+    "why": "Identifies urinary and catheter-associated infection."
+   },
+   {
+    "area": "Diarrhoea and antibiotics",
+    "q": "Have you developed diarrhoea or abdominal cramps, and have you recently taken antibiotics?",
+    "why": "Raises concern for Clostridioides difficile infection."
+   },
+   {
+    "area": "Vascular access",
+    "q": "Do you have or recently had a vascular line, and is its site painful, red or discharging?",
+    "why": "Identifies a possible catheter-associated bloodstream source."
+   },
+   {
+    "area": "Anaesthesia and transfusion",
+    "q": "Did symptoms begin during or shortly after anaesthesia or a transfusion? Was a spinal or epidural used?",
+    "why": "Identifies anaesthetic, transfusion and neuraxial complications."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Since a spinal or epidural, have you had severe back pain, headache, neck stiffness, leg weakness or difficulty controlling your bladder?",
+    "why": "Identifies possible neuraxial infection or neurological compression."
+   },
+   {
+    "area": "Medicines and background",
+    "q": "What new medicines, antibiotics or anticoagulants are you taking, what allergies do you have, and are you immunosuppressed or known to carry resistant organisms?",
+    "why": "Assesses drug reactions, infection risk and treatment constraints."
+   },
+   {
+    "area": "Discharge and access",
+    "q": "What did the discharge plan say, whom can you contact, and do you have transport and support for urgent review?",
+    "why": "Supports a feasible handover and safe disposition."
+   }
+  ]
+ }
 }

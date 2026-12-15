@@ -900,10 +900,408 @@
    "variant": "Older or frail adult",
    "ddx": "Lymphoma symptoms overlap with infection, medication effects, heart failure, malnutrition and other malignancy.",
    "clue": "Use functional assessment, goals and organ reserve to guide shared care; do not attribute deterioration to age alone."
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Diffuse large B-cell lymphoma, small lymphocytic lymphoma/CLL",
+   "clue": "Confirm histology and assess function, frailty, renal function and treatment goals; do not attribute deterioration to age.",
+   "kind": "age-sex"
   }
  ],
  "n": 2855,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What subtype did the biopsy show, and is there a treatment or surveillance plan?",
+    "answers": [
+     {
+      "answer": "Diffuse large B-cell lymphoma or another aggressive subtype",
+      "pointsTo": "Aggressive lymphoma",
+      "why": "Confirm prompt haematology assessment and treatment planning."
+     },
+     {
+      "answer": "Follicular lymphoma under active surveillance",
+      "pointsTo": "Indolent lymphoma",
+      "why": "Observation can be appropriate when disease is asymptomatic and specialist review is planned."
+     }
+    ]
+   },
+   {
+    "q": "Has one lump grown much faster, or have drenching sweats or weight loss developed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible transformation or progression",
+      "why": "Expedited haematology assessment and often repeat biopsy are needed."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a fever, shaking chills or sudden illness during treatment?",
+    "answers": [
+     {
+      "answer": "Yes, including a temperature of 38°C or above",
+      "pointsTo": "Possible neutropenic sepsis",
+      "why": "Immediate oncology or ED assessment is needed without waiting for a blood count."
+     }
+    ]
+   },
+   {
+    "q": "Any new back pain, leg weakness, saddle numbness or bladder or bowel change?",
+    "answers": [
+     {
+      "answer": "Weakness or sphincter change",
+      "pointsTo": "Possible spinal cord or cauda equina compression",
+      "why": "Emergency transfer and urgent MRI are required."
+     }
+    ]
+   },
+   {
+    "q": "After treatment, have you had reduced urine, vomiting, cramps or palpitations?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible tumour lysis syndrome",
+      "why": "Urgent hospital electrolyte, renal and cardiac assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed orthopnoea, ankle swelling or worsening exertional breathlessness after treatment?",
+    "answers": [
+     {
+      "answer": "Yes, particularly after an anthracycline",
+      "pointsTo": "Possible treatment-related cardiomyopathy",
+      "why": "Cardiac assessment is needed rather than assuming deconditioning."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Lymph node or extranodal tissue biopsy with immunophenotyping",
+    "why": "Verify the lymphoma subtype or investigate suspected transformation.",
+    "positive": "A clonal lymphoid proliferation with subtype-specific morphology and markers.",
+    "changes": "Haematology selects treatment and urgency by histology; PET uptake alone does not establish transformation."
+   },
+   {
+    "test": "FBC and differential",
+    "why": "Assess cytopenias and treatment complications.",
+    "positive": "Neutropenia, anaemia or thrombocytopenia; these findings are not specific for lymphoma progression.",
+    "changes": "Guides urgent infection assessment and specialist management; never delay fever transfer for the result."
+   },
+   {
+    "test": "Potassium, phosphate, calcium, urate and creatinine",
+    "why": "Assess suspected tumour lysis or treatment risk.",
+    "positive": "Rising potassium, phosphate, urate and creatinine with falling calcium.",
+    "changes": "Immediate hospital monitoring and specialist-directed treatment."
+   },
+   {
+    "test": "HBsAg, anti-HBc and anti-HBs",
+    "why": "Identify hepatitis B reactivation risk before systemic therapy.",
+    "positive": "HBsAg or anti-HBc positivity indicates current or previous infection.",
+    "changes": "Coordinate HBV DNA testing and specialist prophylaxis or monitoring, especially with anti-CD20 therapy."
+   },
+   {
+    "test": "Haematology-directed PET/CT or CT",
+    "why": "Stage disease or assess concerning focal progression using the modality appropriate to subtype.",
+    "positive": "Nodal or extranodal lesions compatible with lymphoma involvement.",
+    "changes": "Informs staging and biopsy targeting; infection and inflammation can also be PET-avid."
+   },
+   {
+    "test": "Urgent MRI spine",
+    "why": "Investigate suspected malignant spinal cord compression.",
+    "positive": "Epidural mass compressing the cord or cauda equina.",
+    "changes": "Immediate specialist-directed decompression, radiotherapy or other treatment; do not delay ED transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess ventricular function when treatment-related cardiomyopathy is suspected.",
+    "positive": "Reduced left ventricular systolic function.",
+    "changes": "Guides cardiology and oncology management; a normal ECG does not exclude ventricular dysfunction."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Diffuse large B-cell lymphoma",
+    "features": "Rapidly enlarging nodal or extranodal mass; fever, sweats or weight loss may occur.",
+    "discriminator": "Aggressive B-cell lymphoma requiring prompt subtype confirmation.",
+    "tests": "Tissue biopsy with immunophenotyping; haematology-directed PET/CT.",
+    "expected": "Diffuse proliferation of large clonal B cells; PET-avid disease is common.",
+    "management": "Haematology selects potentially curative combination systemic treatment using a verified protocol; no universal GP-prescribed regimen.",
+    "disposition": "Expedited haematology review; ED immediately for compression or acute deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Follicular lymphoma",
+    "features": "Often painless, slowly progressive or waxing and waning lymphadenopathy.",
+    "discriminator": "An asymptomatic patient with low-burden disease may not need immediate treatment.",
+    "tests": "Tissue biopsy with immunophenotyping and specialist staging.",
+    "expected": "Follicular-pattern clonal B-cell lymphoma with characteristic immunophenotype.",
+    "management": "Specialist-led active surveillance when appropriate; symptomatic or higher-burden disease requires subtype-specific treatment.",
+    "disposition": "Haematology follow-up at the agreed interval; expedited review for rapid growth or new B symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Marginal zone lymphoma",
+    "features": "Presentation depends on site: gastric symptoms in gastric MALT disease or splenomegaly in splenic disease.",
+    "discriminator": "Gastric MALT lymphoma can be associated with Helicobacter pylori.",
+    "tests": "Site-specific tissue biopsy; H. pylori testing for gastric MALT lymphoma.",
+    "expected": "Marginal zone lymphoma on tissue; H. pylori may be detected in gastric disease.",
+    "management": "Haematology directs site-specific care; eradicate H. pylori when present using a current local guideline regimen.",
+    "disposition": "Haematology review; coordinate gastroenterology follow-up for gastric disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mantle cell lymphoma",
+    "features": "Frequently presents with widespread nodes, splenomegaly, marrow or blood involvement; gastrointestinal involvement can occur.",
+    "discriminator": "Cyclin D1 expression or a characteristic CCND1 rearrangement supports classification.",
+    "tests": "Tissue biopsy with immunophenotyping and relevant molecular testing.",
+    "expected": "Clonal B cells with mantle cell phenotype, commonly cyclin D1 positive.",
+    "management": "Haematology selects treatment or, for selected indolent presentations, surveillance according to disease and fitness.",
+    "disposition": "Prompt haematology review; urgent assessment for rapid progression or organ compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Small lymphocytic lymphoma/CLL",
+    "features": "Painless lymphadenopathy or splenomegaly, sometimes with lymphocytosis or cytopenias.",
+    "discriminator": "Tissue and blood manifestations belong to the same disease spectrum; treatment is not automatic at diagnosis.",
+    "tests": "Blood FBC and flow cytometry; tissue biopsy when needed for classification.",
+    "expected": "A characteristic clonal B-cell population in blood or tissue.",
+    "management": "Specialist-led observation if asymptomatic without treatment indications; treatment is individualised.",
+    "disposition": "Haematology follow-up as planned; earlier review for progressive nodes, cytopenias or symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Peripheral T-cell lymphoma",
+    "features": "Often rapidly progressive systemic lymphadenopathy, with possible fever, sweats or extranodal disease.",
+    "discriminator": "T-cell immunophenotype distinguishes it from common B-cell lymphomas.",
+    "tests": "Tissue biopsy with expert haematopathology and immunophenotyping.",
+    "expected": "A malignant T-cell proliferation with subtype-specific morphology and markers.",
+    "management": "Urgent haematology selection of subtype-specific systemic therapy using a verified protocol.",
+    "disposition": "Expedited haematology review; ED for acute organ compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphoplasmacytic lymphoma/Waldenström macroglobulinaemia",
+    "features": "Fatigue, neuropathy or mucosal bleeding; headache and blurred vision may indicate hyperviscosity.",
+    "discriminator": "A monoclonal IgM paraprotein with compatible lymphoplasmacytic marrow disease.",
+    "tests": "Serum protein electrophoresis and IgM quantification; haematology-directed marrow biopsy.",
+    "expected": "Monoclonal IgM and lymphoplasmacytic lymphoma in marrow.",
+    "management": "Haematology directs therapy; symptomatic hyperviscosity requires urgent specialist treatment, including consideration of plasma exchange.",
+    "disposition": "Urgent hospital assessment for visual, neurological or bleeding symptoms; otherwise prompt haematology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Burkitt lymphoma",
+    "features": "Extremely rapid mass growth, often with abdominal disease and high tumour burden.",
+    "discriminator": "Very rapid proliferation and substantial spontaneous or treatment-related tumour lysis risk.",
+    "tests": "Urgent tissue biopsy with immunophenotyping and MYC testing; tumour lysis bloods.",
+    "expected": "Highly proliferative lymphoma with characteristic morphology and MYC rearrangement; tumour lysis abnormalities may be present.",
+    "management": "Immediate specialist-directed intensive treatment and tumour lysis prevention with close monitoring.",
+    "disposition": "Immediate haematology coordination, usually hospital assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Primary CNS lymphoma",
+    "features": "New focal neurological deficit, cognitive change or seizure.",
+    "discriminator": "Disease is centred in the CNS and requires specialist tissue diagnosis.",
+    "tests": "Urgent brain MRI and specialist-directed biopsy.",
+    "expected": "CNS lesion with lymphoma demonstrated on tissue.",
+    "management": "Neuro-oncology and haematology direct treatment; avoid empirical corticosteroids before biopsy unless needed for an emergency with specialist advice.",
+    "disposition": "Emergency assessment for acute neurological symptoms; otherwise urgent specialist referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Post-transplant lymphoproliferative disorder",
+    "features": "After transplantation, new lymphadenopathy or extranodal masses may accompany fever or declining graft function.",
+    "discriminator": "Immunosuppression and sometimes EBV-associated lymphoid proliferation after transplant.",
+    "tests": "Tissue biopsy and EBV assessment directed by transplant and haematology teams.",
+    "expected": "A lymphoid proliferation on tissue, with EBV markers positive in some cases.",
+    "management": "Transplant and haematology teams coordinate immunosuppression and disease-directed treatment; do not independently reduce transplant medicines.",
+    "disposition": "Urgent transplant and haematology review; ED for systemic illness or organ compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever, rigors or acute deterioration during myelosuppressive treatment; fever or localising signs may be absent.",
+    "discriminator": "Systemic illness in a patient at risk of neutropenia is an emergency even before the neutrophil count is known.",
+    "tests": "Hospital FBC, blood cultures including line cultures when appropriate, lactate and organ function tests.",
+    "expected": "Neutropenia may be present; cultures may identify a pathogen but can be negative.",
+    "management": "Immediate hospital empiric antipseudomonal IV antibiotics under the local protocol, generally within 60 minutes of presentation; cultures must not delay treatment.",
+    "disposition": "Immediate oncology/ED assessment; call 000 if unstable or rapid safe transport is unavailable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Treatment-related cardiomyopathy",
+    "features": "Progressive exertional breathlessness, orthopnoea or ankle oedema during or after anthracycline exposure.",
+    "discriminator": "Symptoms may be mistaken for cancer-related fatigue or deconditioning.",
+    "tests": "ECG and echocardiography; cardiac biomarkers when clinically indicated.",
+    "expected": "Echocardiography may show reduced ventricular function; ECG may be normal.",
+    "management": "Coordinate heart failure treatment and review of cancer therapy with cardiology and oncology.",
+    "disposition": "ED for severe breathlessness, chest pain, syncope or instability; otherwise prompt cardiology and oncology review."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Trimethoprim/sulfamethoxazole",
+    "dose": "160/800 mg",
+    "route": "Oral",
+    "frequency": "Daily or three times weekly, according to oncology protocol",
+    "duration": "Specialist-defined prophylaxis period",
+    "adverse": "Rash, cytopenias, hyperkalaemia and renal dysfunction; rare severe skin reactions.",
+    "contraindications": "Severe trimethoprim or sulfonamide hypersensitivity; renal adjustment may be required.",
+    "monitoring": "FBC, creatinine and potassium; check interactions, particularly methotrexate and warfarin.",
+    "source": "eviQ Pneumocystis prophylaxis guidance; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Allopurinol",
+    "dose": "300 mg",
+    "route": "Oral",
+    "frequency": "Daily when prescribed for tumour lysis prevention; adjust to renal function and protocol",
+    "duration": "Specialist-defined risk period",
+    "adverse": "Rash, severe cutaneous reactions and liver injury.",
+    "contraindications": "Previous severe allopurinol reaction; major interaction with azathioprine and mercaptopurine.",
+    "monitoring": "Renal function, urate, electrolytes and rash; stop and seek urgent assessment for rash with systemic symptoms.",
+    "source": "eviQ tumour lysis guidance; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Ondansetron",
+    "dose": "4–8 mg",
+    "route": "Oral",
+    "frequency": "Every 8–12 hours as needed for breakthrough nausea, without duplicating scheduled antiemetics",
+    "duration": "As directed by the oncology antiemetic plan",
+    "adverse": "Constipation, headache and QT prolongation.",
+    "contraindications": "Concomitant apomorphine; caution with long QT or electrolyte depletion. Severe hepatic impairment: maximum 8 mg daily.",
+    "monitoring": "Oral intake, hydration and bowel function; ECG and electrolytes if QT risk.",
+    "source": "Australian Medicines Handbook; eviQ antiemetic guidance."
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4 g daily for a healthy adult weighing at least 50 kg",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term as needed",
+    "adverse": "Hepatotoxicity with overdose or duplicate products.",
+    "contraindications": "Individualise the maximum dose for low weight, frailty or hepatic risk.",
+    "monitoring": "Check cumulative dose and temperature before dosing when unwell; do not use to postpone assessment of possible infection.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, confusion, severe chest pain, major bleeding, new paralysis or bladder or bowel dysfunction.",
+    "Fever of 38°C or above during systemic treatment, rigors or sudden illness requires immediate oncology or ED assessment; do not wait for a blood result.",
+    "After CAR-T or bispecific therapy, fever, confusion, speech or handwriting change requires immediate treating-centre assessment.",
+    "Reduced urine with vomiting, cramps or palpitations after treatment may indicate tumour lysis and requires emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day oncology advice for new bruising, petechiae, line redness, shingles, persistent vomiting or inability to drink.",
+    "Report rapidly enlarging nodes, new drenching sweats, unexplained fever, weight loss or declining function promptly.",
+    "Arrange prompt review for progressive breathlessness, orthopnoea or oedema; escalate to ED if severe."
+   ],
+   "green": [
+    "Keep the treatment list, thermometer, emergency number and next review date accessible.",
+    "Follow the specialist surveillance and blood-monitoring plan; ask for clarification if the plan is unclear."
+   ]
+  },
+  "pearls": [
+   "NHL is a group of diseases: confirm the histology, treatment intent and named haematologist.",
+   "Active surveillance is appropriate for selected indolent lymphomas, but rapid focal growth warrants reassessment for transformation.",
+   "Do not give empirical corticosteroids before a necessary diagnostic biopsy unless an emergency is managed with specialist advice.",
+   "Fever can be masked by steroids or antipyretics; an apparently well patient can still have serious infection.",
+   "Screen for hepatitis B before systemic therapy and agree a reactivation plan, particularly with anti-CD20 treatment.",
+   "Avoid GP-initiated serial PET scans solely for reassurance in an asymptomatic survivor."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Burkitt lymphoma, diffuse large B-cell lymphoma",
+    "clue": "Urgent paediatric or adolescent oncology assessment; check for mediastinal compression and tumour lysis."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Diffuse large B-cell lymphoma, small lymphocytic lymphoma/CLL",
+    "clue": "Confirm histology and assess function, frailty, renal function and treatment goals; do not attribute deterioration to age."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "What exact subtype did the biopsy show, when was it diagnosed, and can we obtain the pathology report?",
+    "why": "Histology determines prognosis and treatment."
+   },
+   {
+    "area": "Care plan",
+    "q": "Who is your haematologist, and are you having active surveillance, treatment or post-treatment follow-up?",
+    "why": "Clarifies responsibility and the next review."
+   },
+   {
+    "area": "Course",
+    "q": "When did you first notice lumps or symptoms, and are any sites growing faster over days or weeks?",
+    "why": "Rapid asymmetric growth may indicate aggressive disease or transformation."
+   },
+   {
+    "area": "B symptoms",
+    "q": "Have you had unexplained fever, drenching night sweats or unintentional weight loss, and over what period?",
+    "why": "New systemic symptoms warrant specialist reassessment."
+   },
+   {
+    "area": "Infection",
+    "q": "What was your highest temperature, and have you had rigors, cough, urinary symptoms, line pain or sudden illness?",
+    "why": "Infection during treatment can deteriorate rapidly."
+   },
+   {
+    "area": "Airway and chest",
+    "q": "Any noisy breathing, difficulty swallowing, facial swelling or breathlessness that worsens when lying down?",
+    "why": "May indicate airway or mediastinal compression."
+   },
+   {
+    "area": "Neurology",
+    "q": "Any new back pain, leg weakness, numbness around the saddle area, difficulty passing urine or loss of bowel control?",
+    "why": "Identifies possible cord or cauda equina compression."
+   },
+   {
+    "area": "Tumour lysis",
+    "q": "Since treatment started, have you had vomiting, reduced urine, muscle cramps or palpitations?",
+    "why": "These can accompany dangerous metabolic complications."
+   },
+   {
+    "area": "Treatment exposure",
+    "q": "Which treatments have you received, when was the last dose, and have you had steroids, a transplant, CAR-T or a bispecific antibody?",
+    "why": "Dates and exposures determine likely complications and escalation pathways."
+   },
+   {
+    "area": "Blood and bleeding",
+    "q": "Have you noticed unusual bruising, bleeding, recurrent infections, marked fatigue or breathlessness on exertion?",
+    "why": "May identify treatment-related or disease-related cytopenias."
+   },
+   {
+    "area": "Cardiac effects",
+    "q": "Have you developed ankle swelling, palpitations or breathlessness lying flat, particularly after anthracycline treatment?",
+    "why": "Helps identify possible cardiotoxicity."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescription medicines, prophylaxis, supplements and stopped medicines are you taking, and have you ever had hepatitis B or HIV testing?",
+    "why": "Identifies interactions, missing prophylaxis and reactivation risk."
+   },
+   {
+    "area": "Function and support",
+    "q": "How are fatigue, sleep, mood, work, finances, transport and caring responsibilities affecting daily life and access to care?",
+    "why": "Guides practical support and shared-care planning."
+   },
+   {
+    "area": "Fertility and preferences",
+    "q": "Would you like to discuss fertility preservation, contraception, sexual function or who should be involved in decisions?",
+    "why": "Allows timely, individualised reproductive and support planning."
+   }
+  ]
+ }
 }

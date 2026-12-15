@@ -594,5 +594,377 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Hypovolaemia from reduced intake or non-haemorrhagic fluid losses, Acute kidney injury due to renal hypoperfusion or acute tubular injury",
+   "clue": "Measure output by weight and obtain urgent paediatric advice; children may deteriorate rapidly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Haemorrhage or occult postoperative bleeding, Postoperative urinary retention, Sepsis-associated acute kidney injury",
+   "clue": "Seek urgent obstetric advice and assess bleeding, bladder emptying and infection; also consider pre-eclampsia or HELLP syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Postoperative urinary retention, Acute kidney injury due to renal hypoperfusion or acute tubular injury, Heart failure or other low cardiac output state",
+   "clue": "Assess bladder volume and congestion; reduced kidney reserve and atypical illness can obscure deterioration.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Recent pelvic or urological surgery",
+   "ddx": "Blocked, kinked or displaced urinary catheter, Ureteric injury, ligation or bilateral ureteric obstruction",
+   "clue": "Contact the operating team urgently and seek advice before catheter manipulation.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did you last pass urine, and how much has been collected since surgery?",
+    "answers": [
+     {
+      "answer": "Very little urine has been measured for several hours",
+      "pointsTo": "Persistent postoperative oliguria",
+      "why": "Duration and measured volume determine urgency and whether urine-output criteria for acute kidney injury are met."
+     },
+     {
+      "answer": "Urine has leaked into clothing or around the catheter",
+      "pointsTo": "Unmeasured urine or catheter leakage",
+      "why": "Collection may underestimate output, although catheter blockage can also cause leakage."
+     }
+    ]
+   },
+   {
+    "q": "Do you feel a need to pass urine, have lower abdominal discomfort or dribble after catheter removal?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Postoperative urinary retention",
+      "why": "These features suggest incomplete bladder emptying."
+     }
+    ]
+   },
+   {
+    "q": "Has catheter drainage stopped suddenly, or is there leakage around the catheter?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Blocked, kinked or displaced urinary catheter",
+      "why": "Inspect the drainage system and assess bladder volume."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bleeding, fever, worsening abdominal pain, breathlessness or confusion?",
+    "answers": [
+     {
+      "answer": "Heavy bleeding, severe pain, severe breathlessness or new confusion",
+      "pointsTo": "Haemorrhage, sepsis or another major postoperative complication",
+      "why": "These require immediate emergency assessment and ambulance transfer."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Measured urine output and fluid balance",
+    "why": "Quantify the duration and severity of oliguria and identify unrecorded losses.",
+    "positive": "Adult output below 0.5 mL/kg/hour for 6 hours meets a KDIGO acute kidney injury criterion when reliably measured.",
+    "changes": "Persistent oliguria warrants same-day hospital assessment; do not delay transfer to complete measurement."
+   },
+   {
+    "test": "Bladder scan",
+    "why": "Distinguish retention or catheter drainage failure from low urine production.",
+    "positive": "A large retained bladder volume supports retention or catheter obstruction.",
+    "changes": "Arrange trained decompression or catheter assessment; seek operating-team advice first after recent urethral or urological surgery."
+   },
+   {
+    "test": "Creatinine, urea and electrolytes",
+    "why": "Assess kidney function and potassium against baseline.",
+    "positive": "Creatinine rise meeting KDIGO criteria or elevated potassium supports acute kidney injury or its complications.",
+    "changes": "Urgent hospital management and medication review; severe hyperkalaemia requires emergency treatment."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess for postoperative bleeding or infection.",
+    "positive": "A falling haemoglobin supports bleeding; an abnormal white cell count may support infection.",
+    "changes": "Escalate suspected bleeding or infection to the surgical team; a normal early result does not exclude either."
+   },
+   {
+    "test": "Urinalysis and urine microscopy and culture when infection is suspected",
+    "why": "Look for infection or clues to intrinsic kidney disease.",
+    "positive": "Nitrites or pyuria may support infection; red cell casts suggest glomerular disease.",
+    "changes": "Direct culture-guided infection treatment or urgent renal assessment as appropriate."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess cardiac effects when hyperkalaemia is suspected or confirmed, or cardiac symptoms are present.",
+    "positive": "Peaked T waves, QRS widening or bradyarrhythmia may occur with hyperkalaemia.",
+    "changes": "Escalate immediately; a normal ECG does not exclude dangerous hyperkalaemia."
+   },
+   {
+    "test": "Renal tract ultrasound",
+    "why": "Assess suspected upper tract obstruction or an unclear cause.",
+    "positive": "Hydronephrosis supports upper urinary tract obstruction.",
+    "changes": "Arrange urgent urological assessment; early obstruction can occur without dilatation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Transient physiological postoperative oliguria due to surgical stress or antidiuretic hormone release",
+    "features": "Brief low output soon after surgery, with subsequent spontaneous improvement.",
+    "discriminator": "A short, improving episode without evidence of retention or a complication is compatible; it is not a safe assumption in persistent oliguria.",
+    "tests": "Measured urine output and creatinine if clinically indicated.",
+    "expected": "Output improves and creatinine does not rise on appropriate follow-up.",
+    "management": "Monitor output and clinical status; avoid reflex repeated fluid boluses.",
+    "disposition": "Persistent or unexplained oliguria: same-day hospital assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypovolaemia from reduced intake or non-haemorrhagic fluid losses",
+    "features": "Poor intake, vomiting, diarrhoea or substantial drain losses with thirst or postural symptoms.",
+    "discriminator": "A convincing fluid-loss history and signs of reduced perfusion support volume depletion; no single sign proves fluid responsiveness.",
+    "tests": "Fluid balance, observations and electrolytes and creatinine.",
+    "expected": "Negative fluid balance and possible creatinine rise.",
+    "management": "In a monitored setting, consider sodium chloride 0.9% 250–500 mL IV in an adult, then reassess; avoid repeated boluses without review.",
+    "disposition": "Same-day hospital assessment for persistent oliguria; call 000 for shock."
+   },
+   {
+    "tier": "common",
+    "condition": "Postoperative urinary retention",
+    "features": "Urge to void, suprapubic discomfort or overflow dribbling after anaesthesia or catheter removal.",
+    "discriminator": "A distended bladder despite passing small amounts suggests incomplete emptying.",
+    "tests": "Bladder scan or post-void residual.",
+    "expected": "Large retained bladder volume.",
+    "management": "Arrange bladder decompression by a trained clinician; discuss first with the operating team after recent urethral or urological surgery.",
+    "disposition": "Same-day hospital or surgical assessment for inability to void."
+   },
+   {
+    "tier": "common",
+    "condition": "Blocked, kinked or displaced urinary catheter",
+    "features": "Sudden cessation of drainage, visible tubing kink, leakage around the catheter or suprapubic fullness.",
+    "discriminator": "A correctable drainage-system problem or a full bladder despite a catheter points to catheter dysfunction.",
+    "tests": "Inspect tubing and bag; bladder scan if appropriate.",
+    "expected": "Kink or dependent loop, or retained bladder urine despite the catheter.",
+    "management": "Correct an external kink or bag position and arrange trained catheter assessment; do not blindly manipulate a catheter after recent urological surgery.",
+    "disposition": "Same-day surgical or hospital assessment if drainage does not promptly resume."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute kidney injury due to renal hypoperfusion or acute tubular injury",
+    "features": "Persistent low output following perioperative hypotension or prolonged renal hypoperfusion.",
+    "discriminator": "Creatinine may rise after the initial insult and can be normal early.",
+    "tests": "Serial creatinine, electrolytes, urinalysis and measured urine output.",
+    "expected": "Creatinine rise or sustained low output meeting KDIGO criteria; granular casts may occur with tubular injury.",
+    "management": "Correct the underlying perfusion problem, review nephrotoxins and renally cleared medicines, and monitor potassium and fluid balance.",
+    "disposition": "Same-day hospital assessment; urgent nephrology advice for severe or worsening injury or refractory complications."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication-associated kidney injury",
+    "features": "Recent NSAID or other potentially nephrotoxic exposure; acute interstitial nephritis may follow a new medicine.",
+    "discriminator": "The timing of exposure and kidney-function deterioration helps; rash and eosinophilia are not reliably present.",
+    "tests": "Serial creatinine, electrolytes and urinalysis.",
+    "expected": "Creatinine rises from baseline; pyuria or proteinuria may occur with interstitial nephritis.",
+    "management": "Withhold the suspected offending medicine after clinical review and adjust other medicines for kidney function.",
+    "disposition": "Same-day hospital assessment for suspected postoperative acute kidney injury; nephrology input if worsening or diagnosis is unclear."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heart failure or other low cardiac output state",
+    "features": "New orthopnoea, breathlessness, raised jugular venous pressure, crackles or peripheral oedema.",
+    "discriminator": "Congestion with oliguria makes repeated empiric fluid boluses potentially harmful.",
+    "tests": "Clinical examination, oxygen saturation and chest X-ray in hospital.",
+    "expected": "Pulmonary congestion or oedema may be visible on chest X-ray.",
+    "management": "Avoid repeated empiric fluid loading; arrange monitored assessment and treatment of congestion and its cause.",
+    "disposition": "Same-day hospital assessment; call 000 for severe breathlessness or shock."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ureteric injury, ligation or bilateral ureteric obstruction",
+    "features": "Oliguria or anuria after pelvic or urological surgery, sometimes with flank pain or abdominal fluid.",
+    "discriminator": "Recent surgery near the ureters raises concern even when the bladder is not distended.",
+    "tests": "Urgent surgical assessment and renal tract imaging directed by the surgical team.",
+    "expected": "Hydronephrosis, obstruction or contrast extravasation may be demonstrated; early ultrasound can be normal.",
+    "management": "Arrange urgent urological assessment for imaging and relief or repair of the injury.",
+    "disposition": "Same-day hospital assessment with urgent operating-team and urology involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Haemorrhage or occult postoperative bleeding",
+    "features": "Increasing wound or drain blood, dizziness, tachycardia, hypotension or new abdominal distension.",
+    "discriminator": "Bleeding may be concealed and early observations or haemoglobin can initially be reassuring.",
+    "tests": "Serial observations, full blood count and surgical imaging as directed.",
+    "expected": "Falling haemoglobin or imaging evidence of a haematoma or active bleeding.",
+    "management": "Activate emergency response, arrange immediate surgical haemorrhage control and monitored resuscitation.",
+    "disposition": "Call 000 for heavy bleeding, shock or rapid deterioration; otherwise immediate ED and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis-associated acute kidney injury",
+    "features": "Fever or rigors, wound infection, confusion or impaired perfusion following surgery.",
+    "discriminator": "Oliguria accompanying a suspected infection and acute deterioration suggests sepsis.",
+    "tests": "Observations, creatinine, electrolytes, blood count and cultures as directed by the hospital team.",
+    "expected": "Kidney-function deterioration and possible positive cultures; cultures may be negative.",
+    "management": "Urgent hospital sepsis treatment, including prompt antimicrobials and source control guided by the treating team.",
+    "disposition": "Immediate ED assessment; call 000 for acute deterioration or suspected shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Abdominal compartment syndrome",
+    "features": "Markedly tense abdominal distension, worsening pain, oliguria and physiological deterioration after major abdominal surgery.",
+    "discriminator": "A tense, distended abdomen with progressive organ dysfunction is a surgical emergency.",
+    "tests": "Urgent surgical assessment and intra-abdominal pressure measurement in hospital.",
+    "expected": "Raised intra-abdominal pressure with new organ dysfunction.",
+    "management": "Immediate surgical and critical-care assessment for decompression and support.",
+    "disposition": "Call 000 for rapid deterioration or severe distension; immediate ED and surgical review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Unmeasured urine or catheter leakage",
+    "features": "Wet clothing or bedding, urine outside the collection device, or an incomplete output record.",
+    "discriminator": "Documented collection is low but urine has passed elsewhere.",
+    "tests": "Inspect the collection system and establish a reliable measured urine balance.",
+    "expected": "Previously unrecorded urine loss or leakage is identified.",
+    "management": "Correct collection and document output; assess catheter leakage rather than assuming it is harmless.",
+    "disposition": "Persistent or unexplained low measured output requires same-day hospital assessment; confirm who will review the measurement."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "Adult: 250–500 mL, then reassess",
+    "route": "IV",
+    "frequency": "Single cautious bolus; further fluid only after clinical review",
+    "duration": "Acute monitored resuscitation",
+    "adverse": "Fluid overload, pulmonary oedema and hyperchloraemic acidosis.",
+    "contraindications": "Use particular caution with fluid overload, heart failure or significant kidney impairment.",
+    "monitoring": "Reassess pulse, blood pressure, respiratory status, lung findings, urine output and fluid balance; monitor creatinine and electrolytes.",
+    "source": "Therapeutic Guidelines: Fluid and electrolyte management; verify current local protocol."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe hypotension, new confusion, severe breathlessness, heavy bleeding, chest pain or rapidly worsening severe abdominal pain or distension.",
+    "Do not delay emergency transfer for tests or bladder scanning."
+   ],
+   "amber": [
+    "Attend hospital today for persistent or unexplained very low urine output, inability to void, fever, new flank pain or increasing abdominal distension.",
+    "After assessment, seek review within 24 hours for recurrent low output, increasing swelling or vomiting; seek help sooner for severe deterioration.",
+    "Confirm who will review pending results and when."
+   ],
+   "green": [
+    "If safe while awaiting assessment, record urine and fluid intake without delaying transfer.",
+    "Bring the discharge summary, medicine list and catheter or drain details.",
+    "Do not force large volumes of water or change prescribed medicines without individual advice."
+   ]
+  },
+  "pearls": [
+   "A normal early creatinine does not exclude evolving acute kidney injury.",
+   "Overflow dribbling can coexist with a full bladder.",
+   "Do not assume oliguria always needs more fluid: reassess for congestion and perfusion.",
+   "After recent urethral or urological surgery, contact the operating team before catheter manipulation or replacement.",
+   "Use ISBAR to hand over the operation, observations, urine output, fluid balance, medicines and interventions."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Hypovolaemia from reduced intake or non-haemorrhagic fluid losses, Acute kidney injury due to renal hypoperfusion or acute tubular injury",
+    "clue": "Measure output by weight and obtain urgent paediatric advice; children may deteriorate rapidly."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Haemorrhage or occult postoperative bleeding, Postoperative urinary retention, Sepsis-associated acute kidney injury",
+    "clue": "Seek urgent obstetric advice and assess bleeding, bladder emptying and infection; also consider pre-eclampsia or HELLP syndrome."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Postoperative urinary retention, Acute kidney injury due to renal hypoperfusion or acute tubular injury, Heart failure or other low cardiac output state",
+    "clue": "Assess bladder volume and congestion; reduced kidney reserve and atypical illness can obscure deterioration."
+   },
+   {
+    "variant": "Recent pelvic or urological surgery",
+    "ddx": "Blocked, kinked or displaced urinary catheter, Ureteric injury, ligation or bilateral ureteric obstruction",
+    "clue": "Contact the operating team urgently and seek advice before catheter manipulation."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and quantity",
+    "q": "When did you last pass urine, and approximately how much have you passed in each period since surgery?",
+    "why": "Establish duration and severity."
+   },
+   {
+    "area": "Baseline",
+    "q": "How does this compare with your usual urine volume and frequency?",
+    "why": "Identify a meaningful change."
+   },
+   {
+    "area": "Surgical course",
+    "q": "What operation and anaesthetic did you have, when was it, and were there complications or significant blood loss?",
+    "why": "Identify procedure-specific complications and timing."
+   },
+   {
+    "area": "Retention",
+    "q": "Do you feel an urge to pass urine, lower abdominal fullness or pain, straining, or dribbling?",
+    "why": "Identify retention and overflow."
+   },
+   {
+    "area": "Catheter",
+    "q": "Was a catheter inserted or removed, and has drainage stopped, leaked around it or contained clots?",
+    "why": "Identify catheter malfunction or retention after removal."
+   },
+   {
+    "area": "Unmeasured output",
+    "q": "Could urine have leaked into clothing or bedding or been missed from the collection bag?",
+    "why": "Check whether apparent oliguria reflects incomplete measurement."
+   },
+   {
+    "area": "Intake and losses",
+    "q": "How much have you drunk or received intravenously, and have you had vomiting, diarrhoea, fever or increased drain losses?",
+    "why": "Assess possible volume depletion."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you noticed wound bleeding, blood in a drain, dizziness on standing or increasing abdominal swelling?",
+    "why": "Identify overt or concealed haemorrhage."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, wound redness or discharge, dysuria or new confusion?",
+    "why": "Identify a possible postoperative infection or sepsis."
+   },
+   {
+    "area": "Pain and urinary tract injury",
+    "q": "Is there new or worsening abdominal or flank pain, or persistent fluid leaking from the wound or drain?",
+    "why": "Identify obstruction, urinary leak or another surgical complication."
+   },
+   {
+    "area": "Congestion",
+    "q": "Are you more breathless, unable to lie flat, or developing leg swelling?",
+    "why": "Identify possible cardiac dysfunction or fluid overload."
+   },
+   {
+    "area": "Kidney and cardiac history",
+    "q": "Have you had kidney disease, prior acute kidney injury, heart failure, diabetes or problems emptying your bladder?",
+    "why": "Identify reduced renal reserve and relevant causes."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Which prescribed medicines, painkillers and supplements have you taken, including NSAIDs, diuretics, opioids or recent contrast?",
+    "why": "Identify nephrotoxic, volume-depleting and retention-associated exposures."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Are you able to drink, manage the catheter if present and get to hospital, and who can support you?",
+    "why": "Make a safe, practical transfer and follow-up plan."
+   }
+  ]
+ }
 }

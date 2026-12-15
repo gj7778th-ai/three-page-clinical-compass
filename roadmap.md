@@ -8,7 +8,7 @@
 - Subscription tiers: owner said leave the current two plans for now (13 Dec); four-tier version on hold
 - Owner 14 Dec: colour-coded differentials box (common / rare / very rare / not-to-miss / masquerades) with features, tests, treatment; full medicine details as earlier sheets.
 - Owner 14 Dec: rewrite short CCE/OSCE case narratives and attach real exam material (needs AI credit).
-- Template rewrite (add-only): resuming in batches of ~100 via TPL_LIMIT + merge-template-batch.mjs; 2,354 sheets left at 14 Dec.
+- Template rewrite (add-only): run5 added and saved 454 validated updates; 40 generation errors and 2 held outputs remain to retry. Other unfinished templates are checked before each run.
 - History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
 - KFP: put the full-length cases into the KFP practice bank so no case shows a one-line stem (owner 13 Dec 2026).
 - [ ] Step 11 Clinical Decision Matrix (5 coloured groups × 5 columns, owner upload 14 Dec) — needs AI writing credit for per-row columns; background sheet run stopped (exit 3).
