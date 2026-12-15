@@ -55,4 +55,5 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 
 ## Book-based exam items (owner 15 Dec 2026)
 - Crash Course SBAs/EMQs, Crash Course research, Oxford Assess (specialties, surgery): new narratives and names, shuffled options, matched to AMC / GMC (PLAB) / MCCQE (nac) topics — in progress
-- [ ] Owner/editor search for MCQs, EMQs, KFPs flagged for review/editing
+- [x] Owner/editor search for flagged MCQs, EMQs, KFPs (/exam-review)
+- [ ] PRIORITY: finish the remaining presentation sheets (30 updates left) and any unwritten presentations

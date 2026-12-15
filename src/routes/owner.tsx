@@ -50,7 +50,7 @@ function OwnerPage() {
         <section aria-label="Owner dashboard" className="mt-8">
           <h2 className="mb-3 font-display text-2xl font-bold">Owner dashboard</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {([["/book", "📖 The Book – open any sheet to review, edit, save or delete"], ["/review", "📥 Review queue – approve recovered drafts"], ["/reference-updates", "🔄 Reference updates – yearly source check"], ["/atlas-dashboard", "📊 Sheet coverage – written and missing sheets"], ["/procedures", "🩺 Procedures atlas"], ["/exam-studio", "🎓 Exam Studio"]] as const).map(([to, label]) => (
+            {([["/book", "📖 The Book – open any sheet to review, edit, save or delete"], ["/review", "📥 Review queue – approve recovered drafts"], ["/reference-updates", "🔄 Reference updates – yearly source check"], ["/atlas-dashboard", "📊 Sheet coverage – written and missing sheets"], ["/procedures", "🩺 Procedures atlas"], ["/exam-studio", "🎓 Exam Studio"], ["/exam-review", "🔎 Questions needing review – flagged MCQs, EMQs, KFPs"]] as const).map(([to, label]) => (
               <Link key={to} to={to} className="rounded-lg border bg-card p-4 font-semibold hover:border-primary hover:bg-secondary">{label}</Link>
             ))}
           </div>

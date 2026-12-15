@@ -41,7 +41,7 @@ export async function rewriteOne(root, id, tpl) {
     mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify({ ageSexVariants: rows })); return { id, ok: 'variants', n: rows.length };
   }
   if (isComplete(sheet.template, sheet.presentation) && !process.env.FORCE) return { id, skipped: 'has template' };
-  const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } },
+  const r = await generateResponse({ model: MODEL, instructions: RULES(tpl), text: { format: { type: 'json_object' } }, max_output_tokens: 32000,
     input: [{ role: 'user', content: `Return JSON. EXISTING SHEET:\n${JSON.stringify(sheet)}` }] });
   const t = JSON.parse(textOf(r)); t.template = tpl;
   const held = checkTemplate(t, sheet.presentation); if (held.length) return { id, held };

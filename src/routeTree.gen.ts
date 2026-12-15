@@ -20,6 +20,7 @@ import { Route as ClinicalPlatesRouteImport } from './routes/clinical-plates'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as EmergenciesRouteImport } from './routes/emergencies'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
+import { Route as ExamReviewRouteImport } from './routes/exam-review'
 import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as ForewordRouteImport } from './routes/foreword'
 import { Route as FreebiesRouteImport } from './routes/freebies'
@@ -124,6 +125,11 @@ const EmergenciesRoute = EmergenciesRouteImport.update({
 const ExamBankRoute = ExamBankRouteImport.update({
   id: '/exam-bank',
   path: '/exam-bank',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamReviewRoute = ExamReviewRouteImport.update({
+  id: '/exam-review',
+  path: '/exam-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamStudioRoute = ExamStudioRouteImport.update({
@@ -390,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
   '/freebies': typeof FreebiesRoute
@@ -453,6 +460,7 @@ export interface FileRoutesByTo {
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
   '/freebies': typeof FreebiesRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
   '/freebies': typeof FreebiesRoute
@@ -582,6 +591,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
     | '/freebies'
@@ -645,6 +655,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
     | '/freebies'
@@ -708,6 +719,7 @@ export interface FileRouteTypes {
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
     | '/freebies'
@@ -772,6 +784,7 @@ export interface RootRouteChildren {
   ContentsRoute: typeof ContentsRoute
   EmergenciesRoute: typeof EmergenciesRoute
   ExamBankRoute: typeof ExamBankRoute
+  ExamReviewRoute: typeof ExamReviewRoute
   ExamStudioRoute: typeof ExamStudioRoute
   ForewordRoute: typeof ForewordRoute
   FreebiesRoute: typeof FreebiesRoute
@@ -900,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/exam-bank'
       fullPath: '/exam-bank'
       preLoaderRoute: typeof ExamBankRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-review': {
+      id: '/exam-review'
+      path: '/exam-review'
+      fullPath: '/exam-review'
+      preLoaderRoute: typeof ExamReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam-studio': {
@@ -1279,6 +1299,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContentsRoute: ContentsRoute,
   EmergenciesRoute: EmergenciesRoute,
   ExamBankRoute: ExamBankRoute,
+  ExamReviewRoute: ExamReviewRoute,
   ExamStudioRoute: ExamStudioRoute,
   ForewordRoute: ForewordRoute,
   FreebiesRoute: FreebiesRoute,
