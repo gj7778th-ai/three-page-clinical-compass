@@ -139,3 +139,12 @@ Sources checked include the RCH paediatric DKA and vomiting guidelines, EAN/PNS 
 - [x] Latest feedback changes, audit, queue export, tests and build passed in [run 60](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49548111079). Continue reviewing the exported queue and remaining formats.
 
 Quiz scoring now excludes explicitly conflicting questions from the displayed total as well as progress tracking. The queue flags missing option feedback and explicit label/key conflicts. It precedes scenario deduplication and does not assess clinical correctness. Cases without flags still need clinical review.
+
+## Batch 11 continuation
+
+- [x] Expand KFP-005 through KFP-024 with case-specific options, feedback, explanations and references. Preserve original identifiers and required selection counts.
+- [x] Address emergency assessment and escalation for cauda equina syndrome, sepsis, ACS, ectopic pregnancy, asthma, giant cell arteritis, hyperkalaemia, postpartum haemorrhage, stroke, anaphylaxis, severe foot infection, postpartum psychosis and acute limb ischaemia.
+- [ ] Confirm [run 80](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49550061637) audit, tests and build.
+- [ ] Obtain independent physician review of the revised cases, including medication use and local escalation pathways.
+
+References are linked in each case overlay. The revisions are educational drafts. Continue the remaining case-by-case review across formats.
