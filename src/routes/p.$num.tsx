@@ -25,7 +25,7 @@ import type { Presentation } from "@/lib/presentations";
 function PresentationBody({ p }: { p: Presentation }) {
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
-  if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
+  if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /><ClinicalModules p={p} /></div>;
   return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && !isRequestPresentation(p.number, p.presentation) && <SheetThree p={p} />}<SheetFour p={p} /></>;
 }
 

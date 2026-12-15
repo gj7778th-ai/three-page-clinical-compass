@@ -30,6 +30,7 @@ export function ClinicalModules({ p }: { p: Presentation }) {
 export function ModifiedPresentation({ p }: { p: Presentation }) {
   const category = classifyPresentation(p);
   const matrix = matrixFor(p);
+  const historyQuestions = (p as Presentation & {template?: {historyQuestions?: {area:string;q:string;why:string}[]}}).template?.historyQuestions;
   const purpose = substantive(p.objectives);
   const questions = substantive(p.openingQuestions);
   const background = substantive(p.riskFactors);
@@ -48,10 +49,12 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
     <header className="border-b pb-5"><p className="font-semibold text-primary">Type {category} — {CATEGORY_LABELS[category]}</p><h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>{p.subtitle && <p className="mt-4">{p.subtitle}</p>}</header>
     <div className="mt-5 space-y-5">
       <SafeTop><AdminOpening p={p} /></SafeTop>
-      <ClinicalModules p={p} />
-      <AdaptiveHistory p={p} />
+
       {purpose.length > 0 && <Sec title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
-      {questions.length > 0 && <Sec title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
+      {questions.length > 0 && <Sec n="2" title="Purpose, context and clarification questions" color="teal"><Ticks items={questions.map(r => typeof r === "string" ? r : `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
+      {!!historyQuestions?.length && <Sec title="Targeted questions and relevance" color="teal"><div className="overflow-x-auto"><table className="grid-t w-full"><thead><tr><th>Area</th><th>Question to ask</th><th>Why it matters</th></tr></thead><tbody>{historyQuestions.map((h,i)=><tr key={i}><td>{h.area}</td><td>{h.q}</td><td>{h.why}</td></tr>)}</tbody></table></div></Sec>}
+      <AdaptiveHistory p={p} />
+      <ClinicalModules p={p} />
       {background.length > 0 && <Sec title="Relevant background and risk assessment" color="purple"><Ticks items={background.map(r => `${r.group}: ${r.detail}`)} /></Sec>}
       {!!matrix?.decisionRows?.length && <Sec n="11" title="Assessment, decision and action matrix" color="blue"><Step11Matrix rows={matrix.decisionRows} professional /></Sec>}
       {!matrix?.decisionRows?.length && !!matrix?.ddxRows?.length && category !== "A" && <Sec n="11" title={category === "C" ? "Assessment, decision and action matrix" : "Clinical and safeguarding decision matrix"} color="blue"><Step11Matrix rows={matrix.ddxRows} professional={category === "C"} /></Sec>}
