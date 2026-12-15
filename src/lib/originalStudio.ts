@@ -22,7 +22,7 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
   if (fmt === 'stamps') {
     // Owner 11 Dec 2026: rural GP opening and three clear viva questions; the source file stays byte-preserved.
     const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>> : {})).catch(() => ({}));
-    return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks, rewriteMarking: o.marking } : row, fmt); });
+    return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>)[String(row['id'])]; return originalItem(o ? { ...row, ...o, id: row['id'], original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks, rewriteMarking: o.marking } : row, fmt); });
   }
   if (fmt === 'cce') {
     // Authored rubrics preserve the original case identifiers.
