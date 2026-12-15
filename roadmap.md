@@ -38,3 +38,14 @@
 - AMC unusual, AMC common, CCFP 105, PLAB, MCCQE, NZREX topics in MCQ/EMQ/KFP/OSCE/CCE (plan 15 Dec)
 
 - Medical statistics chapter (Evidence-Based Medicine) + MCQs/EMQs from the uploaded "Crash Course: Medical Research, Audit and Teaching" PDF (project uploads) — on hold until owner asks
+
+## Source books for exam items (on hold until owner asks; files in project uploads)
+Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only, reworded in own words with named patients, no sources shown, no copied stems/options, original stations never replaced, same quality gates.
+- Modbury_ED_Clinical_Guidelines_July_2010.pdf
+- AMC_Clinical_Exam_Stations_List_387_Practice_Stations-3.pdf
+- 478944555-Handbook-of-Multiple-Choice-Questions.pdf
+- dokumen.pub_crash-course-medical-research-audit-and-teaching-…-2.pdf
+- dokumen.pub_crash-course-1000-sbas-and-emqs-for-medical-finals-2.pdf
+- clinical-medicine-3nbsped-9780198812968-0198812965_compress-4.pdf
+- oxford-assess-and-progress-clinical-specialties-4nbsped-…_compress_1-3.pdf
+- oxford-assess-and-progress-clinical-surgery-9780199696420_compress-3.pdf
