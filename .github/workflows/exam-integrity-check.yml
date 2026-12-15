@@ -1,0 +1,18 @@
+name: Exam integrity checks
+on:
+  push:
+    branches: [audit/exam-integrity-2026-12-15]
+    paths: [.github/workflows/exam-integrity-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
