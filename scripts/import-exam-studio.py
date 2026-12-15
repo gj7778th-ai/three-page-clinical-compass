@@ -361,6 +361,11 @@ def main(dirs):
     apply_pads(pools, pads)
     apply_explanations(pools)
     orig_rw = apply_rewrites(pools)
+    for f in sorted(glob.glob("drafts/ai-generated/exam/mcq-fix-*.json")):  # owner 15 Dec 2026: flagged-MCQ repairs by key
+        fx = {r["key"]: r for r in json.load(open(f)).get("fix", [])}
+        for it in pools["mcq"].values():
+            r = fx.get(it.get("repair_key"))
+            if r and len(r["options"]) == 5: it["scenario"], it["options"], it["fixed_answer"] = r["scenario"], r["options"], True
     import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
     blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
     if blocking and DROP_BLOCKED and not REPORT_ONLY:

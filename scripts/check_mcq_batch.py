@@ -41,7 +41,7 @@ def check(items, snap):
     for it in items:
         k = it.get("repair_key") or str(it.get("id"))
         p, old = problems(it), snap.get(k)
-        if old and old["answer"] is not None and answer(it) != old["answer"]:
+        if old and old["answer"] is not None and answer(it) != old["answer"] and not it.get("fixed_answer"):
             blocking.append((k, f"correct answer changed: {old['answer']!r} -> {answer(it)!r}"))
         had = {kind(r) for r in old["problems"]} if old else set()
         for r in p:

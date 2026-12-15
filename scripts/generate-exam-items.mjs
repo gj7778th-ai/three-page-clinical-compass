@@ -277,6 +277,31 @@ if (process.argv.includes('--lengthen-units')) {
   process.exit(0);
 }
 // --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
+// --fix-flagged (owner 15 Dec 2026): repair MCQs flagged by check_mcq_batch.py — scenario 45-95 words, 5 short similar-length choices (each <=90 chars, correct not the longest); same answer meaning, same correct_index. Output mcq-fix-*.json applied by the importer by key.
+if (process.argv.includes('--fix-flagged')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq;
+  const all = []; for (let k = 1; k <= idx.chunks; k++) all.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const bad = (sc, o, ci) => { const L = o.map((x) => String(x).length); const rest = L.filter((_, n) => n !== ci).sort((a, b) => a - b); return wc(sc) < 45 || wc(sc) > 95 || o.length !== 5 || Math.max(...L) > 90 || Math.max(...L) > 2.5 * Math.max(1, Math.min(...L)) || new Set(o.map((x) => String(x).toLowerCase().replace(/\W+/g, ' ').trim())).size < o.length || (L[ci] > 1.6 * rest[rest.length - 1] && L[ci] - rest[rest.length - 1] > 15); };
+  const doneFile = resolve('drafts/ai-generated/mcq-fix-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = all.filter((e) => e.repair_key && !e.img && !done.has(e.repair_key) && Array.isArray(e.options) && bad(e.scenario, e.options, e.correct_index));
+  console.log(JSON.stringify({ fix_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `${RULES}\n\nRepair each MCQ below. Rules: scenario one paragraph of 50-90 words (3-6 printed lines), keep the patient's name, age, sex and key facts, never name or hint the answer; exactly 5 options, each 2-12 words and at most 80 characters, all the same grammatical form and similar length (longest at most twice the shortest), the correct option NOT the longest; keep the same clinical meaning for every option and keep the correct one at the same position. Return JSON {"items":[{"n":<index>,"scenario":"...","options":["..",".."]}]}.\n\n${batch.map((x, i) => `${i}. SCENARIO: ${x.scenario}\nQUESTION: ${x.question ?? x.lead_in ?? ''}\nOPTIONS: ${JSON.stringify(x.options)}\nCORRECT POSITION: ${x.correct_index}`).join('\n\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = [];
+      for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const op = (o.options ?? []).map((t) => String(t).trim()); const sc = String(o.scenario ?? '').trim(); if (x && op.length === 5 && !/\n/.test(sc) && !bad(sc, op, x.correct_index) && !giveaway(sc, op[x.correct_index])) rows.push({ key: x.repair_key, scenario: sc, options: op }); }
+      if (rows.length) writeFileSync(resolve(OUT, `mcq-fix-${Date.now()}.json`), JSON.stringify({ fix: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.repair_key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ fix: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 if (process.argv.includes('--lengthen')) {
   const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
@@ -571,7 +596,10 @@ const SBA = process.argv.includes('--sba');
 const TOPIC_N = String(arg('--topics', '')).split(',').filter(Boolean), NO_IMPORT = process.argv.includes('--no-import');
 const sheetTopic = (n) => { const p = JSON.parse(readFileSync(`src/data/pres/${n}.json`, 'utf8')); const dd = JSON.stringify(p.differentials ?? []).slice(0, 1500), mg = JSON.stringify(p.conditionMgmt ?? []).slice(0, 1500); return { id: `P#${n}`, g: p.chapter?.replace(/^@/, '') || 'general practice', t: `the presentation "${p.title}". Base the clinical facts on this sheet content (Australian GP): differentials ${dd}; management ${mg}` }; };
 // --bank <id> (owner 12 Dec 2026): exam-specific sub-bank items; topics drawn from scripts/exam-bank-topics.json (owner upload lines, reworded by the writer), tagged exams:[id].
-const BANK = arg('--bank', null), BANK_T = BANK ? JSON.parse(readFileSync('scripts/exam-bank-topics.json', 'utf8'))[BANK] ?? [] : [];
+const BANK = arg('--bank', null), BANK_ALL = BANK ? JSON.parse(readFileSync('scripts/exam-bank-topics.json', 'utf8'))[BANK] ?? [] : [];
+// --gaps <csv>: only topics with zero items in this format in the coverage list (scripts/exam-topic-coverage.mjs) — owner 15 Dec 2026, gaps first.
+const GAPS = arg('--gaps', null);
+const BANK_T = GAPS && BANK ? (() => { const rows = readFileSync(GAPS, 'utf8').split('\n').map((l) => l.match(/"((?:[^"]|"")*)"/g)?.map((c) => c.slice(1, -1).replace(/""/g, '"')) ?? []); const col = rows[0].indexOf(fmt.toUpperCase()); return rows.slice(1).filter((r) => r[0] === BANK.toUpperCase() && r[col] === '0').map((r) => r[1]); })() : BANK_ALL;
 const BANK_STYLE = { amc: 'AMC Clinical station: 2 minutes reading then an 8-minute task at internship-entry standard; candidate instructions, information released only when asked, examination findings, results, model answer, marking domains and critical safety errors; Australian setting.', plab2: 'PLAB 2 station: 8 minutes, Foundation Year 2 standard, UK NHS setting, strong communication and safe-prescribing focus.', nac: 'Canadian NAC OSCE station: residency-entry standard, Canadian setting, social determinants and capacity where relevant.', nzrex: 'NZREX Clinical station: internship-entry standard, New Zealand setting, communication, professionalism and Māori/Pacific cultural safety where relevant.', mrcgp: 'MRCGP SCA consultation: 12 minutes, independent UK GP, multimorbidity, uncertainty, safeguarding and continuity.', 'mrcgp-int': 'MRCGP International clinical case: family physician in South Asia or similar region, local infections, cultural and family context.', fracgp: 'RACGP CCE case: 15 minutes, independent Australian GP, individualised management, prescribing safety and MBS/PBS context.', facrrm: 'ACRRM StAMPS scenario: you are a rural GP in a small clinic; exactly 3 progressive questions (Q1 recognition and focused history; Q2 examination, bedside tests and first treatment; Q3 change and retrieval/communication).', frnzcgp: 'RNZCGP GPEP case: New Zealand GP, equity, Hauora Māori, whānau-centred care.', ccfp: 'CCFP simulated office oral: 15 minutes, Canadian family physician, patient-centred method (feelings, ideas, function, expectations), preventive care.' };
 const SHEET_TOPICS = TOPIC_N.filter((n) => existsSync(`src/data/pres/${n}.json`)).map(sheetTopic);
 for (let c = 0; c < calls; c++) {
