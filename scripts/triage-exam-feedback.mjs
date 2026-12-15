@@ -37,7 +37,7 @@ for (const format of ["kfp", "cce", "osce", "stamps"]) {
 const originals = read("public/studio-original/kfp.json");
 const patches = read(join(root, "kfp-original-rewrite.json"));
 const originalIds = new Set(originals.map(row => row.id));
-const generated = readdirSync(root).filter(f => /^kfp-[0-9]+\\.json$/.test(f))
+const generated = readdirSync(root).filter(f => /^kfp-[0-9]+\.json$/.test(f))
   .flatMap(f => read(join(root, f)).items).filter(row => !row.id || !originalIds.has(row.id));
 const displayed = [
   ...originals.map(row => ({ ...row, ...(patches[row.id] ?? {}), correct_indices: patches[row.id]?.correctIndices ?? row.correctIndices })),
@@ -53,7 +53,7 @@ for (const row of displayed) {
     continue;
   }
   const keys = row.correct_indices ?? [];
-  if (notes.some((n, i) => (/^correct\\s*:/i.test(n) && !keys.includes(i)) || (/^incorrect\\s*:/i.test(n) && keys.includes(i)))) {
+  if (notes.some((n, i) => (/^correct\s*:/i.test(n) && !keys.includes(i)) || (/^incorrect\s*:/i.test(n) && keys.includes(i)))) {
     visible.conflictingFeedback++;
     if (visible.conflictExamples.length < 25) visible.conflictExamples.push(row.id ?? row.sid);
   }
