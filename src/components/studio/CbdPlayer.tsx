@@ -109,11 +109,11 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <h2 className="font-bold">Performance review</h2>
             <p className="mt-1 text-2xl font-bold">{pct}% · {band.label}</p>
             <p className="text-sm">{band.note}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} ({examiner ? "marked by the examiner" : "ticked automatically from your answers"}; adjust any tick below). Score = 60% marking points + 40% your category ratings.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} ({examiner ? "marked by the examiner" : "ticked automatically from your answers"}; adjust any tick below). Practice score only: when category ratings are available, 60% checklist coverage + 40% ratings. Automatic ticks are keyword suggestions, not evidence of clinical correctness; review negation, unsafe advice and omissions manually. This is not a college pass prediction.</p>
           </section>
           <section className="sec purple mt-3 p-4">
             <h2 className="font-bold">Examiner categories (1 = well below, 5 = well above standard)</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Ratings are suggested from the marking points you covered in each category; adjust them against the examiner criteria. <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="underline">Full marking guide</Link></p>
+            <p className="mt-1 text-xs text-muted-foreground">Ratings are suggested from checklist coverage; review every suggestion against the case and adjust using clinical judgement. These are internal formative criteria. <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="underline">Full marking guide</Link></p>
             <div className="mt-2 grid gap-2">{CBD_CATEGORIES.map((cat, i) => (
               <div key={cat} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm"><span className="min-w-0"><b>{cat}</b><span className="block text-xs text-muted-foreground">At standard: {CBD_CRITERIA[cat].standard}</span></span>
                 <span className="flex shrink-0 gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-label={`${cat} ${n}`} onClick={() => setRatings((r) => r.map((v, j) => (j === i ? n : v)))} className={`h-7 w-7 rounded border text-xs font-bold ${ratings[i] === n ? "bg-primary text-primary-foreground" : "bg-card"}`}>{n}</button>)}</span></div>
