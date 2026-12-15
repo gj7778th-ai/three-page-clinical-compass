@@ -832,6 +832,355 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What is the exact result, collection time and clinical context?",
+    "answers": [
+     {
+      "answer": "Critical result with plausible immediate harm",
+      "pointsTo": "Immediate escalation",
+      "why": "The patient may deteriorate before routine contact is achieved."
+     },
+     {
+      "answer": "Abnormal but stable in context",
+      "pointsTo": "Time-bound recall",
+      "why": "An abnormal flag alone does not establish emergency urgency."
+     }
+    ]
+   },
+   {
+    "q": "Who has reviewed the result and who owns the next action?",
+    "answers": [
+     {
+      "answer": "Another treating clinician is actively managing it",
+      "pointsTo": "Direct handover",
+      "why": "Confirm acceptance rather than assuming the result is covered."
+     },
+     {
+      "answer": "No clinician has accepted responsibility",
+      "pointsTo": "Unresolved result",
+      "why": "A named clinician must retain ownership until handover is accepted."
+     }
+    ]
+   },
+   {
+    "q": "Which contact attempts and safe alternatives are documented?",
+    "answers": [
+     {
+      "answer": "Details are outdated or calls are unanswered",
+      "pointsTo": "Contact failure",
+      "why": "Check alternate numbers and agreed channels without delaying risk-based escalation."
+     }
+    ]
+   },
+   {
+    "q": "Could a message or third-party contact put the patient at risk?",
+    "answers": [
+     {
+      "answer": "Family violence or confidentiality concern",
+      "pointsTo": "Unsafe contact pathway",
+      "why": "Use the agreed safe method and disclose only as permitted and necessary."
+     }
+    ]
+   },
+   {
+    "q": "Is there a mismatch between the result and the patient or clinical picture?",
+    "answers": [
+     {
+      "answer": "Identifier mismatch or unexpected result",
+      "pointsTo": "Possible specimen or record error",
+      "why": "Clarify with the laboratory urgently without delaying action on a potentially critical result."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original report and patient identifiers",
+    "why": "Verify the result, collection time, patient and clinical urgency.",
+    "positive": "Critical value or report impression matches the patient and clinical context.",
+    "changes": "Triggers result-specific escalation and a named owner."
+   },
+   {
+    "test": "Laboratory or radiologist clarification",
+    "why": "Resolve uncertainty about criticality, sample integrity or report meaning.",
+    "positive": "Provider confirms a critical result or identifies possible sample error.",
+    "changes": "Guides immediate escalation or safe urgent confirmation; do not delay emergency action."
+   },
+   {
+    "test": "Contact and recall record",
+    "why": "Identify unsuccessful channels and the next responsible person.",
+    "positive": "Unanswered calls, outdated details or no accepted handover.",
+    "changes": "Activate alternative safe contact and escalation pathways."
+   },
+   {
+    "test": "Direct treating-team confirmation",
+    "why": "Determine whether an admitted patient is already receiving care for the result.",
+    "positive": "Identified clinician confirms receipt and accepts responsibility.",
+    "changes": "Document the handover and recipient; retain follow-up if acceptance is uncertain."
+   },
+   {
+    "test": "Repeat result-specific investigation",
+    "why": "Confirm an unexpected or potentially spurious result when clinically safe.",
+    "positive": "Repeat sample reproduces the abnormality.",
+    "changes": "Supports targeted treatment; do not wait for confirmation before escalating a credible critical result."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Incorrect contact details",
+    "features": "Disconnected number, returned mail or conflicting demographic records.",
+    "discriminator": "The recorded channel cannot reach the intended patient.",
+    "tests": "Check registration and previous contact records.",
+    "expected": "Number or address is incorrect or outdated.",
+    "management": "Check agreed alternative channels and update verified details.",
+    "disposition": "Keep an active recall; escalate according to result urgency."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient temporarily unavailable or screening calls",
+    "features": "Working number rings or voicemail answers but the patient does not respond.",
+    "discriminator": "No evidence yet that contact details are invalid.",
+    "tests": "Documented call attempts.",
+    "expected": "Calls connect but are unanswered.",
+    "management": "Retry within the clinical timeframe and use an agreed safe channel; leave a discreet callback request.",
+    "disposition": "For immediate risk, escalate without waiting for a fixed number of attempts."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication failure between laboratory, practice, and treating team",
+    "features": "Critical alert or report has not reached the responsible clinician.",
+    "discriminator": "No documented acknowledgement or accepted handover.",
+    "tests": "Check laboratory notification and practice inbox or task log.",
+    "expected": "Missing, delayed or misdirected acknowledgement.",
+    "management": "Contact the reporting service and allocate a named clinician to act.",
+    "disposition": "Escalate immediately if critical; maintain tracking until action and handover are confirmed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Patient admitted to hospital",
+    "features": "Recent admission or transfer may explain failed home contact.",
+    "discriminator": "Hospital confirms the patient is currently under its care.",
+    "tests": "Contact the relevant hospital or treating team.",
+    "expected": "Admission and responsible clinical team confirmed.",
+    "management": "Give the result directly to the treating clinician and obtain explicit acceptance.",
+    "disposition": "Document recipient, time and plan; continue ownership if handover is not accepted."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Patient moved, changed number, or is abroad",
+    "features": "Previous contact details no longer locate the patient.",
+    "discriminator": "Verified relocation, new number or overseas travel.",
+    "tests": "Review recent correspondence and agreed alternate contact details.",
+    "expected": "Updated location or contact pathway identified.",
+    "management": "Use safe, lawful alternatives and arrange local care where possible.",
+    "disposition": "Escalate according to time-to-harm; keep a dated recall and responsible clinician."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cognitive impairment or hearing impairment limiting phone contact",
+    "features": "Recorded hearing, communication or memory difficulty makes a phone call unreliable.",
+    "discriminator": "Patient has an established accessible method or authorised support person.",
+    "tests": "Review communication and consent records.",
+    "expected": "Accessible contact method or support arrangement documented.",
+    "management": "Use the preferred accessible channel and involve a support person with consent or another lawful basis.",
+    "disposition": "Set a result-specific review deadline; escalate if safe contact cannot be established."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Language barrier without interpreter access",
+    "features": "The patient may receive a message but be unable to understand or respond.",
+    "discriminator": "Preferred language or interpreter requirement is documented.",
+    "tests": "Check communication preferences.",
+    "expected": "Interpreter need is recorded.",
+    "management": "Arrange a qualified interpreter and use the agreed contact method.",
+    "disposition": "Arrange timely clinician contact; do not rely on an English-only message for a critical result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Family violence, safety concerns, or deliberate non-contact",
+    "features": "A shared phone, address or nominated contact may be unsafe.",
+    "discriminator": "The record identifies a safety concern or a confidential contact plan.",
+    "tests": "Review the documented safe-contact plan.",
+    "expected": "Restricted channel or unsafe third party identified.",
+    "management": "Follow the safe-contact plan; seek senior privacy advice and disclose the minimum necessary if emergency action is lawful.",
+    "disposition": "Escalate a serious threat promptly while minimising foreseeable contact-related harm."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wrong patient or mislabelled specimen",
+    "features": "Patient identifiers, collection details or clinical context do not match.",
+    "discriminator": "The laboratory identifies a labelling or identity discrepancy.",
+    "tests": "Verify identifiers and specimen details with the laboratory.",
+    "expected": "Mismatch or unresolved specimen identification.",
+    "management": "Notify the laboratory and senior clinician; arrange a correctly identified repeat when safe.",
+    "disposition": "Maintain urgent follow-up and do not delay action on a credible critical result."
+   },
+   {
+    "tier": "rare",
+    "condition": "System outage or portal failure leading to missed alert",
+    "features": "Multiple notifications fail or a known system outage affects delivery.",
+    "discriminator": "The alert is absent from the expected working system.",
+    "tests": "Check outage notices and laboratory notification records.",
+    "expected": "Delivery failure or unprocessed alert is confirmed.",
+    "management": "Use the practice downtime and manual tracking process; notify the responsible clinician.",
+    "disposition": "Act according to result urgency and reconcile missed results when systems recover."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malignant histology with no reliable patient contact pathway",
+    "features": "Histology confirms malignancy and attempts to arrange review have failed.",
+    "discriminator": "The pathology report identifies malignant tissue.",
+    "tests": "Review histology and relevant treating-team records.",
+    "expected": "Malignancy confirmed on histology.",
+    "management": "Arrange direct clinician-to-clinician referral to the relevant cancer service and pursue safe contact.",
+    "disposition": "Urgent time-bound specialist referral and active recall; escalation depends on the cancer and immediate clinical risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Result indicates an immediately life-threatening condition with silent deterioration",
+    "features": "A credible critical result may indicate immediate danger even without current symptom information.",
+    "discriminator": "Result and clinical context indicate a short time-to-harm.",
+    "tests": "Review and verify the critical report with the reporting service.",
+    "expected": "A critical abnormality requiring immediate clinical action is confirmed.",
+    "management": "Immediately escalate to the senior clinician; attempt safe contact while arranging emergency assistance if serious immediate harm is plausible.",
+    "disposition": "Call 000 or request an urgent welfare response as appropriate; give the available location and continue attempts until handover is accepted."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical imaging with no reliable patient contact pathway",
+    "features": "An imaging report identifies a potentially immediate emergency, such as intracranial haemorrhage.",
+    "discriminator": "The radiologist reports an acute life-threatening finding.",
+    "tests": "Review the imaging report and clarify with the radiologist if needed.",
+    "expected": "Acute intracranial haemorrhage or another time-critical emergency is reported.",
+    "management": "Contact the patient and senior clinician immediately; communicate the finding directly to emergency responders or the treating team.",
+    "disposition": "Call 000 when immediate danger is plausible; document accepted handover and continue tracking."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Result reviewed by another clinician",
+    "features": "The record suggests a colleague or external service has seen the result.",
+    "discriminator": "Review is not the same as an accepted treatment and follow-up plan.",
+    "tests": "Contact the reviewing clinician and check the documented plan.",
+    "expected": "Named clinician confirms responsibility and next action.",
+    "management": "Complete direct handover or retain responsibility if ownership remains unclear.",
+    "disposition": "Document the accepted plan and review deadline; do not close on an inbox acknowledgement alone."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Result not actually clinically urgent despite abnormal flag",
+    "features": "A flagged result is stable or expected in the patient's clinical context.",
+    "discriminator": "A clinician verifies that delayed review is safe.",
+    "tests": "Compare the result with previous values, indication and report comments.",
+    "expected": "Stable abnormality without a time-critical action requirement.",
+    "management": "Document the clinical assessment and an appropriate recall plan.",
+    "disposition": "Arrange review within a documented, clinically appropriate interval; retain tracking until resolved."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "For a credible result suggesting immediate danger, escalate at once while contact attempts continue; call 000 when emergency assistance is appropriate.",
+    "If the patient is reached and reports chest pain, severe breathlessness, collapse, major bleeding, confusion, seizure or new neurological symptoms, advise 000.",
+    "A welfare check may help locate an unreachable person at serious risk but does not replace clinical assessment or an accepted handover."
+   ],
+   "amber": [
+    "For a same-day result, assign a clinician, document the next attempt and deadline, and escalate before that deadline if contact remains unsuccessful.",
+    "Check privacy, consent and any family-violence safety plan before contacting third parties; disclose only what is lawful and necessary.",
+    "Make any required infectious-disease notification under the relevant state or territory requirements; notification does not replace patient follow-up."
+   ],
+   "green": [
+    "For a verified non-urgent result, arrange a documented recall at an appropriate interval.",
+    "Do not equate a sent message, portal view or inbox acknowledgement with patient understanding or completed care.",
+    "Keep the result on an active tracking list until clinical action is complete or another clinician explicitly accepts responsibility."
+   ]
+  },
+  "pearls": [
+   "Use the RACGP practice results policy and clinical judgement; urgency depends on the result and context, not the abnormal flag alone.",
+   "Record the result, risk assessment, each attempt and time, messages, escalation decisions, recipient of handover and next review deadline.",
+   "If a result is unexpected, check sample integrity promptly, but do not delay emergency escalation while awaiting a repeat.",
+   "After hours, hand over directly to an identified covering clinician; an unanswered referral or voicemail is not an accepted handover.",
+   "Review missed-result events and system failures through the practice's quality-improvement process."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Result",
+    "q": "What is the exact result, reference range or report impression, and who reported it?",
+    "why": "Establishes the finding and its potential severity."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the sample collected or imaging performed, and when did the practice receive and review it?",
+    "why": "Identifies delay and time-to-harm."
+   },
+   {
+    "area": "Clinical context",
+    "q": "Why was the test ordered, and what symptoms, examination findings and prior results were known then?",
+    "why": "Helps interpret urgency and possible deterioration."
+   },
+   {
+    "area": "Current safety",
+    "q": "Has anyone spoken to or seen the patient since testing, and were they unwell or deteriorating?",
+    "why": "Identifies the latest reliable assessment."
+   },
+   {
+    "area": "Result-specific risk",
+    "q": "Are there known relevant medicines, pregnancy, bleeding, infection or other factors that make this result more dangerous?",
+    "why": "Changes the urgency and destination of care."
+   },
+   {
+    "area": "Validity",
+    "q": "Do the patient identifiers and collection details match, and has the laboratory raised a sample-quality concern?",
+    "why": "Identifies possible misidentification or a spurious result."
+   },
+   {
+    "area": "Previous attempts",
+    "q": "Who has tried to contact the patient, on which channels, at what times and with what outcome?",
+    "why": "Prevents duplicated or unrecorded work."
+   },
+   {
+    "area": "Contact preferences",
+    "q": "What are the patient's verified numbers, preferred contact method, language and interpreter or accessibility needs?",
+    "why": "Selects a channel the patient can use and understand."
+   },
+   {
+    "area": "Contact safety",
+    "q": "Is it safe to leave a message or contact an agreed support person, and are there confidentiality or family-violence concerns?",
+    "why": "Avoids unsafe disclosure."
+   },
+   {
+    "area": "Location",
+    "q": "Is the patient known to be admitted, travelling, living elsewhere or receiving care from another service?",
+    "why": "May identify a safe route to the patient or treating team."
+   },
+   {
+    "area": "Ownership",
+    "q": "Which clinician owns the result now, and has another clinician explicitly accepted any handover?",
+    "why": "Prevents an accountability gap."
+   },
+   {
+    "area": "Escalation",
+    "q": "What harm could occur before the next attempt, and what is the deadline for senior, after-hours or emergency escalation?",
+    "why": "Makes the plan proportionate and time-bound."
+   },
+   {
+    "area": "Tracking",
+    "q": "Where is the urgent recall recorded, who will check it next, and what constitutes closure?",
+    "why": "Keeps the result active until action or accepted handover."
+   },
+   {
+    "area": "Reporting",
+    "q": "Does the result require notification to public health or another authority in this jurisdiction?",
+    "why": "Identifies a separate legal reporting obligation."
+   }
+  ]
+ }
 }

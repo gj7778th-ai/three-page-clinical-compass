@@ -504,5 +504,332 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Neonates and infants",
+   "ddx": "Critical result or serious diagnosis requiring immediate action",
+   "clue": "A delayed newborn screening result may require time-critical action; obtain the report and contact the screening service promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Critical result or serious diagnosis requiring immediate action",
+   "clue": "A result relevant to pregnancy or the baby may be time-sensitive; review promptly and coordinate with the maternity service.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which test was done, and what were you expecting to hear?",
+    "answers": [
+     {
+      "answer": "The test or specimen may not have been completed.",
+      "pointsTo": "Test not performed, specimen lost or rejected, or report sent to the wrong clinician",
+      "why": "The provider can confirm whether a final report exists and where it was sent."
+     },
+     {
+      "answer": "A result was expected but no one contacted me.",
+      "pointsTo": "Result reviewed but notification not completed",
+      "why": "Review the record and contact attempts rather than assuming the cause."
+     }
+    ]
+   },
+   {
+    "q": "What have you noticed about your health since the test?",
+    "answers": [
+     {
+      "answer": "I have new severe symptoms or am rapidly deteriorating.",
+      "pointsTo": "Critical result or serious diagnosis requiring immediate action",
+      "why": "Current clinical urgency takes priority over the complaint investigation."
+     },
+     {
+      "answer": "My health or treatment may have been affected by the delay.",
+      "pointsTo": "Patient harm from delayed diagnosis or treatment",
+      "why": "Assess and treat possible harm while establishing the timeline."
+     }
+    ]
+   },
+   {
+    "q": "Did another service give you a result or send a message?",
+    "answers": [
+     {
+      "answer": "A message was received, but I did not understand what to do.",
+      "pointsTo": "Communication without understanding",
+      "why": "A sent message does not establish understanding or completion of follow-up."
+     }
+    ]
+   },
+   {
+    "q": "Were you expecting a repeat test or specialist appointment?",
+    "answers": [
+     {
+      "answer": "It was requested but never booked or completed.",
+      "pointsTo": "Handover, referral or follow-up not completed",
+      "why": "Check receipt, acceptance and completion with the relevant service."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Complete original report, including addenda",
+    "why": "Verify identity, result, dates, clinical significance and recommendations.",
+    "positive": "A final or amended report contains an important finding or recommended action that has not been addressed.",
+    "changes": "A responsible clinician assigns urgency and arranges treatment, investigation or referral."
+   },
+   {
+    "test": "Laboratory or imaging provider status and routing check",
+    "why": "Establish whether the test was completed and the report sent to the intended recipient.",
+    "positive": "The provider confirms a rejected or missing specimen, incomplete test, or report sent to a different recipient.",
+    "changes": "Obtain the report or arrange the test if still indicated; correct routing."
+   },
+   {
+    "test": "Results inbox, contact and referral audit trail",
+    "why": "Identify where acknowledgement, communication or follow-up stopped.",
+    "positive": "No documented review, successful contact, referral acceptance or completion.",
+    "changes": "Assign ownership, contact the patient and receiving service, and track completion."
+   },
+   {
+    "test": "Focused assessment and condition-specific testing",
+    "why": "Assess current clinical risk and whether the reported finding needs confirmation or reassessment.",
+    "positive": "Findings relevant to the actual result or new symptoms indicate deterioration or a persistent abnormality.",
+    "changes": "Escalate care according to urgency; do not delay action on a credible urgent result while repeating tests."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Result reviewed but notification not completed",
+    "features": "The report was reviewed, but no successful patient notification is recorded.",
+    "discriminator": "The audit trail shows no contact attempt or attempts that did not reach the patient.",
+    "tests": "Review acknowledgement and contact records; verify the patient's current safe contact details.",
+    "expected": "Review is documented, but notification or acknowledgement is absent.",
+    "management": "Communicate the verified result privately, explain its significance and agree a tracked plan.",
+    "disposition": "Urgent findings: clinician contact today or emergency assessment if indicated. Otherwise agree a review date, usually within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Report not reviewed because of inbox backlog, absence or unclear responsibility",
+    "features": "The report is in the practice system but has not been clinically acknowledged.",
+    "discriminator": "An unreviewed inbox item or gap in clinician cover is documented.",
+    "tests": "Check report receipt, acknowledgement timestamps and assigned clinician or backup.",
+    "expected": "The report was received without documented clinical review.",
+    "management": "Assign an available clinician to interpret and act on the report; address the inbox or cover gap.",
+    "disposition": "Review immediately if potentially critical, otherwise promptly according to clinical risk; track patient contact."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Test not performed, specimen lost or rejected, or report sent to the wrong clinician",
+    "features": "No final report is available to the intended clinician.",
+    "discriminator": "The provider confirms the test was incomplete or identifies a different recipient.",
+    "tests": "Contact the laboratory or imaging provider to verify test status, specimen and report routing.",
+    "expected": "No completed report, a rejected or lost specimen, or delivery to another clinician.",
+    "management": "Obtain the report or arrange the test again if still indicated; correct the routing details.",
+    "disposition": "Arrange testing or review at an interval dictated by clinical urgency; track the result to completion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Report filed under the wrong patient or misclassified as normal",
+    "features": "The report is not visible in the correct patient's results workflow or was incorrectly categorised.",
+    "discriminator": "Identifiers or report content do not match the filing or classification.",
+    "tests": "Verify report identifiers against source records and review the filing and classification audit trail.",
+    "expected": "A patient-record mismatch or an abnormal report marked as normal is identified.",
+    "management": "Protect confidentiality, correct the filing or classification through the authorised process, and arrange clinician review.",
+    "disposition": "Clinical action according to result urgency; escalate the record error to the practice lead promptly."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Handover, referral or follow-up not completed",
+    "features": "A result was passed to another provider or follow-up was requested, but the intended action did not occur.",
+    "discriminator": "The receiving service has not accepted, booked or completed the requested action.",
+    "tests": "Check the handover and referral record and contact the receiving service.",
+    "expected": "Missing receipt, acceptance, appointment or completion confirmation.",
+    "management": "Re-establish a named responsible clinician, resend the referral if needed and confirm acceptance.",
+    "disposition": "Arrange specialty review with urgency determined by the result; track the appointment and outcome."
+   },
+   {
+    "tier": "rare",
+    "condition": "Laboratory reporting or information-system transmission failure",
+    "features": "The provider generated a report that did not reach the intended practice workflow.",
+    "discriminator": "Provider and practice transmission records disagree.",
+    "tests": "Compare laboratory or imaging transmission logs with practice receipt records.",
+    "expected": "A generated report has failed transmission or import.",
+    "management": "Obtain the report directly and escalate the technical failure for correction.",
+    "disposition": "Act on the result according to urgency; practice lead to review potentially affected reports."
+   },
+   {
+    "tier": "rare",
+    "condition": "Amended report or critical-result notification not recognised",
+    "features": "A later report changes an earlier interpretation, or a critical notification has not been acted on.",
+    "discriminator": "A dated addendum or critical alert is present without corresponding acknowledgement.",
+    "tests": "Obtain the complete report and addenda; check alert and acknowledgement records.",
+    "expected": "An unrecognised amendment or critical notification is documented.",
+    "management": "Have a clinician interpret the latest report and communicate its implications promptly.",
+    "disposition": "Critical result: immediate clinical action or emergency assessment as indicated; otherwise review according to the amendment's urgency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical result or serious diagnosis requiring immediate action",
+    "features": "A verified result indicates imminent risk or a potentially serious time-sensitive diagnosis.",
+    "discriminator": "The actual report and current symptoms indicate a need for emergency or urgent specialist action.",
+    "tests": "Obtain the complete report and assess current symptoms and observations as clinically indicated.",
+    "expected": "A critical finding or a serious finding with urgent recommended action.",
+    "management": "Arrange immediate assessment or urgent treatment and referral appropriate to the finding; do not wait for the incident review.",
+    "disposition": "Call 000 or send to ED for immediate danger; otherwise contact the relevant urgent service and confirm acceptance today."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Patient harm from delayed diagnosis or treatment",
+    "features": "Symptoms, function or treatment have changed during the delay.",
+    "discriminator": "Assessment identifies a deterioration or treatment consequence that may be related to the delayed action.",
+    "tests": "Focused clinical assessment and relevant investigations guided by the result and symptoms.",
+    "expected": "Evidence of deterioration or a treatment complication requiring assessment.",
+    "management": "Treat or refer for the identified harm, explain known facts and uncertainty, apologise, and begin open disclosure where appropriate.",
+    "disposition": "ED for immediate danger; otherwise arrange same-day or other clinically appropriate review and a named follow-up contact."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Identity error, privacy breach, deliberate record misuse or wider system failure",
+    "features": "A report may relate to the wrong person, confidential information may have been disclosed, or other patients may be affected.",
+    "discriminator": "Identifier discrepancies, unauthorised access or a repeated failure are supported by records.",
+    "tests": "Verify identifiers and preserve access, transmission and incident audit records.",
+    "expected": "A mismatch, unauthorised disclosure or evidence of a broader failure is identified.",
+    "management": "Protect information, notify the practice lead, contain the risk and assess privacy, incident and reporting obligations with appropriate advice.",
+    "disposition": "Escalate promptly to the clinical and privacy leads; communicate with affected patients as appropriate and track corrective action."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pending or cancelled test",
+    "features": "A result was expected, but the report is preliminary, pending or cancelled.",
+    "discriminator": "The provider confirms that no final result is yet available or that the test was cancelled.",
+    "tests": "Check provider status and the reason for any cancellation.",
+    "expected": "Pending or preliminary status, or a documented cancellation.",
+    "management": "Explain the status; arrange completion or repeat testing if clinically indicated and set a result-check date.",
+    "disposition": "Review at the agreed result date, sooner if symptoms or the clinical question require urgent assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Communication without understanding",
+    "features": "A message or discussion occurred, but the patient did not understand the result or required action.",
+    "discriminator": "The patient cannot explain the next step despite a documented message or communication by another service.",
+    "tests": "Review the communication record and use teach-back in the patient's preferred language or format.",
+    "expected": "A message is documented but the result's significance or next action was not understood.",
+    "management": "Explain the verified result in plain language, use an interpreter or accessible format if needed, and provide an agreed written plan.",
+    "disposition": "Arrange review according to result urgency; confirm understanding and completion of the next step."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, stroke symptoms, collapse, severe breathlessness or immediate danger of self-harm.",
+    "Arrange immediate emergency assessment for a verified critical result when clinically indicated."
+   ],
+   "amber": [
+    "Contact the practice or urgent care today for new or worsening symptoms relevant to the result, or if an urgent referral has not been confirmed.",
+    "Seek urgent assessment for worsening distress or safety concerns; use emergency care sooner if there is immediate danger."
+   ],
+   "green": [
+    "Agree a named contact and specific review date; for a non-urgent result this is usually within 1–2 weeks.",
+    "If the agreed result or appointment has not arrived by the specified date, contact the practice that day. The practice remains responsible for tracking follow-up."
+   ]
+  },
+  "pearls": [
+   "Retrieve and act on the actual report before investigating blame.",
+   "Acknowledge the concern, apologise, explain known facts and uncertainty, and offer further discussion as facts emerge.",
+   "Document a named owner and deadline for each action; confirm patient understanding and referral completion.",
+   "Preserve the original record and make dated corrections; assess applicable incident and privacy obligations."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Neonates and infants",
+    "ddx": "Critical result or serious diagnosis requiring immediate action",
+    "clue": "A delayed newborn screening result may require time-critical action; obtain the report and contact the screening service promptly."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Critical result or serious diagnosis requiring immediate action",
+    "clue": "A result relevant to pregnancy or the baby may be time-sensitive; review promptly and coordinate with the maternity service."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Test and original concern",
+    "q": "Which test was performed, and what health concern or screening prompted it?",
+    "why": "Identifies the report and clinical question."
+   },
+   {
+    "area": "Timeline",
+    "q": "When and where was the test done, and when did you first learn there might be a result?",
+    "why": "Establishes the timeline and source records."
+   },
+   {
+    "area": "Expected communication",
+    "q": "What were you told about when, how and by whom the result would be communicated?",
+    "why": "Clarifies the agreed result-return plan."
+   },
+   {
+    "area": "Current understanding",
+    "q": "What have you been told or seen about the result, and what do you understand it to mean?",
+    "why": "Identifies information gaps and misunderstanding."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Have you developed new symptoms or has the original problem changed since the test?",
+    "why": "Identifies possible deterioration and need for reassessment."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Are you experiencing severe chest pain, stroke symptoms, collapse, severe breathlessness or immediate risk of harming yourself?",
+    "why": "Identifies emergencies that must be addressed immediately."
+   },
+   {
+    "area": "Intervening care",
+    "q": "Have you had other tests, treatment or care from another clinician since this test?",
+    "why": "Avoids missing relevant reports, treatment or handover."
+   },
+   {
+    "area": "Contact attempts",
+    "q": "Have you received or missed any calls, messages, letters or portal notifications about the result?",
+    "why": "Helps reconstruct contact attempts without assuming the cause."
+   },
+   {
+    "area": "Contact safety and access",
+    "q": "What is a reliable and private way to contact you, and have your details changed?",
+    "why": "Supports safe, effective follow-up."
+   },
+   {
+    "area": "Communication support",
+    "q": "Would an interpreter, accessible format or support person help, and whom would you like involved?",
+    "why": "Addresses communication barriers while respecting consent."
+   },
+   {
+    "area": "Follow-up completion",
+    "q": "Were you expecting another test, referral or appointment, and has it been booked or completed?",
+    "why": "Detects an outstanding action after the result."
+   },
+   {
+    "area": "Impact and concerns",
+    "q": "How has the delay affected your health, daily life or confidence in care, and what worries you most?",
+    "why": "Identifies possible harm and the patient's priorities."
+   },
+   {
+    "area": "Treatment context",
+    "q": "What medicines are you taking, do you have any allergies, and have treatments changed since the test?",
+    "why": "May affect interpretation and safe management."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "If relevant to this result, is pregnancy possible or are you receiving pregnancy or postpartum care?",
+    "why": "May change result interpretation, urgency and coordination."
+   },
+   {
+    "area": "Resolution and support",
+    "q": "What would you like us to address today, and would you like information about making a complaint?",
+    "why": "Supports shared planning and an appropriate complaint pathway."
+   }
+  ]
+ }
 }

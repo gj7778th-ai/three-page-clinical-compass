@@ -727,6 +727,373 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy complication",
+   "clue": "Ask about bleeding, pain, headache, visual symptoms and fetal movements; arrange a specific maternity escalation route.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hearing or cognitive impairment affecting follow-up, Medicine toxicity from missed monitoring",
+   "clue": "Check hearing, recall and actual medicine use; acute confusion needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Post-discharge care, Cellulitis in a remote patient, Missed pathology or imaging result",
+   "clue": "Book review before road closure and identify a local clinician who will receive and act on results.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What are we monitoring, and when could it become unsafe to wait?",
+    "answers": [
+     {
+      "answer": "Symptoms are worsening or a critical result is pending",
+      "pointsTo": "Urgent clinical assessment or result retrieval",
+      "why": "The review date must reflect the clinical risk."
+     },
+     {
+      "answer": "The condition is stable and monitoring is up to date",
+      "pointsTo": "Planned in-person review with backup",
+      "why": "The interval can be agreed around the clinical condition and access."
+     }
+    ]
+   },
+   {
+    "q": "Which contact and transport options actually work where you live?",
+    "answers": [
+     {
+      "answer": "No reliable phone or internet",
+      "pointsTo": "Dated face-to-face review and agreed outreach backup",
+      "why": "A missed call must not be the only recall pathway."
+     },
+     {
+      "answer": "Roads may close before review",
+      "pointsTo": "Review before isolation or arrange local care",
+      "why": "The planned appointment may otherwise be unreachable."
+     }
+    ]
+   },
+   {
+    "q": "Is it safe to leave a message or contact someone else?",
+    "answers": [
+     {
+      "answer": "No; someone monitors my messages",
+      "pointsTo": "Family violence or coercive control",
+      "why": "An ordinary recall message may increase danger."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pending results register and direct laboratory contact",
+    "why": "A result can be missed when phone contact fails.",
+    "positive": "An abnormal or overdue result without documented clinical action.",
+    "changes": "The named clinician retrieves and acts on the result; use the agreed active recall pathway."
+   },
+   {
+    "test": "INR for a patient taking warfarin",
+    "why": "Dose changes, illness or interacting medicines may alter anticoagulation.",
+    "positive": "INR outside the patient's prescribed target range.",
+    "changes": "Arrange dose advice and repeat testing according to the result and bleeding status."
+   },
+   {
+    "test": "Blood glucose review for a patient using insulin or a sulfonylurea",
+    "why": "Missed meals or illness can cause dangerous glucose changes.",
+    "positive": "Low readings, marked hyperglycaemia or a symptomatic episode.",
+    "changes": "Assess urgently if severe; adjust the individual diabetes plan and review access to food and testing."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes when clinically indicated",
+    "why": "Renal deterioration or potassium disturbance may be missed after illness or a medicine change.",
+    "positive": "Rising creatinine or abnormal potassium compared with baseline.",
+    "changes": "Review medicines and arrange urgency according to the result and clinical state."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable chronic disease review",
+    "features": "Symptoms and function remain at baseline; treatment and monitoring are stable.",
+    "discriminator": "No current deterioration or overdue high-risk monitoring.",
+    "tests": "Condition-specific monitoring only when due.",
+    "expected": "Previously established markers remain at or near the patient's baseline.",
+    "management": "Continue the established plan and arrange adequate medicine supply.",
+    "disposition": "Book the next in-person review at the condition-specific interval, with a backup contact plan."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-discharge care",
+    "features": "Recent hospital stay with changed medicines, pending results or new care needs.",
+    "discriminator": "Discharge summary or medicine list differs from what the patient is taking.",
+    "tests": "Discharge reconciliation and tests specified by the treating team.",
+    "expected": "A discrepancy, outstanding result or monitoring task may be identified.",
+    "management": "Reconcile medicines, confirm result ownership and arrange community supports.",
+    "disposition": "Book GP review within the discharge-recommended interval; bring forward if symptoms or treatment are unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Follow-up after starting a new medicine",
+    "features": "Recently started medicine with possible adverse effects or planned dose adjustment.",
+    "discriminator": "Symptoms or monitoring changes began after the medicine was introduced.",
+    "tests": "Medicine-specific monitoring when indicated.",
+    "expected": "A clinically relevant change from baseline or an adverse effect may be detected.",
+    "management": "Check indication, dose, interactions, supply and the monitoring plan; do not stop essential treatment solely because contact is difficult.",
+    "disposition": "Book review before the required monitoring date or supply runs out."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis in a remote patient",
+    "features": "Localised spreading erythema, warmth, tenderness and swelling.",
+    "discriminator": "An expanding tender, warm area distinguishes active cellulitis from a stable healed wound.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical examination supports cellulitis; culture purulent material if present and clinically indicated.",
+    "management": "For suitable uncomplicated adult cellulitis, flucloxacillin 500 mg orally four times daily for 5 days if appropriate; mark the erythema border and check allergy.",
+    "disposition": "Arrange in-person review within 24–48 hours; ED sooner for rapid spread, systemic illness or severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Warfarin monitoring",
+    "features": "Warfarin use with missed INR testing, a recent dose change, illness or interacting medicine.",
+    "discriminator": "INR monitoring is required to guide this patient's warfarin dose.",
+    "tests": "INR.",
+    "expected": "INR may be outside the patient's prescribed target.",
+    "management": "Confirm the actual dose and arrange INR testing and individual dose advice; avoid empiric dose changes.",
+    "disposition": "Arrange testing by the prescribed due date or sooner after a relevant change; major bleeding requires 000 or ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetes monitoring",
+    "features": "Insulin or sulfonylurea use, variable glucose readings, missed meals or inadequate testing supplies.",
+    "discriminator": "A low glucose reading or symptoms linked to missed food suggest hypoglycaemia.",
+    "tests": "Blood glucose review; HbA1c and renal function when due.",
+    "expected": "Low or high glucose readings, or HbA1c outside the individual's target.",
+    "management": "Ensure glucose-testing supplies, food access and an individual hypoglycaemia and sick-day plan; adjust treatment only after clinical review.",
+    "disposition": "Arrange early in-person review if readings are unstable; severe hypoglycaemia or suspected ketoacidosis requires emergency care."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hearing or cognitive impairment affecting follow-up",
+    "features": "Difficulty hearing instructions, remembering the appointment or managing medicines.",
+    "discriminator": "Teach-back fails despite an accessible explanation, or hearing difficulty is apparent.",
+    "tests": "Hearing assessment or cognitive assessment when clinically indicated.",
+    "expected": "Hearing loss or impaired recall identified on appropriate assessment.",
+    "management": "Use the preferred accessible format, assess reversible causes and involve a chosen support person with consent.",
+    "disposition": "Arrange a dated GP review and hearing or cognitive assessment as indicated; acute confusion requires urgent assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Missed pathology or imaging result",
+    "features": "A test was performed but the result has not been reviewed or communicated.",
+    "discriminator": "The laboratory, imaging provider or results register confirms an outstanding result.",
+    "tests": "Retrieve the original result.",
+    "expected": "An abnormal result or uncompleted investigation may be found.",
+    "management": "Assign a named clinician to review and act; document attempts and the agreed backup recall method.",
+    "disposition": "Act immediately on critical results; otherwise review within the timeframe dictated by the result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medicine toxicity from missed monitoring",
+    "features": "New symptoms after a monitored medicine, dose change, dehydration or interacting drug.",
+    "discriminator": "Symptoms and relevant monitoring results fit the particular medicine exposure.",
+    "tests": "Medicine-specific level or organ-function tests when indicated.",
+    "expected": "A toxic drug level or clinically significant organ-function abnormality.",
+    "management": "Identify the agent and obtain urgent individual advice; withhold a suspected toxic medicine when clinically indicated.",
+    "disposition": "Same-day assessment for suspected toxicity; ED for severe symptoms, arrhythmia, confusion or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cancer missed through failed result follow-up",
+    "features": "A suspicious imaging, biopsy or screening result has not been communicated or acted on.",
+    "discriminator": "The original report identifies a suspicious or malignant finding.",
+    "tests": "Retrieve the original report and any recommended confirmatory test.",
+    "expected": "A suspicious lesion or malignant pathology finding.",
+    "management": "Explain the result privately, confirm responsibility and arrange the recommended diagnostic pathway.",
+    "disposition": "Expedite referral to the relevant cancer or surgical service according to the report; actively track attendance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute deterioration of chronic kidney disease",
+    "features": "Reduced urine output, fluid overload, recent dehydration or exposure to nephrotoxic medicines.",
+    "discriminator": "Creatinine rises from the patient's baseline, with or without potassium elevation.",
+    "tests": "Creatinine, eGFR and electrolytes; ECG if significant hyperkalaemia is suspected.",
+    "expected": "Rising creatinine or hyperkalaemia; ECG may show potassium-related changes.",
+    "management": "Assess volume status, review nephrotoxic medicines and obtain urgent renal advice when indicated.",
+    "disposition": "Same-day assessment; ED for severe electrolyte abnormality, pulmonary oedema, marked oliguria or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with confusion, hypotension, rapid breathing or marked systemic illness.",
+    "discriminator": "Evidence of acute organ dysfunction in the setting of infection.",
+    "tests": "Vital signs, lactate and blood cultures when available without delaying treatment or transfer.",
+    "expected": "Abnormal observations and possibly raised lactate or positive blood cultures.",
+    "management": "Initiate local sepsis and retrieval protocol, including prompt antibiotics as directed; do not delay transfer for tests.",
+    "disposition": "Immediate ED transfer or retrieval; call 000 for instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicide risk or acute psychosis",
+    "features": "Suicidal intent or plan, command hallucinations, severe agitation or inability to remain safe.",
+    "discriminator": "Current intent, access to means or psychosis impairing safety requires immediate assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Direct assessment identifies current risk and ability to remain safe.",
+    "management": "Stay with the patient, reduce access to means where safe and involve the local mental health crisis team.",
+    "disposition": "Same-day emergency mental health assessment; call 000 for immediate danger or inability to transfer safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pregnancy complication",
+    "features": "Pregnancy or postpartum period with bleeding, severe abdominal pain, severe headache, visual symptoms or reduced fetal movements.",
+    "discriminator": "Pregnancy-specific warning symptoms require obstetric assessment rather than routine recall.",
+    "tests": "Pregnancy test if status is uncertain; blood pressure and further assessment guided by symptoms and gestation.",
+    "expected": "Positive pregnancy test when pregnant, or concerning blood pressure or other obstetric findings.",
+    "management": "Arrange urgent obstetric assessment and stabilisation appropriate to the presentation.",
+    "disposition": "Immediate maternity service or ED assessment; call 000 for severe bleeding, collapse or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Family violence or coercive control",
+    "features": "A patient cannot speak privately, access their phone, travel freely or safely receive messages.",
+    "discriminator": "The contact barrier changes when the controlling person is absent or the patient is asked privately.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Private enquiry may identify unsafe monitoring, threats or restricted access.",
+    "management": "Ask privately, document safely, agree on discreet contact and offer specialist family violence support; do not contact a partner without consent.",
+    "disposition": "Arrange a safe, patient-agreed review; immediate danger requires 000 when safe to call."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for suitable uncomplicated adult cellulitis",
+    "adverse": "Nausea, diarrhoea, rash; rare serious allergic or hepatic reactions.",
+    "contraindications": "Penicillin hypersensitivity; prior flucloxacillin-associated hepatic injury.",
+    "monitoring": "Review spread, pain, systemic symptoms and response within 24–48 hours.",
+    "source": "Therapeutic Guidelines: skin and soft tissue infections; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, chest pain, stroke symptoms, severe bleeding, seizure, severe confusion or immediate danger.",
+    "Go immediately to an ED or maternity service for severe illness, rapidly worsening infection, suspected ketoacidosis, severe pregnancy symptoms or inability to stay safe.",
+    "If no phone is available, go directly to the nearest staffed clinic or ED; agree transport and retrieval options before leaving."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening symptoms, suspected medicine toxicity, a missed critical result or inability to manage essential treatment.",
+    "If a high-risk patient misses review, the named clinician activates the documented recall and outreach pathway; escalate according to clinical risk."
+   ],
+   "green": [
+    "Leave with a written date, time and place for review, the clinician responsible, and a backup plan if contact or transport fails.",
+    "Use teach-back and ensure medicines and monitoring supplies will last until review."
+   ]
+  },
+  "pearls": [
+   "A failed phone call is not a completed recall: assign result ownership and document the next action.",
+   "Ask permission before using family, community, pharmacy or outreach contacts; agree what information may be disclosed.",
+   "Do not automatically shorten supply of essential medicines: prevent treatment interruption while matching monitoring and dispensing to risk.",
+   "If safe monitoring cannot be arranged, revise treatment or arrange a higher level of care before the patient leaves."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy complication",
+    "clue": "Ask about bleeding, pain, headache, visual symptoms and fetal movements; arrange a specific maternity escalation route."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hearing or cognitive impairment affecting follow-up, Medicine toxicity from missed monitoring",
+    "clue": "Check hearing, recall and actual medicine use; acute confusion needs urgent assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Post-discharge care, Cellulitis in a remote patient, Missed pathology or imaging result",
+    "clue": "Book review before road closure and identify a local clinician who will receive and act on results."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for review",
+    "q": "What condition, treatment or result are we following, and what has changed since the last assessment?",
+    "why": "Defines the clinical risk and review window."
+   },
+   {
+    "area": "Course and urgency",
+    "q": "Are symptoms improving, unchanged or worsening, and how quickly have they changed?",
+    "why": "Identifies deterioration that cannot wait for routine follow-up."
+   },
+   {
+    "area": "Red flags",
+    "q": "Have you had severe breathlessness, chest pain, collapse, confusion, severe bleeding or rapidly spreading infection?",
+    "why": "Identifies an immediate emergency."
+   },
+   {
+    "area": "Discharge and results",
+    "q": "Have you recently left hospital or had tests, and who said they would check the results?",
+    "why": "Identifies transition gaps and unowned results."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines and doses are you actually taking, including non-prescription products, and have any changed recently?",
+    "why": "Identifies discrepancies, interactions and adverse effects."
+   },
+   {
+    "area": "Supply and monitoring",
+    "q": "Do you have enough medicines and testing supplies until review, and when are your next blood tests due?",
+    "why": "Prevents treatment interruption and missed monitoring."
+   },
+   {
+    "area": "Communication",
+    "q": "Where and when do your phone, landline, internet or other communication methods work, and is it safe to leave a message?",
+    "why": "Establishes a workable and private contact method."
+   },
+   {
+    "area": "Backup contact",
+    "q": "If we cannot reach you, whom or which service may we contact, and what may we tell them?",
+    "why": "Creates a consented backup without unnecessary disclosure."
+   },
+   {
+    "area": "Travel",
+    "q": "Can you get to the proposed review and after-hours care, including during floods, road closures or bad weather?",
+    "why": "Tests whether the plan is physically achievable."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Could cost, work, caring duties, housing, food access or lack of power stop you following the plan?",
+    "why": "Identifies barriers to attendance and safe medicine use."
+   },
+   {
+    "area": "Understanding and accessibility",
+    "q": "What language, interpreter or accessible format would help, and can you show me how you will use the plan?",
+    "why": "Supports understanding without assuming literacy, hearing or recall."
+   },
+   {
+    "area": "Safety and supports",
+    "q": "When we speak privately, is anyone preventing you from receiving care or making contact safely?",
+    "why": "Identifies coercive control and guides discreet follow-up."
+   },
+   {
+    "area": "Mental health",
+    "q": "Have you felt unable to keep yourself safe or had thoughts of ending your life?",
+    "why": "Identifies the need for immediate safety assessment."
+   },
+   {
+    "area": "Backup and teach-back",
+    "q": "If you worsen or cannot attend or reach us, where will you go, how will you get there, and who will know?",
+    "why": "Checks the patient can act on the contingency plan."
+   }
+  ]
+ }
 }

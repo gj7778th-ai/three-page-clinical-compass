@@ -558,6 +558,265 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Has a clinician reviewed or explained the result?",
+    "answers": [
+     {
+      "answer": "No, or I am unsure",
+      "pointsTo": "Unreviewed result after GP departure",
+      "why": "The practice needs to identify the report and assign a clinician."
+     },
+     {
+      "answer": "Another clinician has already acted on it",
+      "pointsTo": "Result already actioned elsewhere",
+      "why": "The plan still needs verification and documentation."
+     }
+    ]
+   },
+   {
+    "q": "Have you been told the result is critical, or are you severely unwell?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Critical result requiring immediate action",
+      "why": "Immediate clinical assessment and escalation may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Is the result still pending beyond the expected date?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Outstanding or missing result",
+      "why": "The practice should trace the request rather than assume the result was normal."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original report and request",
+    "why": "Verify the patient, test, collection date, result and clinical context.",
+    "positive": "An abnormal, critical, incomplete or discordant report.",
+    "changes": "A covering clinician determines urgency and the result-specific plan."
+   },
+   {
+    "test": "Inbox, recall register and correspondence review",
+    "why": "Identify the responsible clinician and whether communication and action are complete.",
+    "positive": "No documented reviewer, incomplete recall or outstanding action.",
+    "changes": "Assign ownership, contact the patient and track the action to completion."
+   },
+   {
+    "test": "Contact the laboratory or imaging provider",
+    "why": "Trace an overdue report or clarify a critical, ambiguous or potentially incorrect result.",
+    "positive": "A pending, amended, misdirected or urgent report.",
+    "changes": "Obtain the verified report and escalate according to its clinical significance."
+   },
+   {
+    "test": "Result-specific repeat or confirmatory test",
+    "why": "Only when indicated by the original result, specimen quality and clinical context.",
+    "positive": "A repeat result confirms the abnormality or identifies a discrepancy.",
+    "changes": "Guides further assessment; do not delay emergency care while awaiting confirmation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Unreviewed result after GP departure",
+    "features": "Result is addressed to the departed GP with no documented review.",
+    "discriminator": "No covering clinician has accepted responsibility.",
+    "tests": "Review the report, inbox and clinical record.",
+    "expected": "Result present without a reviewer or action plan.",
+    "management": "Allocate a covering clinician to interpret the result, document the plan and arrange communication.",
+    "disposition": "Clinician review promptly; timing of patient follow-up depends on the result and symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Minor abnormality needing routine follow-up",
+    "features": "A small isolated abnormality in an otherwise well patient.",
+    "discriminator": "The reviewing clinician judges that the finding is not time-critical in context.",
+    "tests": "Review the report, previous results and relevant medicines.",
+    "expected": "Minor abnormality without a concerning trend or associated clinical features.",
+    "management": "Explain the finding and arrange result-specific repeat testing or assessment if indicated.",
+    "disposition": "Routine GP review within a timeframe set by the reviewing clinician."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Outstanding or missing result",
+    "features": "An expected report has not arrived by the agreed timeframe.",
+    "discriminator": "The request or specimen can be traced, but no final report is available in the record.",
+    "tests": "Check the request and contact the laboratory or imaging provider.",
+    "expected": "A pending, uncollected, incomplete or misdirected result.",
+    "management": "Track the report or arrange recollection if needed; assign a clinician to review it.",
+    "disposition": "Follow up with the provider and patient within a timeframe based on the original clinical concern."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Patient inaccessible",
+    "features": "A result requires action but direct contact attempts have failed.",
+    "discriminator": "The practice cannot confirm that the patient received the result or plan.",
+    "tests": "Review contact details, consented alternatives and recall records.",
+    "expected": "No confirmed patient contact despite documented attempts.",
+    "management": "Use the practice recall and escalation pathway, proportionate to risk; document attempts and decisions.",
+    "disposition": "Escalate immediately to the clinical lead if serious harm is possible; for imminent danger, seek emergency assistance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Positive screening test",
+    "features": "A screening report recommends further assessment despite the patient potentially feeling well.",
+    "discriminator": "The report is a screening result rather than a confirmed diagnosis.",
+    "tests": "Review the screening report and its recommended follow-up.",
+    "expected": "A positive screening result or abnormality requiring recall.",
+    "management": "Explain the result and arrange the relevant program-guided diagnostic assessment.",
+    "disposition": "GP review and referral within the timeframe specified by the report or applicable screening pathway."
+   },
+   {
+    "tier": "rare",
+    "condition": "Potential specimen or patient identification error",
+    "features": "The report details or result are inconsistent with the patient or clinical picture.",
+    "discriminator": "A discrepancy in identity, specimen details or an amended laboratory report.",
+    "tests": "Verify identifiers and specimen details directly with the provider.",
+    "expected": "A confirmed mismatch, unsuitable specimen or corrected report.",
+    "management": "Avoid acting on an unverified report; arrange a correctly identified repeat if advised and report the incident through practice systems.",
+    "disposition": "Clinician review promptly; assess urgently if the patient is unwell regardless of uncertainty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical result requiring immediate action",
+    "features": "A laboratory or imaging provider identifies an immediately dangerous result.",
+    "discriminator": "Critical alert or a report describing an immediately life-threatening finding.",
+    "tests": "Obtain the verified report and assess current symptoms and observations if available.",
+    "expected": "A confirmed critical result requiring immediate intervention.",
+    "management": "Notify the responsible clinician immediately, contact the patient directly and arrange emergency assessment as indicated.",
+    "disposition": "ED immediately or call 000 for an unstable patient; do not wait for routine repeat testing."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Potentially serious result with symptoms",
+    "features": "An abnormal result accompanies new or worsening symptoms such as fever, breathlessness, bleeding or severe pain.",
+    "discriminator": "Clinical deterioration changes the urgency regardless of how the result was initially labelled.",
+    "tests": "Review the result and perform symptom-directed observations and assessment.",
+    "expected": "Abnormal findings concordant with deterioration or evidence of clinical instability.",
+    "management": "Arrange immediate clinician assessment and result-specific treatment or escalation.",
+    "disposition": "ED or 000 if unstable; otherwise same-day GP assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suspicious biopsy or imaging result",
+    "features": "Histology or imaging describes suspected malignancy or another finding needing expedited investigation.",
+    "discriminator": "The report explicitly recommends urgent clinical or specialist follow-up.",
+    "tests": "Review the original report and any recommended correlation.",
+    "expected": "A suspicious lesion or malignant histology.",
+    "management": "Explain the finding, arrange the recommended referral and track that the referral is received.",
+    "disposition": "Prompt GP discussion and urgent relevant specialist referral according to the report and clinical context."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Result already actioned elsewhere",
+    "features": "The patient reports that a hospital or another clinician has discussed the result or started treatment.",
+    "discriminator": "An apparent completed plan may not cover all outstanding actions.",
+    "tests": "Obtain relevant correspondence and reconcile the result, medicines and follow-up plan.",
+    "expected": "A documented plan identifying what has and has not been completed.",
+    "management": "Confirm responsibility for remaining actions and update the practice record; avoid duplicate or conflicting changes.",
+    "disposition": "GP review within the timeframe of the verified plan, or sooner if symptoms worsen."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, severe chest pain, major bleeding, confusion or other immediate danger.",
+    "A critical result needs immediate clinician review; do not wait for the departed GP."
+   ],
+   "amber": [
+    "Seek same-day clinical advice for worsening symptoms or if told an abnormal result needs urgent review.",
+    "If a result is overdue, contact the practice and ask who is tracking it."
+   ],
+   "green": [
+    "Ask who is responsible for reviewing the result, how you will be contacted and when to follow up.",
+    "Keep appointments and provide current contact details and any consented alternative contact."
+   ]
+  },
+  "pearls": [
+   "A nominated covering clinician should review incoming results in clinical context; administrative staff can support tracking and contact but do not independently interpret results.",
+   "A result is not closed merely because it was filed: document review, communication, assigned actions and completion.",
+   "Use an interpreter or accessible communication support when needed, and protect confidentiality when contacting others.",
+   "Practice systems should follow the RACGP Standards for general practices, the Medical Board of Australia's Good medical practice code and applicable privacy requirements."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like to know or need the practice to do about the result?",
+    "why": "Clarifies the patient's immediate concern and requested outcome."
+   },
+   {
+    "area": "Test details",
+    "q": "What test was ordered, where and when was it done, and who ordered it?",
+    "why": "Helps locate the correct request and report."
+   },
+   {
+    "area": "Original purpose",
+    "q": "What was the test for, and what were you told might happen next?",
+    "why": "Provides context for urgency and interpretation."
+   },
+   {
+    "area": "Expected timing",
+    "q": "When were you expecting the result, and were you told how you would receive it?",
+    "why": "Identifies a possible tracking or communication delay."
+   },
+   {
+    "area": "Information received",
+    "q": "Have you received a call, message or copy of the result, and what exactly were you told?",
+    "why": "Distinguishes an uncommunicated result from an incomplete explanation."
+   },
+   {
+    "area": "Current wellbeing",
+    "q": "Are you unwell now, or have you developed chest pain, breathlessness, fainting, confusion, severe pain or significant bleeding?",
+    "why": "Identifies a need for emergency assessment."
+   },
+   {
+    "area": "Change since testing",
+    "q": "Have the symptoms or concerns that led to the test improved, stayed the same or worsened?",
+    "why": "Deterioration can make follow-up more urgent."
+   },
+   {
+    "area": "Other care",
+    "q": "Has a hospital, specialist or another GP already discussed the result or arranged treatment?",
+    "why": "Helps verify existing actions and avoid duplication."
+   },
+   {
+    "area": "Outstanding actions",
+    "q": "Were repeat tests, a referral, a prescription or an appointment recommended, and have these happened?",
+    "why": "Identifies incomplete follow-up."
+   },
+   {
+    "area": "Responsible clinician",
+    "q": "Has the practice told you which clinician will review the result now your GP has left?",
+    "why": "Identifies whether clinical responsibility is clear."
+   },
+   {
+    "area": "Contact and privacy",
+    "q": "What is the safest way and time to contact you, and may we use an alternative contact if needed?",
+    "why": "Supports reliable recall while respecting confidentiality."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Would an interpreter, accessible format or support person help you understand and act on the plan?",
+    "why": "Enables accessible communication and informed follow-up."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Is anything likely to make it difficult to attend an appointment, obtain a repeat test or follow a referral?",
+    "why": "Allows the practice to arrange workable follow-up."
+   }
+  ]
+ }
 }

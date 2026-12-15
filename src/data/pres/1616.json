@@ -587,5 +587,333 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Current ADF members and Reservists",
+   "ddx": "Non-liability mental healthcare, White Card",
+   "clue": "Ask about current service and existing Defence healthcare arrangements; verify the applicable DVA criteria.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Commonwealth or allied veterans",
+   "ddx": "Orange Card, Gold Card",
+   "clue": "Ask about service and residency details; DVA must assess the applicable criteria.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Children or other dependants of veterans",
+   "ddx": "War widow, widower or dependant entitlement, Medicare or PBS funding",
+   "clue": "Check the family member’s own entitlement and Medicare access; the veteran’s card does not automatically cover them.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What help are you trying to access, and is anything urgent?",
+    "answers": [
+     {
+      "answer": "Mental healthcare, but my compensation claim is pending or declined",
+      "pointsTo": "Non-liability mental healthcare",
+      "why": "Eligible care may be available without establishing service causation."
+     },
+     {
+      "answer": "A medicine or appointment is about to stop",
+      "pointsTo": "Continuity of care",
+      "why": "Arrange clinically necessary care while funding is clarified."
+     }
+    ]
+   },
+   {
+    "q": "What card do you have, and what care is needed?",
+    "answers": [
+     {
+      "answer": "Gold Card",
+      "pointsTo": "Gold Card",
+      "why": "Suggests broad treatment coverage, subject to DVA arrangements."
+     },
+     {
+      "answer": "White Card",
+      "pointsTo": "White Card",
+      "why": "Check the particular condition and whether non-liability care applies."
+     },
+     {
+      "answer": "Orange Card",
+      "pointsTo": "Orange Card",
+      "why": "Provides pharmaceutical benefits rather than general medical coverage."
+     }
+    ]
+   },
+   {
+    "q": "Have you received a decision letter?",
+    "answers": [
+     {
+      "answer": "Yes, and I disagree or do not understand it",
+      "pointsTo": "Review or appeal deadline",
+      "why": "The notice identifies the decision and relevant review information."
+     },
+     {
+      "answer": "My compensation claim was refused",
+      "pointsTo": "Non-liability mental healthcare",
+      "why": "A compensation decision does not determine every treatment entitlement."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Card and service-specific entitlement check with DVA, with consent",
+    "why": "Card colour alone does not establish coverage of a particular service.",
+    "positive": "DVA confirms current entitlement and coverage of the proposed service and provider.",
+    "changes": "Clarifies referral, approval and billing arrangements; use another funding pathway if not covered."
+   },
+   {
+    "test": "DVA decision letter and accepted-condition records",
+    "why": "Identifies the decision, accepted conditions and any review rights or deadlines.",
+    "positive": "The letter identifies an accepted condition or a review pathway with a stated deadline.",
+    "changes": "Directs the coverage enquiry or urgent advocacy referral."
+   },
+   {
+    "test": "Service and discharge records, if needed and available",
+    "why": "Service type and dates may affect the applicable entitlement.",
+    "positive": "Records confirm the relevant service details for DVA assessment.",
+    "changes": "Supports an individual eligibility enquiry; do not delay urgent care while awaiting records."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Gold Card",
+    "features": "Patient has a Gold Card and seeks treatment for a health condition.",
+    "discriminator": "Broad treatment coverage is not limited to accepted service-related conditions.",
+    "tests": "Verify card, proposed service and provider with DVA.",
+    "expected": "DVA confirms current card entitlement and applicable service arrangements.",
+    "management": "Arrange clinically necessary care under the verified pathway; no medicine is indicated solely for eligibility.",
+    "disposition": "GP review in 1–2 weeks; contact DVA sooner if care is interrupted."
+   },
+   {
+    "tier": "common",
+    "condition": "White Card",
+    "features": "Patient seeks treatment for an accepted condition or another specifically eligible condition.",
+    "discriminator": "A White Card does not cover every condition or service.",
+    "tests": "Check accepted-condition correspondence and verify the proposed treatment with DVA.",
+    "expected": "The condition is accepted, or DVA confirms a separate applicable treatment entitlement.",
+    "management": "Arrange covered care or an alternative funding pathway while the enquiry proceeds.",
+    "disposition": "GP review in 1–2 weeks; sooner if treatment is at risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Non-liability mental healthcare",
+    "features": "Current or former ADF member seeks mental-health treatment, including while a claim is pending or after refusal.",
+    "discriminator": "Eligible treatment does not require proof that the mental-health condition was caused by service.",
+    "tests": "Confirm service eligibility and available treatment with DVA.",
+    "expected": "DVA confirms eligibility for non-liability mental healthcare.",
+    "management": "Assess and arrange clinically appropriate mental-health care without waiting for a compensation decision.",
+    "disposition": "Urgent mental-health assessment according to risk; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicare or PBS funding",
+    "features": "Treatment is needed but the particular service is not confirmed as DVA-covered.",
+    "discriminator": "Medicare and PBS access are separate from DVA treatment-card coverage.",
+    "tests": "Check Medicare eligibility and the relevant MBS or PBS requirements.",
+    "expected": "Current eligibility and applicable service or medicine requirements are confirmed.",
+    "management": "Arrange clinically indicated treatment through an available funding pathway.",
+    "disposition": "Review access within 1–2 weeks, or the same day if essential care is interrupted."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Orange Card",
+    "features": "Eligible Commonwealth or allied veteran or mariner asks about prescription benefits.",
+    "discriminator": "The card concerns pharmaceutical benefits, not general medical treatment.",
+    "tests": "Verify the card and the medicine’s RPBS listing and restrictions.",
+    "expected": "DVA confirms card entitlement and the applicable pharmaceutical benefit.",
+    "management": "Arrange the clinically indicated prescription and clarify any approval or contribution.",
+    "disposition": "GP or pharmacist review before medicines run out; otherwise review in 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Non-liability treatment for cancer or pulmonary tuberculosis",
+    "features": "Patient seeks treatment for cancer or pulmonary tuberculosis without an accepted service-related claim.",
+    "discriminator": "Separate statutory service requirements apply; mental-health non-liability eligibility does not automatically establish this entitlement.",
+    "tests": "Ask DVA to assess the relevant diagnosis and service against current criteria.",
+    "expected": "DVA confirms the specific non-liability treatment entitlement.",
+    "management": "Arrange diagnosis-specific care without waiting for the entitlement decision.",
+    "disposition": "Refer to the relevant treating specialty with urgency determined by the clinical condition; review funding progress within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "DVA rehabilitation and practical support",
+    "features": "Patient needs rehabilitation, aids, home support, transport or household assistance.",
+    "discriminator": "Each service has its own eligibility and possible approval requirements.",
+    "tests": "Check the requested service, clinical need and approval requirements with DVA.",
+    "expected": "DVA confirms eligibility and the process for the particular support.",
+    "management": "Provide relevant factual clinical information with consent and arrange interim support if needed.",
+    "disposition": "Refer to DVA and relevant rehabilitation or social-work services; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Compensation or income support",
+    "features": "Patient seeks compensation, financial support or a review of a benefit decision.",
+    "discriminator": "A treatment card and compensation or income support are separate entitlements.",
+    "tests": "Review the relevant claim and decision correspondence; verify the applicable pathway with DVA.",
+    "expected": "The correspondence identifies the benefit, decision and any review information.",
+    "management": "Provide consented factual clinical evidence; do not promise a legal eligibility outcome.",
+    "disposition": "Offer an accredited veterans’ advocate; review within 1–2 weeks or before any earlier deadline."
+   },
+   {
+    "tier": "rare",
+    "condition": "Former prisoner-of-war entitlement",
+    "features": "Patient reports former prisoner-of-war status.",
+    "discriminator": "Specific statutory provisions may affect entitlement; status alone should not be used to make a GP determination.",
+    "tests": "With consent, ask DVA to verify status and applicable provisions.",
+    "expected": "DVA confirms the status and any resulting entitlement.",
+    "management": "Help obtain relevant records and continue required care through an available pathway.",
+    "disposition": "Refer to DVA or an accredited advocate; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "War widow, widower or dependant entitlement",
+    "features": "A family member asks about their own healthcare or support entitlement.",
+    "discriminator": "A veteran’s card does not automatically cover a spouse or dependant.",
+    "tests": "With consent, ask DVA to assess the family member’s individual circumstances.",
+    "expected": "DVA confirms any separate entitlement and its scope.",
+    "management": "Arrange the person’s immediate care through an available pathway while eligibility is assessed.",
+    "disposition": "Refer to DVA or an accredited advocate; review within 1–2 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Review or appeal deadline",
+    "features": "A decision has been received and the patient wants it reconsidered.",
+    "discriminator": "The actual decision notice identifies the relevant review information and dates.",
+    "tests": "Read the decision notice and record its date and stated deadline.",
+    "expected": "A review pathway and applicable deadline are identified in the correspondence.",
+    "management": "With consent, urgently connect the patient with DVA or an accredited advocate; provide factual evidence if requested.",
+    "disposition": "Contact DVA or an advocate today if the deadline is within 7 days; review before the deadline."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Service-access barrier mistaken for ineligibility",
+    "features": "The patient has an entitlement but cannot access a particular appointment or service.",
+    "discriminator": "A referral, provider or prior-approval requirement may be the barrier rather than absence of entitlement.",
+    "tests": "Verify the specific service, provider, referral and approval requirements with DVA.",
+    "expected": "DVA identifies an unmet access requirement or confirms the service is not covered.",
+    "management": "Help complete the required referral or approval, or arrange an alternative funding pathway.",
+    "disposition": "Review within 1–2 weeks; act the same day if essential treatment is interrupted."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent self-harm, serious violence or an acute medical emergency. Do not leave a person at imminent risk alone.",
+    "Do not delay emergency care while card or claim details are verified."
+   ],
+   "amber": [
+    "Arrange same-day clinical and social support if essential treatment is interrupted, housing or food is unavailable, or safety at home is deteriorating.",
+    "Seek urgent assessment for worsening distress or suicidal thoughts; call 000 if danger is immediate.",
+    "If a review deadline is within 7 days, contact DVA or an accredited advocate today."
+   ],
+   "green": [
+    "If stable, agree who will contact DVA or an advocate and review progress with the GP within 1–2 weeks.",
+    "Bring available card details and decision letters, but do not postpone necessary care if they are unavailable."
+   ]
+  },
+  "pearls": [
+   "DVA determines individual eligibility; a GP can document clinical facts and help the patient navigate the process.",
+   "A compensation refusal does not automatically exclude non-liability mental healthcare.",
+   "Verify the specific service, provider, referral, approval and billing arrangements rather than relying on card colour alone.",
+   "Use an interpreter, accessible information and teach-back when helpful; ask sensitive questions privately."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Current ADF members and Reservists",
+    "ddx": "Non-liability mental healthcare, White Card",
+    "clue": "Ask about current service and existing Defence healthcare arrangements; verify the applicable DVA criteria."
+   },
+   {
+    "variant": "Commonwealth or allied veterans",
+    "ddx": "Orange Card, Gold Card",
+    "clue": "Ask about service and residency details; DVA must assess the applicable criteria."
+   },
+   {
+    "variant": "Children or other dependants of veterans",
+    "ddx": "War widow, widower or dependant entitlement, Medicare or PBS funding",
+    "clue": "Check the family member’s own entitlement and Medicare access; the veteran’s card does not automatically cover them."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What healthcare or support are you hoping to access, and what would be most useful today?",
+    "why": "Defines the patient’s priority."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is any appointment, essential medicine or support about to stop, or have you already missed care?",
+    "why": "Identifies threatened continuity."
+   },
+   {
+    "area": "Safety",
+    "q": "Are you safe today, including at home? Have you had thoughts of harming yourself or been unable to stay safe?",
+    "why": "Identifies immediate safety needs."
+   },
+   {
+    "area": "Basic needs",
+    "q": "Are housing, food, income or transport secure over the next few days?",
+    "why": "Identifies practical needs requiring urgent help."
+   },
+   {
+    "area": "Service",
+    "q": "With your permission, what branch and dates did you serve, and was this Australian, Commonwealth or allied service?",
+    "why": "Directs the individual entitlement enquiry."
+   },
+   {
+    "area": "Service status",
+    "q": "Are you currently serving, in the Reserve, recently separated or a former member? Were there separate periods of service?",
+    "why": "Clarifies current arrangements and potentially complex service."
+   },
+   {
+    "area": "Card",
+    "q": "Do you have a DVA card, what colour is it, and what service are you trying to use it for?",
+    "why": "Distinguishes card scope from the particular service."
+   },
+   {
+    "area": "Accepted conditions",
+    "q": "Has DVA accepted the condition needing treatment, or mentioned a non-liability treatment pathway?",
+    "why": "Distinguishes accepted-condition and non-liability care."
+   },
+   {
+    "area": "Mental healthcare",
+    "q": "Would you like help accessing mental-health care, regardless of whether you have made a compensation claim?",
+    "why": "Identifies a potentially separate treatment pathway."
+   },
+   {
+    "area": "Claims and decisions",
+    "q": "What claims or applications have you made, and what decisions or correspondence have you received?",
+    "why": "Identifies the benefit and current stage."
+   },
+   {
+    "area": "Deadlines",
+    "q": "Does any letter give a review or appeal deadline, or is there an approaching discharge or appointment date?",
+    "why": "Identifies time-sensitive action."
+   },
+   {
+    "area": "Support sought",
+    "q": "Are you asking about treatment, medicines, compensation, rehabilitation, transport, home help or a family member’s needs?",
+    "why": "Separates pathways with different criteria."
+   },
+   {
+    "area": "Access barriers",
+    "q": "What has made the process difficult: cost, distance, forms, hearing, language, internet access or something else?",
+    "why": "Guides practical and communication support."
+   },
+   {
+    "area": "Consent and advocacy",
+    "q": "Would you like help contacting DVA or an accredited advocate, and what information are you happy for us to share?",
+    "why": "Supports consent and a coordinated plan."
+   }
+  ]
+ }
 }
