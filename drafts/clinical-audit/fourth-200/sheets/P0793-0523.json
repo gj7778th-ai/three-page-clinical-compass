@@ -475,7 +475,8 @@
     "National Standard for Health Assessment of Rail Safety Workers, 2017",
     "AS/NZS 1269.4: Occupational noise management - Auditory assessment",
     "AMSA: Fitness for Sea (Marine Orders 9), 2023",
-    "Australian Medicines Handbook (AMH) 2024"
+    "Australian Medicines Handbook (AMH) 2024",
+    "Medical Board of Australia, Good medical practice, sections 10.8–10.9 — https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx"
   ],
   "presentation": "Doctor, my employer has requested a medical assessment.",
   "discriminators": [
@@ -717,7 +718,8 @@
   ],
   "aiDrafted": [
     "specialPopulations",
-    "template"
+    "template",
+    "references"
   ],
   "template": {
     "template": "B",
@@ -902,6 +904,127 @@
         "q": "What outcome or explanation would be most useful to you, and would you like to discuss the report before it is sent?",
         "why": "Aligns the process with the person’s needs."
       }
+    ],
+    "decisionRows": [
+      {
+        "tier": "common",
+        "condition": "Defined employer assessment",
+        "features": "Written role description and clear question",
+        "tests": "Verify brief, inherent requirements, role, consent, and applicable standard",
+        "expected": "Assessment scope and information recipient agreed",
+        "management": "Perform relevant assessment only; report supported functional findings",
+        "disposition": "Provide appropriately limited report and review if needed"
+      },
+      {
+        "tier": "common",
+        "condition": "Capacity with adjustments",
+        "features": "Condition may affect particular tasks rather than all work",
+        "tests": "Assess actual tasks, functional limitations and feasible adjustments",
+        "expected": "Specific relevant limitations identified",
+        "management": "Discuss supported modifications without unnecessary diagnosis disclosure",
+        "disposition": "Report capacity and limits; agree review"
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Independent assessor or conflict of roles",
+        "features": "Treating relationship or employer request risks conflicting duties",
+        "tests": "Clarify role and expectations, scope and potential conflict",
+        "expected": "Independent or authorised assessor may be required",
+        "management": "Explain limitations; refer where appropriate",
+        "disposition": "Defer opinion outside competence or authority"
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Special occupational standard",
+        "features": "Safety-critical role has a statutory or industry-specific standard",
+        "tests": "Check current applicable requirements and assessor eligibility",
+        "expected": "Specific assessment protocol applies",
+        "management": "Use role-specific criteria and necessary tests only",
+        "disposition": "Refer to authorised occupational assessor if required"
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "Serious unrecognised medical problem",
+        "features": "Assessment reveals urgent clinical concern",
+        "tests": "Undertake immediate indicated assessment",
+        "expected": "Potential serious illness or safety risk",
+        "management": "Inform person and/or treating doctor appropriately and prioritise clinical safety",
+        "disposition": "Emergency or urgent clinical referral as indicated"
+      },
+      {
+        "tier": "masquerade",
+        "condition": "Unauthorised or overbroad information request",
+        "features": "Employer seeks entire records or unsupported guarantee",
+        "tests": "Check consent, lawful authority, report scope and evidence",
+        "expected": "Request exceeds appropriate disclosure or supported opinion",
+        "management": "Explain limits, decline unsupported statements and document",
+        "disposition": "Seek medicolegal advice if unresolved"
+      }
+    ],
+    "questionLinks": [
+      {
+        "q": "Who requested this assessment and what role or tasks does it relate to?",
+        "answers": [
+          {
+            "answer": "Written brief and role requirements provided",
+            "pointsTo": "Defined employer assessment",
+            "why": "Scope and purpose can be established",
+            "action": "Explain role, obtain consent and assess relevant requirements"
+          },
+          {
+            "answer": "Unclear or conflicted role",
+            "pointsTo": "Independent assessor or conflict of roles",
+            "why": "Treating and independent assessment functions can differ",
+            "action": "Clarify role or refer to independent assessor"
+          }
+        ]
+      },
+      {
+        "q": "Are there functional limitations or safety-critical requirements?",
+        "answers": [
+          {
+            "answer": "Specific task limitations",
+            "pointsTo": "Capacity with adjustments",
+            "why": "Fitness depends on the inherent requirements",
+            "action": "Assess functional impact and supported accommodations"
+          },
+          {
+            "answer": "Regulated or safety-critical occupation",
+            "pointsTo": "Special occupational standard",
+            "why": "Current applicable standards determine process",
+            "action": "Check standard and assessor authority"
+          }
+        ]
+      },
+      {
+        "q": "Is there an urgent health issue or an information request outside consent?",
+        "answers": [
+          {
+            "answer": "Serious unexpected clinical concern",
+            "pointsTo": "Serious unrecognised medical problem",
+            "why": "Duty of care remains during an assessment",
+            "action": "Arrange appropriate urgent care and communication"
+          },
+          {
+            "answer": "Overbroad disclosure or guarantee requested",
+            "pointsTo": "Unauthorised or overbroad information request",
+            "why": "Accuracy and confidentiality limit report scope",
+            "action": "Verify authority, decline unsupported statements and document"
+          }
+        ]
+      }
     ]
-  }
+  },
+  "presentationCategory": "B",
+  "activatedModules": [
+    "certification",
+    "legal",
+    "ethical",
+    "functional",
+    "counselling",
+    "history",
+    "examination",
+    "investigations"
+  ],
+  "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }

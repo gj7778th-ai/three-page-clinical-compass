@@ -457,7 +457,9 @@
     "RACGP: Guidelines for preventive activities in general practice (Travel health), 2016",
     "International Narcotics Control Board (INCB): Guidelines for national regulations concerning travellers, 2023",
     "Therapeutic Guidelines: Travel Medicine, 2023",
-    "Australian Medicines Handbook (AMH): Drugs and Travel section, 2024"
+    "Australian Medicines Handbook (AMH): Drugs and Travel section, 2024",
+    "Medical Board of Australia, Good medical practice, sections 10.8–10.9 — https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+    "DFAT Smartraveller, Prescription drugs and travel — https://www.smartraveller.gov.au/news-and-updates/prescription-drugs-and-travel"
   ],
   "discriminators": [
     {
@@ -634,7 +636,8 @@
   ],
   "aiDrafted": [
     "specialPopulations",
-    "template"
+    "template",
+    "references"
   ],
   "template": {
     "template": "B",
@@ -807,6 +810,123 @@
       "The patient requests a change to treatment or raises a new health concern.",
       "A separate fitness-to-fly assessment is requested.",
       "A discrepancy cannot be resolved administratively and requires clinical review."
+    ],
+    "decisionRows": [
+      {
+        "tier": "common",
+        "condition": "Personal medication letter",
+        "features": "Prescribed medicines for own use during a defined journey",
+        "tests": "Verify itinerary, medicine names, strengths, dosage, quantity and prescription records",
+        "expected": "Details consistent with current prescriptions",
+        "management": "Prepare accurate letter limited to necessary information and agreed disclosure",
+        "disposition": "Issue dated letter; patient checks destination and transit requirements before travel"
+      },
+      {
+        "tier": "common",
+        "condition": "Medication supply and storage",
+        "features": "Patient requests sufficient supply or carries temperature-sensitive medicine",
+        "tests": "Check travel duration, supply rules with pharmacist and manufacturer storage advice",
+        "expected": "Practical supply and storage needs identified",
+        "management": "Plan continuity and contingency supply; do not promise PBS early supply eligibility",
+        "disposition": "Confirm arrangements before travel"
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Controlled or restricted medicine",
+        "features": "Medicine may be regulated in destination or transit country",
+        "tests": "Check relevant official foreign authority or embassy rules for the specific medicine and itinerary",
+        "expected": "Permit, quantity limit, prohibition or other restriction may apply",
+        "management": "Advise patient to obtain required permission or discuss safe alternative treatment; letter is not a permit",
+        "disposition": "Defer assurance of legality until confirmed; arrange review if medicine needs changing"
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Medical device, sharps or liquids",
+        "features": "Need to carry injections, monitoring device or equipment",
+        "tests": "Check current airline, airport security and manufacturer requirements",
+        "expected": "Device-specific handling and documentation requirements",
+        "management": "Provide factual supporting letter if appropriate; advise official checks",
+        "disposition": "Arrange safe transport and contingency plan"
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "Risk of treatment interruption",
+        "features": "Essential treatment may be unavailable or prohibited overseas",
+        "tests": "Clarify medicine indication and likely consequences of interruption",
+        "expected": "Significant clinical risk if treatment interrupted",
+        "management": "Arrange separate clinical review and specialist or pharmacist input; avoid abrupt cessation",
+        "disposition": "Resolve before departure or reconsider travel plan"
+      },
+      {
+        "tier": "masquerade",
+        "condition": "Request for blanket customs authorisation",
+        "features": "Letter sought as guarantee of entry, or request for another person's medicine",
+        "tests": "Verify patient identity, intended user and scope of request",
+        "expected": "Authority or evidence insufficient for requested statement",
+        "management": "Explain limits; document truthful clinical facts only",
+        "disposition": "Decline unsupported certification; refer to relevant authorities"
+      }
+    ],
+    "questionLinks": [
+      {
+        "q": "Which countries will you enter or transit, and which medicines and quantities are you carrying?",
+        "answers": [
+          {
+            "answer": "Own prescribed medicine, itinerary and prescription confirmed",
+            "pointsTo": "Personal medication letter",
+            "why": "Accurate medicine details and itinerary define scope",
+            "action": "Verify medication list and prepare a truthful limited letter"
+          },
+          {
+            "answer": "A controlled or restricted medicine, or rules not yet checked",
+            "pointsTo": "Controlled or restricted medicine",
+            "why": "Australian legality does not establish foreign legality",
+            "action": "Check official destination and transit rules and obtain required permits"
+          }
+        ]
+      },
+      {
+        "q": "Do you need extra supply, injections, sharps or a device?",
+        "answers": [
+          {
+            "answer": "Supply or temperature concerns",
+            "pointsTo": "Medication supply and storage",
+            "why": "Continuity requires practical planning",
+            "action": "Arrange pharmacist and storage advice"
+          },
+          {
+            "answer": "Device or sharps",
+            "pointsTo": "Medical device, sharps or liquids",
+            "why": "Security requirements may be device-specific",
+            "action": "Check airline, security and manufacturer rules"
+          }
+        ]
+      },
+      {
+        "q": "What would happen if you could not take this medicine overseas?",
+        "answers": [
+          {
+            "answer": "Important risk from missed doses",
+            "pointsTo": "Risk of treatment interruption",
+            "why": "Essential treatment interruption may be unsafe",
+            "action": "Arrange separate clinical assessment before travel"
+          },
+          {
+            "answer": "Request for guarantee or to carry someone else's medicine",
+            "pointsTo": "Request for blanket customs authorisation",
+            "why": "A medical letter is not legal authorisation",
+            "action": "Do not certify unsupported facts; direct to relevant authorities"
+          }
+        ]
+      }
     ]
-  }
+  },
+  "presentationCategory": "C",
+  "activatedModules": [
+    "certification",
+    "legal",
+    "ethical",
+    "counselling"
+  ],
+  "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }
