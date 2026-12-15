@@ -461,7 +461,10 @@
   "AJGP: The febrile returned traveller (2020)",
   "Australian Immunisation Handbook: Vaccination for international travel",
   "WHO Guidelines for malaria (2023)",
-  "CDC Yellow Book: Health Information for International Travel"
+  "CDC Yellow Book: Health Information for International Travel",
+  "Victorian Department of Health, Malaria — https://www.health.vic.gov.au/infectious-diseases/malaria",
+  "Victorian Department of Health, Assessment of returned travellers with fever — https://www.health.vic.gov.au/publications/assessment-of-returned-travellers-with-fever",
+  "Therapeutic Guidelines, April 2026 antibiotic updates (public summary only) — https://www.tg.org.au/products/therapeutic-guidelines/updates/antibiotic/April-2026/"
  ],
  "presentation": "Doctor, i developed a fever after travelling to a malaria-endemic area.",
  "discriminators": [
@@ -748,7 +751,8 @@
  ],
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "A",
@@ -826,12 +830,42 @@
   ],
   "questionLinks": [
    {
+    "q": "Is there confusion, collapse, respiratory distress, bleeding, reduced urine output, or severe systemic illness?",
+    "answers": [
+     {
+      "answer": "Any of these findings",
+      "pointsTo": "Possible severe malaria, sepsis or other life-threatening infection",
+      "why": "Organ dysfunction or instability requires emergency care",
+      "action": "Call 000 for instability; immediate ED assessment and notification of relevant exposure risks. Do not delay transfer for outpatient pathology."
+     },
+     {
+      "answer": "Clinically stable but fever after malaria-endemic travel",
+      "pointsTo": "Possible malaria",
+      "why": "Malaria can deteriorate rapidly despite apparently mild symptoms or prophylaxis",
+      "action": "Arrange same-day ED assessment and urgent thick/thin films plus rapid antigen testing.",
+      "nextQuestion": "Exact itinerary, dates, chemoprophylaxis, previous malaria or treatment?"
+     }
+    ]
+   },
+   {
+    "q": "Has initial malaria testing already been negative?",
+    "answers": [
+     {
+      "answer": "One negative film or antigen test, ongoing suspicion",
+      "pointsTo": "Malaria not excluded",
+      "why": "A single negative result may miss early or partially treated infection",
+      "action": "Arrange repeat microscopy within 12–24 hours in consultation with the treating team; continue serial testing according to specialist advice. Do not delay urgent reassessment if worsening."
+     }
+    ]
+   },
+   {
     "q": "Did you visit a malaria-endemic area, even if you took preventive tablets?",
     "answers": [
      {
       "answer": "Yes",
       "pointsTo": "Malaria",
-      "why": "Prophylaxis reduces risk but does not exclude infection."
+      "why": "Prophylaxis reduces risk but does not exclude infection.",
+      "action": "Same-day emergency department assessment and urgent malaria testing including thick and thin films and rapid antigen testing. Do not wait for the next fever spike to arrange the initial assessment."
      }
     ]
    },
@@ -841,7 +875,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Dengue",
-      "why": "This symptom combination is suggestive in an exposed traveller."
+      "why": "This symptom combination is suggestive in an exposed traveller.",
+      "action": "Assess for dengue warning signs and arrange appropriate tests according to illness day; reassess malaria risk independently."
      }
     ]
    },
@@ -851,7 +886,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Rickettsial infection",
-      "why": "An eschar at a bite site is a useful clue."
+      "why": "An eschar at a bite site is a useful clue.",
+      "action": "Inspect for eschar, arrange targeted investigations and seek infectious diseases advice on timely treatment."
      }
     ]
    },
@@ -861,12 +897,14 @@
      {
       "answer": "Yes, with calf pain or red eyes",
       "pointsTo": "Leptospirosis",
-      "why": "Water contaminated by animal urine can transmit infection."
+      "why": "Water contaminated by animal urine can transmit infection.",
+      "action": "Arrange exposure-directed tests and same-day assessment for systemic illness, jaundice, oliguria or bleeding."
      },
      {
       "answer": "Yes, with delayed fever and eosinophilia",
       "pointsTo": "Acute schistosomiasis",
-      "why": "Freshwater exposure in an endemic area is characteristic."
+      "why": "Freshwater exposure in an endemic area is characteristic.",
+      "action": "Arrange targeted infectious diseases evaluation; consider illness timing and eosinophilia, without delaying malaria exclusion."
      }
     ]
    },
@@ -876,12 +914,14 @@
      {
       "answer": "Severe joint pains",
       "pointsTo": "Chikungunya",
-      "why": "Often causes prominent, sometimes persistent polyarthralgia."
+      "why": "Often causes prominent, sometimes persistent polyarthralgia.",
+      "action": "Arrange travel-specific testing and symptomatic care; avoid NSAIDs until dengue and bleeding risk assessed."
      },
      {
       "answer": "Rash with non-purulent conjunctivitis",
       "pointsTo": "Zika",
-      "why": "This combination is suggestive after exposure in an affected area."
+      "why": "This combination is suggestive after exposure in an affected area.",
+      "action": "Arrange exposure-specific testing and pregnancy-related counselling where relevant."
      }
     ]
    },
@@ -891,7 +931,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Hepatitis A or E",
-      "why": "Both can cause acute enterically acquired hepatitis."
+      "why": "Both can cause acute enterically acquired hepatitis.",
+      "action": "Arrange liver tests, coagulation studies as indicated and viral hepatitis testing; urgent assessment for severe illness."
      }
     ]
    },
@@ -901,7 +942,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Viral haemorrhagic fever",
-      "why": "Requires immediate isolation and public health advice before routine specimen handling."
+      "why": "Requires immediate isolation and public health advice before routine specimen handling.",
+      "action": "Isolate appropriately, notify public health and contact receiving service before routine specimen handling or transfer."
      }
     ]
    }
@@ -1148,5 +1190,6 @@
    "Notify notifiable infections according to state or territory requirements.",
    "Do not rely on relative bradycardia or a periodic fever pattern to diagnose or exclude a travel infection."
   ]
- }
+ },
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }
