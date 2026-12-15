@@ -539,5 +539,391 @@
    "Verify doses, antidote availability, funding and local pathways before publication."
   ]
  },
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Digoxin toxicity, Other cardiac glycoside poisoning",
+   "clue": "Any suspected accidental ingestion requires urgent assessment and Poisons Information Centre advice; bring the container and estimate the maximum possible dose.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Digoxin toxicity, Acute kidney injury, Acute angle-closure glaucoma",
+   "clue": "Toxicity may present as weakness, falls or confusion; check renal function and medicine administration, and do not overlook a painful red eye.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the nausea and visual change begin relative to your last digoxin dose or a dose change?",
+    "answers": [
+     {
+      "answer": "Symptoms followed a dose increase or dosing error",
+      "pointsTo": "Digoxin toxicity",
+      "why": "The timing suggests excess exposure."
+     }
+    ]
+   },
+   {
+    "q": "Have you had vomiting, diarrhoea, poor fluid intake or a recent kidney problem?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Digoxin toxicity; acute kidney injury; gastroenteritis",
+      "why": "Fluid loss can reduce digoxin clearance and disturb electrolytes."
+     }
+    ]
+   },
+   {
+    "q": "Have you fainted, nearly fainted or noticed a very slow or irregular pulse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Digoxin toxicity; other medicine adverse effect; acute coronary syndrome",
+      "why": "A potentially dangerous arrhythmia needs immediate assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the visual change sudden and in one eye, or is there eye pain or a red eye?",
+    "answers": [
+     {
+      "answer": "Sudden monocular loss, flashes, floaters or a curtain",
+      "pointsTo": "Retinal disease",
+      "why": "These features suggest an acute retinal disorder."
+     },
+     {
+      "answer": "Painful red eye with halos",
+      "pointsTo": "Acute angle-closure glaucoma",
+      "why": "This is an ophthalmic emergency."
+     }
+    ]
+   },
+   {
+    "q": "Have you started or changed any medicines, including antibiotics, rhythm medicines or diuretics?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Digoxin toxicity; other medicine adverse effect; hypokalaemia",
+      "why": "Interactions or electrolyte depletion can precipitate toxicity or bradycardia."
+     }
+    ]
+   },
+   {
+    "q": "Could you have taken extra tablets, or taken them intending to harm yourself?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Digoxin toxicity",
+      "why": "Acute overdose or co-ingestion can cause delayed, life-threatening poisoning."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG and continuous cardiac monitoring",
+    "why": "Detect dysrhythmia or conduction block without delaying transfer.",
+    "positive": "Bradycardia, AV block, atrial tachycardia with block or ventricular ectopy; scooped ST depression alone is not diagnostic.",
+    "changes": "Concerning rhythm or instability requires ambulance transfer and emergency treatment; a normal initial ECG does not exclude toxicity."
+   },
+   {
+    "test": "Potassium, urea and creatinine/eGFR",
+    "why": "Assess potassium disturbance and reduced digoxin clearance.",
+    "positive": "Hyperkalaemia can indicate severe acute poisoning; hypokalaemia increases susceptibility; rising creatinine suggests kidney injury.",
+    "changes": "Urgent toxicology-directed management and monitoring; do not delay transfer for results."
+   },
+   {
+    "test": "Magnesium and calcium",
+    "why": "Identify abnormalities that can increase arrhythmia risk.",
+    "positive": "Low magnesium or abnormal calcium against the laboratory range.",
+    "changes": "Guide monitored correction in hospital."
+   },
+   {
+    "test": "Serum digoxin concentration",
+    "why": "Support interpretation of exposure alongside symptoms, ECG, renal function and sampling time.",
+    "positive": "An elevated concentration supports toxicity; toxicity can also occur within the reported therapeutic range.",
+    "changes": "Discuss with toxicology. For routine interpretation sample at least 6 hours after the last dose, preferably before the next dose; do not delay treatment. Total concentrations are unreliable after antibody fragments."
+   },
+   {
+    "test": "Bedside glucose",
+    "why": "Identify a rapidly reversible cause of visual change, confusion or collapse.",
+    "positive": "Low glucose measured during symptoms.",
+    "changes": "Treat hypoglycaemia immediately and recheck glucose."
+   },
+   {
+    "test": "Visual acuity, pupils and focused neurological examination",
+    "why": "Identify focal eye or neurological signs that should not be attributed automatically to digoxin.",
+    "positive": "Monocular acuity loss, a relative afferent pupillary defect or a focal neurological deficit.",
+    "changes": "Arrange immediate emergency assessment for possible retinal or cerebral ischaemia; do not delay transfer for detailed examination."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Digoxin toxicity",
+    "features": "Nausea, anorexia, weakness and bilateral blurred or yellow-coloured vision; acute overdose or chronic accumulation may cause bradycardia or arrhythmia.",
+    "discriminator": "Excess dose, kidney impairment, dehydration or a new interacting medicine; toxicity can occur at a reported therapeutic concentration.",
+    "tests": "ECG, potassium, creatinine/eGFR and timed serum digoxin concentration.",
+    "expected": "Bradycardia, AV block or ventricular ectopy may occur; potassium may be high or low; digoxin may be elevated or within range.",
+    "management": "Withhold digoxin; call Poisons Information Centre on 13 11 26. Hospital toxicologist directs antidote and arrhythmia treatment.",
+    "disposition": "Symptomatic patients need same-day ED assessment; call 000 for instability, concerning arrhythmia or significant acute ingestion."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastroenteritis",
+    "features": "Acute vomiting or diarrhoea, abdominal cramps and possible sick contacts.",
+    "discriminator": "Prominent diarrhoeal illness or a shared food or infectious exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated illness.",
+    "expected": "Compatible acute gastrointestinal illness without a specific diagnostic test.",
+    "management": "Oral rehydration solution in frequent small amounts if tolerated; treat significant dehydration in hospital.",
+    "disposition": "Same-day review if unable to maintain fluids; ED for severe dehydration or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Other medicine adverse effect",
+    "features": "Dizziness, fatigue or bradycardia after starting or increasing a rate-limiting medicine.",
+    "discriminator": "Symptoms follow a change in a beta blocker or verapamil, with a slow pulse.",
+    "tests": "ECG and medicine reconciliation.",
+    "expected": "Sinus bradycardia or AV conduction delay with a plausible exposure.",
+    "management": "Withhold the suspected rate-limiting medicine pending urgent assessment; treat symptomatic bradycardia under emergency protocol.",
+    "disposition": "ED for symptomatic bradycardia; call 000 for syncope, shock or marked bradycardia."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, blurred vision, confusion or collapse.",
+    "discriminator": "Symptoms occur with low glucose, particularly after insulin or a sulfonylurea.",
+    "tests": "Bedside blood glucose during symptoms.",
+    "expected": "Low glucose with improvement after correction.",
+    "management": "If awake and able to swallow, give 15 g fast-acting oral carbohydrate and recheck glucose after 15 minutes; repeat if still low.",
+    "disposition": "Call 000 if unconscious, unable to swallow or not improving; urgent review for recurrent episodes or sulfonylurea exposure."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypokalaemia",
+    "features": "Weakness, cramps or palpitations after vomiting, diarrhoea or diuretic use.",
+    "discriminator": "Recent potassium loss or diuretic exposure; may increase susceptibility to digoxin arrhythmias.",
+    "tests": "Serum potassium, magnesium, creatinine and ECG.",
+    "expected": "Potassium below the laboratory range, sometimes with ECG changes.",
+    "management": "Replace potassium according to severity and renal function; IV replacement requires a monitored hospital protocol and must not be given as a bolus.",
+    "disposition": "ED for arrhythmia, significant weakness or severe depletion; otherwise prompt GP review and repeat electrolytes according to severity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute kidney injury",
+    "features": "Reduced urine output, volume depletion or symptoms following acute illness or a medicine change.",
+    "discriminator": "A new rise in creatinine from baseline may explain reduced digoxin clearance.",
+    "tests": "Urea, creatinine/eGFR, electrolytes and urinalysis.",
+    "expected": "Creatinine increased from baseline, with possible electrolyte abnormalities.",
+    "management": "Assess volume status, address the cause and review nephrotoxic or renally cleared medicines.",
+    "disposition": "Same-day hospital assessment for significant injury, oliguria, instability or dangerous electrolyte disturbance; arrange prompt repeat renal function after discharge."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden visual field loss or monocular vision loss, speech disturbance, facial weakness or limb weakness.",
+    "discriminator": "Abrupt focal neurological or visual deficit, even if it resolves.",
+    "tests": "Urgent neurological assessment and brain imaging in hospital.",
+    "expected": "Focal deficit may be present; imaging may show acute cerebral ischaemia, but can initially be normal.",
+    "management": "Record time last known well and arrange emergency stroke assessment; do not delay transfer for investigations.",
+    "disposition": "Call 000 immediately, including for resolved suspected transient ischaemic attack."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Retinal disease",
+    "features": "Sudden monocular visual loss; flashes, new floaters or a curtain suggest detachment, while sudden painless loss can indicate vascular occlusion.",
+    "discriminator": "A focal monocular defect rather than a general bilateral colour change.",
+    "tests": "Visual acuity and pupil assessment; urgent dilated retinal examination and imaging by the receiving service.",
+    "expected": "Reduced monocular acuity or a relative afferent pupillary defect; retinal examination may show detachment or vascular occlusion.",
+    "management": "Arrange immediate eye assessment; suspected retinal arterial occlusion also requires urgent stroke-pathway assessment.",
+    "disposition": "Immediate ED or ophthalmology assessment through the local emergency pathway."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest pressure, breathlessness, diaphoresis or nausea, sometimes with an arrhythmia.",
+    "discriminator": "Ischaemic chest discomfort or an anginal equivalent with new ECG or troponin changes.",
+    "tests": "Serial ECGs and cardiac troponin in hospital.",
+    "expected": "Dynamic ischaemic ECG changes and/or a rise or fall in troponin; the initial ECG may be non-diagnostic.",
+    "management": "Activate emergency assessment; give aspirin 300 mg orally, chewed, if not contraindicated and directed by the emergency protocol.",
+    "disposition": "Call 000 for suspected acute coronary syndrome."
+   },
+   {
+    "tier": "rare",
+    "condition": "Other cardiac glycoside poisoning",
+    "features": "Nausea, vomiting, bradycardia or arrhythmia after ingestion of a cardiac glycoside-containing plant.",
+    "discriminator": "Exposure to oleander or another cardiac glycoside source.",
+    "tests": "ECG, potassium and renal function; discuss assay interpretation with toxicology.",
+    "expected": "Bradyarrhythmia, AV block or hyperkalaemia may occur.",
+    "management": "Do not induce vomiting; contact Poisons Information Centre on 13 11 26. Antidote decisions are toxicologist-directed.",
+    "disposition": "Significant suspected ingestion requires 000 and ED assessment; bring plant identification or a photograph if safe."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute angle-closure glaucoma",
+    "features": "Severe eye pain, red eye, blurred vision or halos with nausea or vomiting.",
+    "discriminator": "Painful red eye with reduced vision, sometimes a mid-dilated poorly reactive pupil.",
+    "tests": "Urgent eye examination and intraocular pressure measurement by an appropriately equipped service.",
+    "expected": "Raised intraocular pressure and signs of acute angle closure.",
+    "management": "Arrange immediate ophthalmology-directed pressure-lowering treatment; do not delay referral for pressure measurement.",
+    "disposition": "Immediate ED or emergency ophthalmology assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Migraine with visual aura",
+    "features": "Gradually spreading shimmering or zigzag visual symptoms, often followed by headache.",
+    "discriminator": "Positive visual phenomena that evolve gradually and are similar to previous episodes.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical recurrent presentation.",
+    "expected": "Characteristic recurrent aura and neurological examination normal between episodes.",
+    "management": "For a typical headache, paracetamol 1 g orally may be used if appropriate; maximum 4 g in 24 hours for an adult.",
+    "disposition": "GP review if recurrent or changing; immediate ED assessment for sudden focal loss, a new neurological deficit or an atypical first episode."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Digoxin-specific antibody fragments",
+    "dose": "Adult severe life-threatening poisoning: an initial 5 vials is commonly used; the toxicologist may recommend a different dose. Children: individualise with toxicology advice.",
+    "route": "IV",
+    "frequency": "As directed by toxicologist",
+    "duration": "Hospital administration; further doses depend on response and toxicology advice.",
+    "adverse": "Hypersensitivity, hypokalaemia, recurrence of atrial fibrillation or heart failure; toxicity may recur.",
+    "contraindications": "No absolute contraindication in life-threatening poisoning; do not delay lifesaving treatment because of allergy concern.",
+    "monitoring": "Continuous ECG, serial potassium and renal function, clinical response and recurrence. Routine total digoxin concentrations are unreliable after administration.",
+    "source": "Therapeutic Guidelines: Toxicology and Toxinology; Royal Children's Hospital Melbourne: Digoxin poisoning; local antidote protocol."
+   },
+   {
+    "drug": "Atropine",
+    "dose": "Adult: 0.5 mg; repeat every 3–5 minutes if needed, maximum 3 mg.",
+    "route": "IV",
+    "frequency": "As required for symptomatic bradycardia under resuscitation protocol",
+    "duration": "Emergency treatment while definitive care is arranged.",
+    "adverse": "Tachycardia, dry mouth, urinary retention and confusion.",
+    "contraindications": "Use caution with tachyarrhythmia or myocardial ischaemia; do not delay definitive treatment.",
+    "monitoring": "Continuous ECG, blood pressure and clinical response.",
+    "source": "Australian Resuscitation Council: Adult Advanced Life Support Guidelines; local resuscitation protocol."
+   },
+   {
+    "drug": "Potassium chloride",
+    "dose": "IV dose and rate are individualised; a common adult peripheral rate is up to 10 mmol/hour under a hospital protocol. Never give IV potassium as a bolus.",
+    "route": "IV",
+    "frequency": "As directed by hospital protocol",
+    "duration": "According to serial potassium and clinical response.",
+    "adverse": "Hyperkalaemia, arrhythmia and infusion-site injury.",
+    "contraindications": "Hyperkalaemia; use extreme caution in renal impairment.",
+    "monitoring": "Serial potassium, renal function, infusion site and ECG according to hospital protocol.",
+    "source": "Therapeutic Guidelines; local potassium replacement protocol."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, fainting, chest pain, severe breathlessness, confusion, a very slow or irregular pulse, or rapid deterioration.",
+    "Call 000 for significant acute ingestion, including suspected accidental ingestion by a child.",
+    "Sudden focal vision loss, stroke symptoms or a painful red eye require immediate emergency assessment."
+   ],
+   "amber": [
+    "Withhold further digoxin and attend ED today for new compatible nausea or visual change; do not drive yourself.",
+    "Call Poisons Information Centre on 13 11 26 for case-specific advice; do not delay transfer.",
+    "After discharge, seek same-day reassessment if vomiting, visual symptoms, dizziness or palpitations recur."
+   ],
+   "green": [
+    "Bring medicine containers and an up-to-date medicine list to hospital.",
+    "After discharge, arrange GP review within 2–3 days or sooner if directed, and clarify who will monitor renal function, electrolytes and any restarted digoxin."
+   ]
+  },
+  "pearls": [
+   "A normal initial ECG or a digoxin concentration within the reported therapeutic range does not exclude toxicity.",
+   "For routine interpretation, sample digoxin at least 6 hours after the last dose, preferably before the next dose; urgent care must not wait for the sample.",
+   "Scooped ST depression alone indicates digoxin effect, not necessarily toxicity.",
+   "After antibody fragments, total serum digoxin assays are unreliable; follow clinical response, rhythm and potassium.",
+   "Maternal stabilisation and indicated lifesaving treatment take priority in pregnancy; seek obstetric and toxicology advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Digoxin toxicity, Other cardiac glycoside poisoning",
+    "clue": "Any suspected accidental ingestion requires urgent assessment and Poisons Information Centre advice; bring the container and estimate the maximum possible dose."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Digoxin toxicity, Acute kidney injury, Acute angle-closure glaucoma",
+    "clue": "Toxicity may present as weakness, falls or confusion; check renal function and medicine administration, and do not overlook a painful red eye."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the nausea and visual change start, and are they constant, episodic or worsening?",
+    "why": "Establishes acuity and progression."
+   },
+   {
+    "area": "Visual character",
+    "q": "Is vision blurred, yellow or coloured, or are there halos, flashing lights, floaters or a curtain?",
+    "why": "Distinguishes diffuse colour change from retinal or eye-emergency clues."
+   },
+   {
+    "area": "Laterality and focal symptoms",
+    "q": "Is the change in one eye or both? Did it start suddenly, and is there weakness, facial droop or difficulty speaking?",
+    "why": "Identifies possible retinal ischaemia or stroke."
+   },
+   {
+    "area": "Eye pain",
+    "q": "Is either eye painful or red, and do you have a severe headache with the visual change?",
+    "why": "A painful red eye with halos suggests acute angle closure."
+   },
+   {
+    "area": "Cardiac red flags",
+    "q": "Have you fainted, nearly fainted, had chest pain or breathlessness, or noticed a slow, racing or irregular pulse?",
+    "why": "Identifies possible unstable arrhythmia or acute coronary syndrome."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you lost your appetite, vomited or had diarrhoea or abdominal cramps? Can you keep fluids down?",
+    "why": "Assesses toxicity symptoms and dehydration."
+   },
+   {
+    "area": "Digoxin regimen",
+    "q": "What strength and dose of digoxin do you take, what is it prescribed for, and exactly when was the last dose?",
+    "why": "Establishes exposure and permits interpretation of sampling time."
+   },
+   {
+    "area": "Dosing error",
+    "q": "Have you missed, doubled or accidentally repeated any doses, or had a recent prescription or dispensing change?",
+    "why": "Identifies acute or cumulative excess exposure."
+   },
+   {
+    "area": "Intent and co-ingestion",
+    "q": "Privately: could you have taken extra tablets intentionally, and were any other medicines or substances taken?",
+    "why": "Guides immediate safety, toxicology and psychosocial assessment."
+   },
+   {
+    "area": "Kidney function and illness",
+    "q": "Do you have kidney disease, reduced urine output or a recent illness causing poor intake or dehydration?",
+    "why": "Reduced renal clearance can precipitate digoxin accumulation."
+   },
+   {
+    "area": "Interacting medicines",
+    "q": "Have you started, stopped or changed any prescribed, over-the-counter or complementary medicines, particularly antibiotics, rhythm medicines or diuretics?",
+    "why": "Identifies interactions and electrolyte-depleting medicines."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Could you or a child have swallowed oleander or an unidentified plant, and is a container or photograph available?",
+    "why": "Identifies another cardiac glycoside exposure."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "Do you use insulin or a sulfonylurea, and did sweating, shaking or missed meals accompany the visual symptoms?",
+    "why": "Identifies a rapidly treatable alternative cause."
+   },
+   {
+    "area": "Function and support",
+    "q": "Are you able to manage your medicines and fluids, and who can accompany you and bring the medicine containers?",
+    "why": "Supports safe emergency transfer and medication reconciliation."
+   }
+  ]
+ }
 }

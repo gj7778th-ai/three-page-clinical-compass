@@ -761,6 +761,418 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Medication error",
+   "clue": "Weight-based dosing and feeding errors can cause harm rapidly; confirm the current weight, product concentration and administered amount, and seek urgent paediatric advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Medication error, Consent or consent-process failure",
+   "clue": "Check weight-based dosing and involve the child and parent or guardian appropriately, considering capacity and safeguarding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Medication error, Diagnostic delay or missed diagnosis",
+   "clue": "Consider maternal and fetal exposure or an unrecognised obstetric emergency; seek urgent obstetric advice when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication error, Diagnostic delay or missed diagnosis",
+   "clue": "Reconcile anticoagulants, sedatives and renal function; delirium or falls may be the presenting sign of harm.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Procedural complication, Unrecognised toxic exposure or poisoning",
+   "clue": "Assess local treatment limits early and arrange retrieval if needed; call the Poisons Information Centre for exposure-specific advice.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient unstable or deteriorating now?",
+    "answers": [
+     {
+      "answer": "Airway or breathing difficulty, collapse, major bleeding, seizure or new neurological deficit",
+      "pointsTo": "Immediate harm",
+      "why": "Resuscitation and emergency transfer take priority over the disclosure conversation."
+     },
+     {
+      "answer": "Stable but harm is possible",
+      "pointsTo": "Urgent clinical assessment",
+      "why": "Some adverse effects evolve after an initially reassuring assessment."
+     }
+    ]
+   },
+   {
+    "q": "What failed, and did it reach the patient?",
+    "answers": [
+     {
+      "answer": "Wrong medicine, dose, route or patient",
+      "pointsTo": "Medication error",
+      "why": "The agent, amount, route and timing determine toxicity assessment."
+     },
+     {
+      "answer": "Intercepted before reaching the patient",
+      "pointsTo": "Near miss",
+      "why": "Record and review the event; determine disclosure in context and under local policy."
+     }
+    ]
+   },
+   {
+    "q": "Was there a delay, omitted action or failed handover?",
+    "answers": [
+     {
+      "answer": "Abnormal result or referral was not acted on",
+      "pointsTo": "Diagnostic delay or missed diagnosis",
+      "why": "The underlying condition may still need time-critical assessment."
+     },
+     {
+      "answer": "A planned treatment or precaution was omitted at transition",
+      "pointsTo": "Communication or handover failure",
+      "why": "The receiving clinician needs the corrected plan and clear ownership."
+     }
+    ]
+   },
+   {
+    "q": "What harm or potential harm is apparent?",
+    "answers": [
+     {
+      "answer": "New unilateral leg swelling, pleuritic chest pain or breathlessness",
+      "pointsTo": "Venous thromboembolism",
+      "why": "A missed prevention or treatment step may require urgent assessment."
+     },
+     {
+      "answer": "Heavy bleeding, syncope or haemodynamic instability",
+      "pointsTo": "Major bleeding",
+      "why": "Urgent resuscitation and source control may be required."
+     },
+     {
+      "answer": "Fever, confusion or deterioration after a procedure or admission",
+      "pointsTo": "Hospital-acquired complication contributed to by delayed recognition",
+      "why": "Infection or another complication needs prompt reassessment."
+     }
+    ]
+   },
+   {
+    "q": "Does the event indicate a wider or reportable safety issue?",
+    "answers": [
+     {
+      "answer": "Other patients may be exposed to the same failure",
+      "pointsTo": "Systemic failure involving multiple patients",
+      "why": "Clinical governance can identify and protect affected patients."
+     },
+     {
+      "answer": "Possible sentinel event or serious reportable conduct",
+      "pointsTo": "Governance and regulatory escalation",
+      "why": "Reporting duties depend on the facts, jurisdiction and applicable policy."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication administration record, prescription and dispensing history",
+    "why": "Establish the intended and actual medicine, dose, route and time.",
+    "positive": "A documented discrepancy or confirmed administration inconsistent with the prescription.",
+    "changes": "Stop further exposure, assess toxicity and contact the Poisons Information Centre on 13 11 26 when indicated."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Assess altered consciousness or a possible insulin or glucose-lowering medicine error.",
+    "positive": "Low glucose in a patient with compatible symptoms or exposure.",
+    "changes": "Treat hypoglycaemia immediately and arrange monitoring for recurrence."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess suspected cardiotoxic exposure or new cardiac symptoms.",
+    "positive": "A new conduction abnormality, arrhythmia or QT prolongation.",
+    "changes": "Escalate for monitoring and toxicology or emergency advice."
+   },
+   {
+    "test": "INR and full blood count",
+    "why": "Assess a possible warfarin error or bleeding.",
+    "positive": "Elevated INR after warfarin exposure or falling haemoglobin with bleeding.",
+    "changes": "Arrange urgent assessment and reversal or transfusion according to the clinical situation and local protocol."
+   },
+   {
+    "test": "Imaging targeted to the procedure or symptoms",
+    "why": "Investigate suspected retained material, structural injury or venous thromboembolism.",
+    "positive": "Retained radiopaque material, structural injury or demonstrated thrombosis.",
+    "changes": "Arrange urgent procedural, surgical or emergency assessment as appropriate."
+   },
+   {
+    "test": "Original result, referral and handover records",
+    "why": "Determine whether a result or intended action was missed.",
+    "positive": "An abnormal result or requested action without evidence of timely acknowledgement or completion.",
+    "changes": "Act on the result now, assign follow-up ownership and document the corrected plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medication error",
+    "features": "Wrong medicine, dose, route, time or patient, including omitted treatment.",
+    "discriminator": "The administered or dispensed regimen differs from the intended regimen.",
+    "tests": "Prescription, administration and dispensing record reconciliation; exposure-specific glucose, ECG or drug level when indicated.",
+    "expected": "A verified discrepancy; targeted tests may show toxicity.",
+    "management": "Stop further incorrect administration, assess exposure and contact the Poisons Information Centre on 13 11 26 for uncertain toxicity.",
+    "disposition": "ED for significant exposure or symptoms; otherwise senior review promptly and GP review within 24–72 hours according to risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Procedural complication",
+    "features": "New pain, bleeding, swelling, loss of function or tissue injury after a procedure.",
+    "discriminator": "The abnormality is anatomically related to the intervention.",
+    "tests": "Site and neurovascular examination; targeted imaging if structural injury is suspected.",
+    "expected": "Local injury, haematoma or a procedure-related structural abnormality.",
+    "management": "Stop the procedure, control bleeding and obtain procedural senior advice; use treatment specific to the injury.",
+    "disposition": "ED for major bleeding, neurovascular compromise or rapidly worsening pain; otherwise procedural review promptly and GP review within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Diagnostic delay or missed diagnosis",
+    "features": "Persistent or progressive symptoms, or an abnormal result that was not acted on.",
+    "discriminator": "A relevant finding predates the eventual diagnosis or has no documented follow-up.",
+    "tests": "Review the original result, referral and chronology; investigate the current suspected diagnosis.",
+    "expected": "An unacknowledged abnormal result or an investigation confirming the underlying disease.",
+    "management": "Reassess without anchoring on the original diagnosis, act on outstanding results and assign a clinician to follow them through.",
+    "disposition": "ED for time-critical illness; otherwise arrange urgency-specific specialist assessment and GP review within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication or handover failure",
+    "features": "A planned treatment, investigation or review was omitted or duplicated during transfer.",
+    "discriminator": "The sending and receiving accounts or plans do not match.",
+    "tests": "Review handover, discharge summary and receiving-team records.",
+    "expected": "A missing, contradictory or unacknowledged instruction.",
+    "management": "Contact the responsible teams, correct the plan and explicitly assign ownership of outstanding actions.",
+    "disposition": "Same-day senior review if harm is possible; confirm completion with the patient and receiving clinician within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Documentation or charting error",
+    "features": "An incorrect allergy, dose, result or patient identifier appears in the record.",
+    "discriminator": "The entry conflicts with verified source information.",
+    "tests": "Compare the entry with the source record and patient identifiers.",
+    "expected": "A demonstrable inaccurate or misplaced entry.",
+    "management": "Correct the record transparently without deleting the audit trail; notify clinicians who may have relied on it.",
+    "disposition": "Correct promptly; same-day senior review if the error could cause harm, with confirmation at the next GP review."
+   },
+   {
+    "tier": "common",
+    "condition": "Consent or consent-process failure",
+    "features": "A procedure or treatment proceeded without valid agreement or without discussion of a material risk.",
+    "discriminator": "The patient's account and available consent record indicate an unresolved gap in understanding or authorisation.",
+    "tests": "Review the consent form and contemporaneous notes; clarify the patient's account.",
+    "expected": "Missing authorisation or documentation inconsistent with the agreed intervention.",
+    "management": "Stop non-urgent further intervention, explain what is known, apologise and seek senior and medicolegal advice.",
+    "disposition": "Senior review promptly; agree a follow-up conversation and contact point within 24–72 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Wrong-site or wrong-patient event",
+    "features": "Treatment or a procedure was performed on the wrong person or body site.",
+    "discriminator": "Identity or site verification conflicts with the actual intervention.",
+    "tests": "Recheck identifiers, consent, site marking and procedure record.",
+    "expected": "A confirmed identity or site mismatch.",
+    "management": "Stop the intervention, assess injury and urgently inform the responsible senior clinician and governance team.",
+    "disposition": "ED or urgent procedural specialist review if injury is suspected; otherwise same-day senior assessment and disclosure planning."
+   },
+   {
+    "tier": "rare",
+    "condition": "Retained foreign body",
+    "features": "Persistent focal pain, discharge or unexplained failure to heal after a procedure.",
+    "discriminator": "A count discrepancy or imaging suggests material remaining at the procedural site.",
+    "tests": "Review procedure and count records; obtain site-appropriate imaging.",
+    "expected": "A documented count discrepancy or retained material on imaging.",
+    "management": "Do not attempt blind removal; obtain procedural or surgical advice.",
+    "disposition": "Urgent surgical assessment, or ED if severe pain, sepsis or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic failure involving multiple patients",
+    "features": "The same equipment, prescribing, result-management or sterilisation failure may have affected several patients.",
+    "discriminator": "A shared process or exposure links more than one actual or potential event.",
+    "tests": "Review equipment logs, affected records and incident reports.",
+    "expected": "A reproducible failure or a cohort with the same exposure.",
+    "management": "Contain the process, notify clinical governance and identify patients needing assessment or notification.",
+    "disposition": "Immediate governance escalation; individual clinical review according to exposure and risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Allergic or anaphylactic reaction to a prescribed treatment",
+    "features": "Rapid onset of breathing difficulty, hypotension or collapse after treatment, sometimes with skin or mucosal changes.",
+    "discriminator": "Acute airway, breathing or circulatory compromise after exposure; skin signs may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible acute clinical findings; do not delay treatment for tests.",
+    "management": "Stop the exposure, call 000, lay the patient flat unless breathing difficulty requires sitting with legs outstretched, and give adult adrenaline 0.5 mg intramuscularly into the mid-outer thigh; repeat every 5 minutes if needed.",
+    "disposition": "Emergency ambulance transfer to ED for observation and further treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unrecognised toxic exposure or poisoning",
+    "features": "Unexpected sedation, seizures, arrhythmia or other toxidrome after a possible exposure.",
+    "discriminator": "A plausible agent, dose, route and timing match the clinical pattern.",
+    "tests": "Exposure-specific observations, glucose, ECG and selected drug levels.",
+    "expected": "A compatible toxidrome, ECG abnormality or toxic drug concentration when a useful assay exists.",
+    "management": "Stop exposure, support airway and circulation, and call the Poisons Information Centre on 13 11 26 for agent-specific advice.",
+    "disposition": "Call 000 for impaired consciousness, seizure or cardiorespiratory compromise; otherwise arrange urgent ED assessment when advised."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Expected complication",
+    "features": "A recognised adverse outcome occurs despite an apparently appropriate intervention.",
+    "discriminator": "The known sequence is consistent with a recognised complication, but preventability cannot be assumed without review.",
+    "tests": "Review the procedure, consent and chronology; investigate the complication as clinically indicated.",
+    "expected": "Findings consistent with the complication and no established departure from the intended process on initial review.",
+    "management": "Treat the complication and disclose the outcome honestly; explain uncertainty and avoid premature attribution.",
+    "disposition": "Urgency depends on the complication; arrange procedural review and a specific follow-up discussion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg (0.5 mL of 1 mg/mL solution)",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat every 5 minutes if needed",
+    "duration": "Until emergency care takes over or symptoms resolve",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response after each dose",
+    "source": "Australasian Society of Clinical Immunology and Allergy: acute management of anaphylaxis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, collapse, severe bleeding, seizure, new weakness or reduced consciousness.",
+    "Arrange emergency assessment for rapidly worsening pain, a threatened limb or suspected serious poisoning."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening symptoms, new fever, increasing wound swelling or a possible significant medication exposure.",
+    "Contact the treating team promptly if a result or follow-up action has not been confirmed."
+   ],
+   "green": [
+    "Provide a named contact, written plan and agreed review date.",
+    "Update the patient when new facts become available, even if the review is incomplete."
+   ]
+  },
+  "pearls": [
+   "Make the patient safe first; disclose promptly once immediate care permits, without waiting for the full investigation.",
+   "Explain known facts and uncertainty, apologise sincerely, listen to the patient's concerns and avoid speculation or blame.",
+   "Document the clinical facts, disclosure, questions and follow-up in the medical record; complete incident reporting under local policy.",
+   "A near miss should be reported and reviewed; whether and how to disclose it depends on the circumstances and local policy.",
+   "Seek insurer or medicolegal advice and check applicable reporting obligations; a possible sentinel event or reportable conduct requires appropriate governance escalation.",
+   "Disease progression, delayed presentation or misunderstanding may mimic an error; review the timeline without dismissing the patient's account."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Medication error",
+    "clue": "Weight-based dosing and feeding errors can cause harm rapidly; confirm the current weight, product concentration and administered amount, and seek urgent paediatric advice."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Medication error, Consent or consent-process failure",
+    "clue": "Check weight-based dosing and involve the child and parent or guardian appropriately, considering capacity and safeguarding."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Medication error, Diagnostic delay or missed diagnosis",
+    "clue": "Consider maternal and fetal exposure or an unrecognised obstetric emergency; seek urgent obstetric advice when relevant."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication error, Diagnostic delay or missed diagnosis",
+    "clue": "Reconcile anticoagulants, sedatives and renal function; delirium or falls may be the presenting sign of harm."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Procedural complication, Unrecognised toxic exposure or poisoning",
+    "clue": "Assess local treatment limits early and arrange retrieval if needed; call the Poisons Information Centre for exposure-specific advice."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Where is the patient now, what are their current observations, and has anyone assessed them since the event?",
+    "why": "Identifies immediate instability and who is responsible for care."
+   },
+   {
+    "area": "Event",
+    "q": "What treatment, procedure, result or handover was involved, and what was intended to happen?",
+    "why": "Defines the suspected deviation from the intended plan."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did the event occur, when was it discovered, and what has happened since?",
+    "why": "Establishes exposure duration and opportunities for harm reduction."
+   },
+   {
+    "area": "Exposure",
+    "q": "Which patient, medicine, dose, route, device or body site was involved, and how was this verified?",
+    "why": "Identifies wrong-patient, wrong-route or wrong-site events."
+   },
+   {
+    "area": "Harm",
+    "q": "What injury or change in symptoms or function has occurred, and is it improving or worsening?",
+    "why": "Guides immediate assessment and follow-up urgency."
+   },
+   {
+    "area": "Outstanding care",
+    "q": "Are any results, referrals, monitoring steps or treatments outstanding, and who owns each action?",
+    "why": "Prevents further harm from an uncompleted task."
+   },
+   {
+    "area": "Actions taken",
+    "q": "What has already been stopped, corrected or treated, and what was the patient's response?",
+    "why": "Avoids duplication and identifies unresolved risks."
+   },
+   {
+    "area": "Records",
+    "q": "Which prescriptions, administration records, consent documents, results and handovers can confirm the facts?",
+    "why": "Separates verified information from assumptions."
+   },
+   {
+    "area": "Wider exposure",
+    "q": "Could the same equipment, process or information failure affect other patients?",
+    "why": "Triggers containment and clinical governance review."
+   },
+   {
+    "area": "Communication so far",
+    "q": "What has the patient or their representative already been told, and by whom?",
+    "why": "Avoids contradictory messages and identifies gaps in disclosure."
+   },
+   {
+    "area": "Patient needs",
+    "q": "What does the patient understand and want to know, and what are their main concerns or preferred outcomes?",
+    "why": "Makes disclosure responsive to the patient's priorities."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Would the patient like a support person, interpreter or other communication assistance, and who may receive information?",
+    "why": "Supports understanding, privacy and participation."
+   },
+   {
+    "area": "Escalation",
+    "q": "Which senior clinician, service leader and insurer have been contacted, and are any reporting duties potentially relevant?",
+    "why": "Ensures appropriate clinical and governance support."
+   },
+   {
+    "area": "Follow-up",
+    "q": "Who will provide updates, review the patient and answer questions, and by when?",
+    "why": "Creates an accountable plan rather than leaving follow-up open-ended."
+   }
+  ]
+ }
 }

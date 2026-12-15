@@ -578,5 +578,326 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What is the suspected diagnosis and what is the patient experiencing now?",
+    "answers": [
+     {
+      "answer": "Current deterioration or a plausible time-critical diagnosis",
+      "pointsTo": "Time-critical patient deterioration",
+      "why": "Immediate assessment may prevent harm; confirm that advice is received."
+     },
+     {
+      "answer": "The patient is stable but the diagnosis remains possible",
+      "pointsTo": "Evolving illness or diagnostic error",
+      "why": "Arrange reassessment within a diagnosis-specific timeframe."
+     }
+    ]
+   },
+   {
+    "q": "Was the result reviewed and communicated, or was the referral accepted?",
+    "answers": [
+     {
+      "answer": "An abnormal result or referral has no confirmed owner",
+      "pointsTo": "Unacknowledged abnormal result or referral",
+      "why": "Assign ownership and actively track patient contact and completion."
+     },
+     {
+      "answer": "A result or message may relate to the wrong patient",
+      "pointsTo": "Patient identity or communication mismatch",
+      "why": "Verify identifiers and urgently correct the affected care pathway."
+     }
+    ]
+   },
+   {
+    "q": "What information was available at the original encounter?",
+    "answers": [
+     {
+      "answer": "A relevant finding emerged later",
+      "pointsTo": "Evolving illness",
+      "why": "Later deterioration can occur despite initially reasonable care."
+     },
+     {
+      "answer": "An available finding was not considered or acted on",
+      "pointsTo": "Diagnostic error involving premature closure or anchoring",
+      "why": "A factual chronology helps identify the next action without assuming fault."
+     }
+    ]
+   },
+   {
+    "q": "How are you sleeping and functioning, and have you had thoughts of harming yourself?",
+    "answers": [
+     {
+      "answer": "Intent, plan, access to means or inability to remain safe",
+      "pointsTo": "Imminent clinician suicide risk",
+      "why": "Arrange immediate emergency support and do not leave the clinician alone."
+     },
+     {
+      "answer": "Distress with impaired sleep or work, without imminent danger",
+      "pointsTo": "Clinician error distress or mental disorder",
+      "why": "Arrange independent assessment, support and clinical cover if needed."
+     },
+     {
+      "answer": "Persistent symptoms, trauma symptoms or reliance on substances",
+      "pointsTo": "Adjustment disorder, anxiety disorder, depressive episode, burnout, post-traumatic stress disorder or substance dependence",
+      "why": "Independent assessment can distinguish these from acute distress and guide care."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original record and event chronology",
+    "why": "Distinguish information available at the original encounter from later findings.",
+    "positive": "An available concerning finding was not acted on, or relevant information emerged only later.",
+    "changes": "Directs reassessment and a factual review; preserve the original record and add dated, timed entries."
+   },
+   {
+    "test": "Result and referral tracking",
+    "why": "Identify incomplete diagnostic actions and unclear ownership.",
+    "positive": "An abnormal result is unreviewed or uncommunicated, or a referral was not accepted or completed.",
+    "changes": "Assign a named clinician to contact the patient, act on the finding and track completion."
+   },
+   {
+    "test": "Patient-specific reassessment and investigation",
+    "why": "Determine current risk from the suspected diagnosis.",
+    "positive": "Diagnosis-specific concerning symptoms, examination findings or test results.",
+    "changes": "Escalate to emergency or specialist care according to the finding; no universal test applies."
+   },
+   {
+    "test": "Clinical mental-health and suicide-risk assessment",
+    "why": "Assess distress, functioning and immediate safety; a questionnaire cannot determine safety alone.",
+    "positive": "Suicidal intent or inability to remain safe, or symptoms and impairment supporting a mental disorder.",
+    "changes": "Arrange immediate emergency care for imminent risk; otherwise arrange independent assessment and follow-up."
+   },
+   {
+    "test": "Shared-system audit",
+    "why": "Determine whether a tracking, information technology or recall failure has affected other patients.",
+    "positive": "Additional records show the same failure or unactioned results.",
+    "changes": "Escalate to practice governance for patient recall, correction and tracked system changes."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Evolving illness or diagnostic uncertainty",
+    "features": "The illness or its distinguishing findings become apparent after the original encounter.",
+    "discriminator": "Relevant information was unavailable initially; subsequent deterioration can occur despite a reasonable initial process.",
+    "tests": "Chronology and diagnosis-specific reassessment",
+    "expected": "A new symptom, finding or result emerges after the initial assessment.",
+    "management": "Arrange reassessment and diagnosis-specific treatment; explain what is known and uncertain.",
+    "disposition": "ED immediately if time-critical; otherwise GP or specialist review within the diagnosis-specific timeframe."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed diagnosis from failed follow-up or communication",
+    "features": "A requested test, result, recall or referral did not progress to a completed action.",
+    "discriminator": "Tracking shows a break between ordering, review, patient notification or accepted referral.",
+    "tests": "Review result, referral and communication logs",
+    "expected": "An outstanding result, incomplete test, failed referral or undocumented handover.",
+    "management": "Contact the patient, correct the failed step and assign a named owner to track completion.",
+    "disposition": "Act immediately if time-critical; confirm ownership and referral status the same day."
+   },
+   {
+    "tier": "common",
+    "condition": "Diagnostic error involving premature closure or anchoring",
+    "features": "An initial working diagnosis was retained despite available discordant information.",
+    "discriminator": "A relevant clue documented at the time was not incorporated into the diagnostic plan.",
+    "tests": "Review the original assessment and available contemporaneous information",
+    "expected": "A documented finding or alternative diagnosis was not considered or acted on.",
+    "management": "Arrange current reassessment, seek senior input and document the new concern in a timed addendum.",
+    "disposition": "ED if current risk is time-critical; otherwise diagnosis-specific GP or specialist review."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute stress response or clinician error distress",
+    "features": "Shame, intrusive thoughts, anxiety or sleep disturbance after the event.",
+    "discriminator": "Symptoms are temporally related to the event; distress alone does not establish a mental disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Distress linked to the event, with assessment of functioning and safety.",
+    "management": "Offer practical and peer support, rest and an independent GP; arrange clinical cover if functioning is impaired.",
+    "disposition": "Wellbeing review within 24–48 hours if sleep or work is affected; immediate emergency assessment if unable to remain safe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Patient identity or communication mismatch",
+    "features": "A result, message or referral may have been attributed to the wrong person.",
+    "discriminator": "Patient identifiers or the receiving service do not match the source record.",
+    "tests": "Verify identifiers against source records and the laboratory or receiving service",
+    "expected": "A mismatch in identifiers, result attribution or recipient.",
+    "management": "Escalate promptly, correct the pathway and contact affected patients using verified details.",
+    "disposition": "Same-day governance escalation and confirmation of an owner; urgent clinical reassessment according to the result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depressive episode in the clinician",
+    "features": "Persistent low mood or loss of interest with associated symptoms and functional impairment.",
+    "discriminator": "Symptoms and impairment extend beyond a transient reaction and require independent diagnostic assessment.",
+    "tests": "Clinical mental-health assessment",
+    "expected": "A symptom pattern and duration consistent with a depressive episode; assess suicidal thoughts directly.",
+    "management": "Arrange independent GP assessment and psychological care; treatment is individualised rather than self-prescribed.",
+    "disposition": "Review within 24–48 hours if functioning is affected; emergency assessment immediately for imminent suicide risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serious system-wide test, information technology or recall failure",
+    "features": "The same tracking or communication defect may have affected multiple patients.",
+    "discriminator": "More than one record is affected by a shared process or technical failure.",
+    "tests": "Proportionate audit of affected records and system logs",
+    "expected": "Additional unactioned results, failed recalls or missing communications linked to the same process.",
+    "management": "Notify practice governance, identify and contact affected patients, and implement tracked corrective actions.",
+    "disposition": "Escalate immediately when serious harm may be ongoing; governance to set and monitor an urgent review timeline."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical patient deterioration",
+    "features": "Current severe or rapidly worsening symptoms in a patient with a plausible serious diagnosis.",
+    "discriminator": "The patient's current condition or suspected diagnosis requires emergency assessment now.",
+    "tests": "Immediate clinical assessment and diagnosis-specific tests",
+    "expected": "Concerning current symptoms or diagnosis-specific abnormal findings.",
+    "management": "Contact the patient immediately and arrange emergency assessment; call 000 for immediate danger.",
+    "disposition": "ED or ambulance now; confirm receipt of advice and an accepted handover."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Imminent clinician suicide risk or impairment threatening patient safety",
+    "features": "Suicidal intent or inability to remain safe, or impaired capacity to practise safely.",
+    "discriminator": "Current intent, plan or access to means, or impairment affecting immediate clinical duties.",
+    "tests": "Immediate clinical safety and mental-state assessment",
+    "expected": "Imminent self-harm risk or an identified inability to perform duties safely.",
+    "management": "Do not leave an unsafe person alone; arrange emergency help and clinical cover. Consider applicable notification duties with appropriate advice.",
+    "disposition": "Call 000 or arrange immediate emergency mental-health assessment if safety cannot be maintained."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unacknowledged abnormal result or referral",
+    "features": "A clinically important finding or referral remains without confirmed review and action.",
+    "discriminator": "No named clinician has accepted responsibility for communicating or acting on it.",
+    "tests": "Check the source result, acknowledgement and referral status",
+    "expected": "An abnormal result is unreviewed or uncommunicated, or an urgent referral is unaccepted.",
+    "management": "Assign a named owner, contact the patient and receiving service, and track the action to completion.",
+    "disposition": "Escalate immediately if time-critical; confirm ownership and the interim plan the same day."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hindsight bias",
+    "features": "The eventual diagnosis appears obvious after the outcome is known.",
+    "discriminator": "The later finding was not necessarily available at the original decision point.",
+    "tests": "Reconstruct the contemporaneous chronology",
+    "expected": "A distinction between information available then and information learned later.",
+    "management": "Review facts without assuming that the outcome alone proves unreasonable care; address current patient needs.",
+    "disposition": "Same-day safety action as indicated; subsequent systems review under local governance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Falsely reassuring normal test",
+    "features": "A normal or negative result is interpreted as excluding a condition that the test cannot reliably exclude.",
+    "discriminator": "The test's limitations, timing or the current clinical picture leave the suspected diagnosis possible.",
+    "tests": "Review the original result, test limitations and current diagnosis-specific assessment",
+    "expected": "A negative result despite a clinical picture or test timing that does not exclude the condition.",
+    "management": "Reassess the patient and arrange further diagnosis-specific investigation or specialist advice.",
+    "disposition": "ED immediately if time-critical; otherwise review within the suspected diagnosis-specific timeframe."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Patient: call 000 for immediate danger or rapidly worsening symptoms; confirm the patient or emergency service has received the advice.",
+    "Clinician: call 000 or arrange immediate emergency mental-health assessment for imminent self-harm risk or inability to remain safe; do not leave them alone.",
+    "If serious harm may be time-critical and the patient cannot be reached, escalate immediately through verified contacts, the treating service or emergency services as appropriate."
+   ],
+   "amber": [
+    "Assign a named clinician to track each result, referral and contact attempt; follow up failures on the day they are identified.",
+    "Arrange an independent clinician wellbeing review within 24–48 hours when distress affects sleep or work, sooner if risk increases.",
+    "Seek prompt MDO and local policy advice about disclosure, reporting and documentation without delaying patient care."
+   ],
+   "green": [
+    "Give the patient a clear written plan, contact person and diagnosis-specific review timeframe.",
+    "Review completion of patient follow-up, disclosure and system changes; offer ongoing independent and peer support."
+   ]
+  },
+  "pearls": [
+   "A later diagnosis does not by itself establish that the original care was unreasonable.",
+   "Preserve original records; document new information and actions in a dated, timed addendum.",
+   "Begin honest open disclosure, express regret consistent with the known facts, and update the patient as material information emerges.",
+   "Australian guidance includes the Australian Open Disclosure Framework, Medical Board of Australia Good medical practice, and Ahpra mandatory notification guidelines."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Recognition",
+    "q": "What serious diagnosis is now possible, and what new information made you concerned?",
+    "why": "Defines the immediate clinical concern."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the original encounter, when was the concern recognised, and what is the latest safe time for action?",
+    "why": "Establishes urgency and chronology."
+   },
+   {
+    "area": "Original presentation",
+    "q": "What symptoms, examination findings and working diagnoses were documented at the time?",
+    "why": "Identifies the information originally available."
+   },
+   {
+    "area": "Interval course",
+    "q": "What has happened since, including new symptoms, consultations, treatment or deterioration?",
+    "why": "Distinguishes evolving illness from an earlier missed opportunity."
+   },
+   {
+    "area": "Current patient safety",
+    "q": "Where is the patient now, what are their current symptoms, and have they received and understood any urgent advice?",
+    "why": "Determines whether emergency action and confirmed contact are needed."
+   },
+   {
+    "area": "Contact and access",
+    "q": "Have verified contact methods worked, and can the patient understand and access the proposed reassessment?",
+    "why": "Identifies failed contact and barriers to care."
+   },
+   {
+    "area": "Investigations",
+    "q": "Which tests were requested, completed, reviewed and communicated, and are any results still pending?",
+    "why": "Finds gaps in the result pathway."
+   },
+   {
+    "area": "Referral and ownership",
+    "q": "Was the referral received, accepted and attended, and who currently owns the follow-up?",
+    "why": "Detects failed handover or unowned care."
+   },
+   {
+    "area": "Identity",
+    "q": "Do the patient identifiers and recipient details match across the record, result and referral?",
+    "why": "Identifies a possible identity or communication mismatch."
+   },
+   {
+    "area": "Harm and disclosure",
+    "q": "What actual or possible harm is known, what remains uncertain, and what has the patient already been told?",
+    "why": "Supports factual, ongoing open disclosure."
+   },
+   {
+    "area": "Clinician distress",
+    "q": "Since recognising the event, how have sleep, concentration, mood and ability to work changed?",
+    "why": "Assesses distress and safe functioning."
+   },
+   {
+    "area": "Suicide safety",
+    "q": "Have you had thoughts of harming yourself? If so, do you have intent, a plan or access to means, and can you remain safe?",
+    "why": "Identifies the need for immediate safety support."
+   },
+   {
+    "area": "Substances and medicines",
+    "q": "Have you used alcohol, sedatives, other drugs or self-prescribed medicines to cope or sleep?",
+    "why": "Identifies impairment, dependence or withdrawal concerns."
+   },
+   {
+    "area": "Systems and support",
+    "q": "Could the same tracking or communication problem affect other patients, and which senior colleague or independent support can help now?",
+    "why": "Triggers a wider safety review and reduces isolation."
+   }
+  ]
+ }
 }

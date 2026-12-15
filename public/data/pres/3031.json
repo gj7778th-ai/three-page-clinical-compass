@@ -456,5 +456,372 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Intussusception in adults",
+   "clue": "In a child, consider intussusception; episodic pain, pallor or lethargy can be clues. Bilious vomiting requires urgent paediatric ED assessment. The adult differential row does not describe the usual paediatric presentation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Adhesive small-bowel obstruction, Hernia-related bowel obstruction, including internal hernia",
+   "clue": "Ask about pregnancy and prior abdominal surgery; involve emergency, radiology and obstetric teams without delaying necessary imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Gallstone ileus, Faecal impaction, Colorectal cancer causing large-bowel obstruction",
+   "clue": "Pain and peritonism can be less prominent; assess hydration, medicines and baseline function and maintain a low threshold for escalation.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the X-ray taken, and how are you feeling now?",
+    "answers": [
+     {
+      "answer": "Symptoms have worsened since imaging",
+      "pointsTo": "Possible evolving obstruction, perforation or ischaemia",
+      "why": "The current clinical state takes priority over an earlier film."
+     }
+    ]
+   },
+   {
+    "q": "Have you had abdominal surgery or noticed a painful lump in the groin or abdomen?",
+    "answers": [
+     {
+      "answer": "Previous surgery",
+      "pointsTo": "Adhesive small-bowel obstruction",
+      "why": "Adhesions can cause obstruction years after surgery."
+     },
+     {
+      "answer": "Painful irreducible lump",
+      "pointsTo": "Hernia-related bowel obstruction",
+      "why": "An incarcerated hernia can strangulate bowel."
+     }
+    ]
+   },
+   {
+    "q": "Are you passing stool or wind, and have you been vomiting?",
+    "answers": [
+     {
+      "answer": "Progressive distension, vomiting and no stool or wind",
+      "pointsTo": "Mechanical bowel obstruction",
+      "why": "This combination warrants emergency assessment."
+     },
+     {
+      "answer": "Still passing some stool or wind",
+      "pointsTo": "Partial or early obstruction remains possible",
+      "why": "Continued passage does not exclude obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Did the pain start suddenly, or has it become severe and continuous?",
+    "answers": [
+     {
+      "answer": "Sudden severe or continuous worsening pain",
+      "pointsTo": "Perforation or bowel ischaemia",
+      "why": "These can progress rapidly even when the X-ray is unremarkable."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently had abdominal surgery or endoscopy?",
+    "answers": [
+     {
+      "answer": "Recent procedure",
+      "pointsTo": "Postprocedural free air, ileus or a procedural complication",
+      "why": "Timing matters, but pain, fever or deterioration still needs urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review the abdominal X-ray and final report",
+    "why": "Confirm identifiers, date, views, report wording and whether bowel dilatation or extraluminal gas is visible.",
+    "positive": "Dilated central loops with folds crossing the lumen suggest small-bowel dilatation; free intraperitoneal gas suggests possible perforation.",
+    "changes": "Suspected obstruction or perforation requires emergency assessment. A normal or equivocal film does not exclude either."
+   },
+   {
+    "test": "Erect chest X-ray, if already obtained",
+    "why": "Can demonstrate pneumoperitoneum when the patient can stand.",
+    "positive": "Free gas beneath the diaphragm.",
+    "changes": "Urgent emergency and surgical assessment; a negative film does not exclude perforation. Do not delay transfer to obtain it."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Emergency or surgical teams use CT to assess the level, cause and complications of suspected obstruction or perforation.",
+    "positive": "A transition point, closed loop, abnormal bowel enhancement or extraluminal gas may identify the problem.",
+    "changes": "Guides surgical, endoscopic or other hospital treatment; protocol and contrast are selected by the treating team."
+   },
+   {
+    "test": "FBC, electrolytes, renal function, inflammatory markers and venous blood gas or lactate",
+    "why": "Hospital tests help assess dehydration, inflammation, organ dysfunction and resuscitation needs.",
+    "positive": "Leucocytosis, electrolyte disturbance, renal impairment, acidosis or raised lactate may be present.",
+    "changes": "Helps guide resuscitation; normal lactate does not exclude bowel ischaemia. Do not delay transfer for results."
+   },
+   {
+    "test": "Pregnancy test when relevant, with consent",
+    "why": "Pregnancy status informs imaging and involvement of obstetric services.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Inform emergency, radiology and obstetric teams; do not delay necessary emergency assessment or imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Adhesive small-bowel obstruction",
+    "features": "Colicky pain, vomiting and distension after prior abdominal or pelvic surgery.",
+    "discriminator": "A surgical history may be remote; stool or wind may still pass in partial obstruction.",
+    "tests": "Abdominal X-ray; CT abdomen and pelvis in hospital.",
+    "expected": "Dilated small-bowel loops; CT may show a transition point without another visible cause.",
+    "management": "Nil by mouth; hospital fluid resuscitation, analgesia and nasogastric decompression as indicated. Surgical team determines need for operation.",
+    "disposition": "Immediate ED assessment with surgical review."
+   },
+   {
+    "tier": "common",
+    "condition": "Hernia-related bowel obstruction, including internal hernia",
+    "features": "Obstructive symptoms with a groin or abdominal wall lump; internal hernia may have no external lump.",
+    "discriminator": "A tender irreducible external hernia raises concern for incarceration or strangulation; internal hernia can follow abdominal surgery.",
+    "tests": "Hernial examination; CT abdomen and pelvis in hospital.",
+    "expected": "Irreducible tender hernia on examination or herniated bowel with a transition point on CT.",
+    "management": "Nil by mouth and urgent surgical assessment; do not repeatedly attempt reduction of a painful irreducible hernia.",
+    "disposition": "Immediate ED transfer; ambulance if unstable or transport is unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Colorectal cancer causing large-bowel obstruction",
+    "features": "Progressive distension and constipation, sometimes with weight loss, bleeding or a prior change in bowel habit.",
+    "discriminator": "A progressive course and focal colonic lesion suggest an obstructing tumour.",
+    "tests": "CT abdomen and pelvis; tissue diagnosis after acute assessment when appropriate.",
+    "expected": "A focal colonic mass or shouldered narrowing with proximal dilatation.",
+    "management": "Nil by mouth; hospital resuscitation and colorectal surgical assessment for decompression or surgery as appropriate.",
+    "disposition": "Immediate ED assessment; colorectal team arranges definitive investigation and follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Postoperative or illness-related ileus, including acute colonic pseudo-obstruction",
+    "features": "Distension after surgery or during acute illness, sometimes associated with opioids or electrolyte disturbance.",
+    "discriminator": "Ileus may involve both small and large bowel; acute colonic pseudo-obstruction predominantly dilates the colon without mechanical blockage.",
+    "tests": "Electrolytes and CT abdomen and pelvis when needed to exclude mechanical obstruction.",
+    "expected": "Diffuse bowel dilatation in ileus, or colonic dilatation without a mechanical transition point in pseudo-obstruction.",
+    "management": "Hospital supportive care, correction of electrolyte abnormalities and review of contributing medicines; specialist decompression may be needed for acute colonic pseudo-obstruction.",
+    "disposition": "ED assessment if unwell, markedly distended or mechanical obstruction cannot be excluded."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Volvulus, including sigmoid or caecal volvulus",
+    "features": "Marked distension, pain and obstipation; continuous pain or peritonism suggests complication.",
+    "discriminator": "Twisting can produce a closed-loop obstruction and rapidly compromise bowel viability.",
+    "tests": "Abdominal X-ray and urgent CT abdomen and pelvis.",
+    "expected": "A characteristic dilated loop may be seen on X-ray; CT may show a mesenteric whirl and transition points.",
+    "management": "Nil by mouth and urgent resuscitation; the specialist team determines whether endoscopic decompression or surgery is appropriate.",
+    "disposition": "Immediate ED and surgical assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diverticular or inflammatory bowel disease-related stricture",
+    "features": "Progressive obstructive symptoms with known diverticular disease or inflammatory bowel disease.",
+    "discriminator": "Previous inflammatory episodes or Crohn disease support an inflammatory or fibrotic narrowing.",
+    "tests": "CT abdomen and pelvis; endoscopic assessment when safe after acute management.",
+    "expected": "A segment of bowel narrowing with upstream dilatation.",
+    "management": "Nil by mouth during acute obstruction; hospital resuscitation and specialist assessment of the stricture and underlying disease.",
+    "disposition": "Immediate ED assessment for suspected obstruction; gastroenterology or colorectal follow-up arranged by the treating team."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Faecal impaction",
+    "features": "Constipation, rectal fullness or overflow soiling, particularly with immobility or constipating medicines.",
+    "discriminator": "Hard stool in the rectum on examination supports distal impaction; overflow diarrhoea does not exclude it.",
+    "tests": "Clinical diagnosis with abdominal and, when appropriate, consented rectal examination; imaging if diagnosis is uncertain or obstruction is suspected.",
+    "expected": "Hard stool palpable in the rectum; imaging may show substantial faecal loading.",
+    "management": "If mechanical obstruction is excluded, treat impaction with an appropriate rectal or oral regimen and address contributing medicines; avoid laxatives when obstruction is suspected.",
+    "disposition": "ED immediately if severe pain, vomiting, significant distension or suspected obstruction; otherwise GP review within 24 hours to confirm response."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perforated peptic ulcer or diverticulitis",
+    "features": "Sudden or worsening continuous abdominal pain, guarding, fever or shock; symptoms may follow ulcer disease or diverticulitis.",
+    "discriminator": "Peritonism or free intraperitoneal gas raises concern for perforation, but neither must be present early.",
+    "tests": "CT abdomen and pelvis; erect chest X-ray if already available.",
+    "expected": "Extraluminal gas, fluid or inflammatory changes; gas beneath the diaphragm may be visible on erect chest X-ray.",
+    "management": "Nil by mouth, urgent resuscitation, analgesia and IV antibiotics selected by the hospital team; urgent surgical source control when indicated.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if unstable or transport is unsafe."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gallstone ileus",
+    "features": "Small-bowel obstruction in a person with gallstone disease, often an older adult.",
+    "discriminator": "An ectopic gallstone causing a transition point, sometimes with gas in the biliary tree, is characteristic.",
+    "tests": "CT abdomen and pelvis.",
+    "expected": "Small-bowel obstruction with an ectopic gallstone, with or without pneumobilia.",
+    "management": "Nil by mouth and hospital resuscitation; surgical removal of the obstructing stone is usually required.",
+    "disposition": "Immediate ED and surgical assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Intussusception in adults",
+    "features": "Intermittent or progressive abdominal pain and obstructive symptoms, sometimes with bleeding.",
+    "discriminator": "Adult intussusception may have a structural lead point, including a tumour.",
+    "tests": "CT abdomen and pelvis.",
+    "expected": "Bowel-within-bowel or target appearance, sometimes with a visible lead point.",
+    "management": "Nil by mouth and hospital resuscitation; surgical assessment of the intussusception and any lead point.",
+    "disposition": "Immediate ED and surgical assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Bowel obstruction from an ingested foreign body or bezoar",
+    "features": "Vomiting and colicky pain with a history of ingestion, altered gastric anatomy or impaired gastric emptying.",
+    "discriminator": "An ingestion history or intraluminal mass at the transition point supports this cause.",
+    "tests": "CT abdomen and pelvis; endoscopy when selected by the treating team.",
+    "expected": "An intraluminal foreign body or mottled mass at the obstruction point.",
+    "management": "Nil by mouth and hospital resuscitation; endoscopic or surgical removal according to location and complications.",
+    "disposition": "Immediate ED assessment with surgical or gastroenterology involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bowel ischaemia or strangulated obstruction",
+    "features": "Severe continuous pain, sometimes initially out of proportion to examination, with possible bleeding, acidosis or shock.",
+    "discriminator": "Pain out of proportion or deterioration in a patient with obstruction is concerning; normal lactate does not exclude ischaemia.",
+    "tests": "Urgent contrast CT or CT angiography selected by the emergency or surgical team; lactate and blood gas.",
+    "expected": "CT may show impaired bowel enhancement, vascular occlusion or a closed loop; lactate may be raised.",
+    "management": "Nil by mouth, urgent resuscitation and immediate surgical assessment for revascularisation or removal of nonviable bowel when indicated.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if unstable or transport is unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g for an adult weighing at least 50 kg; maximum 4 g in 24 hours",
+    "route": "intravenous",
+    "frequency": "Every 6 hours as needed",
+    "duration": "Short term during acute assessment",
+    "adverse": "Liver injury with overdose; infusion-site reactions",
+    "contraindications": "Hypersensitivity; adjust dosing for lower body weight or significant hepatic impairment",
+    "monitoring": "Total paracetamol from all sources, pain response and liver risk",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, confusion, severe or rapidly worsening pain, or if safe urgent transport cannot be arranged.",
+    "Attend ED immediately for suspected obstruction or perforation, persistent or bilious vomiting, increasing distension, inability to pass stool and wind, or a painful irreducible hernia.",
+    "A normal X-ray does not rule out obstruction, perforation or ischaemia."
+   ],
+   "amber": [
+    "If symptoms persist after hospital assessment or an agreed non-emergency plan, arrange GP review within 24 hours; seek earlier assessment for deterioration.",
+    "Promptly discuss an uncertain report with radiology, without delaying emergency transfer when clinical concern exists."
+   ],
+   "green": [
+    "Confirm who will check the final report and contact the patient.",
+    "Use teach-back to confirm the finding, destination and what to do if symptoms change."
+   ]
+  },
+  "pearls": [
+   "Review the patient’s current condition, imaging date and final report—not the film alone.",
+   "Free air after a recent procedure can be postprocedural, but pain, fever or deterioration still warrants urgent assessment for a complication.",
+   "Keep the patient nil by mouth when acute obstruction or perforation is suspected; do not delay transfer for tests.",
+   "Document the result, escalation, receiving clinician, transport and responsibility for outstanding results."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Intussusception in adults",
+    "clue": "In a child, consider intussusception; episodic pain, pallor or lethargy can be clues. Bilious vomiting requires urgent paediatric ED assessment. The adult differential row does not describe the usual paediatric presentation."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Adhesive small-bowel obstruction, Hernia-related bowel obstruction, including internal hernia",
+    "clue": "Ask about pregnancy and prior abdominal surgery; involve emergency, radiology and obstetric teams without delaying necessary imaging."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Gallstone ileus, Faecal impaction, Colorectal cancer causing large-bowel obstruction",
+    "clue": "Pain and peritonism can be less prominent; assess hydration, medicines and baseline function and maintain a low threshold for escalation."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result and timing",
+    "q": "When and where was the X-ray done, what symptoms prompted it, and what were you told about the report?",
+    "why": "Establishes the study, its purpose and whether an urgent result may already have been communicated."
+   },
+   {
+    "area": "Current course",
+    "q": "Since the X-ray, have your pain, vomiting or abdominal swelling improved, stayed the same or worsened?",
+    "why": "Identifies deterioration since imaging."
+   },
+   {
+    "area": "Pain onset",
+    "q": "When did the pain begin, and was its onset sudden or gradual?",
+    "why": "Sudden severe pain raises concern for perforation or ischaemia."
+   },
+   {
+    "area": "Pain character",
+    "q": "Where is the pain, does it move, and is it cramping in waves or severe and continuous?",
+    "why": "Colicky pain can accompany obstruction; continuous worsening pain suggests complication."
+   },
+   {
+    "area": "Severity and triggers",
+    "q": "How severe is the pain, and is it worse with movement or after eating?",
+    "why": "Assesses severity and clues to peritoneal irritation or obstructive symptoms."
+   },
+   {
+    "area": "Bowel function",
+    "q": "When did you last pass stool and wind, and has your usual bowel pattern changed?",
+    "why": "Obstipation supports obstruction, although ongoing passage does not exclude a partial blockage."
+   },
+   {
+    "area": "Distension",
+    "q": "Is your abdomen becoming more swollen, and how quickly has that changed?",
+    "why": "Progressive distension can indicate worsening obstruction."
+   },
+   {
+    "area": "Vomiting",
+    "q": "How often have you vomited, and was it green or faeculent?",
+    "why": "Persistent or bilious vomiting requires urgent assessment."
+   },
+   {
+    "area": "Hydration",
+    "q": "Can you keep fluids down, when did you last urinate, and have you felt faint?",
+    "why": "Assesses dehydration and possible circulatory compromise."
+   },
+   {
+    "area": "Bleeding and systemic symptoms",
+    "q": "Have you had fever, chills, blood in the stool or black stools?",
+    "why": "May indicate infection, ischaemia or gastrointestinal bleeding."
+   },
+   {
+    "area": "Hernia",
+    "q": "Have you noticed a new or painful lump in your groin or abdominal wall, and does it remain out?",
+    "why": "A painful irreducible hernia can indicate strangulation."
+   },
+   {
+    "area": "Surgery and procedures",
+    "q": "Have you had abdominal or pelvic surgery, endoscopy or abdominal injury, and when?",
+    "why": "Identifies adhesion risk and possible procedural perforation or postprocedural free air."
+   },
+   {
+    "area": "Underlying bowel disease",
+    "q": "Have you had a previous obstruction, bowel cancer, diverticulitis, inflammatory bowel disease or gallstones?",
+    "why": "Identifies potential mechanical causes."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Are you taking opioids, other constipating medicines or anticoagulants, or could you have swallowed a foreign object?",
+    "why": "Identifies contributors, ingestion and information needed for emergency handover."
+   },
+   {
+    "area": "Pregnancy and impact",
+    "q": "Could you be pregnant, and are the symptoms stopping you eating, drinking or managing usual activities?",
+    "why": "Informs urgent imaging discussions and assesses functional impact."
+   }
+  ]
+ }
 }

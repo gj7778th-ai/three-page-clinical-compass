@@ -553,5 +553,306 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient currently at risk of serious deterioration?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Missed time-critical condition",
+      "why": "Immediate clinical reassessment takes priority over the bias review."
+     },
+     {
+      "answer": "No immediate risk identified",
+      "pointsTo": "Structured decision review",
+      "why": "Review the decision and arrange patient contact according to clinical urgency."
+     }
+    ]
+   },
+   {
+    "q": "What information was available when the decision was made?",
+    "answers": [
+     {
+      "answer": "Contradictory information was available but not incorporated",
+      "pointsTo": "Anchoring, premature closure, diagnostic momentum or confirmation bias",
+      "why": "The initial conclusion may have persisted despite contrary evidence."
+     },
+     {
+      "answer": "The concerning information became available later",
+      "pointsTo": "Hindsight or outcome bias",
+      "why": "Later knowledge alone does not establish that the original decision was unreasonable."
+     }
+    ]
+   },
+   {
+    "q": "Did a patient characteristic or previous label replace an individual assessment?",
+    "answers": [
+     {
+      "answer": "Possibly",
+      "pointsTo": "Implicit demographic bias or diagnostic overshadowing",
+      "why": "Reassess the evidence and seek the patient's perspective without presuming the cause."
+     }
+    ]
+   },
+   {
+    "q": "Is the clinician able to work safely and remain safe?",
+    "answers": [
+     {
+      "answer": "No, or immediate self-harm risk is suspected",
+      "pointsTo": "Clinician impairment or immediate self-harm risk",
+      "why": "Pause affected duties and arrange immediate assessment and support."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Decision",
+    "q": "Which consultation and decision concern you, and what was the patient's presenting concern?",
+    "why": "Defines the event for review."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the decision made, and what prompted your concern now?",
+    "why": "Separates contemporaneous evidence from later information."
+   },
+   {
+    "area": "Evidence",
+    "q": "What symptoms, examination findings and results supported the decision at the time?",
+    "why": "Establishes the original clinical reasoning."
+   },
+   {
+    "area": "Contradictory evidence",
+    "q": "What findings or alternative diagnoses did not fit the initial conclusion?",
+    "why": "Identifies possible premature closure or confirmation bias."
+   },
+   {
+    "area": "Patient perspective",
+    "q": "What did the patient say they wanted or feared, and did they report feeling dismissed?",
+    "why": "Restores the patient's account to the review."
+   },
+   {
+    "area": "Assumptions",
+    "q": "Did a demographic characteristic, mental health diagnosis, disability or substance-use history influence how the concern was interpreted?",
+    "why": "Explores stereotyping and diagnostic overshadowing without assuming intent."
+   },
+   {
+    "area": "Communication",
+    "q": "Were language, hearing, literacy or other communication needs identified, and was an interpreter or accessible information offered?",
+    "why": "Identifies remediable communication barriers."
+   },
+   {
+    "area": "Clinical course",
+    "q": "What has happened since the consultation, and could the patient be deteriorating now?",
+    "why": "Determines reassessment urgency."
+   },
+   {
+    "area": "Outstanding actions",
+    "q": "Are any results, referrals, patient contacts or safety-net actions outstanding, and who owns them?",
+    "why": "Identifies follow-up gaps requiring action."
+   },
+   {
+    "area": "Context",
+    "q": "Were time pressure, interruptions, workload, fatigue or an inherited diagnostic label influential?",
+    "why": "Explores cognitive and system contributors."
+   },
+   {
+    "area": "Impact",
+    "q": "Has harm occurred or could a delay cause harm, and what does the patient currently understand?",
+    "why": "Guides escalation and disclosure."
+   },
+   {
+    "area": "Clinician wellbeing",
+    "q": "How are you coping and sleeping, do you feel able to work safely, and have you had thoughts of harming yourself?",
+    "why": "Identifies support needs and immediate safety risks."
+   },
+   {
+    "area": "Support and governance",
+    "q": "Have you discussed the case with an independent colleague or practice lead, and what help do you need with disclosure or reporting?",
+    "why": "Identifies practical support and accountability."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Contemporaneous clinical record and results review",
+    "why": "Reconstruct the evidence available at the decision and identify outstanding actions.",
+    "positive": "A contradictory finding, unacted result or incomplete referral is documented.",
+    "changes": "Assign an owner to correct the gap and arrange reassessment at the clinical urgency indicated."
+   },
+   {
+    "test": "Independent clinical review",
+    "why": "Reconsider alternatives and the adequacy of the original assessment without relying on outcome alone.",
+    "positive": "The reviewer identifies a plausible missed alternative or unsupported assumption.",
+    "changes": "Arrange patient reassessment and condition-specific investigation or referral."
+   },
+   {
+    "test": "Patient account and communication review",
+    "why": "Identify concerns, preferences and barriers not captured in the record.",
+    "positive": "The patient describes an unheard concern or an unmet communication need.",
+    "changes": "Address the concern, offer appropriate communication support and agree on follow-up."
+   },
+   {
+    "test": "Local incident and systems review",
+    "why": "Identify contributing workflow failures and applicable disclosure or reporting duties.",
+    "positive": "A handover, result-tracking or referral step failed, or a healthcare incident caused harm.",
+    "changes": "Escalate through local governance, use open disclosure where appropriate and assign corrective actions."
+   },
+   {
+    "test": "Clinical investigations for the patient's actual presentation",
+    "why": "Evaluate the patient's clinical risk; no test diagnoses bias in an individual decision.",
+    "positive": "A presentation-specific abnormal finding is identified.",
+    "changes": "Treat and arrange disposition according to the finding and clinical urgency."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Anchoring, premature closure, diagnostic momentum and confirmation bias",
+    "features": "An initial or inherited label persists while contradictory evidence or alternatives receive insufficient attention.",
+    "discriminator": "Compare the original conclusion with evidence available at the time, including findings that did not fit.",
+    "tests": "Contemporaneous record and independent clinical review.",
+    "expected": "A relevant contradictory finding or alternative was available but not incorporated; this suggests, but does not prove, a cognitive contribution.",
+    "management": "Reassess the patient and explicitly consider alternatives and time-critical diagnoses.",
+    "disposition": "Arrange reassessment according to urgency; for possible non-emergency impact contact the patient as soon as practicable, ideally within 24 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Implicit demographic bias and stereotyping",
+    "features": "A demographic or social characteristic may have substituted for individual clinical evidence.",
+    "discriminator": "Consider whether the same evidence would have prompted the same decision for a different patient, without treating the answer as proof.",
+    "tests": "Review the decision and patient's account with an independent colleague.",
+    "expected": "A characteristic or assumption appears to have influenced credibility, investigation or treatment without clinical justification.",
+    "management": "Reassess on clinical merits, listen to the patient and address any inequitable care.",
+    "disposition": "Contact the patient according to clinical urgency; involve the practice lead when harm or ongoing unsafe care is possible."
+   },
+   {
+    "tier": "common",
+    "condition": "Time pressure, interruptions or incomplete information",
+    "features": "A decision was made during interruptions or before relevant information was available.",
+    "discriminator": "Identify the specific information or workflow interruption missing at the decision point.",
+    "tests": "Review the consultation timeline, workload and available information.",
+    "expected": "A relevant history, finding or result was unavailable or not reviewed during the decision.",
+    "management": "Obtain the missing information, reassess the decision and address the workflow gap.",
+    "disposition": "Arrange patient review according to clinical urgency and agree on a practice improvement review date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Availability and representativeness heuristics",
+    "features": "A memorable case may be overweighted, or a diagnosis discounted because the patient does not match a stereotype.",
+    "discriminator": "Ask whether a recent case or an expected patient profile displaced the actual clinical evidence.",
+    "tests": "Structured review of documented reasoning and alternative diagnoses.",
+    "expected": "The rationale relies on a memorable example or stereotyped presentation rather than the patient's findings.",
+    "management": "Reconsider the differential using the patient's individual findings and relevant guidance.",
+    "disposition": "Seek independent clinical review when uncertainty remains; reassess the patient at the urgency indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Attribution error, diagnostic overshadowing or psychologisation",
+    "features": "A physical complaint is attributed to mental illness, disability, substance use or distress without adequate assessment.",
+    "discriminator": "Check whether the physical symptoms and relevant examination were assessed on their merits.",
+    "tests": "Review the history, examination and investigations appropriate to the physical complaint.",
+    "expected": "A clinically relevant symptom or finding was attributed to an existing label without adequate supporting assessment.",
+    "management": "Reassess physical and psychological concerns independently and investigate according to the presentation.",
+    "disposition": "Arrange urgent assessment if red flags are present; otherwise contact the patient as soon as practicable, ideally within 24 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Language discordance or inaccessible communication",
+    "features": "A key concern, symptom or plan may not have been understood because communication support was inadequate.",
+    "discriminator": "Ask the patient about their preferred language and communication method and whether they understood the plan.",
+    "tests": "Review interpreter use and confirm the patient's account using appropriate communication support.",
+    "expected": "A communication need was unmet or the patient describes a clinically relevant misunderstanding.",
+    "management": "Offer a qualified interpreter or accessible information, reassess and use teach-back.",
+    "disposition": "Arrange supported contact and clinical review according to urgency; document the agreed plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Deliberate discrimination, harassment or other serious professional misconduct",
+    "features": "Intentional discriminatory conduct, coercion, conflicted interests or record falsification may require a distinct organisational response.",
+    "discriminator": "Review factual evidence of conduct rather than inferring intent from an adverse outcome.",
+    "tests": "Preserve the record and refer factual concerns to the appropriate governance process.",
+    "expected": "Documented conduct, communications or record discrepancies raise a substantiated concern.",
+    "management": "Protect affected patients, preserve records and seek governance and medicolegal advice; follow applicable reporting requirements.",
+    "disposition": "Escalate promptly to the practice lead; use urgent organisational or regulatory pathways when indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare or atypical clinical condition",
+    "features": "The eventual diagnosis may have been difficult to recognise despite a reasonable initial assessment.",
+    "discriminator": "Compare the evolving presentation and contemporaneous evidence with the eventual diagnosis.",
+    "tests": "Presentation-specific reassessment and investigations.",
+    "expected": "Findings support a specific alternative diagnosis; the findings depend on the condition.",
+    "management": "Treat the identified condition according to current condition-specific guidance.",
+    "disposition": "Refer to the relevant specialty or ED according to clinical urgency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Current deterioration or missed time-critical diagnosis",
+    "features": "The patient may be deteriorating or have symptoms suggesting an emergency after the original decision.",
+    "discriminator": "Establish the patient's current symptoms and immediate clinical risk, not just the historical decision.",
+    "tests": "Immediate clinical assessment and investigations dictated by the presentation.",
+    "expected": "Current red flags, deterioration or a presentation-specific abnormal finding.",
+    "management": "Arrange immediate assessment and emergency transfer when indicated; escalate actual or potential serious harm and begin appropriate disclosure.",
+    "disposition": "ED immediately when a time-critical condition is suspected; call 000 for an immediate emergency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clinician impairment or immediate self-harm risk",
+    "features": "Distress, illness, intoxication or impaired judgement may affect safety; suicidal thoughts may indicate immediate personal risk.",
+    "discriminator": "Ask privately about ability to work safely and, if self-harm is suspected, intent, means and immediate supports.",
+    "tests": "Immediate safety and clinical assessment.",
+    "expected": "Unsafe practice capacity, intoxication or a credible immediate self-harm risk is identified.",
+    "management": "Pause affected duties, arrange colleague assistance and urgent confidential assessment; remain with the person if safe when danger is imminent.",
+    "disposition": "Call 000 for imminent danger; otherwise arrange timely assessment with the clinician's own GP or doctors' health service."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hindsight or outcome bias",
+    "features": "A known outcome makes an earlier decision appear more obviously wrong than it was at the time.",
+    "discriminator": "Separate information available during the consultation from information learned later.",
+    "tests": "Review contemporaneous documentation and decision context.",
+    "expected": "The main basis for criticism depends on information unavailable at the original decision.",
+    "management": "Assess the decision against the evidence then available while still addressing any current patient needs.",
+    "disposition": "Complete proportionate peer review and document agreed actions and review date."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "System failure involving results, handover, access, referral or follow-up",
+    "features": "An initially appropriate decision may fail to reach the patient because a downstream process breaks down.",
+    "discriminator": "Trace the specific result, handover or referral from ordering to patient communication.",
+    "tests": "Audit the relevant tracking and communication pathway.",
+    "expected": "An abnormal result, referral or follow-up action was not communicated or completed.",
+    "management": "Correct the immediate gap, assign a named owner and improve the relevant process.",
+    "disposition": "Contact and reassess the patient according to clinical urgency; escalate serious potential harm promptly and review actions within 1–2 weeks."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Arrange immediate assessment for possible serious deterioration or a time-critical missed condition; call 000 for an immediate emergency.",
+    "Pause affected clinical duties if safe judgement is compromised. Call 000 for imminent self-harm or another immediate threat."
+   ],
+   "amber": [
+    "For possible non-emergency clinical impact, contact the patient as soon as practicable, ideally within 24 hours, and set a presentation-specific review time.",
+    "If the patient cannot be contacted, document reasonable attempts and escalate to the practice lead within 24 hours, or sooner if clinically urgent.",
+    "Escalate actual or potential serious harm promptly and seek disclosure and medicolegal advice as needed."
+   ],
+   "green": [
+    "Assign a named person and date to check patient contact, results and referrals.",
+    "Review incident actions and clinician support within 1–2 weeks, with a further audit date agreed."
+   ]
+  },
+  "pearls": [
+   "Concern about bias is a prompt for safety action, not proof of intent or causation.",
+   "An individual implicit-association test cannot establish whether a specific decision was biased.",
+   "Preserve the original record; add subsequent information without altering prior entries.",
+   "Use the Australian Open Disclosure Framework and applicable local policy when a healthcare incident has caused harm.",
+   "No medicine treats unconscious bias; investigate and treat any separate clinical condition on its own merits."
+  ],
+  "ageSexVariants": []
+ }
 }

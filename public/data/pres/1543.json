@@ -602,6 +602,341 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Procedural complexity increased by anatomy, obesity, pregnancy, anticoagulation, or comorbidity",
+   "clue": "Confirm age-specific procedural and resuscitation skills and equipment; seek paediatric or neonatal assistance early.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Procedural complexity increased by anatomy, obesity, pregnancy, anticoagulation, or comorbidity",
+   "clue": "Pregnancy can change procedural and anaesthetic risk; seek appropriately experienced review.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "No available appropriately trained staff due to rostering or system failure",
+   "clue": "Transfer may be delayed; contact the retrieval service early and reassess while waiting.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What procedure is requested, why is it needed, and how quickly must it happen?",
+    "answers": [
+     {
+      "answer": "The patient is deteriorating or needs immediate life-saving intervention.",
+      "pointsTo": "Emergency exception where immediate life-saving action is required despite limited competence",
+      "why": "Immediate escalation and stabilisation take priority."
+     },
+     {
+      "answer": "The patient is stable and the procedure can safely wait.",
+      "pointsTo": "A patient who needs consented referral to a more experienced operator",
+      "why": "There is time to arrange a competent operator."
+     }
+    ]
+   },
+   {
+    "q": "Have you been trained and assessed as competent for this procedure independently, here and now?",
+    "answers": [
+     {
+      "answer": "No, or I cannot safely perform key steps.",
+      "pointsTo": "A legitimate procedure request that is simply outside your individual scope",
+      "why": "Observation or patient agreement does not establish competence."
+     },
+     {
+      "answer": "Yes, but the setting lacks required monitoring or rescue capability.",
+      "pointsTo": "A task that is technically within scope but not in the current setting",
+      "why": "Competence does not compensate for an unsafe environment."
+     }
+    ]
+   },
+   {
+    "q": "Are you rested, well and able to concentrate safely?",
+    "answers": [
+     {
+      "answer": "No; illness, medication, alcohol, fatigue or distress may impair performance.",
+      "pointsTo": "Acute impairment of the clinician from illness, fatigue, medication, alcohol, or distress",
+      "why": "The clinician should stop procedural work and obtain cover."
+     }
+    ]
+   },
+   {
+    "q": "What has the patient been told about the operator, alternatives and risks of delay?",
+    "answers": [
+     {
+      "answer": "The patient agrees but has not understood the operator's experience or alternatives.",
+      "pointsTo": "False reassurance from consent",
+      "why": "Agreement alone does not establish informed consent or competence."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Competence and credentialling check",
+    "why": "Establish whether the clinician can perform this specific procedure independently in this setting.",
+    "positive": "No current competency assessment, relevant training or required credentialling.",
+    "changes": "Do not proceed independently; arrange appropriate supervision or referral."
+   },
+   {
+    "test": "Procedure-specific safety check",
+    "why": "Identify missing consent, equipment, staffing, monitoring or rescue capability.",
+    "positive": "A required safety element is absent or the patient has an unaddressed procedure-specific risk.",
+    "changes": "Correct the gap or move care to a suitable facility."
+   },
+   {
+    "test": "Fitness-to-practise self-check",
+    "why": "Identify factors that may impair current procedural performance.",
+    "positive": "Clinician reports significant fatigue, illness, substance effect or impaired concentration.",
+    "changes": "Stop procedural work, arrange cover and seek assessment."
+   },
+   {
+    "test": "Incident and supervision record review",
+    "why": "Clarify a reported near miss and identify system or training gaps.",
+    "positive": "Record documents a safety event, missing supervision or a credentialling gap.",
+    "changes": "Escalate through local reporting and governance pathways and arrange follow-up."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "A legitimate procedure request that is simply outside your individual scope",
+    "features": "Indicated procedure includes steps the clinician has not been trained or assessed to perform independently.",
+    "discriminator": "The competence gap is specific to the requested procedure.",
+    "tests": "Review training, recent practice and applicable credentialling.",
+    "expected": "Required training, assessment or credentialling is absent.",
+    "management": "Pause; explain the limit and arrange a competent operator or appropriate direct supervision.",
+    "disposition": "Escalate to the supervisor or procedural service now; agree and document a review timeframe based on urgency."
+   },
+   {
+    "tier": "common",
+    "condition": "A task that is technically within scope but not in the current setting",
+    "features": "The clinician has relevant skills, but required equipment, staffing, monitoring or rescue capability is unavailable.",
+    "discriminator": "The safety gap is in the setting rather than the operator's procedural training.",
+    "tests": "Procedure-specific environmental and equipment check.",
+    "expected": "A required safety resource is missing or not functional.",
+    "management": "Do not start; restore the required resources or arrange a suitable facility.",
+    "disposition": "Discuss with the senior clinician now; transfer urgently if delay would cause harm."
+   },
+   {
+    "tier": "common",
+    "condition": "A patient who needs consented referral to a more experienced operator",
+    "features": "Procedure is indicated but can safely be performed by a more experienced operator after referral.",
+    "discriminator": "A safe referral pathway and acceptable timeframe are available.",
+    "tests": "Confirm referral acceptance and assess the patient's understanding of the plan.",
+    "expected": "Receiving service accepts the referral and the patient understands the alternatives and timeframe.",
+    "management": "Explain the competence limit, options and expected wait; obtain consent for the agreed plan and hand over relevant findings.",
+    "disposition": "Refer to the appropriate procedural service with urgency matched to clinical need; arrange GP review if the appointment is delayed or symptoms change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "No available appropriately trained staff due to rostering or system failure",
+    "features": "No appropriately trained operator or supervisor is available through the usual local roster.",
+    "discriminator": "The gap persists after checking the roster and escalation pathway.",
+    "tests": "Contact the senior clinician, service coordinator and relevant retrieval or referral service.",
+    "expected": "No suitable local operator is available within the clinically required timeframe.",
+    "management": "Escalate the staffing gap, arrange an alternative service and report the system risk locally.",
+    "disposition": "Arrange urgent transfer or retrieval if the patient cannot safely wait; otherwise confirm referral and follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Procedural complexity increased by anatomy, obesity, pregnancy, anticoagulation, or comorbidity",
+    "features": "Patient-specific anatomy, bleeding risk or comorbidity makes the planned procedure more difficult or hazardous.",
+    "discriminator": "A specific patient factor changes the operator, equipment or setting required.",
+    "tests": "Review relevant anatomy, medicines, comorbidities and procedure-specific results with an experienced clinician.",
+    "expected": "A patient-specific factor materially increases procedural or anaesthetic risk.",
+    "management": "Individualise the procedural plan with the appropriate specialist; do not independently attempt a procedure beyond current competence.",
+    "disposition": "Refer to the relevant procedural specialty, urgently if the indication is time-critical."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serious professional misconduct if a clinician knowingly proceeds while clearly incompetent",
+    "features": "A clinician knowingly undertakes a procedure despite recognising they cannot perform it safely.",
+    "discriminator": "The concern is about conduct after a decision to proceed, not merely lack of training.",
+    "tests": "Review contemporaneous records and the local incident report.",
+    "expected": "Documentation supports that the competence concern was recognised before the procedure.",
+    "management": "Protect the patient, escalate to the clinical supervisor and follow incident disclosure and reporting processes; seek medical defence advice.",
+    "disposition": "Immediate senior and organisational review; assess applicable notification obligations under local law."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cognitive overload or burnout causing unsafe decision-making",
+    "features": "Persistent exhaustion, reduced concentration or repeated difficulty making safe decisions at work.",
+    "discriminator": "A sustained pattern extends beyond uncertainty about one procedure.",
+    "tests": "Confidential clinical assessment of workload, sleep, distress and functioning.",
+    "expected": "Persistent symptoms and functional impairment affecting work are identified.",
+    "management": "Stop unsafe duties, arrange cover and support, and seek independent GP or occupational health assessment.",
+    "disposition": "Arrange prompt GP or occupational health review; urgent mental health assessment if immediate safety is in doubt."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Emergency exception where immediate life-saving action is required despite limited competence",
+    "features": "Immediate threat to life or rapid deterioration and no competent operator can attend in time.",
+    "discriminator": "Delay itself poses an immediate serious risk.",
+    "tests": "Immediate ABCDE assessment and emergency response activation.",
+    "expected": "A life-threatening abnormality or rapid deterioration is identified.",
+    "management": "Call 000 or activate the local emergency response; request expert help, provide life-saving measures within competence and hand over as soon as possible.",
+    "disposition": "Emergency department or retrieval with ongoing reassessment and handover."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute impairment of the clinician from illness, fatigue, medication, alcohol, or distress",
+    "features": "Current illness, substance effect, severe fatigue or distress is affecting concentration or performance.",
+    "discriminator": "The clinician is unsafe to practise now, irrespective of prior competence.",
+    "tests": "Immediate fitness-to-practise self-check and independent assessment where indicated.",
+    "expected": "Current impairment or a credible concern about safe performance.",
+    "management": "Stop procedural work, notify the responsible supervisor, arrange cover and obtain confidential clinical support.",
+    "disposition": "Urgent medical assessment if acutely unwell or intoxicated; otherwise prompt GP or occupational health review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pressure from a team hierarchy or workplace culture to proceed",
+    "features": "A colleague or senior implies the clinician should proceed despite a stated safety concern.",
+    "discriminator": "The pressure comes from hierarchy rather than evidence of competence.",
+    "tests": "Clarify the request, the clinician's scope and the escalation pathway with the supervisor.",
+    "expected": "Pressure to proceed persists despite an unresolved competence or safety gap.",
+    "management": "State the safety concern clearly, decline independent performance and escalate to another senior or clinical governance lead if needed.",
+    "disposition": "Obtain a competent operator before proceeding; document and report unresolved safety concerns."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lack of confidence mistaken for incompetence",
+    "features": "The clinician feels uncertain despite relevant training and prior assessed competence.",
+    "discriminator": "Review shows current competence and adequate resources, but confidence is temporarily reduced.",
+    "tests": "Review competency records and discuss the planned steps with an experienced supervisor.",
+    "expected": "Current competence is confirmed, with no unresolved safety gap.",
+    "management": "Seek supervision or assistance appropriate to the uncertainty; proceed only if safe and within scope.",
+    "disposition": "Supervisor review before the procedure; debrief and update the learning plan afterwards."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "False reassurance from consent",
+    "features": "The patient says they are happy for an inexperienced clinician to try without understanding the relevant risks or alternatives.",
+    "discriminator": "Agreement is offered without adequate disclosure and cannot substitute for operator competence.",
+    "tests": "Ask the patient to explain their understanding of the operator's experience, alternatives and consequences of delay.",
+    "expected": "A material gap in understanding or disclosure is identified.",
+    "management": "Pause; explain the competence limit and reasonable alternatives, use an interpreter if needed, and arrange a competent operator.",
+    "disposition": "Revisit consent before any non-emergency procedure; escalate immediately if the patient cannot safely wait."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Patient deteriorating or facing an immediate threat to life: activate the emergency response or call 000, provide support within competence and arrange urgent handover.",
+    "Clinician is acutely impaired or unsafe to practise: stop procedural work immediately and arrange cover."
+   ],
+   "amber": [
+    "Required supervision, equipment, monitoring, rescue capability or informed consent is missing: do not begin; escalate and agree a safe timeframe.",
+    "If referral or transfer is delayed, reassess the patient and escalate if the clinical urgency changes.",
+    "After a near miss or adverse event, notify the responsible senior clinician, document and follow local incident and open-disclosure processes."
+   ],
+   "green": [
+    "For a safely deferred procedure, give the patient a clear referral and follow-up plan, including who to contact if circumstances change.",
+    "Debrief with a supervisor and record any supervised learning or training needs."
+   ]
+  },
+  "pearls": [
+   "A patient's willingness to proceed does not make an untrained operator competent.",
+   "Competence is procedure- and context-specific; check current skills, supervision, credentialling and the setting.",
+   "Document the request, urgency assessment, competence concern, advice, escalation, patient discussion and handover.",
+   "Medical Board of Australia: Good medical practice supports recognising and working within the limits of competence."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Procedural complexity increased by anatomy, obesity, pregnancy, anticoagulation, or comorbidity",
+    "clue": "Confirm age-specific procedural and resuscitation skills and equipment; seek paediatric or neonatal assistance early."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Procedural complexity increased by anatomy, obesity, pregnancy, anticoagulation, or comorbidity",
+    "clue": "Pregnancy can change procedural and anaesthetic risk; seek appropriately experienced review."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "No available appropriately trained staff due to rostering or system failure",
+    "clue": "Transfer may be delayed; contact the retrieval service early and reassess while waiting."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exact procedure is being requested, by whom, and for what indication?",
+    "why": "Defines the task and whether it is clinically justified."
+   },
+   {
+    "area": "Urgency",
+    "q": "What harm could occur if the procedure is delayed, and over what timeframe?",
+    "why": "Distinguishes immediate emergency care from a safely deferred procedure."
+   },
+   {
+    "area": "Patient status",
+    "q": "Is the patient stable, deteriorating, or requiring immediate airway, breathing or circulatory support?",
+    "why": "Identifies the need for emergency response and stabilisation."
+   },
+   {
+    "area": "Training",
+    "q": "What training and supervised experience have you had in this exact procedure?",
+    "why": "Identifies procedure-specific skill gaps."
+   },
+   {
+    "area": "Currency",
+    "q": "When did you last perform it, and were you assessed as competent to perform it independently?",
+    "why": "Prior observation or remote experience may not establish current competence."
+   },
+   {
+    "area": "Scope",
+    "q": "Does your current role and credentialling permit this procedure in this facility?",
+    "why": "Clarifies local scope and authorisation."
+   },
+   {
+    "area": "Supervision",
+    "q": "Who can supervise directly or take over, and how quickly can they attend?",
+    "why": "Identifies a safe pathway for supervised care or referral."
+   },
+   {
+    "area": "Patient complexity",
+    "q": "Are there anatomical difficulties, anticoagulants, pregnancy or comorbidities that change the risk or required expertise?",
+    "why": "Identifies procedure-specific complexity."
+   },
+   {
+    "area": "Environment",
+    "q": "Are the required equipment, staff, asepsis, monitoring and rescue arrangements available and functioning?",
+    "why": "Determines whether the setting is safe."
+   },
+   {
+    "area": "Consent",
+    "q": "What has the patient understood about the operator's experience, risks, alternatives and possible delay or transfer?",
+    "why": "Identifies gaps in informed decision-making."
+   },
+   {
+    "area": "Patient needs",
+    "q": "What matters most to the patient, and are an interpreter, support person or accessible communication needed?",
+    "why": "Supports an understandable and acceptable referral plan."
+   },
+   {
+    "area": "Fitness to practise",
+    "q": "Have fatigue, illness, distress, medication, alcohol or other drugs affected your concentration or performance today?",
+    "why": "Identifies immediate impairment requiring cover."
+   },
+   {
+    "area": "Pressure",
+    "q": "Has anyone pressured you to proceed, and have you clearly communicated your safety concern?",
+    "why": "Identifies hierarchy-related barriers to escalation."
+   },
+   {
+    "area": "Continuity",
+    "q": "Who will accept responsibility for the patient, and what is the plan if referral or transfer is delayed?",
+    "why": "Prevents loss of follow-up and unsafe waiting."
+   }
+  ]
+ }
 }

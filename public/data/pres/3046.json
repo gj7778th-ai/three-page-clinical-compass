@@ -312,5 +312,273 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicine, strength and formulation are you requesting, and what is it for?",
+    "answers": [
+     {
+      "answer": "Exact product and indication are known",
+      "pointsTo": "Current PBS item and restriction",
+      "why": "Subsidy depends on the particular product and its applicable listing."
+     },
+     {
+      "answer": "Product or indication is uncertain",
+      "pointsTo": "Medicine reconciliation",
+      "why": "The listing and clinical appropriateness cannot be assessed reliably yet."
+     }
+    ]
+   },
+   {
+    "q": "Is this a new treatment, a continuation or an authority renewal?",
+    "answers": [
+     {
+      "answer": "New treatment",
+      "pointsTo": "Initial treatment criteria",
+      "why": "Initiation may require specialist involvement or evidence of previous treatment."
+     },
+     {
+      "answer": "Continuation or renewal",
+      "pointsTo": "Continuing treatment criteria",
+      "why": "The evidence and authority requirements may differ from initiation."
+     }
+    ]
+   },
+   {
+    "q": "When will you run out, and what have you been told about interrupting treatment?",
+    "answers": [
+     {
+      "answer": "Supply may run out within 24 hours",
+      "pointsTo": "Time-critical treatment interruption",
+      "why": "The clinical risk and a lawful continuity plan need assessment today."
+     }
+    ]
+   },
+   {
+    "q": "What did the pharmacy or prescriber say was preventing access?",
+    "answers": [
+     {
+      "answer": "Authority required",
+      "pointsTo": "Authority requirements",
+      "why": "Check whether the current item requires approval or a streamlined code."
+     },
+     {
+      "answer": "Cost or stock problem",
+      "pointsTo": "Affordability or supply barrier",
+      "why": "An eligible prescription alone does not guarantee affordable or timely supply."
+     }
+    ]
+   },
+   {
+    "q": "May I contact your usual prescriber or pharmacist and check the relevant records?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Reconciliation and coordination",
+      "why": "The treating team may hold evidence needed for safe prescribing and the listing."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Shared decision-making",
+      "why": "Discuss what can be assessed without those records and any resulting limitations."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Current PBS Schedule: exact medicine, formulation, strength and indication",
+    "why": "Establish the current item, restriction, quantity, repeats and prescriber requirements.",
+    "positive": "An item matches the requested product and proposed indication, with its applicable criteria stated.",
+    "changes": "Determines which criteria and authority process must be checked; it does not establish clinical suitability."
+   },
+   {
+    "test": "Patient entitlement and concession or Safety Net details",
+    "why": "Clarify access and likely cost without assuming eligibility from residence.",
+    "positive": "Current records confirm the applicable entitlement.",
+    "changes": "Guides the subsidy pathway and pharmacy cost discussion."
+   },
+   {
+    "test": "Prior treatment, specialist correspondence and medicine-specific monitoring records",
+    "why": "Assess safe prescribing and any initial or continuing treatment requirements.",
+    "positive": "Records support the indication, required previous treatment and relevant monitoring.",
+    "changes": "May support prescribing or identify missing evidence requiring review."
+   },
+   {
+    "test": "Pharmacy stock and price enquiry",
+    "why": "A prescription or authority does not guarantee supply or the expected out-of-pocket cost.",
+    "positive": "The pharmacy confirms availability and quotes the patient's applicable cost.",
+    "changes": "Allows a practical supply and affordability plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "PBS-listed medicine with criteria met",
+    "features": "The exact product and indication match a current listing and the patient has the required entitlement.",
+    "discriminator": "Clinical suitability and every applicable restriction are supported by current information.",
+    "tests": "Check the current PBS Schedule, entitlement and relevant clinical records.",
+    "expected": "Matching item and documented satisfaction of applicable criteria.",
+    "management": "Prescribe only if clinically appropriate, using the listed quantity, repeats and required authority process.",
+    "disposition": "Arrange medicine-specific monitoring and GP review at an interval appropriate to treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Affordability or pharmacy supply barrier",
+    "features": "The patient has a prescription but reports an unexpected price or inability to obtain stock.",
+    "discriminator": "The pharmacy identifies a charge, stock issue or substitution issue rather than an unmet clinical criterion.",
+    "tests": "Ask the pharmacy to check stock, substitution options and the patient's actual price.",
+    "expected": "A confirmed price, availability problem or available substitution.",
+    "management": "Discuss appropriate substitution or alternative supply and any concession or Safety Net entitlement; do not promise availability.",
+    "disposition": "Contact the pharmacy promptly; review with the GP before supply runs out."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "PBS authority or treatment evidence incomplete",
+    "features": "The listing requires an authority, specialist recommendation or evidence that is not available at the consultation.",
+    "discriminator": "The current listing identifies a specific unmet documentation or approval step.",
+    "tests": "Check the current restriction and authority pathway; request relevant records with consent.",
+    "expected": "A required approval, code or supporting treatment detail is missing or needs confirmation.",
+    "management": "Obtain the missing evidence or applicable approval; do not certify criteria that are unverified.",
+    "disposition": "Contact the usual prescriber or specialist promptly and agree on a date to review the outcome."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Repatriation Pharmaceutical Benefits Scheme access",
+    "features": "The patient may have an eligible Department of Veterans’ Affairs entitlement.",
+    "discriminator": "The applicable repatriation listing or entitlement differs from the assumed PBS pathway.",
+    "tests": "Check current entitlement and the relevant repatriation listing and process.",
+    "expected": "An applicable entitlement and item requirements are confirmed.",
+    "management": "Use the appropriate scheme and authority process when criteria are met and prescribing is clinically appropriate.",
+    "disposition": "Confirm the plan and cost with the pharmacy; follow up when any decision or supply issue is resolved."
+   },
+   {
+    "tier": "rare",
+    "condition": "Unapproved medicine requiring a TGA access pathway",
+    "features": "The requested product is not approved in Australia and a clinician is considering access for an individual patient.",
+    "discriminator": "An applicable TGA access pathway is needed independently of any funding decision.",
+    "tests": "Check Australian regulatory status and applicable TGA access, supply and funding requirements.",
+    "expected": "The product is unapproved and a relevant access pathway is identified.",
+    "management": "Discuss specialist advice and an appropriate pathway such as the Special Access Scheme or Authorised Prescriber scheme; do not assume PBS funding.",
+    "disposition": "Refer to the treating specialist as appropriate and agree on follow-up while access is considered."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical interruption of essential treatment",
+    "features": "The patient is close to running out of a medicine for which interruption may cause significant harm.",
+    "discriminator": "The medicine, last dose and remaining supply indicate that action is needed before routine review.",
+    "tests": "Confirm the medicine, last dose and supply with the patient and, with permission, the prescriber or pharmacist.",
+    "expected": "A short remaining supply or missed dose is confirmed.",
+    "management": "Assess individual clinical risk and arrange a clinically justified, lawful continuity plan; do not advise an independent dose change.",
+    "disposition": "Contact the usual prescriber and pharmacist today; send to ED if the clinical assessment identifies an emergency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious medicine adverse reaction",
+    "features": "The patient reports collapse, severe breathing difficulty or a severe allergic reaction associated with treatment.",
+    "discriminator": "Immediate systemic compromise makes the clinical emergency more urgent than the access enquiry.",
+    "tests": "Immediate clinical assessment; do not delay emergency response for PBS checks.",
+    "expected": "Reported or observed severe breathing difficulty, collapse or other immediate compromise.",
+    "management": "Activate emergency care and follow the relevant emergency management protocol.",
+    "disposition": "Call 000 now."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "PBS subsidy mistaken for clinical or legal authorisation",
+    "features": "The patient or prescriber assumes that an existing PBS authority alone makes prescribing suitable or lawful.",
+    "discriminator": "The listing or authority does not resolve clinical suitability or a separate state or territory controlled-medicine requirement.",
+    "tests": "Review clinical information, the current PBS item and applicable jurisdictional requirements.",
+    "expected": "A separate clinical assessment, permit or notification requirement is identified.",
+    "management": "Complete the required checks and discuss alternatives if prescribing is not appropriate or lawful.",
+    "disposition": "Review once missing information or permissions are available; seek specialist or jurisdictional advice if needed."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, a severe allergic reaction or another immediate emergency."
+   ],
+   "amber": [
+    "If an essential medicine may run out within 24 hours, contact the GP or usual prescriber and pharmacist today.",
+    "Contact the practice within 24 hours for a new concerning symptom or possible medicine adverse effect, sooner if worsening."
+   ],
+   "green": [
+    "Agree who will check any pending authority, stock or cost issue and when the patient will be contacted.",
+    "Do not independently stop or change treatment because of an access problem; seek advice about a safe plan."
+   ]
+  },
+  "pearls": [
+   "The decision-matrix rows describe access and safety scenarios, not clinical diagnoses; the request alone does not establish a diagnosis.",
+   "PBS subsidy, TGA regulatory status, clinical suitability and state or territory prescribing requirements are separate decisions.",
+   "Recheck the exact current listing and authority process; do not copy an old authority or code without verification.",
+   "A private prescription or TGA access approval does not guarantee affordable supply or PBS subsidy.",
+   "Confirm medicine-specific doses and monitoring in current Australian prescribing guidance if treatment is prescribed."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicine, formulation and strength are you asking about, and what have you been told it is for?",
+    "why": "Identifies the exact product and proposed indication."
+   },
+   {
+    "area": "Purpose",
+    "q": "Is this a new prescription, continuation, authority renewal, replacement or question about price?",
+    "why": "Directs the clinical and administrative checks."
+   },
+   {
+    "area": "Timing",
+    "q": "How much medicine do you have, when was your last dose, and when will you run out?",
+    "why": "Identifies a potentially time-critical interruption."
+   },
+   {
+    "area": "Current regimen",
+    "q": "What dose do you take and how often, and has the regimen changed recently?",
+    "why": "Supports reconciliation and safe continuity."
+   },
+   {
+    "area": "Treatment history",
+    "q": "Who started the medicine, what treatments were tried before it, and what benefit have you noticed?",
+    "why": "Clarifies suitability and evidence relevant to the listing."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you had any adverse effects or allergies, and what other prescribed medicines, non-prescription products or supplements do you use?",
+    "why": "Identifies medicine-specific safety and interaction concerns."
+   },
+   {
+    "area": "Monitoring",
+    "q": "Have you had any tests or specialist reviews for this treatment, and do you know when the next check is due?",
+    "why": "Identifies required monitoring and available supporting records."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "If relevant to this medicine, are you pregnant, planning pregnancy or breastfeeding?",
+    "why": "May change the treatment's benefit–risk assessment."
+   },
+   {
+    "area": "Reported barrier",
+    "q": "What did the pharmacy or prescriber say was preventing access: an authority, price, stock or something else?",
+    "why": "Distinguishes the immediate practical problem."
+   },
+   {
+    "area": "Entitlement",
+    "q": "What Medicare, concession, Safety Net or Department of Veterans’ Affairs details do you have available for us to check?",
+    "why": "Helps establish the applicable entitlement and cost pathway."
+   },
+   {
+    "area": "Access needs",
+    "q": "Would cost, transport, delivery, language or pharmacy opening hours make it hard to obtain the medicine?",
+    "why": "Identifies barriers even if a prescription is issued."
+   },
+   {
+    "area": "Preferences and consent",
+    "q": "What are you hoping the medicine will do, what concerns do you have, and may I contact your prescriber or pharmacist?",
+    "why": "Supports shared decisions and coordinated information gathering."
+   }
+  ]
+ }
 }

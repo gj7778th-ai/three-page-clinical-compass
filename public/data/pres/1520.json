@@ -713,6 +713,351 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pre-eclampsia",
+   "clue": "Ask about gestation or recent birth, severe headache, visual symptoms and upper abdominal pain; arrange urgent maternity assessment if concerning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cognitive impairment making remote history unreliable",
+   "clue": "Check hearing and understanding, seek supported history where appropriate, and assess sudden confusion urgently.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What question do you want the specialist to answer, and has a referral been accepted?",
+    "answers": [
+     {
+      "answer": "A stable diagnosis needs results or treatment reviewed",
+      "pointsTo": "Stable chronic disease review",
+      "why": "A focused review may be suitable remotely if the necessary information is available."
+     },
+     {
+      "answer": "I want another opinion about a known diagnosis",
+      "pointsTo": "Second opinion for a known diagnosis",
+      "why": "The specialist needs the original assessment and the specific question."
+     }
+    ]
+   },
+   {
+    "q": "Has anything changed since the referral?",
+    "answers": [
+     {
+      "answer": "New facial droop, arm weakness or speech difficulty",
+      "pointsTo": "Stroke or transient ischaemic attack",
+      "why": "Time-critical assessment is needed, even if symptoms resolve."
+     },
+     {
+      "answer": "Fever with confusion or rapid deterioration",
+      "pointsTo": "Sepsis",
+      "why": "Possible serious infection needs urgent in-person assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does the specialist need to examine you or perform a procedure?",
+    "answers": [
+     {
+      "answer": "A hands-on examination or procedure is likely",
+      "pointsTo": "Condition needing physical examination",
+      "why": "Remote advice may need to be paired with local examination or an in-person appointment."
+     }
+    ]
+   },
+   {
+    "q": "Can you speak privately and understand the consultation?",
+    "answers": [
+     {
+      "answer": "I cannot hear, understand or connect reliably",
+      "pointsTo": "Technology or communication barrier",
+      "why": "An interpreter, accessible equipment or supported consultation may make the review safe."
+     },
+     {
+      "answer": "Someone prevents me speaking privately",
+      "pointsTo": "Safeguarding issue or coercion",
+      "why": "A confidential safety assessment may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Can the recommended tests, prescriptions and monitoring be arranged locally?",
+    "answers": [
+     {
+      "answer": "No local monitoring is available",
+      "pointsTo": "Medication review or dose adjustment",
+      "why": "The prescribing plan may be unsafe until monitoring and responsibility are agreed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Relevant existing pathology, imaging and specialist or discharge reports",
+    "why": "Provide the specialist with the evidence needed to answer the referral question.",
+    "positive": "A result or report relevant to the condition being reviewed.",
+    "changes": "May alter urgency, avoid duplication or identify a need for local assessment."
+   },
+   {
+    "test": "Condition-specific local observations",
+    "why": "Provide current measurements when they are needed for the specialist decision.",
+    "positive": "An abnormal or deteriorating measurement relevant to the referral.",
+    "changes": "May require earlier local assessment rather than routine telehealth."
+   },
+   {
+    "test": "Urgent brain imaging for suspected stroke",
+    "why": "Assess for haemorrhage and guide acute stroke care.",
+    "positive": "Haemorrhage or ischaemic changes may be visible; early imaging can be normal.",
+    "changes": "Determines acute hospital management; a normal early scan does not exclude ischaemic stroke."
+   },
+   {
+    "test": "Blood cultures and lactate in suspected sepsis",
+    "why": "Hospital assessment may identify a pathogen and severity of illness.",
+    "positive": "A positive culture may identify the pathogen; lactate may be elevated.",
+    "changes": "Guides treatment and escalation; neither result should delay urgent treatment."
+   },
+   {
+    "test": "Blood pressure and urine protein assessment in suspected pre-eclampsia",
+    "why": "Investigate concerning pregnancy symptoms or raised blood pressure.",
+    "positive": "Raised blood pressure and proteinuria may be present; proteinuria can be absent.",
+    "changes": "Supports urgent obstetric assessment and further maternal and fetal evaluation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable chronic disease review",
+    "features": "Known condition, stable symptoms and a defined question about ongoing treatment or results.",
+    "discriminator": "No new deterioration and no essential hands-on examination is outstanding.",
+    "tests": "Clinical diagnosis – no routine investigations required for telehealth suitability; obtain disease-specific monitoring if due.",
+    "expected": "Previously documented diagnosis and relevant current results.",
+    "management": "Send the referral, current medicines and relevant results; agree on shared-care responsibilities.",
+    "disposition": "Arrange routine specialist telehealth; book GP review within 1–2 weeks after the consultation, or sooner if clinically indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication review or dose adjustment",
+    "features": "A specific medicine, adverse effect, interaction or monitoring result is the focus of review.",
+    "discriminator": "A current dose and indication can be reconciled against the prescribing and monitoring plan.",
+    "tests": "Medicine-specific monitoring as indicated by the drug and specialist plan.",
+    "expected": "A relevant abnormal monitoring result or documented adverse effect may be present.",
+    "management": "Reconcile medicines and allergies; agree who prescribes and checks results. Do not make an unsupported dose change.",
+    "disposition": "Routine specialist or GP review as clinically indicated; arrange earlier review for suspected significant adverse effects."
+   },
+   {
+    "tier": "common",
+    "condition": "Second opinion for a known diagnosis",
+    "features": "Patient requests another assessment of an established diagnosis or proposed treatment.",
+    "discriminator": "A specific unresolved question remains despite an existing assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required; obtain prior diagnostic reports and images.",
+    "expected": "Existing records document the diagnosis and previous recommendations.",
+    "management": "Clarify the question and send relevant records with patient consent.",
+    "disposition": "Refer routinely or with condition-specific urgency; GP review within 1–2 weeks after the opinion."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-discharge specialist follow-up",
+    "features": "Recent hospital admission with a documented specialist follow-up or pending-result plan.",
+    "discriminator": "Discharge summary identifies the admission diagnosis, treatment changes and outstanding actions.",
+    "tests": "Discharge-specified investigations and monitoring.",
+    "expected": "Pending results or monitoring findings relevant to the admission may be available.",
+    "management": "Reconcile discharge medicines and assign responsibility for outstanding results.",
+    "disposition": "Follow the discharge urgency and timing; arrange prompt GP review after discharge and after specialist review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Condition needing physical examination",
+    "features": "The referral question depends on examination of a wound, lump or joint, or on a procedure.",
+    "discriminator": "The required physical finding or procedure cannot be reliably supplied by video alone.",
+    "tests": "Focused in-person examination of the affected area.",
+    "expected": "A condition-specific finding may be identified that remote images cannot reliably establish.",
+    "management": "Arrange a local clinician-assisted examination, outreach visit or in-person specialist assessment.",
+    "disposition": "Timing depends on the finding and referral urgency; urgent local assessment for rapid progression or severe symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Safeguarding issue or coercion",
+    "features": "Another person controls access to the call, answers for the patient or prevents private discussion.",
+    "discriminator": "The patient cannot speak freely or indicates fear of a person present.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A confidential conversation may reveal an immediate safety concern or coercion.",
+    "management": "Offer a safe private conversation and support; avoid messages or actions that could increase risk.",
+    "disposition": "Immediate danger: call 000 when safe. Otherwise arrange timely local safeguarding and support with the patient's involvement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cognitive impairment making remote history unreliable",
+    "features": "Difficulty retaining the consultation purpose, recalling medicines or understanding a proposed decision.",
+    "discriminator": "Difficulty persists despite communication support; a sudden change raises concern for delirium.",
+    "tests": "In-person cognitive assessment when appropriate.",
+    "expected": "Difficulty with relevant memory or orientation may be demonstrated.",
+    "management": "Use supported decision-making and, with permission, obtain collateral history; assess decision-specific capacity when needed.",
+    "disposition": "Arrange local GP assessment; sudden confusion requires urgent in-person assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial droop, unilateral weakness or speech disturbance, including symptoms that have resolved.",
+    "discriminator": "Abrupt focal neurological change rather than a stable referral problem.",
+    "tests": "Urgent hospital neurological assessment and brain imaging.",
+    "expected": "A focal deficit or imaging abnormality may be present; both can be absent after transient symptoms.",
+    "management": "Call 000 for current or sudden stroke symptoms; record onset or last-known-well time if known.",
+    "disposition": "Emergency hospital assessment; do not wait for routine specialist telehealth."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with new confusion, marked breathlessness, poor perfusion or rapid deterioration.",
+    "discriminator": "Systemic deterioration accompanies an infective illness.",
+    "tests": "Urgent observations, blood cultures and lactate in hospital as indicated.",
+    "expected": "Abnormal observations or elevated lactate may occur; cultures may identify an organism.",
+    "management": "Arrange emergency transfer and prompt hospital treatment under the local sepsis pathway.",
+    "disposition": "Call 000 for severe illness or rapid deterioration; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pre-eclampsia",
+    "features": "Pregnancy or postpartum with severe headache, visual disturbance, upper abdominal pain or raised blood pressure.",
+    "discriminator": "New maternal symptoms or hypertension in the pregnancy or postpartum context.",
+    "tests": "Urgent blood pressure, urine protein and obstetric assessment.",
+    "expected": "Hypertension and proteinuria may be present; proteinuria is not essential.",
+    "management": "Contact the local maternity service and arrange urgent in-person assessment; do not wait for telehealth.",
+    "disposition": "Urgent maternity or ED assessment; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Technology or communication barrier",
+    "features": "Missed or incomplete reviews associated with poor reception, hearing difficulty or language discordance.",
+    "discriminator": "The patient wants the appointment but cannot reliably connect, hear or understand.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A supported connection or interpreter check identifies the specific barrier.",
+    "management": "Arrange an interpreter, accessible communication, supported clinic room or alternative connection.",
+    "disposition": "Rebook promptly using a safe method; arrange in-person review if communication remains unreliable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Social crisis limiting attendance",
+    "features": "Travel cost, housing instability, carer responsibilities or loss of transport prevent attendance.",
+    "discriminator": "The access barrier, rather than refusal of care, explains the missed appointment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Discussion identifies a practical barrier and available supports.",
+    "management": "Offer social work, local service coordination and relevant patient travel assistance; retain the clinical referral when still needed.",
+    "disposition": "Arrange GP or support-service follow-up within 1–2 weeks, sooner if the clinical condition is worsening."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current stroke symptoms, severe breathlessness, severe chest pain, anaphylaxis, major bleeding, immediate risk of self-harm or rapid deterioration.",
+    "Seek urgent maternity or ED assessment for concerning pregnancy or postpartum symptoms; do not wait for the specialist call."
+   ],
+   "amber": [
+    "Contact the GP or relevant service promptly if symptoms worsen, a result is concerning, or prescribed monitoring cannot be arranged.",
+    "If the call fails or communication is unreliable, arrange a supported or in-person review rather than accepting an incomplete plan."
+   ],
+   "green": [
+    "For a stable problem, keep the appointment and have the referral, results, medicine list and questions ready.",
+    "Confirm who will arrange prescriptions, tests, result checks and the next review."
+   ]
+  },
+  "pearls": [
+   "Confirm the patient's current location and a callback number at the start of the consultation so emergency help can be directed appropriately.",
+   "Telehealth can complement a local examination; it does not replace an examination or procedure that is clinically necessary.",
+   "Confirm referral validity, service availability, costs and current Medicare eligibility with the specialist service.",
+   "Obtain consent before sharing records or images, and use an appropriate secure channel.",
+   "No medicine is specific to arranging telehealth; prescribe only for an identified clinical indication with a workable monitoring plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pre-eclampsia",
+    "clue": "Ask about gestation or recent birth, severe headache, visual symptoms and upper abdominal pain; arrange urgent maternity assessment if concerning."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Cognitive impairment making remote history unreliable",
+    "clue": "Check hearing and understanding, seek supported history where appropriate, and assess sudden confusion urgently."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Which specialist do you want to see, and what decision or question do you want help with?",
+    "why": "Defines whether specialist input is needed and what the referral should ask."
+   },
+   {
+    "area": "Referral status",
+    "q": "Has a referral been sent and accepted, and do you have an appointment or a stated urgency?",
+    "why": "Identifies outstanding referral steps and possible delay."
+   },
+   {
+    "area": "Change since referral",
+    "q": "Has the reason for referral improved, remained stable or worsened since it was made?",
+    "why": "Checks whether the original triage remains appropriate."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Is there any sudden weakness, severe breathing difficulty, chest pain, major bleeding, confusion or rapid deterioration now?",
+    "why": "Identifies a need for emergency care rather than routine telehealth."
+   },
+   {
+    "area": "Examination needs",
+    "q": "Were you told the specialist needs to examine an area, perform a procedure or arrange a test in person?",
+    "why": "Determines whether telehealth alone can answer the referral question."
+   },
+   {
+    "area": "Previous care",
+    "q": "Have you recently been admitted or seen another specialist, and are any results or follow-up actions outstanding?",
+    "why": "Identifies handover gaps and pending results."
+   },
+   {
+    "area": "Records",
+    "q": "Which relevant test results, scans, images and letters are available, and where were they done?",
+    "why": "Allows the necessary records to reach the specialist before the appointment."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and doses are you taking, including non-prescription products, and have there been recent changes or adverse effects?",
+    "why": "Supports safe reconciliation and a useful medication review."
+   },
+   {
+    "area": "Distance and transport",
+    "q": "Where will you be for the appointment, how far is local care, and what transport could you use if an examination became urgent?",
+    "why": "Establishes a realistic local and emergency care pathway."
+   },
+   {
+    "area": "Technology",
+    "q": "Do you have a suitable phone or video device, reliable reception, power and enough data, and what backup number can we use?",
+    "why": "Reduces the risk of a failed or interrupted consultation."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, hearing or vision support, extra time or a support person help you participate?",
+    "why": "Enables accessible communication and informed decisions."
+   },
+   {
+    "area": "Privacy",
+    "q": "Will you have a private place to talk, and is anyone limiting what you can say or decide?",
+    "why": "Identifies confidentiality and safety needs."
+   },
+   {
+    "area": "Local services",
+    "q": "Can your local GP, nurse, pathology service, imaging provider and pharmacy carry out likely recommendations?",
+    "why": "Checks whether the specialist plan can be implemented safely."
+   },
+   {
+    "area": "Follow-up expectations",
+    "q": "Who do you expect to issue prescriptions, check results and explain the specialist's plan, and when can you next see your GP?",
+    "why": "Assigns responsibility and avoids gaps after the consultation."
+   }
+  ]
+ }
 }

@@ -633,6 +633,36 @@
    "variant": "Teen + fatigue",
    "ddx": "EBV",
    "clue": "Posterior nodes"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Group A streptococcal tonsillitis, Retropharyngeal/parapharyngeal abscess, Epiglottitis (supraglottitis)",
+   "clue": "Look for restricted neck movement, drooling or breathing difficulty; do not force throat examination if epiglottitis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Infectious mononucleosis (EBV/CMV)",
+   "clue": "Marked fatigue and posterior cervical lymphadenopathy suggest mononucleosis; consider EBV testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people in high rheumatic fever risk settings",
+   "ddx": "Group A streptococcal tonsillitis",
+   "clue": "Use local acute rheumatic fever risk guidance rather than relying on Centor/McIsaac; treat when indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pacific Islander people in high rheumatic fever risk settings",
+   "ddx": "Group A streptococcal tonsillitis",
+   "clue": "Assess personal and community rheumatic fever risk and use locally applicable guidance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Diphtheria",
+   "clue": "Ask about vaccination and travel without assumptions; an adherent membrane requires urgent assessment and public health notification.",
+   "kind": "age-sex"
   }
  ],
  "patientEducation": [
@@ -670,6 +700,444 @@
  "presentation": "I have a sore throat.",
  "n": 1818,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can you swallow your saliva and breathe comfortably?",
+    "answers": [
+     {
+      "answer": "Drooling, noisy breathing or unable to swallow saliva",
+      "pointsTo": "Epiglottitis or deep neck infection",
+      "why": "Possible impending airway obstruction; call 000."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain markedly worse on one side, with difficulty opening your mouth or a changed voice?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Peritonsillar abscess (quinsy)",
+      "why": "Unilateral pain, trismus and muffled voice suggest an abscess."
+     }
+    ]
+   },
+   {
+    "q": "Are there cough, runny nose, hoarseness or conjunctivitis?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Viral pharyngitis",
+      "why": "These features favour a viral cause."
+     },
+     {
+      "answer": "No, with fever and tender neck glands",
+      "pointsTo": "Group A streptococcal tonsillitis",
+      "why": "These features increase the likelihood of streptococcal infection but are not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Do you have marked fatigue or swollen glands at the back of the neck?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Infectious mononucleosis (EBV/CMV)",
+      "why": "Posterior lymphadenopathy and fatigue are suggestive."
+     }
+    ]
+   },
+   {
+    "q": "Have you had acute rheumatic fever or rheumatic heart disease, or do you live in a community with high rates of these conditions?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Group A streptococcal tonsillitis",
+      "why": "Rheumatic fever risk changes the threshold for investigating and treating a sore throat."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking carbimazole, clozapine, methotrexate or chemotherapy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Agranulocytosis",
+      "why": "Sore throat or fever can signal dangerous neutropenia and requires an urgent blood count."
+     }
+    ]
+   },
+   {
+    "q": "Have you had recent oral sexual exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "STI pharyngitis (gonorrhoea)",
+      "why": "A pharyngeal swab is needed to test the exposed site."
+     }
+    ]
+   },
+   {
+    "q": "Does throat tightness occur with exertion or alongside chest discomfort, sweating or breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Referred cardiac pain (ACS)",
+      "why": "Acute coronary syndrome can present with throat or jaw discomfort."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Throat swab for culture",
+    "why": "Suspected streptococcal infection when the result will guide treatment, including in a high rheumatic fever risk setting.",
+    "positive": "Group A Streptococcus isolated.",
+    "changes": "Supports targeted penicillin treatment; do not delay indicated treatment in a high-risk patient while awaiting results."
+   },
+   {
+    "test": "Full blood count and EBV serology",
+    "why": "Marked fatigue, posterior lymphadenopathy or other features of mononucleosis.",
+    "positive": "Lymphocytosis with atypical lymphocytes; EBV serology consistent with recent infection.",
+    "changes": "Supports EBV diagnosis, avoidance of unnecessary antibiotics and spleen precautions."
+   },
+   {
+    "test": "Urgent full blood count with differential",
+    "why": "Sore throat or fever during treatment with a medicine that can cause agranulocytosis.",
+    "positive": "Severe neutropenia, particularly neutrophils below 0.5 × 10⁹/L.",
+    "changes": "Requires emergency assessment for neutropenic sepsis and specialist-directed treatment."
+   },
+   {
+    "test": "Pharyngeal gonorrhoea NAAT",
+    "why": "Recent oral sexual exposure or suspected pharyngeal gonorrhoea.",
+    "positive": "Neisseria gonorrhoeae detected.",
+    "changes": "Treat using current Australian guidance, arrange partner management and test of cure; obtain culture for susceptibility where feasible."
+   },
+   {
+    "test": "CT neck with contrast",
+    "why": "Suspected deep neck abscess after airway assessment, when imaging is safe.",
+    "positive": "A rim-enhancing deep neck collection.",
+    "changes": "Guides urgent surgical drainage and antimicrobial treatment."
+   },
+   {
+    "test": "Diphtheria throat swab for culture and toxin testing",
+    "why": "Adherent pharyngeal membrane with compatible vaccination or travel history.",
+    "positive": "Toxigenic Corynebacterium diphtheriae detected.",
+    "changes": "Supports antitoxin, antibiotics and public health contact management; do not delay urgent treatment for results."
+   },
+   {
+    "test": "ECG and serial troponins",
+    "why": "Throat discomfort suspicious for acute coronary syndrome.",
+    "positive": "Ischaemic ECG changes and/or a rise or fall in troponin.",
+    "changes": "Directs urgent acute coronary syndrome management; an initial normal result does not exclude it."
+   },
+   {
+    "test": "Thyroid function tests and inflammatory markers",
+    "why": "Tender thyroid with compatible anterior neck pain.",
+    "positive": "Raised inflammatory markers, often with suppressed TSH and raised free thyroid hormones early in subacute thyroiditis.",
+    "changes": "Supports thyroiditis and guides symptom treatment and follow-up of thyroid function."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral pharyngitis (rhinovirus, adenovirus, influenza, COVID-19)",
+    "features": "Sore throat with cough, coryza, hoarseness or conjunctivitis.",
+    "discriminator": "Concurrent upper respiratory viral symptoms favour a viral cause.",
+    "tests": "Clinical diagnosis – no routine investigations required; viral testing when it changes treatment or infection control.",
+    "expected": "If tested, a virus-specific assay may detect the causative virus.",
+    "management": "Fluids and analgesia; adult paracetamol 1 g orally up to four times daily, maximum 4 g/day. Antibiotics are not routinely indicated.",
+    "disposition": "GP review in 3–5 days if not improving; earlier if worsening or unable to maintain fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Group A streptococcal tonsillitis",
+    "features": "Fever, tonsillar exudate and tender anterior cervical nodes, often without cough.",
+    "discriminator": "Assess acute rheumatic fever risk separately; Centor/McIsaac is for low-risk populations only.",
+    "tests": "Throat swab culture when indicated.",
+    "expected": "Group A Streptococcus isolated; clinical features alone do not confirm infection.",
+    "management": "When antibiotics are indicated, phenoxymethylpenicillin 500 mg orally twice daily for 10 days in adults. In high-risk settings, follow local rheumatic fever guidance and do not delay indicated treatment while awaiting culture.",
+    "disposition": "Review if worsening or not improving in 3–5 days; ensure treatment completion and safety-net for later rheumatic fever symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Infectious mononucleosis (EBV/CMV)",
+    "features": "Marked fatigue, posterior cervical lymphadenopathy, tonsillar inflammation and possible splenomegaly.",
+    "discriminator": "Posterior nodes and prolonged fatigue suggest mononucleosis.",
+    "tests": "Full blood count and EBV serology when confirmation is useful; consider CMV testing if EBV results do not explain the illness.",
+    "expected": "Atypical lymphocytosis and serology consistent with recent EBV or CMV infection.",
+    "management": "Rest, fluids and adult paracetamol 1 g orally up to four times daily, maximum 4 g/day. Avoid amoxicillin if EBV is suspected; avoid contact sport while the spleen may be enlarged.",
+    "disposition": "GP review within 1–2 weeks if symptoms persist; urgent assessment for severe abdominal pain or airway difficulty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "STI pharyngitis (gonorrhoea)",
+    "features": "Sore throat after oral sexual exposure; infection may be asymptomatic.",
+    "discriminator": "Exposure at the pharyngeal site prompts site-specific testing.",
+    "tests": "Pharyngeal gonorrhoea NAAT; culture for susceptibility where feasible.",
+    "expected": "Neisseria gonorrhoeae detected on NAAT or culture.",
+    "management": "Treat according to current Australian sexual health guidance, including local resistance advice; arrange partner notification and test of cure.",
+    "disposition": "GP or sexual health clinic follow-up for results, treatment and test of cure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diphtheria",
+    "features": "Sore throat with an adherent grey pharyngeal membrane and possible neck swelling.",
+    "discriminator": "Under-immunisation or relevant travel with an adherent membrane raises suspicion.",
+    "tests": "Throat swab for culture and toxin testing, with airway precautions.",
+    "expected": "Toxigenic Corynebacterium diphtheriae detected.",
+    "management": "Isolate, arrange urgent hospital care and notify public health; hospital treatment includes antitoxin and antibiotics without waiting for confirmation.",
+    "disposition": "Emergency transfer; call 000 for airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Epiglottitis (supraglottitis)",
+    "features": "Rapidly progressive severe throat pain, drooling, difficulty swallowing, stridor or tripod posture.",
+    "discriminator": "Airway symptoms may be prominent despite limited visible throat findings.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency transfer.",
+    "expected": "Clinical signs of supraglottic airway obstruction; investigations must not delay airway management.",
+    "management": "Call 000, keep the patient calm and in their preferred position; do not force a throat examination, especially in a child. Hospital airway management and IV antibiotics.",
+    "disposition": "Immediate emergency transfer with airway-capable support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Peritonsillar abscess (quinsy)",
+    "features": "Severe unilateral throat pain, referred ear pain, trismus and muffled voice.",
+    "discriminator": "Unilateral peritonsillar swelling with uvular deviation suggests quinsy.",
+    "tests": "Clinical diagnosis – no routine investigations required when characteristic; imaging if diagnosis or extent is uncertain.",
+    "expected": "Peritonsillar pus on aspiration by a trained clinician.",
+    "management": "Urgent drainage by an appropriately trained clinician, analgesia and antibiotics; IV treatment if unable to swallow or systemically unwell.",
+    "disposition": "Same-day ED or ENT assessment; call 000 if airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Retropharyngeal/parapharyngeal abscess",
+    "features": "Severe throat or neck pain, fever, neck swelling or restricted neck movement; swallowing may be difficult.",
+    "discriminator": "Deep neck symptoms and systemic illness suggest infection beyond the tonsil.",
+    "tests": "CT neck with contrast after airway assessment when safe.",
+    "expected": "Deep neck rim-enhancing collection.",
+    "management": "Urgent airway assessment, hospital IV antibiotics and surgical assessment for drainage.",
+    "disposition": "Immediate ED transfer; call 000 if airway compromise or sepsis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Agranulocytosis",
+    "features": "Fever or sore throat during treatment with carbimazole, clozapine, chemotherapy or another causative medicine.",
+    "discriminator": "A relevant medicine exposure makes an urgent neutrophil count essential.",
+    "tests": "Urgent full blood count with differential.",
+    "expected": "Severe neutropenia, particularly neutrophils below 0.5 × 10⁹/L.",
+    "management": "Withhold the suspected causative medicine and seek urgent specialist advice; suspected neutropenic sepsis requires immediate hospital antibiotics.",
+    "disposition": "Immediate ED assessment if febrile or systemically unwell; urgently act on abnormal counts even if initially well."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Oropharyngeal cancer (HPV-related)",
+    "features": "Persistent unilateral throat pain, referred ear pain, dysphagia or a neck lump.",
+    "discriminator": "Persistent unilateral symptoms or a neck mass, including in a non-smoker, require examination for malignancy.",
+    "tests": "ENT examination and biopsy of a suspicious lesion.",
+    "expected": "Biopsy demonstrates malignancy.",
+    "management": "Arrange expedited specialist assessment and tissue diagnosis; treatment depends on staging.",
+    "disposition": "Urgent ENT referral for persistent unilateral symptoms or a suspicious neck lump, particularly beyond 3 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyroiditis (referred pain)",
+    "features": "Anterior neck pain over a tender thyroid, sometimes radiating to the jaw or ears.",
+    "discriminator": "Tenderness localised to the thyroid rather than the pharynx.",
+    "tests": "TSH, free thyroid hormones and inflammatory markers.",
+    "expected": "Raised inflammatory markers; early disease may show low TSH and raised free thyroid hormones.",
+    "management": "Analgesia, such as adult ibuprofen 200–400 mg orally three times daily with food if suitable; monitor thyroid function.",
+    "disposition": "GP review within 1–2 weeks; seek endocrine advice for severe symptoms, diagnostic uncertainty or persistent dysfunction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Referred cardiac pain (ACS)",
+    "features": "Throat or jaw pressure with exertion or associated chest discomfort, sweating, nausea or breathlessness.",
+    "discriminator": "Exertional or acute pressure-like symptoms without a convincing pharyngeal cause.",
+    "tests": "Urgent ECG and serial troponins.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise or fall; initial tests can be normal.",
+    "management": "Call 000 for suspected acute coronary syndrome; ambulance and hospital assessment and treatment.",
+    "disposition": "Immediate emergency transfer; do not drive."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 1 g, maximum 4 g/day",
+    "route": "Oral",
+    "frequency": "Up to four times daily",
+    "duration": "As needed for pain or fever",
+    "adverse": "Hepatotoxicity in overdose.",
+    "contraindications": "Use caution and seek dosing advice in significant liver disease or low body weight.",
+    "monitoring": "Check total paracetamol from all products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "Adult: 200–400 mg",
+    "route": "Oral",
+    "frequency": "Three times daily with food",
+    "duration": "Short term as needed",
+    "adverse": "Gastrointestinal bleeding and acute kidney injury.",
+    "contraindications": "Peptic ulcer disease, significant kidney disease and third-trimester pregnancy; assess dehydration and anticoagulant use.",
+    "monitoring": "Hydration, gastrointestinal symptoms and renal risk.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Phenoxymethylpenicillin",
+    "dose": "Adult: 500 mg; child: 15 mg/kg, maximum 500 mg per dose",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "10 days",
+    "adverse": "Rash, diarrhoea and rare anaphylaxis.",
+    "contraindications": "Penicillin allergy.",
+    "monitoring": "Adherence and allergic reaction; review if worsening.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian guideline for acute rheumatic fever and rheumatic heart disease"
+   },
+   {
+    "drug": "Benzathine benzylpenicillin",
+    "dose": "Weight 20 kg or more: 1.2 million units; 10 to less than 20 kg: 600,000 units",
+    "route": "Intramuscular",
+    "frequency": "Once",
+    "duration": "Single dose",
+    "adverse": "Injection pain and rare anaphylaxis.",
+    "contraindications": "Penicillin allergy.",
+    "monitoring": "Observe for immediate allergic reaction; use the correct long-acting formulation.",
+    "source": "Australian guideline for acute rheumatic fever and rheumatic heart disease"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stridor, drooling, inability to swallow saliva, breathing difficulty, rapidly increasing neck swelling or severe systemic illness.",
+    "Call 000 for throat or jaw pressure suggestive of acute coronary syndrome, especially with chest discomfort, sweating or breathlessness.",
+    "Fever or sore throat during chemotherapy or treatment with a medicine that can cause agranulocytosis requires urgent assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for severe unilateral pain, trismus, muffled voice, worsening neck pain or inability to drink enough.",
+    "Review if not improving in 3–5 days, or sooner if worsening.",
+    "Seek assessment for new joint pain, breathlessness, abnormal movements or rash in the weeks after a sore throat, particularly with rheumatic fever risk.",
+    "Persistent unilateral throat pain, referred ear pain or a neck lump needs prompt assessment."
+   ],
+   "green": [
+    "Most viral sore throats improve within about a week; rest, fluids and suitable analgesia can help.",
+    "Complete prescribed antibiotics and arrange follow-up of ordered results."
+   ]
+  },
+  "pearls": [
+   "Assess airway before examining the throat; do not distress a child with suspected epiglottitis.",
+   "Use Centor/McIsaac only in low rheumatic fever risk populations; a score does not confirm streptococcal infection.",
+   "In high rheumatic fever risk settings, follow local sore-throat guidance and treat when indicated without waiting for swab results.",
+   "Aminopenicillins can cause a prominent rash during EBV infection.",
+   "Neck swelling with recurrent fever or sepsis after a sore throat raises concern for Lemierre syndrome and requires emergency assessment.",
+   "Fever for at least 5 days with compatible rash, conjunctivitis or mucosal changes in a child warrants urgent assessment for Kawasaki disease."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Group A streptococcal tonsillitis, Retropharyngeal/parapharyngeal abscess, Epiglottitis (supraglottitis)",
+    "clue": "Look for restricted neck movement, drooling or breathing difficulty; do not force throat examination if epiglottitis is suspected."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Infectious mononucleosis (EBV/CMV)",
+    "clue": "Marked fatigue and posterior cervical lymphadenopathy suggest mononucleosis; consider EBV testing."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people in high rheumatic fever risk settings",
+    "ddx": "Group A streptococcal tonsillitis",
+    "clue": "Use local acute rheumatic fever risk guidance rather than relying on Centor/McIsaac; treat when indicated."
+   },
+   {
+    "variant": "Pacific Islander people in high rheumatic fever risk settings",
+    "ddx": "Group A streptococcal tonsillitis",
+    "clue": "Assess personal and community rheumatic fever risk and use locally applicable guidance."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Diphtheria",
+    "clue": "Ask about vaccination and travel without assumptions; an adherent membrane requires urgent assessment and public health notification."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Airway",
+    "q": "Can you swallow your saliva, and have you noticed drooling, noisy breathing or breathlessness?",
+    "why": "Identifies possible airway obstruction."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the pain begin, how quickly did it develop, and is it getting better or worse?",
+    "why": "Rapid progression suggests a serious infection; duration helps direct follow-up."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Is the pain on one side or both, and does it travel to your ear, jaw or neck?",
+    "why": "Unilateral pain and referred otalgia can suggest quinsy or malignancy."
+   },
+   {
+    "area": "Swallowing and impact",
+    "q": "How painful is swallowing, and can you drink enough and pass urine normally?",
+    "why": "Assesses severity and dehydration."
+   },
+   {
+    "area": "Voice and jaw",
+    "q": "Has your voice become muffled, or is it difficult to open your mouth?",
+    "why": "Muffled voice and trismus suggest peritonsillar infection."
+   },
+   {
+    "area": "Associated respiratory features",
+    "q": "Have you had cough, a runny nose, hoarseness or red eyes?",
+    "why": "These features favour viral pharyngitis."
+   },
+   {
+    "area": "Fever and systemic symptoms",
+    "q": "Have you had fever, rigors, rash, severe fatigue or swollen glands, and where are the glands?",
+    "why": "Helps distinguish streptococcal infection, mononucleosis and systemic illness."
+   },
+   {
+    "area": "Neck symptoms",
+    "q": "Is there neck swelling, stiffness, reduced movement or tenderness over the front of the neck?",
+    "why": "May identify deep neck infection or thyroiditis."
+   },
+   {
+    "area": "Rheumatic fever risk",
+    "q": "Have you had acute rheumatic fever or rheumatic heart disease, or lived in a community where rheumatic fever is common?",
+    "why": "Changes the threshold for treating possible streptococcal sore throat."
+   },
+   {
+    "area": "Medicines and immunity",
+    "q": "Do you take carbimazole, clozapine, methotrexate, chemotherapy or other immune-suppressing medicines?",
+    "why": "Identifies risk of neutropenia and serious infection."
+   },
+   {
+    "area": "Sexual exposure",
+    "q": "Have you had recent oral sexual contact, and would you like a confidential sexual health assessment?",
+    "why": "Guides pharyngeal STI testing."
+   },
+   {
+    "area": "Vaccination and travel",
+    "q": "Are your diphtheria vaccinations up to date, and have you travelled recently or had contact with a person with a similar illness?",
+    "why": "Helps identify exposure to unusual infections."
+   },
+   {
+    "area": "Recurrent or persistent symptoms",
+    "q": "Have you had repeated sore throats, or persistent one-sided pain, difficulty swallowing or a neck lump?",
+    "why": "Identifies recurrent tonsillitis and possible malignancy."
+   },
+   {
+    "area": "Exertional symptoms",
+    "q": "Does the throat discomfort come on with exertion, or occur with chest pressure, sweating, nausea or breathlessness?",
+    "why": "Screens for referred cardiac pain."
+   },
+   {
+    "area": "Patient concerns",
+    "q": "What worries you most, and were you hoping for antibiotics or another treatment?",
+    "why": "Clarifies expectations and supports shared decisions."
+   }
+  ]
+ }
 }

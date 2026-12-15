@@ -590,5 +590,399 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Neonates and infants",
+   "ddx": "Routine age-eligible screening discussion in an asymptomatic person",
+   "clue": "Discuss newborn screening, consent and false positives with parents or carers; positive results require prompt follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Routine age-eligible screening discussion in an asymptomatic person, Symptoms requiring diagnostic investigation rather than screening",
+   "clue": "Check age and organs present for cervical and breast screening; assess a breast symptom diagnostically.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Routine age-eligible screening discussion in an asymptomatic person, Symptoms requiring diagnostic investigation rather than screening",
+   "clue": "Ask about pregnancy when imaging or procedures are considered; cervical screening can generally be performed during pregnancy when due.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Routine age-eligible screening discussion in an asymptomatic person",
+   "clue": "Discuss time to benefit, comorbidity, procedural risks and personal goals alongside programme eligibility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Anxiety, health literacy or access barriers influencing the screening decision",
+   "clue": "Check prior screening and vaccination history without assuming equivalence to Australian programmes; offer a qualified interpreter.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Anxiety, health literacy or access barriers influencing the screening decision, Unresolved positive screening result",
+   "clue": "Plan travel, costs, communication and access to the diagnostic follow-up before testing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which test are you considering, and what prompted the request?",
+    "answers": [
+     {
+      "answer": "I received an invitation and feel well.",
+      "pointsTo": "Routine age-eligible screening discussion in an asymptomatic person",
+      "why": "Eligibility and preferences can be discussed before testing."
+     },
+     {
+      "answer": "A relative was diagnosed with cancer.",
+      "pointsTo": "Concern after an invitation, a relative's diagnosis, media coverage or a previous false-positive result",
+      "why": "Explore both the concern and the family history."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed a new symptom or change?",
+    "answers": [
+     {
+      "answer": "Yes, I have bleeding, a lump or another persistent change.",
+      "pointsTo": "Symptoms requiring diagnostic investigation rather than screening",
+      "why": "A screening test should not replace symptom assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a positive result or been advised to have another test?",
+    "answers": [
+     {
+      "answer": "Yes, but follow-up was not completed.",
+      "pointsTo": "Unresolved positive screening result",
+      "why": "The original report and recommended diagnostic pathway need review."
+     }
+    ]
+   },
+   {
+    "q": "Which relatives had cancer, what type was it, and how old were they at diagnosis?",
+    "answers": [
+     {
+      "answer": "Several relatives were affected, or a relative has a known pathogenic variant.",
+      "pointsTo": "Hereditary cancer predisposition",
+      "why": "A familial cancer assessment may change surveillance."
+     }
+    ]
+   },
+   {
+    "q": "What matters most to you about the possible benefits, harms and follow-up?",
+    "answers": [
+     {
+      "answer": "I am unsure or do not want the test.",
+      "pointsTo": "Informed screening decision",
+      "why": "Screening is voluntary; offer decision support without coercion."
+     },
+     {
+      "answer": "Transport, privacy or understanding the information is difficult.",
+      "pointsTo": "Anxiety, health literacy or access barriers influencing the screening decision",
+      "why": "Practical and communication support can enable an informed choice."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Bowel screening iFOBT",
+    "why": "Offer every 2 years to eligible, asymptomatic, average-risk people aged 45–74 who choose screening.",
+    "positive": "Blood detected in the stool sample; this is not a cancer diagnosis.",
+    "changes": "Arrange timely diagnostic colonoscopy rather than repeating iFOBT."
+   },
+   {
+    "test": "Primary HPV test",
+    "why": "Offer every 5 years to eligible people with a cervix aged 25–74 who have ever had sexual contact.",
+    "positive": "Oncogenic HPV detected; the result does not itself diagnose cervical cancer.",
+    "changes": "Follow the national risk-based management pathway, including further testing or colposcopy when indicated."
+   },
+   {
+    "test": "Screening mammography",
+    "why": "Offer through BreastScreen to eligible asymptomatic people; the programme targets women aged 50–74.",
+    "positive": "A mammographic abnormality requiring recall.",
+    "changes": "Arrange BreastScreen assessment; a breast symptom requires a diagnostic pathway instead."
+   },
+   {
+    "test": "Low-dose chest CT",
+    "why": "Offer under the national lung screening programme to eligible asymptomatic people aged 50–70 with the specified smoking history.",
+    "positive": "A lung nodule or other finding requiring assessment under the programme pathway.",
+    "changes": "Follow programme recommendations for surveillance or diagnostic assessment."
+   },
+   {
+    "test": "Test-directed diagnostic assessment",
+    "why": "Investigate a new symptom or concerning examination finding rather than relying on a screening test.",
+    "positive": "A corresponding abnormality on the examination, imaging, endoscopy or biopsy selected for the symptom.",
+    "changes": "Arrange specialty assessment according to the finding and urgency; a negative screen does not exclude disease."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Routine age-eligible screening discussion in an asymptomatic person",
+    "features": "Well person seeking a scheduled cancer screening test.",
+    "discriminator": "No relevant symptoms, unresolved abnormal result or known high-risk surveillance requirement.",
+    "tests": "Programme-specific screening test if eligible and chosen.",
+    "expected": "A positive result is an abnormal screen, not a diagnosis.",
+    "management": "Explain programme-specific absolute benefits and harms, alternatives and follow-up; no medicine is required.",
+    "disposition": "Arrange testing if chosen; agree on result communication and recall."
+   },
+   {
+    "tier": "common",
+    "condition": "Concern after an invitation, a relative's diagnosis, media coverage or a previous false-positive result",
+    "features": "A specific experience or message prompts a request for screening.",
+    "discriminator": "The concern and its meaning to the person drive the consultation.",
+    "tests": "Clinical assessment – no routine investigations required solely for the concern.",
+    "expected": "Identify the specific concern and any prior result from the history.",
+    "management": "Discuss the relevant evidence and uncertainty using an appropriate decision aid.",
+    "disposition": "Offer GP review in 2–4 weeks if the person wants more time."
+   },
+   {
+    "tier": "common",
+    "condition": "Symptoms requiring diagnostic investigation rather than screening",
+    "features": "A new bowel, breast, urinary, respiratory or gynaecological change relevant to the requested test.",
+    "discriminator": "The person is not asymptomatic for the condition being considered.",
+    "tests": "Focused examination and symptom-directed diagnostic investigations.",
+    "expected": "A relevant examination or investigation may identify a lesion or other cause; a normal result does not automatically exclude disease.",
+    "management": "Assess and investigate the symptom rather than substituting a population screening test.",
+    "disposition": "Arrange GP review and diagnostic referral according to symptom severity and findings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Previous abnormal screening result requiring surveillance or diagnostic follow-up",
+    "features": "A documented abnormal result with a recommended repeat test, surveillance interval or specialist assessment.",
+    "discriminator": "The original result determines the pathway, not the routine screening interval.",
+    "tests": "Retrieve the original report and recommended follow-up.",
+    "expected": "The report specifies the abnormal finding and recommended next step.",
+    "management": "Follow the relevant programme or specialist surveillance pathway.",
+    "disposition": "Arrange GP review promptly and track any outstanding referral or test."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Elevated familial risk requiring an individualised screening or surveillance schedule",
+    "features": "A family history of relevant cancers, including affected relatives and their ages at diagnosis.",
+    "discriminator": "The pattern may place the person above average risk even without a known pathogenic variant.",
+    "tests": "Construct a family pedigree and review available relatives' pathology or genetic reports with permission.",
+    "expected": "A clustering or early-onset pattern may identify increased familial risk.",
+    "management": "Use an individualised risk-based screening or surveillance plan.",
+    "disposition": "Refer to a familial cancer service when indicated; review the plan with the GP."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Anxiety, health literacy or access barriers influencing the screening decision",
+    "features": "Distress, difficulty understanding information or practical difficulty accessing testing or follow-up.",
+    "discriminator": "Ask what specifically prevents understanding, deciding or attending.",
+    "tests": "Clinical assessment – no routine investigations required solely for the barrier.",
+    "expected": "The person identifies a communication, emotional or practical barrier.",
+    "management": "Offer an interpreter, accessible decision aid, patient navigator or practical support as preferred.",
+    "disposition": "Offer GP review in 2–4 weeks if desired; support follow-up without pressuring the person to screen."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary cancer predisposition",
+    "features": "A known familial pathogenic variant or a pattern such as multiple related or early-onset cancers.",
+    "discriminator": "The pedigree or known variant suggests a syndrome such as Lynch syndrome or hereditary breast and ovarian cancer.",
+    "tests": "Review the family pedigree and any existing genetic report; consider genetic testing through a genetics service.",
+    "expected": "A pathogenic variant, if identified, establishes the relevant inherited predisposition.",
+    "management": "Arrange syndrome-specific risk assessment and surveillance advice.",
+    "disposition": "Refer to a familial cancer service or clinical genetics; urgency depends on the history and current findings."
+   },
+   {
+    "tier": "rare",
+    "condition": "Incidental finding or overdiagnosis arising from non-indicated imaging or testing",
+    "features": "An unexpected abnormality discovered during testing not indicated for that finding.",
+    "discriminator": "Some detected disease may never have caused harm, although this usually cannot be determined for an individual at diagnosis.",
+    "tests": "Review the original report and any pathology.",
+    "expected": "The report describes the incidental lesion; overdiagnosis cannot usually be confirmed for an individual.",
+    "management": "Discuss uncertainty and the benefits and harms of further investigation or surveillance using finding-specific guidance.",
+    "disposition": "GP review of the report; refer to the relevant specialty if the finding warrants it."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Alarm symptoms suggestive of cancer",
+    "features": "For example, new breast lump, unexplained bleeding or coughing blood.",
+    "discriminator": "A concerning symptom requires diagnostic assessment even when screening is due or was recently negative.",
+    "tests": "Urgent focused examination and symptom-directed diagnostic investigation.",
+    "expected": "A suspicious lesion or other abnormality may be found; absence of one on an initial test does not necessarily exclude cancer.",
+    "management": "Do not use a routine screening test as the diagnostic work-up.",
+    "disposition": "Arrange same-day medical assessment for concerning new symptoms; ED for severe acute symptoms or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unresolved positive screening result",
+    "features": "A positive screening result with no confirmed completion of the recommended next step.",
+    "discriminator": "The diagnostic pathway is outstanding or its completion cannot be verified.",
+    "tests": "Obtain the result and referral records; arrange the programme-specific diagnostic test.",
+    "expected": "The report confirms the positive result; diagnostic testing may identify a lesion or another cause.",
+    "management": "Arrange the recommended assessment; do not repeat a positive iFOBT instead of colonoscopy.",
+    "disposition": "Review promptly and track referral, attendance and diagnostic results to completion."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diagnostic concern presented as a screening request",
+    "features": "A request for reassurance or a screening test conceals a new symptom.",
+    "discriminator": "A direct, sensitive question reveals the change that prompted the request.",
+    "tests": "Focused examination and investigation directed by the disclosed symptom.",
+    "expected": "A symptom-related abnormality may be identified on the selected diagnostic test.",
+    "management": "Explain the change from screening to diagnostic assessment and obtain consent for the next step.",
+    "disposition": "GP review and referral urgency depend on the symptom; arrange same-day assessment for concerning symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Reassurance from a negative screening result",
+    "features": "A person with a new symptom relies on a previous negative screen.",
+    "discriminator": "False-negative results occur and disease can develop between screens.",
+    "tests": "Symptom-directed diagnostic investigation, regardless of the previous screen.",
+    "expected": "A diagnostic test may identify disease despite the earlier negative screening result.",
+    "management": "Explain the limitation of the previous result and assess the current symptom.",
+    "disposition": "Arrange review and referral according to the current clinical findings."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe chest pain or severe breathlessness.",
+    "Seek same-day medical assessment for concerning new symptoms such as unexplained bleeding, a new breast lump or coughing blood; do not wait for screening."
+   ],
+   "amber": [
+    "If a positive result has no follow-up plan, contact the practice within 2 working days.",
+    "If a result has not arrived by the agreed date, contact the practice or programme within 1 week so it can be traced."
+   ],
+   "green": [
+    "A negative screen does not exclude disease; arrange assessment for new symptoms.",
+    "Keep the result and next screening date, and contact the practice if you want to revisit the decision."
+   ]
+  },
+  "pearls": [
+   "Screening is for people without relevant symptoms; a positive result is not itself a diagnosis.",
+   "Compare programme-specific benefits and harms using the same denominator and time frame.",
+   "Lead-time bias can make survival from diagnosis appear longer without extending life; length bias favours detection of slower-growing disease.",
+   "Overdiagnosis means detecting disease that would not have caused symptoms or death during the person's lifetime.",
+   "Document the voluntary decision and use closed-loop tracking for results and referrals.",
+   "Wilson and Jungner principles include an important condition, an acceptable test, effective treatment and accessible follow-up, with benefits and harms considered across a continuing programme."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Neonates and infants",
+    "ddx": "Routine age-eligible screening discussion in an asymptomatic person",
+    "clue": "Discuss newborn screening, consent and false positives with parents or carers; positive results require prompt follow-up."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Routine age-eligible screening discussion in an asymptomatic person, Symptoms requiring diagnostic investigation rather than screening",
+    "clue": "Check age and organs present for cervical and breast screening; assess a breast symptom diagnostically."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Routine age-eligible screening discussion in an asymptomatic person, Symptoms requiring diagnostic investigation rather than screening",
+    "clue": "Ask about pregnancy when imaging or procedures are considered; cervical screening can generally be performed during pregnancy when due."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Routine age-eligible screening discussion in an asymptomatic person",
+    "clue": "Discuss time to benefit, comorbidity, procedural risks and personal goals alongside programme eligibility."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Anxiety, health literacy or access barriers influencing the screening decision",
+    "clue": "Check prior screening and vaccination history without assuming equivalence to Australian programmes; offer a qualified interpreter."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Anxiety, health literacy or access barriers influencing the screening decision, Unresolved positive screening result",
+    "clue": "Plan travel, costs, communication and access to the diagnostic follow-up before testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which screening test or condition would you like to discuss, and what prompted the request now?",
+    "why": "Identifies the decision and its context."
+   },
+   {
+    "area": "Understanding",
+    "q": "What do you understand the test looks for, and what have you heard about its benefits?",
+    "why": "Identifies the person's starting point and possible misconceptions."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Are you feeling well, or have you noticed bleeding, a lump, a persistent cough, weight loss or another change relevant to the test?",
+    "why": "Distinguishes screening from diagnostic assessment."
+   },
+   {
+    "area": "Symptom course",
+    "q": "If you have noticed a change, when did it start, is it persistent or intermittent, and is it worsening?",
+    "why": "Helps determine diagnostic urgency."
+   },
+   {
+    "area": "Alarm features",
+    "q": "Have you coughed blood, had unexplained bleeding or found a new breast lump?",
+    "why": "Identifies symptoms needing prompt assessment."
+   },
+   {
+    "area": "Previous screening",
+    "q": "Which relevant tests have you had, when were they done, and what were the results?",
+    "why": "Establishes eligibility and the next appropriate step."
+   },
+   {
+    "area": "Outstanding follow-up",
+    "q": "Were you ever told a result was abnormal or that you needed another test, and was that follow-up completed?",
+    "why": "Identifies a potentially lost diagnostic or surveillance pathway."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had cancer, polyps, cervical abnormalities or treatment affecting the organ being screened?",
+    "why": "Prior disease or treatment may change the pathway."
+   },
+   {
+    "area": "Family history",
+    "q": "Which blood relatives had cancer, what type was it, how old were they at diagnosis, and is there a known familial genetic variant?",
+    "why": "Identifies a potentially increased or hereditary risk."
+   },
+   {
+    "area": "Anatomy and cervical screening",
+    "q": "With your permission, do you have a cervix, have you ever had sexual contact, and when was your last cervical screen?",
+    "why": "Clarifies cervical screening eligibility respectfully."
+   },
+   {
+    "area": "Smoking exposure",
+    "q": "Have you smoked, approximately how many packs per day and for how many years, and when did you quit if applicable?",
+    "why": "Supports lung screening eligibility assessment and cessation advice."
+   },
+   {
+    "area": "Procedures and medicines",
+    "q": "Have you had difficulties with previous procedures or sedation, and do you take anticoagulants, antiplatelets or diabetes medicines?",
+    "why": "Helps plan safe diagnostic follow-up if a procedure is needed."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or are you planning pregnancy, if imaging or a procedure is being considered?",
+    "why": "May affect investigation and procedure planning."
+   },
+   {
+    "area": "Preferences",
+    "q": "How do you weigh finding disease earlier against false alarms, further procedures and possible overdiagnosis?",
+    "why": "Supports a decision consistent with the person's values."
+   },
+   {
+    "area": "Access and communication",
+    "q": "Would an interpreter, accessible information, cultural support, help with transport or a private discussion make deciding or follow-up easier?",
+    "why": "Identifies practical and communication needs."
+   },
+   {
+    "area": "Impact and follow-up",
+    "q": "How is this concern affecting you, and how would you prefer to receive the result and arrange any further assessment?",
+    "why": "Identifies distress and establishes a reliable follow-up plan."
+   }
+  ]
+ }
 }
