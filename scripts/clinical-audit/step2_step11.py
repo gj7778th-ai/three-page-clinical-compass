@@ -14,7 +14,7 @@ def inspect(d):
     h=t.get("historyQuestions") or []
     if not h or any(not isinstance(x,dict) or not all(filled(x.get(k)) for k in ("area","q","why")) for x in h): flags.append("step2_tailored_questions")
     q=t.get("questionLinks") or []
-    if kind in ("A","B","unknown") and (not q or any(not isinstance(x,dict) or not filled(x.get("q")) or not x.get("answers") or any(not isinstance(a,dict) or not all(filled(a.get(k)) for k in ("answer","pointsTo","why")) or not(filled(a.get("nextQuestion")) or filled(a.get("action"))) for a in x["answers"]) for x in q)): flags.append("step2_adaptive_branches")
+    if kind in ("A","B","C","unknown") and (not q or any(not isinstance(x,dict) or not filled(x.get("q")) or not x.get("answers") or any(not isinstance(a,dict) or not all(filled(a.get(k)) for k in ("answer","pointsTo","why")) or not(filled(a.get("nextQuestion")) or filled(a.get("action"))) for a in x["answers"]) for x in q)): flags.append("step2_adaptive_branches")
     if kind in ("A","B","unknown") and not d.get("discriminators") and not q: flags.append("step2_discriminators")
     rows=t.get("ddxRows") or []
     if kind=="A" or (kind in ("B","unknown") and (rows or "differentials" in (d.get("activatedModules") or []))):
@@ -23,7 +23,10 @@ def inspect(d):
         if rows and not any(x.get("tier")=="mustNotMiss" for x in rows if isinstance(x,dict)): flags.append("step11_review_urgent_conditions")
         if rows and not any(x.get("tier")=="masquerade" for x in rows if isinstance(x,dict)): flags.append("step11_review_masquerades")
         # Missing a category is a review prompt, never evidence a disease must be invented.
-    elif kind=="C" and not (t.get("issues") or d.get("professionalSections") or rows): flags.append("step11_professional_matrix")
+    elif kind=="C":
+        professional=t.get("decisionRows") or []
+        if not professional and not rows: flags.append("step11_professional_matrix")
+        elif professional and any(not isinstance(x,dict) or x.get("tier") not in TIERS or not all(filled(x.get(k)) for k in FIELDS) for x in professional): flags.append("step11_professional_incomplete")
     if rows:
         names=[re.sub(r"\W+"," ",str(x.get("condition","")).lower()).strip() for x in rows if isinstance(x,dict)]
         if len(names)!=len(set(names)): flags.append("step11_duplicate_names")
