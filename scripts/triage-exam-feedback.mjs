@@ -12,8 +12,8 @@ for (const format of ["kfp", "cce", "osce", "stamps"]) {
       const notes = row.option_by_option_v4;
       if (!Array.isArray(notes) || !Array.isArray(row.correct_indices)) continue;
       const mismatch = notes.some((note, i) => typeof note === "string" &&
-        ((/^correct\\s*:/i.test(note) && !row.correct_indices.includes(i)) ||
-         (/^incorrect\\s*:/i.test(note) && row.correct_indices.includes(i))));
+        ((/^correct\s*:/i.test(note) && !row.correct_indices.includes(i)) ||
+         (/^incorrect\s*:/i.test(note) && row.correct_indices.includes(i))));
       if (mismatch) {
         result.kfpFeedback.flagged++;
         if (result.kfpFeedback.examples.length < 25) result.kfpFeedback.examples.push(row.id ?? row.sid);
