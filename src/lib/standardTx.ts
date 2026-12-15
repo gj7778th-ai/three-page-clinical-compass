@@ -4,6 +4,8 @@ export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all
 type Entry = [RegExp, Tx];
 
 const T: Entry[] = [
+  [/anaphyla/i, { tx: "Immediate IM adrenaline 1 mg/mL into outer mid-thigh, 0.01 mg/kg up to 0.5 mg per dose; repeat after 5 minutes if needed. Call 000. Lay flat; if breathing difficult may sit with legs extended; pregnancy left lateral, unconscious breathing patient recovery position. Never stand or walk; infants held horizontally.", refer: "Emergency hospital transfer and observation at least 4 hours after last adrenaline dose; longer if indicated; allergy follow-up." }],
+  [/febrile (?:convuls|seizure)/i, { tx: "Assess ABC, seizure duration and source of fever; exclude serious infection. Active seizure 5 minutes or longer requires emergency seizure protocol. Antipyretics for comfort, not seizure prevention.", home: "Protect from injury, place on side when possible, time seizure; nothing in mouth.", refer: "Call 000 for ongoing seizure at 5 minutes, respiratory compromise or failure to recover; first seizure requires prompt medical assessment." }],
   // ACSQHC Low Back Pain Clinical Care Standard (2022); eviQ 296.
   [/cauda equina/i, { tx: "Suspected cauda equina syndrome: emergency neurological assessment and urgent MRI/spinal surgical review. Do not delay transfer for routine analgesia or steroids.", refer: "Immediate ED/spinal surgical assessment; ambulance if required for safe transfer." }],
   [/(?:malignant|metastatic) (?:spinal )?cord compression/i, { tx: "Oncological emergency: urgent MRI and specialist management; discuss prompt dexamethasone with oncology/spinal team (eviQ up to 16 mg/day in divided doses), taking account of suspected tumour type.", refer: "Immediate ED and oncology/spinal surgical assessment." }],
@@ -33,7 +35,8 @@ const T: Entry[] = [
   [/asthma/i, { tx: "Budesonide/formoterol 200/6 1–2 puffs PRN (mild) or bd + PRN (MART); acute: salbutamol 4–12 puffs via spacer + prednisolone 37.5–50 mg × 5 d", home: "Written asthma action plan, spacer technique, trigger avoidance", refer: "ED if severe; respiratory if uncontrolled" }],
   [/\bcopd\b|emphysema|chronic bronchitis/i, { tx: "LAMA tiotropium 18 microg daily → LAMA/LABA; exacerbation: prednisolone 30–50 mg × 5 d + amoxicillin 500 mg tds or doxycycline 100 mg daily × 5 d", proc: "Pulmonary rehab; home O2 if PaO2 <55", home: "Quit smoking, COPD action plan, flu/pneumococcal/RSV vaccines", refer: "Respiratory" }],
   [/pneumonia|\bcap\b|chest infection/i, { tx: "Amoxicillin 1 g tds × 5–7 d (+ doxycycline 100 mg bd if atypical); severe: ceftriaxone + azithromycin IV", home: "Fluids, rest, paracetamol", refer: "ED if CORB ≥2 / SpO2 <92%" }],
-  [/acute bronchitis|bronchiolitis/i, { tx: "No antibiotics; paracetamol; salbutamol only if wheeze", home: "Honey (>1 y), fluids, steam, rest", refer: "If hypoxic/poor feeding (infant)" }],
+  [/bronchiolitis/i, { tx: "Supportive care: assess breathing, feeding, hydration and oxygen saturation. No routine salbutamol, corticosteroids or antibiotics. Oxygen and enteral/IV hydration when clinically indicated.", home: "Small frequent feeds; avoid smoke and steam inhalation.", refer: "Urgent hospital assessment for apnoea, hypoxaemia, severe respiratory distress, dehydration or high-risk young infant." }],
+  [/acute bronchitis/i, { tx: "Usually viral; supportive care and reassess for pneumonia or alternative diagnosis; no routine antibiotics.", home: "Fluids, rest; honey only over 1 year of age." }],
   [/whooping|pertussis/i, { tx: "Azithromycin 500 mg day 1 then 250 mg × 4 d (child 10 mg/kg); notify", home: "Exclude from school 5 d of abx", refer: "Infants <6 mo to ED" }],
   [/urti|common cold|viral upper|coryza|rhinitis(?! allergic)/i, { tx: "Symptomatic: paracetamol 1 g qid, saline nasal spray, oxymetazoline ≤3 d", home: "Fluids, rest, honey/lemon, steam" }],
   [/allergic rhinitis|hay fever/i, { tx: "Intranasal mometasone 2 sprays daily ± azelastine; cetirizine 10 mg daily", home: "Allergen avoidance, saline rinse", refer: "Immunotherapy if refractory" }],
@@ -45,9 +48,9 @@ const T: Entry[] = [
   [/sarcoid|interstitial|pulmonary fibrosis/i, { tx: "Specialist-led (prednisolone / antifibrotics)", refer: "Respiratory (urgent if hypoxic)" }],
   [/pleural effusion|pleurisy/i, { tx: "NSAID for pleurisy; treat cause", proc: "Diagnostic/therapeutic thoracentesis", refer: "Respiratory/ED if large" }],
   // ENT / eyes
-  [/tonsillitis|pharyngitis|sore throat|strep/i, { tx: "Phenoxymethylpenicillin 500 mg bd × 10 d (child 15 mg/kg) if high risk/Centor ≥3; else symptomatic", home: "Warm salt gargles, honey, lozenges, fluids", refer: "Quinsy/airway → ED" }],
+  [/tonsillitis|pharyngitis|sore throat/i, { tx: "Most sore throats require supportive care only. Assess acute rheumatic fever risk, GAS likelihood and local guidance; high-risk children require appropriate antibiotic treatment. Check weight, allergy and dose maximum when prescribing.", refer: "Emergency airway assessment for drooling, stridor, respiratory distress or suspected epiglottitis; urgent ENT for deep neck infection." }],
   [/quinsy|peritonsillar/i, { tx: "IV benzylpenicillin", proc: "Needle aspiration / I&D", refer: "ED/ENT same day" }],
-  [/otitis media/i, { tx: "Analgesia, watchful 48 h; amoxicillin 15 mg/kg (max 500 mg) tds × 5 d if <2 y bilateral/severe", home: "Warm compress, paracetamol", refer: "ENT if recurrent/effusion >3 mo" }],
+  [/otitis media/i, { tx: "Confirm middle-ear effusion and acute inflammation; assess serious illness and age/risk factors. Analgesia; most uncomplicated cases resolve without antibiotics. Select antibiotics and weight-based dose/duration per local paediatric guideline when indicated, including high-risk children.", refer: "Urgent assessment for mastoiditis, systemic illness or young febrile infant; hearing/ENT review for persistent effusion or recurrent disease." }],
   [/otitis externa|swimmer/i, { tx: "Dexamethasone/framycetin/gramicidin drops 3 tds × 7 d", proc: "Aural toilet / wick", home: "Keep ear dry, earplugs" }],
   [/wax|cerumen/i, { tx: "Olive oil or sodium bicarbonate drops 5 d", proc: "Microsuction / irrigation" }],
   [/laryngitis|hoarse|dysphonia|vocal/i, { tx: "Symptomatic; PPI trial if reflux", home: "Voice rest, hydration, steam", refer: "ENT laryngoscopy if >3 wk or smoker" }],
@@ -100,13 +103,13 @@ const T: Entry[] = [
   [/herpes|hsv/i, { tx: "Valaciclovir 500 mg bd × 5–10 d (first episode 10 d); suppression 500 mg daily", home: "Salt baths, ice, abstain during lesions" }],
   [/genital wart|hpv/i, { tx: "Imiquimod 5% 3×/wk or podophyllotoxin 0.5%", proc: "Cryotherapy" }],
   [/hiv/i, { tx: "ART per s100 prescriber; PEP within 72 h", refer: "Sexual health/ID" }],
-  [/vaginal candid|thrush|vulvovaginal/i, { tx: "Clotrimazole 2% cream / 500 mg pessary or fluconazole 150 mg PO", home: "Avoid soaps, cotton underwear" }],
+  [/vaginal candid|vulvovaginal candid|vaginal thrush/i, { tx: "Confirmed uncomplicated vulvovaginal candidiasis: topical azole or oral fluconazole in suitable nonpregnant patients after interaction review. Pregnancy: topical azole for 7 days; avoid oral fluconazole and boric acid.", refer: "Reassess persistent/recurrent symptoms; consider culture." }],
   [/bacterial vaginosis/i, { tx: "Metronidazole 400 mg bd × 7 d or clindamycin 2% cream × 7 nights" }],
   [/trichomon/i, { tx: "Metronidazole 2 g single dose or 400 mg bd × 7 d; treat partner" }],
-  [/ectopic/i, { tx: "Methotrexate 50 mg/m² IM if stable/criteria met", proc: "Laparoscopic salpingectomy", refer: "Call 000 if unstable; ED same day" }],
-  [/miscarriage/i, { tx: "Expectant; misoprostol 800 microg PV; anti-D if Rh-neg", proc: "Suction curettage", home: "Pads not tampons, support", refer: "EPAS" }],
-  [/pre-?eclampsia|eclampsia/i, { tx: "Labetalol 100–200 mg bd–tds; MgSO4 in hospital; aspirin 150 mg nocte prophylaxis if high risk", refer: "Obstetric ED same day" }],
-  [/hyperemesis|morning sickness|nausea.*pregnan/i, { tx: "Pyridoxine 25 mg tds + doxylamine 12.5–25 mg nocte; metoclopramide 10 mg tds; ondansetron 4–8 mg", home: "Small frequent meals, ginger", refer: "ED if ketotic/dehydrated" }],
+  [/ectopic/i, { tx: "Suspected ectopic pregnancy: urgent specialist assessment including ultrasound and quantitative hCG as appropriate. Methotrexate only under specialist protocol after eligibility, contraindications and reliable serial hCG follow-up established; do not empirically treat pregnancy of unknown location.", refer: "Same-day early pregnancy/ED assessment; call 000 for instability, collapse or suspected rupture." }],
+  [/miscarriage/i, { tx: "Confirm pregnancy location and nonviability before treatment. Discuss expectant, medical and surgical options under early pregnancy service guidance; regimen depends on diagnosis and gestation. Assess RhD status, sensitisation, gestation and indication for anti-D according to Australian guidance.", refer: "Urgent ED for heavy bleeding, severe pain, instability or infection; otherwise early pregnancy service." }],
+  [/pre-?eclampsia|eclampsia/i, { tx: "Suspected pre-eclampsia requires urgent obstetric assessment, including postpartum presentations. Severe BP at least 160 systolic or 110 diastolic, seizures or severe end-organ features require emergency care; magnesium sulfate and acute antihypertensives under emergency obstetric protocol. Aspirin prophylaxis is a separate antenatal prevention decision, not acute treatment.", refer: "Immediate obstetric assessment; call 000 for eclampsia, severe hypertension or severe features." }],
+  [/hyperemesis|morning sickness|nausea.*pregnan/i, { tx: "Assess severity, intake, weight loss, hydration, electrolytes and alternative causes. Pregnancy-compatible antiemetics selected individually; severe disease may need IV isotonic saline and electrolyte correction. Give thiamine with prolonged poor intake, before dextrose; review total supplemental pyridoxine exposure.", refer: "Urgent assessment if unable to retain fluids, clinically dehydrated, significant weight loss or electrolyte disturbance; do not rely on ketonuria alone." }],
   [/endometriosis|adenomyosis|dysmenorrh/i, { tx: "Naproxen 500 mg bd from onset; combined OCP continuous or dienogest 2 mg daily; LNG-IUD", home: "Heat packs, exercise, TENS", refer: "Gynaecology for laparoscopy" }],
   [/menorrhag|heavy menstrual|fibroid/i, { tx: "Tranexamic acid 1–1.5 g tds days 1–4; mefenamic acid 500 mg tds; LNG-IUD", proc: "Endometrial ablation / myomectomy / hysterectomy", refer: "Gynaecology if >45 or failed therapy" }],
   [/pcos|polycystic ovar/i, { tx: "Combined OCP; metformin 500 mg → 1 g bd; letrozole for ovulation induction", home: "5–10% weight loss, exercise", refer: "Fertility/endocrine" }],
@@ -188,7 +191,7 @@ const T: Entry[] = [
   [/scabies/i, { tx: "Permethrin 5% neck down, repeat 7 d; ivermectin 200 microg/kg crusted/outbreak", home: "Treat household, hot-wash bedding" }],
   [/head lice|pediculosis/i, { tx: "Dimeticone 4% lotion, repeat 7 d", home: "Wet-combing with conditioner every 2 d" }],
   [/urticaria|hives|angioedema/i, { tx: "Cetirizine 10 mg up to 4× dose; prednisolone 25–50 mg × 3–5 d if severe", refer: "ED if airway; immunology if recurrent" }],
-  [/anaphyla/i, { tx: "Adrenaline 0.5 mg IM (child 0.01 mg/kg) lateral thigh, repeat 5 min; lie flat", home: "Adrenaline autoinjector ×2, ASCIA action plan", refer: "Call 000; allergist" }],
+
   [/shingles|zoster/i, { tx: "Valaciclovir 1 g tds × 7 d (within 72 h); PHN: amitriptyline/pregabalin", home: "Cool compresses, cover lesions; Shingrix vaccine", refer: "Ophthalmology if V1/eye" }],
   [/varicella|chickenpox/i, { tx: "Paracetamol (avoid NSAIDs); aciclovir if adult/immunosuppressed", home: "Calamine, short nails; exclude until crusted" }],
   [/melanoma|basal cell|\bbcc\b|squamous cell|\bscc\b|skin cancer|solar kerat/i, { tx: "AK: cryotherapy / 5-FU cream", proc: "Excision biopsy (2 mm margin); Mohs for face", home: "Sun protection, skin checks", refer: "Melanoma: urgent wide local excision/derm" }],
@@ -218,11 +221,11 @@ const T: Entry[] = [
   [/dengue|ross river|barmah|zika|chikungunya/i, { tx: "Paracetamol; avoid NSAIDs (dengue)", home: "Fluids, rest, mosquito avoidance; notify" }],
   [/giardia|amoeb|worm|threadworm|helminth|strongyloid/i, { tx: "Giardia: tinidazole 2 g stat; threadworm: mebendazole 100 mg repeat 2 wk; strongyloides: ivermectin 200 microg/kg ×2", home: "Hand hygiene, treat household" }],
   [/lyme|rickett|typhus|q fever|leptospir|brucell/i, { tx: "Doxycycline 100 mg bd × 7–14 d", refer: "ID if severe; notify" }],
-  [/croup/i, { tx: "Dexamethasone 0.15 mg/kg PO single dose; nebulised adrenaline if severe", home: "Calm child, upright", refer: "ED if stridor at rest" }],
+  [/croup/i, { tx: "Keep child calm in position of comfort. Barking cough alone without stridor may not need steroids. Moderate: dexamethasone 0.15 mg/kg orally; severe: nebulised adrenaline and dexamethasone 0.6 mg/kg (max 12 mg) under emergency protocol.", refer: "Urgent ED for stridor at rest or worsening distress; call 000 for severe obstruction. Observe at least 3 hours after nebulised adrenaline." }],
   [/hand.?foot.?mouth|roseola|measles|rubella|mumps|slapped cheek|parvovirus|scarlet fever/i, { tx: "Supportive (scarlet fever: penicillin V 10 d); measles: vitamin A", home: "Fluids, paracetamol; exclusion per Staying Healthy" , refer: "Notify measles/mumps/rubella"}],
   [/colic|reflux.*infant|infant reflux/i, { tx: "Reassure; avoid PPIs", home: "Settling techniques, upright feeds, carer rest" }],
   [/kawasaki/i, { tx: "IVIG + aspirin in hospital", refer: "ED paediatrics" }],
-  [/febrile convuls/i, { tx: "Paracetamol for comfort only", home: "Recovery position, time seizure; call 000 if >5 min" }],
+
   // Injuries / environment
   [/concussion|head injury/i, { tx: "Paracetamol (avoid NSAIDs 48 h)", home: "Relative rest 24–48 h then graded return (learn/sport)", refer: "CT if Canadian CT head rule positive" }],
   [/laceration|wound/i, { tx: "Tetanus booster if >5–10 y (ADT); TIG if tetanus-prone + unimmunised", proc: "Irrigation, sutures/glue/steri-strips", home: "Keep dry 48 h, watch infection" }],
@@ -274,7 +277,7 @@ const ALL: [RegExp, string][] = [
   [/hyperlipid|dyslipid|cholesterol/i, "Statins: atorvastatin 10–80, rosuvastatin 5–40, simvastatin 10–40, pravastatin 10–80; ezetimibe 10 mg; PCSK9: evolocumab, alirocumab, inclisiran; fenofibrate 145 mg (TG); fish oil (icosapent ethyl); bile acid resins."],
   [/obesity|overweight/i, "Semaglutide 2.4 mg weekly, tirzepatide 5–15 mg weekly, liraglutide 3 mg daily, phentermine 15–40 mg, naltrexone/bupropion, orlistat 120 mg tds; see Bariatrics chapter."],
 
-  [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
+  [/tonsillitis|pharyngitis|sore throat/i, "Antibiotic choice and dose depend on acute rheumatic fever risk, age, weight, allergy and local guideline; do not prescribe automatically."],
 ];
 export function findAllDrugs(condition: string): string | undefined { if (/sciatica|radiculopath|radicular pain|cauda equina|cord compression|spinal epidural abscess|carpal tunnel|ulnar nerve entrapment|cubital tunnel/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
