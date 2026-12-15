@@ -136,6 +136,6 @@ Sources checked include the RCH paediatric DKA and vomiting guidelines, EAN/PNS 
 - [x] Refine clinical actions for severe asthma, live vaccine counselling, persistent septic shock, upper airway obstruction and anaphylaxis. Physician review pending.
 - [x] Export the original-first KFP review queue as a GitHub Actions artifact. [Workflow run](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49546983258).
 - [x] Remove redundant generic domain entries when case-specific station marking is available.
-- [ ] Confirm checks after the latest feedback batch. Continue reviewing the exported queue and remaining formats.
+- [x] Latest feedback changes, audit, queue export, tests and build passed in [run 60](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49548111079). Continue reviewing the exported queue and remaining formats.
 
-The queue flags missing option feedback and explicit label/key conflicts. It precedes scenario deduplication and does not assess clinical correctness. Cases without flags still need clinical review.
+Quiz scoring now excludes explicitly conflicting questions from the displayed total as well as progress tracking. The queue flags missing option feedback and explicit label/key conflicts. It precedes scenario deduplication and does not assess clinical correctness. Cases without flags still need clinical review.
