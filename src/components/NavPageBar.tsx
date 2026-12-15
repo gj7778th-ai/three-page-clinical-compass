@@ -11,11 +11,11 @@ export function NavPageBar({ at }: { at: 0 | 1 }) {
   const btn = "rounded-md border bg-card px-3 py-2 text-sm font-semibold text-navy hover:bg-secondary";
   return (
     <nav aria-label="Chapter navigation" className="no-print my-3">
-      <p className="mb-2 truncate text-sm text-muted-foreground"><Link to="/book" className="underline">Book</Link> › <Link to="/book" hash={`chapter-${chapterSlug(p.name)}`} className="underline">{p.name}</Link> › <span className="text-foreground">{p.title}</span></p>
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
-        {prev ? <Link to={prev.to} className={btn}>‹ Previous</Link> : <span />}
-        <Link to="/book" hash={`chapter-${chapterSlug(p.name)}`} className="justify-self-center rounded-md bg-navy px-3 py-2 text-center text-sm font-bold text-primary-foreground">↑ Back to chapter</Link>
-        {next ? <Link to={next.to} className={btn}>Next ›</Link> : <span />}
+      <p className="mb-2 break-words text-sm text-muted-foreground"><Link to="/book" className="underline">Book</Link> › <Link to="/book" hash={`chapter-${chapterSlug(p.name)}`} className="underline">{p.name}</Link> › <span className="text-foreground">{p.title}</span></p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {prev && <Link to={prev.to} className={btn} aria-label={`Previous: ${prev.title}`}>‹ Previous</Link>}
+        <Link to="/book" hash={`chapter-${chapterSlug(p.name)}`} className="rounded-md bg-navy px-3 py-2 text-center text-sm font-bold text-primary-foreground">↑ Back to chapter</Link>
+        {next && <Link to={next.to} className={btn} aria-label={`Next: ${next.title}`}>Next ›</Link>}
       </div>
     </nav>
   );
