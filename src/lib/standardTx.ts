@@ -3,6 +3,32 @@ import { MORE_DRUGS } from "./allDrugs";
 export type Tx = { tx: string; proc?: string; home?: string; refer?: string; all?: string | undefined };
 type Entry = [RegExp, Tx];
 
+// Priority emergency rules: before broader disease matches, without generic drug-list attachment.
+// Australian Stroke Clinical Care Standard: https://www.safetyandquality.gov.au/clinical-care-standards/stroke
+// ASCIA: https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
+// Sepsis: https://www.safetyandquality.gov.au/clinical-care-standards/sepsis
+// Pregnancy: https://www.safercare.vic.gov.au/best-practice-improvement/clinical-guidance/maternity/hypertension-in-pregnancy
+// AKI: https://www.health.qld.gov.au/cpc/kidney-medicinenephrology/acute-decline-in-kidney-function
+// Spine: https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/acute-low-back-pain
+// Torsion: https://www.rch.org.au/clinicalguide/guideline_index/Acute_Scrotal_Pain_or_Swelling/
+// https://www.healthdirect.gov.au/conditions/female-health/ovarian-torsion
+// Heatstroke: https://www.healthdirect.gov.au/healthy-living/weather-and-environment/heatstroke
+// CRAO: https://doi.org/10.1161/STR.0000000000000366
+const PRIORITY_TX: Entry[] = [
+  [/heat[ -]?stroke/i, { tx: "Medical emergency: start rapid active cooling immediately, assess ABCDE and monitor; antipyretics do not treat heatstroke", refer: "Call 000; continue cooling during emergency transfer arrangements" }],
+  [/anaphyla/i, { tx: "Give adrenaline IM into lateral thigh immediately (1 mg/mL, 0.01 mg/kg up to 0.5 mg); repeat after 5 min if needed. Assess ABCDE, oxygen and IV fluids as indicated; antihistamines are not first-line", home: "Lay flat; do not stand or walk. If breathing difficult allow sitting with legs extended; left lateral in pregnancy; recovery position if unconscious and breathing", refer: "Call 000; hospital observation at least 4 h after last adrenaline dose, longer if indicated; allergy follow-up and action plan" }],
+  [/\bsepsis\b|septic shock/i, { tx: "Activate sepsis pathway; ABCDE, assess organ dysfunction, cultures if no delay. Appropriate antimicrobials within 60 min of recognising infection-related organ dysfunction, sooner in shock; IV fluids with reassessment if indicated", refer: "Urgent hospital transfer; call 000 for unstable or high-risk patients; do not delay for tests" }],
+  [/pre[ -]?eclampsia|eclampsia|(?:gestational|pregnancy[ -]induced|postpartum) hypertension|hypertension (?:in|during) pregnancy/i, { tx: "Assess maternal and fetal risk; severe hypertension or eclampsia requires emergency stabilisation, urgent BP treatment and magnesium sulfate when indicated under obstetric protocol. Aspirin prophylaxis is not acute treatment", refer: "Same-day obstetric assessment; call 000 for seizures, severe features or instability" }],
+  [/cauda equina|cord compression/i, { tx: "Suspected compressive neurological emergency: document motor, sensory, bladder and bowel findings; do not delay referral for outpatient imaging. Corticosteroids are not routine for disc-related cauda equina syndrome; malignant cord compression requires a specific specialist protocol", proc: "Emergency MRI and spinal surgical assessment", refer: "Immediate emergency department/spinal surgery referral; ambulance if indicated" }],
+  [/(?:ovarian|adnexal|adnexa|fallopian tube) torsion|torsion of (?:the )?(?:ovary|adnexa|fallopian tube)/i, { tx: "Suspected ovarian/adnexal torsion: analgesia, nil by mouth pending urgent surgical assessment; normal Doppler flow does not reliably exclude torsion", refer: "Immediate ED and gynaecology assessment; do not delay for outpatient ultrasound" }],
+  [/(?:testicular|testis|spermatic cord) torsion|torsion of (?:the )?(?:testicle|testis|spermatic cord)/i, { tx: "Suspected testicular torsion: analgesia and nil by mouth pending emergency surgical review", proc: "Urgent surgical exploration when torsion cannot be excluded; imaging must not delay assessment", refer: "Immediate ED/urology or paediatric surgery transfer" }],
+  [/acute kidney injury|\baki\b|acute renal failure/i, { tx: "Assess volume status, urine output, electrolytes, creatinine trend and obstruction; correct cause. Review nephrotoxins and renal dosing; consider temporarily withholding relevant medicines according to haemodynamics and indication. Do not initiate routine CKD therapy during unstable AKI", refer: "Urgent assessment; ED for significant deterioration, hyperkalaemia, oliguria, pulmonary oedema or systemic illness" }],
+  [/retinal arter(?:y|ial) occlusion|\b(?:crao|brao)\b|ophthalmic artery occlusion/i, { tx: "Acute retinal arterial ischaemia is a stroke emergency. Record onset; immediate stroke and ophthalmology assessment. Do not delay for ocular massage or other unproven manoeuvres; consider giant cell arteritis in appropriate patients", refer: "Immediate ED/stroke-capable hospital" }],
+  [/subarachnoid|intracranial (?:haem|hem)|intracerebral (?:haem|hem)|\b(?:haemorrhagic|hemorrhagic) stroke\b/i, { tx: "Suspected intracranial haemorrhage: ABCDE, urgent neuroimaging, specialist BP and anticoagulant reversal management if indicated; no empirical antiplatelet therapy", refer: "Call 000; emergency stroke/neurosurgical assessment" }],
+  [/\btia\b|transient ischaemic attack|transient ischemic attack|amaurosis fugax/i, { tx: "Suspected TIA: urgent stroke pathway assessment, glucose and vascular risk review; antithrombotic choice depends on diagnosis, bleeding risk and local protocol. Treat persistent or recurrent symptoms as acute stroke", refer: "Urgent same-day assessment; call 000 if symptoms persist or recur" }],
+  [/\bstroke\b|cerebral infarct/i, { tx: "Suspected acute stroke: ABCDE, check glucose, record last known well, urgent neuroimaging and stroke team assessment. Do not give aspirin for undifferentiated acute stroke before haemorrhage is excluded; reperfusion and subsequent antithrombotics per stroke protocol", refer: "Call 000 immediately" }],
+];
+
 const T: Entry[] = [
   // Cardiovascular
   [/acute coronary|myocardial infarct|\bstemi\b|nstemi|unstable angina/i, { tx: "Aspirin 300 mg chewed; GTN 400 microg SL q5min; O2 only if SpO2 <90%; fentanyl/morphine IV titrated", proc: "12-lead ECG within 10 min; PCI/thrombolysis", refer: "Call 000 – ED/cath lab" }],
@@ -51,7 +77,7 @@ const T: Entry[] = [
   [/conjunctivitis/i, { tx: "Bacterial: chloramphenicol 0.5% 1 drop 2-hrly → qid × 5 d; allergic: olopatadine bd; viral: lubricants", home: "Cool compresses, hand hygiene, no contact lenses" }],
   [/glaucoma/i, { tx: "Acute: acetazolamide 500 mg IV/PO, pilocarpine 2%, timolol 0.5%; chronic: latanoprost nocte", refer: "Acute angle closure → ophthalmology emergency" }],
   [/uveitis|iritis|scleritis|keratitis|corneal ulcer/i, { tx: "Ophthalmology-led (topical steroid/cycloplegic, antimicrobials)", refer: "Ophthalmology same day" }],
-  [/retinal detach|retinal artery|retinal vein|vitreous|amaurosis/i, { tx: "CRAO: ocular massage, urgent stroke work-up", refer: "Ophthalmology/ED emergency" }],
+  [/retinal detach|vitreous haemorrhage|vitreous hemorrhage|retinal vein occlusion|vitreous detachment/i, { tx: "Assess visual acuity and symptoms; prompt ophthalmology assessment for acute visual loss, new flashes/floaters or field defect. Management depends on confirmed diagnosis", refer: "Same-day ophthalmology for acute symptoms; ED if unavailable" }],
   [/cataract/i, { proc: "Phacoemulsification + IOL", tx: "Update glasses", refer: "Ophthalmology routine" }],
   [/dry eye|blephar/i, { tx: "Carmellose drops qid; lid hygiene", home: "Warm compresses 5 min bd, lid massage, screen breaks" }],
   [/chalazion|stye|hordeol/i, { tx: "Warm compresses qid", proc: "Incision & curettage if persistent" }],
@@ -81,9 +107,10 @@ const T: Entry[] = [
   [/prostatitis/i, { tx: "Trimethoprim 300 mg daily or ciprofloxacin 500 mg bd × 2–4 wk" }],
   [/benign prostat|\bbph\b|luts/i, { tx: "Tamsulosin 400 microg nocte; add dutasteride 500 microg if >30 mL", proc: "TURP", home: "Reduce evening fluids, caffeine/alcohol, double voiding", refer: "Urology if retention/raised PSA" }],
   [/prostate cancer/i, { tx: "Per urology (surveillance/surgery/ADT)", refer: "Urology" }],
-  [/torsion/i, { tx: "Analgesia", proc: "Emergency scrotal exploration/orchidopexy", refer: "Call 000 – surgery within 6 h" }],
+  [/\btorsion\b/i, { tx: "Clarify anatomical site; suspected organ torsion requires urgent site-specific assessment", refer: "Emergency surgical assessment if acute or organ-threatening" }],
   [/epididym|orchitis/i, { tx: "STI: ceftriaxone 500 mg IM + doxycycline 100 mg bd × 14 d; else amoxicillin/clavulanate", home: "Scrotal support, ice, rest" }],
-  [/acute kidney|chronic kidney|\bckd\b|renal failure|nephrotic|nephritic|glomerul/i, { tx: "Stop nephrotoxins (NSAIDs); ACEi/ARB + SGLT2i for CKD with albuminuria; BP <130/80", refer: "Nephrology if eGFR <30 or rapid decline" }],
+  [/chronic kidney|\bckd\b|chronic renal failure/i, { tx: "Confirm CKD stage and albuminuria; consider ACEi/ARB and SGLT2i where indicated, monitor renal function and potassium; individualise BP goals", refer: "Nephrology according to CKD stage, albuminuria, progression and complications" }],
+  [/renal failure|nephrotic|nephritic|glomerul/i, { tx: "Determine acute versus chronic disease and underlying cause; assess renal function, electrolytes, urinalysis and volume status before treatment", refer: "Urgent renal assessment if acute deterioration, significant oedema, hypertension or systemic illness" }],
   [/incontinence|overactive bladder/i, { tx: "Urge: mirabegron 50 mg or solifenacin 5 mg daily", home: "Bladder training, pelvic floor exercises, reduce caffeine", refer: "Continence physio/urogynae" }],
   [/erectile/i, { tx: "Sildenafil 50–100 mg PRN or tadalafil 5 mg daily", home: "Exercise, weight loss, quit smoking", refer: "Check CVD risk; urology if refractory" }],
   [/bladder cancer|renal cell|kidney cancer|testicular cancer/i, { tx: "Symptom control", refer: "Urgent urology (≤2 wk)" }],
@@ -99,7 +126,7 @@ const T: Entry[] = [
   [/trichomon/i, { tx: "Metronidazole 2 g single dose or 400 mg bd × 7 d; treat partner" }],
   [/ectopic/i, { tx: "Methotrexate 50 mg/m² IM if stable/criteria met", proc: "Laparoscopic salpingectomy", refer: "Call 000 if unstable; ED same day" }],
   [/miscarriage/i, { tx: "Expectant; misoprostol 800 microg PV; anti-D if Rh-neg", proc: "Suction curettage", home: "Pads not tampons, support", refer: "EPAS" }],
-  [/pre-?eclampsia|eclampsia/i, { tx: "Labetalol 100–200 mg bd–tds; MgSO4 in hospital; aspirin 150 mg nocte prophylaxis if high risk", refer: "Obstetric ED same day" }],
+  // Handled in PRIORITY_TX.
   [/hyperemesis|morning sickness|nausea.*pregnan/i, { tx: "Pyridoxine 25 mg tds + doxylamine 12.5–25 mg nocte; metoclopramide 10 mg tds; ondansetron 4–8 mg", home: "Small frequent meals, ginger", refer: "ED if ketotic/dehydrated" }],
   [/endometriosis|adenomyosis|dysmenorrh/i, { tx: "Naproxen 500 mg bd from onset; combined OCP continuous or dienogest 2 mg daily; LNG-IUD", home: "Heat packs, exercise, TENS", refer: "Gynaecology for laparoscopy" }],
   [/menorrhag|heavy menstrual|fibroid/i, { tx: "Tranexamic acid 1–1.5 g tds days 1–4; mefenamic acid 500 mg tds; LNG-IUD", proc: "Endometrial ablation / myomectomy / hysterectomy", refer: "Gynaecology if >45 or failed therapy" }],
@@ -141,7 +168,7 @@ const T: Entry[] = [
   [/tension.?type|tension headache/i, { tx: "Paracetamol 1 g or ibuprofen 400 mg (limit ≤10 d/mo); amitriptyline 10–25 mg nocte prevention", home: "Posture, stretches, relaxation, heat" }],
   [/cluster headache/i, { tx: "High-flow O2 12–15 L/min 15 min; sumatriptan 6 mg SC; verapamil 80 mg tds prevention", refer: "Neurology" }],
   [/medication.?overuse/i, { tx: "Withdraw overused analgesic; start preventive", home: "Diary" }],
-  [/subarachnoid|intracranial haem|stroke|\btia\b|transient ischaem|cerebral/i, { tx: "TIA: aspirin 300 mg stat then clopidogrel 75 mg; secondary: statin, BP control", refer: "Call 000 if acute (thrombolysis/clot retrieval); TIA clinic ≤24–48 h" }],
+  // Handled in PRIORITY_TX.
   [/meningitis|encephalitis/i, { tx: "Benzylpenicillin 2.4 g IV/IM (child 60 mg/kg) pre-hospital if delay; ceftriaxone 2 g IV", refer: "Call 000" }],
   [/temporal arteritis|giant cell/i, { tx: "Prednisolone 40–60 mg daily same day (before biopsy)", refer: "Ophthalmology same day if visual sx; rheumatology" }],
   // RCH: https://www.rch.org.au/clinicalguide/guideline_index/Febrile_seizure/
@@ -164,7 +191,7 @@ const T: Entry[] = [
   [/lupus|\bsle\b|vasculitis|scleroderma|sjogren/i, { tx: "Hydroxychloroquine 200–400 mg daily; steroids per specialist", refer: "Rheumatology" }],
   [/septic arthritis|osteomyelitis/i, { tx: "IV flucloxacillin 2 g 6-hrly after cultures", proc: "Joint aspiration / washout", refer: "ED/orthopaedics same day" }],
   [/low back|lumbar strain|mechanical back|back pain/i, { tx: "Paracetamol/NSAID short course; avoid opioids/benzos", home: "Stay active, heat, graded exercise, ergonomic advice", refer: "Urgent if cauda equina/red flags" }],
-  [/cauda equina|cord compression/i, { tx: "Dexamethasone 16 mg (malignant compression)", refer: "Call 000 – emergency MRI/neurosurgery" }],
+  // Handled in PRIORITY_TX.
   [/neck pain|whiplash|cervical spond/i, { tx: "Simple analgesia", home: "Keep moving, posture, heat, exercises" }],
   [/fracture/i, { tx: "Analgesia, immobilise", proc: "Splint/cast; reduction / ORIF", home: "RICE, elevation", refer: "Fracture clinic/ED; check ADT status if open" }],
   [/dislocation/i, { tx: "Analgesia", proc: "Closed reduction then immobilise", refer: "ED if neurovascular compromise" }],
@@ -187,7 +214,7 @@ const T: Entry[] = [
   [/scabies/i, { tx: "Permethrin 5% neck down, repeat 7 d; ivermectin 200 microg/kg crusted/outbreak", home: "Treat household, hot-wash bedding" }],
   [/head lice|pediculosis/i, { tx: "Dimeticone 4% lotion, repeat 7 d", home: "Wet-combing with conditioner every 2 d" }],
   [/urticaria|hives|angioedema/i, { tx: "Cetirizine 10 mg up to 4× dose; prednisolone 25–50 mg × 3–5 d if severe", refer: "ED if airway; immunology if recurrent" }],
-  [/anaphyla/i, { tx: "Adrenaline 0.5 mg IM (child 0.01 mg/kg) lateral thigh, repeat 5 min; lie flat", home: "Adrenaline autoinjector ×2, ASCIA action plan", refer: "Call 000; allergist" }],
+  // Handled in PRIORITY_TX.
   [/shingles|zoster/i, { tx: "Valaciclovir 1 g tds × 7 d (within 72 h); PHN: amitriptyline/pregabalin", home: "Cool compresses, cover lesions; Shingrix vaccine", refer: "Ophthalmology if V1/eye" }],
   [/varicella|chickenpox/i, { tx: "Paracetamol (avoid NSAIDs); aciclovir if adult/immunosuppressed", home: "Calamine, short nails; exclude until crusted" }],
   [/melanoma|basal cell|\bbcc\b|squamous cell|\bscc\b|skin cancer|solar kerat/i, { tx: "AK: cryotherapy / 5-FU cream", proc: "Excision biopsy (2 mm margin); Mohs for face", home: "Sun protection, skin checks", refer: "Melanoma: urgent wide local excision/derm" }],
@@ -209,7 +236,7 @@ const T: Entry[] = [
   [/adhd|attention deficit/i, { tx: "Methylphenidate/dexamfetamine per specialist", refer: "Paediatrician/psychiatrist" }],
   [/eating disorder|anorexia|bulimia/i, { tx: "Medical monitoring; EDP plan", refer: "Eating disorder service (ED if bradycardia/low K)" }],
   // Infections / tropical / paeds misc
-  [/sepsis|septic/i, { tx: "IV fluids + broad-spectrum antibiotics within 1 h", refer: "Call 000" }],
+  // Handled in PRIORITY_TX.
   [/influenza|\bflu\b/i, { tx: "Oseltamivir 75 mg bd × 5 d if high risk/<48 h", home: "Rest, fluids, isolate; annual vaccine" }],
   [/covid/i, { tx: "Nirmatrelvir/ritonavir × 5 d if eligible (check interactions)", home: "Isolate, fluids, paracetamol" }],
   [/glandular|mononucleos|ebv/i, { tx: "Symptomatic; avoid amoxicillin", home: "Rest, no contact sport 4 wk" }],
@@ -226,7 +253,7 @@ const T: Entry[] = [
   [/concussion|head injury/i, { tx: "Paracetamol (avoid NSAIDs 48 h)", home: "Relative rest 24–48 h then graded return (learn/sport)", refer: "CT if Canadian CT head rule positive" }],
   [/laceration|wound/i, { tx: "Tetanus booster if >5–10 y (ADT); TIG if tetanus-prone + unimmunised", proc: "Irrigation, sutures/glue/steri-strips", home: "Keep dry 48 h, watch infection" }],
   [/snake ?bite|envenom|spider|funnel.?web|box jelly|irukandji|bee|wasp|sting/i, { tx: "Pressure-immobilisation bandage (snake/funnel-web); vinegar (box jelly); hot water 45 °C (stingray/bluebottle); antivenom in hospital", refer: "Call 000 for snake/funnel-web/box jelly" }],
-  [/heat stroke|hyperthermia|hypothermia|frostbite/i, { tx: "Heat: rapid cooling; cold: passive/active rewarming", refer: "Call 000 if CNS changes" }],
+  [/hyperthermia|hypothermia|frostbite/i, { tx: "Assess severity and cause; appropriate cooling or rewarming; monitor ABCDE", refer: "Emergency transfer for altered consciousness or severe temperature disturbance" }],
   [/altitude|\bams\b|hace|hape/i, { tx: "Descend; acetazolamide 125 mg bd prevention; dexamethasone 8 mg (HACE), nifedipine 30 mg SR (HAPE)", home: "Graded ascent ≤500 m/day" }],
   [/decompression|barotrauma|diving/i, { tx: "100% O2, lie flat, fluids", refer: "Hyperbaric unit (DAN 1800 088 200)" }],
   [/overdose|poisoning|toxic/i, { tx: "ABC; activated charcoal 50 g if <1–2 h & airway safe; antidote (NAC for paracetamol)", refer: "Poisons 13 11 26; ED" }],
@@ -275,7 +302,7 @@ const ALL: [RegExp, string][] = [
   [/neuropath|carpal tunnel|ulnar nerve|radiculopathy|sciatica/i, "Pregabalin 75–300 mg bd, gabapentin 300–1200 mg tds, amitriptyline/nortriptyline 10–75 mg, duloxetine 30–60 mg, venlafaxine, topical capsaicin 8% patch or lidocaine 5% plaster, tapentadol/tramadol short-term; carbamazepine (trigeminal); oral prednisolone short course (acute radiculopathy, limited evidence)."],
   [/tonsillitis|pharyngitis|sore throat|strep/i, "Phenoxymethylpenicillin 500 mg bd × 10 d; amoxicillin 50 mg/kg (max 1 g) daily × 10 d; benzathine benzylpenicillin IM (adherence/ARF risk); penicillin allergy: cefalexin 1 g bd, azithromycin 12 mg/kg (max 500 mg) × 5 d, clarithromycin; symptomatic: paracetamol, ibuprofen, benzydamine gargles, lozenges, single-dose dexamethasone 10 mg (severe)."],
 ];
-export function findAllDrugs(condition: string): string | undefined { if (/\b(?:dka|hhs|t1dm|lada|gdm)\b|ketoacidosis|hyperosmolar hyperglyc|type[ -]?1 diabet|latent autoimmune diabetes|gestational diabet|diabetes in pregnancy/i.test(condition)) return undefined; if (/\bdiabetes(?: mellitus)?\b/i.test(condition) && !/type[ -]?2 diabet|\bt2dm\b/i.test(condition)) return undefined; if (/anaemia|anemia/i.test(condition) && !/iron[ -]defic/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
+export function findAllDrugs(condition: string): string | undefined { if (PRIORITY_TX.some(([re]) => re.test(condition)) || /febrile (?:seizure|convulsion)/i.test(condition)) return undefined; if (/\b(?:dka|hhs|t1dm|lada|gdm)\b|ketoacidosis|hyperosmolar hyperglyc|type[ -]?1 diabet|latent autoimmune diabetes|gestational diabet|diabetes in pregnancy/i.test(condition)) return undefined; if (/\bdiabetes(?: mellitus)?\b/i.test(condition) && !/type[ -]?2 diabet|\bt2dm\b/i.test(condition)) return undefined; if (/anaemia|anemia/i.test(condition) && !/iron[ -]defic/i.test(condition)) return undefined; for (const [re, t] of ALL) if (re.test(condition)) return t; for (const [re, t] of MORE_DRUGS) if (re.test(condition)) return t; return undefined; }
 
 /** Acquired compression neuropathies get conservative care and surgical referral, never genetics. */
 const ENTRAPMENT: Entry[] = [
@@ -286,6 +313,7 @@ const ENTRAPMENT: Entry[] = [
 ];
 
 export function findStandardTx(condition: string): Tx | undefined {
+  for (const [re, tx] of PRIORITY_TX) if (re.test(condition)) return tx;
   for (const [re, tx] of ENTRAPMENT) if (re.test(condition)) return tx;
   for (const [re, tx] of T) if (re.test(condition)) return { ...tx, all: findAllDrugs(condition) };
   for (const [re, tx] of FALLBACK) if (re.test(condition)) return tx;
