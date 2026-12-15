@@ -23,8 +23,24 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
-  useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []); setAnswers(x.tasks.map((_, i) => (typeof saved[i] === "string" ? saved[i] : ""))); }).catch(() => setErr(true)); }, [id, bank]);
-  useEffect(() => { if (c && answers.length) saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers); }, [answers, c, bank, id]);
+  useEffect(() => {
+    let active = true;
+    setC(null); setErr(false); setStage("intro"); setStep(0); setAnswers([]);
+    setShowPrompt({}); setShowMat({}); setLeft(null); setTicks({});
+    setRatings([0, 0, 0, 0]); setFailHit(false); setExaminer(false);
+    loadCbdCase(id, bank).then((x) => {
+      if (!active) return;
+      const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []);
+      setAnswers(x.tasks.map((_, i) => typeof saved[i] === "string" ? saved[i] : ""));
+      setC(x);
+    }).catch(() => { if (active) setErr(true); });
+    return () => { active = false; };
+  }, [id, bank]);
+  useEffect(() => {
+    if (c?.id === id && c.id.startsWith(bank === "cbd" ? "CBD-" : "PESCI-") && answers.length === c.tasks.length) {
+      saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers);
+    }
+  }, [answers, c, bank, id]);
   useEffect(() => {
     if (left === null || stage !== "tasks") return;
     if (left <= 0) { submit(); return; }
