@@ -1,0 +1,28 @@
+name: Locate clinical visual question image candidates
+on:
+  push:
+    branches:
+      - exam-bank-staging-2026-12-16
+    paths:
+      - .github/workflows/exam-bank-visual-discovery.yml
+permissions:
+  contents: write
+concurrency:
+  group: exam-bank-visual-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/exam-bank-staging-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover unique real image file candidates
+        run: python3 exam-bank-staging/tools/discover-visual-image-candidates.py
+      - name: Commit discovery report to staging only
+        run: |
+          git add exam-bank-staging/visual/image-candidate-report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record actual visual question image file candidates and rights metadata"
+          git push origin HEAD:refs/heads/exam-bank-staging-2026-12-16
