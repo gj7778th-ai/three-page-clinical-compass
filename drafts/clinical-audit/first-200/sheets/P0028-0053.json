@@ -195,7 +195,7 @@
   },
   "pathway": [
     "Confirm lipid panel and calculate 5-year absolute CVD risk using the 2023 Australian CVD Risk Calculator.",
-    "Check for 'Clinically High Risk' status (known CVD, FH, eGFR <45, diabetes + age >60 or microalbuminuria) which bypasses calculator.",
+    "Established CVD uses secondary prevention, not Aus CVD Risk. Clinically determined high risk for primary prevention: confirmed familial hypercholesterolaemia or moderate-to-severe CKD (sustained eGFR <45 mL/min/1.73 m² and/or persistent uACR >25 mg/mmol in men or >35 mg/mmol in women). Very high BP or cholesterol may independently warrant treatment; do not equate diabetes alone with automatic high-risk classification.",
     "Screen for secondary causes (TSH, LFT, eGFR, urine ACR, glucose/HbA1c) and treat underlying drivers.",
     "Screen for Familial Hypercholesterolaemia if LDL-C >=5.0 mmol/L using Dutch Lipid Clinic Network Criteria (DLCNC).",
     "Implement intensive lifestyle measures: Mediterranean diet, plant sterols (2g/day), aerobic exercise, weight reduction, smoking cessation.",
@@ -251,7 +251,7 @@
     },
     {
       "condition": "Severe Hypertriglyceridaemia (Triglycerides >10.0 mmol/L - Pancreatitis Prevention)",
-      "medicines": "First-line: Fenofibrate (Lipidil) 48-145mg PO daily. Adjunct: Omega-3 acid ethyl esters (Pravafenix / Fish oil 4g daily PO). Strict very low-fat diet (<15-20% total energy) and complete alcohol abstinence. In pregnancy: Specialist lipidologist referral; low-fat nutrition, gemfibrozil avoided unless critical. IV: IV insulin infusion required if acute pancreatitis with severe hypertriglyceridaemia in ICU.",
+      "medicines": "Marked triglyceride elevation: assess for pancreatitis symptoms and secondary causes (diabetes, alcohol, drugs). Acute abdominal pain/vomiting warrants urgent hospital assessment. Stable severe elevation requires prompt specialist/dietetic input, dietary fat reduction, alcohol avoidance and consideration of a fibrate according to renal function, interactions and current product information. Insulin infusion is not a universal requirement for hypertriglyceridaemic pancreatitis; hospital management is individualised.",
       "sideEffects": "Fenofibrate: cholelithiasis, dyspepsia, myopathy (increased if combined with statin), reversible elevation in serum creatinine.",
       "contraindications": "Severe renal impairment (eGFR <30 mL/min), gallbladder disease, severe hepatic impairment, concurrent gemfibrozil + statin (high rhabdomyolysis risk).",
       "monitoring": "Triglycerides, serum amylase/lipase, renal function, liver enzymes at 4 and 12 weeks.",
@@ -439,7 +439,9 @@
     "Therapeutic Guidelines (eTG): Cardiovascular - Dyslipidaemia and cardiovascular risk, 2024",
     "Australian Atherosclerosis Society: Familial Hypercholesterolaemia Australasia Network Consensus Guidelines, 2021",
     "Australian Medicines Handbook (AMH): Lipid-modifying agents, 2024",
-    "Cholesterol Treatment Trialists' (CTT) Collaboration: Efficacy and safety of more intensive lowering of LDL cholesterol: a meta-analysis. Lancet 2010; 376: 1670-81"
+    "Cholesterol Treatment Trialists' (CTT) Collaboration: Efficacy and safety of more intensive lowering of LDL cholesterol: a meta-analysis. Lancet 2010; 376: 1670-81",
+    "Australian CVD risk guideline 2023, eligibility and clinically determined high risk: https://www.cvdcheck.org.au/overview",
+    "Management by risk category: https://www.cvdcheck.org.au/managing-cvd-risk"
   ],
   "presentation": "I have been told that my cholesterol is high.",
   "discriminators": [
@@ -775,7 +777,8 @@
           {
             "answer": "Yes, particularly in a first-degree relative",
             "pointsTo": "Familial hypercholesterolaemia",
-            "why": "An inherited LDL disorder is more likely."
+            "why": "An inherited LDL disorder is more likely.",
+            "action": "Assess untreated LDL-C, family history and clinical FH criteria; arrange specialist and cascade screening where indicated."
           }
         ]
       },
@@ -786,7 +789,7 @@
             "answer": "Yes",
             "pointsTo": "Hypothyroidism",
             "why": "Thyroid failure can increase LDL cholesterol.",
-            "action": "GP review with thyroid function testing after approximately 6–8 weeks."
+            "action": "Check TSH and investigate/treat thyroid disease if confirmed."
           }
         ]
       },
@@ -797,7 +800,7 @@
             "answer": "Yes",
             "pointsTo": "Nephrotic syndrome",
             "why": "Heavy urinary protein loss can accompany marked lipid elevation.",
-            "action": "Arrange prompt nephrology assessment; ED for severe oedema, breathlessness or acute kidney injury."
+            "action": "Check urinary protein, serum albumin and kidney function; arrange appropriate renal assessment."
           }
         ]
       },
@@ -807,7 +810,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Medication-associated dyslipidaemia",
-            "why": "The agent and timing may suggest a secondary cause."
+            "why": "The agent and timing may suggest a secondary cause.",
+            "action": "Review lipid effects and clinical indication; adjust with prescriber where appropriate."
           }
         ]
       },
@@ -817,7 +821,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Acute pancreatitis",
-            "why": "Requires emergency assessment, especially with very high triglycerides."
+            "why": "Requires emergency assessment, especially with very high triglycerides.",
+            "action": "Urgent hospital assessment for possible acute pancreatitis."
           }
         ]
       },
@@ -827,7 +832,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Acute coronary syndrome or stroke",
-            "why": "These are time-critical emergencies."
+            "why": "These are time-critical emergencies.",
+            "action": "Call 000 for suspected ACS or stroke."
           }
         ]
       },

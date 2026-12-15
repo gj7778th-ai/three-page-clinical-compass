@@ -195,12 +195,12 @@
   },
   "pathway": [
     "Confirm eligibility for screening: All adults aged 45-79 years, First Nations peoples aged 30-79 years, and people with diabetes aged 35-79 years without pre-existing CVD.",
-    "Check for 'Clinically Determined High Risk' conditions (e.g. eGFR <45, FH, severe HTN SBP >=180, total cholesterol >7.5, diabetes + microalbuminuria). If present: skip calculator and initiate high-risk protocol.",
+    "Established CVD uses secondary prevention, not Aus CVD Risk. Clinically determined high risk for primary prevention: confirmed familial hypercholesterolaemia or moderate-to-severe CKD (sustained eGFR <45 mL/min/1.73 m² and/or persistent uACR >25 mg/mmol in men or >35 mg/mmol in women). Very high BP or cholesterol may independently warrant treatment; do not equate diabetes alone with automatic high-risk classification.",
     "If no pre-existing high-risk condition: Enter age, sex, smoking status, systolic BP, BP medications, total cholesterol, HDL-C, diabetes status, and post code into the Aus CVD Risk Calculator.",
     "Stratify 5-year risk into Low (<5%), Intermediate (5-9%), or High (>=10%).",
     "Evaluate risk-modifying factors (e.g., family history of premature CVD, CAC score if performed, First Nations ethnicity, chronic kidney disease, severe mental illness) to up-titrate risk tier if intermediate.",
-    "Implement stratified management: High risk -> Statin + Antihypertensive + Lifestyle. Intermediate -> 3-6 months lifestyle trial vs pharmacotherapy based on modifiers/CAC. Low -> Lifestyle counselling only.",
-    "Establish monitoring schedule: High risk (review in 6-12 weeks); Intermediate (re-estimate risk in 2 years); Low (re-estimate risk in 5 years). Claim MBS Item 699/177 Heart Health Check."
+    "High risk: offer BP-lowering and lipid-modifying treatment unless contraindicated or inappropriate; intermediate: consider either or both via shared decision-making; low: lifestyle, no routine pharmacotherapy unless separate indication.",
+    "Review treatment response and safety after initiation. Reassess formal primary prevention risk according to guideline intervals and clinical change; for First Nations people annually or opportunistically, at least every 2 years. Verify current MBS eligibility before claiming a Heart Health Check."
   ],
   "differentials": {
     "common": [
@@ -228,7 +228,7 @@
   "conditionMgmt": [
     {
       "condition": "Dyslipidaemia in High CVD Risk (>=10% or Clinically High Risk)",
-      "medicines": "First-line Statin therapy: Atorvastatin (atorvastatin) 20-80 mg PO once daily nocte OR Rosuvastatin (rosuvastatin) 10-20 mg PO once daily mane/nocte. If LDL-C targets not achieved (<1.8 mmol/L or >=50% reduction) on maximally tolerated statin: Add Ezetimibe (ezetimibe) 10 mg PO once daily. Second-line / Specialized add-on (PBS authority / FH): PCSK9 Inhibitors: Evolocumab (Repatha) 140 mg SC every 2 weeks or 420 mg SC monthly, OR Alirocumab (Praluent) 75-150 mg SC every 2 weeks. Alternative statins for intolerance: Pravastatin (Pravachol) 20-40 mg PO nocte, Simvastatin (simvastatin) 20-40 mg PO nocte. Paediatric dosing (Severe FH only >=10 yrs): Atorvastatin 10 mg PO daily, Rosuvastatin 5-10 mg PO daily. Pregnancy/Breastfeeding: All statins and ezetimibe are CONTRAINDICATED (Category D); use bile acid sequestrants (Colestyramine [Questran Lite] 4-16 g PO daily) if strictly essential under specialist supervision. IV formulations: None available.",
+      "medicines": "Use lipid-modifying therapy for high primary prevention risk unless inappropriate; select statin and intensity with shared decision-making, comorbidity, interactions and tolerance. Consider additional lipid therapy if indicated after review. Do not apply post-ACS LDL targets to every primary prevention patient. Children, pregnancy and familial hypercholesterolaemia require condition-specific advice.",
       "sideEffects": "Myalgia (5-10%), mild transaminitis (1-2%), new-onset diabetes risk (small dose-dependent increase), headache, GI disturbance. Rare: Rhabdomyolysis (<0.1%), immune-mediated necrotising myopathy.",
       "contraindications": "Active liver disease, unexplained persistent ALT/AST elevations >3x ULN, pregnancy, breastfeeding, concomitant gemfibrozil or ciclosporin.",
       "monitoring": "Baseline LFTs, CK, and lipid profile. Repeat lipids and LFTs at 6-12 weeks after initiation or dose titration. Routine ongoing CK monitoring is NOT recommended unless patient develops muscle pain, tenderness, or weakness.",
@@ -440,7 +440,9 @@
     "Royal Australian College of General Practitioners (RACGP). Guidelines for preventive activities in general practice (Red Book). 10th edn. East Melbourne: RACGP, 2024.",
     "Therapeutic Guidelines: Cardiovascular. Version 7. Melbourne: Therapeutic Guidelines Limited, 2024.",
     "Australian Medicines Handbook (AMH). Adelaide: Australian Medicines Handbook Pty Ltd, 2024.",
-    "Heart Foundation & Cardiac Society of Australia and New Zealand (CSANZ). Clinical guidelines for the diagnosis and management of familial hypercholesterolaemia, 2020."
+    "Heart Foundation & Cardiac Society of Australia and New Zealand (CSANZ). Clinical guidelines for the diagnosis and management of familial hypercholesterolaemia, 2020.",
+    "Australian CVD risk guideline 2023, eligibility and clinically determined high risk: https://www.cvdcheck.org.au/overview",
+    "Management by risk category: https://www.cvdcheck.org.au/managing-cvd-risk"
   ],
   "presentation": "I want to review my cardiovascular risk.",
   "discriminators": [
@@ -782,12 +784,14 @@
           {
             "answer": "Yes",
             "pointsTo": "Established cardiovascular disease",
-            "why": "Use secondary-prevention management rather than the primary-prevention calculator."
+            "why": "Use secondary-prevention management rather than the primary-prevention calculator.",
+            "action": "Use secondary prevention, not the primary-prevention risk calculator."
           },
           {
             "answer": "No known disease",
             "pointsTo": "Primary-prevention assessment",
-            "why": "Check eligibility and clinically determined high-risk conditions before calculation."
+            "why": "Check eligibility and clinically determined high-risk conditions before calculation.",
+            "action": "Confirm eligibility and assess FH and moderate-to-severe CKD before calculation."
           }
         ]
       },
@@ -797,12 +801,14 @@
           {
             "answer": "New, persistent or occurring at rest",
             "pointsTo": "Possible acute coronary syndrome",
-            "why": "Requires emergency assessment."
+            "why": "Requires emergency assessment.",
+            "action": "Call 000 for suspected ACS."
           },
           {
             "answer": "Reproducibly with exertion and relieved by rest",
             "pointsTo": "Possible stable angina",
-            "why": "Requires prompt diagnostic assessment rather than screening alone."
+            "why": "Requires prompt diagnostic assessment rather than screening alone.",
+            "action": "Arrange prompt diagnostic assessment for possible angina, separate from prevention screening."
           }
         ]
       },
@@ -812,7 +818,8 @@
           {
             "answer": "Yes, particularly with tendon lumps",
             "pointsTo": "Familial hypercholesterolaemia",
-            "why": "An inherited lipid disorder may require specialist assessment and family testing."
+            "why": "An inherited lipid disorder may require specialist assessment and family testing.",
+            "action": "Assess clinical FH criteria and consider specialist referral and cascade screening."
           }
         ]
       },
@@ -822,7 +829,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Diabetes or chronic kidney disease",
-            "why": "Review kidney function and albuminuria against current high-risk criteria."
+            "why": "Review kidney function and albuminuria against current high-risk criteria.",
+            "action": "Review eGFR, uACR and diabetes-specific calculator inputs; classify risk using current Australian criteria."
           }
         ]
       },
@@ -832,7 +840,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Possible obstructive sleep apnoea",
-            "why": "Sleep assessment may be warranted, particularly with difficult-to-control blood pressure."
+            "why": "Sleep assessment may be warranted, particularly with difficult-to-control blood pressure.",
+            "action": "Assess sleep symptoms and arrange testing if indicated."
           }
         ]
       }
