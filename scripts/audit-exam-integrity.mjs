@@ -43,5 +43,14 @@ for (const id of ["STAMPS-B45-045", "STAMPS-165"]) {
   }
 }
 report.stamps = { authoredRubricsChecked: 2 };
+const kfp = JSON.parse(readFileSync(join(root, "kfp-003.json"), "utf8")).items.find(x => x.sid === "KFP-00501");
+if (!kfp || !Array.isArray(kfp.selection_groups)) failures.push("KFP-00501: missing stage groups");
+else {
+  const covered = kfp.selection_groups.flatMap(g => g.options);
+  if (new Set(covered).size !== kfp.options.length || covered.some(i => i < 0 || i >= kfp.options.length)) failures.push("KFP-00501: invalid option groups");
+  for (const g of kfp.selection_groups) {
+    if (kfp.correct_indices.filter(i => g.options.includes(i)).length > g.max) failures.push("KFP-00501: key exceeds stage limit");
+  }
+}
 console.log(JSON.stringify({ report, failures, note: "Structural checks do not establish clinical accuracy." }, null, 2));
 if (failures.length) process.exitCode = 1;
