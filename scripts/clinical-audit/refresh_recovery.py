@@ -15,3 +15,5 @@ for manifest in sorted((root/"drafts/clinical-audit").glob("*/manifest.json")):
 subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review.py"],check=True)
 
 subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review_batch2.py"],check=True)
+
+subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review_batch3.py"],check=True)
