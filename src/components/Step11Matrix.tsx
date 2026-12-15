@@ -37,9 +37,10 @@ export function groupOf(tier: string, fiveTier: boolean): string {
   return "B";
 }
 
-export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined }) {
-  const five = rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
+export function Step11Matrix({ rows, masquerades, professional = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; professional?: boolean }) {
+  const five = professional || rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
   const all = [...rows];
+  const professionalLabels: Record<string, string> = { A: "A. Common consultation situations", B: "B. Additional governance or authority issues", C: "C. Complex arrangements", D: "D. Urgent ethical or legal concerns", E: "E. Misunderstandings and alternative explanations" };
   if (!rows.some((r) => r.tier === "masquerade")) for (const m of masquerades ?? []) all.push({ tier: "masquerade", condition: m.masquerade, features: m.clue, disposition: DISPO["masquerade"] });
   return (
     <div className="grid gap-[1.5mm]">
@@ -48,9 +49,9 @@ export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?:
         if (!list.length) return null;
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
-            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{label}</div>
+            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{professional ? professionalLabels[g] : label}</div>
             <table className="grid-t w-full">
-              <thead><tr><th>Condition</th><th>Cardinal features and distinguishing clues</th><th>Investigations → expected positive findings</th><th>Brief management</th><th>Disposition and follow-up</th></tr></thead>
+              <thead><tr><th>{professional ? "Issue / situation" : "Condition"}</th><th>{professional ? "Recognising the issue" : "Cardinal features and distinguishing clues"}</th><th>{professional ? "Verification → expected findings" : "Investigations → expected positive findings"}</th><th>{professional ? "Recommended action" : "Brief management"}</th><th>Disposition and follow-up</th></tr></thead>
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
                   <td className={`lbl font-bold ${tc}`}>{r.condition}</td>

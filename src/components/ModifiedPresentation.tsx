@@ -4,6 +4,7 @@ import type { Presentation } from "@/lib/presentations";
 import { CATEGORY_LABELS, classifyPresentation, presentationModules, substantive } from "@/lib/presentationClassification";
 import { ConsultDomains } from "./ConsultDomains";
 import { Sec, Ticks } from "./Sheets";
+import { Step11Matrix } from "./Step11Matrix";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -15,11 +16,11 @@ export function ClinicalModules({ p }: { p: Presentation }) {
   const drugs = substantive(p.drugs);
   const ddx = substantive([...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? []), ...(p.differentials?.rare ?? [])]);
   return <>
-    {has("triage") && substantive(p.triage?.abcde).length > 0 && <Sec title="Emergency assessment — prioritise immediate safety" color="red"><Ticks items={p.triage.abcde.map(r => `${r.letter}. ${r.label}: ${r.detail}`)} />{substantive(p.triage.call000).length > 0 && <Ticks items={substantive(p.triage.call000)} />}</Sec>}
+    {has("triage") && (substantive(p.triage?.abcde).length > 0 || substantive(p.triage?.call000).length > 0) && <Sec title="Emergency assessment — prioritise immediate safety" color="red"><Ticks items={p.triage.abcde.map(r => `${r.letter}. ${r.label}: ${r.detail}`)} />{substantive(p.triage.call000).length > 0 && <Ticks items={substantive(p.triage.call000)} />}</Sec>}
     {has("history") && history.length > 0 && <Sec title="Focused clinical history" color="blue"><Ticks items={history.map(r => `${r.label}: ${r.question}`)} /></Sec>}
     {has("examination") && examination.length > 0 && <Sec title="Indicated focused examination" color="teal"><Ticks items={examination.map(r => `${r.area}: ${r.detail}`)} /></Sec>}
     {has("investigations") && tests.length > 0 && <Sec title="Indicated investigations and interpretation" color="green"><Ticks items={tests.map(r => `${r.test}: ${r.detail}${r.positive ? ` — ${r.positive}` : ""}`)} /></Sec>}
-    {has("differentials") && ddx.length > 0 && <Sec title="Clinical differential assessment" color="blue"><Ticks items={ddx} /></Sec>}
+    {has("differentials") && !p.template?.ddxRows?.length && ddx.length > 0 && <Sec title="Clinical differential assessment" color="blue"><Ticks items={ddx} /></Sec>}
     {has("medicines") && drugs.length > 0 && <Sec title="Indicated medicines" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose</th><th>Cautions and monitoring</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}</td><td>{r.indication}</td><td>{r.dose}</td><td>{[r.sideEffects, r.contraindications, r.interactions, r.monitoring].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table></div></Sec>}
   </>;
 }
@@ -48,6 +49,7 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
       {purpose.length > 0 && <Sec title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
       {questions.length > 0 && <Sec title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
       {background.length > 0 && <Sec title="Relevant background and risk assessment" color="purple"><Ticks items={background.map(r => `${r.group}: ${r.detail}`)} /></Sec>}
+      {(category === "C" || p.activatedModules?.includes("differentials")) && !!p.template?.ddxRows?.length && <Sec n="11" title={category === "C" ? "Assessment, decision and action matrix" : "Clinical and safeguarding decision matrix"} color="blue"><Step11Matrix rows={p.template.ddxRows} professional={category === "C"} /></Sec>}
       {sections.map(([title, rows], i) => { const items = substantive(rows); return items.length > 0 ? <Sec key={`${title}-${i}`} title={title} color={title === "Safety-netting" ? "red" : "blue"}><Ticks items={items} /></Sec> : null; })}
       <ConsultDomains p={p} />
     </div>
