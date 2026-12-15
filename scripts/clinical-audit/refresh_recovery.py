@@ -1,7 +1,7 @@
 """Refresh only explicitly consolidated high-priority recovery sheets."""
 import json, pathlib, hashlib, subprocess, sys
 root=pathlib.Path(".")
-targets={237,239,972,1021,1793,1817,1818,1824,1826,1894,2070,2211,2369}
+targets={1,2,237,239,972,1021,1793,1817,1818,1824,1826,1894,2070,2211,2369}
 for manifest in sorted((root/"drafts/clinical-audit").glob("*/manifest.json")):
     for row in json.loads(manifest.read_text())["records"]:
         n=int(row["displayNumber"][1:])
