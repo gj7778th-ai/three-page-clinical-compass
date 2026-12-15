@@ -1,4 +1,5 @@
 # Open tasks (newest first)
+- College-topic run: timed out; accepted drafts loaded (MCQ total 8,019, +487 across concurrent runs; other format totals unchanged). Resume isolated at /tmp/college-resume; merge new drafts and checkpoint entries after completion, never overwrite concurrent checkpoint progress.
 - Owner 15 Dec: lengthen one-line MCQ/EMQ scenarios (not sign/result-only stems) — background run, merge /tmp/unitlen/out.json into public/exam/lengthened.json.
 - Owner 15 Dec: duplicate scenario descriptions across stations/items — hide same-format copies.
 - Owner 15 Dec: review all pathway chapters for inaccuracies and step numbering.
