@@ -1,8 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { scoreKfpPick, asNums } from "./examStudio";
+import { scoreKfpPick, scoreKfpGroups, asNums } from "./examStudio";
 
 describe("Exam Studio", () => {
+  it("scores staged KFP selection limits independently", () => {
+    const groups = [{ options: [0, 1, 2], max: 2 }, { options: [3, 4, 5], max: 2 }];
+    expect(scoreKfpGroups([0, 1, 3, 4], [0, 1, 3, 4], groups)).toBe(1);
+    expect(scoreKfpGroups([0, 1, 2, 3, 4], [0, 1, 3, 4], groups)).toBe(0.5);
+    expect(scoreKfpGroups([0, 3], [0, 1, 3, 4], groups)).toBe(0.5);
+  });
   it("KFP scores zero when more options are picked than keyed", () => {
     expect(scoreKfpPick([0, 1, 2], [0, 1])).toBe(0);
     expect(scoreKfpPick([0], [0, 1])).toBe(0.5);
