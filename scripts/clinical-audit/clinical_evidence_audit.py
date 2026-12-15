@@ -11,7 +11,7 @@ import re
 
 FIELDS = ("drug", "indication", "dose", "sideEffects", "contraindications", "interactions", "monitoring")
 MGMT = ("condition", "medicines", "sideEffects", "contraindications", "monitoring")
-HIGH_RISK = re.compile(r"\b(?:insulin|methotrexate|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran|lithium|digoxin|opioid|morphine|fentanyl|oxycodone|adrenaline|epinephrine|ketamine|midazolam|clozapine|valproate|gentamicin|colchicine)\b", re.I)
+HIGH_RISK = re.compile(r"\b(?:insulin|methotrexate|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran|lithium|digoxin|opioid|morphine|fentanyl|oxycodone|adrenaline|epinephrine|ketamine|midazolam|clozapine|valproate|gentamicin|colchicine|baclofen|pregabalin|gabapentin)\b", re.I)
 URGENT = re.compile(r"sepsis|anaphyla|stroke|chest pain|shock|suicid|overdos|poison|pregnan|neonat|infant|bleed|vision loss|strangul", re.I)
 AMBIGUOUS = re.compile(r"(?<![\w.])\.\d+\s*(?:mg|g|mL|micrograms?|mcg)\b|\b\d+\.0+\s*(?:mg|g|mL|micrograms?|mcg)\b|\b\d+\s*[uU]\b|(?:\d+)\s*(?:µg|μg)\b|\b(?:QD|QOD)\b")
 DAILY = re.compile(r"\b(?:daily|once a day|every day|OD|BD|TDS|QID)\b", re.I)
