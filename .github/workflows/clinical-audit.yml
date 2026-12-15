@@ -22,14 +22,14 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts/clinical-audit -p 'test_*.py'
       - run: python scripts/clinical-audit/step2_step11.py
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1001 --end 1200 --out audit-output/sixth-200
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1201 --end 1400 --out audit-output/seventh-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1401 --end 1600 --out audit-output/eighth-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1601 --end 1800 --out audit-output/ninth-200
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-step2-step11-inventory
           path: audit-output/
           retention-days: 90
-  commit-sixth-seventh-review-drafts:
+  commit-eighth-ninth-review-drafts:
     if: github.event_name == 'push' && github.ref == 'refs/heads/review/whole-atlas-clinical-audit'
     needs: inventory
     runs-on: ubuntu-latest
@@ -42,19 +42,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1001 --end 1200 --out drafts/clinical-audit/sixth-200
-      - run: python scripts/clinical-audit/stage_display_batch.py --start 1201 --end 1400 --out drafts/clinical-audit/seventh-200
-      - name: Recover six held identity-checked drafts in batch 5
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1401 --end 1600 --out drafts/clinical-audit/eighth-200
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1601 --end 1800 --out drafts/clinical-audit/ninth-200
+      - name: Refresh three professional consultation drafts
         run: |
-          for p in 823 831 832 835 839 843; do
+          for p in 820 821 1359; do
             python scripts/clinical-audit/stage_display_batch.py --start "$p" --end "$p" --out "audit-output/refresh-$p"
-            python scripts/clinical-audit/refresh_manifest_entry.py drafts/clinical-audit/fifth-200 "audit-output/refresh-$p"
+            target=fifth-200
+            if [ "$p" = "1359" ]; then target=seventh-200; fi
+            python scripts/clinical-audit/refresh_manifest_entry.py "drafts/clinical-audit/$target" "audit-output/refresh-$p"
           done
       - name: Commit draft-only batch to review branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/clinical-audit/sixth-200 drafts/clinical-audit/seventh-200 drafts/clinical-audit/fifth-200
+          git add -f drafts/clinical-audit/eighth-200 drafts/clinical-audit/ninth-200 drafts/clinical-audit/fifth-200 drafts/clinical-audit/seventh-200
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Stage displayed P1001–P1400 and recover six held drafts"
+          git commit -m "Stage displayed P1401–P1800 and refresh three professional matrices"
           git push origin HEAD:review/whole-atlas-clinical-audit

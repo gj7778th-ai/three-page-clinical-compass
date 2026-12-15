@@ -620,7 +620,9 @@
   "Services Australia: Medical Evidence for Centrelink forms and assessments",
   "RACGP: A guide to writing medical certificates",
   "Australian Government Department of Social Services: Disability Support Pension information",
-  "Australian Medical Association: Medical certificates and reports guidance"
+  "Australian Medical Association: Medical certificates and reports guidance",
+  "Services Australia, DSP medical evidence rules for health professionals — https://www.servicesaustralia.gov.au/dsp-medical-evidence-rules-for-health-professionals?context=20",
+  "Services Australia, Medical evidence for Disability Support Pension — https://www.servicesaustralia.gov.au/medical-evidence-for-disability-support-pension?context=22276"
  ],
  "presentation": "I need medical evidence for a Disability Support Pension application.",
  "discriminators": [
@@ -940,7 +942,8 @@
  },
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "B",
@@ -1118,6 +1121,124 @@
    "New or worsening health concerns that need care separate from the paperwork.",
    "Immediate safety concerns, including inability to remain safe.",
    "A concern about coercion or abuse requiring a private safety discussion."
+  ],
+  "decisionRows": [
+   {
+    "tier": "common",
+    "condition": "DSP claim evidence",
+    "features": "Patient requests evidence for claim or review",
+    "tests": "Check request, deadline and current medical evidence checklist",
+    "expected": "Relevant records and required evidence identified",
+    "management": "Provide condition-specific factual evidence, treatment and functional impact",
+    "disposition": "Submit through appropriate route with consent; Services Australia determines eligibility"
+   },
+   {
+    "tier": "common",
+    "condition": "Established condition with ongoing functional limitations",
+    "features": "Diagnosis and treatment history documented",
+    "tests": "Review diagnosis, reasonable treatment, stability, prognosis and functional examples",
+    "expected": "Evidence supports or qualifies the current clinical picture",
+    "management": "Describe assistance, variability, frequency and real-world activity limits",
+    "disposition": "Provide supported report; avoid certifying entitlement"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Incomplete diagnostic or treatment evidence",
+    "features": "Records missing or treatment course uncertain",
+    "tests": "Review available reports and obtain relevant records with consent",
+    "expected": "Important gaps remain",
+    "management": "State uncertainty and arrange indicated clinical assessment",
+    "disposition": "Follow-up to complete report; discuss deadlines"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Possible manifest medical eligibility pathway",
+    "features": "Condition may meet a manifest medical rule",
+    "tests": "Check current Services Australia manifest criteria and appropriate evidence",
+    "expected": "Specific pathway may apply",
+    "management": "Provide relevant medical information or designated form if appropriate",
+    "disposition": "Services Australia assesses criteria; coordinate timely evidence"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute clinical or safeguarding concern",
+    "features": "New serious symptoms or unmet urgent care needs",
+    "tests": "Targeted assessment appropriate to findings",
+    "expected": "Urgent issue identified",
+    "management": "Prioritise clinical care over claim paperwork",
+    "disposition": "Arrange urgent referral where indicated"
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Uncertain or inconsistent information",
+    "features": "Different reports, fluctuating function or communication barriers",
+    "tests": "Clarify discrepancies neutrally and seek supporting evidence",
+    "expected": "Evidence may vary with context",
+    "management": "Distinguish patient report, observed findings and professional opinion; avoid unsupported accusations",
+    "disposition": "Document limitations and arrange review if necessary"
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is this a new DSP claim, a review, or a request for further evidence?",
+    "answers": [
+     {
+      "answer": "Claim or review with current request",
+      "pointsTo": "DSP claim evidence",
+      "why": "The purpose determines what evidence is required",
+      "action": "Check the current evidence checklist and deadline"
+     },
+     {
+      "answer": "Established diagnosis and treatment with persistent limitations",
+      "pointsTo": "Established condition with ongoing functional limitations",
+      "why": "Functional evidence should describe everyday effects",
+      "action": "Record treatment, stability, prognosis and specific functional examples"
+     }
+    ]
+   },
+   {
+    "q": "Is evidence incomplete, or might a manifest medical rule apply?",
+    "answers": [
+     {
+      "answer": "Missing reports or unresolved treatment questions",
+      "pointsTo": "Incomplete diagnostic or treatment evidence",
+      "why": "The report should identify uncertainty",
+      "action": "Obtain relevant records and arrange indicated assessment"
+     },
+     {
+      "answer": "Possible manifest eligibility",
+      "pointsTo": "Possible manifest medical eligibility pathway",
+      "why": "A specific medical pathway may apply",
+      "action": "Check current manifest criteria and evidence requirements"
+     }
+    ]
+   },
+   {
+    "q": "Are there urgent health concerns or discrepancies in the evidence?",
+    "answers": [
+     {
+      "answer": "New serious symptoms or risk",
+      "pointsTo": "Acute clinical or safeguarding concern",
+      "why": "Paperwork must not delay care",
+      "action": "Arrange appropriate urgent assessment"
+     },
+     {
+      "answer": "Fluctuation or conflicting information",
+      "pointsTo": "Uncertain or inconsistent information",
+      "why": "Differences do not establish deception",
+      "action": "Clarify and document neutrally; distinguish sources of information"
+     }
+    ]
+   }
   ]
- }
+ },
+ "presentationCategory": "B",
+ "activatedModules": [
+  "certification",
+  "functional",
+  "legal",
+  "counselling",
+  "history"
+ ],
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }
