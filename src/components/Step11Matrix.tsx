@@ -47,8 +47,8 @@ export function Step11Matrix({ rows, masquerades }: { rows: Row[]; masquerades?:
         if (!list.length) return null;
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
-            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.8mm] font-bold text-primary-foreground ${bg}`}>{label}</div>
-            <table className="grid-t w-full">
+            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{label}</div>
+            <table className="grid-t w-full text-[0.8em] leading-[1.18] [&_td]:px-[0.5mm] [&_td]:py-[0.2mm] [&_th]:px-[0.5mm] [&_th]:py-[0.2mm]">
               <thead><tr><th>Condition</th><th>Cardinal features and distinguishing clues</th><th>Investigations → expected positive findings</th><th>Brief management</th><th>Disposition and follow-up</th></tr></thead>
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
