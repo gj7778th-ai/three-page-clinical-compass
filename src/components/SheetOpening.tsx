@@ -22,7 +22,7 @@ export function SheetOpening({ p, triage }: { p: Presentation; triage: boolean }
           <span><b className="text-navy">Setting:</b> General practice / urgent care / telehealth</span>
         </p>
         <p><b className="text-navy">Patients may also say:</b> {otherWordings(raw).map((w) => `“${w}”`).join(" · ")}</p>
-        {triage && <p><b className="text-navy">First decision – well or unwell?</b> <span className="text-sec-red font-semibold">Unwell / unstable → ABCDE, immediate management, escalate (Step 1B).</span> <span className="text-sec-green font-semibold">Well / stable → focused assessment (Step 1A → Step 2).</span></p>}
+        {triage && <p><b className="text-navy">First decision – well or unwell?</b> <span className="text-sec-red font-semibold">Unwell / unstable → ABCDE, immediate management, escalate (Step 1B).</span> <span className="text-sec-green font-semibold">Well / stable → focused assessment (Step 1A → Step 2A).</span></p>}
         {nm.length > 0 && <p className="tight"><b className="text-sec-red">Red flags / not to miss:</b> {nm.join(" · ")}</p>}
       </div>
     </section>
