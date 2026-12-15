@@ -57,3 +57,4 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - Crash Course SBAs/EMQs, Crash Course research, Oxford Assess (specialties, surgery): new narratives and names, shuffled options, matched to AMC / GMC (PLAB) / MCCQE (nac) topics — in progress
 - [x] Owner/editor search for flagged MCQs, EMQs, KFPs (/exam-review)
 - [ ] PRIORITY: finish 22 remaining presentation updates and 22 missing presentations (missing-sheet drafts still running at /tmp/presentation-resume). Seven existing drafts fail import validation and remain excluded; the missing-sheet run skips them to avoid repeat charges. Run7's 8 validated updates are merged; save missing-sheet drafts after completion. Exam-writing runs remain paused while presentations take priority.
+- Done 15 Dec: the 22 failed sheet updates keep their original body with the automatic new top; excluded from template-rewrite retries (KEEP_ORIGINAL).
