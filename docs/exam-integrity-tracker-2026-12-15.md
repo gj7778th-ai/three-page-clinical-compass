@@ -54,7 +54,7 @@ These edits are educational drafts and require independent physician review befo
 
 ## Batch 4 continuation
 
-- [x] Review PESCI-003 through PESCI-006. Add targeted findings and immediate escalation guidance for acute heart failure and high-risk syncope. Physician review pending.
+- [x] Review PESCI-003 through PESCI-008. Add targeted findings and immediate escalation guidance for acute heart failure, high-risk syncope, suspected DVT and pulmonary embolism. Physician review pending.
 - [x] Add task-specific marking drafts for STAMPS-B45-045 and STAMPS-165. The player uses authored criteria when present and retains its existing fallback for other cases.
 - [x] Extend structural checks to the reviewed PESCI cases and the two StAMPS rubrics.
 - [ ] Confirm the latest branch checks, including the StAMPS player changes.
@@ -67,3 +67,5 @@ Sources checked on 15 December 2026
 - NSW acute heart failure standards https://aci.health.nsw.gov.au/networks/cardiac/resources/heart-failure-standards/acute-symptoms-treatment
 - TSANZ acute oxygen position statement https://onlinelibrary.wiley.com/doi/full/10.1111/resp.14218
 - Austroads fitness to drive guidance https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/cardiovascular-conditions/general-assessment-and-management-guidelines
+
+Additional VTE guidance checked https://www.mja.com.au/journal/2019/210/5/new-guidelines-thrombosis-and-haemostasis-society-australia-and-new-zealand
