@@ -63,3 +63,5 @@
 - template-rewrite.mjs: skip and pre-write gate share isComplete(); run in TPL_LIMIT batches to TPL_OUT, then scripts/merge-template-batch.mjs <dir> adds them — why: a wiped long run lost all output on 13 Dec.
 - template-rewrite.mjs background batches must use TPL_OUT=/tmp/tpl/<batch> (background writes into the project are not kept), merged by merge-template-batch.mjs in a foreground call after each batch of ≤50 — why: a direct-write batch of 98 sheets was lost on 14 Dec.
 - Patient-group variant rows: scripts/age-sex-variants.mjs (shared by template-rewrite TPL_VARIANTS mode and merge-template-batch), appended to variantDdx with kind "age-sex" — why: owner 15 Dec 2026, existing rows never change.
+- import-exam-studio.py --drop-blocked drops only NEW MCQs failing the gate; existing-item failures still stop the import — why: one weak draft must not block a whole batch.
+- exam-topic-coverage.mjs: free keyword count of Exam Studio items per college topic and format → /mnt/documents CSV — why: zero AI.

@@ -363,6 +363,11 @@ def main(dirs):
     orig_rw = apply_rewrites(pools)
     import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
     blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
+    if blocking and DROP_BLOCKED and not REPORT_ONLY:
+        snap = cmb.snapshot(OUT); bad = {k for k, r in blocking if k not in snap}
+        if len(bad) == len({k for k, _ in blocking}):
+            for pk in [pk for pk, it in pools["mcq"].items() if (it.get("repair_key") or str(it.get("id"))) in bad]: pools["mcq"].pop(pk)
+            print(f"Dropped {len(bad)} new MCQs failing the quality gate"); blocking = []
     if blocking and not REPORT_ONLY: sys.exit("MCQ check failed: import stopped, Exam Studio unchanged (use --report-only to inspect)")
     if REPORT_ONLY: sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
@@ -406,4 +411,5 @@ if __name__ == "__main__":
     with open("/tmp/exam-studio-import.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         REPORT_ONLY = "--report-only" in sys.argv
-        main([a for a in sys.argv[1:] if a != "--report-only"])
+        DROP_BLOCKED = "--drop-blocked" in sys.argv  # drop only NEW items failing the gate; existing items still stop the import
+        main([a for a in sys.argv[1:] if a not in ("--report-only", "--drop-blocked")])
