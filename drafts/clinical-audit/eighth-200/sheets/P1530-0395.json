@@ -1,0 +1,994 @@
+{
+  "id": "p-395",
+  "number": 395,
+  "title": "Doctor, I take medicines prescribed by several different doctors.",
+  "shortTitle": "Polypharmacy Management",
+  "subtitle": "Medication review, reconciliation, and deprescribing in the context of multi-provider care",
+  "objectives": [
+    "Perform comprehensive medication reconciliation to identify all current agents",
+    "Identify potential drug-drug interactions and prescribing cascades",
+    "Assess for medication-related adverse effects and non-adherence",
+    "Apply evidence-based deprescribing tools (e.g., Beers or STOPP/START criteria)",
+    "Coordinate care between specialists to minimize therapeutic duplication"
+  ],
+  "triage": {
+    "abcde": [
+      {
+        "letter": "A",
+        "label": "Airway",
+        "detail": "Assess for angioedema (ACEi) or sedation-related compromise."
+      },
+      {
+        "letter": "B",
+        "label": "Breathing",
+        "detail": "Wheeze (Beta-blockers/NSAIDs), respiratory depression (Opioids/Benzos)."
+      },
+      {
+        "letter": "C",
+        "label": "Circulation",
+        "detail": "Bradycardia, orthostatic hypotension (Antihypertensives), arrythmias (QTc drugs)."
+      },
+      {
+        "letter": "D",
+        "label": "Disability",
+        "detail": "Confusion/Delirium (Anticholinergics), falls risk, GCS assessment."
+      },
+      {
+        "letter": "E",
+        "label": "Exposure",
+        "detail": "Bruising (Anticoagulants), rashes, signs of serotonin syndrome (SSRI/SNRI)."
+      }
+    ],
+    "call000": [
+      "Acute confusion or delirium (potential serotonin syndrome or anticholinergic toxicity)",
+      "Severe symptomatic bradycardia or heart block",
+      "Signs of major internal bleeding (haematemesis, melaena, severe pallor)",
+      "Anaphylaxis or angioedema",
+      "Respiratory depression or decreased conscious state from overdose/interaction",
+      "Serotonin syndrome: Hyperthermia, rigidity, autonomic instability",
+      "Falls with significant head injury or suspected fracture"
+    ]
+  },
+  "history": {
+    "mnemonic": "PHARM",
+    "items": [
+      {
+        "letter": "P",
+        "label": "Purpose",
+        "question": "Do you know what each of your medicines is for?"
+      },
+      {
+        "letter": "H",
+        "label": "History",
+        "question": "Have you recently started, stopped, or changed any doses?"
+      },
+      {
+        "letter": "A",
+        "label": "Adherence",
+        "question": "How do you remember to take them? Do you ever miss doses?"
+      },
+      {
+        "letter": "R",
+        "label": "Reactions",
+        "question": "Are you experiencing any new symptoms like dizziness, dry mouth, or fatigue?"
+      },
+      {
+        "letter": "M",
+        "label": "Mistakes",
+        "question": "Are any of these medicines for the same condition but prescribed by different doctors?"
+      }
+    ]
+  },
+  "riskFactors": [
+    {
+      "group": "Demographic",
+      "detail": "Age >75, living alone, recent hospital discharge, cognitive impairment."
+    },
+    {
+      "group": "Clinical",
+      "detail": "Chronic kidney disease (CKD), liver failure, multiple comorbidities (DM, CHF, COPD)."
+    },
+    {
+      "group": "Medication Load",
+      "detail": "Taking >5 regular medications, high-risk drugs (Warfarin, Digoxin, Insulin, Opioids)."
+    },
+    {
+      "group": "Health System",
+      "detail": "Multiple prescribing specialists, frequent pharmacy changes, low health literacy."
+    }
+  ],
+  "examination": [
+    {
+      "area": "General",
+      "detail": "Assess cognitive function (Mini-ACE), gait stability, and frailty (Frail scale)."
+    },
+    {
+      "area": "Vitals",
+      "detail": "Lying and standing BP (orthostatic hypotension), Heart Rate (bradycardia)."
+    },
+    {
+      "area": "Skin",
+      "detail": "Check for bruising, petechiae, or stasis dermatitis (calcium channel blocker oedema)."
+    },
+    {
+      "area": "Neurological",
+      "detail": "Assess for tremor, parkinsonism (prochlorperazine), or peripheral neuropathy."
+    },
+    {
+      "area": "Oral",
+      "detail": "Dry mouth (anticholinergic burden), gingival hyperplasia (phenytoin/CCBs)."
+    },
+    {
+      "area": "Abdomen",
+      "detail": "Palpate for epigastric tenderness (NSAID-related gastropathy)."
+    }
+  ],
+  "investigations": [
+    {
+      "test": "Medication Reconciliation",
+      "detail": "Gold standard: 'Brown bag' review of all physical containers including OTC/Herbal."
+    },
+    {
+      "test": "UEC / eGFR",
+      "detail": "Assess renal clearance for dose adjustments (DOACs, Metformin, Digoxin)."
+    },
+    {
+      "test": "LFTs",
+      "detail": "Check for drug-induced liver injury or impaired metabolism."
+    },
+    {
+      "test": "ECG",
+      "detail": "Monitor QTc interval (Antipsychotics, Antibiotics) and PR interval (Beta-blockers)."
+    }
+  ],
+  "riskTool": {
+    "name": "Anticholinergic Burden (ACB) Scale",
+    "columns": [
+      "Score",
+      "Risk Level",
+      "Common Examples"
+    ],
+    "rows": [
+      [
+        "1",
+        "Mild",
+        "Atenolol, Citalopram, Furosemide, Ranitidine"
+      ],
+      [
+        "2",
+        "Moderate",
+        "Amantadine, Cetirizine, Carbamazepine"
+      ],
+      [
+        "3",
+        "Severe",
+        "Amitriptyline, Oxybutynin, Chlorpromazine, Promethazine"
+      ]
+    ],
+    "actions": [
+      {
+        "band": "Total Score >=3",
+        "action": "Clinically significant increased risk of falls, confusion, and all-cause mortality."
+      }
+    ]
+  },
+  "pathway": [
+    "Gather all medications including specialist prescriptions, OTC, and supplements.",
+    "Verify the 'current list' using My Health Record and pharmacy dispensing history.",
+    "Identify 'High Risk' medications and indications for each.",
+    "Apply STOPP/START criteria to identify inappropriate medications.",
+    "Discuss deprescribing priorities with the patient, starting with one drug at a time.",
+    "Communicate changes to all relevant specialists and the community pharmacist."
+  ],
+  "differentials": {
+    "common": [
+      "Therapeutic duplication (two brands of same generic class)",
+      "Prescribing cascade (treating a side effect as a new medical condition)",
+      "Suboptimal monitoring (e.g., long-term PPI without ongoing indication)",
+      "Drug-drug interactions causing new symptoms (e.g., NSAID + ACEi reducing GFR)",
+      "Medication non-adherence due to complexity or cost"
+    ],
+    "lessCommon": [
+      "Serotonin syndrome (SSRI + Tramadol + St John's Wort)",
+      "Anticholinergic toxicity (Amitriptyline + Urinary antispasmodic)",
+      "Lithium toxicity due to diuretic/NSAID introduction",
+      "Digoxin toxicity exacerbated by hypokalaemia from diuretics"
+    ],
+    "rare": [
+      "P450 enzyme induction/inhibition leading to breakthrough seizures or toxicity",
+      "Drug-induced SLE or vasculitis",
+      "Severe drug-induced parkinsonism masquerading as neurodegeneration"
+    ]
+  },
+  "conditionMgmt": [
+    {
+      "condition": "Polypharmacy Review",
+      "medicines": "Consolidate to once-daily dosing where possible. Use Dose Administration Aids (DAA).",
+      "sideEffects": "Withdrawal syndromes (e.g., SSRI discontinuation, Beta-blocker rebound).",
+      "contraindications": "Do not stop steroids or anticonvulsants abruptly.",
+      "monitoring": "Follow-up in 2 weeks after any drug cessation."
+    },
+    {
+      "condition": "Deprescribing PPIs",
+      "medicines": "Step down from BD to daily, then PRN, then cease.",
+      "sideEffects": "Rebound acid hypersecretion.",
+      "contraindications": "Barrett’s oesophagus, high-risk bleeding ulcers.",
+      "monitoring": "Return of dyspepsia symptoms."
+    },
+    {
+      "condition": "Deprescribing Benzodiazepines",
+      "medicines": "Taper dose by 10-25% every 2 weeks.",
+      "sideEffects": "Insomnia, anxiety, tremor, seizures (if too rapid).",
+      "contraindications": "Severe unstable psychiatric illness.",
+      "monitoring": "Withdrawal Scale (CIWA-B)."
+    }
+  ],
+  "chronicPrevention": [
+    "Annual Home Medicines Review (HMR) by a consultant pharmacist (MBS Item 900).",
+    "Maintain a single 'Gold Standard' medication list in the GP software.",
+    "Use a single pharmacy to allow for automatic interaction screening.",
+    "Avoid 'Start low, go slow' for new medications in elderly patients.",
+    "Review the necessity of every medication at every chronic disease management visit."
+  ],
+  "drugs": [
+    {
+      "drug": "Aspirin",
+      "class": "Antiplatelet",
+      "indication": "CVD prevention",
+      "dose": "100mg daily",
+      "sideEffects": "GI bleed, bruising",
+      "contraindications": "Active ulcer",
+      "interactions": "NSAIDs, Anticoagulants",
+      "monitoring": "FBC, GI symptoms",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Pantoprazole",
+      "class": "PPI",
+      "indication": "GORD / Ulcer protection",
+      "dose": "20-40mg daily",
+      "sideEffects": "B12 deficiency, fractures",
+      "contraindications": "Hypersensitivity",
+      "interactions": "Reduces absorption of some drugs",
+      "monitoring": "Review need at 8 weeks",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Amitriptyline",
+      "class": "TCA",
+      "indication": "Neuropathic pain / Sleep",
+      "dose": "10-25mg nocte",
+      "sideEffects": "Sedation, dry mouth, falls",
+      "contraindications": "Heart block, recovery post-MI",
+      "interactions": "Other anticholinergics",
+      "monitoring": "Postural BP, ECG",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Metoprolol",
+      "class": "Beta-blocker",
+      "indication": "HTN / CAD",
+      "dose": "25-50mg BD",
+      "sideEffects": "Fatigue, bradycardia",
+      "contraindications": "Asthma, heart block",
+      "interactions": "Verapamil, Diltiazem",
+      "monitoring": "HR, BP",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Oxybutynin",
+      "class": "Antimuscarinic",
+      "indication": "Urge incontinence",
+      "dose": "2.5-5mg BD",
+      "sideEffects": "Confusion, constipation",
+      "contraindications": "Glaucoma, urinary retention",
+      "interactions": "High ACB score drugs",
+      "monitoring": "Cognitive status",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Rivastigmine",
+      "class": "Cholinesterase inhibitor",
+      "indication": "Alzheimer's",
+      "dose": "Patch 4.6-9.5mg/24h",
+      "sideEffects": "Nausea, bradycardia",
+      "contraindications": "Severe arrhythmias",
+      "interactions": "Anticholinergics (antagonise effect)",
+      "monitoring": "MMSE/ACE-III",
+      "pbs": "PBS Authority"
+    },
+    {
+      "drug": "Ramipril",
+      "class": "ACE Inhibitor",
+      "indication": "HTN / Heart Failure",
+      "dose": "2.5-10mg daily",
+      "sideEffects": "Cough, hyperkalaemia",
+      "contraindications": "Angioedema, pregnancy",
+      "interactions": "NSAIDs, K-sparing diuretics",
+      "monitoring": "UEC (renal function)",
+      "pbs": "PBS General"
+    },
+    {
+      "drug": "Metformin",
+      "class": "Biguanide",
+      "indication": "Type 2 Diabetes",
+      "dose": "500mg-1g BD",
+      "sideEffects": "GI upset, B12 deficiency",
+      "contraindications": "eGFR <30",
+      "interactions": "Iodinated contrast",
+      "monitoring": "HbA1c, eGFR",
+      "pbs": "PBS General"
+    }
+  ],
+  "interactionAlerts": [
+    "Triple Whammy: ACEi/ARB + Diuretic + NSAID (high risk of AKI).",
+    "Serotonin Toxicity: Combination of SSRI, SNRI, Tramadol, or MAOIs.",
+    "Anticholinergic Overload: Using TCA, bladder stabilizers, and sedating antihistamines simultaneously.",
+    "Warfarin + Antibiotics: Most antibiotics increase INR (especially Metronidazole/trimethoprim-sulfamethoxazole).",
+    "Digoxin + Claritromycin: Increases digoxin levels and risk of toxicity."
+  ],
+  "specialPopulations": [
+    {
+      "group": "Elderly",
+      "advice": "Higher sensitivity to CNS side effects; lower renal clearance; increased risk of orthostatic hypotension."
+    },
+    {
+      "group": "Cognitive Impairment",
+      "advice": "Simplify regimens; involve carers; use Webster packs; avoid anticholinergics."
+    },
+    {
+      "group": "Palliative Care",
+      "advice": "Prioritize comfort; cease preventative medications (statins, vitamins) that lack immediate benefit."
+    },
+    {
+      "group": "Neonates and infants",
+      "advice": "Reconcile medicines with caregivers and all treating services, including compounded and over-the-counter products. Check doses against current weight, age and renal function, and clarify each prescriber’s instructions."
+    },
+    {
+      "group": "Children",
+      "advice": "Ask the child and caregiver about medicines supplied by specialists, hospitals and other GPs. Check current weight-based doses, formulations and any duplicate treatments."
+    },
+    {
+      "group": "Adolescents",
+      "advice": "Offer confidential time to discuss medicines obtained from other clinicians, including sexual health and mental health treatments. Assess decision-making capacity and agree on what information can be shared with caregivers."
+    },
+    {
+      "group": "Pregnancy and breastfeeding",
+      "advice": "Ask about pregnancy, plans for pregnancy and breastfeeding when reconciling medicines from all prescribers. Review maternal and infant risks before changing treatment; advise against stopping essential medicines without a plan."
+    },
+    {
+      "group": "Aboriginal and Torres Strait Islander peoples",
+      "advice": "Offer culturally safe care and, with permission, involve an Aboriginal and Torres Strait Islander health worker or practitioner. Reconcile medicines across services, including Aboriginal community-controlled health services, without making assumptions about medicine use."
+    },
+    {
+      "group": "Migrants, refugees and people needing interpreters",
+      "advice": "Offer a professional interpreter and ask about medicines obtained overseas, traditional remedies and products with unfamiliar brand names. Confirm the active ingredients and provide a medicine list in an accessible language or format."
+    },
+    {
+      "group": "Rural and remote patients",
+      "advice": "With consent, coordinate the medicine list with visiting specialists, telehealth providers and local pharmacists. Check access to prescriptions, medicine supply and required monitoring between appointments."
+    },
+    {
+      "group": "People with disability",
+      "advice": "Use accessible communication and supported decision-making as needed, involving a support person with the patient’s consent. Check whether formulations, packaging and administration arrangements are usable and consistent across prescribers."
+    },
+    {
+      "group": "LGBTIQ+ people",
+      "advice": "Ask respectfully about all treatments, including gender-affirming hormones or HIV prevention and treatment where relevant, and check for interactions. Discuss confidentiality before contacting other prescribers or sharing the medicine list."
+    }
+  ],
+  "patientEducation": [
+    "Always bring all your medicines (in their boxes) to every GP and specialist appointment.",
+    "Use only one pharmacy for all your prescriptions.",
+    "Do not start over-the-counter supplements or herbal remedies without checking with your GP first.",
+    "If you feel dizzy when standing or more confused, it could be your medicines—tell your doctor.",
+    "A 'Medication List' card for your wallet is helpful for emergency doctors."
+  ],
+  "followUp": [
+    "Review in 2-4 weeks after any medication change or deprescribing attempt.",
+    "Annual Home Medicines Review (HMR) for all patients on >5 medications.",
+    "Repeat blood tests (UEC/LFTs) within 7-14 days of changing ACEi, diuretics, or NSAIDs.",
+    "Check BP at every visit to ensure target is met without causing orthostasis."
+  ],
+  "referral": [
+    {
+      "specialist": "Consultant Pharmacist",
+      "when": "For Home Medicines Review (HMR) to identify interactions and adherence issues."
+    },
+    {
+      "specialist": "Geriatrician",
+      "when": "For patients with complex frailty, cognitive decline, or falls related to polypharmacy."
+    },
+    {
+      "specialist": "Original Prescriber",
+      "when": "Consult specialists before stopping medications they initiated (e.g., Cardiology for DAPT)."
+    }
+  ],
+  "takeHome": [
+    "Polypharmacy is a major cause of preventable hospitalisation in Australia.",
+    "Every new symptom in an elderly patient should be considered a drug side effect until proven otherwise.",
+    "Prescribing is easy, deprescribing is hard—do it slowly and one drug at a time.",
+    "Medication reconciliation is the first step in every consultation for complex patients."
+  ],
+  "safetyNet": [
+    "Provide a written plan if stopping a medication (what to watch for).",
+    "Advise to restart the previous dose and call the GP if withdrawal symptoms occur.",
+    "Ensure the pharmacist is aware of all changes to avoid dispensing old scripts."
+  ],
+  "references": [
+    "RACGP Red Book 9th Ed: Guidelines for preventive activities in general practice",
+    "Therapeutic Guidelines: Deprescribing and Polypharmacy, 2023",
+    "Australian Medicines Handbook (AMH) Aged Care Companion",
+    "AJGP: Deprescribing in general practice, 2020",
+    "NPS Medicinewise: Managing polypharmacy in older people",
+    "STOPP/START criteria for potentially inappropriate prescribing in older people"
+  ],
+  "presentation": "Doctor, i take medicines prescribed by several different doctors.",
+  "discriminators": [
+    {
+      "cause": "Drug-Drug Interaction",
+      "question": "Did symptoms start shortly after a new specialist prescription or OTC med?",
+      "positive": "Yes - e.g., started NSAID and now ankles are swollen",
+      "followUp": "Check UEC and BP; identify offending agents"
+    },
+    {
+      "cause": "Anticholinergic Burden",
+      "question": "Do you have dry mouth, constipation, blurry vision, or new confusion?",
+      "positive": "Yes - several scores on ACB scale",
+      "followUp": "Calculate ACB score; trial reduction of non-essential agents"
+    },
+    {
+      "cause": "Orthostatic Hypotension",
+      "question": "Do you feel dizzy or lightheaded only when you stand up quickly?",
+      "positive": "Yes",
+      "followUp": "Perform lying and standing BP; review antihypertensive/diuretic load"
+    },
+    {
+      "cause": "Therapeutic Duplication",
+      "question": "Are you taking two pills for the same thing (e.g., two different blood thinners)?",
+      "positive": "Yes - prescribed by different clinics",
+      "followUp": "Reconcile lists; contact specialists to confirm primary choice"
+    },
+    {
+      "cause": "Non-Adherence",
+      "question": "Do you find the number of pills overwhelming or too expensive?",
+      "positive": "Yes",
+      "followUp": "Simplify regimen; consider PBS Safety Net and DAAs"
+    }
+  ],
+  "positiveFindings": {
+    "exam": [
+      {
+        "sign": "Postural BP drop >20/10 mmHg",
+        "suggests": "Over-medication with antihypertensives/diuretics",
+        "sn": "Sn 30-50%",
+        "sp": "Sp 70-80%",
+        "lr": "LR+ 1.9"
+      },
+      {
+        "sign": "Pinpoint pupils / Low RR",
+        "suggests": "Opioid toxicity",
+        "sn": "Sn 90%",
+        "sp": "Sp 95%",
+        "lr": "LR+ 18"
+      },
+      {
+        "sign": "Extensive bruising",
+        "suggests": "Excessive anticoagulation / DAPT",
+        "sn": "Sn 25%",
+        "sp": "Sp 90%",
+        "lr": "LR+ 2.5"
+      },
+      {
+        "sign": "Tremor / Rigidity",
+        "suggests": "Drug-induced parkinsonism",
+        "sn": "Sn 79-90%",
+        "sp": "Sp 60-75%",
+        "lr": "LR+ 3.0"
+      }
+    ],
+    "ecg": [
+      {
+        "finding": "Prolonged QTc >470ms (M) / >480ms (F)",
+        "suggests": "Increased risk of Torsades (multi-drug effect)"
+      },
+      {
+        "finding": "First-degree heart block / Bradycardia",
+        "suggests": "Beta-blocker / CCB effect"
+      }
+    ],
+    "bloods": [
+      {
+        "test": "Creatinine / eGFR",
+        "result": "Declining",
+        "suggests": "Drug-induced AKI (NSAIDs/ACEi)"
+      },
+      {
+        "test": "Serum Sodium",
+        "result": "Hyponatraemia",
+        "suggests": "SSRI or Diuretic side effect (SIADH)"
+      },
+      {
+        "test": "INR",
+        "result": "Supratherapeutic",
+        "suggests": "Interaction with Warfarin"
+      }
+    ],
+    "imaging": []
+  },
+  "ecgPatterns": [],
+  "homeRemedies": [
+    "Use a medication diary to track doses",
+    "Set alarms on a smartphone for reminder",
+    "Store all medicines in one location, away from heat/damp",
+    "Discard expired medications at the pharmacy"
+  ],
+  "homeCare": [
+    "Dose Administration Aid (Webster Pack) filled by pharmacy",
+    "Home Medicines Review by consultant pharmacist",
+    "Simplified written medication chart (e.g., NPS Medicinewise form)",
+    "Engagement of home nursing for medication administration if frail"
+  ],
+  "procedures": [
+    {
+      "procedure": "Medication Reconciliation",
+      "indication": "Every visit for patients with >5 meds"
+    },
+    {
+      "procedure": "Formal Deprescribing",
+      "indication": "Presence of inappropriate meds or adverse effects"
+    }
+  ],
+  "gpDomains": {
+    "healthChecks": [
+      "MBS Item 900: Home Medicines Review (HMR) - GP referral to pharmacist.",
+      "MBS Item 705: Health Assessment for 75+ (includes medication review)."
+    ],
+    "carePlan": [
+      "MBS Item 721/723: GP Management Plan & TCAs including pharmacist and specialists.",
+      "MBS Item 732: Review of GPMP/TCA every 3-6 months."
+    ],
+    "immunisations": [
+      "Ensure current Influenza and Pneumococcal status as many polypharmacy patients are high risk."
+    ],
+    "screening": [
+      "Cognitive screening (Mini-ACE) for all patients with high anticholinergic burden.",
+      "Falls risk assessment for patients on >4 medications."
+    ],
+    "gpAids": [
+      "Beers Criteria for potentially inappropriate medication use in older adults.",
+      "STOPP/START Toolkit.",
+      "Medication Dashboard in clinical software."
+    ],
+    "populationHealth": [
+      "MBS Item 900: Domiciliary Medication Management Review (HMR) to coordinate pharmacists and multiple prescribers.",
+      "MBS Item 705/707: Over 75 Health Assessment to screen for polypharmacy (>5 meds) and falls risk.",
+      "BowelScreen: Ensure regular screening as polypharmacy (anticoagulants/NSAIDs) can complicate GI bleeding interpretations.",
+      "Recall systems for chronic disease monitoring (UEC/HbA1c/LFTs) in patients on multiple high-risk medications."
+    ],
+    "depressionScreening": [
+      "Elderly patients or those with chronic pain on >5 medications: Screen with PHQ-9 or GDS-15.",
+      "A positive score (PHQ-9 ≥ 10) triggers a Mental Health Treatment Plan (MHTP) and review of CNS-active medications."
+    ]
+  },
+  "masquerades": [
+    {
+      "masquerade": "Anaemia (Iron deficiency)",
+      "clue": "Fatigue and exertional dyspnoea not explained by beta-blockers or cardiac history; ferritin low."
+    },
+    {
+      "masquerade": "Hypothyroidism",
+      "clue": "Constipation, bradycardia, and cold intolerance mimicking side effects of CCBs or beta-blockers; TSH elevated."
+    },
+    {
+      "masquerade": "Depression",
+      "clue": "Early morning waking, anhedonia, and psychomotor retardation mistaken for benzodiazepine or sedative side effects."
+    },
+    {
+      "masquerade": "Urinary Tract Infection",
+      "clue": "Acute confusion or worsening cognitive status in elderly mistaken for anticholinergic delirium; positive urinalysis/culture."
+    },
+    {
+      "masquerade": "Alcohol Use Disorder",
+      "clue": "Unexplained hypertension, GGT elevation, or macrocytosis interfering with medication metabolism (CYP450)."
+    }
+  ],
+  "notToBeMissed": [
+    {
+      "condition": "Serotonin Syndrome",
+      "why": "Fatal autonomic instability and neuromuscular hyperactivity caused by polypharmacy (e.g. SSRI + Tramadol).",
+      "ruleOut": "Physical exam for hyperreflexia, clonus, and tremor; review Hunter Serotonin Toxicity Criteria."
+    },
+    {
+      "condition": "Acute Kidney Injury (Triple Whammy)",
+      "why": "Concurrent ACEi/ARB + Diuretic + NSAID leads to rapid renal failure.",
+      "ruleOut": "Urea, Electrolytes, and Creatinine (UEC) for eGFR drop."
+    },
+    {
+      "condition": "Anticholinergic Toxicity",
+      "why": "Causes acute delirium, urinary retention, and falls in older adults.",
+      "ruleOut": "Calculate Anticholinergic Burden (ACB) score and clinical assessment of pupil size/skin moisture."
+    },
+    {
+      "condition": "Lithium/Digoxin Toxicity",
+      "why": "Narrow therapeutic window medications prone to toxicity when new drugs (Diuretics/NSAIDs) are added.",
+      "ruleOut": "Serum drug levels and ECG (for arrhythmias or characteristic ST sagging)."
+    },
+    {
+      "condition": "Severe Drug-Induced Parkinsonism",
+      "why": "Antipsychotics or anti-emetics (Metoclopramide) causing reversible but debilitating motor signs.",
+      "ruleOut": "Medication timeline review showing onset of rigidity/tremor post-introduction of dopamine antagonist."
+    }
+  ],
+  "drugSexHistory": [
+    {
+      "topic": "Alcohol Intake",
+      "ask": "\"How many standard drinks of alcohol do you have in a typical week? I ask because alcohol can change how your other medications work in your liver.\"",
+      "why": "Alcohol induces/inhibits CYP450 enzymes and increases sedation risks."
+    },
+    {
+      "topic": "Complementary Medicines",
+      "ask": "\"Are you taking any vitamins, herbal supplements, or things like St John's Wort? Some of these can have serious interactions with your prescriptions.\"",
+      "why": "St John's Wort is a potent enzyme inducer; minerals (Calcium/Iron) bind to other drugs (Thyroxine/Antibiotics)."
+    },
+    {
+      "topic": "Sexual Function",
+      "ask": "\"Have you noticed any changes in your sexual desire or function since starting these new tablets? Some medications can cause these side effects.\"",
+      "why": "Beta-blockers, SSRIs, and diuretics are common causes of erectile dysfunction and low libido."
+    },
+    {
+      "topic": "Over-the-counter NSAIDs",
+      "ask": "\"Do you ever take anti-inflammatories like ibuprofen or diclofenac for aches and pains without a prescription?\"",
+      "why": "Critical to identify 'Triple Whammy' risk in patients already on ACEi and diuretics."
+    }
+  ],
+  "aiDrafted": [
+    "specialPopulations",
+    "template"
+  ],
+  "template": {
+    "template": "A",
+    "historyQuestions": [
+      {
+        "area": "Current medicines",
+        "q": "What do you actually take, including doses, timing, injections, patches and medicines taken only as needed? Can you bring the containers?",
+        "why": "Establish actual use rather than relying on prescription records."
+      },
+      {
+        "area": "Prescribers and changes",
+        "q": "Which clinicians prescribe each medicine, and has anything been started, stopped or changed after a recent admission or appointment?",
+        "why": "Identify discrepancies and changes requiring coordination."
+      },
+      {
+        "area": "Purpose",
+        "q": "What do you understand each medicine is for, and which ones seem to help or concern you?",
+        "why": "Identify unclear indications and patient priorities."
+      },
+      {
+        "area": "Non-prescription exposure",
+        "q": "Do you use pharmacy pain medicines, vitamins, herbal products, medicines from overseas or someone else's medicines?",
+        "why": "Identify unrecorded agents, including NSAIDs and interaction risks."
+      },
+      {
+        "area": "Adherence and access",
+        "q": "Walk me through a usual day: which doses are missed, doubled or difficult to obtain or afford?",
+        "why": "Find practical and intentional barriers without judgement."
+      },
+      {
+        "area": "Administration",
+        "q": "Who manages your medicines, and are labels, packaging, swallowing or a dose administration aid difficult to manage?",
+        "why": "Identify support and formulation needs."
+      },
+      {
+        "area": "Onset and course",
+        "q": "Have any new symptoms appeared or changed after a medicine or dose change, or after stopping one?",
+        "why": "Assess a possible adverse effect or withdrawal."
+      },
+      {
+        "area": "Dizziness and falls",
+        "q": "Do you become light-headed when standing, faint or fall, and has this changed since a medicine change?",
+        "why": "Assess postural symptoms and injury risk."
+      },
+      {
+        "area": "Bleeding",
+        "q": "Have you had black stools, vomiting blood, unusual bruising or bleeding, particularly while taking a blood thinner or anti-inflammatory?",
+        "why": "Identify possible major bleeding."
+      },
+      {
+        "area": "Sedation and confusion",
+        "q": "Have you or someone close to you noticed new drowsiness, confusion, memory difficulty or slowed breathing?",
+        "why": "Identify potentially serious central nervous system effects."
+      },
+      {
+        "area": "Autonomic and neuromuscular symptoms",
+        "q": "Have you developed fever, sweating, diarrhoea, agitation, shaking or muscle jerks after a medicine change?",
+        "why": "Look for serotonin toxicity."
+      },
+      {
+        "area": "Anticholinergic symptoms",
+        "q": "Have you developed dry mouth, blurred vision, constipation or difficulty passing urine?",
+        "why": "Assess anticholinergic effects and retention."
+      },
+      {
+        "area": "Functional impact and goals",
+        "q": "How do the medicines and any symptoms affect sleep, driving, work and daily activities? What matters most to you?",
+        "why": "Guide a shared and practical review."
+      },
+      {
+        "area": "Alcohol, pregnancy and communication",
+        "q": "How much alcohol do you drink, could you be pregnant or breastfeeding, and whom may we contact about your medicines?",
+        "why": "Identify safety risks and agree on information sharing."
+      }
+    ],
+    "questionLinks": [
+      {
+        "q": "Did symptoms begin after a new prescription or non-prescription medicine?",
+        "answers": [
+          {
+            "answer": "Yes",
+            "pointsTo": "Possible adverse effect or interaction",
+            "why": "A temporal relationship helps identify a suspect agent but does not establish causation."
+          },
+          {
+            "answer": "No, or uncertain",
+            "pointsTo": "Other medication problems or an independent illness",
+            "why": "Review the complete list and assess alternative diagnoses."
+          }
+        ]
+      },
+      {
+        "q": "Are two prescribers supplying the same active ingredient or medicines with the same intended effect?",
+        "answers": [
+          {
+            "answer": "Yes",
+            "pointsTo": "Possible therapeutic duplication",
+            "why": "Different brands or uncommunicated changes can lead to unintended double dosing."
+          }
+        ]
+      },
+      {
+        "q": "Is there new fever, agitation and muscle jerking after a serotonergic medicine change?",
+        "answers": [
+          {
+            "answer": "Yes",
+            "pointsTo": "Serotonin toxicity",
+            "why": "Clonus and hyperreflexia with serotonergic exposure are concerning; severe illness requires emergency care.",
+            "action": "ED now for suspected significant toxicity; call 000 for hyperthermia, rigidity, marked agitation or altered consciousness."
+          }
+        ]
+      },
+      {
+        "q": "Do fatigue and constipation persist without a clear relationship to medicine changes?",
+        "answers": [
+          {
+            "answer": "Yes",
+            "pointsTo": "Consider hypothyroidism, iron deficiency or depression",
+            "why": "An independent illness may resemble an adverse medicine effect."
+          }
+        ]
+      },
+      {
+        "q": "Are you taking two pills for the same thing (e.g., two different blood thinners)?",
+        "answers": [
+          {
+            "answer": "Yes - prescribed by different clinics",
+            "pointsTo": "Therapeutic duplication",
+            "why": "Different packaging or separate prescribers obscure the duplication; some combinations are intentional.",
+            "action": "Resolve promptly; same-day assessment if a high-risk medicine may have been double-dosed."
+          }
+        ]
+      }
+    ],
+    "investigationRationale": [
+      {
+        "test": "Medication reconciliation with containers, dispensing history and shared records",
+        "why": "Identify actual use, indications, discrepancies and high-risk combinations.",
+        "positive": "An unintended duplicate, conflicting instruction or unrecorded medicine.",
+        "changes": "Clarify with the patient and prescribers; issue and share a corrected list."
+      },
+      {
+        "test": "Urea, electrolytes and creatinine",
+        "why": "Assess renal function and electrolytes when renal-risk medicines or toxicity are suspected.",
+        "positive": "A creatinine rise from baseline, hyperkalaemia or another electrolyte disturbance.",
+        "changes": "Assess severity, review renal-risk medicines and arrange urgent care if clinically indicated."
+      },
+      {
+        "test": "Lying and standing blood pressure",
+        "why": "Assess dizziness or falls associated with standing.",
+        "positive": "A sustained fall in systolic pressure of at least 20 mmHg or diastolic pressure of at least 10 mmHg within three minutes of standing.",
+        "changes": "Review contributing medicines and hydration while assessing other causes."
+      },
+      {
+        "test": "ECG",
+        "why": "Assess symptomatic bradycardia, conduction disturbance or suspected digoxin toxicity.",
+        "positive": "Bradycardia, atrioventricular block or another arrhythmia.",
+        "changes": "Arrange urgent assessment according to symptoms and rhythm."
+      },
+      {
+        "test": "Lithium concentration",
+        "why": "Assess suspected toxicity or monitoring needs, interpreting the sampling time and renal function.",
+        "positive": "An elevated concentration or a level inconsistent with the prescribed regimen; toxicity can occur despite a therapeutic level.",
+        "changes": "Withhold lithium and arrange urgent assessment if toxicity is suspected; do not delay transfer for results."
+      },
+      {
+        "test": "Digoxin concentration",
+        "why": "Support assessment of suspected toxicity, with the sample timing documented.",
+        "positive": "An elevated concentration measured at least six hours after a dose; toxicity can occur within the usual therapeutic range.",
+        "changes": "Withhold digoxin and arrange urgent assessment if toxicity is suspected."
+      },
+      {
+        "test": "Full blood count, ferritin and TSH when clinically indicated",
+        "why": "Investigate fatigue or constipation not adequately explained by medicines.",
+        "positive": "Anaemia with low ferritin, or elevated TSH with low free T4.",
+        "changes": "Investigate and manage iron deficiency or hypothyroidism rather than attributing symptoms solely to medicines."
+      }
+    ],
+    "ddxRows": [
+      {
+        "tier": "common",
+        "condition": "Therapeutic duplication",
+        "features": "Two products contain the same active ingredient or have an unintentionally duplicated therapeutic role.",
+        "discriminator": "Different packaging or separate prescribers obscure the duplication; some combinations are intentional.",
+        "tests": "Reconcile containers, dispensing records and prescriber plans.",
+        "expected": "An unintended duplicate or conflicting dose instruction.",
+        "management": "Confirm the intended regimen with the relevant prescribers; remove the unintended duplicate and update prescriptions and the medicine list.",
+        "disposition": "Resolve promptly; same-day assessment if a high-risk medicine may have been double-dosed."
+      },
+      {
+        "tier": "common",
+        "condition": "Prescribing cascade",
+        "features": "A new medicine has been added to treat a symptom that began after another medicine.",
+        "discriminator": "The symptom's timing and known adverse-effect profile suggest the first medicine as a cause.",
+        "tests": "Clinical diagnosis – no routine investigations required.",
+        "expected": "A plausible sequence of exposure, symptom and subsequent prescribing.",
+        "management": "Discuss reducing or changing the suspected causative medicine and reassess the need for the second medicine; do not stop essential treatment without a plan.",
+        "disposition": "GP review within 1–2 weeks after a change, or sooner if symptoms worsen."
+      },
+      {
+        "tier": "common",
+        "condition": "Proton pump inhibitor use without a current indication",
+        "features": "Long-term acid suppression continues after the original indication has resolved or is unclear.",
+        "discriminator": "No ongoing indication is found after checking ulcer-bleeding risk and specialist plans.",
+        "tests": "Clinical diagnosis – no routine investigations required.",
+        "expected": "Reconciliation finds no continuing indication for acid suppression.",
+        "management": "If appropriate, agree on a step-down; for example, pantoprazole 20 mg orally daily may be used as a lower-dose step. Warn about rebound symptoms.",
+        "disposition": "GP review in 2–4 weeks; investigate persistent or alarm symptoms."
+      },
+      {
+        "tier": "common",
+        "condition": "Medication non-adherence due to regimen complexity",
+        "features": "Missed, delayed or double doses occur when schedules, packaging or costs are difficult.",
+        "discriminator": "The patient's account of actual use differs from the intended regimen.",
+        "tests": "Reconcile the regimen and discuss administration without judgement.",
+        "expected": "Specific missed doses or practical barriers are identified.",
+        "management": "Simplify dosing where safe, address cost and access, and offer a pharmacy-packed aid if suitable.",
+        "disposition": "GP or pharmacist review within 1–2 weeks; review sooner for missed high-risk medicines."
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Lithium toxicity",
+        "features": "Coarse tremor, vomiting, diarrhoea, ataxia or confusion in a person taking lithium.",
+        "discriminator": "Recent dehydration, renal impairment or introduction of an NSAID or diuretic increases suspicion.",
+        "tests": "Lithium concentration, electrolytes, creatinine and ECG; document the last dose and sampling time.",
+        "expected": "Elevated lithium or renal impairment may be present; toxicity can occur at a reported therapeutic concentration.",
+        "management": "Withhold lithium and arrange urgent assessment; avoid further interacting medicines and seek specialist advice.",
+        "disposition": "ED now for suspected toxicity; call 000 for severe confusion, collapse or seizures."
+      },
+      {
+        "tier": "uncommon",
+        "condition": "Digoxin toxicity",
+        "features": "Nausea, anorexia, confusion, visual disturbance or bradyarrhythmia in a person taking digoxin.",
+        "discriminator": "Renal decline, hypokalaemia or a new interacting medicine such as clarithromycin increases suspicion.",
+        "tests": "ECG, potassium, creatinine and a timed digoxin concentration.",
+        "expected": "Bradyarrhythmia, electrolyte or renal disturbance, or elevated digoxin; a usual-range concentration does not exclude toxicity.",
+        "management": "Withhold digoxin and seek urgent specialist assessment; treatment depends on rhythm and severity.",
+        "disposition": "ED now if toxicity is suspected, particularly with symptoms or an abnormal rhythm."
+      },
+      {
+        "tier": "rare",
+        "condition": "Enzyme-induction-related breakthrough seizures",
+        "features": "Seizures recur after an enzyme-inducing medicine or herbal product is added to an otherwise stable regimen.",
+        "discriminator": "The timing is compatible with reduced exposure to the affected antiseizure medicine.",
+        "tests": "Review the interaction and, where useful for the specific medicine, obtain a timed antiseizure medicine concentration.",
+        "expected": "An interacting inducer is identified and the affected medicine concentration may be lower than the patient's baseline.",
+        "management": "Seek specialist advice on the interacting agent and antiseizure regimen; do not abruptly stop antiseizure treatment.",
+        "disposition": "Urgent neurology or treating-specialist advice; ED for prolonged, repeated or uncharacteristic seizures or significant injury."
+      },
+      {
+        "tier": "rare",
+        "condition": "Drug-induced lupus",
+        "features": "New arthralgia, myalgia, fever or serositis after exposure to a causative medicine.",
+        "discriminator": "Symptoms develop during exposure to a recognised trigger and improve after its withdrawal; major renal or neurological involvement suggests an alternative diagnosis.",
+        "tests": "ANA and, when appropriate, antihistone antibodies, full blood count, renal function and urine testing.",
+        "expected": "ANA and antihistone antibodies may be positive; results require clinical interpretation.",
+        "management": "Discuss withdrawal of the suspected causative medicine with its prescriber and assess organ involvement.",
+        "disposition": "Prompt GP review and rheumatology advice; ED for chest pain, breathlessness or significant systemic illness."
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "Acute kidney injury from the triple-whammy combination",
+        "features": "Acute renal impairment following an ACE inhibitor or ARB, diuretic and NSAID combination, particularly during dehydration.",
+        "discriminator": "The three exposures and a creatinine rise from baseline support the diagnosis.",
+        "tests": "Creatinine, electrolytes and urinalysis; assess volume status.",
+        "expected": "Creatinine rises from baseline, sometimes with hyperkalaemia.",
+        "management": "Stop the NSAID, assess volume status and review temporary withholding of other contributing medicines; manage hyperkalaemia or severe illness urgently.",
+        "disposition": "Same-day assessment; ED for severe AKI, significant hyperkalaemia, oliguria or systemic illness."
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "Serotonin toxicity",
+        "features": "Agitation, sweating, diarrhoea, tremor, hyperreflexia or clonus after serotonergic exposure.",
+        "discriminator": "Clonus and hyperreflexia after a serotonergic medicine change are particularly suggestive.",
+        "tests": "Clinical assessment; check temperature and ECG, electrolytes, renal function and creatine kinase according to severity.",
+        "expected": "Inducible or spontaneous clonus and hyperreflexia; severe cases may have hyperthermia or raised creatine kinase.",
+        "management": "Stop suspected serotonergic agents and arrange urgent supportive care; seek toxicology advice.",
+        "disposition": "ED now for suspected significant toxicity; call 000 for hyperthermia, rigidity, marked agitation or altered consciousness."
+      },
+      {
+        "tier": "mustNotMiss",
+        "condition": "Anticholinergic toxicity",
+        "features": "Acute confusion, dry mouth and skin, dilated pupils, tachycardia, constipation or urinary retention after anticholinergic exposure.",
+        "discriminator": "The characteristic dry anticholinergic signs and exposure history distinguish it from many other causes of delirium.",
+        "tests": "Clinical assessment, ECG and bladder assessment if retention is suspected.",
+        "expected": "Anticholinergic signs, possible urinary retention and, with some agents, ECG conduction abnormalities.",
+        "management": "Withhold suspected anticholinergic medicines and obtain urgent supportive and toxicology advice.",
+        "disposition": "ED now for delirium, urinary retention, significant tachycardia or suspected overdose."
+      },
+      {
+        "tier": "masquerade",
+        "condition": "Drug-induced parkinsonism",
+        "features": "Bradykinesia and rigidity, sometimes with tremor, after a dopamine-blocking medicine such as metoclopramide is introduced.",
+        "discriminator": "A compatible medicine timeline and relatively symmetrical signs favour a drug cause, although underlying Parkinson disease may coexist.",
+        "tests": "Clinical diagnosis – no routine investigations required.",
+        "expected": "Parkinsonian signs with a plausible dopamine-blocker exposure.",
+        "management": "Discuss reducing or stopping the causative dopamine blocker with its prescriber and reassess movement symptoms.",
+        "disposition": "GP review within 1–2 weeks after a change; refer to neurology if severe, uncertain or persistent."
+      }
+    ],
+    "medicines": [
+      {
+        "drug": "pantoprazole",
+        "dose": "20 mg",
+        "route": "oral",
+        "frequency": "once daily",
+        "duration": "Individualise as a step-down trial; reassess in 2–4 weeks.",
+        "adverse": "Rebound acid symptoms can occur when reducing or stopping.",
+        "contraindications": "Hypersensitivity; do not deprescribe without checking for an ongoing high-risk indication.",
+        "monitoring": "Review symptom recurrence, alarm symptoms and continuing indication.",
+        "source": "Australian Medicines Handbook; review current product and deprescribing guidance."
+      }
+    ],
+    "safetyNet": {
+      "red": [
+        "Call 000 for breathing difficulty, severe drowsiness or unconsciousness, anaphylaxis, severe bleeding, collapse, prolonged seizure, or severe hyperthermia and rigidity.",
+        "Seek emergency assessment for suspected lithium or digoxin toxicity, significant serotonin toxicity, acute delirium, or a head injury while taking an anticoagulant."
+      ],
+      "amber": [
+        "Arrange same-day assessment for new confusion, urinary retention, significant dizziness, reduced urine output, or suspected double dosing of a high-risk medicine.",
+        "Contact the GP promptly for troublesome symptoms after a medicine change; do not automatically restart a stopped medicine without advice."
+      ],
+      "green": [
+        "Keep an updated medicine list and bring all containers to the review.",
+        "Follow the agreed change and monitoring plan; check with a pharmacist or GP before adding non-prescription medicines."
+      ]
+    },
+    "pearls": [
+      "Reconcile actual use against containers, dispensing records and shared records; none alone is a complete source of truth.",
+      "A Home Medicines Review can be considered when clinically indicated; eligibility and follow-up arrangements should be checked against current Services Australia rules rather than assumed to be annual.",
+      "Deprescribe collaboratively, usually one medicine at a time, and communicate changes to the patient, pharmacist and relevant prescribers.",
+      "Do not abruptly stop medicines with important withdrawal or rebound risks, including corticosteroids and antiseizure medicines; individualise tapering.",
+      "Start low and increase cautiously when appropriate, while still seeking an effective dose and monitoring response.",
+      "A positive urine culture alone does not establish a urinary tract infection as the cause of confusion.",
+      "Investigate alternative causes of symptoms, including iron deficiency, hypothyroidism, depression and alcohol-related harm; do not assume every symptom is medicine-related."
+    ]
+  },
+  "variantDdx": [
+    {
+      "variant": "older adult 65+",
+      "ddx": "Anticholinergic toxicity, Drug-drug interactions causing new symptoms, Medication non-adherence due to complexity or cost",
+      "clue": "Review all prescribed and non-prescribed medicines; check for new confusion, urinary retention or falls, and assess renal function.",
+      "kind": "age-sex"
+    }
+  ],
+  "review": "AI-assisted draft; source-derived proposed changes, clinical review required"
+}
