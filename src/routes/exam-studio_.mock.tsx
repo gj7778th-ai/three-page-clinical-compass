@@ -1,3 +1,4 @@
+import { ClinicalExhibits } from "@/components/studio/ClinicalExhibits";
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -94,7 +95,7 @@ function Mock() {
         <p className="text-xs text-muted-foreground">{section.label}{caseFmt ? ` · ${fmt.toUpperCase()}` : ""} · {it.level}</p>
         <h2 className="font-display text-lg font-bold">{fmt === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
         <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>
-        <Facts f={it["facts"]} />
+        <Facts f={it["facts"]} /><ClinicalExhibits key={it.sid} value={it["clinical_exhibits"]} legacy={it["illustration"]} />
         {fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {(fmt === "mcq" || fmt === "kfp") && (() => {
           const btn = (i: number, letter: string) => {
@@ -108,7 +109,7 @@ function Mock() {
         {fmt === "emq" && (<>
           <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
           <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm">{((it["vignettes"] as { stem: string; facts?: string[] }[]) ?? []).map((v, n) => (
-            <li key={n}>{v.stem}<Facts f={v.facts} /><select aria-label={`Answer for case ${n + 1}`} value={a.emq?.[n] ?? ""} onChange={(e) => { const emq = [...(a.emq ?? [])]; emq[n] = e.target.value === "" ? undefined : Number(e.target.value); set({ emq }); }} className="mt-1 block rounded border bg-card px-2 py-1">
+            <li key={n}>{v.stem}<Facts f={v.facts} /><ClinicalExhibits value={(v as { clinical_exhibits?: unknown }).clinical_exhibits} legacy={(v as { img?: string; caption?: string }).img ? { src: (v as { img?: string }).img, caption: (v as { caption?: string }).caption ?? "Case image" } : undefined} /><select aria-label={`Answer for case ${n + 1}`} value={a.emq?.[n] ?? ""} onChange={(e) => { const emq = [...(a.emq ?? [])]; emq[n] = e.target.value === "" ? undefined : Number(e.target.value); set({ emq }); }} className="mt-1 block rounded border bg-card px-2 py-1">
               <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}</select></li>))}</ol>
         </>)}
         {caseFmt && (<>
@@ -153,7 +154,7 @@ function Results({ paper, items, scoreOf, answers, seconds, savedAt, onAgain }: 
             {it._fmt === "mcq" && <p className="mt-1">Your answer: {a?.pick?.[0] != null ? opts[a.pick[0]] : "none"} · Correct: <b>{opts[Number(it["correct_index"])]}</b></p>}
             {it._fmt === "kfp" && <p className="mt-1">Your picks: {(a?.pick ?? []).map((i) => opts[i]).join("; ") || "none"} · Keyed: <b>{asNums(it["correct_indices"]).map((i) => opts[i]).join("; ")}</b></p>}
             {it._fmt === "emq" && <ul className="mt-1 list-disc pl-5">{((it["vignettes"] as { stem: string; answer_index: number; brief_explanation?: string }[]) ?? []).map((v, i) => <li key={i}>{a?.emq?.[i] === v.answer_index ? "✓" : "✗"} {opts[v.answer_index]}{` — ${v.brief_explanation || "No explanation available for this item yet."}`}{(v as { nearest_miss?: string }).nearest_miss ? ` Nearest miss: ${(v as { nearest_miss?: string }).nearest_miss}` : ""}</li>)}</ul>}
-            {!isCase(it) && <details className="mt-1"><summary className="cursor-pointer underline">Explanation</summary><p className="whitespace-pre-line">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>{asList(it["option_by_option_v4"]).length > 0 && <ul className="mt-1 list-disc pl-5">{asList(it["option_by_option_v4"]).map((x, i) => <li key={i}>{x}</li>)}</ul>}</details>}
+            <ClinicalExhibits value={it["clinical_exhibits"]} review />{!isCase(it) && <details className="mt-1"><summary className="cursor-pointer underline">Explanation</summary><p className="whitespace-pre-line">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>{asList(it["option_by_option_v4"]).length > 0 && <ul className="mt-1 list-disc pl-5">{asList(it["option_by_option_v4"]).map((x, i) => <li key={i}>{x}</li>)}</ul>}</details>}
             {isCase(it) && (<>
               <details className="mt-1"><summary className="cursor-pointer underline">Marking guide</summary>{["examiner_checklist", "examiner_essentials", "examiner_rubric", "model_answer", "model_answer_brief", "critical_errors", "critical_error"].filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</details>
               <div className="mt-2 flex flex-wrap gap-2">{[0, 0.5, 0.75, 1].map((v) => <button key={v} onClick={() => { setSelf({ ...self, [it.sid]: v }); recordAttempt(it, it._fmt, v); const next = { ...self, [it.sid]: v }; updateMock(savedAt, items.reduce((t, x) => t + (next[x.sid] ?? scoreOf(x) ?? 0), 0)); }} aria-pressed={self[it.sid] === v} className={`rounded border px-2 py-1 ${self[it.sid] === v ? "bg-primary text-primary-foreground" : ""}`}>{v === 0 ? "Not yet" : v === 0.5 ? "Borderline" : v === 0.75 ? "Pass" : "Strong pass"}</button>)}</div>
