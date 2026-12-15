@@ -9,8 +9,13 @@ Working branch: `audit/exam-integrity-2026-12-15`, PR #28. Keep draft until inde
 - [x] Synchronise CBD question index for changed questions.
 - [x] Fix stale case loads and cross-case autosave in the shared CBD/PESCI player. Interactive verification pending.
 - [x] Add branch checks for tests and build. First run found two stale test expectations. Corrected the index test to exclude the separate lengthening overlay and the safety label test to check the current formative wording.
-- [ ] Confirm latest automated checks and build result.
+- [x] Tests and production build passed on commit `ecac71ee6a178d61cabfebf819fb4e15d9a07ad0`: [Actions run](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49526756062). Earlier failed runs were corrected.
 - [ ] Independent physician review of all edited cases, particularly drug dosing, emergency care and local referral pathways.
+
+## Batch 2 continuation
+
+- [x] Review CP-K1 and CP-K2 chest pain KFP scenarios, answer keys and option counts. Align reperfusion and exercise advice with checked guidance. Physician review pending.
+- [x] Check Australian ACS guidance at https://www.heartfoundation.org.au/for-professionals/acs-guideline and ESC myocarditis guidance at https://www.escardio.org/news/news-room/congress-news/2025-guidelines-myocarditis-pericarditis/.
 
 ## Remaining work
 
