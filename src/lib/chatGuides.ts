@@ -45,6 +45,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "local-anaesthesia", title: "Local, Regional & Topical Anaesthesia – Infiltration, Field & Nerve Blocks, Bier's Block, EMLA, Sucrose", group: "Procedures & Anaesthesia" },
   { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },
+  { slug: "drug-interactions-food-timing", title: "Drug Interactions, Drug–Disease Contraindications & Timing of Medicines with Food", group: "Prescribing", owner: true },
   { slug: "drug-overdose-antidotes", title: "Drug Overdose, Toxicology & Antidotes (adult antidote dose tables)", group: "Prescribing" },
   { slug: "prescribing-safety", title: "Prescribing Safety & Organ Toxicity", group: "Prescribing" },
   { slug: "vaccine-safety", title: "Vaccine Contraindications & Live/Inactivated Spacing", group: "Prescribing" },
