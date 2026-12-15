@@ -475,6 +475,49 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
   .chat-guide table.fx-row, .chat-guide table.fx-row tbody, .chat-guide table.fx-row tr, .chat-guide table.fx-row th, .chat-guide table.fx-row td { display: block; width: auto; min-width: 0; }
   .chat-guide table.fx-row th { border-bottom: 0; padding-bottom: 0; }
 }
+
+/* GP Atlas clinical image frame — display only */
+/* Use a branded double-line frame OUTSIDE the source pixels. No crop, filter,
+   overlays or baked-in watermark: original diagnostic detail and credits stay intact.
+   Scope to clinical content and existing picture banners, not logos/icons. */
+#main-content figure img:not([role="presentation"]):not([alt=""]),
+#main-content .chat-guide img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-content img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-thumbnail,
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border: 2px solid var(--atlas-banner);
+  padding: 3px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 6px;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--atlas-banner) 30%, transparent);
+}
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+@media print {
+  #main-content figure img,
+  #main-content .chat-guide img,
+  #main-content .atlas-content img,
+  #main-content .atlas-thumbnail,
+  #main-content .gp-banner + img,
+  #main-content .gp-banner + button img,
+  #main-content .gp-banner + a img {
+    box-shadow: none;
+    border-color: #064e3b;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 /* Casting manual plates: small labelled panels that wrap, so each stays readable on a phone */
 .chat-guide .cast-plate, .chat-guide .cast-single { margin: 1.25rem 0; scroll-margin-top: 5rem; }
 .chat-guide .cast-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
