@@ -25,9 +25,9 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks, rewriteMarking: o.marking } : row, fmt); });
   }
   if (fmt === 'kfp') {
-    // Owner 12 Dec 2026: one-line originals show their expanded case; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
-    return rows.map((row) => { const o = (rw as Record<string, { scenario: string }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario } : row, fmt); });
+    // Reviewed KFP case and feedback patches preserve the source row and its identifier.
+    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {})).catch(() => ({}));
+    return rows.map((row) => { const o = (rw as Record<string, Record<string, unknown>>)[String(row['id'])]; return originalItem(o ? { ...row, ...o, id: row['id'], original_scenario: row['scenario'] } : row, fmt); });
   }
   if (fmt === 'osce') {
     // Reviewed expansion drafts are keyed by stable original station ID; preserve raw source and exam tags.
