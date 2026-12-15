@@ -1,3 +1,4 @@
+import { ClinicalExhibits } from "@/components/studio/ClinicalExhibits";
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { EducationNotice } from "@/components/EducationNotice";
 import { ExamResources } from "@/components/ExamResources";
@@ -178,7 +179,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
       <article className="sec blue p-4">{head}<p className="mt-2 whitespace-pre-line text-[1.08rem] leading-relaxed">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
-        {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3"><img src={image.src} alt={image.caption} className="w-full h-auto" /><figcaption className="text-sm text-muted-foreground">{image.caption}</figcaption></figure>; })()}
+        <ClinicalExhibits value={it['clinical_exhibits']} legacy={it['illustration']} review={done} />
         {(() => {
           const btn = (i: number, letter: string) => <button onClick={() => toggle(i)} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${picked.includes(i) ? "border-primary bg-secondary" : "bg-card"} ${done && keyed.includes(i) ? "border-green-600 bg-green-50" : ""}`}>{letter}. {opts[i]}</button>;
           const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;
@@ -198,7 +199,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
         <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2 sm:text-base">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Choose the best option for each case. Each option may be used once, more than once or not at all.</p>
         <ol className="mt-2 list-decimal space-y-3 pl-5 text-base leading-relaxed">{caseOrder(String(it.sid), vs.length).map((n, position) => { const v = vs[n]!; const ok = emq[n] === v.answer_index; return (
-          <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} />{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
+          <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} /><ClinicalExhibits value={(v as { clinical_exhibits?: unknown }).clinical_exhibits} review={done} />{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
             <select aria-label={`Answer for case ${position + 1}`} disabled={done} value={emq[n] ?? ""} onChange={(e) => { const next = [...emq]; next[n] = e.target.value === "" ? undefined : Number(e.target.value); setEmq(next); }} className={`mt-1 block w-full max-w-md rounded border bg-card px-2 py-1 ${done ? (ok ? "border-green-600" : "border-destructive") : ""}`}>
               <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
               {opts.map((_, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}</option>)}
@@ -215,7 +216,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
   }
   return (
     <article className="sec studio p-4">{head}<p className="mt-2">{stem}</p>
-      <StationWorkstation it={it} fmt={fmt} />
+      <ClinicalExhibits value={it["clinical_exhibits"]} review={done} /><StationWorkstation it={it} fmt={fmt} />
       <button onClick={() => setDone(!done)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">{done ? "Hide model answer" : "Show model answer & marking"}</button>
       {done && <div className="mt-3 space-y-2 text-sm">{CASE_ANSWER.filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</div>}
     </article>);
