@@ -9,8 +9,8 @@ import { syncSheetAssets } from './sheet-assets.mjs';
 import { AGE_SEX_RULE, mergeAgeSex, hasAgeSex, validAgeSex } from './age-sex-variants.mjs';
 
 const BRANDS = /\b(panadol|nurofen|voltaren|ventolin|augmentin|keflex|lipitor|nexium|somac|endone|valium|xarelto|eliquis|clexane|cardizem|ural|hiprex)\b/i;
-const A = `Step 11 decision matrix (owner standard): five tiers A common/likely, B uncommon but important, C rare/very rare, D not to be missed, E masquerades/atypical; at least one row per tier, 8-15 rows; keep the conditions already on the sheet and add missing ones. Each row only about its own condition: discriminating cardinal features and clues (not generic), tests WITH the expected positive finding (or "Clinical diagnosis – no routine investigations required"), condition-specific brief management with generic drug names and doses, and disposition and follow-up (GP review interval / refer to specialty with urgency / ED). Template A (clinical). Return JSON {"template":"A","questionLinks":[{"q","answers":[{"answer","pointsTo","why"}]}],"investigationRationale":[{"test","why","positive","changes"}],"ddxRows":[{"tier":"common|uncommon|rare|mustNotMiss|masquerade","condition","features","discriminator","tests","expected","management","disposition"}],"medicines":[{"drug","dose","route","frequency","duration","adverse","contraindications","monitoring","source"}],"safetyNet":{"red":[],"amber":[],"green":[]},"pearls":[]}. Each ddx row only about its own condition. 6-12 ddx rows across all four tiers. ${AGE_SEX_RULE}`;
-const B = `Template B (non-clinical/advisory). Return JSON {"template":"B","context":[{"step","ask"}],"issues":[{"issue","need","solution"}],"duties":[{"duty","detail","source"}],"sampleWording":[],"documents":[],"actions":[{"action","who","when"}],"switchToClinical":[]}. No examination, tests, differentials or medicines.`;
+const A = `Step 11 decision matrix (owner standard): five tiers A common/likely, B uncommon but important, C rare/very rare, D not to be missed, E masquerades/atypical; include clinically relevant categories without a forced count; keep the conditions already on the sheet and add missing ones. Each row only about its own condition: discriminating cardinal features and clues (not generic), tests WITH the expected positive finding (or "Clinical diagnosis – no routine investigations required"), condition-specific brief management with generic drug names and doses, and disposition and follow-up (GP review interval / refer to specialty with urgency / ED). Template A (clinical). Return JSON {"template":"A","questionLinks":[{"q","answers":[{"answer","pointsTo","why","nextQuestion","action"}]}],"investigationRationale":[{"test","why","positive","changes"}],"ddxRows":[{"tier":"common|uncommon|rare|mustNotMiss|masquerade","condition","features","discriminator","tests","expected","management","disposition"}],"medicines":[{"drug","dose","route","frequency","duration","adverse","contraindications","monitoring","source"}],"safetyNet":{"red":[],"amber":[],"green":[]},"pearls":[]}. Each ddx row only about its own condition. Include all relevant diagnoses; avoid arbitrary minimums or padding when clinically unjustified. Every row must have all five columns with specific content. ${AGE_SEX_RULE}`;
+const B = `Template B (non-clinical/advisory). Return JSON {"template":"B","context":[{"step","ask"}],"issues":[{"issue","need","solution"}],"duties":[{"duty","detail","source"}],"sampleWording":[],"documents":[],"actions":[{"action","who","when"}],"switchToClinical":[]}. Also include "questionLinks":[{"q","answers":[{"answer","pointsTo","why","nextQuestion","action"}]}] for purpose, consent, authority, relevant decisions and escalation. Include "decisionRows":[{"tier":"common|uncommon|rare|mustNotMiss|masquerade","condition","features","tests","expected","management","disposition"}] where the condition is the professional issue, tests means verification, expected means finding, and management means action. No routine clinical examination, pathology, disease differential or medicine.`;
 const C = `Template C (mixed). Return both: {"template":"C", ...all Template A keys..., ...Template B keys issues, duties, documents, actions}.`;
 const RULES = (t) => `You add owner-template fields to an existing Australian GP presentation sheet. ${t === 'A' ? A : t === 'B' ? B : C}
 Rules: Australian sources first (RACGP, AJGP, Therapeutic Guidelines, AMH, Services Australia, state law); generic names only; never invent doses, criteria or references — if unsure leave the field out; topic-specific only; concise. Always also include "historyQuestions":[{"area","q","why"}] — 10-16 detailed questions specific to this presentation (onset/course, character, triggers, associated features, red flags, impact, relevant exposures), each with a short why; for Template B ask about the request, context and needs, not symptoms. Output JSON only.`;
@@ -18,10 +18,15 @@ const textOf = (r) => (r.output ?? []).flatMap((o) => o.content ?? []).filter((c
 
 export function checkTemplate(t, title) {
   const p = [];
+  if (!Array.isArray(t.historyQuestions) || !t.historyQuestions.length || t.historyQuestions.some(h => !h.area?.trim() || !h.q?.trim() || !h.why?.trim())) p.push('missing tailored history questions');
   if (BRANDS.test(JSON.stringify(t))) p.push('brand name');
-  if (t.template === 'B' && (t.ddxRows || t.medicines || t.investigationRationale)) p.push('clinical sections on template B');
-  if (t.template === 'A' && !(t.ddxRows?.length >= 4)) p.push('too few ddx rows');
-  if (t.template === 'A' && t.ddxRows?.length) { const tiers = new Set(t.ddxRows.map((r) => r.tier)); if (!tiers.has('masquerade') || !tiers.has('mustNotMiss') || !tiers.has('uncommon') || tiers.size < 4) p.push('Step 11 needs five tiers incl. masquerades'); if (t.ddxRows.filter((r) => r.expected && r.disposition).length < t.ddxRows.length * 0.8) p.push('rows lack expected results or disposition'); }
+  if (t.template === 'B' && (t.ddxRows?.length || t.medicines?.length || t.investigationRationale?.length)) p.push('clinical sections on template B');
+  if (['A','B','C'].includes(t.template)) {
+    if (!Array.isArray(t.questionLinks) || !t.questionLinks.length || t.questionLinks.some(q => !q.q?.trim() || !Array.isArray(q.answers) || !q.answers.length || q.answers.some(a => !a.answer?.trim() || !a.pointsTo?.trim() || !a.why?.trim() || !(a.nextQuestion?.trim() || a.action?.trim())))) p.push('missing adaptive answer-linked question / next action');
+    const matrix = t.template === 'B' ? t.decisionRows : t.ddxRows;
+    if (!Array.isArray(matrix) || !matrix.length || matrix.some(r => ['condition','features','tests','expected','management','disposition'].some(k => typeof r[k] !== 'string' || !r[k].trim()) || !['common','uncommon','rare','mustNotMiss','masquerade'].includes(r.tier))) p.push('Step 11 requires complete individual rows');
+  }
+  // Never force fictitious diagnoses to fill a tier. The author must consider all five categories and include those relevant.
   if (t.template === 'C' && !t.issues?.length) p.push('no issues table');
   if (t.template === 'A' && !(t.safetyNet?.red?.length)) p.push('no red safety net');
   return p;
@@ -30,9 +35,9 @@ export function checkTemplate(t, title) {
 // One completeness rule for skipping and for the pre-write gate (codebase gotcha 1).
 // TPL_PARTS=1: write the template in small separate calls (no truncation), then merge and check once.
 const PARTS = {
-  A: [['historyQuestions'], ['safetyNet'], ['ddxRows']],
-  B: [['historyQuestions'], ['context','issues'], ['duties','sampleWording','documents','actions','switchToClinical']],
-  C: [['historyQuestions'], ['safetyNet','issues'], ['ddxRows'], ['duties','documents','actions']],
+  A: [['historyQuestions','questionLinks'], ['safetyNet'], ['ddxRows']],
+  B: [['historyQuestions','questionLinks'], ['context','issues','decisionRows'], ['duties','sampleWording','documents','actions','switchToClinical']],
+  C: [['historyQuestions','questionLinks'], ['safetyNet','issues'], ['ddxRows'], ['duties','documents','actions']],
 };
 const brief = (s) => JSON.stringify({ presentation: s.presentation, subtitle: s.subtitle, differentials: s.differentials, notToBeMissed: s.notToBeMissed, masquerades: s.masquerades, redFlags: s.redFlags, pathway: s.pathway, referral: s.referral, objectives: s.objectives });
 async function writeParts(sheet, tpl) {
@@ -70,7 +75,7 @@ export async function rewriteOne(root, id, tpl) {
   const bk = process.env.TPL_OUT || process.env.TPL_NOBACKUP ? null : resolve(root, 'drafts/ai-generated/enrich-backup');
   if (bk) { mkdirSync(bk, { recursive: true });
   const bkFile = resolve(bk, `${String(id).padStart(4, '0')}.json`); if (!existsSync(bkFile)) copyFileSync(file, bkFile); }
-  sheet.template = sheet.template && !t.ddxRows && !t.issues ? { ...sheet.template, historyQuestions: t.historyQuestions } : t; sheet.aiDrafted = sheet.aiDrafted?.includes('*') ? sheet.aiDrafted : [...new Set([...(sheet.aiDrafted ?? []), 'template'])];
+  sheet.template = { ...sheet.template, ...t }; sheet.aiDrafted = sheet.aiDrafted?.includes('*') ? sheet.aiDrafted : [...new Set([...(sheet.aiDrafted ?? []), 'template'])];
   if (process.env.TPL_OUT) { mkdirSync(process.env.TPL_OUT, { recursive: true }); writeFileSync(resolve(process.env.TPL_OUT, `${String(id).padStart(4, '0')}.json`), JSON.stringify(sheet.template)); return { id, ok: tpl }; }
   if (tpl === 'A') sheet.variantDdx = mergeAgeSex(sheet.variantDdx, t.ageSexVariants, false);
   writeFileSync(file, JSON.stringify(sheet, null, 1) + '\n');

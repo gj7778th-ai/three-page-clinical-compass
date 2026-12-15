@@ -392,7 +392,10 @@
   "Advance Care Planning Australia (National Guidelines)",
   "Therapeutic Guidelines: Palliative Care (2020)",
   "AJGP: Advance care planning: A guide for GPs (2018)",
-  "RACGP: Silver Book - Aged Care Clinical Guide"
+  "RACGP: Silver Book - Aged Care Clinical Guide",
+  "Victorian Department of Health, Medical Treatment Planning and Decisions Act 2016 — https://www.health.vic.gov.au/advance-care-planning/medical-treatment-planning-and-decisions-act-2016",
+  "Victorian Department of Health, Advance care planning forms — https://www.health.vic.gov.au/advance-care-planning/forms",
+  "Victorian Department of Health, Planning when a person does not have decision making capacity — https://www.health.vic.gov.au/advance-care-planning/when-a-person-does-not-have-decision-making-capacity"
  ],
  "presentation": "I need to complete an advance care directive.",
  "discriminators": [
@@ -508,9 +511,10 @@
  "aiDrafted": [
   "homeRemedies",
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
- "review": "AI-drafted, unreviewed",
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required",
  "template": {
   "template": "B",
   "context": [
@@ -689,6 +693,122 @@
    "An urgent health concern arises during the planning discussion.",
    "There is concern about the person's ability to make the particular decision; arrange appropriate assessment and support.",
    "Immediate danger or serious coercion is disclosed; address safety urgently and call 000 if there is immediate danger."
+  ],
+  "decisionRows": [
+   {
+    "tier": "common",
+    "condition": "Advance care directive while decision-making capacity is present",
+    "features": "Person wishes to document future treatment preferences",
+    "tests": "Clarify jurisdiction, goals, existing documents and capacity for the particular decisions",
+    "expected": "Voluntary informed preferences identified",
+    "management": "Use appropriate current jurisdiction-specific form; support understanding of consequences",
+    "disposition": "Arrange correct witnessing and document access arrangements"
+   },
+   {
+    "tier": "common",
+    "condition": "Values and preferences discussion",
+    "features": "Person wishes to record values and acceptable outcomes",
+    "tests": "Explore what matters, prior experiences and future scenarios",
+    "expected": "Values and priorities clarified",
+    "management": "Record preferences; distinguish values guidance from specific instructions under local law",
+    "disposition": "Share with nominated people and clinicians with consent"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Appointment of medical treatment decision-maker",
+    "features": "Person wishes to choose who decides if capacity is lost",
+    "tests": "Check local appointment procedure, willingness and existing appointments",
+    "expected": "Appropriate nomination and correct form identified",
+    "management": "Explain role and limitations; complete separate appointment process where required",
+    "disposition": "Document and share appointment with consent"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uncertain decision-making capacity",
+    "features": "Communication or cognitive difficulty affects directive discussion",
+    "tests": "Provide communication support and assess decision-specific capacity; seek specialist advice where uncertain",
+    "expected": "Capacity may be supported or require further assessment",
+    "management": "Do not assume incapacity or proceed with unsupported witnessing",
+    "disposition": "Arrange appropriate review; follow local decision-making law if capacity absent"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or unsafe pressure",
+    "features": "Person appears pressured or unable to speak freely",
+    "tests": "Offer private discussion and assess immediate safety",
+    "expected": "Voluntariness uncertain or safeguarding risk identified",
+    "management": "Defer signing until voluntary decision can be established; offer support",
+    "disposition": "Escalate immediate danger; seek legal or safeguarding advice as indicated"
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Confusion about forms or legal effect",
+    "features": "Interstate form, informal preferences or expectation that every statement is binding",
+    "tests": "Check jurisdiction, document type, validity and applicability",
+    "expected": "Legal effect or documentation requirements differ",
+    "management": "Clarify distinction; obtain current official forms and advice if necessary",
+    "disposition": "Review existing documents and update as appropriate"
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "What do you want to document for a future time when you cannot make medical decisions?",
+    "answers": [
+     {
+      "answer": "Specific treatment preferences or instructions",
+      "pointsTo": "Advance care directive while decision-making capacity is present",
+      "why": "Correct form and decision-specific capacity are important",
+      "action": "Discuss local legal requirements, consequences and witnessing"
+     },
+     {
+      "answer": "Values and acceptable quality of life",
+      "pointsTo": "Values and preferences discussion",
+      "why": "Values can guide future decisions",
+      "action": "Explore and record preferences; explain local legal effect"
+     }
+    ]
+   },
+   {
+    "q": "Have you chosen a person to make medical decisions if you lose capacity?",
+    "answers": [
+     {
+      "answer": "Want to appoint or update someone",
+      "pointsTo": "Appointment of medical treatment decision-maker",
+      "why": "Appointment may need a separate form",
+      "action": "Check local appointment procedure and discuss role"
+     },
+     {
+      "answer": "Uncertain understanding or communication needs",
+      "pointsTo": "Uncertain decision-making capacity",
+      "why": "Support decision-making before assessing capacity",
+      "action": "Provide support, defer signing if uncertain and arrange assessment"
+     }
+    ]
+   },
+   {
+    "q": "Are you making this freely, and is your existing document appropriate for your jurisdiction?",
+    "answers": [
+     {
+      "answer": "Pressure or fear of another person",
+      "pointsTo": "Coercion or unsafe pressure",
+      "why": "A voluntary decision is essential",
+      "action": "Offer private support and defer signing while concerns are addressed"
+     },
+     {
+      "answer": "Unclear interstate form or legal effect",
+      "pointsTo": "Confusion about forms or legal effect",
+      "why": "Requirements vary across jurisdictions",
+      "action": "Check current official forms and seek advice when uncertain"
+     }
+    ]
+   }
   ]
- }
+ },
+ "presentationCategory": "C",
+ "activatedModules": [
+  "ethical",
+  "legal",
+  "counselling",
+  "certification"
+ ]
 }

@@ -1,0 +1,63 @@
+name: GP Atlas Step 2 and Step 11 audit
+on:
+  push:
+    branches: ['review/whole-atlas-clinical-audit']
+  pull_request:
+    paths: ['src/data/pres/**','src/data/cardio/**','scripts/clinical-audit/**','scripts/template-rewrite.mjs','src/components/AdaptiveHistory.tsx','src/components/Sheets.tsx','src/components/Step11Matrix.tsx','src/lib/clinicalExactMatch*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-clinical-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts/clinical-audit -p 'test_*.py'
+      - run: python scripts/clinical-audit/step2_step11.py
+      - run: python scripts/clinical-audit/refresh_recovery.py
+      - run: python scripts/clinical-audit/catalogue_completion.py
+      - run: python scripts/clinical-audit/release_readiness.py
+      - run: python scripts/clinical-audit/clinical_evidence_audit.py --limit 200
+      - run: python scripts/clinical-audit/clinical_corrections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-completion-review
+          path: audit-output/
+          retention-days: 90
+  treatment-matching-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test src/lib/clinicalExactMatch.test.ts
+      - run: bun run build
+  commit-recovery-drafts:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/review/whole-atlas-clinical-audit'
+    needs: inventory
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/whole-atlas-clinical-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/clinical-audit/refresh_recovery.py
+      - name: Commit refreshed review copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/clinical-audit
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh consolidated clinical recovery review drafts"
+          git push origin HEAD:review/whole-atlas-clinical-audit

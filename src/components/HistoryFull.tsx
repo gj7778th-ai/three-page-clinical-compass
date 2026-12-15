@@ -6,6 +6,7 @@ import { openingQuestions, ADAPTIVE } from "@/lib/complaintQuestions";
 import { isRequestPresentation } from "@/lib/nonClinical";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
+import { AdaptiveHistory } from "./AdaptiveHistory";
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
   <tr>{label !== undefined && <td className="lbl">{label}</td>}<td>{q}</td><td>{a ? <>If yes → {a}</> : null}</td></tr>
@@ -43,6 +44,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation">
           {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td><b>{h.q}</b></td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
         </Group> : null}
+        <AdaptiveHistory p={p} />
         {!nc && !req ? (() => {
           const rows = mergeDiscriminatingQuestions(p);
           const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);

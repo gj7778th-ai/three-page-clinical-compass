@@ -25,7 +25,7 @@ import type { Presentation } from "@/lib/presentations";
 function PresentationBody({ p }: { p: Presentation }) {
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
-  if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
+  if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /><ClinicalModules p={p} /></div>;
   return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && !isRequestPresentation(p.number, p.presentation) && <SheetThree p={p} />}<SheetFour p={p} /></>;
 }
 
@@ -84,8 +84,9 @@ function Page() {
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
+      <ReviewBox num={base.number} />
       <StepControls />
-      <div className="sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
+      <div className="atlas-clinical-reader sheet-wrap flex flex-col gap-6 overflow-x-auto py-6">
         {p.mentalHealthAssessment ? <>
           <MentalHealthPresentation p={p} />
           {p.additionSheet && <section id="additional-sheet" aria-label="Additional sheet — previous consultation" className="flex scroll-mt-20 flex-col gap-6">
@@ -97,7 +98,6 @@ function Page() {
       {cnav}
       <CitationList refs={p.references} />
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
-      <ReviewBox num={base.number} />
       <ReviewLog num={base.number} />
     </div>
   );

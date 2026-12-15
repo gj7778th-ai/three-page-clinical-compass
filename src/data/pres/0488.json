@@ -473,7 +473,9 @@
   "Therapeutic Guidelines: Antibiotic - Urinary tract infections in pregnancy, 2023",
   "AJGP: Vaginal bleeding in early pregnancy, 2020",
   "Australian Immunisation Handbook: Passive immunisation (Anti-D)",
-  "AMH 2024: Obstetric drugs and prescribing in pregnancy"
+  "AMH 2024: Obstetric drugs and prescribing in pregnancy",
+  "Victorian Department of Health, Ovarian and other adnexal pathology — https://www.health.vic.gov.au/statewide-referral-criteria/ovarian-and-other-adnexal-pathology",
+  "Victorian Department of Health, Emergency referral and retrieval for pregnant women, newborns and children — https://www.health.vic.gov.au/patient-care/emergency-referral-and-retrieval-for-pregnant-women-newborns-and-children"
  ],
  "presentation": "Doctor, i have abdominal pain or bleeding during pregnancy.",
  "discriminators": [
@@ -782,7 +784,8 @@
  ],
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "A",
@@ -860,12 +863,30 @@
   ],
   "questionLinks": [
    {
+    "q": "How many weeks pregnant are you, and has an intrauterine pregnancy been confirmed on ultrasound?",
+    "answers": [
+     {
+      "answer": "Early pregnancy with pain or bleeding and pregnancy location not confirmed",
+      "pointsTo": "Possible ectopic pregnancy or pregnancy of unknown location",
+      "why": "Location and viability may not yet be established; bleeding does not exclude ectopic pregnancy",
+      "action": "Arrange prompt early pregnancy or ED assessment, quantitative hCG and ultrasound as indicated. Escalate severe pain, collapse or instability immediately."
+     },
+     {
+      "answer": "Later pregnancy with new bleeding or significant abdominal pain",
+      "pointsTo": "Possible obstetric complication",
+      "why": "Placental or other complications require maternity assessment",
+      "action": "Contact maternity service urgently; arrange emergency transfer for instability or severe symptoms."
+     }
+    ]
+   },
+   {
     "q": "Is the pain severe or associated with fainting, shoulder-tip pain or heavy bleeding?",
     "answers": [
      {
       "answer": "Yes",
       "pointsTo": "Possible haemorrhage, including ruptured ectopic pregnancy",
-      "why": "Requires immediate ambulance transfer and resuscitation."
+      "why": "Requires immediate ambulance transfer and resuscitation.",
+      "action": "Call 000 for suspected haemorrhage with collapse or instability; immediate emergency obstetric/gynaecological assessment."
      }
     ]
    },
@@ -875,7 +896,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Preterm labour or ruptured membranes",
-      "why": "Requires immediate maternity assessment."
+      "why": "Requires immediate maternity assessment.",
+      "action": "Arrange immediate maternity assessment; do not wait for routine clinic review."
      }
     ]
    },
@@ -885,12 +907,14 @@
      {
       "answer": "Painless",
       "pointsTo": "Placenta praevia",
-      "why": "Placental location must be assessed before digital vaginal examination."
+      "why": "Placental location must be assessed before digital vaginal examination.",
+      "action": "Arrange urgent maternity assessment; avoid digital vaginal examination until placenta praevia excluded."
      },
      {
       "answer": "Persistent pain",
       "pointsTo": "Placental abruption",
-      "why": "Bleeding may be concealed and ultrasound can be normal."
+      "why": "Bleeding may be concealed and ultrasound can be normal.",
+      "action": "Arrange emergency maternity assessment; do not use a normal ultrasound to exclude abruption."
      }
     ]
    },
@@ -900,7 +924,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Septic miscarriage",
-      "why": "Needs immediate hospital treatment for possible sepsis."
+      "why": "Needs immediate hospital treatment for possible sepsis.",
+      "action": "Arrange immediate ED/maternity assessment for possible sepsis."
      }
     ]
    },
@@ -910,7 +935,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Possible fetal compromise",
-      "why": "Immediate maternity assessment is needed, even if bleeding is absent."
+      "why": "Immediate maternity assessment is needed, even if bleeding is absent.",
+      "action": "Contact maternity assessment service immediately; do not wait until next day."
      }
     ]
    }
@@ -1179,5 +1205,6 @@
    "Anti-D is not automatically required for every episode of bleeding before 12 weeks. Check the event, gestation, antibody status and current Australian guidance; assess fetomaternal haemorrhage when indicated.",
    "Do not rely on a home Doppler or a movement-count target to reassure a patient reporting reduced fetal movements."
   ]
- }
+ },
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }

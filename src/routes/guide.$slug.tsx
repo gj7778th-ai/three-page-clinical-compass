@@ -14,6 +14,7 @@ import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { chatGuide } from "@/lib/chatGuides";
 import { AtlasViewer } from "@/components/AtlasViewer";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
+import { ClinicalChapterWorkshop } from "@/components/ClinicalChapterWorkshop";
 
 export const Route = createFileRoute("/guide/$slug")({
   loader: ({ params }) => {
@@ -63,6 +64,7 @@ function GuideSheet() {
         {slug === "medical-statistics" && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-4 mb-3 inline-block rounded-md border bg-card px-3 py-2 text-sm font-semibold hover:bg-secondary">🧮 Open the EBM &amp; Statistics Atlas (calculators and practice)</a>}
       </div>
       <GuideDownloads slug={slug} />
+      {state === "ok" && <ClinicalChapterWorkshop slug={slug} />}
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
         <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}

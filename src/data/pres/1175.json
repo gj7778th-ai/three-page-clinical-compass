@@ -417,7 +417,7 @@
   "Review in 2-4 weeks if undergoing investigations (ECG, echocardiogram, spirometry) before finalizing high-risk sports certification.",
   "Annual review for athletes with stable chronic medical conditions (e.g. controlled asthma, type 1 diabetes, treated hypertension).",
   "Mandatory medical review following any acute in-game loss of consciousness, concussion, or exertional collapse before return-to-sport clearance.",
-  "MBS Item 721/723: Chronic Disease Management Plan if exercise clearance is part of supervised exercise physiologist / physiotherapy rehabilitation for metabolic disease."
+  "Verify current Medicare eligibility for the actual service; distinguish third-party certification from clinically indicated care."
  ],
  "referral": [
   {
@@ -455,7 +455,9 @@
   "Australian Institute of Sport (AIS) & Australian Concussion Guidelines for Youth and Community Sport, 2024",
   "Therapeutic Guidelines: Cardiovascular & Respiratory – Exercise-induced conditions, 2024",
   "World Anti-Doping Agency (WADA): The Prohibited List and Therapeutic Use Exemptions (TUE) International Standard, 2024",
-  "Royal Australian College of General Practitioners (RACGP): General practice medical certificates and legal obligations, 2023"
+  "Royal Australian College of General Practitioners (RACGP): General practice medical certificates and legal obligations, 2023",
+  "Medical Board of Australia, Good medical practice, section 10.9 — https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+  "Australian Sports Commission, Concussion and Brain Health in Sport — https://www.ausport.gov.au/concussion"
  ],
  "presentation": "I need a medical certificate or clearance for sporting participation.",
  "discriminators": [
@@ -746,7 +748,8 @@
  ],
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "B",
@@ -909,6 +912,154 @@
   "switchToClinical": [
    "Active collapse, chest pain or severe breathlessness: seek emergency help; call 000.",
    "A recent head injury or other unresolved concern affecting safe participation: pause certification and arrange clinical assessment."
+  ],
+  "decisionRows": [
+   {
+    "tier": "common",
+    "condition": "Routine participation assessment",
+    "features": "Specified activity, no unresolved safety concerns, adequate information",
+    "tests": "Review form, relevant history, activity demands and indicated examination",
+    "expected": "No contraindication identified within scope of assessment",
+    "management": "Discuss residual risk; certify only a supportable opinion",
+    "disposition": "Provide dated activity-specific certificate if appropriate; review if circumstances change"
+   },
+   {
+    "tier": "common",
+    "condition": "Conditional participation",
+    "features": "Stable condition or disability requiring practical modification",
+    "tests": "Review functional capacity, current treatment and event demands",
+    "expected": "Supported restrictions or accommodations",
+    "management": "Agree reasonable modifications without blanket exclusion",
+    "disposition": "Conditional certificate only if clinically supported; arrange relevant follow-up"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Insufficient information or assessment outside scope",
+    "features": "Missing reports, complex requirements or unfamiliar specialist assessment",
+    "tests": "Verify form, records, eligibility and clinician competence",
+    "expected": "Evidence insufficient for requested assertion",
+    "management": "Defer clearance; explain gaps and arrange appropriate review",
+    "disposition": "No clearance pending assessment"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active emergency symptoms",
+    "features": "Current collapse, concerning chest pain, severe breathlessness or acute neurological deterioration",
+    "tests": "Immediate clinical assessment; do not delay emergency care for paperwork",
+    "expected": "Potential serious acute illness",
+    "management": "Emergency management appropriate to presentation",
+    "disposition": "Call 000 when indicated; defer certification"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unexplained exertional red flags",
+    "features": "Previous exertional syncope, chest pain, palpitations or concerning family history",
+    "tests": "Focused history/examination, ECG and specialist investigations as clinically indicated",
+    "expected": "Possible cardiac risk requiring evaluation",
+    "management": "Restrict strenuous participation until appropriately assessed",
+    "disposition": "Prompt specialist assessment; ED if symptoms are acute or ongoing"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Incomplete concussion recovery",
+    "features": "Recent suspected or diagnosed concussion or not yet completed graded return",
+    "tests": "Review symptoms, recovery, age, sport policy and current return-to-sport requirements",
+    "expected": "Return criteria not met or unresolved symptoms",
+    "management": "Withhold unrestricted clearance; follow current relevant concussion pathway",
+    "disposition": "Review before return; emergency assessment for deteriorating symptoms"
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Third-party request or pressure to certify",
+    "features": "Request for a guarantee, unsupported statement or disclosure beyond consent",
+    "tests": "Verify recipient, purpose, factual basis and authority",
+    "expected": "Requested wording exceeds available evidence or consent",
+    "management": "Explain limitations; offer a truthful narrower statement when supported",
+    "disposition": "Document decision, consent and information disclosed"
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "What activity and wording does the organisation require?",
+    "answers": [
+     {
+      "answer": "Specific activity and current form available",
+      "pointsTo": "Routine participation assessment",
+      "why": "Defines the scope of a defensible certificate",
+      "action": "Review relevant activity-specific requirements and clinical information",
+      "nextQuestion": "Are restrictions, accommodations or further assessment required?"
+     },
+     {
+      "answer": "Blanket guarantee or unsupported wording",
+      "pointsTo": "Third-party request or pressure to certify",
+      "why": "Certification must be accurate and supportable",
+      "action": "Explain limits; do not sign unsupported statements"
+     }
+    ]
+   },
+   {
+    "q": "Any collapse, chest pain, breathlessness or other concerns during exercise?",
+    "answers": [
+     {
+      "answer": "Current severe or concerning symptoms",
+      "pointsTo": "Active emergency symptoms",
+      "why": "An urgent clinical problem takes priority over a certificate",
+      "action": "Arrange emergency assessment; call 000 when indicated"
+     },
+     {
+      "answer": "Previous unexplained exertional syncope or concerning symptoms",
+      "pointsTo": "Unexplained exertional red flags",
+      "why": "Potential cardiac risk requires evaluation",
+      "action": "Withhold strenuous participation clearance pending assessment",
+      "nextQuestion": "When did symptoms occur and is there a relevant family history?"
+     }
+    ]
+   },
+   {
+    "q": "Has a recent head injury or concussion affected participation?",
+    "answers": [
+     {
+      "answer": "Recovery or graded return is incomplete",
+      "pointsTo": "Incomplete concussion recovery",
+      "why": "Sport-specific return criteria must be satisfied",
+      "action": "Defer unrestricted clearance and follow current concussion guidance"
+     },
+     {
+      "answer": "No unresolved injury; stable condition requires accommodation",
+      "pointsTo": "Conditional participation",
+      "why": "Specific limitations may allow safe participation",
+      "action": "Assess functional demands and agree appropriate accommodations"
+     }
+    ]
+   },
+   {
+    "q": "Do we have sufficient evidence and appropriate authority to issue the requested certificate?",
+    "answers": [
+     {
+      "answer": "Missing specialist report or requirements outside my expertise",
+      "pointsTo": "Insufficient information or assessment outside scope",
+      "why": "An opinion cannot exceed available evidence and competence",
+      "action": "Arrange further assessment and defer certification"
+     },
+     {
+      "answer": "Recipient requests additional information beyond consent",
+      "pointsTo": "Third-party request or pressure to certify",
+      "why": "Confidentiality and purpose-limited disclosure apply",
+      "action": "Clarify consent or other lawful authority and record decision"
+     }
+    ]
+   }
   ]
- }
+ },
+ "presentationCategory": "B",
+ "activatedModules": [
+  "certification",
+  "legal",
+  "counselling",
+  "functional",
+  "history",
+  "examination",
+  "investigations"
+ ],
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }
