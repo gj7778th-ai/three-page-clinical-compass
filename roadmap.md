@@ -36,3 +36,5 @@
 - OSCE/CCE naming: replace ISCE/VCE wording (done 15 Dec)
 
 - AMC unusual, AMC common, CCFP 105, PLAB, MCCQE, NZREX topics in MCQ/EMQ/KFP/OSCE/CCE (plan 15 Dec)
+
+- Medical statistics chapter (Evidence-Based Medicine) + MCQs/EMQs from the uploaded "Crash Course: Medical Research, Audit and Teaching" PDF (project uploads) — on hold until owner asks
