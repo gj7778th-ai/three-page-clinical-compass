@@ -13,3 +13,5 @@ for manifest in sorted((root/"drafts/clinical-audit").glob("*/manifest.json")):
 
 # Review-only targeted batch runs after source refresh; never promotes draft edits.
 subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review.py"],check=True)
+
+subprocess.run([sys.executable,"scripts/clinical-audit/next_100_adaptive_review_batch2.py"],check=True)
