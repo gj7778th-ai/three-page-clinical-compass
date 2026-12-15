@@ -8,7 +8,13 @@ assert len(new["records"])==1 and new["counts"].get("drafts")==1
 rec=new["records"][0]
 matches=[i for i,r in enumerate(old["records"]) if r["displayNumber"]==rec["displayNumber"]]
 assert len(matches)==1 and old["records"][matches[0]]["catalogueIds"]==rec["catalogueIds"]
-assert old["records"][matches[0]]["draft"]==rec["draft"]
+previous=old["records"][matches[0]]
+if previous.get("draft"):
+    assert previous["draft"]==rec["draft"]
+else:
+    assert previous["status"]=="held_source_shape" and previous.get("error")=="number mismatch"
+    assert not (target/rec["draft"]).exists()
+(target/rec["draft"]).parent.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(update/rec["draft"],target/rec["draft"])
 old["records"][matches[0]]=rec
 c=Counter()
