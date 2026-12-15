@@ -223,7 +223,7 @@
   "pathway": [
     "Assess severity using clinical judgement and SMART-COP/CRB-65 scores.",
     "Determine if patient requires hospital admission vs community management.",
-    "Initiate empiric antibiotics immediately (do not wait for CXR if clinically certain).",
+    "If bacterial CAP clinically suspected, start severity-appropriate antibiotics promptly; do not delay emergency transfer or sepsis care. Viral infection and aspiration pneumonitis do not automatically require antibiotics.",
     "Arrange CXR to confirm diagnosis and exclude complications (e.g. effusion).",
     "Clinical review in 48 hours to ensure improvement.",
     "Repeat CXR at 6 weeks for high-risk groups (smokers, >50yo) to ensure clearance/exclude malignancy."
@@ -268,14 +268,14 @@
     },
     {
       "condition": "Moderate CAP (Hospitalised)",
-      "medicines": "Benzylpenicillin 1.2g IV 6-hourly + Doxycycline 100mg PO BD.",
+      "medicines": "Urgent hospital assessment for moderate/severe illness as indicated by clinical status. Inpatient empirical IV antibiotics depend on severity, allergy, local resistance and current hospital protocol; avoid using a generic outpatient IV regimen.",
       "sideEffects": "Phlebitis, electrolyte disturbance.",
       "contraindications": "Severe Penicillin allergy.",
       "monitoring": "Daily UEC, RR, SpO2."
     },
     {
       "condition": "Aspiration Pneumonia",
-      "medicines": "Amoxicillin/Clavulanate 875/125mg PO BD for 5 days.",
+      "medicines": "Distinguish chemical aspiration pneumonitis from bacterial aspiration pneumonia. Antibiotics are not routinely indicated for uncomplicated chemical pneumonitis; suspected bacterial pneumonia requires severity-specific local guidance.",
       "sideEffects": "Diarrhoea (common), cholestatic jaundice.",
       "contraindications": "History of amoxicillin-clavulanate-induced hepatitis.",
       "monitoring": "Swallow assessment by Speech Pathologist."
@@ -289,7 +289,7 @@
     },
     {
       "condition": "Severe CAP (Empiric IV)",
-      "medicines": "Ceftriaxone 2g IV Daily + Azithromycin 500mg IV Daily.",
+      "medicines": "Urgent hospital assessment for moderate/severe illness as indicated by clinical status. Inpatient empirical IV antibiotics depend on severity, allergy, local resistance and current hospital protocol; avoid using a generic outpatient IV regimen.",
       "sideEffects": "C. diff infection, biliary sludge.",
       "contraindications": "Immediate hypersensitivity to cephalosporins.",
       "monitoring": "Oxygen requirements, inflammatory markers."
@@ -763,7 +763,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Severe respiratory illness or shock",
-            "why": "Immediate assessment and emergency transfer may be needed."
+            "why": "Immediate assessment and emergency transfer may be needed.",
+            "action": "Call 000 for severe respiratory distress, shock or altered consciousness; initiate ABCDE care."
           }
         ]
       },
@@ -774,7 +775,7 @@
             "answer": "Yes",
             "pointsTo": "Community-acquired pneumonia",
             "why": "The combination warrants examination and consideration of chest imaging.",
-            "action": "GP review within 48 hours if safely managed at home; ED for severe illness or inability to manage at home."
+            "action": "Assess severity and oxygenation, consider CXR and antibiotics when bacterial CAP suspected."
           }
         ]
       },
@@ -784,7 +785,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Pulmonary embolism or another urgent chest condition",
-            "why": "These features need assessment beyond a presumptive infection diagnosis."
+            "why": "These features need assessment beyond a presumptive infection diagnosis.",
+            "action": "Urgent emergency assessment for PE/pneumothorax; call 000 if severe or unstable."
           }
         ]
       },
@@ -794,7 +796,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Heart failure",
-            "why": "Orthopnoea and oedema suggest congestion; pneumonia can coexist."
+            "why": "Orthopnoea and oedema suggest congestion; pneumonia can coexist.",
+            "action": "Assess congestion and concurrent infection; emergency care if acute severe symptoms."
           }
         ]
       },
@@ -804,7 +807,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Asthma exacerbation",
-            "why": "Variable symptoms and bronchodilator response support asthma."
+            "why": "Variable symptoms and bronchodilator response support asthma.",
+            "action": "Assess asthma severity and initiate appropriate treatment; emergency care if severe."
           }
         ]
       },
@@ -814,7 +818,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Aspiration-associated lung injury or pneumonia",
-            "why": "The event informs assessment and prevention but does not itself prove bacterial infection."
+            "why": "The event informs assessment and prevention but does not itself prove bacterial infection.",
+            "action": "Assess aspiration severity and infection; chemical pneumonitis alone does not mandate antibiotics."
           }
         ]
       },
@@ -824,18 +829,20 @@
           {
             "answer": "Birds or their droppings",
             "pointsTo": "Psittacosis",
-            "why": "Bird exposure guides targeted testing and treatment."
+            "why": "Bird exposure guides targeted testing and treatment.",
+            "action": "Consider targeted microbiology and exposure-based advice."
           },
           {
             "answer": "Livestock or birthing products",
             "pointsTo": "Q fever",
-            "why": "Animal exposure and possible hepatitis warrant targeted assessment."
+            "why": "Animal exposure and possible hepatitis warrant targeted assessment.",
+            "action": "Consider targeted Q fever testing and public health advice."
           },
           {
             "answer": "Cooling tower or relevant travel",
             "pointsTo": "Legionella pneumonia",
             "why": "Environmental exposure can guide testing and public health action.",
-            "action": "ED for severe illness or hypoxaemia; arrange prompt review and follow local notification requirements."
+            "action": "Consider Legionella testing and notification according to local requirements."
           }
         ]
       },
@@ -845,7 +852,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Tuberculosis or lung malignancy",
-            "why": "Prolonged symptoms require investigation and appropriate infection precautions."
+            "why": "Prolonged symptoms require investigation and appropriate infection precautions.",
+            "action": "Prompt investigation for TB or malignancy; apply TB precautions if indicated."
           }
         ]
       },
@@ -855,7 +863,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Influenza, COVID-19 or another viral respiratory infection",
-            "why": "Viral testing may guide precautions and treatment; bacterial coinfection remains possible."
+            "why": "Viral testing may guide precautions and treatment; bacterial coinfection remains possible.",
+            "action": "Assess severity, viral testing and antiviral eligibility; consider bacterial coinfection."
           }
         ]
       },
@@ -865,7 +874,8 @@
           {
             "answer": "Yes",
             "pointsTo": "Pleurisy",
-            "why": "Pleuritic pain can follow viral illness, but pneumonia, pulmonary embolism and pneumothorax must be considered."
+            "why": "Pleuritic pain can follow viral illness, but pneumonia, pulmonary embolism and pneumothorax must be considered.",
+            "action": "Exclude urgent causes before diagnosing benign pleurisy."
           }
         ]
       },
@@ -875,17 +885,20 @@
           {
             "answer": "Panic and rapid breathing",
             "pointsTo": "Anxiety-related hyperventilation",
-            "why": "Consider after assessing for physical causes of breathlessness."
+            "why": "Consider after assessing for physical causes of breathlessness.",
+            "action": "Assess physical causes and red flags before attributing symptoms to anxiety."
           },
           {
             "answer": "Exertional symptoms and pallor",
             "pointsTo": "Anaemia",
-            "why": "A full blood count can identify low haemoglobin."
+            "why": "A full blood count can identify low haemoglobin.",
+            "action": "Check FBC and investigate cause if stable."
           },
           {
             "answer": "Burning or cough after meals or when lying down",
             "pointsTo": "Gastro-oesophageal reflux",
-            "why": "A positional or meal-related pattern supports reflux as a cough contributor."
+            "why": "A positional or meal-related pattern supports reflux as a cough contributor.",
+            "action": "Assess reflux symptoms and competing diagnoses."
           }
         ]
       },
