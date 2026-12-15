@@ -412,7 +412,9 @@
   "Therapeutic Guidelines: Fatigue and Work Capacity, 2023",
   "Australian Medical Association (AMA): Guidelines on Medical Certificates, 2016",
   "Austroads: Assessing Fitness to Drive for commercial/private vehicles, 2022",
-  "AFP: Managing the consultation for a medical certificate, 2014"
+  "AFP: Managing the consultation for a medical certificate, 2014",
+  "Medical Board of Australia, Good medical practice, sections 10.8–10.9 — https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+  "Fair Work Ombudsman, Notice and medical certificates — https://www.fairwork.gov.au/leave/sick-and-carers-leave/paid-sick-and-carers-leave/notice-and-medical-certificates"
  ],
  "presentation": "Doctor, i need a certificate for time off work.",
  "discriminators": [
@@ -624,7 +626,8 @@
  ],
  "aiDrafted": [
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
  "template": {
   "template": "B",
@@ -803,6 +806,124 @@
   "switchToClinical": [
    "A medical certificate or capacity statement requires an assessment of the person's health and its effect on work.",
    "The person raises an immediate health or safety concern requiring clinical attention."
+  ],
+  "decisionRows": [
+   {
+    "tier": "common",
+    "condition": "Current illness-related absence",
+    "features": "Patient reports inability to work due to illness or injury",
+    "tests": "Clarify dates, role demands, reported symptoms and indicated assessment",
+    "expected": "Supportable opinion about work capacity and relevant period",
+    "management": "Provide accurate certificate if justified; avoid unnecessary diagnosis disclosure",
+    "disposition": "Issue with actual date and appropriate review arrangements"
+   },
+   {
+    "tier": "common",
+    "condition": "Modified duties",
+    "features": "Some work tasks remain feasible",
+    "tests": "Assess relevant functional limitations and actual tasks",
+    "expected": "Specific supported restrictions",
+    "management": "Discuss feasible restrictions with patient; do not assume employer can accommodate",
+    "disposition": "Document restrictions and review date if appropriate"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Retrospective request",
+    "features": "Patient requests evidence for an earlier absence",
+    "tests": "Review contemporaneous records and history; distinguish reported facts from verified findings",
+    "expected": "Evidence may or may not support retrospective opinion",
+    "management": "Use true issue date; state supported period and limits of knowledge",
+    "disposition": "Provide only defensible statement or explain why unable"
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Workers compensation certificate",
+    "features": "Possible work-related condition and request under a scheme",
+    "tests": "Identify jurisdiction, applicable form and clinical work capacity",
+    "expected": "Scheme-specific assessment requirements",
+    "management": "Use appropriate scheme process or refer if outside scope",
+    "disposition": "Arrange clinical follow-up and relevant certification"
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute clinical or safety concern",
+    "features": "New serious symptoms, significant injury or immediate risk",
+    "tests": "Urgent targeted assessment as indicated",
+    "expected": "Potential urgent illness or unsafe situation",
+    "management": "Prioritise clinical care over paperwork",
+    "disposition": "Emergency referral when indicated; defer certificate as necessary"
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Unsupported request or disclosure pressure",
+    "features": "Request for inaccurate dates, unsupported claims or unnecessary diagnosis",
+    "tests": "Clarify evidence, purpose, consent and recipient",
+    "expected": "Requested assertion exceeds evidence or consent",
+    "management": "Decline misleading wording; discuss alternatives and document",
+    "disposition": "Offer appropriate assessment or other lawful evidence options"
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Which days and duties are affected, and what has limited your ability to work?",
+    "answers": [
+     {
+      "answer": "Current illness limits ordinary duties",
+      "pointsTo": "Current illness-related absence",
+      "why": "Capacity opinion must reflect actual limitation",
+      "action": "Assess clinically as indicated and document a supported period"
+     },
+     {
+      "answer": "Able to perform some duties",
+      "pointsTo": "Modified duties",
+      "why": "Functional restrictions may support a graded return",
+      "action": "Identify task-specific restrictions and review arrangements"
+     }
+    ]
+   },
+   {
+    "q": "Is the absence in the past or related to work?",
+    "answers": [
+     {
+      "answer": "Earlier absence",
+      "pointsTo": "Retrospective request",
+      "why": "Issue date and period of incapacity are distinct",
+      "action": "Review available evidence and avoid falsely backdating the document"
+     },
+     {
+      "answer": "Work-related illness or injury",
+      "pointsTo": "Workers compensation certificate",
+      "why": "Scheme-specific rules may apply",
+      "action": "Identify jurisdiction and correct certificate process"
+     }
+    ]
+   },
+   {
+    "q": "Are there urgent symptoms, or is the employer requesting information you do not wish to disclose?",
+    "answers": [
+     {
+      "answer": "New serious symptoms or safety concern",
+      "pointsTo": "Acute clinical or safety concern",
+      "why": "Clinical safety takes precedence",
+      "action": "Arrange indicated urgent assessment"
+     },
+     {
+      "answer": "Unsupported wording or excessive information requested",
+      "pointsTo": "Unsupported request or disclosure pressure",
+      "why": "Accuracy and appropriate disclosure are professional duties",
+      "action": "Clarify consent and decline unsupported assertions"
+     }
+    ]
+   }
   ]
- }
+ },
+ "presentationCategory": "B",
+ "activatedModules": [
+  "certification",
+  "legal",
+  "functional",
+  "counselling",
+  "history"
+ ],
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required"
 }

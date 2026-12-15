@@ -454,7 +454,8 @@
   "RCH Melbourne Clinical Practice Guidelines: Febrile Child, 2023",
   "RACGP Red Book: Preventive activities in children and adolescents, 2016",
   "Therapeutic Guidelines (eTG): Antibiotic - Management of fever without a focus, 2023",
-  "Australian Immunisation Handbook: Fever after vaccination, 2024"
+  "Australian Immunisation Handbook: Fever after vaccination, 2024",
+  "RCH Melbourne, Febrile child — https://www.rch.org.au/clinicalguide/guideline_index/Febrile_Child/"
  ],
  "presentation": "Doctor, my child has a fever.",
  "discriminators": [
@@ -761,9 +762,10 @@
  "aiDrafted": [
   "drugSexHistory",
   "specialPopulations",
-  "template"
+  "template",
+  "references"
  ],
- "review": "AI-drafted, unreviewed",
+ "review": "AI-assisted draft; selected public guidance checked; clinician review required",
  "template": {
   "template": "A",
   "historyQuestions": [
@@ -845,12 +847,53 @@
   ],
   "questionLinks": [
    {
+    "q": "How old is the child (corrected age if premature), and what temperature was measured?",
+    "answers": [
+     {
+      "answer": "Febrile neonate aged 28 days or younger (corrected age)",
+      "pointsTo": "Possible serious bacterial infection",
+      "why": "Neonates may appear well despite serious infection",
+      "action": "Immediate hospital assessment for sepsis investigation and treatment; do not delay transfer."
+     },
+     {
+      "answer": "29 days to under 3 months with measured temperature 38°C or higher",
+      "pointsTo": "Possible serious bacterial infection",
+      "why": "Young infants need a lower threshold for investigation and treatment",
+      "action": "Urgent hospital/paediatric assessment, even if well appearing."
+     },
+     {
+      "answer": "3 months or older",
+      "pointsTo": "Age-dependent febrile illness assessment",
+      "why": "Appearance and clinical risk factors matter more than fever height alone",
+      "action": "Assess clinical appearance, hydration, perfusion, respiratory effort, immunisation and comorbidities. Escalate red flags."
+     }
+    ]
+   },
+   {
+    "q": "Is the child immunocompromised, unable to maintain fluids, or becoming progressively unwell?",
+    "answers": [
+     {
+      "answer": "Immunocompromised with fever",
+      "pointsTo": "Possible serious infection in high-risk host",
+      "why": "Immunocompromise changes infection risk and management",
+      "action": "Urgent hospital assessment according to the child's care plan."
+     },
+     {
+      "answer": "Poor intake, markedly reduced urine, worsening lethargy or respiratory distress",
+      "pointsTo": "Possible dehydration or serious infection",
+      "why": "Clinical deterioration requires reassessment",
+      "action": "Urgent ED assessment if significant findings; call 000 for instability."
+     }
+    ]
+   },
+   {
     "q": "Is the child difficult to wake, breathing severely abnormally, or developing a non-blanching rash?",
     "answers": [
      {
       "answer": "Yes",
       "pointsTo": "Meningococcal septicaemia",
-      "why": "Invasive infection can deteriorate rapidly; call 000."
+      "why": "Invasive infection can deteriorate rapidly; call 000.",
+      "action": "Arrange emergency assessment; call 000 if severely unwell or unstable. Consider sepsis and do not delay transfer."
      }
     ]
    },
@@ -860,7 +903,8 @@
      {
       "answer": "Yes, or the infant has unexplained fever",
       "pointsTo": "Urinary tract infection",
-      "why": "Infants may have no localising urinary symptoms."
+      "why": "Infants may have no localising urinary symptoms.",
+      "action": "Obtain appropriate urine testing when clinically indicated; urgent hospital assessment for infants under 3 months or clinically unwell children."
      }
     ]
    },
@@ -870,7 +914,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Septic arthritis",
-      "why": "A joint infection requires urgent hospital assessment."
+      "why": "A joint infection requires urgent hospital assessment.",
+      "action": "Immediate ED assessment for possible septic arthritis; do not delay referral for routine outpatient testing."
      }
     ]
    },
@@ -880,7 +925,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Kawasaki disease",
-      "why": "Incomplete presentations occur and coronary complications are time-sensitive."
+      "why": "Incomplete presentations occur and coronary complications are time-sensitive.",
+      "action": "Same-day paediatric assessment; do not wait for all features to appear."
      }
     ]
    },
@@ -890,7 +936,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Appendicitis",
-      "why": "Progressive localised pain warrants urgent surgical assessment."
+      "why": "Progressive localised pain warrants urgent surgical assessment.",
+      "action": "Immediate ED assessment for possible appendicitis."
      }
     ]
    },
@@ -900,7 +947,8 @@
      {
       "answer": "Yes",
       "pointsTo": "Acute lymphoblastic leukaemia",
-      "why": "These features warrant prompt blood count and assessment."
+      "why": "These features warrant prompt blood count and assessment.",
+      "action": "Arrange prompt blood count and same-day paediatric assessment for concerning findings; ED if clinically unwell."
      }
     ]
    }
