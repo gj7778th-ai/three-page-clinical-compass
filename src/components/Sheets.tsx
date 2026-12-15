@@ -1,4 +1,4 @@
-import { KEEP_ORIGINAL } from "@/lib/keepOriginal";
+import { SafeTop } from "@/components/SafeTop";
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
 import { examinationFindings } from "@/lib/diagnosticAccuracy";
 import { useEffect, useState } from "react";
@@ -118,7 +118,7 @@ export function SheetOne({ p }: { p: Presentation }) {
     <>
     <FitSheet>
       <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
-      {!KEEP_ORIGINAL.has(p.number) && <SheetOpening p={p} triage={!nc && triage} />}
+      <SafeTop><SheetOpening p={p} triage={!nc && triage} /></SafeTop>
       <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
       <div className="sheet-triage grid grid-cols-[1fr_1.8fr] items-start gap-[1.5mm]">
           {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">

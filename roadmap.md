@@ -58,3 +58,4 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Owner/editor search for flagged MCQs, EMQs, KFPs (/exam-review)
 - [ ] PRIORITY: finish 22 remaining presentation updates and 22 missing presentations (missing-sheet drafts still running at /tmp/presentation-resume). Seven existing drafts fail import validation and remain excluded; the missing-sheet run skips them to avoid repeat charges. Run7's 8 validated updates are merged; save missing-sheet drafts after completion. Exam-writing runs remain paused while presentations take priority.
 - 15 Dec: 9 of 22 updated in parts (P1829, P1832, P2039, P2042, P2046, P2057, P2141, P244, P1675). 12 blocked by the writer’s content filter (assault/abuse topics), P2369 held for too few differential rows; owner chose to keep the 12 original (keepOriginal.ts).
+- 15 Dec: 12 failed sheets keep original body + new top; failed top falls back to original (SafeTop).
