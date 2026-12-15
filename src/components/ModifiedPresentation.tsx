@@ -4,6 +4,7 @@ import type { Presentation } from "@/lib/presentations";
 import { CATEGORY_LABELS, classifyPresentation, presentationModules, substantive } from "@/lib/presentationClassification";
 import { ConsultDomains } from "./ConsultDomains";
 import { Sec, Ticks } from "./Sheets";
+import { VariantPatterns } from "./Step11Matrix";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -19,7 +20,7 @@ export function ClinicalModules({ p }: { p: Presentation }) {
     {has("history") && history.length > 0 && <Sec title="Focused clinical history" color="blue"><Ticks items={history.map(r => `${r.label}: ${r.question}`)} /></Sec>}
     {has("examination") && examination.length > 0 && <Sec title="Indicated focused examination" color="teal"><Ticks items={examination.map(r => `${r.area}: ${r.detail}`)} /></Sec>}
     {has("investigations") && tests.length > 0 && <Sec title="Indicated investigations and interpretation" color="green"><Ticks items={tests.map(r => `${r.test}: ${r.detail}${r.positive ? ` — ${r.positive}` : ""}`)} /></Sec>}
-    {has("differentials") && ddx.length > 0 && <Sec title="Clinical differential assessment" color="blue"><Ticks items={ddx} /></Sec>}
+    {has("differentials") && (ddx.length > 0 || !!p.variantDdx?.length) && <Sec title="Clinical differential assessment" color="blue"><Ticks items={ddx} /><VariantPatterns variants={p.variantDdx} /></Sec>}
     {has("medicines") && drugs.length > 0 && <Sec title="Indicated medicines" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose</th><th>Cautions and monitoring</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}</td><td>{r.indication}</td><td>{r.dose}</td><td>{[r.sideEffects, r.contraindications, r.interactions, r.monitoring].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table></div></Sec>}
   </>;
 }
