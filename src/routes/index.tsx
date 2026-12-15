@@ -44,7 +44,7 @@ function Card({ p, i = 0 }: { p: HubProject; i?: number }) {
 }
 
 const ATLAS: HubProject = { id: "a", title: "GP Atlas", description: "For practising family physicians and general practitioners, trainee GPs and family physicians, and licensing exam candidates alike.", url: "/atlas", image_url: "", coming_soon: false, hidden: false, sort_order: 0 };
-const EXAMS = ["AMC (MCQ, OSCE)", "GMC PLAB / UKMLA", "RACGP (AKT, KFP, CCE)", "ACRRM (StAMPS, CBD)", "RCGP (AKT, SCA)", "RNZCGP", "HKCGP", "AFMP", "PESCI"];
+const EXAMS = ["AMC (CAT, Clinical)", "GMC PLAB / UKMLA", "RACGP (AKT, KFP, CCE)", "ACRRM (StAMPS, CBD)", "RCGP (AKT, SCA)", "RNZCGP", "HKCGP", "AFMP", "PESCI"];
 
 function Hub() {
   const { data, isLoading } = useHubProjects();

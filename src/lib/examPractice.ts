@@ -19,7 +19,7 @@ export const FULL_PAPERS: FullPaper[] = [
   { id: "kfp", label: "FRACGP – KFP", format: "kfp", count: 70, minutes: 240, note: "70 KFP cases · 4 hours", mix: { kfp: 70 } },
   { id: "facrrm", label: "FACRRM – MCQ", format: "mcq", count: 125, minutes: 180, note: "125 MCQs · 3 hours", mix: { mcq: 125 } },
   { id: "mrcgp", label: "MRCGP (UK) – AKT", format: "mcq", count: 160, minutes: 160, note: "120 single best answer + 40 EMQ cases · 2 h 40 min", mix: { mcq: 120, emqCases: 40 } },
-  { id: "amc", label: "AMC – MCQ", format: "mcq", count: 150, minutes: 210, note: "150 MCQs · 3 h 30 min", mix: { mcq: 150 } },
+  { id: "amc", label: "AMC CAT (MCQ)", format: "mcq", count: 150, minutes: 210, note: "150 MCQs · 3 h 30 min", mix: { mcq: 150 } },
   { id: "plab", label: "PLAB 1", format: "mcq", count: 180, minutes: 180, note: "180 single best answer questions · 3 hours", mix: { mcq: 180 } },
 ];
 /** Draw a full paper from its mix; EMQ sets are split into one-mark cases. */

@@ -6,7 +6,7 @@ export type BankPart = { label: string; format: Format; clinical?: boolean };
 export type ExamBank = { parts?: BankPart[]; level?: "entry" | "postgraduate"; id: string; name: string; country: string; format: string; standard: string; formats: Format[]; focus: string[]; recommendations: string[]; match: RegExp };
 
 export const EXAM_BANKS: ExamBank[] = [
-  { id: "amc", name: "AMC (MCQ and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
+  { id: "amc", name: "AMC (CAT and Clinical)", country: "Australia", format: "MCQ 150 questions; Clinical 16 stations, 2 min reading + 8 min", standard: "Internship entry", formats: ["mcq", "emq", "osce"],
     focus: ["Adult medicine", "Surgery and emergency", "Women's health", "Paediatrics", "Mental health", "Focused examination", "Ethics and medicolegal", "Unusual presentations of common illness"],
     recommendations: ["Practise history, examination, diagnostic formulation and management/counselling stations.", "Prepare unusual presentations of common diseases, emergencies and ethics, not just diagnoses.", "Use Australian context: interpreters, Aboriginal and Torres Strait Islander health, cultural safety, notifiable diseases."],
     match: /./ },
@@ -54,7 +54,7 @@ export const EXAM_BANKS: ExamBank[] = [
 
 // Owner 12 Dec 2026: each exam's parts are highlighted and drive the per-format exam picker.
 const PARTS: Record<string, { level: "entry" | "postgraduate"; parts: BankPart[] }> = {
-  amc: { level: "entry", parts: [{ label: "AMC MCQ", format: "mcq" }, { label: "AMC OSCE", format: "osce", clinical: true }] },
+  amc: { level: "entry", parts: [{ label: "AMC CAT", format: "mcq" }, { label: "AMC Clinical", format: "osce", clinical: true }] },
   plab2: { level: "entry", parts: [{ label: "PLAB 1", format: "mcq" }, { label: "PLAB 2", format: "osce", clinical: true }] },
   nac: { level: "entry", parts: [{ label: "NAC OSCE", format: "osce", clinical: true }] },
   mccqe: { level: "entry", parts: [{ label: "MCCQE", format: "mcq" }] },

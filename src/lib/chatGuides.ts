@@ -7,7 +7,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "exam-guide-singapore", title: "Exam guide: Singapore – MMed Family Medicine", group: "Exam Preparation", owner: true },
   { slug: "exam-guide-usmle", title: "Exam guide: USA – USMLE Step 2 CK and Step 3", group: "Exam Preparation", owner: true },
   { slug: "exam-guide-pesci", title: "Exam guide: Australian PESCI", group: "Exam Preparation", owner: true },
-  { slug: "exam-guide-amc", title: "Exam guide: AMC MCQ and Clinical Exam – format, stations, marking, topics", group: "Exam Preparation" },
+  { slug: "exam-guide-amc", title: "Exam guide: AMC CAT (MCQ) and AMC Clinical Exam – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-fracgp", title: "Exam guide: FRACGP AKT, KFP and CCE – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-facrrm", title: "Exam guide: FACRRM MCQ, StAMPS and CBD – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-plab2", title: "Exam guide: PLAB 1 and PLAB 2 – format, stations, marking, topics", group: "Exam Preparation" },
