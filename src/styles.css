@@ -456,3 +456,14 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
  .presentation-sheet-wrap .sheet { min-height: 0; border-radius: 0; }
  .presentation-sheet-wrap .sec.step { margin-top: 1mm; }
 }
+
+/* Explicit stable-patient branch: retain a single bold long arrow without
+   reinstating oversized gaps at every other step. Fill existing triage height. */
+.presentation-sheet-wrap .sheet-triage { align-items: stretch; }
+.stable-triage-branch { display: flex; flex-direction: column; min-width: 0; }
+.stable-history-arrow { display: flex; flex: 1 0 auto; min-height: 19mm; flex-direction: column; align-items: center; justify-content: flex-end; color: var(--navy); padding: 1mm 0 0; font: inherit; cursor: pointer; }
+.stable-arrow-shaft { flex: 1 0 12mm; width: 2.6mm; background: currentColor; border-radius: 0.8mm 0.8mm 0 0; }
+.stable-arrow-head { width: 0; height: 0; border-left: 4.5mm solid transparent; border-right: 4.5mm solid transparent; border-top: 5mm solid currentColor; }
+.stable-arrow-label { margin-top: 0.6mm; font-weight: 800; font-size: 0.9em; }
+.stable-history-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media print { .stable-history-arrow { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

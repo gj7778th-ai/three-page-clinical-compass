@@ -29,8 +29,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (<>
-    <section data-sheet-section="History and discriminating questions" data-step="2" data-section-tone="green" className="sec green step">
-      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
+    <section data-sheet-section="History and discriminating questions" data-step="2A" data-section-tone="green" className="sec green step">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2A.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
