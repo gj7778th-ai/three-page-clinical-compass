@@ -4,13 +4,12 @@
   "end": 2200,
   "requested": 200,
   "counts": {
-    "drafts": 197,
-    "changedDrafts": 135,
-    "proposals": 684,
-    "remainingFlagged": 172,
-    "matrixRows": 1806,
-    "completeMatrixRows": 1806,
-    "held": 3
+    "drafts": 200,
+    "changedDrafts": 138,
+    "proposals": 707,
+    "remainingFlagged": 174,
+    "matrixRows": 1842,
+    "completeMatrixRows": 1842
   },
   "records": [
     {
@@ -196,8 +195,54 @@
       ],
       "clinicalReview": "not_verified",
       "referenceReview": "not_verified",
-      "status": "held_source_shape",
-      "error": "number mismatch"
+      "source": "src/data/pres/1567.json",
+      "sha256": "04405fc1089a2422fd5dd0c64ddd5b86fec700cc442aa3b1a35acf0b8d139b67",
+      "draft": "sheets/P2004-1567.json",
+      "title": "I need a medication reconciliation after discharge from hospital.",
+      "category": "A",
+      "sourceOverlap": false,
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Medicine unintentionally duplicated",
+          "value": "Same-day review for a high-risk duplicate; ED or 000 for significant toxicity.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Medicine omitted at discharge",
+          "value": "Clarify interruption of insulin, anticoagulants, antiepileptics, corticosteroids or transplant medicines immediately; otherwise review within 1–2 weeks.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Adverse drug reaction mislabelled as a new illness",
+          "value": "Same-day review for concerning reactions; 000 for anaphylaxis, airway swelling or collapse.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Rebound or withdrawal after abrupt cessation",
+          "value": "Same-day prescriber discussion; ED for severe withdrawal, seizure, collapse or suspected adrenal crisis.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Poor adherence or community pharmacy supply mismatch",
+          "value": "Resolve critical medicine supply immediately; GP or pharmacist review within 1 week.",
+          "requiresReview": true
+        }
+      ],
+      "remainingFlags": [],
+      "step11Rows": 12,
+      "completeStep11Rows": 12,
+      "adaptiveQuestions": 3
     },
     {
       "displayNumber": "P2005",
@@ -648,8 +693,71 @@
       ],
       "clinicalReview": "not_verified",
       "referenceReview": "not_verified",
-      "status": "held_source_shape",
-      "error": "number mismatch"
+      "source": "src/data/pres/1601.json",
+      "sha256": "f513fc731cb2822b204b6e850a5522f58ca3072e8bdd3c2f75f2d3394f1205f6",
+      "draft": "sheets/P2013-1601.json",
+      "title": "I served in the military and want a comprehensive health assessment.",
+      "category": "A",
+      "sourceOverlap": false,
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Traumatic brain injury",
+          "value": "Review within 1–2 weeks and refer to rehabilitation or neurology for persistent impairment; ED for new focal deficit, seizure or deteriorating consciousness.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Hearing loss / tinnitus",
+          "value": "Routine audiology referral; sudden sensorineural hearing loss requires same-day ENT or ED assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4]",
+          "source": "discriminators[0] + exact authored Step 11 condition",
+          "condition": "PTSD",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5]",
+          "source": "discriminators[1] + exact authored Step 11 condition",
+          "condition": "Depression",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6]",
+          "source": "discriminators[2] + exact authored Step 11 condition",
+          "condition": "Traumatic brain injury",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[7]",
+          "source": "discriminators[3] + exact authored Step 11 condition",
+          "condition": "Chronic pain / osteoarthritis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[8]",
+          "source": "discriminators[4] + exact authored Step 11 condition",
+          "condition": "Hearing loss / tinnitus",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[9]",
+          "source": "discriminators[6] + exact authored Step 11 condition",
+          "condition": "Substance use disorder",
+          "requiresReview": true
+        }
+      ],
+      "remainingFlags": [
+        "step2_adaptive_branches"
+      ],
+      "step11Rows": 12,
+      "completeStep11Rows": 12,
+      "adaptiveQuestions": 10
     },
     {
       "displayNumber": "P2014",
@@ -1077,8 +1185,87 @@
       ],
       "clinicalReview": "not_verified",
       "referenceReview": "not_verified",
-      "status": "held_source_shape",
-      "error": "number mismatch"
+      "source": "src/data/pres/1608.json",
+      "sha256": "6a8a64363e235652c223df2c19dda377902d0b07e11cabf8d5855488943ab503",
+      "draft": "sheets/P2020-1608.json",
+      "title": "I have hearing loss or tinnitus after exposure to military noise.",
+      "category": "A",
+      "sourceOverlap": false,
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Sudden sensorineural hearing loss",
+          "value": "Same-day ENT assessment or ED if ENT is unavailable; do not wait for routine audiometry.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Noise-induced sensorineural hearing loss",
+          "value": "Audiology referral; GP review after results, usually within 2–6 weeks.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Carotid or dural arteriovenous fistula",
+          "value": "Urgent ENT or neurovascular assessment; ED immediately for acute severe headache or neurological symptoms.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Vestibular schwannoma",
+          "value": "ENT referral for persistent unilateral tinnitus or asymmetric sensorineural loss; expedite if neurological signs develop.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Menière disease",
+          "value": "ENT referral for diagnostic assessment; ED if acute vertigo is accompanied by focal neurological signs.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "template decision matrix, exact full condition-name match",
+          "condition": "Stroke/TIA or other central lesion",
+          "value": "Call 000 for emergency transfer to ED.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5]",
+          "source": "discriminators[0] + exact authored Step 11 condition",
+          "condition": "Noise-induced sensorineural hearing loss",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6]",
+          "source": "discriminators[1] + exact authored Step 11 condition",
+          "condition": "Sudden sensorineural hearing loss",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[7]",
+          "source": "discriminators[3] + exact authored Step 11 condition",
+          "condition": "Cerumen impaction",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[8]",
+          "source": "discriminators[6] + exact authored Step 11 condition",
+          "condition": "PTSD/anxiety-related tinnitus distress",
+          "requiresReview": true
+        }
+      ],
+      "remainingFlags": [
+        "step2_adaptive_branches"
+      ],
+      "step11Rows": 12,
+      "completeStep11Rows": 12,
+      "adaptiveQuestions": 9
     },
     {
       "displayNumber": "P2021",
