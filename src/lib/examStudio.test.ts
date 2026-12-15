@@ -1,8 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { scoreKfpPick, scoreKfpGroups, asNums } from "./examStudio";
+import { scoreKfpPick, scoreKfpGroups, hasConflictingKfpFeedback, asNums } from "./examStudio";
 
 describe("Exam Studio", () => {
+  it("flags contradictory KFP option feedback", () => {
+    expect(hasConflictingKfpFeedback(["Correct: urgent", "Incorrect: delay"], [0])).toBe(false);
+    expect(hasConflictingKfpFeedback(["Incorrect: delay", "Correct: urgent"], [0])).toBe(true);
+    expect(hasConflictingKfpFeedback(undefined, [0])).toBe(false);
+  });
   it("scores staged KFP selection limits independently", () => {
     const groups = [{ options: [0, 1, 2], max: 2 }, { options: [3, 4, 5], max: 2 }];
     expect(scoreKfpGroups([0, 1, 3, 4], [0, 1, 3, 4], groups)).toBe(1);
