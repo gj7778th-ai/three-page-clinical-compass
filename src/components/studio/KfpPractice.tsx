@@ -1,6 +1,6 @@
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { useMemo, useState } from "react";
-import { asList, asNums, text, scoreKfpPick, LEVELS, type Item } from "@/lib/examStudio";
+import { asList, asNums, text, scoreKfpPick, scoreKfpGroups, type KfpSelectionGroup, LEVELS, type Item } from "@/lib/examStudio";
 import { drawPaper, recordAttempt, topicOf } from "@/lib/examPractice";
 const COUNTS = [5, 10, 20, 30, 50];
 
@@ -53,7 +53,8 @@ function Quiz({ items, onExit }: { items: Item[]; onExit: () => void }) {
   }
   const opts = asList(it["options"]);
   const keyed = asNums(it["correct_indices"]);
-  const score = scoreKfpPick(pick, keyed);
+  const groups = it['selection_groups'] as KfpSelectionGroup[] | undefined;
+  const score = groups?.length ? scoreKfpGroups(pick, keyed, groups) : scoreKfpPick(pick, keyed);
   const btn = (i: number, letter: string) => {
     const on = pick.includes(i);
     const tone = checked ? (keyed.includes(i) ? "border-emerald-700 bg-emerald-50" : on ? "border-red-700 bg-red-50" : "bg-card") : on ? "border-primary bg-secondary font-semibold" : "bg-card";
