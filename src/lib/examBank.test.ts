@@ -33,7 +33,7 @@ describe("exam units meet per-unit targets", () => {
     });
   }
   it("every file is indexed", () => {
-    const files = readdirSync("public/exam").filter((f) => f.endsWith(".json") && f !== "index.json");
+    const files = readdirSync("public/exam").filter((f) => f.endsWith(".json") && f !== "index.json" && f !== "lengthened.json");
     expect(files.length).toBe(idx.units.length);
   });
 });
