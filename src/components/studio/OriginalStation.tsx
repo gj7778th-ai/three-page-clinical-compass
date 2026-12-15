@@ -38,7 +38,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
 }
 const GENERIC = /^(Communication & Consultation Skills|Clinical Information Gathering & Reasoning|Clinical Management & Safety-Netting|Professionalism, Whole-Person & Ethical Practice)$/;
 
-/** Original rows whose checklist is only the four generic domains get task-by-task marking from their own text (and their generated twin); wording is untouched. */
+/** Replace generic domain labels with available case-specific marking. Retain the original rubric when no specific guide exists. */
 function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, unknown>): Record<string, unknown> {
   const list = (row['checklist'] as { criterion: string; group?: string }[] | undefined) ?? [];
   if (row['stages'] || !list.length || !list.every((c) => GENERIC.test(c.criterion))) return row;
@@ -49,7 +49,7 @@ function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, un
     ...(twin ? { examiner_checklist: twin['examiner_checklist'], examiner_rubric: twin['examiner_rubric'], examiner_essentials: twin['examiner_essentials'], answer_key_points: twin['answer_key_points'] } : {}),
   });
   if (!r.hasGuide) return row;
-  return { ...row, checklist: [...r.checklist, ...list.map((c) => ({ ...c, group: 'Overall competency domains' }))], caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
+  return { ...row, checklist: r.checklist, caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
 }
 
 /** Lines stored among a station's tasks that are instructions about timing, not questions. */
