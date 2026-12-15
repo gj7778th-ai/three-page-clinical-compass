@@ -129,3 +129,13 @@ CBD has 170 indexed cases and PESCI has 100. Raw rows include overlaps and prece
 - [ ] Continue clinical review across all formats. Current patches are educational drafts awaiting physician sign-off.
 
 Sources checked include the RCH paediatric DKA and vomiting guidelines, EAN/PNS Guillain–Barré guidance, Australian ACS guidance, Coeliac Australia testing guidance, Safer Care Victoria hypertension in pregnancy, and Queensland Health hypercalcaemia guidance. Links are stored with the relevant KFP overlays.
+
+## Batch 10 continuation
+
+- [x] Correct feedback for KFP-00014, 00020, 00029, 00054, 00057, 00064, 00079, 00084, 00092, 00095, 00096, 00105, 00111, 00119 and 00123.
+- [x] Refine clinical actions for severe asthma, live vaccine counselling, persistent septic shock, upper airway obstruction and anaphylaxis. Physician review pending.
+- [x] Export the original-first KFP review queue as a GitHub Actions artifact. [Workflow run](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49546983258).
+- [x] Remove redundant generic domain entries when case-specific station marking is available.
+- [ ] Confirm checks after the latest feedback batch. Continue reviewing the exported queue and remaining formats.
+
+The queue flags missing option feedback and explicit label/key conflicts. It precedes scenario deduplication and does not assess clinical correctness. Cases without flags still need clinical review.
