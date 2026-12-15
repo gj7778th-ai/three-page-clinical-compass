@@ -119,3 +119,13 @@ CBD has 170 indexed cases and PESCI has 100. Raw rows include overlaps and prece
 
 - [x] Refine KFP-00006 emergency assessment and safety planning after non-fatal strangulation. Check NSW ACI guidance https://aci.health.nsw.gov.au/networks/eci/clinical/tools/non-fatal-strangulation. Physician review pending.
 - [x] Latest inventory, triage, audit, tests and build passed in [run 58](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49539679908).
+
+## Batch 9 continuation
+
+- [x] Correct displayed KFP-B44-078, KFP-B33-034, KFP-B39-023, KFP-B32-020, KFP-B36-001, KFP-B44-076, KFP-B35-027, KFP-B29-011 and KFP-B32-014. Add case-specific options, explanations and source links. Physician review pending.
+- [x] Suppress contradictory explicit KFP option feedback in practice and exclude affected attempts from progress tracking pending review.
+- [x] Separate original-first displayed candidates from raw generated rows in feedback triage. Counts precede scenario deduplication and user edits.
+- [ ] Confirm latest branch checks and review remaining flagged cases.
+- [ ] Continue clinical review across all formats. Current patches are educational drafts awaiting physician sign-off.
+
+Sources checked include the RCH paediatric DKA and vomiting guidelines, EAN/PNS Guillain–Barré guidance, Australian ACS guidance, Coeliac Australia testing guidance, Safer Care Victoria hypertension in pregnancy, and Queensland Health hypercalcaemia guidance. Links are stored with the relevant KFP overlays.
