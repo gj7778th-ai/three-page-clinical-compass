@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 158,
-    "proposals": 849,
-    "remainingFlagged": 170,
+    "changedDrafts": 166,
+    "proposals": 922,
+    "remainingFlagged": 165,
     "matrixRows": 2227,
     "completeMatrixRows": 2227
   },
@@ -38,6 +38,20 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Lung cancer",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Acute silicosis",
+          "value": "Rapid deterioration warrants urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Pulmonary tuberculosis or lung cancer",
+          "value": "Both require prompt investigation; silica exposure increases risk.",
           "requiresReview": true
         }
       ],
@@ -131,11 +145,30 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Lead encephalopathy",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Acute lead exposure",
+          "value": "A recent event may require urgent assessment even before the blood lead result is available.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Severe toxicity or another emergency",
+          "value": "Arrange emergency assessment without waiting for blood lead testing.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Take-home exposure",
+          "value": "Arrange prompt assessment and discuss testing with public health or a specialist.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 5
@@ -182,6 +215,13 @@
           "condition": "Occupational asthma",
           "value": "GP review within days and respiratory or occupational physician referral; ED for severe or poorly responsive breathlessness.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Acute organophosphate or carbamate poisoning",
+          "value": "This pattern requires emergency assessment without waiting for blood results.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -226,8 +266,23 @@
       "title": "Doctor, i have had a blood or body-fluid exposure.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Urgent exposure assessment",
+          "value": "Assess source, inoculum and HIV and hepatitis B prophylaxis.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Sexual assault or violence service",
+          "value": "Offer immediate safety, forensic options and time-sensitive care without requiring a police report.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -270,8 +325,30 @@
       "title": "Doctor, i need an occupational vaccination assessment.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Q fever assessment",
+          "value": "Arrange both skin testing and serology before first vaccination.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Rabies and Australian bat lyssavirus prevention",
+          "value": "Assess pre-exposure vaccination and seek urgent advice after a bite or scratch.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Separate assessment of diabetes, hypothyroidism or alcohol-related illness as clinically indicated",
+          "value": "Do not automatically attribute persistent symptoms or poor vaccine response to vaccination.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -343,8 +420,16 @@
       "title": "Doctor, I need an assessment before working at heights.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Cardiac syncope",
+          "value": "A structural or rhythm cause requires urgent assessment.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -394,8 +479,23 @@
       "title": "Doctor, i need assessment before working in extreme heat.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible cardiac disease or arrhythmia",
+          "value": "Exertional symptoms require assessment before strenuous hot work.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Impaired heat dissipation",
+          "value": "Review skin disease, neurological conditions and medicines.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -469,6 +569,20 @@
           "field": "template.questionLinks[10]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Non-freezing cold injury",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Severe hypothermia or another emergency",
+          "value": "Altered consciousness or collapse requires immediate emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[7].answers[0].action",
+          "source": "same draft answer, template.questionLinks[7].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Hypothyroidism, diabetes-related neuropathy or anaemia",
+          "value": "Pre-existing symptoms warrant targeted assessment rather than attribution to the current exposure alone.",
           "requiresReview": true
         }
       ],
@@ -595,11 +709,16 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Chemical ocular burn",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Occupational asthma",
+          "value": "A repeated work-associated pattern warrants objective investigation.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 8
@@ -694,6 +813,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Occupational asthma",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Chronic solvent encephalopathy",
+          "value": "Consider occupational physician assessment while investigating other causes.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -716,8 +842,30 @@
       "title": "Doctor, i need advice about workplace accommodations for a disability.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Narcolepsy or another sleep disorder",
+          "value": "Safety-sensitive duties and driving need urgent attention.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Urgent neurological assessment",
+          "value": "Acute causes and conditions such as multiple sclerosis require assessment, not just adjustments.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Collaborative planning",
+          "value": "Discuss only the information covered by consent.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -1733,6 +1881,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Cauda equina syndrome",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible cumulative work contribution",
+          "value": "Document actual exposure, symptom progression and other contributors.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1803,11 +1958,16 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Thyrotoxicosis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Pulmonary embolism or another acute cardiorespiratory condition",
+          "value": "Do not attribute acute red-flag symptoms to anxiety.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 7
@@ -2116,6 +2276,20 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Pulmonary embolism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "PE, ACS or arrhythmia",
+          "value": "Potentially time-critical causes require urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[1].action",
+          "source": "same draft answer, template.questionLinks[6].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Carcinoid syndrome",
+          "value": "This combination warrants assessment for a neuroendocrine tumour.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2186,6 +2360,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Hyperthyroidism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Adjustment disorder",
+          "value": "Assess timing, impairment and whether another disorder better explains the symptoms.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2208,8 +2389,23 @@
       "title": "Doctor, I cannot control my anger.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Traumatic brain injury",
+          "value": "Post-injury cognitive and behavioural change warrants neurological assessment; chronic traumatic encephalopathy cannot be diagnosed from anger alone.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Phaeochromocytoma",
+          "value": "The characteristic episodic autonomic symptoms warrant targeted assessment.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2251,6 +2447,34 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Temporal lobe epilepsy",
           "value": "Urgent neurology referral for a suspected first seizure; ED for prolonged, repeated or incompletely recovered seizures.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Bipolar spectrum",
+          "value": "Sustained changes in energy and function warrant assessment for hypomania or mania.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Premenstrual exacerbation of another condition",
+          "value": "The underlying disorder also requires assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Wilson disease",
+          "value": "Hepatic and neurological features warrant urgent targeted assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Systemic lupus erythematosus",
+          "value": "Neuropsychiatric symptoms with systemic clues warrant medical assessment.",
           "requiresReview": true
         }
       ],
@@ -2308,6 +2532,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[6] + exact authored Step 11 condition",
           "condition": "Perimenopause",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Delirium or another acute neurological or metabolic illness",
+          "value": "Acute change needs urgent assessment rather than routine ADHD screening.",
           "requiresReview": true
         }
       ],
@@ -2434,6 +2665,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Hypothyroidism",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[0].action",
+          "source": "same draft answer, template.questionLinks[6].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Intracranial lesion",
+          "value": "Neurological red flags warrant urgent assessment and imaging.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2490,6 +2728,27 @@
           "field": "template.questionLinks[8]",
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Acute stress disorder",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Generalised anxiety disorder",
+          "value": "Assess duration, associated symptoms and impairment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[1].action",
+          "source": "same draft answer, template.questionLinks[6].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Iron deficiency anaemia",
+          "value": "Check blood count and ferritin and investigate the cause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[6].answers[3].action",
+          "source": "same draft answer, template.questionLinks[6].answers[3].why; verbatim existing author instruction; batch 5",
+          "condition": "Diabetes mellitus",
+          "value": "Check glucose promptly; assess urgently if unwell.",
           "requiresReview": true
         }
       ],
@@ -2606,11 +2865,16 @@
           "condition": "Obstructive sleep apnoea",
           "value": "Refer for sleep assessment; GP review within 2–4 weeks, sooner for dangerous sleepiness.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Alcohol withdrawal",
+          "value": "Withdrawal can be dangerous and needs prompt assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 2
@@ -2635,6 +2899,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Generalised anxiety disorder",
           "value": "GP review in 2–4 weeks; refer to a psychologist if persistent or impairing.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Psychosis",
+          "value": "Thought insertion warrants assessment of reality testing and safety.",
           "requiresReview": true
         }
       ],
@@ -2700,6 +2971,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Body dysmorphic disorder",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible psychotic disorder",
+          "value": "Assess safety and arrange urgent mental health assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2722,8 +3000,23 @@
       "title": "Doctor, I am worried about my alcohol use.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible Wernicke encephalopathy",
+          "value": "Any of these findings warrants urgent assessment; the full triad is often absent.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Upper gastrointestinal haemorrhage",
+          "value": "Variceal bleeding is possible in portal hypertension and requires emergency care.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2771,6 +3064,27 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Infective endocarditis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Potentially life-threatening withdrawal",
+          "value": "Requires emergency assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Opioid overdose risk",
+          "value": "Offer take-home naloxone and overdose education.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible substance-induced psychosis",
+          "value": "Assess safety and reassess after intoxication resolves.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2814,6 +3128,20 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Bipolar disorder",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Acquired or episodic cause",
+          "value": "Investigate mood, sleep, substances, physical illness and neurological symptoms.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible seizure",
+          "value": "A stereotyped lapse in awareness needs neurological assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2850,6 +3178,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Obsessive-compulsive disorder",
           "value": "GP review in 2–4 weeks; refer to an OCD-experienced psychologist or psychiatrist if severe.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Acquired mental or physical illness",
+          "value": "A change from baseline warrants investigation even if autism also remains possible.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Same-day risk assessment and safety plan",
+          "value": "Risk and available supports still require assessment.",
           "requiresReview": true
         }
       ],
@@ -2984,6 +3326,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Temporal lobe epilepsy",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate safety risk",
+          "value": "Arrange emergency assessment; do not leave the person alone.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3018,6 +3367,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Delusional disorder",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate safety emergency",
+          "value": "Requires emergency assessment rather than routine outpatient management.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Delirium or encephalitis",
+          "value": "Acute cognitive or neurological changes require urgent medical assessment.",
           "requiresReview": true
         }
       ],
@@ -3054,6 +3417,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Non-suicidal self-injury",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Domestic and family violence",
+          "value": "Assess immediate safety privately and offer specialist support; a negative screen does not exclude violence.",
           "requiresReview": true
         }
       ],
@@ -3118,6 +3488,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Non-suicidal self-injury",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[7].answers[0].action",
+          "source": "same draft answer, template.questionLinks[7].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Hypothyroidism or iron deficiency anaemia",
+          "value": "Physical illness can contribute to depressive symptoms and warrants targeted testing.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3166,6 +3543,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Chronic pain",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate safety and emergency assessment",
+          "value": "Do not leave the person alone; call 000 when immediate danger or poisoning is suspected.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Generalised anxiety disorder",
+          "value": "Assess duration, associated symptoms and functional impact.",
           "requiresReview": true
         }
       ],
@@ -3224,6 +3615,20 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Prolonged grief disorder",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Major depressive disorder",
+          "value": "Pervasive anhedonia and hopelessness warrant assessment for depression and suicide risk.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate suicide risk",
+          "value": "Arrange emergency assistance and do not leave the person alone.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3246,8 +3651,16 @@
       "title": "Doctor, I am experiencing relationship problems.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Acute safety crisis",
+          "value": "Requires immediate assessment, protection and emergency escalation.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3289,6 +3702,13 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Adjustment disorder",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Suicidal ideation",
+          "value": "Assess means, past attempts, supports and need for urgent care; do not rely on a score.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3325,6 +3745,20 @@
           "source": "discriminators[6] + exact authored Step 11 condition",
           "condition": "Elder abuse",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Subjective loneliness",
+          "value": "Contact alone may not provide meaningful connection.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Major depressive disorder",
+          "value": "Pervasive low mood or anhedonia warrants assessment of duration, impairment and suicide risk.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3359,6 +3793,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Adjustment disorder",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Clinical assessment and a shared treatment goal",
+          "value": "Symptoms require diagnostic assessment rather than assuming a diagnosis.",
           "requiresReview": true
         }
       ],
@@ -3459,6 +3900,20 @@
           "condition": "Serotonin syndrome",
           "value": "ED urgently; call 000 for hyperthermia, significant clonus, confusion or instability.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Bipolar disorder",
+          "value": "Possible mania or hypomania needs urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Possible persistent post-SSRI sexual dysfunction",
+          "value": "Persistence warrants assessment for medication-related and other causes.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3502,6 +3957,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Cannabinoid hyperemesis syndrome",
           "value": "ED today for inability to maintain fluids, reduced urine, severe pain, blood in vomit or fainting; GP follow-up after acute care to support cessation.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Cannabis-induced psychotic disorder or primary psychotic disorder",
+          "value": "Assess safety and arrange urgent assessment; timing alone does not establish the diagnosis.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate safety risk",
+          "value": "Do not leave the person alone; arrange emergency help.",
           "requiresReview": true
         }
       ],
@@ -3559,6 +4028,13 @@
           "field": "template.questionLinks[3]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Cannabis withdrawal",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Attention-deficit/hyperactivity disorder (ADHD)",
+          "value": "A longstanding developmental pattern warrants assessment independent of intoxication or withdrawal.",
           "requiresReview": true
         }
       ],
@@ -3695,6 +4171,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Opioid withdrawal",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Alcohol withdrawal or benzodiazepine withdrawal",
+          "value": "Withdrawal can progress to seizures or delirium and needs urgent assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3752,11 +4235,16 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Opioid or mixed-sedative overdose",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Primary psychotic disorder",
+          "value": "An independent disorder may coexist and needs assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -4474,6 +4962,27 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Trauma-related distress, bullying, family conflict or abuse",
           "value": "Immediate emergency services if danger is imminent; otherwise urgent safe referral to child protection or family violence services as applicable.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "Immediate emergency",
+          "value": "Call 000; give her location and remain with her if safe.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 5",
+          "condition": "Urgent mental health assessment",
+          "value": "Contact the local crisis team now; use 000 if danger becomes immediate.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 5",
+          "condition": "First-episode psychosis or depression with psychotic features",
+          "value": "Assess distress, commands and safety and arrange urgent specialist assessment.",
           "requiresReview": true
         }
       ],
