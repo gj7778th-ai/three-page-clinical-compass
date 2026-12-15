@@ -65,6 +65,7 @@ def strip_index_note(text):
     for pattern in INDEX_PATTERNS: out = pattern.sub("", out)
     out = re.sub(r"([.?!])\s*;\s*", r"\1 ", out)
     out = re.sub(r"\s{2,}", " ", out).strip()
+    out = re.sub(r"\s*;\s*(?:answer)?$", ".", out, flags=re.I)   # what is left of "…; answer indices are zero-based."
     out = CLAUSE_START.sub(lambda m: m.group(1)[:1].upper() + m.group(1)[1:], out)
     out = re.sub(r"\s+([.?])", r"\1", out)
     return out[:1].upper() + out[1:] if out else out
