@@ -5,9 +5,9 @@
   "requested": 200,
   "counts": {
     "drafts": 200,
-    "changedDrafts": 167,
-    "proposals": 850,
-    "remainingFlagged": 169,
+    "changedDrafts": 170,
+    "proposals": 950,
+    "remainingFlagged": 163,
     "matrixRows": 2249,
     "completeMatrixRows": 2249
   },
@@ -60,6 +60,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Anastomotic leak",
           "value": "Immediate ED and surgical assessment; call 000 for shock or rapid deterioration.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Dehydration or hypoglycaemia",
+          "value": "Assess perfusion and check bedside glucose; lethargy may signal serious illness.",
           "requiresReview": true
         }
       ],
@@ -117,11 +124,23 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Allergic contact dermatitis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Neonatal herpes, serious bacterial infection or staphylococcal scalded skin syndrome",
+          "value": "These findings require urgent assessment rather than routine nappy-rash treatment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Zinc deficiency or Langerhans cell histiocytosis",
+          "value": "Refractory dermatitis with systemic or extra-nappy findings warrants targeted assessment.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 6
@@ -158,6 +177,20 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Breast milk jaundice",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Physiological jaundice or another cause",
+          "value": "Measure bilirubin and interpret it against the age-in-hours chart; timing alone does not establish the cause.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Acute bilirubin encephalopathy or serious illness",
+          "value": "Call 000 for emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -252,6 +285,13 @@
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Sepsis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Oliguria or urinary retention",
+          "value": "Requires urgent same-day emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -294,6 +334,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[6] + exact authored Step 11 condition",
           "condition": "Diabetic ketoacidosis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Dehydration",
+          "value": "Needs urgent assessment and may require hospital rehydration.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Epiglottitis",
+          "value": "Possible threatened airway requires emergency transfer.",
           "requiresReview": true
         }
       ],
@@ -373,6 +427,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Umbilical granuloma",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Omphalitis",
+          "value": "Spreading inflammation or purulence requires immediate hospital assessment, even if the baby looks well.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -449,6 +510,13 @@
           "field": "template.questionLinks[8]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Transient synovitis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Septic arthritis, osteomyelitis or fracture",
+          "value": "Acute non-weight-bearing requires urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -575,6 +643,13 @@
           "field": "template.questionLinks[9]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Narcolepsy",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Neurological or systemic disease",
+          "value": "Objective weakness needs targeted examination.",
           "requiresReview": true
         }
       ],
@@ -710,6 +785,20 @@
           "condition": "Obstructive sleep apnoea",
           "value": "Refer to paediatrics or ENT; expedite for frequent witnessed apnoeas or significant functional impact.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Caregiver overwhelm",
+          "value": "Arrange immediate practical support and same-day assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pain, illness, injury or ingestion",
+          "value": "A physical cause needs prompt assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -772,6 +861,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Scabies",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Acute abdominal pathology",
+          "value": "These features need emergency assessment rather than attribution to worms.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -815,6 +911,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Primary congenital glaucoma",
           "value": "Immediate ophthalmology assessment or ED if direct assessment is unavailable.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Neonatal conjunctivitis",
+          "value": "Inflammation warrants same-day assessment in a neonate.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Neonatal HSV or corneal disease",
+          "value": "Sight-threatening or disseminated infection needs immediate assessment.",
           "requiresReview": true
         }
       ],
@@ -872,6 +982,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Otitis externa",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Acute mastoiditis or meningitis, sepsis or intracranial infection",
+          "value": "These findings require immediate emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -1034,6 +1151,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Benign soft-tissue hip click or tendon snap",
           "value": "Repeat hip examination at the next scheduled infant health visit; review within 1–2 weeks if examination was difficult or concern persists.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Fracture or soft-tissue injury",
+          "value": "A painful limb requires urgent assessment, including consideration of safeguarding.",
           "requiresReview": true
         }
       ],
@@ -1364,6 +1488,34 @@
           "condition": "Autism spectrum disorder",
           "value": "Refer promptly to a paediatrician or developmental service, speech pathology and audiology; GP review in 4–6 weeks.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Developmental regression",
+          "value": "Needs same-day assessment and urgent paediatric input.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Hearing loss",
+          "value": "Arrange diagnostic paediatric audiology, even after a normal newborn screen.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Receptive language difficulty or hearing loss",
+          "value": "Arrange audiology and speech pathology; consider developmental assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Distributed multilingual vocabulary",
+          "value": "Assess communication across all languages rather than counting only English words.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1569,6 +1721,20 @@
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Measles",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Possible dehydration",
+          "value": "Reduced intake and urine output require assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Herpes simplex keratitis or corneal abrasion or ocular foreign body",
+          "value": "Corneal disease may threaten sight and needs urgent assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1660,6 +1826,13 @@
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Obstructive sleep apnoea",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Type 1 diabetes mellitus",
+          "value": "Check capillary glucose immediately; suspected diabetes needs same-day emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -1739,6 +1912,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Hypertrophic pyloric stenosis",
           "value": "Urgent same-day ED and paediatric surgical assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Reduced milk intake or dehydration",
+          "value": "Reduced intake and output require assessment alongside weight and perfusion.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Shock or serious infection",
+          "value": "Altered responsiveness or poor perfusion requires immediate emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -1966,8 +2153,23 @@
       "title": "My toddler fell and hit their head",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Intracranial injury",
+          "value": "Altered or deteriorating behaviour needs urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Possible skull fracture",
+          "value": "These findings warrant hospital assessment, particularly in a child under 2.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -2060,6 +2262,20 @@
           "condition": "Suicidality or self-harm",
           "value": "Immediate ED or emergency mental health assessment; call 000 if imminent danger or safe transport cannot be assured.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Significant restriction or dehydration",
+          "value": "Broader reduction in intake needs prompt medical assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[2].action",
+          "source": "same draft answer, template.questionLinks[1].answers[2].why; verbatim existing author instruction; batch 6",
+          "condition": "Eosinophilic oesophagitis or achalasia",
+          "value": "Oesophageal symptoms warrant targeted assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2102,6 +2318,20 @@
           "field": "template.questionLinks[3]",
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Sandifer syndrome",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[2].action",
+          "source": "same draft answer, template.questionLinks[1].answers[2].why; verbatim existing author instruction; batch 6",
+          "condition": "Focal epilepsy or another seizure",
+          "value": "These features warrant urgent assessment; responsiveness alone does not reliably exclude seizure.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Infantile epileptic spasms syndrome or other neurological disease",
+          "value": "Developmental regression requires same-day assessment.",
           "requiresReview": true
         }
       ],
@@ -2408,6 +2638,20 @@
           "condition": "Visual impairment",
           "value": "Prompt ophthalmology referral; urgent assessment for a white pupil or other acute ocular abnormality.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Neurological or neurodegenerative disease",
+          "value": "Regression requires urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Septic arthritis or other serious musculoskeletal pathology",
+          "value": "A painful, poorly moving limb requires same-day assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2686,6 +2930,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Congenital muscular torticollis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Hydrocephalus or another acute illness",
+          "value": "These findings require immediate emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2714,6 +2965,20 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Cerebral palsy",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Acquired neurological, spinal or painful limb condition",
+          "value": "A new gait change needs assessment rather than attribution to habit.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Bone or joint infection, or injury",
+          "value": "A painful non-weight-bearing child needs emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -2805,6 +3070,13 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "E-cigarette or vaping product use-associated lung injury",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pneumothorax",
+          "value": "A collapsed lung needs urgent assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -2882,6 +3154,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Foreign body aspiration",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Significant respiratory distress",
+          "value": "Call 000 now, even if oxygen saturation is normal.",
           "requiresReview": true
         }
       ],
@@ -3138,6 +3417,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Tinea capitis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[1].action",
+          "source": "same draft answer, template.questionLinks[4].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Sepsis",
+          "value": "An unwell infant needs urgent assessment regardless of the scalp diagnosis.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3187,6 +3473,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Allergic rhinitis",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Orbital complication of sinusitis",
+          "value": "Vision- and life-threatening infection requires emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -3265,6 +3558,13 @@
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Plantar fasciitis",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Calcaneal osteomyelitis or septic arthritis",
+          "value": "A bone or joint infection needs same-day emergency assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3302,6 +3602,20 @@
           "condition": "Substance- or medication-induced perceptual disturbance",
           "value": "ED for severe intoxication, confusion or inability to remain safe; otherwise review within 24–48 hours if symptoms persist.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "First-episode psychosis",
+          "value": "Persistent waking experiences with loss of function warrant urgent assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Delirium or encephalitis",
+          "value": "These features require emergency medical assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3331,6 +3645,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Galactosaemia",
           "value": "Immediate hospital and metabolic service assessment.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Biliary atresia or other cholestasis",
+          "value": "Possible acholic stool requires same-day assessment, even in a well-looking baby.",
           "requiresReview": true
         }
       ],
@@ -3563,11 +3884,16 @@
           "condition": "Pregnancy",
           "value": "Prompt GP review and referral according to the young person's needs; ED for severe pain, collapse or heavy bleeding.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[2].action",
+          "source": "same draft answer, template.questionLinks[2].answers[2].why; verbatim existing author instruction; batch 6",
+          "condition": "Medicine safety and sexual health assessment",
+          "value": "Assess the product, dose, symptoms and exposure without judgement.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 3
@@ -3695,6 +4021,13 @@
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Kawasaki disease",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "PIMS-TS/MIS-C",
+          "value": "Systemic inflammation and cardiac involvement require hospital assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -3766,6 +4099,20 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Diabetic ketoacidosis",
           "value": "Emergency transfer to ED; call 000 if severely unwell.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Dehydration and possible hyperemesis gravidarum",
+          "value": "Requires prompt assessment of hydration and electrolytes.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Pregnancy complication, including gestational trophoblastic disease",
+          "value": "Bleeding needs prompt assessment; ultrasound helps identify the cause.",
           "requiresReview": true
         }
       ],
@@ -3864,8 +4211,44 @@
       "title": "Doctor, i need advice about vaccinations during pregnancy.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Influenza prevention",
+          "value": "Offer inactivated influenza vaccine at any pregnancy stage.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pertussis prevention",
+          "value": "Offer dTpa in the preferred window; it can still be given later in pregnancy.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[2].action",
+          "source": "same draft answer, template.questionLinks[0].answers[2].why; verbatim existing author instruction; batch 6",
+          "condition": "Infant RSV prevention",
+          "value": "Offer maternal RSV vaccine in the recommended window.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "COVID-19 prevention",
+          "value": "Review previous doses and current Australian recommendations; discuss individual risk and eligibility.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Live vaccine deferral",
+          "value": "Avoid during pregnancy and arrange postpartum vaccination if indicated.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -3906,6 +4289,20 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[0] + exact authored Step 11 condition",
           "condition": "Pre-eclampsia",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Gestational hypertension or pre-eclampsia",
+          "value": "Assess urgently for maternal organ dysfunction and fetal compromise.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Pre-eclampsia or HELLP syndrome",
+          "value": "These symptoms warrant immediate maternity assessment.",
           "requiresReview": true
         }
       ],
@@ -3949,6 +4346,20 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Pre-eclampsia",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Possible pre-existing diabetes",
+          "value": "Diabetes-range early results require assessment as overt diabetes, not automatically type 2.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Hypothyroidism or anxiety",
+          "value": "Consider thyroid testing or mental health assessment as indicated; neither explains a diagnostic OGTT by itself.",
           "requiresReview": true
         }
       ],
@@ -3994,11 +4405,23 @@
           "condition": "Bipolar disorder",
           "value": "Urgent same-day assessment for mania, psychosis or unsafe behaviour; otherwise prompt psychiatry referral.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Immediate safety assessment",
+          "value": "Potential imminent harm or psychosis requires emergency care.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Domestic and family violence safety assessment",
+          "value": "Offer confidential support and assess immediate safety without the partner present.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 4
@@ -4248,6 +4671,13 @@
           "condition": "Previous pelvic inflammatory disease causing tubal occlusion",
           "value": "Refer early to gynaecology or fertility specialist; arrange early pregnancy assessment if conception occurs.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "PCOS, functional hypothalamic amenorrhoea, hyperprolactinaemia or premature ovarian insufficiency",
+          "value": "Infrequent periods suggest ovulatory dysfunction and warrant assessment now.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4312,6 +4742,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Perimenopause",
           "value": "Offer early fertility referral if pregnancy is desired; GP review in 2–4 weeks.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pituitary macroadenoma or apoplexy",
+          "value": "Possible pituitary apoplexy needs emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -4454,11 +4891,16 @@
           "source": "discriminators[3] + exact authored Step 11 condition",
           "condition": "Hyperprolactinaemia",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pregnancy",
+          "value": "Test before further investigations or ovulation-induction medication.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 6
@@ -4490,6 +4932,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Male factor subfertility",
           "value": "GP review when results return; refer persistent abnormalities to a fertility specialist or male reproductive urologist.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Ectopic pregnancy or ovarian torsion",
+          "value": "These require urgent assessment regardless of a history of endometriosis.",
           "requiresReview": true
         }
       ],
@@ -4535,6 +4984,13 @@
           "condition": "Parental Balanced Chromosomal Translocation",
           "value": "Refer to clinical genetics after identification or with a suggestive family history.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Ectopic Pregnancy or Septic Abortion",
+          "value": "An acute emergency requires assessment before the recurrent-loss work-up.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4571,6 +5027,34 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Pelvic Inflammatory Disease / Endometritis",
           "value": "Same-day assessment; ED or urgent gynaecology review for pregnancy, severe illness, suspected abscess or inability to tolerate oral treatment. Review within 48–72 hours.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Recurrent Tubal Ectopic Pregnancy",
+          "value": "Needs urgent assessment; collapse, fainting or severe pain requires an ambulance.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Preconception medication safety",
+          "value": "Advise contraception until at least 3 months after treatment and review the plan with the treating service.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[1].action",
+          "source": "same draft answer, template.questionLinks[1].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Previous tubal ectopic follow-up",
+          "value": "Confirm hCG was followed to resolution and review the operation findings.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Modifiable ectopic risk",
+          "value": "Offer cessation support before conception.",
           "requiresReview": true
         }
       ],
@@ -4767,6 +5251,13 @@
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Clinical Varicocele",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Azoospermia",
+          "value": "Confirm with repeat analysis, including examination of the centrifuged pellet, and arrange prompt specialist assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -4802,6 +5293,20 @@
           "field": "template.questionLinks[4]",
           "source": "discriminators[4] + exact authored Step 11 condition",
           "condition": "Retrograde ejaculation",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Couple fertility assessment",
+          "value": "Investigate both partners concurrently; assess earlier if a known risk is present.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Testicular germ cell tumour or pituitary macroadenoma",
+          "value": "These require urgent assessment; sudden visual loss needs emergency care.",
           "requiresReview": true
         }
       ],
@@ -4957,6 +5462,13 @@
           "condition": "Warfarin exposure with mechanical heart valve",
           "value": "Same-day cardiology and high-risk obstetric assessment; ED for chest pain, breathlessness, stroke symptoms or major bleeding.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Exposure assessment",
+          "value": "Confirm pregnancy and date exposure promptly.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -5001,8 +5513,30 @@
       "title": "I want carrier screening before pregnancy.",
       "category": "A",
       "sourceOverlap": false,
-      "status": "draft_for_review",
-      "changes": [],
+      "status": "draft_with_proposals",
+      "changes": [
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Time-sensitive reproductive screening",
+          "value": "Confirm pregnancy and gestational age; offer concurrent testing and expedite counselling if appropriate.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Targeted familial testing",
+          "value": "Obtain the relative's report; a general carrier panel may not detect the familial variant.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Shared recessive variants",
+          "value": "Offer non-judgemental genetic counselling and discuss expanded screening and its limitations.",
+          "requiresReview": true
+        }
+      ],
       "remainingFlags": [
         "step2_adaptive_branches"
       ],
@@ -5044,6 +5578,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Hypothalamic amenorrhoea",
           "value": "Urgent oncofertility referral if treatment is imminent; GP review within 1–2 weeks.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Same-day oncofertility and oncology discussion",
+          "value": "Sperm collection may be possible promptly; tissue preservation requires individual assessment. Do not delay essential cancer treatment.",
           "requiresReview": true
         }
       ],
@@ -5177,6 +5718,13 @@
           "condition": "Hypervitaminosis A risk",
           "value": "Prompt GP review; for an acute overdose call the Poisons Information Centre on 13 11 26, or attend ED if seriously unwell.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Coeliac disease or micronutrient deficiency",
+          "value": "Malabsorption may require targeted testing and higher-dose folic acid.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -5292,11 +5840,23 @@
           "condition": "Hypothalamic Amenorrhoea (functional, low BMI, excessive endurance exercise, high psychosocial stress)",
           "value": "GP review in 2–4 weeks; refer to endocrinology or reproductive medicine if persistent or fertility treatment is needed.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Fertility investigation and referral",
+          "value": "Assess both partners or gamete contributors; refer according to findings and patient preference.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Early fertility specialist referral",
+          "value": "Do not wait for the usual time threshold.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 12,
       "completeStep11Rows": 12,
       "adaptiveQuestions": 6
@@ -5350,11 +5910,16 @@
           "condition": "Ovarian hyperstimulation syndrome",
           "value": "ED immediately for breathlessness, severe pain, reduced urine, syncope or marked deterioration; urgent same-day fertility-unit assessment for concerning symptoms.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[0].action",
+          "source": "same draft answer, template.questionLinks[0].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Major depressive disorder",
+          "value": "Pervasive symptoms and impaired function warrant assessment beyond fertility-related grief.",
+          "requiresReview": true
         }
       ],
-      "remainingFlags": [
-        "step2_adaptive_branches"
-      ],
+      "remainingFlags": [],
       "step11Rows": 15,
       "completeStep11Rows": 15,
       "adaptiveQuestions": 5
@@ -5478,6 +6043,20 @@
           "condition": "Hyperprolactinaemia",
           "value": "Refer to endocrinology; urgent same-day assessment for new visual loss or severe headache.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[4].action",
+          "source": "same draft answer, template.questionLinks[2].answers[4].why; verbatim existing author instruction; batch 6",
+          "condition": "Thyroid dysfunction",
+          "value": "Check TSH and manage confirmed thyroid disease; subclinical results require individual interpretation.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Male factor subfertility, including congenital bilateral absence of the vas deferens",
+          "value": "Arrange prompt andrology assessment; absent vasa warrant CFTR and renal evaluation.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -5535,6 +6114,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Endometriosis & Pelvic Adhesions",
           "value": "Gynaecology or fertility referral; expedite for severe symptoms, suspected deep disease or age-related time pressure.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "OHSS, ectopic pregnancy or another acute ART complication",
+          "value": "Requires immediate emergency assessment.",
           "requiresReview": true
         }
       ],
@@ -5803,6 +6389,20 @@
           "source": "discriminators[5] + exact authored Step 11 condition",
           "condition": "Cervical or vaginal trauma",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Adnexal torsion or ectopic pregnancy",
+          "value": "Both require urgent assessment; torsion may be intermittent.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Infection or sepsis",
+          "value": "Infection after instrumentation needs prompt assessment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -5986,6 +6586,13 @@
           "field": "template.questionLinks[6]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Uterine cavity pathology",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[5].answers[0].action",
+          "source": "same draft answer, template.questionLinks[5].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Mental health safety",
+          "value": "Assess immediacy, intent and supports, and arrange urgent care when needed.",
           "requiresReview": true
         }
       ],
@@ -6455,6 +7062,13 @@
           "condition": "Ovarian torsion",
           "value": "ED immediately for suspected torsion.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Preconception risk assessment",
+          "value": "Pregnancy risk and medicine safety may need specialist review before transfer.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -6583,6 +7197,13 @@
           "condition": "Ovarian hyperstimulation syndrome",
           "value": "ED now for severe pain, breathlessness, collapse or oliguria; otherwise same-day fertility service assessment.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[0].action",
+          "source": "same draft answer, template.questionLinks[3].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Reproductive coercion",
+          "value": "Privacy, safety and voluntary consent need attention.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -6695,6 +7316,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[1] + exact authored Step 11 condition",
           "condition": "Reproductive coercion or family violence",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Ovarian hyperstimulation syndrome",
+          "value": "Can deteriorate rapidly and needs urgent assessment.",
           "requiresReview": true
         }
       ],
@@ -6815,6 +7443,13 @@
           "source": "template decision matrix, exact full condition-name match",
           "condition": "Fertility preservation before gonadotoxic treatment",
           "value": "Urgent fertility specialist referral, ideally immediately, with direct oncology coordination.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "IVF-related complication",
+          "value": "Symptoms require clinical assessment rather than a billing-only consultation.",
           "requiresReview": true
         }
       ],
@@ -7481,6 +8116,55 @@
           "condition": "Viable early intrauterine pregnancy",
           "value": "Arrange maternity booking by 10–12 weeks and GP review of initial results within 1–2 weeks.",
           "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[0].answers[1].action",
+          "source": "same draft answer, template.questionLinks[0].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pregnancy of uncertain location or gestation",
+          "value": "Arrange ultrasound; urgency depends on symptoms and risk.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[1].answers[0].action",
+          "source": "same draft answer, template.questionLinks[1].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Ectopic pregnancy",
+          "value": "Requires urgent assessment even if symptoms seem mild.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[0].action",
+          "source": "same draft answer, template.questionLinks[2].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Antenatal booking",
+          "value": "Offer early investigations and a preferred maternity care model.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[2].answers[1].action",
+          "source": "same draft answer, template.questionLinks[2].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Pregnancy options counselling",
+          "value": "Provide confidential, non-directive information and timely referral.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[1].action",
+          "source": "same draft answer, template.questionLinks[3].answers[1].why; verbatim existing author instruction; batch 6",
+          "condition": "Diabetes in pregnancy",
+          "value": "Arrange early glucose assessment and a subsequent screening plan.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[3].answers[2].action",
+          "source": "same draft answer, template.questionLinks[3].answers[2].why; verbatim existing author instruction; batch 6",
+          "condition": "Caesarean scar pregnancy and birth planning",
+          "value": "Document implantation site and obtain the operative report.",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Hyperemesis gravidarum",
+          "value": "Assess dehydration, electrolytes and need for hospital treatment.",
+          "requiresReview": true
         }
       ],
       "remainingFlags": [
@@ -7530,6 +8214,13 @@
           "field": "template.questionLinks[5]",
           "source": "discriminators[2] + exact authored Step 11 condition",
           "condition": "Zika Virus Infection",
+          "requiresReview": true
+        },
+        {
+          "field": "template.questionLinks[4].answers[0].action",
+          "source": "same draft answer, template.questionLinks[4].answers[0].why; verbatim existing author instruction; batch 6",
+          "condition": "Preeclampsia / HELLP Syndrome",
+          "value": "An obstetric emergency may coexist with or mimic infection and requires urgent assessment.",
           "requiresReview": true
         }
       ],
