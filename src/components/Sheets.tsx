@@ -69,8 +69,8 @@ export function Sec({ n, title, color, children, className = "" }: { n?: string;
   const Symbol = sectionSymbol(n, title);
   useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   return (
-    <section className={`sec ${color} ${n ? "step" : ""} ${className}`}>
-      <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Symbol aria-hidden="true" className="inline-block h-[1em] w-[1em] shrink-0 align-[-0.12em] mr-1" />{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
+    <section data-sheet-section={title} data-step={n?.replace(/^Step\s*/i, "")} data-section-tone={color} className={`sec ${color} ${n ? "step" : ""} ${className}`}>
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Symbol aria-hidden="true" className="inline-block h-[1em] w-[1em] shrink-0 align-[-0.12em] mr-1" />{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b ${open ? "" : "hidden print:block"}`}>{children}</div>
     </section>
   );
@@ -140,11 +140,11 @@ export function SheetOne({ p }: { p: Presentation }) {
     <FitSheet>
       <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
       <SafeTop><SheetOpening p={p} triage={!nc && triage} /></SafeTop>
-      <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
+      {p.objectives?.length ? <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec> : null}
       <div className="sheet-triage grid grid-cols-[1fr_1.8fr] items-start gap-[1.5mm]">
           {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
             <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
-          </Sec><div className="step-arrow flex flex-col items-center py-[2mm] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2"><span aria-hidden="true" className="h-[12mm] w-[1.5mm] rounded-t bg-current" /><span aria-hidden="true" className="h-0 w-0 border-x-[3mm] border-t-[4mm] border-x-transparent border-t-current" /><span className="mt-[1mm] text-[0.85em]">Step 2</span></div></div>}
+          </Sec></div>}
           {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red" className="abcde-panel">
             <span><b className="text-sec-red">Call for help / 000.</b> Follow the relevant emergency pathway for oxygen, access, monitoring and transfer.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid grid-cols-2 gap-x-[2mm] gap-y-[0.3mm]">
@@ -222,16 +222,16 @@ export function SheetExam({ p }: { p: Presentation }) {
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
           </Sec>}
       </div>
-      {p.riskTool?.rows?.length ? <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] gap-[2mm]">
+      {p.riskTool?.rows?.length ? <div className={`grid gap-[1.5mm] ${p.riskTool.actions?.length ? "grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "grid-cols-1"}`}>
         <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
           <table className="grid-t">
             <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
             <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
           </table>
         </Sec>
-        <Sec title="Score & Action" color="orange">
+        {p.riskTool.actions?.length ? <Sec title="Score & Action" color="orange">
           {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
-        </Sec>
+        </Sec> : null}
       </div> : null}
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">

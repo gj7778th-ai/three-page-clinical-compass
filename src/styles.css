@@ -422,3 +422,37 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .hl-action { color: var(--sec-green); font-weight: 600; }
 .history-question .hl-symptom, .history-question .hl-condition, .history-question .hl-action { font-weight: 400; }
 @media print { .history-table tr { break-inside: avoid; } }
+
+/* GP Atlas presentation density and wayfinding. No fixed blank screen pages. */
+.presentation-sheet-wrap { gap: 10px; padding-block: 8px; }
+.presentation-sheet-wrap .sheet { gap: 1mm; padding: 2.5mm; border-radius: 8px; }
+.presentation-sheet-wrap .sec { border-width: 1px; border-left-width: 3px; border-radius: 1.8mm; }
+.presentation-sheet-wrap .sec-h { color: var(--primary-foreground); padding: 0.7mm 1.4mm; background: linear-gradient(105deg, color-mix(in oklch,var(--c) 92%,black), var(--c)); }
+.presentation-sheet-wrap .sec.orange .sec-h { background: linear-gradient(105deg,#93400b,#a94c0c); }
+.sheet-heading-toggle { display: flex; align-items: center; gap: 1.3mm; width: 100%; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.sheet-heading-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.presentation-sheet-wrap .sec-b { padding: 0.7mm 1.1mm; }
+.presentation-sheet-wrap .sec.step { margin-top: 1.6mm; }
+.presentation-sheet-wrap .sec.step::before { display: none; }
+.presentation-sheet-wrap .sheet-exam-flow > .sec { margin-bottom: 1mm; }
+.presentation-sheet-wrap .sheet-triage { align-items: start; }
+.presentation-sheet-wrap .history-flow > div { margin-bottom: 1mm; }
+.presentation-sheet-wrap .history-flow > div > b { display: block; border-left: 2px solid var(--c); padding-left: 1mm; margin-bottom: 0.4mm; }
+.presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 10rem; }
+.presentation-sheet-wrap .sheet-folio { padding-block: 0.3mm; }
+.presentation-navigator { position: sticky; top: 44px; z-index: 9; max-width: 1122px; margin: 4px auto; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 5px 8px; background: var(--card); border: 1px solid var(--border); border-radius: 7px; box-shadow: 0 2px 8px #0001; }
+.presentation-shortcuts { display: flex; gap: 4px; flex-wrap: wrap; }
+.presentation-shortcuts button { --nav-tone: var(--sec-blue); display: inline-flex; gap: 4px; align-items: center; padding: 4px 7px; font-size: 12px; font-weight: 600; border-radius: 5px; color: var(--nav-tone); background: color-mix(in oklch,var(--nav-tone) 9%,var(--card)); border: 1px solid color-mix(in oklch,var(--nav-tone) 30%,var(--border)); }
+.presentation-shortcuts button[data-tone=red] { --nav-tone: var(--sec-red); }
+.presentation-shortcuts button[data-tone=green] { --nav-tone: var(--sec-green); }
+.presentation-shortcuts button[data-tone=teal] { --nav-tone: var(--sec-teal); }
+.presentation-shortcuts button[data-tone=purple] { --nav-tone: var(--sec-purple); }
+.presentation-shortcuts button:hover, .presentation-shortcuts button[aria-current] { background: var(--nav-tone); color: white; }
+.presentation-jump { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; font-size: 12px; font-weight: 600; min-width: 0; }
+.presentation-jump select { width: 100%; min-width: 0; padding: 4px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--foreground); }
+@media(max-width: 640px) { .presentation-navigator { position: static; } .presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 4rem; } }
+@media print {
+ .presentation-navigator { display: none !important; }
+ .presentation-sheet-wrap .sheet { min-height: 0; border-radius: 0; }
+ .presentation-sheet-wrap .sec.step { margin-top: 1mm; }
+}

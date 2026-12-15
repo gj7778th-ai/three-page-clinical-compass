@@ -20,7 +20,8 @@ const Group = ({ t, children, layout = "label" }: { t: string; children: React.R
 /** Complete GP history: HPI with discriminating questions, then PMH, meds, FH, social, occupational, mental health, ROS, ICE. */
 export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const [open, setOpen] = useState(true);
-  useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
+  const [otherOpen, setOtherOpen] = useState(true);
+  useEffect(() => { const f = (e: Event) => { const v = (e as CustomEvent<boolean>).detail; setOpen(v); setOtherOpen(v); }; window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   const req = isRequestPresentation(p.number, p.presentation);
   const oq = openingQuestions(p.presentation, req, chapterOfNumber(p.number));
   // Sheet's own questions replace the general set, unless they are a pain mnemonic on a non-pain topic.
@@ -28,8 +29,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (<>
-    <section className="sec green step">
-      <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
+    <section data-sheet-section="History and discriminating questions" data-step="2" data-section-tone="green" className="sec green step">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
@@ -52,16 +53,16 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           const head = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
           const body = (list: typeof rows) => list.map((d, i) => <tr key={i}><td className="history-question">{d.question}</td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> <span className="history-question">{d.followUp}</span></> : null}</td></tr>);
           return <>
-            <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{head}{body(by("discriminator"))}</Group>
+            {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{head}{body(by("discriminator"))}</Group> : null}
             {by("pmh").length ? <Group t="Past medical & surgical history" layout="discriminator">{head}{body(by("pmh"))}</Group> : null}
             {by("meds").length ? <Group t="Medications, allergies & drug triggers" layout="discriminator">{head}{body(by("meds"))}</Group> : null}
           </>;
         })() : null}
       </div>
     </section>
-    <section className="sec teal step">
-      <h3 className="sec-h"><Users aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2B.</span>Other histories – past, medicines, family, social, occupational, ICE</h3>
-      <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
+    <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOtherOpen(o => !o)} aria-expanded={otherOpen}><Users aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2B.</span>Other histories – past, medicines, family, social, occupational, ICE<span aria-hidden className="no-print ml-auto pl-2">{otherOpen ? "▾" : "▸"}</span></button></h3>
+      <div className={`sec-b history-flow ${otherOpen ? "" : "hidden print:block"}`}>
         {!nc && p.riskFactors?.length ? <Group t="Risk factors to ask specifically">
           {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2} className="history-question">{r.detail}</td></tr>)}
         </Group> : null}
