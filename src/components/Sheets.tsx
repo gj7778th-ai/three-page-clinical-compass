@@ -333,9 +333,11 @@ export function SheetFour({ p }: { p: Presentation }) {
         <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} check /></Sec>
         <TemplateDetails t={(p as any).template} />
       </div>
+      {!!p.completionChecklist?.length && <Sec n="19" title="Presentation-specific completion checklist" color="teal"><Ticks items={p.completionChecklist} check /></Sec>}
       <ConsultDomains p={p} />
-      <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
-      <p className="text-[7.5pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
+      <Sec n="21" title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
+      {!!(p as any).template?.pearls?.length && <Sec n="22" title="Clinical pearls and pitfalls" color="orange"><Ticks items={(p as any).template.pearls} /></Sec>}
+      {!!p.references?.length && <Sec n="23" title="References and evidence" color="blue"><p className="text-[7.5pt] text-muted-foreground">{p.references.join(" · ")}</p></Sec>}
     </FitSheet>
   );
 }

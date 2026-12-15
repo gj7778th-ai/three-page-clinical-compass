@@ -22,8 +22,31 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts/clinical-audit -p 'test_*.py'
       - run: python scripts/clinical-audit/step2_step11.py
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1 --end 200 --out audit-output/first-200
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-step2-step11-inventory
-          path: audit-output/step2-step11.json
+          path: audit-output/
           retention-days: 90
+  commit-first-200-review-drafts:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/review/whole-atlas-clinical-audit'
+    needs: inventory
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/whole-atlas-clinical-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/clinical-audit/stage_display_batch.py --start 1 --end 200 --out drafts/clinical-audit/first-200
+      - name: Commit draft-only batch to review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/clinical-audit/first-200
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Stage displayed P1–P200 review drafts and provenance"
+          git push origin HEAD:review/whole-atlas-clinical-audit
