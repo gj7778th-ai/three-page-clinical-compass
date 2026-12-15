@@ -70,3 +70,4 @@
 - MCCQE books: mccqe-bank seeds via extract-book-topics.py (pypdf, option lines excluded); mccqe-part1 is screenshot CDM pages whose OCR is unusable, so it is not seeded — why: bad seeds waste credit.
 - Owner 15 Dec 2026: MCQs failing only the short-scenario check load tagged short_stem (import-exam-studio.py); --lengthen (stems under 45 words) improves them later — why: bank grows now, quality later.
 - Owner 15 Dec 2026: new MCQs failing option checks load as hard (Very difficult) items tagged needs_option_fix — why: owner wants them in the bank, repaired later.
+- Normalise blank history mnemonic/letters with scripts/normalize-pres-drafts.mjs (deterministic, no clinical text) before importing AI presentation drafts; generate-presentations.mjs runs the import validator inside its retry loop — why: drafts failed import only at load time on blank fields.
