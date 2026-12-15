@@ -148,3 +148,15 @@ Quiz scoring now excludes explicitly conflicting questions from the displayed to
 - [ ] Obtain independent physician review of the revised cases, including medication use and local escalation pathways.
 
 References are linked in each case overlay. The revisions are educational drafts. Continue the remaining case-by-case review across formats.
+
+## Batch 12 continuation
+
+- [x] Review CCE-001 through 005, 009 through 011, and 018. Replace generic rubrics with case-specific criteria and model answers, preserving available marks and original IDs.
+- [x] Add task-specific StAMPS rubrics and source links for STAMPS-001, 003, 005, 007 and 009.
+- [x] Preserve StAMPS references and review status in the original-case loader.
+- [x] Add CCE and StAMPS overlay tests for source IDs, mark totals or task coverage.
+- [x] KFP-005 through 024 passed audit, tests and build in [run 80](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49550061637).
+- [ ] Confirm the latest [run 87](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49551132341).
+- [ ] Obtain independent physician review of all revised cases and local medication protocols. Remaining cases and full clinical calibration of the 150 licensing stations remain open.
+
+Clinical references are recorded in the case overlays. Reviewed source material includes Australian ACS, heart failure, delirium, alcohol withdrawal, bowel investigation, acute asthma, major trauma, paediatric sepsis, stroke, postpartum haemorrhage and severe pre-eclampsia guidance. All marking changes are educational drafts.
