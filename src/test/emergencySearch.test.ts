@@ -17,7 +17,7 @@ describe("emergency index (Part 2)", () => {
     for (const e of index) {
       const s = JSON.parse(readFileSync(`public/emergency/${e.id}.json`, "utf8")) as { id: string; title: string; category: string; review?: string };
       expect([s.id, s.title, s.category]).toEqual([e.id, e.title, e.category]);
-      expect(s.review).toBe("AI-drafted, unreviewed");
+      expect(s.review).toMatch(/^AI-drafted(?:, unreviewed|; targeted (?:resuscitation|cardiovascular|respiratory|haemorrhage and shock|sepsis(?: and serious infection[s]?)?) safety review, clinician verification pending)$/i);
     }
   });
   it("every resuscitation shortcut points at a written sheet", () => {
