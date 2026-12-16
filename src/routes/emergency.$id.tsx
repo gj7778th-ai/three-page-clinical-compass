@@ -37,7 +37,7 @@ const empty = (v: unknown) => v == null || v === "" || (Array.isArray(v) && v.le
 const TITLES: [string, string][] = [
   ["primarySurvey", "Primary survey – DRSABCD / ABCDE"], ["discriminatingQuestions", "Discriminating questions"], ["focusedHistory", "Focused history – SOCRATES, AMPLE, systems review"],
   ["examination", "Focused examination"], ["investigations", "Bedside tests & interpretation (never delay stabilisation or transfer)"], ["differentials", "Differential diagnoses"],
-  ["management", "Stepwise management & escalation"], ["diagrams", "Diagrams (original schematics)"], ["crosslinks", "Related Atlas guides, presentations & procedures"], ["medications", "Emergency medicines (generic names)"], ["procedures", "Equipment & procedures"],
+  ["management", "Stepwise management & escalation"], ["crosslinks", "Related Atlas guides, presentations & procedures"], ["medications", "Emergency medicines (generic names)"], ["procedures", "Equipment & procedures"],
   ["specialPopulations", "Special populations"], ["reassessment", "Reassessment & deterioration triggers"], ["disposition", "Disposition & transfer"],
   ["isbar", "ISBAR handover"], ["documentation", "Documentation, capacity & consent"], ["safetyNetting", "Safety-netting & follow-up"],
   ["criticalErrors", "Critical errors"], ["checklist", "Checklist"], ["references", "References"],
@@ -56,15 +56,6 @@ function Value({ v }: { v: unknown }) {
   if (Array.isArray(v)) {
     if (v.length && v.every((x) => x && typeof x === "object" && typeof (x as Row)["label"] === "string" && typeof (x as Row)["href"] === "string")) {
       return <ul className="list-disc space-y-1 pl-5">{(v as Row[]).map((x, i) => <li key={i}><a href={String(x["href"])} className={`font-semibold text-primary underline ${FOCUS}`}>{String(x["label"])}</a></li>)}</ul>;
-    }
-    if (v.length && v.every((x) => x && typeof x === "object" && typeof (x as Row)["svg"] === "string")) {
-      // Authored schematic drawings stored with the sheet (static text written at development time, never user input).
-      return <div className="space-y-4">{(v as Row[]).map((x, i) => (
-        <figure key={i} data-testid="emg-diagram" className="rounded-md border bg-background p-3">
-          <div className="mx-auto max-w-sm [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: String(x["svg"]) }} />
-          <figcaption className="mt-2 text-sm"><span className="font-semibold">{String(x["title"] ?? "")}</span>{x["caption"] ? <> — {String(x["caption"])}</> : null}</figcaption>
-        </figure>
-      ))}</div>;
     }
     if (v.length && typeof v[0] === "object") {
       const rows = v as Row[];

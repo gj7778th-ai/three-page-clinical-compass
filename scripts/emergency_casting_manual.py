@@ -1,12 +1,16 @@
-"""Illustrated plaster and fibreglass splinting and casting manual for the orthopaedic emergency guide.
+"""Photographic plaster and fibreglass splinting and casting manual for the orthopaedic emergency guide.
 
-Hand-written from the sources in REF (opened 15-16 December 2026); original schematic SVG plates come from
-emergency_casting_svg.py. No AI or network at build time. Status: AI-drafted, unreviewed; diagrams pending
-clinician review. Layer counts, roll widths and lengths are illustrative examples, never fixed requirements.
+Hand-written from the sources in REF (opened 15-16 December 2026). Owner rule (16 December 2026): no generated
+or redrawn procedure pictures. Every picture is a real photograph or training-video still whose licence allows
+reuse, stored as an app asset and listed in scripts/emergency-casting-photos.json (written by
+scripts/ingest-casting-photos.py). Techniques without such a photograph show a "no verified photograph" note
+and external demonstration links only. No AI or network at build time. Status: AI-drafted, unreviewed.
 """
+import json
+from pathlib import Path
 from html import escape
 
-import emergency_casting_svg as g
+PHOTO_REG = json.loads((Path(__file__).parent / "emergency-casting-photos.json").read_text())
 
 REF = {
     "msd-cast": ("MSD Manual — How To Apply a Cast", "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-cast"),
@@ -20,6 +24,11 @@ REF = {
     "jposna-upper": ("JPOSNA 2025 — Upper Extremity Splint Application (paediatric orthopaedics, US)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12341944/"),
     "jposna-lower": ("JPOSNA 2025 — Lower Extremity Splint Application (paediatric orthopaedics, US)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12341714/"),
     "orthoinfo": ("AAOS OrthoInfo — Care of Casts and Splints (US patient information)", "https://www.orthoinfo.org/treatment/nonsurgical-treatments/care-of-casts-and-splints/"),
+    "kansas": ("Kansas Journal of Medicine 2020 — splinting workshop with photographs (US; CC BY-NC-ND, link only)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7053410/"),
+    "jposna-ucast": ("JPOSNA 2025 — Upper Extremity Cast Application (paediatric, US; CC BY-NC-ND, link only)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12341709/"),
+    "jposna-lcast": ("JPOSNA 2025 — Lower Extremity Cast Application (paediatric, US; CC BY-NC-ND, link only)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345343/"),
+    "peds-cast": ("Iowa Orthopaedic Journal 2023 — Pediatric Casting Techniques, Pearls and Pitfalls (US; link only)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10777705/"),
+    "gho-video": ("Global HELP Organization 2015 — Long Leg Cast Application, video (CC BY 3.0, Wikimedia Commons)", "https://commons.wikimedia.org/wiki/File:Long_Leg_Cast_Application_-_by_GHO_2015-04-13.webm"),
     "cfp-removal": ("Canadian Family Physician 2018 — Removing a cast", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6234930/"),
 }
 
@@ -112,7 +121,7 @@ CASTS = [
         a="upper thigh", b="just short of the ball of the foot", a_off=(18, -2), b_off=(0, 26), pads=[(120, 210), (136, 196), (118, 116), (146, 98)], pad_text="the heel, malleoli, fibular head and kneecap",
         position="Knee slightly flexed, ankle at 90°; the exact knee angle is set by the treating orthopaedic service.", extent="from the upper thigh to just short of the ball of the foot", pos_label="Knee slightly flexed, ankle 90°",
         palms=[((100, 150), 90), ((172, 232), 6)], free="Toes", roll="product-dependent; no figure in the checked sources", src=["afp-methods", "rch-videos"],
-        flat_text="No opened source gives a step-by-step adult long leg cast method; this plate shows extent and principles only and is flagged for clinician review."),
+        flat_text="No opened source gives a step-by-step adult long leg cast method; this entry gives extent and principles only and is flagged for clinician review."),
 ]
 PLATES = SLABS + CASTS
 
@@ -137,37 +146,138 @@ def _captions(s):
     ]
 
 
+# key -> (alt text, caption). Captions say only what the photograph shows.
+PHOTO_TEXT = {
+    "la-06": ("Stockinette being rolled up an adult forearm.", "Stockinette is rolled on from the hand towards the elbow."),
+    "la-09": ("Stockinette covering the arm from knuckles to upper arm, being trimmed with scissors.", "Stockinette covers the whole length to be splinted, with an opening for the thumb; the top is trimmed."),
+    "la-11": ("A roll of padding being wound around the forearm over stockinette.", "Padding is rolled over the stockinette."),
+    "la-14": ("A gloved clinician holding a long strip of synthetic slab along the arm.", "The slab is measured against the patient's own arm, gloves on for the resin material."),
+    "la-16": ("A gloved clinician cutting a strip of slab material on a table beside the padded arm.", "The measured slab is cut to length with scissors before it is applied."),
+    "la-18": ("Gloved hands laying a slab along the forearm and hand.", "The slab is laid along the forearm and hand, with the fingers left free."),
+    "la-20": ("Slab in place along the arm from the hand to above the elbow.", "The slab is in position from the hand to above the elbow; the elbow is flexed."),
+    "la-24": ("Two gloved hands holding the slab against the hand and wrist.", "The slab is smoothed and held with the flat of the hands."),
+    "la-26": ("An outer bandage being rolled around the upper forearm.", "An outer wrap is rolled on to hold the slab. The photographer's description does not name the wrap material."),
+    "la-31": ("Scissors cutting the end of the wrap near the hand.", "The wrap is cut and finished at the hand; the thumb and fingers remain free."),
+    "la-38": ("The outer wrap being completed at the upper arm; elbow flexed, fingers free.", "The wrap is completed at the upper arm. The elbow is flexed and the fingers stay visible for checking."),
+    "la-02": ("A rigid arm cast being lifted off an arm by hand.", "A previous rigid cast, already opened, is lifted off before the new one is applied."),
+    "ll-01": ("Stockinette being rolled onto a foot, with an assistant holding the leg.", "Still 1 (0:12). Stockinette is rolled on from the toes while an assistant supports the leg."),
+    "ll-02": ("Stockinette covering the leg to the upper thigh.", "Still 2 (0:40). Stockinette reaches the upper thigh."),
+    "ll-03": ("A roll of padding being wound around the knee.", "Still 3 (1:15). Padding is rolled on with overlapping turns."),
+    "ll-04": ("Leg fully padded from toes to thigh.", "Still 4 (1:55). Padding complete from the toes to the upper thigh."),
+    "ll-05": ("A wet plaster roll being wound around the lower leg.", "Still 5 (2:30). The plaster roll is wound on below the knee first."),
+    "ll-08": ("Assistant holding the foot by the stockinette at the toes while the below-knee plaster sets.", "Still 6 (4:10). The foot is held by the stockinette beyond the toes, not by fingers pressing into wet plaster."),
+    "ll-09": ("Below-knee part complete, clinician with plaster-covered hands at the knee.", "Still 7 (4:50). The below-knee part is complete before the cast is carried above the knee."),
+    "ll-11": ("Two clinicians' open palms around the knee part of the cast.", "Still 8 (6:00). The thigh and knee section is smoothed and supported with open palms."),
+    "ll-12": ("Completed long leg plaster cast supported by both clinicians.", "Still 9 (6:32). Completed long leg plaster cast, still supported while it sets."),
+    "stockinette-forearm": ("Stockinette on a forearm with the thumb through a hole.", "Stockinette on the forearm with a thumb hole, before padding."),
+    "short-arm-fibreglass": ("A finished fibreglass short arm cast, palm up.", "Finished fibreglass below-elbow cast: the fingers and thumb are free and the stockinette is folded over the edge."),
+    "plaster-backslab": ("Left: layered plaster strips lying flat. Right: a plaster slab on a forearm.", "Left: plaster strips stacked flat before wetting. Right: the slab on the forearm. A teaching demonstration, not a patient."),
+    "volar-shell": ("Three views of a plaster shell on the palm side of a forearm and hand.", "A palm-side plaster shell shown from three sides. It was made in an orthotics workshop on an uninjured arm, so it shows shape and extent only."),
+    "navy-apply-arm": ("A hospital corpsman applying cast material to another sailor's wrist.", "Cast material being applied around the wrist and hand."),
+    "navy-mould-arm": ("A corpsman supporting a setting plaster slab on a forearm with his hands.", "A plaster slab is held and moulded while it sets."),
+    "dorsal-slab-bandaged": ("A wrist splint held on with a bandage; fingers free.", "An emergency plaster splint on the back of a broken wrist, held by a bandage, with the fingers free."),
+    "fifth-mc-cast": ("Four views of a plaster cast on the hand and forearm.", "Plaster immobilisation after a fifth metacarpal (boxer's) fracture, four views. This is a different construct from a gutter slab."),
+    "scaphoid-cast": ("A blue fibreglass cast on the forearm, wrist and base of the thumb.", "Fibreglass cast after a scaphoid fracture. The thumb tip is free; this is shown as a finished example, not as a step-by-step thumb spica."),
+    "leg-stockinette-padding": ("A lower leg covered in stockinette and padding.", "Lower leg with stockinette and padding in place before the casting material. The photographer notes padding under the toes for a toe plate."),
+    "navy-leg-plaster": ("A gloved corpsman holding wet plaster around a lower leg and foot.", "Plaster being held to the lower leg and foot in a splinting demonstration."),
+    "pop-short-leg": ("A person sitting with a white plaster below-knee cast, leg raised on a cushion.", "Plaster of Paris short leg cast, with the leg raised and the toes visible."),
+    "synthetic-short-leg": ("A white synthetic below-knee cast.", "Synthetic (fibreglass-type) short leg cast."),
+    "trimming-cast": ("Scissors trimming stockinette at the toe end of a cast.", "The edge at the toes is trimmed by the casting clinician so the toes are free."),
+    "long-leg-cast": ("A blue long leg cast from thigh to foot.", "Finished long leg cast for a tibial fracture: the knee is slightly bent and the toes are free."),
+    "saw-leg": ("An orthopaedic resident using a cast saw on a below-knee cast.", "A cast being removed with an oscillating saw by a trained clinician."),
+    "saw-arm": ("A cast saw with a vacuum hose cutting an arm cast.", "Cast saw with dust extraction cutting an arm cast."),
+}
+PHOTOS = {
+    "plate-volar-below-elbow": ["plaster-backslab", "volar-shell", "navy-mould-arm"],
+    "plate-dorsal-below-elbow": ["dorsal-slab-bandaged"],
+    "plate-above-elbow-posterior": ["la-06", "la-09", "la-11", "la-14", "la-16", "la-18", "la-20", "la-24", "la-26", "la-31", "la-38"],
+    "plate-thumb-spica": ["scaphoid-cast"],
+    "plate-ulnar-gutter": ["fifth-mc-cast"],
+    "plate-posterior-below-knee": ["leg-stockinette-padding", "navy-leg-plaster"],
+    "plate-short-arm-cast": ["stockinette-forearm", "navy-apply-arm", "short-arm-fibreglass"],
+    "plate-short-leg-cast": ["leg-stockinette-padding", "pop-short-leg", "synthetic-short-leg", "trimming-cast"],
+    "plate-long-leg-cast": ["ll-01", "ll-02", "ll-03", "ll-04", "ll-05", "ll-08", "ll-09", "ll-11", "ll-12", "long-leg-cast"],
+}
+PHOTO_NOTE = {
+    "plate-above-elbow-posterior": "Adult patient, Dornbirn hospital, Austria, 2020. Synthetic slab. Eleven of the photographer's forty steps are shown in order.",
+    "plate-long-leg-cast": "Training demonstration in plaster (Global HELP Organization, 2015). Nine stills in order, then one finished cast from another source. The knee angle shown is the demonstrator's choice; the angle for a patient is set by the injury and the treating service.",
+    "plate-thumb-spica": "No step-by-step photographs of a thumb spica with a reusable licence were found.",
+    "plate-ulnar-gutter": "No step-by-step photographs of an ulnar gutter slab with a reusable licence were found.",
+    "plate-short-arm-cast": "Three separate sources; not one continuous sequence.",
+    "plate-short-leg-cast": "Four separate sources; not one continuous sequence.",
+    "plate-volar-below-elbow": "Three separate sources; not one continuous sequence.",
+}
+# External demonstrations: (REF key, what to look at). These photographs are not reproduced here.
+DEMO = {
+    "plate-volar-below-elbow": [("jposna-upper", "Figures 6–9, short arm splint (children)"), ("afp-methods", "volar splint photographs")],
+    "plate-dorsal-below-elbow": [("afp-methods", "forearm splint photographs")],
+    "plate-sugar-tong": [("kansas", "Appendix C, sugar tong, step photographs"), ("jposna-upper", "Figures 13–16 (children)")],
+    "plate-above-elbow-posterior": [("jposna-upper", "Figures 10–12, long arm splint (children)"), ("rch-videos", "above-elbow backslab videos (children)")],
+    "plate-thumb-spica": [("kansas", "Appendix C, thumb spica, step photographs"), ("afp-methods", "thumb spica photographs")],
+    "plate-radial-gutter": [("afp-methods", "radial gutter splint photograph"), ("jposna-upper", "Figures 1–5, hand fracture splints (children)")],
+    "plate-ulnar-gutter": [("kansas", "Appendix C, ulnar gutter, step photographs"), ("afp-methods", "ulnar gutter splint photograph")],
+    "plate-coaptation": [("jposna-upper", "Figures 17–20, coaptation splint (children)")],
+    "plate-posterior-below-knee": [("kansas", "Appendix C, lower leg splint, step photographs"), ("jposna-lower", "short leg splint figures (children)")],
+    "plate-ankle-stirrup": [("kansas", "Appendix C, posterior leg splint with stirrup"), ("jposna-lower", "stirrup figures (children)")],
+    "plate-posterior-plus-stirrup": [("kansas", "Appendix C, posterior leg splint with stirrup"), ("jposna-lower", "posterior slab with stirrup (children)")],
+    "plate-posterior-long-leg": [("jposna-lower", "long leg splint figures (children)")],
+    "plate-short-arm-cast": [("jposna-ucast", "short arm cast figures (children)"), ("msd-arm", "short arm cast video and steps"), ("rch-videos", "below-elbow complete cast video (children)")],
+    "plate-long-arm-cast": [("peds-cast", "Figures 1–5, long arm cast (children)"), ("jposna-ucast", "long arm cast figures (children)"), ("rch-videos", "above-elbow complete cast video (children)")],
+    "plate-short-leg-cast": [("jposna-lcast", "short leg cast figures (children)"), ("msd-leg", "short leg cast video and steps"), ("rch-videos", "below-knee complete cast video (children)")],
+    "plate-long-leg-cast": [("gho-video", "the full 6 min 42 s video the stills come from"), ("peds-cast", "Figures 6–7, long leg cast (children)"), ("jposna-lcast", "long leg cast figures (children)")],
+}
+STEP_LABELS = ["Measure", "Cut or prepare", "Stockinette and padding", "Position and placement", "Apply and mould with the palms", "Finish and check"]
+
+
+def photo(key):
+    r = PHOTO_REG[key]
+    alt, cap = PHOTO_TEXT[key]
+    lic = f'<a href="{r["licence_url"]}">{escape(r["licence"])}</a>' if r.get("licence_url") else escape(r["licence"])
+    return (f'<figure class="cast-photo" data-cast-photo="{key}"><img src="{r["url"]}" alt="{escape(alt)}" width="{r["width"]}" height="{r["height"]}" loading="lazy" decoding="async">'
+            f'<figcaption>{cap} <span class="cast-credit">Photograph: {escape(r["author"])}. Licence: {lic}. <a href="{r["source"]}">Source file</a>. Change made: {escape(r["change"])}.</span></figcaption></figure>')
+
+
 def plate(s):
     caps = _captions(s)
-    panels = ""
-    for i, (label, fn) in enumerate(g.PANELS):
-        uid = f"{s['id']}-p{i+1}"
-        panels += f'<div class="cast-panel" data-panel><div class="cast-panel-art">{fn(s, uid)}</div><p><strong>{i+1}. {label}.</strong> {caps[i]}</p></div>'
-    return (f'<figure class="cast-plate" id="{s["id"]}" data-cast-plate><figcaption><strong>Plate: {escape(s["name"])}</strong> — original schematic, not to scale; diagram pending clinician review.</figcaption>'
-            f'<div class="cast-panels">{panels}</div></figure>')
+    keys = PHOTOS.get(s["id"], [])
+    steps = "".join(f"<li><strong>{STEP_LABELS[i]}.</strong> {c}</li>" for i, c in enumerate(caps))
+    demos = "".join(f'<li><a href="{REF[k][1]}">{escape(REF[k][0])}</a> — {escape(what)}</li>' for k, what in DEMO[s["id"]])
+    note = PHOTO_NOTE.get(s["id"], "")
+    if keys:
+        status = f'<p class="cast-status" data-photo-status="stored"><strong>Real photographs stored in the Atlas: {len(keys)}.</strong> {escape(note)}</p>'
+        pics = f'<div class="cast-photos">{"".join(photo(k) for k in keys)}</div>'
+    else:
+        status = '<p class="cast-status" data-photo-status="none"><strong>No verified reusable photograph.</strong> Nothing has been drawn in its place. Use the external demonstrations below.</p>'
+        pics = ""
+    return (f'<section class="cast-plate" id="{s["id"]}" data-cast-plate><h4>{escape(s["name"])}</h4>{status}{pics}'
+            f'<ol class="cast-steps">{steps}</ol>'
+            f'<p><strong>External demonstrations (links only; their photographs are not licensed for reuse here):</strong></p><ul>{demos}</ul></section>')
 
 
-def _fig(svg, caption):
-    return f'<figure class="cast-single"><div class="cast-panel-art">{svg}</div><figcaption>{caption}</figcaption></figure>'
+def _fig(keys):
+    return f'<div class="cast-photos">{"".join(photo(k) for k in keys)}</div>'
+
 
 
 CARE = [
-    ("elevate", "Raise the limb", "A limb in a cast resting on a wedge so that it lies above the level of the heart.", "Keep the limb raised above heart level as much as possible for the first 24–72 hours."),
-    ("move", "Move fingers or toes", "A cast with free fingers and movement lines.", "Wriggle the fingers or toes that are outside the cast gently and often."),
-    ("dry", "Keep it dry", "A cast with water drops crossed out.", "Keep it dry unless you have a waterproof liner and have been told you can wet it. Cover it to shower; never put it under water."),
-    ("objects", "Nothing inside", "A cast with a stick being pushed inside, crossed out.", "Do not push anything inside to scratch. No powder or lotion inside. Do not trim or break off the edges."),
-    ("walk", "Walking", "A lower leg in a cast between two crutches.", "Put weight on it only if you have been told you can and the cast is fully hard for that product. Use crutches as prescribed."),
-    ("danger", "Warning signs", "A red warning triangle.", "Get urgent help for any warning sign listed below."),
+    ("Raise the limb", "Keep the limb raised above heart level as much as possible for the first 24–72 hours."),
+    ("Move fingers or toes", "Wriggle the fingers or toes that are outside the cast gently and often."),
+    ("Keep it dry", "Keep it dry unless you have a waterproof liner and have been told you can wet it. Cover it to shower; never put it under water."),
+    ("Nothing inside", "Do not push anything inside to scratch. No powder or lotion inside. Do not trim or break off the edges."),
+    ("Walking", "Put weight on it only if you have been told you can and the cast is fully hard for that product. Use crutches as prescribed."),
+    ("Warning signs", "Get urgent help for any warning sign listed below."),
 ]
 
 
 def manual():
     idx = " · ".join(f'<a href="#{s["id"]}">{escape(s["name"])}</a>' for s in PLATES)
-    care = "".join(f'<div class="cast-panel"><div class="cast-panel-art">{g.icon(k, f"care-{k}", t, d)}</div><p><strong>{t}.</strong> {txt}</p></div>' for k, t, d, txt in CARE)
+    care = "".join(f"<li><strong>{t}.</strong> {txt}</li>" for t, txt in CARE)
+    stored = sorted({k for ks in PHOTOS.values() for k in ks} | {"la-02", "saw-leg", "saw-arm"})
+    credits = "".join(f'<tr><td>{escape(PHOTO_REG[k]["file"])}</td><td>{escape(PHOTO_REG[k]["author"])}</td><td>{escape(PHOTO_REG[k]["licence"])}</td><td>{escape(PHOTO_REG[k]["change"])}</td><td><a href="{PHOTO_REG[k]["source"]}">Source</a></td></tr>' for k in stored)
     refs = "".join(f'<li><a href="{u}">{escape(t)}</a></li>' for t, u in REF.values())
     return f'''<section id="casting-manual">
-<h2>Illustrated plaster and fibreglass splinting and casting manual</h2>
-<aside role="note" data-testid="casting-manual-review-status"><strong>AI-drafted, unreviewed. Diagrams pending clinician review.</strong> For trained staff only. The plates are original labelled schematics, not life drawings and not to scale. Lengths, roll widths and layer counts are worked examples for illustration, never fixed requirements: measure every patient and follow the product instructions for use and local policy.</aside>
+<h2>Plaster and fibreglass splinting and casting manual with real photographs</h2>
+<aside role="note" data-testid="casting-manual-review-status"><strong>AI-drafted, unreviewed. Not clinician approved.</strong> For trained staff only. Every picture in this manual is a real photograph or a still from a real training video; nothing is drawn or computer-generated. Each one names its photographer, licence, source and any change made. Where no photograph with a reusable licence was found, the manual says so and links to an external demonstration instead. A photograph shows the practice of one clinician on one patient or model: the written steps, the product instructions for use and local policy decide what is done. Lengths, roll widths and layer counts are worked examples, never fixed requirements.</aside>
 <nav aria-label="Casting manual contents"><strong>In this manual:</strong> <a href="#cm-materials">Materials and layers</a> · <a href="#cm-checklist">Application checklist</a> · <a href="#cm-slabs">Splint plates</a> · <a href="#cm-casts">Complete cast plates</a> · <a href="#cm-three-point">Three-point moulding</a> · <a href="#cm-examples">Worked examples</a> · <a href="#cm-care-card">Cast care card</a> · <a href="#cm-removal">Removal and bivalving</a> · <a href="#cm-videos">Videos</a> · <a href="#cm-links">Related sheets</a> · <a href="#cm-refs">Sources</a></nav>
 
 <article id="cm-materials">
@@ -183,10 +293,19 @@ def manual():
 <li><strong>Hands:</strong> gloves for fibreglass resin. Smooth and support with the palms; fingertips leave dents that become pressure sores.{cite("afp-principles", "msd-cast")}</li>
 <li><strong>Position and wrap:</strong> no excessive joint flexion and no tight outer wrap; add another bandage rather than stretching one.{cite("jposna-upper")}</li>
 </ul>
-<div class="cast-panels">
-<div class="cast-panel"><div class="cast-panel-art">{g.layers_vs_passes("cm-layers")}</div><p><strong>Counting layers versus passes.</strong> A slab is counted strip by strip. On a roll, one pass with half overlap lays two layers, so count the thickness of the wall, not the number of passes.{cite("afp-principles", "msd-cast")}</p></div>
-<div class="cast-panel"><div class="cast-panel-art">{g.prepadded("cm-prepadded")}</div><p><strong>Pre-padded fibreglass.</strong> One strip cut to the measured length, padding covering the cut ends, unused roll resealed, no stacking. Follow the product instructions for use.</p></div>
-</div>
+<h4>Layer ranges by material, construct and age</h4>
+<div style="overflow-x:auto"><table data-testid="layer-table"><thead><tr><th>Material and construct</th><th>Adult (examples)</th><th>Child (examples)</th><th>What decides the number</th></tr></thead><tbody>
+<tr><td>Plaster slab, upper limb</td><td>6–10 layers; forearm commonly 6–8{cite("afp-principles")}</td><td>About 10; do not exceed about 10{cite("jposna-upper")}</td><td>Limb size, plaster brand, heat</td></tr>
+<tr><td>Plaster slab, lower limb</td><td>12–15 layers (owner's working range 10–15: below knee commonly 10–12, long leg 12–15){cite("afp-principles")}</td><td>10–12 for a short-leg slab or U-slab{cite("jposna-lower")}</td><td>Limb size, load, heat</td></tr>
+<tr><td>Plaster backslab, Royal Children's Hospital local protocol</td><td>Not applicable</td><td>10–12 layers when plaster is used. A local paediatric protocol, not a universal rule.{cite("rch-cast")}</td><td>Local policy</td></tr>
+<tr><td>Complete plaster cast (rolls)</td><td>Typically 8–10 layers{cite("msd-cast")}</td><td>No separate figure in the checked sources</td><td>Counted as thickness; one pass with half overlap lays two layers</td></tr>
+<tr><td>Complete fibreglass cast (rolls)</td><td>Typically 2–4 layers{cite("msd-cast")}</td><td>No separate figure in the checked sources</td><td>Product instructions, load, limb size</td></tr>
+<tr><td>Fibreglass slab cut from roll material</td><td colspan="2">No number in the checked sources. Do not carry cast layer numbers across to splints.</td><td>Product instructions</td></tr>
+<tr><td>Pre-padded fibreglass splint</td><td colspan="2">One strip cut to the measured length. Do not stack extra pre-padded strips.</td><td>Product instructions</td></tr>
+<tr><td>Padding under any of these</td><td colspan="2">Typically 2–4 layers, with extra over bony points{cite("afp-principles", "msd-cast")}</td><td>Local guidance</td></tr>
+</tbody></table></div>
+<p><strong>Counting layers versus passes:</strong> a slab is counted strip by strip. On a roll, each turn covers half of the last, so one pass lays two layers; count thickness, not turns.{cite("msd-cast")}</p>
+<p><strong>Pre-padded fibreglass:</strong> one strip cut to the measured length, padding covering the cut ends, unused roll resealed, no stacking. These handling steps come from product instructions, not from an opened source; no reusable photograph was found.</p>
 </article>
 
 <article id="cm-checklist">
@@ -196,7 +315,7 @@ def manual():
 <li>Record skin and neurovascular findings; remove rings and tight clothing.</li>
 <li>Gather equipment and measure on the patient, using the uninjured limb if feasible.</li>
 <li>Stockinette, then smooth padding with extra over bony points; dry-fit.</li>
-<li>Position the joints as the plate shows and have an assistant hold that position throughout.</li>
+<li>Position the joints as the technique steps state and have an assistant hold that position throughout.</li>
 <li>Wet or activate as the instructions for use direct; apply; smooth with the palms; loose outer bandage for slabs.</li>
 <li>Hold until set. Fold back the edges. Check digits are free and moving.</li>
 <li>Repeat and record the neurovascular check; obtain X-ray after any reduction where indicated.</li>
@@ -206,20 +325,21 @@ def manual():
 </article>
 
 <article id="cm-slabs">
-<h3>M3. Splint (slab) plates</h3>
-<p><strong>Jump to a plate:</strong> {idx}</p>
+<h3>M3. Splints (slabs): steps, photographs and demonstrations</h3>
+<p><strong>Jump to a technique:</strong> {idx}</p>
 {"".join(plate(s) for s in SLABS)}
 </article>
 
 <article id="cm-casts">
-<h3>M4. Complete cast plates</h3>
+<h3>M4. Complete casts: steps, photographs and demonstrations</h3>
 <p>Complete casts are wound from rolls. They are shown here for recognition and safe checking; application belongs to trained casting staff once swelling allows.</p>
 {"".join(plate(s) for s in CASTS)}
 </article>
 
 <article id="cm-three-point">
 <h3>M5. Three-point moulding</h3>
-{_fig(g.three_point("cm-three-point-svg"), "<strong>Three-point moulding, principle only.</strong> One broad central corrective force at the fracture level and two broad counterforces on the opposite side, applied with the heels of the hands. Original schematic; diagram pending clinician review.")}
+<p class="cast-status" data-photo-status="none"><strong>No verified reusable photograph.</strong> Nothing has been drawn in its place. Hand positions for the three-point, interosseous and supracondylar moulds are photographed in <a href="{REF["peds-cast"][1]}">Pediatric Casting Techniques, Figure 4</a> (children; link only) and shown in the <a href="{REF["rch-videos"][1]}">RCH casting videos</a>.</p>
+<p><strong>Principle:</strong> one broad corrective force at the fracture level and two broad counterforces on the opposite side, above and below it, applied with the heels of the hands.</p>
 <ul>
 <li>Moulding is fracture-specific and is done only after reduction, with alignment confirmed on X-ray and neurovascular checks before and after. There is no universal direction that applies across injuries.</li>
 <li><strong>Paediatric example (RCH):</strong> most distal radius fractures in children displace dorsally. After reduction a below-elbow cast is moulded over the back of the wrist at the fracture level, with the wrist in <strong>slight</strong> flexion, using the heel of the hand rather than fingers or thumbs. The cast must not extend so far that the knuckle joints cannot bend.{cite("rch-principles")}</li>
@@ -230,7 +350,7 @@ def manual():
 
 <article id="cm-examples">
 <h3>M6. Worked examples (illustrative only)</h3>
-<div style="overflow-x:auto"><table><thead><tr><th>Example</th><th>Construct and plate</th><th>Illustrative preparation</th><th>Key checks</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table><thead><tr><th>Example</th><th>Construct</th><th>Illustrative preparation</th><th>Key checks</th></tr></thead><tbody>
 <tr><td>Adult wrist fracture, swollen, first day</td><td><a href="#plate-volar-below-elbow">Volar below-elbow slab</a>, or <a href="#plate-sugar-tong">sugar-tong</a> after a reduction. See <a href="#fx-distal-radius-adult">distal radius — adult</a>.</td><td>Measure mid-forearm to distal palmar crease on the other arm. Example only: a plaster slab of 8 layers, 10 cm wide; or one pre-padded fibreglass strip cut to that length.</td><td>Knuckles bend fully; wrist not flexed; X-ray after reduction; sling and elevation.</td></tr>
 <tr><td>Adult little-finger knuckle (boxer's) fracture</td><td><a href="#plate-ulnar-gutter">Ulnar gutter slab</a>. See <a href="#fx-metacarpal">metacarpal shaft or neck</a>.</td><td>Measure proximal forearm to just beyond the end joints of the ring and little fingers. Example only: 8 layers, 7.5–10 cm wide, folded around the two fingers.</td><td>No rotation with fingers flexed; any wound over the knuckle is treated as a possible bite; padding between fingers.</td></tr>
 <tr><td>Adult stable ankle injury needing a slab</td><td><a href="#plate-posterior-below-knee">Posterior below-knee slab</a>. See <a href="#fx-ankle-stable">ankle — stable pattern</a>.</td><td>Measure from 5 cm below the fibular head, around the heel, to the ball of the foot. Example only: 12 layers, 15 cm wide.</td><td>Ankle at 90°; slab clear of the fibular head; heel padded; weight-bearing as the fracture line states; venous thromboembolism risk assessed.</td></tr>
@@ -245,7 +365,7 @@ def manual():
 
 <article id="cm-care-card">
 <h3>M7. Cast and splint care — patient card</h3>
-<div class="cast-panels cast-care">{care}</div>
+<ul class="cast-care">{care}</ul>
 <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
 <tr><td><strong>Emergency — go to an emergency department or call 000</strong></td><td>Pain that keeps getting worse or is not eased by pain relief and raising the limb; pain when the fingers or toes are gently straightened; numbness or pins and needles; cool, pale or blue fingers or toes; new weakness or being unable to move them; marked swelling beyond the cast. <strong>Chest pain or shortness of breath: call 000.</strong></td></tr>
 <tr><td><strong>Same-day assessment</strong></td><td>A wet, cracked, soft, damaged or loose cast; rubbing, burning or a sore under the cast; fever, a bad smell or discharge; calf pain or swelling in an immobilised leg.</td></tr>
@@ -256,7 +376,7 @@ def manual():
 
 <article id="cm-removal">
 <h3>M8. Removal and bivalving (clinicians)</h3>
-{_fig(g.bivalve("cm-bivalve-svg"), "<strong>Bivalving.</strong> Repeated in-and-out cuts along two opposite sides, then a spreader and blunt-tipped scissors. Original schematic; diagram pending clinician review.")}
+{_fig(["saw-leg", "saw-arm", "la-02"])}
 <ol>
 <li><strong>Consent and explanation:</strong> the saw oscillates rather than spins, is loud and vibrates; the patient can ask you to stop at any time, and you stop.</li>
 <li><strong>Position and support:</strong> patient sitting or, preferably, lying; limb supported by an assistant.</li>
@@ -289,7 +409,10 @@ def manual():
 <h3>M11. Sources for this manual and what is still unverified</h3>
 <p>All twelve links were opened 15–16 December 2026. United States, Canadian and paediatric sources are labelled and do not replace Australian adult protocols or product instructions.</p>
 <ul>{refs}</ul>
-<p><strong>Pending clinician review:</strong> every diagram; the long leg cast plate (no step-by-step adult source opened); the long arm cast roll width; pre-padded fibreglass handling steps (product instructions, not an opened source); padding layer range (sources give two, 2–3, 3–4 and four); the paediatric article's limit of about 10 plaster layers set beside the adult 12–15 lower-limb figure; the stirrup length (sources differ); dust extraction and protective equipment for saw use (owner's specification, not stated in the opened removal article).</p>
+<h4>Photographs stored in the Atlas</h4>
+<p>Each file was opened and checked on 16 December 2026. Only public domain, CC0, CC BY and CC BY-SA files were stored. Articles under CC BY-NC-ND and the AAFP articles are linked, not copied.</p>
+<div style="overflow-x:auto"><table data-testid="photo-credits"><thead><tr><th>Wikimedia Commons file</th><th>Author</th><th>Licence</th><th>Change made</th><th>Link</th></tr></thead><tbody>{credits}</tbody></table></div>
+<p><strong>Pending clinician review:</strong> whether each photograph shows acceptable technique; the long leg cast (no step-by-step adult source opened); the long arm cast roll width; pre-padded fibreglass handling steps (product instructions, not an opened source); padding layer range (sources give two, 2–3, 3–4 and four); the paediatric article's limit of about 10 plaster layers set beside the adult 12–15 lower-limb figure; the stirrup length (sources differ); dust extraction and protective equipment for saw use (owner's specification, not stated in the opened removal article).</p>
 </article>
 </section>
 '''

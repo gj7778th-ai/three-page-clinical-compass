@@ -108,12 +108,54 @@ describe("orthopaedic emergency sheets", () => {
 });
 
 describe("orthopaedic guide and links", () => {
-  it("is navigable, visibly unreviewed and contains three original named SVG schematics", () => {
+  it("is navigable, visibly unreviewed and contains no drawn or generated pictures", () => {
     expect(guide).toContain("AI-drafted, unreviewed. Not clinician approved.");
     expect(guide).toContain('aria-label="Orthopaedic guide contents"');
-    expect((guide.match(/<svg /g) ?? []).length).toBe(3);
-    for (const name of ["TMJ reduction direction schematic", "Neutral hand splint position schematic", "Posterior slab and stirrup schematic"]) expect(guide).toContain(`">${name}</title>`);
-    expect(guide).not.toMatch(/<img\b/i);
+    expect(guide).not.toMatch(/<svg\b|<canvas\b|schematic/i);
+  });
+
+  it("shows only registered real photographs, each stored in the app with author, licence and source", () => {
+    const reg = JSON.parse(fs.readFileSync("scripts/emergency-casting-photos.json", "utf8")) as Record<string, { url: string; licence: string; author: string; source: string; change: string; pointer: string; width: number; height: number }>;
+    const urls = new Map(Object.entries(reg).map(([k, v]) => [v.url, k]));
+    const imgs = [...guide.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    expect(imgs.length).toBeGreaterThanOrEqual(35);
+    for (const img of imgs) {
+      const src = /src="([^"]+)"/.exec(img)![1]!;
+      expect(src, src).toMatch(/^\/__l5e\/assets-v1\//); // app-owned storage, never a hotlink
+      expect(urls.has(src), src).toBe(true);
+      expect(img).toMatch(/alt="[^"]{15,}"/);
+      expect(img).toMatch(/width="\d+" height="\d+"/);
+    }
+    for (const [key, v] of Object.entries(reg)) {
+      expect(v.licence, key).toMatch(/^(Public domain|CC0|CC BY(-SA)? [234]\.0)$/); // no NC or ND material is copied
+      expect(v.author.length, key).toBeGreaterThan(3);
+      expect(v.source, key).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(v.change.length, key).toBeGreaterThan(5);
+      expect(JSON.parse(fs.readFileSync(v.pointer, "utf8")).url, key).toBe(v.url);
+      expect(guide, key).toContain(`data-cast-photo="${key}"`);
+    }
+    const figs = [...guide.matchAll(/<figure class="cast-photo"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+    for (const f of figs) { expect(f).toContain("Photograph: "); expect(f).toContain("Licence: "); expect(f).toContain(">Source file</a>"); expect(f).toContain("Change made: "); }
+  });
+
+  it("covers all sixteen techniques, marking those without a verified photograph and linking restricted sources only", () => {
+    const ids = ["volar-below-elbow", "dorsal-below-elbow", "sugar-tong", "above-elbow-posterior", "thumb-spica", "radial-gutter", "ulnar-gutter", "coaptation", "posterior-below-knee", "ankle-stirrup", "posterior-plus-stirrup", "posterior-long-leg", "short-arm-cast", "long-arm-cast", "short-leg-cast", "long-leg-cast"];
+    for (const id of ids) {
+      const start = guide.indexOf(`id="plate-${id}"`); expect(start, id).toBeGreaterThan(0);
+      const sec = guide.slice(start, guide.indexOf("</section>", start));
+      expect(sec, id).toMatch(/data-photo-status="(stored|none)"/);
+      expect((sec.match(/<li><strong>/g) ?? []).length, id).toBe(6);
+      expect(sec, id).toContain("External demonstrations (links only");
+      if (sec.includes('data-photo-status="none"')) { expect(sec, id).toContain("No verified reusable photograph"); expect(sec, id).not.toMatch(/<img\b/); }
+    }
+    for (const id of ["sugar-tong", "radial-gutter", "coaptation", "ankle-stirrup"]) expect(guide.slice(guide.indexOf(`id="plate-${id}"`)).slice(0, 400), id).toContain('data-photo-status="none"');
+    for (const pmc of ["PMC7053410", "PMC12341944", "PMC12341709", "PMC12341714", "PMC12345343", "PMC10777705"]) { expect(guide).toContain(`https://pmc.ncbi.nlm.nih.gov/articles/${pmc}/`); expect(guide).not.toMatch(new RegExp(`<img[^>]*${pmc}`)); }
+    expect(guide).not.toMatch(/<img[^>]*(ncbi|aafp|wikimedia)/i);
+  });
+
+  it("states plaster and fibreglass layer ranges by material, construct and age without inventing fracture-specific numbers", () => {
+    const t = guide.slice(guide.indexOf('data-testid="layer-table"'), guide.indexOf("</table>", guide.indexOf('data-testid="layer-table"')));
+    for (const w of ["6–10 layers", "12–15 layers", "do not exceed about 10", "10–12 layers when plaster is used", "local paediatric protocol, not a universal rule", "Typically 8–10 layers", "Typically 2–4 layers", "Do not carry cast layer numbers across to splints", "Do not stack extra pre-padded strips"]) expect(t, w).toContain(w);
   });
 
   it("contains the upper and lower-limb immobilisation and cast-safety rules", () => {

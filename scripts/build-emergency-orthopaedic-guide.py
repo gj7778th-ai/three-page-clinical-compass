@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from emergency_fracture_rows import LOWER, UPPER, render  # noqa: E402
 
 OUT = Path("public/chat-guides/emergency-orthopaedic-care.html")
-HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; original wording and schematic SVGs. -->
+HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; original wording; real photographs only, no drawings. -->
 <aside data-testid="emergency-guide-review-status" role="note"><strong>Clinical review status: AI-drafted, unreviewed. Not clinician approved.</strong> Educational reference only. Use current local emergency, orthopaedic, paediatric and casting protocols; procedures require appropriate training and supervision.</aside>
 <h2>Dislocations, fractures, splinting and casting</h2>
 <p><strong>Call 000 early</strong> for major trauma, instability, airway or breathing compromise, uncontrolled bleeding, an open fracture with systemic concern, a cold/pale limb, critical neurological deficit, native hip dislocation or true tibiofemoral knee dislocation. Do not delay urgent transfer for GP imaging.</p>
@@ -32,19 +32,7 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <li>Stop for resistance, atypical findings or failure. Do not make repeated attempts; escalate for emergency/maxillofacial support.</li>
 <li>After reduction, confirm comfortable closure and occlusion without testing wide opening. Advise soft food in small bites, avoid wide opening and arrange dental/oral-maxillofacial follow-up.</li>
 </ol>
-<figure>
-<svg viewBox="0 0 760 260" width="100%" role="img" aria-labelledby="tmj-svg-title tmj-svg-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="tmj-svg-title">TMJ reduction direction schematic</title><desc id="tmj-svg-desc">Original non-anatomical schematic showing downward distraction followed by posterior guidance by a trained clinician.</desc>
-<rect x="1" y="1" width="758" height="258" rx="12" fill="#f8fafc" stroke="#64748b"/>
-<path d="M180 75 Q330 15 500 70 L540 115 Q370 85 210 140 Z" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>
-<path d="M205 155 Q350 215 520 145" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
-<text x="70" y="45" font-size="20" fill="#0f172a">Maxilla (fixed)</text><text x="70" y="205" font-size="20" fill="#0f172a">Mandible (mobile)</text>
-<path d="M545 150 L545 220" stroke="#b91c1c" stroke-width="8" marker-end="url(#tmj-arrow)"/><text x="565" y="205" font-size="22" font-weight="bold" fill="#b91c1c">1. Down</text>
-<path d="M500 120 L410 120" stroke="#1d4ed8" stroke-width="8" marker-end="url(#tmj-arrow)"/><text x="365" y="105" font-size="22" font-weight="bold" fill="#1d4ed8">2. Back</text>
-<defs><marker id="tmj-arrow" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="context-stroke"/></marker></defs>
-</svg>
-<figcaption><strong>Original schematic SVG — TMJ reduction direction.</strong> Educational direction arrows only, not an anatomical diagram or a substitute for supervised training.</figcaption>
-</figure>
+<p class="cast-status" data-photo-status="none"><strong>No verified reusable photograph of this reduction.</strong> Nothing has been drawn in its place; follow the written steps and local training.</p>
 <p class="refs">Procedure source: <a href="https://www.merckmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-reduce-a-mandibular-dislocation">Merck Manual Professional — How To Reduce a Mandibular Dislocation</a> (checked 15 December 2026).</p>
 </article>
 
@@ -115,21 +103,7 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <p><strong>How to read each fracture:</strong> every fracture below has the same nine lines. A duration, review time or numeric threshold is shown only where the named source states it for that pattern and age group; otherwise the line says the checked sources give no figure. Plaster layer ranges are general technique guides, never fracture-specific (see <a href="#plaster-layers">plaster layers, padding and water</a>).</p>
 <p>These are initial support options, not automatic definitive treatment. Choose the pattern-specific device through a local pathway, immobilise the joint above and below when indicated, and obtain urgent orthopaedic advice for unstable, open, intra-articular, rotational or neurovascular injury.</p>
 <!--UPPER_ROWS-->
-<figure>
-<svg viewBox="0 0 760 280" width="100%" role="img" aria-labelledby="hand-svg-title hand-svg-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="hand-svg-title">Neutral hand splint position schematic</title><desc id="hand-svg-desc">Original schematic showing slight wrist extension, metacarpophalangeal joints flexed 70 to 90 degrees and interphalangeal joints extended for suitable hand injuries.</desc>
-<rect x="1" y="1" width="758" height="278" rx="12" fill="#f8fafc" stroke="#64748b"/>
-<path d="M90 180 L310 180" stroke="#94a3b8" stroke-width="52" stroke-linecap="round"/><path d="M300 180 Q390 220 455 170" fill="none" stroke="#94a3b8" stroke-width="74" stroke-linecap="round"/>
-<path d="M445 170 Q505 145 560 105" stroke="#94a3b8" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M560 105 L680 85" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>
-<path d="M450 185 L680 150" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/><path d="M440 200 L660 205" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>
-<path d="M455 155 Q505 90 535 55" stroke="#94a3b8" stroke-width="20" fill="none" stroke-linecap="round"/>
-<path d="M120 220 L355 230 Q480 225 555 150" fill="none" stroke="#b45309" stroke-width="16" stroke-linecap="round"/>
-<text x="70" y="65" font-size="21" fill="#0f172a">Slight wrist extension</text><path d="M260 80 L290 145" stroke="#334155" stroke-width="3"/>
-<text x="420" y="255" font-size="21" fill="#0f172a">MCP 70–90° flexion · IP extended</text>
-<text x="90" y="260" font-size="18" fill="#92400e">Padded splint</text>
-</svg>
-<figcaption><strong>Original schematic SVG — neutral hand position for suitable injuries.</strong> MCP = metacarpophalangeal; IP = interphalangeal. Position is injury-specific; schematic proportions are not anatomical measurements.</figcaption>
-</figure>
+<p class="cast-status" data-photo-status="none"><strong>No verified reusable photograph of the hand splinting position.</strong> Nothing has been drawn in its place. Position: wrist slightly extended, knuckle joints flexed 70–90°, finger joints nearly straight, unless the injury dictates otherwise. Real photographs of related constructs are in the <a href="#cm-slabs">casting manual</a>.</p>
 <p class="refs">Sources: <a href="https://www.rch.org.au/fracture-education/management_principles/Management_Principles/">RCH fracture management principles (paediatric)</a>; <a href="https://www.rch.org.au/clinicalguide/guideline_index/fractures/Phalangeal_Finger_Fractures/">RCH phalangeal finger fractures (paediatric)</a>; <a href="https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury">NSW ACI adult limb injury</a>. Adult fracture-pattern decisions require local orthopaedic guidance.</p>
 </section>
 
@@ -137,22 +111,7 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <h2>3. Lower-limb fracture immobilisation matrix</h2>
 <p>Assess venous thromboembolism risk whenever a lower limb is immobilised (NSW ACI). Each fracture has the same nine lines as the upper-limb section.</p>
 <!--LOWER_ROWS-->
-<figure>
-<svg viewBox="0 0 760 300" width="100%" role="img" aria-labelledby="ankle-svg-title ankle-svg-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="ankle-svg-title">Posterior slab and stirrup schematic</title><desc id="ankle-svg-desc">Original schematic of a padded lower leg showing a posterior slab, an optional U-shaped stirrup and exposed toes.</desc>
-<rect x="1" y="1" width="758" height="298" rx="12" fill="#f8fafc" stroke="#64748b"/>
-<path d="M315 35 L380 210" stroke="#94a3b8" stroke-width="70" stroke-linecap="round"/><path d="M380 210 L540 235" stroke="#94a3b8" stroke-width="58" stroke-linecap="round"/>
-<path d="M285 45 L340 205 L505 260" fill="none" stroke="#b45309" stroke-width="18" stroke-linecap="round"/>
-<path d="M265 50 L255 210 Q260 280 360 285 L455 275" fill="none" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round"/>
-<path d="M235 45 L230 205 Q230 250 260 270" fill="none" stroke="#f8fafc" stroke-width="8"/>
-<circle cx="560" cy="222" r="8" fill="#334155"/><circle cx="565" cy="238" r="8" fill="#334155"/><circle cx="558" cy="253" r="8" fill="#334155"/>
-<text x="50" y="70" font-size="21" fill="#92400e">Posterior slab</text><path d="M190 75 L295 110" stroke="#92400e" stroke-width="3"/>
-<text x="40" y="245" font-size="21" fill="#1e3a8a">Optional stirrup</text><path d="M190 235 L250 230" stroke="#1e3a8a" stroke-width="3"/>
-<text x="500" y="95" font-size="21" fill="#0f172a">Digits exposed</text><path d="M570 110 L560 190" stroke="#334155" stroke-width="3"/>
-<text x="390" y="45" font-size="19" fill="#0f172a">Pad bony points · non-constrictive wrap</text>
-</svg>
-<figcaption><strong>Original schematic SVG — posterior below-knee slab with optional stirrup.</strong> The exact position and need for a stirrup depend on the injury pattern and specialist/local protocol.</figcaption>
-</figure>
+<p class="cast-status" data-photo-status="stored">Real photographs of lower-leg padding, plaster application and a long leg cast sequence are in the <a href="#plate-posterior-below-knee">casting manual</a>. No reusable photograph of a stirrup was found; the manual links to external demonstrations.</p>
 <p class="refs">Sources: <a href="https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury">NSW ACI adult isolated limb injury</a>; <a href="https://www.rch.org.au/fracture-education/management_principles/Management_Principles/">RCH fracture management principles (paediatric)</a>. Specific fifth-metatarsal, Lisfranc, talar and calcaneal patterns require local orthopaedic protocols; this module does not claim a definitive fracture classification.</p>
 </section>
 

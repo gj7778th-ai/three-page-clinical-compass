@@ -84,14 +84,10 @@ describe("wound, corneal foreign body and motor vehicle collision sheets", () =>
     expect(text(s["management"])).toMatch(/Delayed red flags/);
   });
 
-  it("each sheet has one original labelled schematic", () => {
+  it("carries no drawn or generated picture (owner 16 Dec 2026: real photographs only)", () => {
     for (const id of NEW) {
-      const d = load(id).diagrams;
-      expect(d.length, id).toBe(1);
-      expect(d[0]!.svg, id).toMatch(/^<svg[^>]*role="img"/);
-      expect(d[0]!.svg, id).toMatch(/<title id="t">[^<]+<\/title><desc id="d">[^<]+<\/desc>/);
-      expect(d[0]!.svg, id).not.toMatch(/<image|href=|<script|on\w+=/i);
-      expect(d[0]!.title, id).toMatch(/original schematic/i);
+      const raw = fs.readFileSync(`public/emergency/${id}.json`, "utf8");
+      expect(raw, id).not.toMatch(/<svg|"diagrams"/);
     }
   });
 
