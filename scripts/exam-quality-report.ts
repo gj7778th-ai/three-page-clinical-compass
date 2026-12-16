@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { FORMATS, dropDuplicateScenarios, scenarioKey, type Format, type Item } from "../src/lib/examStudio";
-import { originalItem } from "../src/lib/originalStudio";
+import { originalItem, withEmqStems, type EmqStems } from "../src/lib/originalStudio";
 import { auditItem, reviewStatus, humanReview, identicalCases } from "../src/lib/examReviewFlags";
 import { EXAM_BANKS, bankMembership } from "../src/lib/examBanks";
 import { EXAM_PROFILE_VERSION } from "../src/lib/examProfiles";
@@ -16,7 +16,8 @@ const overlay = (name: string): Record<string, { scenario: string; tasks?: strin
 export function packagedPool(f: Format): Item[] {
   const rows: Record<string, unknown>[] = read(`public/studio-original/${f}.json`);
   const rw = f === "stamps" ? overlay("stamps-original-rewrite.json") : f === "kfp" ? overlay("kfp-original-rewrite.json") : {};
-  const original = rows.map((row) => { const o = rw[String(row["id"])]; return originalItem(o ? { ...row, original_scenario: row["scenario"], scenario: o.scenario, ...(o.tasks ? { rewriteTasks: o.tasks } : {}) } : row, f); });
+  const stems: EmqStems = f === "emq" ? (() => { try { return read("public/exam-studio/emq-original-rewrite.json"); } catch { return {}; } })() : {};
+  const original = rows.map((r0) => { const row = withEmqStems(r0, stems[String(r0["id"])]); const o = rw[String(row["id"])]; return originalItem(o ? { ...row, original_scenario: row["scenario"], scenario: o.scenario, ...(o.tasks ? { rewriteTasks: o.tasks } : {}) } : row, f); });
   const generated: Item[] = readdirSync("public/exam-studio").filter((x) => new RegExp(`^${f}-\\d+\\.json$`).test(x)).sort().flatMap((x) => read(`public/exam-studio/${x}`).items);
   const ids = new Set(original.map((i) => i["id"])); const byId = new Map(generated.map((i) => [i["id"], i]));
   for (const i of original) { const twin = byId.get(i["id"]); if (twin) i["generatedSource"] = twin; }

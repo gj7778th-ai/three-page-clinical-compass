@@ -43,7 +43,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "radiology-album", title: "Radiology Album – Family Medicine Imaging (pictures)", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation" },
   { slug: "clinical-picture-atlas", title: "Atlas", group: "Atlas" },
   { slug: "local-anaesthesia", title: "Local, Regional & Topical Anaesthesia – Infiltration, Field & Nerve Blocks, Bier's Block, EMLA, Sucrose", group: "Procedures & Anaesthesia" },
-  { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
+  { slug: "lifestyle-diet-exercise", title: "Therapeutic Diets, Physical Fitness, Mindfulness & Rehabilitation Exercises", group: "Lifestyle & Rehabilitation" },
+  { slug: "functional-integrative-medicine", title: "Functional and Integrative Medicine — Evidence, Investigations & Safe Care", group: "Lifestyle & Rehabilitation" },
   { slug: "drug-safety", title: "Drug Safety – Pregnancy, Children, Interactions, Food Timing & Adverse Effects", group: "Prescribing" },
   { slug: "drug-interactions-food-timing", title: "Drug Interactions, Drug–Disease Contraindications & Timing of Medicines with Food", group: "Prescribing", owner: true },
   { slug: "drug-overdose-antidotes", title: "Drug Overdose, Toxicology & Antidotes (adult antidote dose tables)", group: "Prescribing" },
@@ -62,6 +63,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "fps-stations", title: "FPS Example Dialogues (BA, OCD ERP, Panic, Social Anxiety, PTSD)", group: "Mental health" },
   { slug: "clinical-dyads-triads", title: "Common Clinical Dyads, Triads, Tetrads, Pentads and Hexads in Medicine", group: "GP Aids – Diagnostic Clues", owner: true },
   { slug: "not-to-be-missed-clues", title: "Not-to-Be-Missed Clinical Clues to Serious Diseases", group: "GP Aids – Diagnostic Clues", owner: true },
+  { slug: "video-consultation-remote-examination", title: "Video & Telephone Consultations — Safe Remote Physical Examination, Triage, Results & ED Referral", group: "Teleconsultation" },
   { slug: "teleconsultation", title: "Teleconsultation – Conducting, History, Remote Examination & Suitable Consultations", group: "Teleconsultation", owner: true },
   { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true },
   { slug: "teleconsult-shortcuts", title: "Teleconsultation Shortcuts", group: "Teleconsultation", owner: true },
@@ -78,6 +80,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-reception-triage", title: "Reception & Telephone Triage Script", group: "Emergencies in Primary Care" },
   { slug: "emergency-drills", title: "Practice Emergency Drills & Trolley Checklist", group: "Emergencies in Primary Care" },
   { slug: "emergency-rural-retrieval", title: "Rural & Remote Emergencies and Retrieval", group: "Emergencies in Primary Care" },
+  { slug: "emergency-orthopaedic-care", title: "Dislocations, Fractures, Splinting and Casting – Emergency and GP Guide", group: "Emergencies in Primary Care" },
   { slug: "rural-remote-medicine", title: "Rural & Remote Medicine – Reading Chapter (170 cases, 17 areas)", group: "Rural & Remote Medicine" },
   { slug: "adolescent-gender-health", title: "Adolescent Health and Gender Dysphoria in General Practice", group: "Adolescent Health" },
   { slug: "genetics-consultation-referral", title: "How to Conduct a Genetic Consultation and Referral in General Practice", group: "Genetics, Genomics & Genetic Counselling", owner: true },
@@ -198,5 +201,6 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "haematology-atlas", title: "Illustrated Haematology Atlas – blood dyscrasias and bone marrow disorders", group: "Blood & Bone Marrow", owner: true},
   {slug: "microbiology-parasitology-virology", title: "Illustrated Microbiology, Parasitology and Virology – diagnostic tests", group: "Infections & Immunology", owner: true},
   {slug: "drug-classification-prescribing", title: "Drug Classification and Prescribing Atlas – adult and paediatric doses", group: "Prescribing", owner: true},
+  { slug: "medicolegal-ethics-international", title: "Medical Ethics & Law – Consent, Confidentiality, Safeguarding, Mandatory Reporting and Controlled Drugs", group: "Insurance & Medicolegal" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

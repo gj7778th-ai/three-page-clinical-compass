@@ -33,6 +33,7 @@ describe("exam units meet per-unit targets", () => {
     });
   }
   it("every file is indexed", () => {
+    // lengthened.json holds longer case wording for the units above (read by loadUnit); it is not a unit, so it has no index entry.
     const files = readdirSync("public/exam").filter((f) => f.endsWith(".json") && f !== "index.json" && f !== "lengthened.json");
     expect(files.length).toBe(idx.units.length);
   });

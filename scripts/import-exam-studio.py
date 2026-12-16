@@ -391,7 +391,13 @@ def main(dirs):
             r = fx.get(it.get("repair_key"))
             if r and len(r["options"]) == 5: apply_mcq_fix(it, r)
     import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
-    blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
+    # Hand-repaired choices (quality-repairs/manual-fixes.json) are applied at the end of the rebuild, so the unrepaired draft must not
+    # be blocked for its old lengths or for the reworded answer; these items keep the hard level the owner asked for (15 Dec 2026).
+    import importlib.util as _mq; _mqs = _mq.spec_from_file_location("eqr0", "scripts/exam_quality_repairs.py"); _mqm = _mq.module_from_spec(_mqs); _mqs.loader.exec_module(_mqm)
+    hand = _mqm.manual_option_keys()
+    for it in pools["mcq"].values():
+        if it.get("repair_key") in hand: it.update(hard=True, level="Very difficult", level_hint="Very difficult")
+    blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); blocking = [(k, r) for k, r in blocking if k not in hand]; cmb.report(blocking, existing)
     if blocking and DROP_BLOCKED and not REPORT_ONLY:
         snap = cmb.snapshot(OUT)
         # Owner 15 Dec 2026: items failing only for a short scenario load, tagged short_stem for later lengthening.
@@ -411,8 +417,10 @@ def main(dirs):
     if blocking and not REPORT_ONLY: sys.exit("MCQ check failed: import stopped, Exam Studio unchanged (use --report-only to inspect)")
     if REPORT_ONLY: sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
-    for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
+    for old in glob.glob(f"{OUT}/*.json"):
+        if not old.endswith("kfp-original-rewrite.json"): os.remove(old)   # full-length original KFP cases are not rebuilt here (lost once, restored 15 Dec 2026)
     json.dump(orig_rw, open(f"{OUT}/stamps-original-rewrite.json", "w"), ensure_ascii=False)
+    _mqm.write_overlays(OUT)   # stage sentences for original EMQ sets that repeat a case
     index = {"formats": {}}
     for fmt in FMT:
         items = [pools[fmt][k] for k in sorted(pools[fmt])]

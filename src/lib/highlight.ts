@@ -4,10 +4,12 @@ const WARN = String.raw`\b(?:red flags?|urgent(?:ly)?|emergency|immediately|000|
 const KEY = String.raw`\b(?:first[- ]line|second[- ]line|gold standard|diagnostic|investigation of choice|treatment of choice|most common|commonest|classic(?:ally)?|pathognomonic|hallmark|shared decision[- ]making|safety[- ]net(?:ting)?|informed consent|confidentiality|capacity|bladder training|pelvic floor|follow[- ]up|risk factors?|monitoring|prevention)\b`;
 export const TEST_TERMS = ["ECG", "FBC", "UEC", "EUC", "LFTs?", "CRP", "ESR", "HbA1c", "TSH", "eGFR", "ACR", "D-dimer", "troponin", "INR", "BNP", "NT-proBNP", "ferritin", "lipase", "urinalysis", "MSU", "MCS", "PCR", "serology", "blood cultures?", "biopsy", "spirometry", "audiometry", "EEG", "EMG", "nerve conduction studies", "echocardiogram", "echocardiography", "Holter", "CTCA", "CT(?: scan| brain| head| chest| abdomen| angiogram| KUB)?", "CTPA", "MRI", "MRA", "PET", "ultrasound", "Doppler", "X-ray", "CXR", "AXR", "DEXA", "mammogram", "mammography", "colonoscopy", "endoscopy", "gastroscopy", "ABG", "VBG", "ABI", "pulse oximetry"];
 const TEST = String.raw`\b(?:${TEST_TERMS.join("|")})\b`;
-export const HL = new RegExp(`(${NUM})|(${WARN})|(${KEY})|(${TEST})`, "gi");
+const CONDITION = String.raw`\b(?:asthma|COPD|diabetes(?: mellitus)?|hypoglycaemia|hyperglycaemia|hypertension|hypotension|anaemia|iron deficiency|pneumonia|heart failure|atrial fibrillation|arrhythmia|myocardial infarction|pulmonary embolism|deep vein thrombosis|stroke|TIA|migraine|epilepsy|hypothyroidism|hyperthyroidism|renal impairment|chronic kidney disease|urinary tract infection|meningitis|appendicitis|ectopic pregnancy|malignancy|cancer|fracture|dislocation|osteoarthritis|rheumatoid arthritis|dementia|depression|anxiety disorder|delirium|anaphylaxis)\b`;
+const ACTION = String.raw`\b(?:reassess|review|monitor|repeat testing|recheck|reassurance|hydration|vaccination|immunisation|screening|lifestyle modification|exercise|smoking cessation|physiotherapy|counselling|shared decision making)\b`;
+
 
 export function classify(m: RegExpExecArray): string {
-  return m[1] ? "hl-num" : m[2] ? "hl-warn" : m[3] ? "hl-key" : "hl-test";
+  return m[1] ? "hl-num" : m[2] ? "hl-warn" : m[3] ? "hl-key" : m[4] ? "hl-test" : m[5] ? "hl-condition" : m[6] ? "hl-action" : "hl-symptom";
 }
 
 import { expandAbbreviations } from "./abbreviations";
@@ -16,7 +18,7 @@ export function highlight(root: HTMLElement) {
   expandAbbreviations(root);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     const e = n.parentElement;
-    return !e || e.closest(".sheet-header,.sec-h,th,h1,h2,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,svg,.hl-num,.hl-warn,.hl-key,.hl-test,[data-nohl],[contenteditable=true]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    return !e || e.closest(".sheet-header,.sec-h,th,h1,h2,[class*=bg-sec-],[class*=bg-destructive],[class*=bg-primary],button,input,textarea,select,svg,.hl-num,.hl-warn,.hl-key,.hl-test,.hl-symptom,.hl-condition,.hl-action,[data-nohl],[contenteditable=true]") || !n.nodeValue?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
   } });
   const nodes: Text[] = [];
   while (w.nextNode()) nodes.push(w.currentNode as Text);
@@ -39,6 +41,7 @@ export function highlight(root: HTMLElement) {
 
 /** Symptom or sign keyword in a presentation title, for bold colour in chapter indexes. Returns [before, keyword, after]; keyword "" when none. */
 const SYMPTOM = /\b(?:chest pain|pain in (?:my |the )?\w+|painful|pain|ache|aches|aching|headaches?|migraine|cough(?:ing)?|short of breath|breathless(?:ness)?|wheez\w*|noisy breathing|breathing very fast|vomit\w*|nausea|diarrhoea|constipat\w*|bloat\w*|dizz\w*|vertigo|faint\w*|blackouts?|collapse\w*|bleed\w*|blood in \w+|lump in (?:the )?\w+|loss of \w+|difficulty \w+|trouble \w+|discharge|swollen|swelling|lumps?|rash\w*|itch\w*|fevers?|temperature|tired\w*|fatigue|exhaust\w*|night sweats|sweat\w*|appetite|weight loss|losing weight|weight gain|hearing|deaf\w*|tinnitus|memory loss|confusion|confused|forgetful\w*|flashes of light|floaters|blurred vision|vision|red eyes?|palpitations|heart racing|numb\w*|tingl\w*|pins and needles|weak\w*|tremor|shak\w*|seizures?|fits?|cramps?|stiff\w*|limp\w*|bruis\w*|jaundice|yellow skin|hoarse\w*|sore throat|ulcers?|sores?|hair loss|insomnia|can't sleep|snor\w*|anxious|anxiety|low mood|depress\w*|panic|hallucinat\w*|incontinen\w*|urinat\w*|wee\w*|burning|period\w*|lump|nosebleeds?|blocked nose|earache|stroke|TIA|wounds?|burns?|bites?|stings?|high blood pressure|blood pressure|blood sugar|cholesterol|withdrawal symptoms|psychological distress|autism|dependence)\b/i;
+export const HL = new RegExp(`(${NUM})|(${WARN})|(${KEY})|(${TEST})|(${CONDITION})|(${ACTION})|(${SYMPTOM.source})`, "gi");
 export function titleKeyword(title: string): [string, string, string] {
   const m = SYMPTOM.exec(title);
   if (m) {

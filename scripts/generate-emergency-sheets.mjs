@@ -72,21 +72,46 @@ export function writeIndex() {
   writeFileSync(resolve(DIR, 'index.json'), JSON.stringify(TOPICS.map(([id, title, category]) => ({ id, title, category, written: have.has(id) })), null, 1));
 }
 
+/** Load development-authored JSON through the same gate and exclusive writer as the AI path; no model call. */
+export function writeAuthored(file = 'scripts/emergency-orthopaedic-sheets.json') {
+  const drafts = JSON.parse(readFileSync(resolve(file), 'utf8'));
+  if (!Array.isArray(drafts) || !drafts.length) throw new Error('Authored batch must be a non-empty array');
+  const prepared = [], problems = [];
+  for (const d of drafts) {
+    const topic = TOPICS.find(([id]) => id === d.id);
+    if (!topic) { problems.push(`${d.id}: not listed in emergency-topics.json`); continue; }
+    if (existsSync(resolve(DIR, `${d.id}.json`))) { problems.push(`${d.id}: sheet already exists`); continue; }
+    const s = { ...d, title: topic[1], category: topic[2], review: 'AI-drafted, unreviewed', reviewDate: null, region: 'Australia', sourceCheck: d.sourceCheck ?? 'Source-linked draft; not clinician approved.' };
+    const bad = checkEmergency(s);
+    if (bad) problems.push(`${d.id}: ${bad}`);
+    prepared.push(s);
+  }
+  if (problems.length) throw new Error(problems.join('\n'));
+  for (const s of prepared) writeFileSync(resolve(DIR, `${s.id}.json`), JSON.stringify(s, null, 1), { flag: 'wx' });
+  writeIndex();
+  console.log(`Authored batch: ${prepared.map((s) => s.id).join(', ')} written and validated; no AI call.`);
+}
+
 if (process.argv[1]?.endsWith('generate-emergency-sheets.mjs')) {
   mkdirSync(DIR, { recursive: true });
-  const a = process.argv, limit = a.includes('--limit') ? Number(a[a.indexOf('--limit') + 1]) : Infinity;
-  const todo = TOPICS.filter(([id]) => !existsSync(resolve(DIR, `${id}.json`))).slice(0, limit);
-  const fail = [];
-  for (let i = 0; i < todo.length; i += 5) {
-    await Promise.all(todo.slice(i, i + 5).map(async (t) => {
-      for (let k = 0; k < 2; k++) {
-        try { await writeOne(t); console.log(t[0], 'ok'); return; }
-        catch (e) { if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) throw e; console.log(t[0], 'retry', e.message); }
-      }
-      fail.push(t[0]);
-    }));
+  const a = process.argv;
+  if (a.includes('--authored')) {
+    writeAuthored(a[a.indexOf('--authored') + 1]?.endsWith('.json') ? a[a.indexOf('--authored') + 1] : undefined);
+  } else {
+    const limit = a.includes('--limit') ? Number(a[a.indexOf('--limit') + 1]) : Infinity;
+    const todo = TOPICS.filter(([id]) => !existsSync(resolve(DIR, `${id}.json`))).slice(0, limit);
+    const fail = [];
+    for (let i = 0; i < todo.length; i += 5) {
+      await Promise.all(todo.slice(i, i + 5).map(async (t) => {
+        for (let k = 0; k < 2; k++) {
+          try { await writeOne(t); console.log(t[0], 'ok'); return; }
+          catch (e) { if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) throw e; console.log(t[0], 'retry', e.message); }
+        }
+        fail.push(t[0]);
+      }));
+      writeIndex();
+    }
     writeIndex();
+    console.log(JSON.stringify({ failed: fail }));
   }
-  writeIndex();
-  console.log(JSON.stringify({ failed: fail }));
 }

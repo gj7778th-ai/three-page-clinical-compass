@@ -45,5 +45,16 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
       return originalItem(patch ? { ...row, ...patch, id: row['id'], exams: row['exams'], original_scenario: row['scenario'] } : row, fmt);
     });
   }
+  if (fmt === 'emq') {
+    // 15 Dec 2026: original sets that used one case twice with two keys get one stage sentence per copy; the source file stays byte-preserved.
+    const rw = await fetch('/exam-studio/emq-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<EmqStems> : {})).catch(() => ({}));
+    return rows.map((row) => originalItem(withEmqStems(row, (rw as EmqStems)[String(row['id'])]), fmt));
+  }
   return rows.map((row) => originalItem(row, fmt));
+}
+export type EmqStems = Record<string, { stems: Record<string, string> }>;
+/** Lay repaired case wording over an original EMQ row by case position; every other field, including keys, is untouched. */
+export function withEmqStems(row: Record<string, unknown>, o?: { stems: Record<string, string> }): Record<string, unknown> {
+  if (!o || !Array.isArray(row['vignettes'])) return row;
+  return { ...row, vignettes: (row['vignettes'] as Record<string, unknown>[]).map((v, i) => { const stem = o.stems[String(i)]; return stem ? { ...v, original_stem: v['stem'], stem } : v; }) };
 }
