@@ -30,6 +30,111 @@ export const Route = createFileRoute("/emergencies")({
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const H2 = "font-display text-xl font-bold";
 
+
+// Original clinical photographs and radiographs; no generated images. Source and licence checked against the individual Commons pages.
+const DISLOCATION_IMAGES = [
+  {
+    "region": "Shoulder",
+    "title": "Anterior shoulder dislocation — before reduction",
+    "caption": "AP radiograph: humeral head displaced from the glenoid.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/34/Shoulder_dislocation,_anteroposterior_before_reduction.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoulder_dislocation,_anteroposterior_before_reduction.jpg",
+    "author": "Mikael Häggström, MD",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "region": "Shoulder",
+    "title": "Shoulder after reduction",
+    "caption": "Scapular Y view, same published case as the preceding image.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Shoulder_dislocation,_Y-projection_after_reduction.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoulder_dislocation,_Y-projection_after_reduction.jpg",
+    "author": "Mikael Häggström, MD",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "region": "Hip",
+    "title": "Traumatic hip dislocation",
+    "caption": "Pelvic radiograph: femoral head lies superior to its acetabulum.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/HipdisX.png",
+    "source": "https://commons.wikimedia.org/wiki/File:HipdisX.png",
+    "author": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "region": "Knee",
+    "title": "Posterior tibiofemoral dislocation",
+    "caption": "Lateral left knee radiograph; posterior displacement of the tibia relative to the femur.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/PosteriorKneeDIsclocation.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PosteriorKneeDIsclocation.jpg",
+    "author": "Kael Duprey and Michelle Lin; arrow added by Doc James",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "region": "Knee",
+    "title": "Patellar dislocation — clinical photograph",
+    "caption": "Published photograph of displaced patella following sports injury; separate case from tibiofemoral radiograph.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/20/Delokalisierte_Kniescheibe.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Delokalisierte_Kniescheibe.jpg",
+    "author": "Lukania31",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "region": "Elbow",
+    "title": "Posterior elbow dislocation",
+    "caption": "Lateral right elbow radiograph showing loss of joint congruity.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Elbow1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elbow1.jpg",
+    "author": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "region": "Hand",
+    "title": "Right little finger dislocation — clinical photograph",
+    "caption": "Visible digit deformity; source identifies fifth digit.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Dislocated_Finger.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Dislocated_Finger.JPG",
+    "author": "Mdumont01",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "region": "Hand",
+    "title": "Right little finger PIP dislocation",
+    "caption": "Radiograph with arrow showing loss of proximal interphalangeal joint congruity. Do not assume same patient as adjacent photograph.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Dislocated_Finger_XRay.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Dislocated_Finger_XRay.png",
+    "author": "Mdumont01; crop and arrow by Doc James",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "region": "Hand",
+    "title": "Left index finger dislocation — clinical photograph",
+    "caption": "Visible deviation at the finger joint; separate example.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/32/Dislocated_finger.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dislocated_finger.jpg",
+    "author": "Rbmoore",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "region": "Ankle",
+    "title": "Ankle fracture-dislocation",
+    "caption": "Lateral right ankle radiograph: tibiotalar dislocation with distal fibular fracture.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/39/Ankledislocation.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Ankledislocation.JPG",
+    "author": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+] as const;
+
 function Emergencies() {
   const presentations = emergencyItems();
   const { q = "", cat = "" } = Route.useSearch();
@@ -63,7 +168,7 @@ function Emergencies() {
       </aside>
 
       <nav aria-label="Emergency chapter sections" className="no-print mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-        {[["#resus-shortcuts", "Resuscitation"], ["#emergency-finder", "Find a sheet"], ["#emergency-categories", "Categories"], ["#core-modules", "Core modules"], ["#emergency-resources", "Retrieval & toxicology"], ["#emergency-catalogue", "Full catalogue"]].map(([h, t]) => <a key={h} href={h} className={`rounded-full border bg-card px-3 py-1.5 text-primary hover:bg-secondary ${FOCUS}`}>{t}</a>)}
+        {[["#resus-shortcuts", "Resuscitation"], ["#emergency-finder", "Find a sheet"], ["#emergency-categories", "Categories"], ["#core-modules", "Core modules"], ["#dislocation-gallery", "Dislocation images"], ["#emergency-resources", "Retrieval & toxicology"], ["#emergency-catalogue", "Full catalogue"]].map(([h, t]) => <a key={h} href={h} className={`rounded-full border bg-card px-3 py-1.5 text-primary hover:bg-secondary ${FOCUS}`}>{t}</a>)}
       </nav>
 
       <section id="resus-shortcuts" aria-labelledby="resus-h" className="mt-5 scroll-mt-24 rounded-lg border-2 border-sec-red p-3 sm:p-4">
@@ -109,6 +214,18 @@ function Emergencies() {
       <section id="emergency-resources" className="mt-6 scroll-mt-24 rounded-md border bg-card p-4"><h2 className={`${H2} text-destructive`}>Rural, remote and toxicology resources</h2><p className="my-2 text-sm">Full source chapters remain intact; emergency and retrieval resources are collected here rather than buried in Clinical Guides.</p><div className="grid gap-2 sm:grid-cols-2">{["rural-remote-medicine", "drug-overdose-antidotes"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className={`rounded border p-3 font-bold text-primary hover:bg-secondary ${FOCUS}`}>{chatGuide(slug)?.title}</Link>)}</div></section>
       <EcgChapterLinks emergenciesOnly />
       <Link to="/ecg" className={`mt-3 inline-block font-semibold text-primary underline ${FOCUS}`}>Browse all twelve core rhythm chapters</Link>
+
+      <section id="dislocation-gallery" aria-labelledby="dislocation-gallery-h" className="mt-8 scroll-mt-24 rounded-lg border bg-card p-4">
+        <h2 id="dislocation-gallery-h" className={H2}>Dislocations — clinical photographs and X-rays</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Real published clinical images. Educational captions are not clinician-approved. Images are separate cases unless explicitly identified as the same case. Open each image for full resolution. Images are served from Wikimedia Commons; each source is linked below.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {DISLOCATION_IMAGES.map((im) => <figure key={im.src} className="overflow-hidden rounded-lg border bg-background p-3">
+            <a href={im.src} target="_blank" rel="noreferrer" className={FOCUS}><img src={im.src} alt={im.title} loading="lazy" referrerPolicy="no-referrer" className="h-60 w-full rounded border bg-neutral-900 object-contain" /></a>
+            <figcaption className="mt-2 space-y-1 text-sm"><p className="text-xs font-semibold uppercase text-muted-foreground">{im.region}</p><p className="font-semibold">{im.title}</p><p>{im.caption}</p><p className="text-xs text-muted-foreground">{im.author} · <a className="underline" href={im.licenseUrl} target="_blank" rel="noreferrer">{im.license}</a> · <a className="underline" href={im.source} target="_blank" rel="noreferrer">Original source / image fallback</a>. Displayed unchanged.</p></figcaption>
+          </figure>)}
+        </div>
+        <p className="mt-4 text-sm"><b>Further case images (external reference):</b> <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2925850/" target="_blank" rel="noreferrer">TMJ dislocation</a> · <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11017046/" target="_blank" rel="noreferrer">Subtalar dislocation</a> · <a className="underline" href="https://commons.wikimedia.org/wiki/Category:X-rays_of_luxations" target="_blank" rel="noreferrer">More radiographs</a>. These external collections have not been imported.</p>
+      </section>
 
       <section id="emergency-catalogue" aria-labelledby="cat-h" className="mt-8 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-2">
