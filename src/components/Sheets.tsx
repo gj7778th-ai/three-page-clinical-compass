@@ -222,8 +222,8 @@ export function SheetExam({ p }: { p: Presentation }) {
           {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
             <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
           </Sec> : null}
-          {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
-            <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
+          {needsEcg(p.number, p.presentation) && <Sec n="8" title={ecg.length > 1 ? "ECG – Normal vs Abnormal" : "ECG – normal reference only"} color="red">
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
           </Sec>}

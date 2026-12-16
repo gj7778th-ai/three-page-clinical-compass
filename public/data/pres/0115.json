@@ -88,7 +88,7 @@
   },
   {
    "group": "Family History",
-   "detail": "Lynch syndrome, FAP, first-degree relative with CRC diagnosed <55 years."
+   "detail": "Lynch syndrome, FAP, first-degree relative with CRC diagnosed before age 60."
   },
   {
    "group": "Lifestyle",
@@ -136,33 +136,41 @@
   }
  ],
  "riskTool": {
-  "name": "NHMRC Clinical Practice Guidelines for CRC Prevention/Screening",
+  "name": "Colorectal cancer family history • asymptomatic patients without a known inherited predisposition",
   "columns": [
-   "Risk Category",
-   "Family History Criteria",
-   "Management Recommendation"
+   "Highest applicable category",
+   "Relatives with colorectal cancer on either side",
+   "Screening through age 74"
   ],
   "rows": [
    [
-    "Near Average Risk",
-    "No Fx or 1nd degree relative >55y",
-    "NBCSP iFOBT every 2 years from 50–74"
+    "3 • Potentially high",
+    "At least three first-degree relatives (FDRs), or two FDRs plus at least two second-degree relatives (SDRs), or two FDRs and one SDR with at least one diagnosis before 50.",
+    "Offer colonoscopy every five years from age 40 or ten years before the earliest FDR diagnosis, whichever comes first. Consider familial cancer referral."
    ],
    [
-    "Category 1 (Increased)",
-    "One 1st degree relative <55y",
-    "iFOBT every 2 years from 40-49; Colonoscopy 5-yearly from 50"
+    "2 • Moderate",
+    "One FDR diagnosed before 60, one FDR plus at least one SDR, or two FDRs. Exclude category 3 first.",
+    "Offer colonoscopy every five years from age 50 or ten years before the earliest FDR diagnosis, whichever comes first."
    ],
    [
-    "Category 2 (High)",
-    "Two 1st degree relatives",
-    "Colonoscopy 5-yearly from 40 (or 10y before youngest relative)"
+    "1 • Near average",
+    "No affected FDR, or only one affected FDR diagnosed at 60 or older with no other affected FDR or SDR. Review unusual clusters.",
+    "Offer iFOBT every two years from age 45. Check for personal surveillance indications first."
    ]
   ],
   "actions": [
    {
-    "band": "Positive iFOBT",
-    "action": "Refer for colonoscopy regardless of risk category. Do not repeat iFOBT."
+    "band": "Positive screening result",
+    "action": "Arrange timely diagnostic colonoscopy assessment. Do not repeat the kit for reassurance. Track completion and pathology."
+   },
+   {
+    "band": "Symptoms",
+    "action": "Investigate directly according to severity and clinical findings. Do not await screening."
+   },
+   {
+    "band": "Suspected inherited syndrome",
+    "action": "Seek specialist genetics advice and a tailored surveillance plan."
    }
   ]
  },
@@ -171,7 +179,7 @@
   "Clinical assessment (History/Exam) to identify symptoms/risk factors.",
   "Order FBC and Iron Studies to assess for concurrent anaemia.",
   "Discuss colonoscopy: procedural steps, risks (bleeding/perforation), and necessity.",
-  "Refer to gastroenterologist/surgeon for colonoscopy (Category 1 priority: <30 days).",
+  "Refer to gastroenterologist/surgeon for colonoscopy (request prompt assessment under local referral criteria).",
   "Complete the 'GP Completed' section of the NBCSP Result Follow-up Form."
  ],
  "differentials": {
@@ -212,7 +220,7 @@
   }
  ],
  "chronicPrevention": [
-  "iFOBT screening every 2 years (50-74) reduces CRC mortality by 15-25%.",
+  "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
   "Aspirin: Low dose (100mg) for 2.5y+ reduces CRC risk in those aged 50-70.",
   "Diet: Fibre-rich (whole grains, fruit), limit processed meat.",
   "Physical Activity: Strongly protective against colon cancer.",
@@ -385,7 +393,9 @@
   "National Bowel Cancer Screening Program (NBCSP): Information for GPs, 2024.",
   "AJGP: Screening for Colorectal Cancer, 2020.",
   "Therapeutic Guidelines: Gastrointestinal, 2023.",
-  "NHMRC: Clinical Practice Guidelines for Surveillance Colonoscopy, 2019."
+  "NHMRC: Clinical Practice Guidelines for Surveillance Colonoscopy, 2019.",
+  "Australian Government • National Bowel Cancer Screening Program eligibility https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+  "Cancer Council Australia • Family history and colorectal cancer screening https://www.racgp.org.au/getmedia/f448e12c-6e3f-4af2-8b4f-96fa678fc962/Family-history.pdf.aspx"
  ],
  "presentation": "Doctor, i want to discuss a positive bowel screening test.",
  "discriminators": [
@@ -507,7 +517,7 @@
    "Ensure up to date with general age-appropriate vaccinations as cancer treatment may delay them."
   ],
   "screening": [
-   "iFOBT: Every 2 years for ages 50-74 (Average risk).",
+   "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
    "Categorise family history into 1, 2, or 3 to determine early screening needs."
   ],
   "gpAids": [
@@ -515,7 +525,7 @@
    "Cancer Council Patient Factsheets: Available in multiple languages."
   ],
   "populationHealth": [
-   "National Bowel Cancer Screening Program (NBCSP): 2-yearly iFOBT for asymptomatic adults aged 50-74.",
+   "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
    "Aboriginal and Torres Strait Islander health check (MBS Item 715) to include discussion of screening barriers.",
    "National Cancer Screening Register (NCSR): GPs should check and update patient screening status/results.",
    "Categorise Family History (1, 2, or 3) to determine if surveillance colonoscopy replaces iFOBT."
@@ -548,7 +558,7 @@
   {
    "condition": "Colorectal Cancer (CRC)",
    "why": "Incidence of CRC is ~3-4% in positive iFOBT participants; early detection is curative.",
-   "ruleOut": "Urgent Colonoscopy (Category 1 referral within 30 days)."
+   "ruleOut": "Urgent Colonoscopy (follow local urgency criteria)."
   },
   {
    "condition": "Advanced Adenoma",
@@ -590,34 +600,19 @@
  ],
  "variantDdx": [
   {
-   "variant": "New or acute onset",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding"
+   "variant": "Positive screening test",
+   "ddx": "Colorectal cancer, adenoma or non-neoplastic bleeding",
+   "clue": "Discuss and arrange diagnostic colonoscopy assessment. A repeat negative kit cannot cancel a positive result."
   },
   {
-   "variant": "Persistent or chronic",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; chronic functional/degenerative or medication-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; chronic inflammatory or endocrine disease",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult malignancy or chronic infection"
+   "variant": "Visible bleeding",
+   "ddx": "Anorectal disease, colitis or colorectal neoplasia",
+   "clue": "Assess severity and haemodynamic status. Do not assume haemorrhoids account for the test."
   },
   {
-   "variant": "Recurrent or intermittent",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; episodic triggers or intermittent medication effects · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; intermittent arrhythmia, migraine or inflammatory flare where applicable",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; intermittent vascular/ischaemic pathology where clinically relevant"
-  },
-  {
-   "variant": "With red flags or rapid deterioration",
-   "ddx": "Common: Acute deterioration of underlying common disease; Age-related screening need; medication adverse effects; incidental benign result · Less common: Complicated infection or organ dysfunction; Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
-   "clue": "Must not miss: TIME-CRITICAL: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; shock or evolving organ failure"
-  },
-  {
-   "variant": "In a child or adolescent",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; age-specific viral/functional conditions · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; congenital or developmental conditions",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; invasive bacterial infection or congenital emergency"
-  },
-  {
-   "variant": "In an older or frail adult",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+   "variant": "Anaemia or weight loss",
+   "ddx": "Possible gastrointestinal malignancy",
+   "clue": "Arrange expedited diagnostic review and track the result through to management."
   },
   {
    "variant": "Child or adolescent",

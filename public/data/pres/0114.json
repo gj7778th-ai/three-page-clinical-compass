@@ -97,7 +97,7 @@
   },
   {
    "group": "Family History",
-   "detail": "FDR or SDR with CRC, especially if diagnosed <55 years."
+   "detail": "Record colorectal cancer in first- and second-degree relatives on both sides, including age at diagnosis."
   },
   {
    "group": "Medical Conditions",
@@ -141,44 +141,48 @@
   }
  ],
  "riskTool": {
-  "name": "Cancer Council Australia Risk Categories",
+  "name": "Colorectal cancer family history • asymptomatic patients without a known inherited predisposition",
   "columns": [
-   "Category",
-   "Family History Profile",
-   "Screening Advice"
+   "Highest applicable category",
+   "Relatives with colorectal cancer on either side",
+   "Screening through age 74"
   ],
   "rows": [
    [
-    "At or Near Average Risk",
-    "No family history or one 2nd degree relative >55yrs",
-    "iFOBT every 2 years from age 50 to 74"
+    "3 • Potentially high",
+    "At least three first-degree relatives (FDRs), or two FDRs plus at least two second-degree relatives (SDRs), or two FDRs and one SDR with at least one diagnosis before 50.",
+    "Offer colonoscopy every five years from age 40 or ten years before the earliest FDR diagnosis, whichever comes first. Consider familial cancer referral."
    ],
    [
-    "Category 1 (Mod Increased)",
-    "One FDR <55yrs OR two FDRs any age",
-    "iFOBT every 2 years from age 40-49; Colonoscopy 5-yearly from 50"
+    "2 • Moderate",
+    "One FDR diagnosed before 60, one FDR plus at least one SDR, or two FDRs. Exclude category 3 first.",
+    "Offer colonoscopy every five years from age 50 or ten years before the earliest FDR diagnosis, whichever comes first."
    ],
    [
-    "Category 2 (High Risk)",
-    "Three or more FDRs; or FDR with CRC <55 + multiple SDRs",
-    "Refer to specialist; Colonoscopy 1-5 yearly from age 25 or 5yrs before youngest case"
+    "1 • Near average",
+    "No affected FDR, or only one affected FDR diagnosed at 60 or older with no other affected FDR or SDR. Review unusual clusters.",
+    "Offer iFOBT every two years from age 45. Check for personal surveillance indications first."
    ]
   ],
   "actions": [
    {
-    "band": "Symptomatic",
-    "action": "Do NOT use iFOBT. Refer directly for colonoscopy regardless of age."
+    "band": "Positive screening result",
+    "action": "Arrange timely diagnostic colonoscopy assessment. Do not repeat the kit for reassurance. Track completion and pathology."
    },
    {
-    "band": "Positive iFOBT",
-    "action": "Urgent colonoscopy (target within 30 days) is the mandatory next step."
+    "band": "Symptoms",
+    "action": "Investigate directly according to severity and clinical findings. Do not await screening."
+   },
+   {
+    "band": "Suspected inherited syndrome",
+    "action": "Seek specialist genetics advice and a tailored surveillance plan."
    }
   ]
  },
  "pathway": [
   "Assess symptoms: If present, refer for colonoscopy (Diagnostic).",
-  "Assess family history: Stratify into Average, Category 1, or Category 2 risk.",
-  "For Average Risk: Encourage participation in NBCSP (iFOBT every 2 years 50-74).",
+  "Classify family history into categories 1, 2 or 3 after checking for inherited syndromes.",
+  "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
   "For Positive iFOBT: Perform DRE, check FBC, and refer for colonoscopy.",
   "Post-Colonoscopy: Review histopathology and set surveillance interval per NHMRC guidelines."
  ],
@@ -376,7 +380,7 @@
  "referral": [
   {
    "specialist": "Gastroenterologist",
-   "when": "Positive iFOBT, symptomatic patients, or Category 1/2 risk surveillance."
+   "when": "Positive iFOBT, concerning symptoms or planned category 2 or 3 colonoscopy."
   },
   {
    "specialist": "Familial Cancer Clinic",
@@ -388,10 +392,10 @@
   }
  ],
  "takeHome": [
-  "Average risk: iFOBT every 2 years from 50 to 74 years via NBCSP.",
+  "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
   "Symptomatic? Never use iFOBT; refer for diagnostic colonoscopy.",
   "Positive iFOBT must be followed by colonoscopy, ideally within 30 days.",
-  "Family history is key: 1 FDR <55 means screening starts at 40.",
+  "One first-degree relative diagnosed before 60 warrants at least category 2 assessment.",
   "Aspirin 100mg can be considered for primary prevention in the 50-70 age group."
  ],
  "safetyNet": [
@@ -405,13 +409,15 @@
   "National Bowel Cancer Screening Program (NBCSP) Monitoring Reports, 2023",
   "Therapeutic Guidelines: Gastrointestinal, 2022",
   "AJGP: Colorectal cancer screening in Australia, 2020",
-  "NHMRC: Clinical Practice Guidelines for Surveillance Colonoscopy, 2019"
+  "NHMRC: Clinical Practice Guidelines for Surveillance Colonoscopy, 2019",
+  "Australian Government • National Bowel Cancer Screening Program eligibility https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+  "Cancer Council Australia • Family history and colorectal cancer screening https://www.racgp.org.au/getmedia/f448e12c-6e3f-4af2-8b4f-96fa678fc962/Family-history.pdf.aspx"
  ],
  "presentation": "Doctor, i need advice about bowel cancer screening.",
  "discriminators": [
   {
    "cause": "Symptomatic (Red Flags)",
-   "question": "Have you noticed blood, 6+ weeks of looser stools, or unexplained weight loss?",
+   "question": "Any rectal bleeding, new persistent bowel changes or unexplained weight loss?",
    "positive": "Yes",
    "followUp": "Refer for urgent colonoscopy; do not use iFOBT kit."
   },
@@ -419,13 +425,13 @@
    "cause": "Average Risk",
    "question": "No family history of bowel cancer and no symptoms?",
    "positive": "Yes",
-   "followUp": "Enrol in NBCSP; iFOBT kit every 2 years from age 50."
+   "followUp": "National Bowel Cancer Screening Program • Offer eligible asymptomatic people at average risk iFOBT every two years from 45 to 74. At 45–49 request the first kit. Investigate symptoms separately."
   },
   {
-   "cause": "Category 1 Risk",
-   "question": "One relative diagnosed under age 55 or two relatives at any age?",
-   "positive": "Yes",
-   "followUp": "iFOBT every 2 years (40-49) then colonoscopy every 5 years from 50."
+   "cause": "Increased familial risk",
+   "question": "Which parents, siblings, children or more distant relatives had bowel cancer, and at what ages?",
+   "positive": "An FDR diagnosed before 60 or multiple affected relatives",
+   "followUp": "Document both sides of the family. Apply the highest matching category and check for inherited syndromes."
   },
   {
    "cause": "Inflammatory Bowel Disease",
@@ -527,7 +533,7 @@
  ],
  "gpDomains": {
   "healthChecks": [
-   "NBCSP iFOBT: Biennial for all Australians 50-74.",
+   "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
    "MBS 701-707: Review bowel screening status during annual 75+ health assessments.",
    "MBS 715: Aboriginal and Torres Strait Islander health check - discuss bowel health."
   ],
@@ -548,7 +554,7 @@
    "FOBT Instruction videos (available in multiple languages via Department of Health)."
   ],
   "populationHealth": [
-   "National Bowel Cancer Screening Program (NBCSP): 2-yearly iFOBT for ages 50-74 (expanding to 45-74).",
+   "Check screening history and follow up outstanding results. A screening kit cannot rule out cancer in a symptomatic patient.",
    "NCSR GP Portal: Check patient participation, last kit result, and 'Opt-in' status.",
    "Cancer Council Australia Family History Tool: Categorise risk into Near Average, Category 2, or Category 3.",
    "Aboriginal and Torres Strait Islander health check (MBS Item 715): Include bowel screening discussion from age 45."
@@ -647,34 +653,19 @@
  ],
  "variantDdx": [
   {
-   "variant": "New or acute onset",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding"
+   "variant": "Routine prevention",
+   "ddx": "Average risk or increased familial risk",
+   "clue": "Check symptoms, personal surveillance history and the family pedigree before recommending a kit."
   },
   {
-   "variant": "Persistent or chronic",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; chronic functional/degenerative or medication-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; chronic inflammatory or endocrine disease",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult malignancy or chronic infection"
+   "variant": "Previous polyps or cancer",
+   "ddx": "Post-polypectomy or oncology surveillance",
+   "clue": "Obtain previous endoscopy and histology reports. Follow the individual surveillance plan."
   },
   {
-   "variant": "Recurrent or intermittent",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; episodic triggers or intermittent medication effects · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; intermittent arrhythmia, migraine or inflammatory flare where applicable",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; intermittent vascular/ischaemic pathology where clinically relevant"
-  },
-  {
-   "variant": "With red flags or rapid deterioration",
-   "ddx": "Common: Acute deterioration of underlying common disease; Age-related screening need; medication adverse effects; incidental benign result · Less common: Complicated infection or organ dysfunction; Unrecognised chronic disease; false-positive screening; clinically significant drug interaction",
-   "clue": "Must not miss: TIME-CRITICAL: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; shock or evolving organ failure"
-  },
-  {
-   "variant": "In a child or adolescent",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; age-specific viral/functional conditions · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; congenital or developmental conditions",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; invasive bacterial infection or congenital emergency"
-  },
-  {
-   "variant": "In an older or frail adult",
-   "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
-   "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+   "variant": "New symptoms",
+   "ddx": "Possible colorectal cancer, inflammation or another bleeding source",
+   "clue": "Rectal bleeding, iron deficiency or persistent bowel change requires diagnostic assessment."
   },
   {
    "variant": "Child or adolescent with a family history of polyposis",
@@ -1013,9 +1004,9 @@
    ]
   },
   "pearls": [
-   "NBCSP screening is available from age 45: people aged 45–49 request their first kit; eligible people aged 50–74 are generally sent kits automatically. This supersedes the sheet's repeated 50–74 starting-age statements.",
+   "NBCSP screening is available from age 45: people aged 45–49 request their first kit; eligible people aged 50–74 are generally sent kits automatically.",
    "A negative iFOBT does not rule out cancer; a positive result should not be followed by a repeat stool test instead of colonoscopy.",
-   "Use current Cancer Council Australia or RACGP familial-risk guidance rather than the sheet's conflicting category labels and intervals.",
+   "Verify the pedigree against current Cancer Council guidance and refer suspected inherited cancer syndromes to a familial cancer clinic.",
    "Post-polypectomy surveillance depends on the complete colonoscopy and pathology report, not simply the date of the procedure.",
    "Diverticular disease and infectious gastroenteritis remain considerations for compatible symptoms. Depression, diabetes-related autonomic dysfunction and hypothyroidism can also alter bowel habits, but do not explain away alarm features.",
    "Do not routinely start aspirin solely from this sheet's prevention advice; discuss current guidance and individual bleeding risk.",
