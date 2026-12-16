@@ -44,6 +44,10 @@ for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "S
   }
 }
 report.stamps = { authoredRubricsChecked: 22 };
+for (const id of ["STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019", "STAMPS-020", "STAMPS-021", "STAMPS-022", "STAMPS-023", "STAMPS-024", "STAMPS-025", "STAMPS-026", "STAMPS-027", "STAMPS-028", "STAMPS-029"]) {
+  const refs = stamps[id]?.references ?? [];
+  if (!refs.length || refs.some(ref => !ref.startsWith("https://"))) failures.push(`${id}: missing HTTPS reference`);
+}
 const kfp = JSON.parse(readFileSync(join(root, "kfp-003.json"), "utf8")).items.find(x => x.sid === "KFP-00501");
 if (!kfp || !Array.isArray(kfp.selection_groups)) failures.push("KFP-00501: missing stage groups");
 else {
