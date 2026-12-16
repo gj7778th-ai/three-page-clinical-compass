@@ -90,6 +90,9 @@ export const EXAM_PROFILES: ExamProfile[] = [
   p({ id: "mrcgp-akt", bank: "mrcgp", label: "AKT", format: "mcq", region: "UK", standard: "Independent GP (MRCGP)", level: "postgraduate", status: "official",
     structure: "Applied Knowledge Test: 160 items in 160 minutes (from October 2025); about 80% clinical knowledge, 10% evidence-based practice and 10% organisation and management.",
     sourceUrl: U.rcgp, sourceTitle: "RCGP: About the AKT", effective: "2025-10", timing: { items: 160, minutes: 160 }, verified: true }),
+  p({ id: "mrcgp-emq", bank: "mrcgp", label: "EMQ practice", format: "emq", region: "UK", standard: "Independent GP (MRCGP)", level: "postgraduate", status: "supplemental",
+    structure: "GP Atlas practice sets: 12–16 options of one kind and separately keyed cases under one lead-in; an option may be used more than once or not at all.",
+    practiceNote: "Extended matching sets here are GP Atlas practice material. They are not an official RCGP paper and do not reproduce AKT items.", sourceUrl: U.rcgp, sourceTitle: "RCGP: About the AKT", verified: false }),
   p({ id: "mrcgp-sca", bank: "mrcgp", label: "SCA", format: "cce", clinical: true, region: "UK", standard: "Independent GP (MRCGP)", level: "postgraduate", status: "official",
     structure: "Simulated Consultation Assessment: twelve simulated patient consultations of twelve minutes each, conducted remotely from a local GP surgery, in UK primary care.",
     sourceUrl: U.sca, sourceTitle: "RCGP Simulated Consultation Assessment", timing: { stations: 12, stationMinutes: 12 }, verified: true,
@@ -152,4 +155,4 @@ export const DIFFICULTY_TARGET: Record<Level, { Moderate: number; Difficult: num
   licensing: { Moderate: 0.5, Difficult: 0.5, "Very difficult": 0 },
   postgraduate: { Moderate: 0.2, Difficult: 0.4, "Very difficult": 0.4 },
 };
-export const DIFFICULTY_TARGET_NOTE = "Level mix by exam group (owner 16 Dec 2026): entry exams show moderate and difficult questions only; postgraduate exams show about one-fifth moderate, the rest difficult and very difficult. Levels are GP Atlas practice labels, not an official blueprint or pass standard of any exam.";
+export const DIFFICULTY_TARGET_NOTE = "Level mix by exam group (owner 16 Dec 2026): entry exams show moderate and difficult questions only; FRACGP and ACRRM show every suitable moderate question with all difficult and very difficult ones; other postgraduate exams show about one-fifth moderate, the rest difficult and very difficult. Levels are GP Atlas practice labels, not an official blueprint or pass standard of any exam.";

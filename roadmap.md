@@ -79,3 +79,8 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [ ] 858 loaded short stems to lengthen to 45–95 words.
 - [ ] Pictures: 4 held in drafts/exam-bank-pictures/register.json (wrong match or unverified ECG); ~100 picture questions still without a located, licensed picture; non-Commons sources (PMC, DermNet, CDC) not checked.
 - Exam Studio stays subscribers-only (owner 16 Dec 2026).
+
+- [x] FRACGP/ACRRM: show all suitable moderate questions (plan 16 Dec)
+- [x] MRCGP: add an EMQ part and allocate EMQ sets to it (owner 16 Dec)
+- [ ] Standardise/improve the held college MCQs and EMQs so they pass the import checks (owner 16 Dec)
+- [ ] Fix short-stem MCQs and other short questions in the live bank (owner 16 Dec)

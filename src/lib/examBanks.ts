@@ -91,11 +91,14 @@ export const inBank = (bank: ExamBank, fmt: Format, item: Item): boolean => bank
 const stable = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 /** Share of a postgraduate exam's list that is Moderate ("some moderate, mostly difficult and very difficult"). */
 export const POSTGRADUATE_MODERATE_SHARE = 0.2;
+/** Owner 16 Dec 2026: these postgraduate exams show every suitable Moderate question (no one-fifth limit). */
+export const ALL_MODERATE_EXAMS: readonly string[] = ["fracgp", "facrrm"];
 /** The curated list for one exam (owner 16 Dec 2026). Entry exams: Moderate and Difficult only. Postgraduate exams: every Difficult and
  *  Very difficult question plus a fixed selection of Moderate ones (exam-tagged first, then by a stable hash of the id) making up one-fifth of the list. */
 export function curate(bank: ExamBank, fmt: Format, items: Item[]): Item[] {
   const own = items.filter((i) => inBank(bank, fmt, i));
   if (bank.level === "entry") return own.filter((i) => i.level !== "Very difficult");
+  if (ALL_MODERATE_EXAMS.includes(bank.id)) return own;
   const hard = own.filter((i) => i.level !== "Moderate");
   const quota = Math.round((hard.length * POSTGRADUATE_MODERATE_SHARE) / (1 - POSTGRADUATE_MODERATE_SHARE));
   const tagged = (i: Item) => (examTags(i).includes(bank.id) ? 0 : 1);

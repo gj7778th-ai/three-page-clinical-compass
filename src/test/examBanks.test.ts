@@ -26,7 +26,8 @@ describe("exam banks", () => {
     const pool = [...Array(40)].map((_, n) => item({ sid: `m${n}`, level: "Moderate", scenario: "x" })).concat([...Array(40)].map((_, n) => item({ sid: `d${n}`, level: "Difficult", scenario: "x" })), [...Array(20)].map((_, n) => item({ sid: `v${n}`, level: "Very difficult", scenario: "x" })));
     const count = (list: Item[], l: string) => list.filter((i) => i.level === l).length;
     for (const id of ["amc", "plab2", "mccqe", "nzrex"]) { const list = curate(bankById(id)!, "mcq", pool); expect(count(list, "Very difficult")).toBe(0); expect(count(list, "Moderate")).toBe(40); expect(count(list, "Difficult")).toBe(40); }
-    for (const id of ["fracgp", "facrrm", "mrcgp", "mrcgp-int", "frnzcgp", "ccfp"]) {
+    for (const id of ["fracgp", "facrrm"]) { const list = curate(bankById(id)!, "mcq", pool); expect(count(list, "Moderate")).toBe(40); expect(count(list, "Difficult")).toBe(40); expect(count(list, "Very difficult")).toBe(20); }
+    for (const id of ["mrcgp", "mrcgp-int", "frnzcgp", "ccfp"]) {
       const list = curate(bankById(id)!, "mcq", pool);
       expect(count(list, "Difficult")).toBe(40); expect(count(list, "Very difficult")).toBe(20); expect(count(list, "Moderate")).toBe(15);
       expect(curate(bankById(id)!, "mcq", pool).map((i) => i.sid)).toEqual(list.map((i) => i.sid));
@@ -38,6 +39,9 @@ describe("exam banks", () => {
     expect(bankById("nzrex")!.formats).toEqual(["osce", "mcq"]);
     expect(profileById("nzrex-knowledge")!.status).toBe("supplemental");
     expect(bankById("fracgp")!.parts!.map((p) => p.format)).toEqual(["mcq", "emq", "kfp", "cce"]);
+    expect(bankById("mrcgp")!.parts!.map((p) => p.format)).toEqual(["mcq", "emq", "cce"]);
+    expect(profileById("mrcgp-emq")!.status).toBe("supplemental");
+    expect(bankMembership(bankById("mrcgp")!, "emq", item({ exams: ["MRCGP"], scenario: "x" }))).toBe("exam");
     expect(banksForFormat("osce").map((c) => c.bank.id).sort()).toEqual(["amc", "mrcgp-int", "nac", "nzrex", "plab2"]);
   });
   it("uses verified station times: StAMPS 10 minutes, CCE 15 + 5, AMC 8 + 2", () => {
