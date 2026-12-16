@@ -49,6 +49,33 @@ function GuideSheet() {
   }, [slug]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (html && ref.current) { highlight(ref.current); bannerImages(ref.current); } }, [html]);
+  // A link such as /guide/<slug>#section arrives before the guide text has loaded, so move to the section once it is on the page.
+  useEffect(() => {
+    if (!html || !ref.current || window.location.hash.length < 2) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+    return () => window.clearTimeout(timer);
+  }, [html]);
+  // The guide body is fetched HTML, so inline scripts would not run through PageEditor.
+  // Load only the fixed, first-party EBM runtime when its chapter is displayed.
+  useEffect(() => {
+    if (slug !== "medical-statistics" || !html || !ref.current) return;
+    const container = ref.current;
+    let runtime: HTMLScriptElement | null = null;
+    const initialise = () => {
+      const chapter = container.querySelector<HTMLElement & { __gpAtlasEbmBound?: boolean }>("#ebm25-chapter");
+      if (!chapter || chapter.closest('[contenteditable="true"]') || chapter.__gpAtlasEbmBound || runtime) return;
+      runtime = document.createElement("script");
+      runtime.src = "/tools/medical-statistics-ebm-chapter.js";
+      runtime.async = true;
+      runtime.onload = runtime.onerror = () => { runtime?.remove(); runtime = null; };
+      document.body.appendChild(runtime);
+    };
+    initialise();
+    const observer = new MutationObserver(initialise);
+    observer.observe(container, { childList: true, subtree: true });
+    return () => { observer.disconnect(); runtime?.remove(); };
+  }, [slug, html, ov?.body]);
   if (!p) return null;
   const groups = [...new Set(CHAT_GUIDES.map((g) => g.group))], gi = groups.indexOf(p.group), gn = CHAT_GUIDES.indexOf(p) + 1;
   const atlas = ["clinical-picture-atlas", "diagnostic-imaging", "radiology-album"].includes(slug);
@@ -56,10 +83,16 @@ function GuideSheet() {
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "/emergencies" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "Emergencies" : "Clinical Guides"} />
+      {(slug === "clinical-picture-atlas" || slug === "diagnostic-imaging") && (
+        <a href="/signs/radiology-album.html" className="my-3 block rounded-md border bg-card p-3 text-sm font-semibold">
+          Family Medicine Radiology Album — 352 image targets (online source-linked edition) ›
+        </a>
+      )}
       <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>
         <p className="tab-head px-4 pt-2 text-sm font-semibold">{["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Part 3. Exam Studio" : `Chapter ${gi + 1}. ${p.group}`} · G{gn}</p>
         <h1 className="tab-head px-4 pb-2 font-display text-2xl font-bold">{p.title}</h1>
+        {slug === "medical-statistics" && <a href="/tools/medical-statistics-ebm-chapter.html" target="_blank" rel="noopener" className="mx-4 mb-3 inline-block rounded-md border bg-card px-3 py-2 text-sm font-semibold hover:bg-secondary">Open complete illustrated chapter</a>}
         {slug === "medical-statistics" && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-4 mb-3 inline-block rounded-md border bg-card px-3 py-2 text-sm font-semibold hover:bg-secondary">🧮 Open the EBM &amp; Statistics Atlas (calculators and practice)</a>}
       </div>
       <GuideDownloads slug={slug} />

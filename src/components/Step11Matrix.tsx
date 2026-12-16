@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { consolidateVariants, type VariantDdx } from "@/lib/consolidateVariants";
 import { GreenDrugs } from "@/components/GreenDrugs";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
 import { Points } from "@/components/studio/Points";
@@ -37,15 +39,16 @@ export function groupOf(tier: string, fiveTier: boolean): string {
   return "B";
 }
 
-export function Step11Matrix({ rows, masquerades, professional = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; professional?: boolean }) {
+export function Step11Matrix({ rows, masquerades, variants, professional = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; variants?: VariantDdx[] | undefined; professional?: boolean }) {
   const five = professional || rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
   const all = [...rows];
   const professionalLabels: Record<string, string> = { A: "A. Common consultation situations", B: "B. Additional governance or authority issues", C: "C. Complex arrangements", D: "D. Urgent ethical or legal concerns", E: "E. Misunderstandings and alternative explanations" };
   if (!rows.some((r) => r.tier === "masquerade")) for (const m of masquerades ?? []) all.push({ tier: "masquerade", condition: m.masquerade, features: m.clue, disposition: DISPO["masquerade"] });
+  const consolidated = consolidateVariants(all, variants);
   return (
     <div className="grid gap-[1.5mm]">
       {GROUPS.map(([g, label, bg, tc]) => {
-        const list = all.filter((r) => groupOf(r.tier, five) === g);
+        const list = consolidated.rows.filter((r) => groupOf(r.tier, five) === g);
         if (!list.length) return null;
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
@@ -55,7 +58,7 @@ export function Step11Matrix({ rows, masquerades, professional = false }: { rows
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
                   <td className={`lbl font-bold ${tc}`}>{r.condition}</td>
-                  <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}</td>
+                  <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}{r.variantContexts.map((v, i) => <div key={i} className="mt-1 border-l-2 border-sec-orange pl-1"><b>{v.kind === "age-sex" ? "Patient group: " : "Pattern: "}{v.variant}</b>{v.clue ? <> — {v.clue}</> : null}</div>)}</td>
                   <td>{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
                   <td>{r.management ? <GreenDrugs text={r.management} /> : "See Step 12"}</td>
                   <td>{r.disposition}</td>
@@ -65,6 +68,21 @@ export function Step11Matrix({ rows, masquerades, professional = false }: { rows
           </div>
         );
       })}
+      <VariantPatterns variants={consolidated.remaining} />
     </div>
   );
+}
+
+/** Shared clues remain together rather than being assigned to the wrong diagnosis. */
+export function VariantPatterns({ variants = [] }: { variants?: VariantDdx[] | undefined }) {
+  const [open, setOpen] = useState(false);
+  if (!variants.length) return null;
+  return <div className="min-w-0 rounded border border-sec-orange/40">
+    <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} className="no-print flex w-full items-center justify-between gap-2 px-2 py-1 text-left font-semibold text-sec-orange"><span>Additional clues by presentation pattern or patient group ({variants.length})</span><span aria-hidden="true">{open ? "▾" : "▸"}</span></button>
+    <div className={open ? "" : "hidden print:block"}>
+      <table className="grid-t w-full"><thead><tr><th>Pattern / patient group</th><th>Possible causes</th><th>Additional clues / safety considerations</th></tr></thead>
+        <tbody>{variants.map((v, i) => <tr key={i}><td className="lbl">{v.variant}{v.kind === "age-sex" ? " (patient group)" : ""}</td><td>{v.ddx}</td><td>{v.clue}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>;
 }

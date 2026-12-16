@@ -1,3 +1,4 @@
+import { Activity, AlertTriangle, BookOpen, ClipboardCheck, ClipboardList, FlaskConical, HeartPulse, ListChecks, Microscope, Pill, ScanLine, Search, ShieldCheck, Stethoscope, Syringe, Route, CalendarCheck, MessageCircle, Target } from "lucide-react";
 import { SafeTop } from "@/components/SafeTop";
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
 import { examinationFindings } from "@/lib/diagnosticAccuracy";
@@ -25,7 +26,7 @@ import { presentationChapters } from "@/lib/chapters";
 import { SheetOpening } from "./SheetOpening";
 import { patientWords } from "@/lib/sheetHeader";
 import { Points } from "@/components/studio/Points";
-import { Step11Matrix, buildRows } from "./Step11Matrix";
+import { Step11Matrix, buildRows, VariantPatterns } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
@@ -43,13 +44,33 @@ import { presentationModules } from "@/lib/presentationClassification";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
+const STEP_SYMBOLS = { "1A": ShieldCheck, "1B": AlertTriangle, "2": ClipboardList, "3": Stethoscope, "4": Search, "5": FlaskConical, "6": Microscope, "7": ScanLine, "8": Activity, "9": HeartPulse, "10": Route, "11": Search, "12": Pill, "13": Syringe, "14": Pill, "15": ShieldCheck, "16": BookOpen, "17": CalendarCheck, "18": AlertTriangle } as const;
+function sectionSymbol(n: string | undefined, title: string) {
+  const k = n?.replace(/^Step\s*/i, "") as keyof typeof STEP_SYMBOLS | undefined;
+  if (k && STEP_SYMBOLS[k]) return STEP_SYMBOLS[k];
+  if (/emergency|red flags|safety.net|escalat/i.test(title)) return AlertTriangle;
+  if (/history|question|background/i.test(title)) return ClipboardList;
+  if (/differential|diagnos|masquerade/i.test(title)) return Search;
+  if (/exam|physical/i.test(title)) return Stethoscope;
+  if (/investigat|pathology|test result/i.test(title)) return FlaskConical;
+  if (/medicine|drug|treat/i.test(title)) return Pill;
+  if (/pathway|decision/i.test(title)) return Route;
+  if (/education|counsell/i.test(title)) return MessageCircle;
+  if (/follow.up|referral/i.test(title)) return CalendarCheck;
+  if (/prevention|risk/i.test(title)) return ShieldCheck;
+  if (/checklist|completion/i.test(title)) return ClipboardCheck;
+  if (/objective|purpose|goal/i.test(title)) return Target;
+  return ListChecks;
+}
+
 /** Stepladder plate: numbered steps join by a down arrow and fold open/closed (all open in print). */
 export function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
   const [open, setOpen] = useState(true);
+  const Symbol = sectionSymbol(n, title);
   useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   return (
-    <section className={`sec ${color} ${n ? "step" : ""} ${className}`}>
-      <h3 className="sec-h cursor-pointer select-none" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></h3>
+    <section data-sheet-section={title} data-step={n?.replace(/^Step\s*/i, "")} data-section-tone={color} className={`sec ${color} ${n ? "step" : ""} ${className}`}>
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Symbol aria-hidden="true" className="inline-block h-[1em] w-[1em] shrink-0 align-[-0.12em] mr-1" />{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b ${open ? "" : "hidden print:block"}`}>{children}</div>
     </section>
   );
@@ -117,13 +138,19 @@ export function SheetOne({ p }: { p: Presentation }) {
   return (
     <>
     <FitSheet>
-      <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2 history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
+      <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2A history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
       <SafeTop><SheetOpening p={p} triage={!nc && triage} /></SafeTop>
-      <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec>
-      <div className="sheet-triage grid grid-cols-[1fr_1.8fr] items-start gap-[1.5mm]">
-          {!nc && triage && <div><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
-            <b className="text-navy">→ Go to Step 2</b> (complete history, below). Re-check if anything changes.
-          </Sec><div className="step-arrow flex flex-col items-center py-[2mm] font-bold leading-none text-navy" aria-label="From Step 1A to Step 2"><span aria-hidden="true" className="h-[12mm] w-[1.5mm] rounded-t bg-current" /><span aria-hidden="true" className="h-0 w-0 border-x-[3mm] border-t-[4mm] border-x-transparent border-t-current" /><span className="mt-[1mm] text-[0.85em]">Step 2</span></div></div>}
+      {p.objectives?.length ? <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec> : null}
+      <div className="sheet-triage grid grid-cols-[1fr_1.8fr] gap-[1.5mm]">
+          {!nc && triage && <div className="stable-triage-branch"><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">
+            <b className="text-navy">→ Go to Step 2A</b> (complete history, below). Re-check if anything changes.
+          </Sec><button type="button" className="stable-history-arrow" aria-label="Go from Step 1A to Step 2A: focused history" onClick={e => {
+              const target = e.currentTarget.closest(".sheet")?.querySelector<HTMLElement>('[data-step="2A"]');
+              const toggle = target?.querySelector<HTMLButtonElement>("[data-step-toggle]");
+              if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+              target?.scrollIntoView({ block: "start", behavior: "auto" });
+              toggle?.focus({ preventScroll: true });
+            }}><span className="stable-arrow-shaft" aria-hidden="true"/><span className="stable-arrow-head" aria-hidden="true"/><span className="stable-arrow-label">Step 2A</span></button></div>}
           {!nc && triage && <Sec n="Step 1B" title="Patient Looks Unwell / Unstable → Start ABCDE" color="red" className="abcde-panel">
             <span><b className="text-sec-red">Call for help / 000.</b> Follow the relevant emergency pathway for oxygen, access, monitoring and transfer.</span>
             {p.triage?.abcde?.length ? <ul className="mt-[0.4mm] grid grid-cols-2 gap-x-[2mm] gap-y-[0.3mm]">
@@ -201,16 +228,16 @@ export function SheetExam({ p }: { p: Presentation }) {
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
           </Sec>}
       </div>
-      {p.riskTool?.rows?.length ? <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] gap-[2mm]">
+      {p.riskTool?.rows?.length ? <div className={`grid gap-[1.5mm] ${p.riskTool.actions?.length ? "grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "grid-cols-1"}`}>
         <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
           <table className="grid-t">
             <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
             <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
           </table>
         </Sec>
-        <Sec title="Score & Action" color="orange">
+        {p.riskTool.actions?.length ? <Sec title="Score & Action" color="orange">
           {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
-        </Sec>
+        </Sec> : null}
       </div> : null}
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
@@ -233,16 +260,11 @@ export function SheetTwo({ p }: { p: Presentation }) {
   return (
     <FitSheet>
       <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
-          {!isNonClinical(p.number, p.presentation) && p.variantDdx?.length ? <Sec title="What It Can Mean – Differentials by Variant" color="orange">
-            <table className="grid-t ddx-compact"><colgroup><col className="w-[18%]" /><col /><col className="w-[30%]" /></colgroup><tbody>
-              {p.variantDdx.map((v, i) => <tr key={i}><td className="lbl">{v.kind === "age-sex" && <span className="mr-1 rounded bg-sec-orange/15 px-1 text-[0.65rem] font-semibold uppercase tracking-wide">Patient group</span>}{v.variant}</td><td><DdxGroups text={v.ddx} d={p.differentials} /></td><td className="text-sec-red">{v.clue}</td></tr>)}
-            </tbody></table>
-          </Sec> : null}
           {!isNonClinical(p.number, p.presentation) && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p><b className="text-sec-red">Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
-      {(p.template?.ddxRows?.length || ((p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && (d.common?.length || p.notToBeMissed?.length))) ? <Sec n="11" title="Differential diagnosis, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
+      {p.template?.ddxRows?.length || ((p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && (d.common?.length || d.lessCommon?.length || d.rare?.length || p.notToBeMissed?.length || p.variantDdx?.length || p.masquerades?.length)) ? <Sec n="11" title="Differential diagnosis — what it can be, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} variants={p.variantDdx} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">
           {(() => { const c = splitDdx(d.common), l = splitDdx(d.lessCommon), r = splitDdx(d.rare); const nm = [...c.mustNotMiss, ...l.mustNotMiss, ...r.mustNotMiss]; return [["Common / Likely", c.other, "bg-sec-green"], ["Less Common", l.other, "bg-sec-orange"], ["Rare / Very Rare", r.other, "bg-sec-purple"], ["Must Not Miss", nm, "bg-sec-red"]].filter(([, list]) => (list as string[]).length); })().map(([t, list, bg]) => (
             <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
@@ -251,6 +273,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
             </div>
           ))}
         </div>
+        {!isNonClinical(p.number, p.presentation) && <VariantPatterns variants={p.variantDdx} />}
       </Sec>}
       {(p.masquerades?.length || p.notToBeMissed?.length) ? (
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
@@ -364,9 +387,4 @@ export function groupByLikelihood(text: string, d?: { common?: string[]; lessCom
     out[best].push(x);
   }
   return out;
-}
-function DdxGroups({ text, d }: { text: string; d?: { common?: string[]; lessCommon?: string[]; rare?: string[] } }) {
-  const g = groupByLikelihood(text, d);
-  const rows = [...GROUPS.map(([label, key, c, dot]) => [label, g[key], c, dot] as const), ["Other causes", g["other"], "bg-muted-foreground", "dot-grey"] as const].filter(([, l]) => l.length);
-  return <>{rows.map(([label, list, c, dot]) => <div key={label}><div className={`ddx-head mt-[1mm] rounded-sm px-[1.2mm] py-[0.3mm] text-[0.85em] font-bold text-white ${c}`}>{label}</div><ul className={`ddx-dots ${dot}`}>{list.map((x, j) => <li key={j}>{x}</li>)}</ul></div>)}</>;
 }

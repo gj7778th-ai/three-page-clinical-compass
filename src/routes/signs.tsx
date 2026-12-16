@@ -2,6 +2,7 @@ import { BackToChapter } from "@/components/BackToChapter";
 import { PictureBanner } from "@/components/PictureBanner";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { VolumeVIAtlas } from "@/components/VolumeVIAtlas";
 import { SIGN_IMAGES } from "@/lib/signs";
 import { useIsOwner } from "@/lib/owner";
 import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
@@ -26,6 +27,12 @@ export const Route = createFileRoute("/signs")({
 });
 
 function Page() {
+  useEffect(() => {
+    if (window.location.hash === "#volume-vi") {
+      const details = document.getElementById("volume-vi") as HTMLDetailsElement | null;
+      if (details) { details.open = true; details.scrollIntoView({ block: "start" }); }
+    }
+  }, []);
   const editor = useIsOwner();
   const [picture, setPicture] = useState<{ src: string; title: string } | null>(null);
   const [q, setQ] = useState(""); const [system, setSystem] = useState(""); const [modality, setModality] = useState("");
@@ -57,6 +64,22 @@ function Page() {
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
         🖼️ Disease pictures: Atlas (head to toe, 340+ pictures) ›
       </Link>
+      <a href="/signs/radiology-album.html" className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 shadow-sm">
+        <span className="block font-semibold">Family Medicine Radiology Album — X-ray, CT, MRI, ultrasound &amp; nuclear medicine ›</span>
+        <span className="block text-sm text-muted-foreground">352 clinical image targets, 12 source-checked examples and a separate normal CT anatomy appendix. Online source-linked edition; original images are not bundled.</span>
+      </a>
+      <details id="volume-vi" className="mb-6 scroll-mt-4 rounded-lg border bg-card p-3">
+        <summary className="cursor-pointer rounded-md bg-primary px-4 py-3 font-display text-lg font-bold text-primary-foreground">
+          Grand Illustrated Medical Atlas of Signs — Volume VI · Chapters 126–150
+        </summary>
+        <div className="mt-4">
+          <VolumeVIAtlas />
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href="#volume-vi" className="font-semibold underline">Back to Volume VI heading</a>
+            <Link to="/book" className="font-semibold underline">Back to book</Link>
+          </div>
+        </div>
+      </details>
       <section aria-label="Find a sign" className="mb-6 grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-3">
         <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search signs or conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>
         <div><label htmlFor="sign-sys" className="text-sm font-medium">Body system</label><select id="sign-sys" value={system} onChange={(e) => setSystem(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All systems</option>{SYSTEMS.map(([n]) => <option key={n}>{n}</option>)}</select></div>
