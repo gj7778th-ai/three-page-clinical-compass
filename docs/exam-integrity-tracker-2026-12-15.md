@@ -182,5 +182,13 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Expand postgraduate OSCE-S004, S005, S016, S019 and S025: severe asthma in pregnancy, infant sepsis, childhood dehydration, testicular torsion and exertional heat stroke.
 - [x] Add case findings, staged tasks, specific marking, critical errors and linked clinical guidance. Preserve original IDs and exam tags.
 - [x] Add structural checks for these five expansions.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 120](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49704422813).
 - [ ] Obtain independent physician review of recommendations and local protocols. Continue the remaining scenarios and verify the clinical level of the 150 licensing cases.
+
+## Batch 16 continuation
+
+- [x] Expand postgraduate OSCE-S030 through S034: ruptured ectopic pregnancy, stroke, adult ketoacidosis, severe preeclampsia and anaphylaxis.
+- [x] Add staged tasks, specific findings, targeted marking, critical errors and source links. Include adrenaline dosing and a monitored magnesium protocol example.
+- [x] Extend the structural audit to these five cases.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Obtain independent physician review, including medication protocols and the clinical level of all remaining stations.
