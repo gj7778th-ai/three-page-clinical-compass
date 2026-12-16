@@ -113,6 +113,8 @@ export const EXAM_PROFILES: ExamProfile[] = [
   p({ id: "nzrex-clinical", bank: "nzrex", label: "NZREX Clinical", format: "osce", clinical: true, region: "NZ", standard: "Registration entry (licensing)", level: "licensing", status: "official",
     structure: "An OSCE of 12 equally weighted stations in a 3-hour exam. It is a clinical exam, not a multiple-choice paper.",
     sourceUrl: U.nzrex, sourceTitle: "Medical Council of New Zealand: NZREX Clinical", timing: { stations: 12 }, verified: true }),
+  p({ id: "nzrex-knowledge", bank: "nzrex", label: "Knowledge practice", format: "mcq", region: "NZ", standard: "Registration entry (licensing)", level: "licensing", status: "supplemental",
+    structure: "GP Atlas single-best-answer practice questions.", practiceNote: "NZREX Clinical is a station exam only; these written questions are extra knowledge practice and are not part of the official exam.", sourceUrl: U.nzrex, sourceTitle: "Medical Council of New Zealand: NZREX Clinical", verified: true }),
   p({ id: "gpep-written", bank: "frnzcgp", label: "GPEP written", format: "mcq", region: "NZ", standard: "End of GPEP year one", level: "postgraduate", status: "official",
     structure: "GPEP Written Examinations, sat after the first year of training. They are a year-one assessment, not a final fellowship exam.",
     sourceUrl: U.rnzcgp, sourceTitle: "RNZCGP GPEP Examinations", verified: true }),
@@ -147,7 +149,7 @@ export function stationClock(fmt: "cce" | "osce" | "stamps", profileId?: string)
 
 /** Owner authoring targets for the difficulty mix (15 Dec 2026). These are GP Atlas authoring targets, NOT an official blueprint of any exam. */
 export const DIFFICULTY_TARGET: Record<Level, { Moderate: number; Difficult: number; "Very difficult": number }> = {
-  licensing: { Moderate: 0.5, Difficult: 0.3, "Very difficult": 0.2 },
-  postgraduate: { Moderate: 0.2, Difficult: 0.3, "Very difficult": 0.5 },
+  licensing: { Moderate: 0.5, Difficult: 0.5, "Very difficult": 0 },
+  postgraduate: { Moderate: 0.2, Difficult: 0.4, "Very difficult": 0.4 },
 };
-export const DIFFICULTY_TARGET_NOTE = "Difficulty mix is a GP Atlas authoring target (licensing 50/30/20, postgraduate 20/30/50: easier / moderate–hard / very hard). It is not an official blueprint of any exam.";
+export const DIFFICULTY_TARGET_NOTE = "Level mix by exam group (owner 16 Dec 2026): entry exams show moderate and difficult questions only; postgraduate exams show about one-fifth moderate, the rest difficult and very difficult. Levels are GP Atlas practice labels, not an official blueprint or pass standard of any exam.";

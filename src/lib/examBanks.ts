@@ -65,18 +65,47 @@ const str = (v: unknown): string => (typeof v === "string" ? v : Array.isArray(v
 export function australianSpecific(item: Item): boolean {
   return AU_ONLY.test(["scenario", "stem", "brief", "lead_in", "task", "tasks", "candidate_task", "candidate_tasks", "options", "explanation", "citation", "references", "source", "vignettes", "ruralContext"].map((k) => str(item[k])).join(" "));
 }
+const UK_ONLY = /\b(NHS|NICE|BNF|GMC|MHRA|DVLA|CQC|QOF|Fit note|United Kingdom|UK|England|Scotland|Wales|Northern Ireland|British|999)\b/;
+const CA_ONLY = /\b(Canada|Canadian|Ontario|Quebec|British Columbia|Alberta|Manitoba|Saskatchewan|Nova Scotia|CFPC|Health Canada|CPSO|MAID)\b/;
+const NZ_ONLY = /\b(New Zealand|Aotearoa|Māori|Maori|Pacific peoples|whānau|Pharmac|Medsafe|Te Whatu Ora|Health NZ|ACC claim|bpac)\b/;
+const SEEN = ["scenario", "stem", "brief", "lead_in", "task", "tasks", "candidate_task", "candidate_tasks", "options", "explanation", "vignettes", "ruralContext"];
+const ELSEWHERE: Record<Region, RegExp[]> = { AU: [UK_ONLY, CA_ONLY, NZ_ONLY], UK: [CA_ONLY, NZ_ONLY], CA: [UK_ONLY, NZ_ONLY], NZ: [UK_ONLY, CA_ONLY], INT: [CA_ONLY, NZ_ONLY] };
+/** True when the wording a candidate reads relies on another country's rules, services or guidelines than this exam's. Reads named fields only. */
+export function foreignTo(region: Region, item: Item): boolean {
+  if (region !== "AU" && australianSpecific(item)) return true;
+  const seen = SEEN.map((k) => str(item[k])).join(" ");
+  return ELSEWHERE[region].some((re) => re.test(seen));
+}
 export type Membership = "exam" | "shared" | null;
-/** How an item belongs to a bank:
+/** How an item belongs to an exam's curated list (owner 16 Dec 2026: no exam may open empty):
  *  "exam"   – explicitly tagged for this exam and, for an exam outside Australia, not reliant on Australian-only content;
- *  "shared" – Australian general practice content with no exam tag, shown under the Australian fellowship exams only;
- *  null     – not part of this exam's bank (still available with "All exams", the general practice mode). */
+ *  "shared" – any other question in a format the exam uses whose wording does not rely on another country's rules;
+ *  null     – not suitable for this exam (still available with "All exams"). Tags come only from the item's `exams` field, never from keywords. */
 export function bankMembership(bank: ExamBank, fmt: Format, item: Item): Membership {
   if (!bank.formats.includes(fmt)) return null;
-  const tags = examTags(item);
-  if (bank.region === "AU") {
-    if (tags.includes(bank.id)) return "exam";
-    return bank.level === "postgraduate" && tags.length === 0 ? "shared" : null;
-  }
-  return tags.includes(bank.id) && !australianSpecific(item) ? "exam" : null;
+  if (examTags(item).includes(bank.id)) return bank.region !== "AU" && australianSpecific(item) ? null : "exam";
+  return foreignTo(bank.region, item) ? null : "shared";
 }
 export const inBank = (bank: ExamBank, fmt: Format, item: Item): boolean => bankMembership(bank, fmt, item) !== null;
+
+const stable = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+/** Share of a postgraduate exam's list that is Moderate ("some moderate, mostly difficult and very difficult"). */
+export const POSTGRADUATE_MODERATE_SHARE = 0.2;
+/** The curated list for one exam (owner 16 Dec 2026). Entry exams: Moderate and Difficult only. Postgraduate exams: every Difficult and
+ *  Very difficult question plus a fixed selection of Moderate ones (exam-tagged first, then by a stable hash of the id) making up one-fifth of the list. */
+export function curate(bank: ExamBank, fmt: Format, items: Item[]): Item[] {
+  const own = items.filter((i) => inBank(bank, fmt, i));
+  if (bank.level === "entry") return own.filter((i) => i.level !== "Very difficult");
+  const hard = own.filter((i) => i.level !== "Moderate");
+  const quota = Math.round((hard.length * POSTGRADUATE_MODERATE_SHARE) / (1 - POSTGRADUATE_MODERATE_SHARE));
+  const tagged = (i: Item) => (examTags(i).includes(bank.id) ? 0 : 1);
+  const keep = new Set(own.filter((i) => i.level === "Moderate").sort((a, b) => tagged(a) - tagged(b) || stable(a.sid) - stable(b.sid)).slice(0, hard.length ? quota : own.length).map((i) => i.sid));
+  return own.filter((i) => i.level !== "Moderate" || keep.has(i.sid));
+}
+const curatedCache = new WeakMap<Item[], Map<string, Item[]>>();
+/** Memoised curate(): the same list object is returned for the same loaded items, exam and format. */
+export function curated(bank: ExamBank, fmt: Format, items: Item[]): Item[] {
+  let m = curatedCache.get(items); if (!m) { m = new Map(); curatedCache.set(items, m); }
+  const k = `${bank.id}:${fmt}`; let out = m.get(k); if (!out) { out = curate(bank, fmt, items); m.set(k, out); }
+  return out;
+}

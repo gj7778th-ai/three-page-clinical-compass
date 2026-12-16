@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick } from "@/lib/examStudio";
 import { MIXED_PAPER, MIXED_SECTIONS, FULL_PAPERS, drawFullPaper, paperPool, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
-import { bankById, inBank } from "@/lib/examBanks";
+import { bankById, curated } from "@/lib/examBanks";
 import type { Format } from "@/lib/examStudio";
 import { useExamAccess } from "@/lib/examAccess";
 
@@ -39,7 +39,8 @@ function Mock() {
         if (full) {
           // A named exam paper draws only from that exam's own questions; with too few, it is drawn from general practice and says so.
           const b = bankById(full.bank); const need = full.mix.mcq ?? full.mix.kfp ?? 0;
-          const pool = paperPool(need, banks[full.format] ?? [], (it) => !!b && inBank(b, full.format, it));
+          const own = new Set(b ? curated(b, full.format, banks[full.format] ?? []) : []);
+          const pool = paperPool(need, banks[full.format] ?? [], (it) => own.has(it));
           setBasis(pool.basis); setItems(drawFullPaper(full, { ...banks, [full.format]: pool.items }, seed));
         } else { setBasis(null); setItems(drawMixedPaper(banks, seed)); } } setStarted(Date.now()); setNow(Date.now());
     } catch { setError("Could not load questions for this paper. Check your connection and try again."); }

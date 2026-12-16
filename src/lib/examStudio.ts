@@ -8,7 +8,7 @@ export const FORMATS = [
 export type Format = (typeof FORMATS)[number]["id"];
 export const LEVELS = ["Moderate", "Difficult", "Very difficult"] as const;
 export const TARGETS: Record<Format, number> = { mcq: 5000, emq: 5000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 };
-export const EXAMS_WORLDWIDE = "Questions are written to Australian guidelines for RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS) and AMC practice. For UK, New Zealand and Canadian exams, an exam bank shows only questions tagged for that exam that do not rely on Australian-only rules; everything else stays available under All exams as general practice. Each exam’s official format, source and the date it was checked are shown when you choose it.";
+export const EXAMS_WORLDWIDE = "Questions are written to Australian guidelines for RACGP (AKT, KFP, CCE), ACRRM (MCQ, StAMPS) and AMC practice. Every question is open under All exams. Choosing an exam gives a curated list: questions written for that exam plus general questions that do not rely on another country's rules, at the level that exam expects (entry exams: moderate to difficult; postgraduate exams: some moderate, mostly difficult and very difficult). Each exam’s official format, source and the date it was checked are shown when you choose it.";
 
 export type StudioIndex = { formats: Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }> };
 export type Item = Record<string, unknown> & { sid: string; title?: string; level: string };
@@ -23,7 +23,22 @@ export async function loadStudioIndex(): Promise<StudioIndex> {
     index.formats[id].cases += original[id].cases;
     for (const [level, count] of Object.entries(original[id].levels)) index.formats[id].levels[level] = (index.formats[id].levels[level] ?? 0) + count;
   }
+  // College practice bank (owner 16 Dec 2026): its own files and ids, so the main bank is never renumbered.
+  const college = await collegeIndex();
+  for (const { id } of FORMATS) { const c = college[id]; if (!c) continue;
+    index.formats[id].count += c.count; index.formats[id].cases += c.cases;
+    for (const [level, count] of Object.entries(c.levels)) index.formats[id].levels[level] = (index.formats[id].levels[level] ?? 0) + count;
+  }
   return index;
+}
+type CollegeIndex = Partial<Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }>>;
+let collegeIdx: Promise<CollegeIndex> | undefined;
+const collegeIndex = (): Promise<CollegeIndex> => (collegeIdx ??= fetch("/exam-studio/college/index.json")
+  .then(async (r): Promise<CollegeIndex> => (r.ok ? ((await r.json()) as { formats: CollegeIndex }).formats : {})).catch((): CollegeIndex => ({})));
+async function loadCollege(f: Format): Promise<Item[]> {
+  const n = (await collegeIndex())[f]?.chunks ?? 0;
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => fetch(`/exam-studio/college/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => (r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] })).catch(() => ({ items: [] as Item[] }))));
+  return parts.flatMap((p) => p.items);
 }
 /** Owner 15 Dec 2026: only true duplicates show once (first, original-first copy wins). The key is the WHOLE case wording plus its task
  *  and its answer choices, so two items that share an opening but ask a different question, or offer different choices, both stay. */
@@ -46,7 +61,7 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
   const originalIds = new Set(original.map((item) => item['id']));
-  const generated = parts.flatMap((p) => p.items);
+  const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
   const byId = new Map(generated.map((item) => [item['id'], item]));
   // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
   for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }

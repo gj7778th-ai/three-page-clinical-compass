@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { EXAM_BANKS, bankById, inBank, bankMembership, banksForFormat } from "@/lib/examBanks";
+import { EXAM_BANKS, bankById, curate, bankMembership, banksForFormat } from "@/lib/examBanks";
 import { profileById, stationClock, EXAM_PROFILES } from "@/lib/examProfiles";
 import { paperPool } from "@/lib/examPractice";
 import type { Item } from "@/lib/examStudio";
@@ -8,24 +8,35 @@ describe("exam banks", () => {
   it("has a bank for each exam named by the owner", () => {
     expect(EXAM_BANKS.map((b) => b.id)).toEqual(["amc", "plab2", "nac", "mccqe", "nzrex", "mrcgp", "mrcgp-int", "fracgp", "facrrm", "frnzcgp", "ccfp"]);
   });
-  it("never puts an item in an overseas exam by keywords", () => {
-    expect(inBank(bankById("plab2")!, "osce", item({ scenario: "suspected ectopic pregnancy" }))).toBe(false);
-    expect(inBank(bankById("plab2")!, "osce", item({ scenario: "knee sprain", exams: ["plab2"] }))).toBe(true);
+  it("tags come only from the exams field, never from keywords", () => {
+    expect(bankMembership(bankById("plab2")!, "osce", item({ scenario: "suspected ectopic pregnancy" }))).toBe("shared");
+    expect(bankMembership(bankById("plab2")!, "osce", item({ scenario: "knee sprain", exams: ["plab2"] }))).toBe("exam");
   });
-  it("keeps Australian-only content out of overseas exams even when tagged", () => {
+  it("keeps Australian-only content out of overseas exams, tagged or not", () => {
     expect(bankMembership(bankById("mrcgp")!, "mcq", item({ scenario: "A PBS authority script is needed", exams: ["MRCGP"] }))).toBeNull();
     expect(bankMembership(bankById("mrcgp")!, "mcq", item({ scenario: "Chest pain on exertion", exams: ["MRCGP"] }))).toBe("exam");
+    expect(bankMembership(bankById("ccfp")!, "mcq", item({ scenario: "Medicare item for a care plan" }))).toBeNull();
+    expect(bankMembership(bankById("frnzcgp")!, "mcq", item({ scenario: "NICE advises a two-week referral" }))).toBeNull();
   });
-  it("shares untagged Australian content with the fellowship exams only", () => {
-    expect(bankMembership(bankById("facrrm")!, "stamps", item({ scenario: "rural snake bite" }))).toBe("shared");
+  it("no exam opens empty: general questions are shared with every exam in a format it uses", () => {
+    for (const id of ["mrcgp-int", "frnzcgp", "ccfp", "mccqe", "nzrex", "amc", "fracgp"]) expect(bankMembership(bankById(id)!, "mcq", item({ scenario: "Chest pain on exertion" }))).toBe("shared");
     expect(bankMembership(bankById("facrrm")!, "cce", item({ scenario: "rural snake bite" }))).toBeNull();
-    expect(bankMembership(bankById("amc")!, "mcq", item({ scenario: "x" }))).toBeNull();
-    expect(bankMembership(bankById("fracgp")!, "mcq", item({ scenario: "x", exams: ["amc"] }))).toBeNull();
+  });
+  it("entry exams get moderate and difficult only; postgraduate exams get some moderate, mostly difficult and very difficult", () => {
+    const pool = [...Array(40)].map((_, n) => item({ sid: `m${n}`, level: "Moderate", scenario: "x" })).concat([...Array(40)].map((_, n) => item({ sid: `d${n}`, level: "Difficult", scenario: "x" })), [...Array(20)].map((_, n) => item({ sid: `v${n}`, level: "Very difficult", scenario: "x" })));
+    const count = (list: Item[], l: string) => list.filter((i) => i.level === l).length;
+    for (const id of ["amc", "plab2", "mccqe", "nzrex"]) { const list = curate(bankById(id)!, "mcq", pool); expect(count(list, "Very difficult")).toBe(0); expect(count(list, "Moderate")).toBe(40); expect(count(list, "Difficult")).toBe(40); }
+    for (const id of ["fracgp", "facrrm", "mrcgp", "mrcgp-int", "frnzcgp", "ccfp"]) {
+      const list = curate(bankById(id)!, "mcq", pool);
+      expect(count(list, "Difficult")).toBe(40); expect(count(list, "Very difficult")).toBe(20); expect(count(list, "Moderate")).toBe(15);
+      expect(curate(bankById(id)!, "mcq", pool).map((i) => i.sid)).toEqual(list.map((i) => i.sid));
+    }
   });
   it("lists parts from the profiles", () => {
     expect(bankById("plab2")!.parts!.map((p) => p.label)).toEqual(["PLAB 1", "PLAB 2"]);
     expect(bankById("mccqe")!.formats).toEqual(["mcq"]);
-    expect(bankById("nzrex")!.formats).toEqual(["osce"]);
+    expect(bankById("nzrex")!.formats).toEqual(["osce", "mcq"]);
+    expect(profileById("nzrex-knowledge")!.status).toBe("supplemental");
     expect(bankById("fracgp")!.parts!.map((p) => p.format)).toEqual(["mcq", "emq", "kfp", "cce"]);
     expect(banksForFormat("osce").map((c) => c.bank.id).sort()).toEqual(["amc", "mrcgp-int", "nac", "nzrex", "plab2"]);
   });
