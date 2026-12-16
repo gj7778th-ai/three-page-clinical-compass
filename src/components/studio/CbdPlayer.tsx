@@ -152,6 +152,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <section className="sec teal mt-3 p-4">
             <h2 className="font-bold">Case summary</h2>
             <p className="mt-1 text-sm"><b>{c.title}.</b> {c.summary}</p>
+            {c.review?.includes("physician review pending") && <p className="mt-2 text-sm">Clinical recommendations await independent physician review.</p>}
+            {!!c.references?.some(url => /^https:\/\//i.test(url)) && <div className="mt-3"><h3 className="font-semibold">Clinical references</h3><ul className="list-disc pl-5 text-sm">{c.references.filter(url => /^https:\/\//i.test(url)).map(url => <li key={url}><a className="break-all underline" href={url} target="_blank" rel="noopener noreferrer">{url}</a></li>)}</ul></div>}
           </section>
           <div className="mt-4 flex flex-wrap gap-2"><button onClick={onExit} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">← All {B.plural}</button></div>
         </>
