@@ -121,7 +121,7 @@ describe("all emergency sheets", () => {
   it("no sheet claims clinician approval", () => {
     for (const id of ids) {
       const s = load(id);
-      expect(s["review"]).toMatch(/^AI-drafted(?:, unreviewed|; targeted (?:resuscitation|cardiovascular|respiratory|haemorrhage and shock|sepsis(?: and serious infection[s]?)?) safety review, clinician verification pending)$/i);
+      expect(s["review"]).toMatch(/^AI-drafted(?:, unreviewed|; targeted (?:resuscitation|cardiovascular|respiratory|haemorrhage and shock|sepsis(?: and serious infection[s]?)?|infection and sepsis) safety review, clinician verification pending)$/i);
       if (s["review"] === "AI-drafted, unreviewed") expect(s["reviewDate"] ?? null).toBeNull();
       else expect(s["reviewDate"]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       // Corrected sheets carry a dated record; EMG-183 onwards carry a one-line note. Both must deny clinician approval.
