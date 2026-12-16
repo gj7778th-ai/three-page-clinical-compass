@@ -57,6 +57,10 @@ function Page() {
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
         🖼️ Disease pictures: Atlas (head to toe, 340+ pictures) ›
       </Link>
+      <a href="/signs/radiology-album.html" className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 shadow-sm">
+        <span className="block font-semibold">Family Medicine Radiology Album — X-ray, CT, MRI, ultrasound &amp; nuclear medicine ›</span>
+        <span className="block text-sm text-muted-foreground">352 clinical image targets, 12 source-checked examples and a separate normal CT anatomy appendix. Online source-linked edition; original images are not bundled.</span>
+      </a>
       <section aria-label="Find a sign" className="mb-6 grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-3">
         <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search signs or conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>
         <div><label htmlFor="sign-sys" className="text-sm font-medium">Body system</label><select id="sign-sys" value={system} onChange={(e) => setSystem(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All systems</option>{SYSTEMS.map(([n]) => <option key={n}>{n}</option>)}</select></div>
