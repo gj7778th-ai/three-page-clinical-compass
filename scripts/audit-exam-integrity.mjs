@@ -61,7 +61,7 @@ for (const item of kfpRows.filter(x => ["KFP-00501", "KFP-00502", "KFP-00503", "
 const osceSource = JSON.parse(readFileSync("public/studio-original/osce.json", "utf8"));
 const osceIds = new Set(osceSource.map(row => row.id));
 const oscePatches = JSON.parse(readFileSync(join(root, "osce-scenario-expansions.json"), "utf8"));
-const postgraduateBatch = ["OSCE-S004", "OSCE-S005", "OSCE-S016", "OSCE-S019", "OSCE-S025"];
+const postgraduateBatch = ["OSCE-S004", "OSCE-S005", "OSCE-S016", "OSCE-S019", "OSCE-S025", "OSCE-S030", "OSCE-S031", "OSCE-S032", "OSCE-S033", "OSCE-S034"];
 for (const id of postgraduateBatch) {
   const patch = oscePatches[id];
   if (!osceIds.has(id) || !patch) { failures.push(`${id}: missing source or expansion`); continue; }
