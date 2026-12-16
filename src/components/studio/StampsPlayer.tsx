@@ -260,7 +260,7 @@ export function StampsPlayer({ item, itemNumber, totalCount, onRecord, onPrev, o
               {item.references && (
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
                   {item.references.map((reference) => (
-                    <li key={reference}>{reference}</li>
+                    <li key={reference}>{/^https:\/\//i.test(reference) ? <a href={reference} target="_blank" rel="noopener noreferrer" className="break-all underline">{reference}</a> : reference}</li>
                   ))}
                 </ul>
               )}

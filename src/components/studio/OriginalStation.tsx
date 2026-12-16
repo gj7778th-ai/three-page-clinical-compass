@@ -27,7 +27,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
     // ACRRM StAMPS: ten-minute viva with three questions (examProfiles.ts). Questions are shown as authored; they are never joined together.
     const clock = stationClock('stamps', profileId);
     const tasks = viva?.tasks ?? asList(base['tasks'] ?? base['candidateTasks']).map(String).filter((t) => !NOT_A_QUESTION.test(t));
-    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: [], mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
+    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: [], mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: Array.isArray(base['rewriteMarking']) && base['rewriteMarking'].length ? base['rewriteMarking'] : [...viva.checklist, ...(((base['checklist'] as { criterion?: string }[] | undefined) ?? []).filter(c => !GENERIC.test(c.criterion ?? '') && !viva.checklist.some(v => v.criterion.toLowerCase().trim() === (c.criterion ?? '').toLowerCase().trim())))] } : {}) } as unknown as CceStation;
     return <>
       <h2 className="mb-3 text-xl font-bold text-sec-teal">StAMPS · Rural consultation</h2>
       {tasks.length !== 3 && <p className="mb-3 rounded-md border-l-4 border-sec-red bg-card p-3 text-sm">Practice station: this case has {tasks.length} questions. The ACRRM StAMPS has three questions per scenario, so treat it as extra practice, not as an exam-format scenario.</p>}
@@ -38,7 +38,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
 }
 const GENERIC = /^(Communication & Consultation Skills|Clinical Information Gathering & Reasoning|Clinical Management & Safety-Netting|Professionalism, Whole-Person & Ethical Practice)$/;
 
-/** Original rows whose checklist is only the four generic domains get task-by-task marking from their own text (and their generated twin); wording is untouched. */
+/** Replace generic domain labels with available case-specific marking. Retain the original rubric when no specific guide exists. */
 function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, unknown>): Record<string, unknown> {
   const list = (row['checklist'] as { criterion: string; group?: string }[] | undefined) ?? [];
   if (row['stages'] || !list.length || !list.every((c) => GENERIC.test(c.criterion))) return row;
@@ -49,7 +49,7 @@ function enrichGenericRow(row: Record<string, unknown>, twin?: Record<string, un
     ...(twin ? { examiner_checklist: twin['examiner_checklist'], examiner_rubric: twin['examiner_rubric'], examiner_essentials: twin['examiner_essentials'], answer_key_points: twin['answer_key_points'] } : {}),
   });
   if (!r.hasGuide) return row;
-  return { ...row, checklist: [...r.checklist, ...list.map((c) => ({ ...c, group: 'Overall competency domains' }))], caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
+  return { ...row, checklist: r.checklist, caseSummary: r.caseSummary, criticalErrors: r.criticalErrors || row['criticalErrors'] };
 }
 
 /** Lines stored among a station's tasks that are instructions about timing, not questions. */

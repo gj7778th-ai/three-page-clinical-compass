@@ -108,7 +108,7 @@ describe("choking sheets (ANZCOR 4 and 12.1)", () => {
     const s = txt(load(id));
     expect(s).toMatch(/30:2|30 compressions/);
     expect(s).toMatch(/15:2|15 compressions/);
-    expect(s).toMatch(/trained in paediatric basic life support/);
+    expect(s).toMatch(/trained in paediatric basic life support|PBLS-trained clinicians/);
   });
 });
 
@@ -121,8 +121,9 @@ describe("all emergency sheets", () => {
   it("no sheet claims clinician approval", () => {
     for (const id of ids) {
       const s = load(id);
-      expect(s["review"]).toBe("AI-drafted, unreviewed");
-      expect(s["reviewDate"] ?? null).toBeNull();
+      expect(s["review"]).toMatch(/^AI-drafted.*(?:unreviewed|verification pending)/i);
+      // A source comparison may have a date while clinician verification remains pending.
+      if (s["reviewDate"]) expect(s["review"]).toMatch(/unreviewed|verification pending/i);
       // Corrected sheets carry a dated record; EMG-183 onwards carry a one-line note. Both must deny clinician approval.
       const check = s["sourceCheck"] as string | { status: string } | undefined;
       if (check) expect(typeof check === "string" ? check : check.status).toMatch(/not clinician approved/i);

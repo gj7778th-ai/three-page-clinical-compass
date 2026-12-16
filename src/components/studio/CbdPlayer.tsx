@@ -1,6 +1,6 @@
 import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
@@ -23,8 +23,31 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
-  useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []); setAnswers(x.tasks.map((_, i) => (typeof saved[i] === "string" ? saved[i] : ""))); }).catch(() => setErr(true)); }, [id, bank]);
-  useEffect(() => { if (c && answers.length) saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers); }, [answers, c, bank, id]);
+  const taskHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (stage !== "tasks") return;
+    const heading = taskHeading.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  }, [stage, step]);
+  useEffect(() => {
+    let active = true;
+    setC(null); setErr(false); setStage("intro"); setStep(0); setAnswers([]);
+    setShowPrompt({}); setShowMat({}); setLeft(null); setTicks({});
+    setRatings([0, 0, 0, 0]); setFailHit(false); setExaminer(false);
+    loadCbdCase(id, bank).then((x) => {
+      if (!active) return;
+      const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []);
+      setAnswers(x.tasks.map((_, i) => typeof saved[i] === "string" ? saved[i] : ""));
+      setC(x);
+    }).catch(() => { if (active) setErr(true); });
+    return () => { active = false; };
+  }, [id, bank]);
+  useEffect(() => {
+    if (c?.id === id && c.id.startsWith(bank === "cbd" ? "CBD-" : "PESCI-") && answers.length === c.tasks.length) {
+      saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers);
+    }
+  }, [answers, c, bank, id]);
   useEffect(() => {
     if (left === null || stage !== "tasks") return;
     if (left <= 0) { submit(); return; }
@@ -77,9 +100,9 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       {stage === "tasks" && (() => { const t = c.tasks[step]!; return (
         <>
           <details className="mt-4 rounded-lg border bg-card p-3"><summary className="cursor-pointer text-sm font-semibold">Case information</summary><div className="mt-2">{caseInfo}</div></details>
-          <div className="mt-3 flex flex-wrap gap-1" role="tablist">{c.tasks.map((_, i) => <button key={i} role="tab" aria-selected={i === step} onClick={() => setStep(i)} className={`rounded-md px-3 py-1 text-sm font-semibold ${i === step ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Task {i + 1}{answers[i] ? " ✓" : ""}</button>)}</div>
+          <nav className="mt-3 flex flex-wrap gap-1" aria-label="Case tasks">{c.tasks.map((_, i) => <button key={i} aria-current={i === step ? "step" : undefined} onClick={() => setStep(i)} className={`rounded-md px-3 py-1 text-sm font-semibold ${i === step ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Task {i + 1}{answers[i] ? " ✓" : ""}</button>)}</nav>
           <section className="sec blue mt-3 p-4">
-            <h2 className="font-bold">Task {step + 1} of {c.tasks.length}</h2>
+            <h2 ref={taskHeading} tabIndex={-1} className="scroll-mt-20 font-bold">Task {step + 1} of {c.tasks.length}</h2>
             <p className="mt-1 text-sm">{t.q}</p>
             <label className="mt-3 block text-sm font-semibold" htmlFor={`ans-${step}`}>Your answer</label>
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
@@ -109,11 +132,11 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <h2 className="font-bold">Performance review</h2>
             <p className="mt-1 text-2xl font-bold">{pct}% · {band.label}</p>
             <p className="text-sm">{band.note}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} ({examiner ? "marked by the examiner" : "ticked automatically from your answers"}; adjust any tick below). Score = 60% marking points + 40% your category ratings.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Marking points covered: {ticked} of {totalPoints} ({examiner ? "marked by the examiner" : "ticked automatically from your answers"}; adjust any tick below). Practice score only: when category ratings are available, 60% checklist coverage + 40% ratings. Automatic ticks are keyword suggestions, not evidence of clinical correctness; review negation, unsafe advice and omissions manually. This is not a college pass prediction.</p>
           </section>
           <section className="sec purple mt-3 p-4">
             <h2 className="font-bold">Examiner categories (1 = well below, 5 = well above standard)</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Ratings are suggested from the marking points you covered in each category; adjust them against the examiner criteria. <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="underline">Full marking guide</Link></p>
+            <p className="mt-1 text-xs text-muted-foreground">Ratings are suggested from checklist coverage; review every suggestion against the case and adjust using clinical judgement. These are internal formative criteria. <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="underline">Full marking guide</Link></p>
             <div className="mt-2 grid gap-2">{CBD_CATEGORIES.map((cat, i) => (
               <div key={cat} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm"><span className="min-w-0"><b>{cat}</b><span className="block text-xs text-muted-foreground">At standard: {CBD_CRITERIA[cat].standard}</span></span>
                 <span className="flex shrink-0 gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-label={`${cat} ${n}`} onClick={() => setRatings((r) => r.map((v, j) => (j === i ? n : v)))} className={`h-7 w-7 rounded border text-xs font-bold ${ratings[i] === n ? "bg-primary text-primary-foreground" : "bg-card"}`}>{n}</button>)}</span></div>
@@ -136,6 +159,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <section className="sec teal mt-3 p-4">
             <h2 className="font-bold">Case summary</h2>
             <p className="mt-1 text-sm"><b>{c.title}.</b> {c.summary}</p>
+            {c.review?.includes("physician review pending") && <p className="mt-2 text-sm">Clinical recommendations await independent physician review.</p>}
+            {!!c.references?.some(url => /^https:\/\//i.test(url)) && <div className="mt-3"><h3 className="font-semibold">Clinical references</h3><ul className="list-disc pl-5 text-sm">{c.references.filter(url => /^https:\/\//i.test(url)).map(url => <li key={url}><a className="break-all underline" href={url} target="_blank" rel="noopener noreferrer">{url}</a></li>)}</ul></div>}
           </section>
           <div className="mt-4 flex flex-wrap gap-2"><button onClick={onExit} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">← All {B.plural}</button></div>
         </>

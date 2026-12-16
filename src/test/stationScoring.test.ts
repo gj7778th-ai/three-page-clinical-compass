@@ -33,7 +33,9 @@ describe("generated station rubric", () => {
   it("groups criteria by task and lists each critical error separately", () => {
     const r = buildStationRubric(gen);
     expect(r.checklist.filter((c) => c.group === "Task 2").some((c) => /aspiration/i.test(c.criterion))).toBe(true);
-    expect(r.checklist.filter((c) => c.group === "Critical safety steps")).toHaveLength(2);
+    expect(r.checklist.filter((c) => c.group === "Critical safety steps")).toHaveLength(0);
+    expect(r.criticalErrors).toMatch(/Assuming gout excludes infection/);
+    expect(r.criticalErrors).toMatch(/Failure to escalate/);
     expect(r.caseSummary).toMatch(/Septic arthritis/);
     expect(r.hasGuide).toBe(true);
   });
@@ -55,5 +57,18 @@ describe("generated station rubric", () => {
     const r = buildStationRubric(item);
     expect(r.checklist.some((c) => c.criterion.includes("haemoglobin") && c.detail.includes("information gathering"))).toBe(true);
     expect(r.checklist.some((c) => c.criterion.includes("Explains uncertainty") && c.detail.includes("Communication"))).toBe(true);
+  });
+});
+
+ describe("safety rubric integrity", () => {
+  it("does not award marks for an unsafe act or merely repeating the question", () => {
+    const item = { candidate_tasks: ["Assess chest pain"], examiner_essentials: ["Obtain urgent ECG"], critical_errors: ["Discharges suspected ACS without assessment"] };
+    expect(buildChecklist(item).some(c => /discharges/i.test(c.text))).toBe(false);
+    expect(buildStationRubric(item).checklist.some(c => /discharges|addresses the task/i.test(c.criterion))).toBe(false);
+    expect(buildStationRubric(item).criticalErrors).toMatch(/Discharges/);
+  });
+  it("does not manufacture a marking guide from candidate tasks alone", () => {
+    expect(buildChecklist({candidate_tasks:["Assess chest pain"]})).toHaveLength(0);
+    expect(buildStationRubric({candidate_tasks:["Assess chest pain"]}).hasGuide).toBe(false);
   });
 });

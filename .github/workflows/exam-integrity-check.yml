@@ -1,0 +1,36 @@
+name: Exam integrity checks
+on:
+  push:
+    branches: [audit/exam-integrity-2026-12-15]
+    paths: ['src/**', 'public/**', 'scripts/**', 'package.json', 'bun.lock', '.github/workflows/exam-integrity-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: node scripts/report-exam-inventory.mjs
+      - run: node scripts/triage-exam-feedback.mjs
+      - run: node scripts/export-kfp-review-queue.mjs > "$RUNNER_TEMP/kfp-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kfp-review-queue
+          path: ${{ runner.temp }}/kfp-review-queue.json
+      - run: node scripts/export-cbd-pesci-review-queue.mjs > "$RUNNER_TEMP/cbd-pesci-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbd-pesci-review-queue
+          path: ${{ runner.temp }}/cbd-pesci-review-queue.json
+      - run: node scripts/export-osce-review-queue.mjs > "$RUNNER_TEMP/osce-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osce-review-queue
+          path: ${{ runner.temp }}/osce-review-queue.json
+      - run: node scripts/audit-exam-integrity.mjs
+      - run: bun run test
+      - run: bun run build

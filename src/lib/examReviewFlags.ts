@@ -16,7 +16,13 @@ const norm = (v: unknown) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]+/g
 const flat = (v: unknown): string => (typeof v === "string" ? v : Array.isArray(v) ? v.map(flat).join(" ") : v && typeof v === "object" ? Object.values(v).map(flat).join(" ") : v == null ? "" : String(v));
 const tokens = (v: unknown) => new Set(norm(v).split(" ").filter((w) => w.length > 3));
 const similar = (a: unknown, b: unknown) => { const x = tokens(a), y = tokens(b); const both = [...x].filter((w) => y.has(w)).length; return both / Math.max(1, new Set([...x, ...y]).size); };
-const nums = (v: unknown): number[] => (Array.isArray(v) ? v : typeof v === "string" && v.trim().startsWith("[") ? (() => { try { return JSON.parse(v) as unknown[]; } catch { return []; } })() : []).map(Number).filter((n) => Number.isFinite(n));
+const keyNumber = (v: unknown): number => typeof v === "number" ? v : typeof v === "string" && /^\d+$/.test(v.trim()) ? Number(v) : NaN;
+const nums = (v: unknown): number[] => {
+  let parsed: unknown = v;
+  if (typeof v === "string" && v.trim().startsWith("[")) { try { parsed = JSON.parse(v); } catch { return []; } }
+  // Keep invalid entries as NaN so range checks cannot silently discard broken keys.
+  return Array.isArray(parsed) ? parsed.map(keyNumber) : [];
+};
 const NUMBER_WORD: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
 
 /** The option a written answer text points to, or -1 when no single option clearly matches. */
@@ -42,6 +48,9 @@ export function statedSelectCount(task: unknown): number | null {
   if (!picks.length) return null;
   const stages = new Set([...text.matchAll(/\bstage\s+([ABC])\b/gi)].map((m) => m[1]!.toUpperCase()));
   if (picks.length === 1 && stages.size > 1 && /for each stage/i.test(text)) return value(picks[0]![1]!) * stages.size;
+  // Explicit lettered stages can each require a separate set of selections.
+  const lettered = [...text.matchAll(/\b(?:for\s+)?stage\s+([ABC])\s*[:,]?\s*(?:select|choose|pick|give)\s+(?:up to\s+|exactly\s+)?(\d+|one|two|three|four|five|six|seven|eight)\b/gi)];
+  if (lettered.length > 1 && new Set(lettered.map(m => m[1]!.toUpperCase())).size === lettered.length && lettered.length === picks.length) return lettered.reduce((n, m) => n + value(m[2]!), 0);
   const several = picks.length > 1 && (/\b(?:(?:question|stage|decision)\s*\d|Q\d)\b/i.test(text) || /\binitial\b[\s\S]*\bafter\b/i.test(text) || /for each (?:question|stage|decision)/i.test(text));
   return several ? picks.reduce((n, m) => n + value(m[1]!), 0) : value(picks[0]![1]!);
 }
@@ -115,7 +124,7 @@ export function auditItem(f: Format, it: Item): Flag[] {
   const out: Flag[] = [];
   if (f === "mcq") {
     const opts = strs(it["options"]); const lens = opts.map((o) => o.length);
-    const w = words(it["scenario"]); const ci = Number(it["correct_index"]);
+    const w = words(it["scenario"]); const ci = keyNumber(it["correct_index"]);
     const inRange = Number.isInteger(ci) && ci >= 0 && ci < opts.length;
     if (!inRange) out.push(S("key-range", "Answer key out of range"));
     if (new Set(opts.map(norm)).size !== opts.length) out.push(S("dup-options", "Duplicate choices"));
@@ -138,9 +147,9 @@ export function auditItem(f: Format, it: Item): Flag[] {
     if (DOSE.test(opts.join(" "))) out.push(R("dose-check", "Contains a dose: manual safety check"));
   } else if (f === "emq") {
     const v = Array.isArray(it["vignettes"]) ? (it["vignettes"] as Record<string, unknown>[]) : []; const opts = strs(it["options"]);
-    if (v.some((c) => { const a = Number(c["answer_index"]); return !(Number.isInteger(a) && a >= 0 && a < opts.length); })) out.push(S("key-range", "A case's key is out of range"));
+    if (v.some((c) => { const a = keyNumber(c["answer_index"]); return !(Number.isInteger(a) && a >= 0 && a < opts.length); })) out.push(S("key-range", "A case's key is out of range"));
     if (new Set(opts.map(norm)).size !== opts.length) out.push(S("dup-options", "Duplicate options"));
-    if (v.some((c) => { const a = Number(c["answer_index"]); const j = c["answer_text"] ? optionForAnswerText(c["answer_text"], opts) : -1; return j >= 0 && j !== a; })) out.push(S("key-answer-text", "Key contradicts the written answer"));
+    if (v.some((c) => { const a = keyNumber(c["answer_index"]); const j = c["answer_text"] ? optionForAnswerText(c["answer_text"], opts) : -1; return j >= 0 && j !== a; })) out.push(S("key-answer-text", "Key contradicts the written answer"));
     if (v.length < 8 || v.length > 11) out.push(R("case-count", v.length < 8 ? "Fewer than 8 cases" : "More than 11 cases"));
     if (opts.length < 12 || opts.length > 15) out.push(R("option-count", opts.length < 12 ? "Fewer than 12 options" : "More than 15 options"));
     if (!String(it["lead_in"] ?? it["instruction"] ?? "").trim()) out.push(R("no-lead-in", "No common lead-in"));
@@ -152,6 +161,7 @@ export function auditItem(f: Format, it: Item): Flag[] {
     const stems = v.map((c) => norm(c["stem"])); if (new Set(stems).size !== stems.length) out.push(S("dup-cases", "Identical cases in the set"));
   } else if (f === "kfp") {
     const opts = strs(it["options"]); const key = nums(it["correct_indices"]); const w = words(it["scenario"]);
+    if (opts.some((o) => !o.trim())) out.push(S("empty-option", "An answer choice is empty"));
     if (!key.length) out.push(S("no-key", "No answer key"));
     if (key.some((k) => !Number.isInteger(k) || k < 0 || k >= opts.length)) out.push(S("key-range", "Answer key out of range"));
     if (new Set(key).size !== key.length) out.push(S("dup-key", "Answer key repeats a choice"));
@@ -170,7 +180,10 @@ export function auditItem(f: Format, it: Item): Flag[] {
     if ((String(it["task"] ?? "").match(/\?/g) ?? []).length > 1 || /\b(state|classify|name)\b[^.?]*[.?]\s*\b(state|list|name|what|why|are|is)\b/i.test(String(it["task"] ?? ""))) out.push(R("multi-task", "More than one task in the question"));
     if (w < 45) out.push(R("short", "Case too short"));
     if (opts.length < 8) out.push(R("option-count", "Fewer than 8 options"));
-    if (!strs(it["option_by_option_v4"] ?? it["optionExplanations"]).length) out.push(R("no-notes", "No choice-by-choice rationale"));
+    const notes = strs(it["option_by_option_v4"] ?? it["optionExplanations"]);
+    if (!notes.length) out.push(R("no-notes", "No choice-by-choice rationale"));
+    else if (notes.length !== opts.length) out.push(S("notes-count", "Per-choice notes do not match the choices"));
+    if (!String(it["explanation"] ?? "").trim() && !texts.length && !notes.length) out.push(S("no-explanation", "No answer rationale"));
     if (DOSE.test(opts.join(" "))) out.push(R("dose-check", "Contains a dose: manual safety check"));
   } else out.push(...stationFlags(f, it));
   out.push(...sourceFlags(it));

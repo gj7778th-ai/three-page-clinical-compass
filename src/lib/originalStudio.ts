@@ -21,13 +21,29 @@ export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
   const rows: Record<string, unknown>[] = await response.json();
   if (fmt === 'stamps') {
     // Owner 11 Dec 2026: rural GP opening and three clear viva questions; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[] }>> : {})).catch(() => ({}));
-    return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks } : row, fmt); });
+    const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>> : {})).catch(() => ({}));
+    return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[]; marking?: import('./exam-types').RubricItem[] }>)[String(row['id'])]; return originalItem(o ? { ...row, ...o, id: row['id'], original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks, rewriteMarking: o.marking } : row, fmt); });
+  }
+  if (fmt === 'cce') {
+    // Authored rubrics preserve the original case identifiers.
+    const rw = await fetch('/exam-studio/cce-original-rewrite.json').then(r => r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {}).catch(() => ({}));
+    return rows.map(row => {
+      const patch = (rw as Record<string, Record<string, unknown>>)[String(row['id'])];
+      return originalItem(patch ? { ...row, ...patch, id: row['id'], original_brief: row['brief'] } : row, fmt);
+    });
   }
   if (fmt === 'kfp') {
-    // Owner 12 Dec 2026: one-line originals show their expanded case; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
-    return rows.map((row) => { const o = (rw as Record<string, { scenario: string }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario } : row, fmt); });
+    // Reviewed KFP case and feedback patches preserve the source row and its identifier.
+    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {})).catch(() => ({}));
+    return rows.map((row) => { const o = (rw as Record<string, Record<string, unknown>>)[String(row['id'])]; return originalItem(o ? { ...row, ...o, id: row['id'], original_scenario: row['scenario'] } : row, fmt); });
+  }
+  if (fmt === 'osce') {
+    // Reviewed expansion drafts are keyed by stable original station ID; preserve raw source and exam tags.
+    const rw = await fetch('/exam-studio/osce-scenario-expansions.json').then(r => r.ok ? r.json() as Promise<Record<string, Record<string, unknown>>> : {}).catch(() => ({}));
+    return rows.map(row => {
+      const patch = (rw as Record<string, Record<string, unknown>>)[String(row['id'])];
+      return originalItem(patch ? { ...row, ...patch, id: row['id'], exams: row['exams'], original_scenario: row['scenario'] } : row, fmt);
+    });
   }
   if (fmt === 'emq') {
     // 15 Dec 2026: original sets that used one case twice with two keys get one stage sentence per copy; the source file stays byte-preserved.

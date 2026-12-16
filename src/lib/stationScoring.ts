@@ -71,12 +71,13 @@ export function buildChecklist(it: Record<string, unknown>): CheckItem[] {
     } else if (String(row).trim()) out.push({ domain: "Checklist", text: String(row), marks: 1, vital: false });
   }
   if (!out.length) {
-    for (const t of list(it["tasks"] ?? it["candidate_tasks"])) out.push({ domain: "Task", text: String(t), marks: 2, vital: false });
     for (const t of list(it["examiner_essentials"] ?? it["answer_key_points"])) out.push({ domain: "Essential", text: String(t), marks: 2, vital: false });
   }
   for (const e of list(it["critical_errors"] ?? it["critical_error"])) {
-    const t = String(e).replace(/^(delays or omits|fails? to|failure to|omits|missing)[:\s]*/i, "");
-    if (t.trim()) out.push({ domain: "Critical safety step", text: t, marks: 3, vital: true });
+    // Only explicit omissions can be converted into positive suggested actions.
+    // Unsafe commission errors must never become rewarded checklist entries.
+    const m = /^(delays or omits|fails? to|failure to|omits|missing)[:\s]+(.+)$/i.exec(String(e).trim());
+    if (m?.[2]?.trim()) out.push({ domain: "Critical safety step", text: m[2].trim(), marks: 3, vital: true });
   }
   return out.filter((c) => terms(c.text).length > 0);
 }
@@ -99,8 +100,7 @@ export function markStation(items: CheckItem[], answer: string): StationResult {
 export function stagedPrompt(r: StationResult): string | null {
   const c = r.criticalMissed[0] ?? r.missed[0];
   if (!c) return null;
-  const hint = terms(c.text).slice(0, 3).join(", ");
-  return `Examiner: "Before we move on — what else would you do now? Think about ${hint}."`;
+  return `Examiner: "Before we move on — what else would you do now? Consider whether any essential safety step is missing."`;
 }
 
 export type StationRubric = {
@@ -132,7 +132,7 @@ export function buildStationRubric(it: Record<string, unknown>): StationRubric {
   const uniq = points.filter((p) => { const k = p.text.toLowerCase(); if (!terms(p.text).length || seen.has(k)) return false; seen.add(k); return true; });
 
   const groups = tasks.length ? tasks : ["Station requirements"];
-  const byTask: StationRubric["checklist"][] = groups.map((t, i) => tasks.length ? [{ criterion: `Addresses the task: ${t}`, marks: 2, detail: "", group: `Task ${i + 1}` }] : []);
+  const byTask: StationRubric["checklist"][] = groups.map(() => []);
   uniq.forEach((p, idx) => {
     let best = -1, bestCov = 0;
     groups.forEach((t, i) => { const cv = coverage(p.text, t) + coverage(t, p.text); if (cv > bestCov) { bestCov = cv; best = i; } });
@@ -140,7 +140,8 @@ export function buildStationRubric(it: Record<string, unknown>): StationRubric {
     byTask[i]!.push({ criterion: p.text, marks: p.marks, detail: p.domain, group: tasks.length ? `Task ${i + 1}` : "Station requirements" });
   });
   const crit = list(it["critical_errors"] ?? it["critical_error"]).map(String).map((e) => e.trim()).filter(Boolean);
-  const checklist = [...byTask.flat(), ...crit.map((e) => ({ criterion: e.replace(/^(delays or omits|inappropriately substitutes)[:\s]*/i, (m) => m), marks: 3, detail: "Critical safety step — missing it fails the station", group: "Critical safety steps" }))];
+  // Keep critical errors as separate manual-review warnings, not positively scored behaviours.
+  const checklist = byTask.flat();
 
   const modelAnswer = [str(it["model_answer"]), str(it["model_answer_brief"]), str(it["reasoned_answer"]), str(it["answer_explanation"])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join("\n\n")
     || (list(it["examiner_essentials"] ?? it["answer_key_points"]).map((t) => `• ${String(t)}`).join("\n"));
@@ -155,6 +156,6 @@ export function buildStationRubric(it: Record<string, unknown>): StationRubric {
     criticalErrors: crit.map((c) => `• ${c}`).join("\n"),
     modelAnswer,
     caseSummary: summary,
-    hasGuide: uniq.length + crit.length > 0 || Boolean(modelAnswer),
+    hasGuide: uniq.length > 0,
   };
 }

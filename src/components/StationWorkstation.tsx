@@ -35,10 +35,20 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
   const labs = Array.isArray(it["lab_report"]) ? (it["lab_report"] as { test?: string; result?: unknown; unit?: string; range?: string; flag?: string }[]) : [];
   const [showLabs, setShowLabs] = useState(false);
 
-  const saveKey = `gp_atlas_workstation_v1_${String(it["id"] ?? "")}`;
-  const loaded = useRef(false);
-  useEffect(() => { loaded.current = false; setAnswer(loadSaved<string>(saveKey, "")); loaded.current = true; }, [saveKey]);
-  useEffect(() => { if (loaded.current) saveNow(saveKey, answer); }, [answer, saveKey]);
+  const stationId = String(it["id"] ?? it["sid"] ?? "");
+  const saveKey = stationId ? `gp_atlas_workstation_v1_${stationId}` : "";
+  const [loadedKey, setLoadedKey] = useState("");
+  useEffect(() => {
+    if (timer.current) clearInterval(timer.current);
+    setStarted(false); setLeft(0); setStage(0); setResult(null); setNudge(null);
+    setShownPrompts(0); setShowFindings(false); setShowLabs(false);
+    setAnswer(saveKey ? loadSaved<string>(saveKey, "") : "");
+    setLoadedKey(saveKey);
+    return () => { if (timer.current) clearInterval(timer.current); };
+  }, [saveKey]);
+  useEffect(() => {
+    if (saveKey && loadedKey === saveKey) saveNow(saveKey, answer);
+  }, [answer, loadedKey, saveKey]);
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
   useEffect(() => { if (started && left === 0 && stage < 2) finish(); }, [left, started]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -107,7 +117,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
       </>)}
       {result && (
         <div className="space-y-2 rounded-md border bg-card p-3">
-          <p className="text-base font-bold">Score {result.score} / {result.total} ({result.pct}%) {result.criticalMissed.length ? `· ${result.criticalMissed.length} critical step(s) missed` : "· no critical errors"}</p>
+          <p className="text-base font-bold">Practice keyword coverage {result.score} / {result.total} ({result.pct}%) {result.criticalMissed.length ? `· ${result.criticalMissed.length} possible safety omissions` : "· safety requires manual review"}</p>
           <table className="w-full text-left"><thead><tr><th>Domain</th><th>Marks</th></tr></thead><tbody>
             {Object.entries(result.byDomain).map(([d, v]) => <tr key={d}><td>{d}</td><td>{v.got} / {v.of}</td></tr>)}</tbody></table>
           <ul className="space-y-1">{checklist.map((c, i) => { const ok = result.met.includes(c); return (

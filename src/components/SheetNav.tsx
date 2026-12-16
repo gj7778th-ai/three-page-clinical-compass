@@ -14,10 +14,10 @@ export function SheetNav({ items, slug, route, back, backLabel }: { items: Item[
     <nav aria-label="Sheet navigation" className="no-print my-3 flex flex-wrap items-center gap-2">
       <Link to={back as never} className={btn}>← {backLabel}</Link>
       <BackToChapter className={btn} />
-      <Link to="/book" className={btn}>📚 Book</Link>
-      <span className="ml-auto flex flex-wrap gap-2">
-        {prev && <Link to={route} params={{ slug: prev.slug }} className={btn} title={prev.title}>‹ Previous</Link>}
-        {next && <Link to={route} params={{ slug: next.slug }} className={btn} title={next.title}>Next ›</Link>}
+      <Link to="/book" className={btn}>Book</Link>
+      <span className="flex flex-wrap gap-2 sm:ml-auto">
+        {prev && <Link to={route} params={{ slug: prev.slug }} className={btn} title={prev.title} aria-label={`Previous: ${prev.title}`}>‹ Previous</Link>}
+        {next && <Link to={route} params={{ slug: next.slug }} className={btn} title={next.title} aria-label={`Next: ${next.title}`}>Next ›</Link>}
       </span>
     </nav>
   );

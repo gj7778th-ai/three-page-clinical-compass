@@ -12,6 +12,7 @@ import { readProgress, recordAttempt, toggleBookmark, scoreEmq , adaptiveLevel, 
 import { QUESTION_TASKS, matchesTask } from "@/lib/questionTasks";
 import { EXAM_BANKS, bankById, inBank, bankMembership, banksForFormat } from "@/lib/examBanks";
 import { DIFFICULTY_TARGET_NOTE } from "@/lib/examProfiles";
+import { osceTrainingLevel } from "@/lib/osceTrainingLevel";
 import { FORMATS, LEVELS, TARGETS, EXAMS_WORLDWIDE, loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick, type Format, type Item, type StudioIndex } from "@/lib/examStudio";
 
 export const Route = createFileRoute("/exam-studio")({
@@ -25,8 +26,8 @@ export const Route = createFileRoute("/exam-studio")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>): { fmt?: string; exam?: string; q?: string; task?: string; topic?: string; level?: string; only?: string; page?: number } => {
-    const fields = Object.fromEntries(["fmt", "exam", "q", "task", "topic", "level", "only"].flatMap((key) => typeof s[key] === "string" ? [[key, s[key]]] : []));
+  validateSearch: (s: Record<string, unknown>): { fmt?: string; exam?: string; q?: string; task?: string; topic?: string; level?: string; only?: string; training?: string; page?: number } => {
+    const fields = Object.fromEntries(["fmt", "exam", "q", "task", "topic", "level", "only", "training"].flatMap((key) => typeof s[key] === "string" ? [[key, s[key]]] : []));
     return { ...fields, ...(Number.isFinite(Number(s["page"])) ? { page: Math.max(0, Math.floor(Number(s["page"]))) } : {}) };
   },
   component: () => <ExamLock><Studio /></ExamLock>,
@@ -55,7 +56,8 @@ function Studio() {
     update({ exam: next, fmt: selected && !selected.formats.includes(fmt) ? selected.formats[0] ?? "mcq" : fmt, topic: "all", task: "all" });
   };
   const topicOf = (i: Item) => String(i["topic"] ?? "").trim().toLowerCase();
-  const bankItems = useMemo(() => (items ?? []).filter((i) => !bank || inBank(bank, fmt, i)), [items, bank, fmt]);
+  const training = fmt === "osce" ? search.training ?? "all" : "all";
+  const bankItems = useMemo(() => (items ?? []).filter((i) => (!bank || inBank(bank, fmt, i)) && (training === "all" || osceTrainingLevel(i) === training)), [items, bank, fmt, training]);
   const topics = useMemo(() => [...new Set(bankItems.map(topicOf).filter((t) => t && !t.includes("all themes")))].sort(), [bankItems]);
   const taskCounts = useMemo(() => Object.fromEntries(QUESTION_TASKS.map(([id]) => [id, bankItems.filter((i) => matchesTask(i, id)).length])), [bankItems]);
   const [prog, setProg] = useState<ReturnType<typeof readProgress> | null>(null);
@@ -69,11 +71,11 @@ function Studio() {
     loadFormat(fmt, idx.formats[fmt].chunks).then((next) => { if (!cancelled) { setItems(next); setLoadedFormat(fmt); } }).catch(() => { if (!cancelled) setError("Could not load these questions."); });
     return () => { cancelled = true; };
   }, [idx, fmt]);
-  const shown = useMemo(() => (items ?? []).filter((i) => (!bank || inBank(bank, fmt, i)) && (level === "all" || i.level === level)
+  const shown = useMemo(() => bankItems.filter((i) => (level === "all" || i.level === level)
     && matchesTask(i, qtype)
     && (topic === "all" || topicOf(i) === topic)
     && (only === "all" || (only === "wrong" ? (prog?.attempts[i.sid]?.score ?? 1) < 1 : only === "bookmarked" ? prog?.bookmarks.includes(i.sid) : !prog?.attempts[i.sid]))
-    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [items, level, q, qtype, topic, only, prog, bank, fmt]);
+    && (!q || JSON.stringify(i).toLowerCase().includes(q.toLowerCase()))), [bankItems, level, q, qtype, topic, only, prog, bank, fmt]);
   const adaptive = level === "all" && (only === "all" || only === "new") && (fmt === "mcq" || fmt === "kfp" || fmt === "emq");
   const adaptiveNow = useMemo(() => adaptiveLevel(Object.values(prog?.attempts ?? {}).filter((a) => a.format === fmt)), [prog, fmt]);
   const ordered = useMemo(() => (adaptive ? adaptiveOrder(shown, adaptiveNow, (sid) => !!prog?.attempts[sid]) : shown), [adaptive, shown, adaptiveNow, prog]);
@@ -123,6 +125,7 @@ function Studio() {
           <Link to="/exam-studio/cbd" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🗂️</div><div className="mt-1 font-display font-bold">CBD</div><div className="text-xs opacity-80">Case-based discussion</div><div className="mt-2 text-xs font-semibold opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🎙️</div><div className="mt-1 font-display font-bold">PESCI</div><div className="text-xs opacity-80">Pre-employment structured clinical interview</div><div className="mt-2 text-xs font-semibold opacity-80">100 interviews</div></Link>
         </div>
+        {fmt === "osce" && <p className="mt-2 text-xs text-muted-foreground">OSCE training allocation: 150 designated licensing cases; the remaining stations are postgraduate rewrite targets. Allocation is not proof of clinical review or college endorsement.</p>}
         {fmt === "kfp" && <KfpPractice filteredItems={loadedFormat === fmt ? ordered : null} />}
         <p className="mt-2 text-xs text-muted-foreground">Levels in this format: {LEVELS.map((l) => `${l} ${idx.formats[fmt].levels[l] ?? 0}`).join(" · ")} These levels are bank labels shared 40 / 40 / 20, not a calibrated or official difficulty. {DIFFICULTY_TARGET_NOTE}</p>
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,14rem)_auto_auto_auto]">
@@ -133,6 +136,7 @@ function Studio() {
           <select aria-label="Topic" value={topic} onChange={(e) => { update({ topic: e.target.value }); }} className="w-full min-w-0 rounded-lg border bg-card px-3 py-2 capitalize">
             <option value="all">All topics</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
+          {fmt === "osce" && <select aria-label="OSCE training standard" value={training} onChange={(e) => update({ training: e.target.value, topic: "all", task: "all" })} className="rounded-lg border bg-card px-3 py-2"><option value="all">All OSCE standards</option><option value="licensing">AMC / PLAB licensing – 150 designated cases</option><option value="postgraduate">Postgraduate – advanced rewrite targets</option></select>}
           <select aria-label="Difficulty level" value={level} onChange={(e) => { update({ level: e.target.value }); }} className="rounded-lg border bg-card px-3 py-2">
             <option value="all">All levels</option>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
