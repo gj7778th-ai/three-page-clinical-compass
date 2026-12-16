@@ -442,6 +442,18 @@
   {
    "group": "Aboriginal and Torres Strait Islander doctors",
    "advice": "Use culturally safe, confidential supports and consider broader community and family responsibilities affecting rest and recovery."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter if needed and explain confidentiality, particularly where concerns about career or visa implications may affect disclosure."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about disability-related fatigue, accessibility needs and workplace adjustments; assess new or worsening fatigue rather than assuming it is due to a disability."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide an inclusive, confidential assessment and ask about workplace discrimination or stress if relevant, without assuming these are the cause of fatigue."
   }
  ],
  "patientEducation": [
@@ -836,5 +848,425 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Insufficient sleep syndrome, Anaemia, Depression",
+   "clue": "Ask about sleep disruption, blood loss and mood; consider pregnancy testing when appropriate and assess perinatal safety.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman with heavy menstrual bleeding",
+   "ddx": "Anaemia",
+   "clue": "Ask about menstrual blood loss and check full blood count and ferritin if indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication adverse effect, Obstructive sleep apnoea, Delirium",
+   "clue": "Review sedating medicines and assess new fluctuating inattention urgently rather than attributing it to ageing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Healthcare work involving night shifts or on-call duties",
+   "ddx": "Insufficient sleep syndrome, Shift-work disorder, Burnout",
+   "clue": "Review actual sleep, roster, breaks and commute; immediately hand over unsafe duties.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you had a near-miss, microsleep or difficulty making a safe decision today?",
+    "answers": [
+     {
+      "answer": "Yes, or I am struggling to stay awake",
+      "pointsTo": "Immediate impairment",
+      "why": "Stop safety-critical work, arrange handover and safe transport, and seek same-day assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does your alertness improve after several days of adequate sleep?",
+    "answers": [
+     {
+      "answer": "Yes, substantially",
+      "pointsTo": "Insufficient sleep syndrome",
+      "why": "Recovery with adequate sleep opportunity supports sleep restriction as a contributor."
+     },
+     {
+      "answer": "No, I still fall asleep unintentionally",
+      "pointsTo": "Obstructive sleep apnoea or narcolepsy",
+      "why": "Persistent sleepiness despite adequate sleep warrants sleep assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is sleepiness or difficulty sleeping closely linked to night shifts or rotating shifts?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Shift-work disorder",
+      "why": "A reproducible relationship with the work schedule suggests circadian disruption."
+     }
+    ]
+   },
+   {
+    "q": "Have you had low mood or loss of interest, or thoughts of ending your life?",
+    "answers": [
+     {
+      "answer": "Persistent low mood or loss of interest",
+      "pointsTo": "Depression",
+      "why": "Assess depressive symptoms, function and suicide risk directly."
+     },
+     {
+      "answer": "Current intent or a plan",
+      "pointsTo": "Immediate suicide risk",
+      "why": "Arrange emergency assessment and do not leave the person alone."
+     }
+    ]
+   },
+   {
+    "q": "Have alcohol, other substances or medicines changed recently?",
+    "answers": [
+     {
+      "answer": "Sedation followed a new medicine or dose increase",
+      "pointsTo": "Medication adverse effect",
+      "why": "The timing may identify a reversible cause of impairment."
+     },
+     {
+      "answer": "Intoxication or withdrawal symptoms are present",
+      "pointsTo": "Alcohol or other substance-related impairment",
+      "why": "Immediate safety assessment and potentially supervised withdrawal are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Sleep diary and roster review",
+    "why": "Assess sleep opportunity and its relationship to symptoms.",
+    "positive": "Repeated short sleep or sleepiness and insomnia linked to shifts.",
+    "changes": "Guides protected sleep, roster changes and sleep-service referral."
+   },
+   {
+    "test": "Epworth Sleepiness Scale",
+    "why": "Quantify reported daytime sleep propensity; it does not establish fitness for work.",
+    "positive": "Elevated score or reported unintentional sleep episodes.",
+    "changes": "Supports further sleep assessment; unsafe sleepiness requires action regardless of score."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Investigate suspected obstructive sleep apnoea.",
+    "positive": "Obstructive respiratory events on a sleep apnoea test or polysomnography.",
+    "changes": "Guides sleep-service treatment, including CPAP where appropriate."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate fatigue with suspected anaemia or iron deficiency.",
+    "positive": "Low haemoglobin and low ferritin in iron deficiency anaemia.",
+    "changes": "Treat iron deficiency and investigate its cause, including blood loss."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate symptoms suggestive of hypothyroidism.",
+    "positive": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "changes": "Supports thyroid hormone replacement and follow-up."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Rapidly assess acute confusion or reduced alertness.",
+    "positive": "Low glucose during symptoms.",
+    "changes": "Requires immediate glucose treatment and reassessment."
+   },
+   {
+    "test": "Depression assessment and direct suicide enquiry",
+    "why": "Identify depressive symptoms and immediate safety needs.",
+    "positive": "Persistent depressed mood or anhedonia; suicidal intent or planning indicates acute risk.",
+    "changes": "Guides psychological treatment, follow-up and urgent mental health escalation."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Assess if pregnancy is possible and the result would change care.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Guides pregnancy-specific assessment and medicine choices."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Insufficient sleep syndrome",
+    "features": "Repeated curtailed sleep, unintended dozing and impaired attention.",
+    "discriminator": "Alertness improves with sustained adequate sleep opportunity.",
+    "tests": "Sleep diary and roster review.",
+    "expected": "Consistently shortened sleep with recovery when sleep is extended.",
+    "management": "Protect sleep opportunity, reduce excessive hours and arrange breaks; no routine medicine.",
+    "disposition": "Stop unsafe duties now; independent GP review within days."
+   },
+   {
+    "tier": "common",
+    "condition": "Shift-work disorder",
+    "features": "Insomnia when trying to sleep and excessive sleepiness during night or rotating shifts.",
+    "discriminator": "Symptoms track the shift schedule and improve away from it.",
+    "tests": "Sleep diary and roster review.",
+    "expected": "Sleep disruption and sleepiness temporally related to work hours.",
+    "management": "Modify roster, protect daytime sleep and plan light exposure and naps.",
+    "disposition": "GP review within days; refer to sleep or occupational physician if persistent or severe."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or anhedonia, guilt, impaired concentration and sleep or appetite change.",
+    "discriminator": "Loss of pleasure and mood symptoms extend beyond work.",
+    "tests": "Clinical mental health and suicide assessment; PHQ-9 may support monitoring.",
+    "expected": "Depressive symptoms with functional impairment; suicidal thoughts may be disclosed.",
+    "management": "Offer psychological therapy; consider sertraline 50 mg orally daily when indicated, with early monitoring.",
+    "disposition": "GP review within 1–2 weeks after treatment starts; ED or acute mental health service immediately for current suicidal intent or inability to maintain safety."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol or other substance-related impairment",
+    "features": "Fluctuating alertness, slurred speech, impaired coordination or withdrawal symptoms.",
+    "discriminator": "Impairment or withdrawal follows substance use, reduction or cessation.",
+    "tests": "Clinical assessment; toxicology only when indicated and with appropriate consent and policy.",
+    "expected": "Findings consistent with intoxication or withdrawal; toxicology may identify an implicated substance.",
+    "management": "Stop clinical duties; arrange supervised withdrawal when indicated and alcohol and other drug support.",
+    "disposition": "Same-day assessment; ED for overdose, severe withdrawal, confusion or seizures."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication adverse effect",
+    "features": "Daytime sedation, slowed reactions or impaired concentration after a sedating medicine.",
+    "discriminator": "Symptoms begin or worsen after starting, increasing or combining a relevant medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Temporal relationship between medicine exposure and impairment.",
+    "management": "Review the implicated medicine and interactions; reduce, substitute or taper with the prescriber as appropriate.",
+    "disposition": "Same-day review if currently impaired; reassess alertness within days after changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed breathing pauses, unrefreshing sleep and daytime sleepiness.",
+    "discriminator": "Witnessed apnoeas or gasping during sleep.",
+    "tests": "Sleep apnoea test or polysomnography.",
+    "expected": "Recurrent obstructive respiratory events during sleep.",
+    "management": "Arrange sleep-service assessment; CPAP where indicated and avoid alcohol or sedatives before sleep.",
+    "disposition": "Prompt sleep physician referral for severe sleepiness; no driving or safety-critical work while impaired."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Anaemia",
+    "features": "Reduced exercise tolerance, pallor, exertional breathlessness or heavy menstrual blood loss.",
+    "discriminator": "Low haemoglobin establishes anaemia; low ferritin identifies iron deficiency.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin; low ferritin if iron deficient.",
+    "management": "Investigate the cause; for confirmed iron deficiency, ferrous sulfate providing 105 mg elemental iron orally daily if tolerated.",
+    "disposition": "GP review of results and response within 2–4 weeks; urgent assessment for severe symptoms or active major bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin, weight gain and slowed thinking.",
+    "discriminator": "Elevated TSH with low free T4 indicates overt primary hypothyroidism.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4.",
+    "management": "Start levothyroxine orally, individualising dose for age and cardiac disease; recheck thyroid function in 6–8 weeks.",
+    "disposition": "GP review with results; urgent hospital assessment if severe deterioration or reduced consciousness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Narcolepsy",
+    "features": "Recurrent irresistible sleep episodes, sleep paralysis or hallucinations around sleep.",
+    "discriminator": "Cataplexy: brief emotion-triggered loss of muscle tone with preserved awareness.",
+    "tests": "Sleep specialist assessment, overnight polysomnography and multiple sleep latency testing when appropriate.",
+    "expected": "Short sleep latencies and sleep-onset REM periods on specialist testing.",
+    "management": "Scheduled naps and specialist-directed treatment; avoid safety-critical tasks while sleepy.",
+    "disposition": "Prompt sleep physician referral; no driving until assessed and safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute fluctuating confusion, inattention and altered awareness.",
+    "discriminator": "New inability to sustain attention with an acute or fluctuating course.",
+    "tests": "Clinical assessment of attention and consciousness; targeted tests for the precipitating cause.",
+    "expected": "Acute inattention with fluctuating cognition; targeted tests may identify a cause.",
+    "management": "Urgently assess and treat the precipitating cause, support orientation and maintain safety.",
+    "disposition": "Emergency department immediately; call 000 for reduced consciousness or unsafe deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, confusion or unusual behaviour.",
+    "discriminator": "Symptoms coincide with low glucose and improve after glucose correction.",
+    "tests": "Immediate capillary glucose.",
+    "expected": "Low glucose during symptoms.",
+    "management": "If conscious and able to swallow, give fast-acting oral glucose and recheck; if unable to swallow, call 000 and arrange emergency treatment.",
+    "disposition": "Urgent same-day assessment; ED or 000 if severe, recurrent or not rapidly resolving."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Burnout",
+    "features": "Work-related emotional exhaustion, cynicism or detachment and reduced sense of effectiveness.",
+    "discriminator": "Symptoms are closely linked to occupational stress and may not resolve after a single day off.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Work-related exhaustion and detachment with functional impact.",
+    "management": "Reduce workload, address workplace drivers, arrange supervision and offer psychological support.",
+    "disposition": "GP review within days if clinical function is affected; occupational health referral for duty and roster changes."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise and review response",
+    "adverse": "Nausea, insomnia or somnolence, sexual dysfunction, hyponatraemia and early agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor; assess for bipolar disorder and interactions before prescribing.",
+    "monitoring": "Mood, suicidality, adverse effects and functional safety; sodium if at risk of hyponatraemia.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "105 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise according to haemoglobin, ferritin and cause",
+    "adverse": "Nausea, constipation, abdominal discomfort and dark stools.",
+    "contraindications": "Iron overload.",
+    "monitoring": "Haemoglobin, ferritin, tolerance and investigation of the cause of iron deficiency.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Stop clinical work immediately if judgement, alertness or coordination is unsafe; notify a senior colleague and arrange a safe handover.",
+    "Call 000 for reduced consciousness, seizure, collapse, new focal neurological deficit, severe withdrawal or overdose.",
+    "For current suicidal intent or a plan, do not leave the person alone; arrange emergency assessment.",
+    "Do not drive while significantly sleepy or impaired; arrange safe transport."
+   ],
+   "amber": [
+    "Arrange same-day independent assessment for current impairment, near-misses, concerning substance use or marked deterioration.",
+    "Seek prompt sleep assessment for unintended sleep episodes or persistent sleepiness despite adequate sleep.",
+    "Escalate if fatigue persists despite rest, modified duties or treatment, or if patient safety remains uncertain."
+   ],
+   "green": [
+    "Arrange GP review within days after duty cessation and agree on a recovery and return-to-work plan.",
+    "Record sleep, shifts, naps and symptoms; arrange protected sleep and breaks.",
+    "Use confidential doctor-health and occupational supports; seek help early if symptoms recur."
+   ]
+  },
+  "pearls": [
+   "Fitness for duty is a functional safety judgement, not an Epworth score or a diagnosis alone.",
+   "A fatigued doctor should hand over active clinical responsibilities before leaving and should not drive home while impaired.",
+   "Use an independent treating GP rather than self-prescribing; discuss confidentiality and applicable mandatory notification obligations in the relevant jurisdiction.",
+   "Near-misses need appropriate patient-safety review and documentation without including unnecessary sensitive health details in workplace records.",
+   "Target investigations to the history and examination; fatigue may have more than one contributing cause."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Insufficient sleep syndrome, Anaemia, Depression",
+    "clue": "Ask about sleep disruption, blood loss and mood; consider pregnancy testing when appropriate and assess perinatal safety."
+   },
+   {
+    "variant": "Adult woman with heavy menstrual bleeding",
+    "ddx": "Anaemia",
+    "clue": "Ask about menstrual blood loss and check full blood count and ferritin if indicated."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication adverse effect, Obstructive sleep apnoea, Delirium",
+    "clue": "Review sedating medicines and assess new fluctuating inattention urgently rather than attributing it to ageing."
+   },
+   {
+    "variant": "Healthcare work involving night shifts or on-call duties",
+    "ddx": "Insufficient sleep syndrome, Shift-work disorder, Burnout",
+    "clue": "Review actual sleep, roster, breaks and commute; immediately hand over unsafe duties."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate function",
+    "q": "What errors, near-misses, missed results or difficulty prescribing, escalating or performing procedures have you noticed, and are you working now?",
+    "why": "Identifies immediate patient-safety risk and need for handover."
+   },
+   {
+    "area": "Sleepiness and transport",
+    "q": "Have you nodded off during consultations, had microsleeps, or struggled to stay awake while driving home?",
+    "why": "Identifies unsafe sleepiness and transport risk."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the fatigue start, is it constant or episodic, and has it worsened or appeared suddenly?",
+    "why": "Distinguishes gradual sleep debt from acute illness or fluctuating impairment."
+   },
+   {
+    "area": "Sleep quantity",
+    "q": "Over the past two weeks, how many hours have you actually slept between shifts and on days off, including naps?",
+    "why": "Assesses cumulative sleep restriction and recovery."
+   },
+   {
+    "area": "Roster and circadian triggers",
+    "q": "What are your shift lengths, consecutive nights, on-call interruptions, breaks and commute time?",
+    "why": "Identifies modifiable fatigue and circadian pressures."
+   },
+   {
+    "area": "Sleep quality",
+    "q": "Do you snore, gasp, stop breathing in sleep, wake with headaches or remain unrefreshed despite enough time in bed?",
+    "why": "Identifies possible obstructive sleep apnoea."
+   },
+   {
+    "area": "Unusual sleep symptoms",
+    "q": "Do you have irresistible sleep attacks, sleep paralysis or brief weakness triggered by laughter or emotion?",
+    "why": "Screens for narcolepsy and cataplexy."
+   },
+   {
+    "area": "Mood and suicide",
+    "q": "Have you lost interest or felt persistently low, hopeless or guilty; have you thought about suicide, made a plan or taken steps toward it?",
+    "why": "Assesses depression and immediate suicide risk."
+   },
+   {
+    "area": "Work-related distress",
+    "q": "Do you feel emotionally exhausted, detached from patients or unable to recover after time away from work?",
+    "why": "Identifies work-related burnout and functional impact."
+   },
+   {
+    "area": "Alcohol and other substances",
+    "q": "What alcohol, cannabis, stimulants or other substances do you use, how much and when was the last use; have you had withdrawal symptoms?",
+    "why": "Identifies intoxication, sleep disruption and withdrawal risk."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have you started or changed sleeping tablets, opioids, antihistamines or other medicines, and when do you take them relative to work?",
+    "why": "Identifies medication-related sedation and interactions."
+   },
+   {
+    "area": "Physical symptoms",
+    "q": "Have you noticed breathlessness, pallor, heavy bleeding, cold intolerance, constipation, thirst, weight change, fever or night sweats?",
+    "why": "Directs examination and targeted tests for medical causes."
+   },
+   {
+    "area": "Acute confusion and glucose",
+    "q": "Has anyone noticed sudden confusion, fluctuating attention, sweating or tremor; do you use glucose-lowering medicines?",
+    "why": "Identifies delirium or hypoglycaemia requiring urgent assessment."
+   },
+   {
+    "area": "Pregnancy and sleep demands",
+    "q": "Could you be pregnant, or have recent childbirth, feeding or caring responsibilities disrupted your sleep?",
+    "why": "Changes the assessment of anaemia, mood, sleep and medicine safety."
+   },
+   {
+    "area": "Support and practical safety",
+    "q": "Who can take over your clinical duties, help you get home safely and support an independent GP review?",
+    "why": "Makes the immediate safety plan achievable."
+   }
+  ]
  }
 }

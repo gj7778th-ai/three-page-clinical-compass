@@ -560,6 +560,22 @@
   {
    "group": "Trauma or family violence history",
    "advice": "Use consent at every step, offer control over examination and attendance of support people, and avoid retraumatising questioning."
+  },
+  {
+   "group": "Children",
+   "advice": "For a pregnant or parenting young person, assess decision-making capacity and explain confidentiality and its limits. Consider safeguarding concerns, including sexual abuse, and follow relevant mandatory reporting requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly for sensitive discussions. Ask about preferred practices around pregnancy, birth, feeding and postnatal recovery without assuming preferences from cultural background."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask what communication, physical access or examination adjustments are needed, and involve chosen supporters at the person's request. Support the person's own decision-making and seek consent directly."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about and use the person's name, pronouns and preferred terms for their body, parenting and infant feeding. Include partners or chosen family as requested, and protect privacy when discussing reproductive history and care."
   }
  ],
  "patientEducation": [
@@ -913,5 +929,464 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pre-eclampsia or postpartum hypertension, Gestational diabetes, Postpartum infection or endometritis, Postpartum psychosis, Maternal cardiomyopathy",
+   "clue": "Ask gestation or time since birth; measure BP and assess urgent maternal symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Neonatal sepsis, Breastfeeding or lactation difficulties",
+   "clue": "Assess feeding, weight, temperature, alertness, colour and breathing; an unwell newborn needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Pre-eclampsia or postpartum hypertension, Postpartum infection or endometritis, Neonatal sepsis",
+   "clue": "Agree on local assessment, transport and emergency transfer plans early because distance may delay care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would help your maternity care feel culturally safe, and who would you like involved?",
+    "answers": [
+     {
+      "answer": "I want family, an Aboriginal health worker or a particular clinician involved.",
+      "pointsTo": "Need for culturally safe maternity continuity rather than disease-specific care",
+      "why": "The person’s preferences guide communication, consent and coordination."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or how long is it since birth, and do you have a severe headache, visual change or upper abdominal pain?",
+    "answers": [
+     {
+      "answer": "Persistent headache, visual disturbance or upper abdominal pain",
+      "pointsTo": "Pre-eclampsia or postpartum hypertension",
+      "why": "Hypertensive complications can occur before or after birth."
+     }
+    ]
+   },
+   {
+    "q": "Since birth, have you had fever, increasing lower abdominal pain or offensive discharge?",
+    "answers": [
+     {
+      "answer": "Fever with uterine pain or offensive lochia",
+      "pointsTo": "Postpartum infection or endometritis",
+      "why": "This pattern suggests uterine infection and needs urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "How is feeding going, including latch, breast pain and your baby’s wet nappies and weight?",
+    "answers": [
+     {
+      "answer": "Painful latch or poor milk transfer",
+      "pointsTo": "Breastfeeding or lactation difficulties",
+      "why": "A witnessed feed and infant weight assessment can identify ineffective feeding."
+     },
+     {
+      "answer": "A painful red breast with fever",
+      "pointsTo": "Mastitis",
+      "why": "Focal breast inflammation with systemic illness suggests mastitis."
+     }
+    ]
+   },
+   {
+    "q": "How are your mood, sleep and sense of safety? Have you had thoughts of harming yourself or your baby?",
+    "answers": [
+     {
+      "answer": "Persistent low mood, loss of enjoyment or disabling worry",
+      "pointsTo": "Perinatal anxiety or depression",
+      "why": "Symptoms affecting function warrant assessment and support."
+     },
+     {
+      "answer": "New confusion, unusual beliefs or hearing voices after birth",
+      "pointsTo": "Postpartum psychosis",
+      "why": "This is a psychiatric emergency even if the person does not report suicidal thoughts."
+     }
+    ]
+   },
+   {
+    "q": "Is your baby feeding and waking normally, and are there concerns about temperature, colour or breathing?",
+    "answers": [
+     {
+      "answer": "Fever, lethargy, poor feeding or breathing difficulty",
+      "pointsTo": "Neonatal sepsis",
+      "why": "Newborn infection can deteriorate rapidly."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose and timing",
+    "q": "What would you most like help with today, and how many weeks pregnant are you or how long has it been since birth?",
+    "why": "Sets priorities and identifies the relevant stage of care."
+   },
+   {
+    "area": "Culture and communication",
+    "q": "What language, name and terms do you prefer? Would you like a qualified interpreter, Aboriginal health worker or liaison officer?",
+    "why": "Supports communication and culturally safe care without assumptions."
+   },
+   {
+    "area": "Family and consent",
+    "q": "Who would you like present or involved in decisions, and is there anyone with whom you do not want information shared?",
+    "why": "Supports chosen family involvement and privacy."
+   },
+   {
+    "area": "Place and practical access",
+    "q": "Where would you prefer to receive care, give birth or recover, including close to Country? Are transport, accommodation, phone access or family obligations affecting attendance?",
+    "why": "Enables a feasible continuity and transfer plan."
+   },
+   {
+    "area": "Previous experiences",
+    "q": "Has anything in previous healthcare, pregnancy, birth or loss made care feel unsafe? What would help you stay in control of examinations and decisions?",
+    "why": "Guides trauma-informed care and consent."
+   },
+   {
+    "area": "Pregnancy and birth history",
+    "q": "What happened in previous pregnancies and births, including preterm birth, stillbirth, heavy bleeding, high blood pressure, diabetes or caesarean birth?",
+    "why": "Identifies risks that change maternity surveillance."
+   },
+   {
+    "area": "Bleeding and pain",
+    "q": "Have you had vaginal bleeding, clots, abdominal pain or contractions? When did they start, how much bleeding is there, and is it getting worse?",
+    "why": "Identifies possible obstetric bleeding or other urgent complications."
+   },
+   {
+    "area": "Hypertension symptoms",
+    "q": "Have you had a persistent or severe headache, visual changes, upper abdominal pain or a high blood pressure reading before or since birth?",
+    "why": "Screens for pre-eclampsia and postpartum hypertension."
+   },
+   {
+    "area": "Fetal movements",
+    "q": "If you are feeling the baby move, has the usual pattern changed or reduced, and when did you last feel movement?",
+    "why": "A change requires immediate maternity assessment."
+   },
+   {
+    "area": "Infection and recovery",
+    "q": "Since birth, have you had fever or chills, worsening uterine or wound pain, offensive lochia, or breast redness or tenderness?",
+    "why": "Distinguishes focal breast or wound problems from possible uterine infection."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Have you developed new breathlessness, chest pain, fainting, palpitations or one-sided leg pain or swelling? Is breathlessness worse lying flat?",
+    "why": "Screens for thromboembolism and cardiomyopathy."
+   },
+   {
+    "area": "Feeding and baby",
+    "q": "How often is your baby feeding, is latch painful, and how are weight, wet nappies, stools, alertness, colour and breathing?",
+    "why": "Identifies feeding difficulties and neonatal illness."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How have you been feeling and sleeping when you have the chance? Any frightening thoughts, unusual experiences, thoughts of self-harm or concerns about your or your baby’s safety?",
+    "why": "Assesses perinatal mental health and immediate safety."
+   },
+   {
+    "area": "Health and exposures",
+    "q": "What medical conditions, medicines and supplements do you have? Do you smoke or vape, drink alcohol or use other drugs, and would you like support with these?",
+    "why": "Identifies treatable risks and opportunities for non-judgemental support."
+   },
+   {
+    "area": "Safety and support",
+    "q": "When we can speak privately, is anyone making you feel unsafe or controlling your care? Do you have enough food, housing and practical help?",
+    "why": "Identifies family violence and practical needs without compromising privacy."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Blood pressure, urine protein assessment, FBE, creatinine and liver function",
+    "why": "Suspected pre-eclampsia or postpartum hypertension.",
+    "positive": "Elevated blood pressure with proteinuria or maternal organ dysfunction.",
+    "changes": "Urgent maternity assessment; severe symptoms or deterioration require emergency transfer."
+   },
+   {
+    "test": "FBE and ferritin",
+    "why": "Fatigue, pallor, bleeding or risk of iron deficiency.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat iron deficiency, assess the cause and repeat haemoglobin."
+   },
+   {
+    "test": "Pregnancy oral glucose tolerance test",
+    "why": "Screen for gestational diabetes at the recommended time or earlier when indicated.",
+    "positive": "Glucose values meeting pregnancy-specific diagnostic thresholds.",
+    "changes": "Refer for diabetes and maternity care, glucose monitoring and individualised treatment."
+   },
+   {
+    "test": "Observed feed and infant weight assessment",
+    "why": "Painful feeding, suspected poor milk transfer or poor weight gain.",
+    "positive": "Shallow latch, ineffective swallowing or concerning weight trajectory.",
+    "changes": "Arrange feeding support and an infant feeding and weight follow-up plan."
+   },
+   {
+    "test": "Clinical assessment, observations and cultures when indicated",
+    "why": "Fever, uterine tenderness or offensive lochia after birth.",
+    "positive": "Uterine tenderness with fever or offensive lochia supports endometritis; cultures may identify an organism.",
+    "changes": "Urgent hospital assessment and antibiotics; do not delay treatment while awaiting cultures."
+   },
+   {
+    "test": "Compression venous ultrasound",
+    "why": "Suspected deep vein thrombosis with unilateral leg swelling or pain.",
+    "positive": "Non-compressible vein or visualised thrombus.",
+    "changes": "Urgent maternity or hospital management and anticoagulation according to the treating team."
+   },
+   {
+    "test": "ECG, chest imaging and echocardiography as directed by hospital team",
+    "why": "New dyspnoea, orthopnoea or signs of heart failure around birth.",
+    "positive": "Reduced left ventricular systolic function on echocardiography supports peripartum cardiomyopathy.",
+    "changes": "Urgent cardiology and maternity care with heart failure treatment appropriate to pregnancy status."
+   },
+   {
+    "test": "Neonatal clinical assessment and hospital sepsis investigations",
+    "why": "Newborn fever, lethargy, poor feeding or respiratory difficulty.",
+    "positive": "Abnormal observations or positive blood or cerebrospinal fluid culture may support infection; normal initial tests do not exclude it.",
+    "changes": "Emergency neonatal assessment and prompt hospital treatment when sepsis is suspected."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Need for culturally safe maternity continuity rather than disease-specific care",
+    "features": "Request for care reflecting family, language, privacy, Country or previous healthcare experiences.",
+    "discriminator": "The person identifies what feels safe and who should participate; preferences must not be assumed.",
+    "tests": "Clinical assessment – no routine investigations required for the care preference itself.",
+    "expected": "A documented, person-directed care plan.",
+    "management": "Offer an Aboriginal health worker, liaison officer or interpreter if wanted; agree on continuity and share preferences only with consent.",
+    "disposition": "Arrange GP or midwife follow-up within 1–2 weeks, or sooner for clinical concerns."
+   },
+   {
+    "tier": "common",
+    "condition": "Breastfeeding or lactation difficulties",
+    "features": "Painful latch, nipple damage, concern about supply or poor infant weight gain.",
+    "discriminator": "Observed ineffective attachment or milk transfer during a feed.",
+    "tests": "Observe a feed and assess infant weight and hydration.",
+    "expected": "Shallow latch, ineffective swallowing or concerning weight trajectory.",
+    "management": "Offer skilled positioning and attachment support and a feeding plan that reflects the family’s goals.",
+    "disposition": "Lactation or child health review within 1–2 days if transfer or weight is concerning; urgent infant assessment if unwell or dehydrated."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor, reduced exercise tolerance or preceding blood loss.",
+    "discriminator": "Low haemoglobin with depleted iron stores.",
+    "tests": "FBE and ferritin.",
+    "expected": "Low haemoglobin and low ferritin.",
+    "management": "Treat the cause and offer ferrous sulfate 325 mg orally daily or on alternate days if appropriate.",
+    "disposition": "GP review and repeat haemoglobin in 2–4 weeks; urgent hospital assessment if unstable or ongoing heavy bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Perinatal anxiety or depression",
+    "features": "Persistent low mood, loss of enjoyment or excessive worry affecting daily function.",
+    "discriminator": "Symptoms persist beyond transient adjustment and interfere with functioning.",
+    "tests": "Clinical assessment, including safety assessment; offer EPDS as a screening aid.",
+    "expected": "Depressive or anxiety symptoms with functional impact; a positive EPDS supports further assessment.",
+    "management": "Offer culturally appropriate psychological support; consider sertraline 25–50 mg orally daily when indicated after shared decision-making.",
+    "disposition": "GP or perinatal mental health follow-up within days; emergency assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gestational diabetes",
+    "features": "Often asymptomatic; identified on pregnancy glucose testing.",
+    "discriminator": "Abnormal pregnancy-specific glucose tolerance test.",
+    "tests": "Pregnancy oral glucose tolerance test.",
+    "expected": "One or more glucose values meeting pregnancy diagnostic thresholds.",
+    "management": "Arrange glucose monitoring, dietetic support and specialist-directed insulin if needed; insulin dose is individualised.",
+    "disposition": "Refer promptly to maternity diabetes service; arrange postpartum glucose testing and ongoing GP review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mastitis",
+    "features": "Focal painful, red breast area with systemic symptoms such as fever.",
+    "discriminator": "Localised breast inflammation and systemic illness in a lactating person.",
+    "tests": "Clinical diagnosis – no routine investigations required; ultrasound if abscess suspected.",
+    "expected": "Focal erythema and tenderness; a collection on ultrasound suggests abscess.",
+    "management": "Support normal feeding or expression, avoid deep massage, and use paracetamol for pain; if bacterial mastitis is suspected, flucloxacillin 500 mg orally four times daily for 10 days if appropriate.",
+    "disposition": "Review within 24–48 hours; same-day hospital assessment if systemically unwell or abscess suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Postpartum psychosis",
+    "features": "Rapid-onset confusion, mania, delusions or hallucinations after birth.",
+    "discriminator": "New psychotic or manic symptoms, often with marked sleep disturbance, in the early postpartum period.",
+    "tests": "Urgent clinical psychiatric and medical assessment.",
+    "expected": "Psychotic, manic or severely disorganised symptoms on assessment.",
+    "management": "Ensure immediate safety and supervised care; psychiatric team to initiate condition-specific treatment.",
+    "disposition": "Emergency psychiatric assessment immediately; call 000 if immediate danger or safe transport is not possible."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pre-eclampsia or postpartum hypertension",
+    "features": "High blood pressure with persistent headache, visual disturbance or upper abdominal pain during pregnancy or after birth.",
+    "discriminator": "Hypertension with proteinuria or maternal organ dysfunction; proteinuria need not be present.",
+    "tests": "BP, urine protein assessment, FBE, creatinine and liver function.",
+    "expected": "Elevated BP and potentially proteinuria, thrombocytopenia, renal impairment or elevated liver enzymes.",
+    "management": "Arrange urgent maternity assessment; severe hypertension and seizure prevention are managed in hospital.",
+    "disposition": "Immediate maternity assessment; call 000 for seizure, collapse or severe symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postpartum infection or endometritis",
+    "features": "Fever, increasing lower abdominal pain and potentially offensive lochia after birth.",
+    "discriminator": "Uterine tenderness with postpartum systemic illness.",
+    "tests": "Observations and clinical examination; blood cultures and other investigations as directed by the hospital team.",
+    "expected": "Fever and uterine tenderness; cultures may identify an organism.",
+    "management": "Urgent hospital treatment with intravenous antibiotics and fluids as indicated; do not delay transfer for tests.",
+    "disposition": "Same-day hospital assessment; call 000 for rigors with severe illness, confusion or collapse."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "Unilateral painful leg swelling or sudden breathlessness, pleuritic chest pain or haemoptysis.",
+    "discriminator": "New unilateral leg findings suggest deep vein thrombosis; sudden chest symptoms raise concern for pulmonary embolism.",
+    "tests": "Compression venous ultrasound for suspected leg thrombosis; hospital-directed imaging for suspected pulmonary embolism.",
+    "expected": "Venous thrombus on ultrasound or pulmonary arterial clot on appropriate imaging.",
+    "management": "Arrange urgent hospital assessment and anticoagulation as directed by the treating team.",
+    "disposition": "Same-day hospital assessment for suspected leg thrombosis; call 000 for significant breathlessness, chest pain or collapse."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neonatal sepsis",
+    "features": "Poor feeding, lethargy, temperature abnormality or breathing difficulty in a newborn.",
+    "discriminator": "A previously feeding, alert newborn becomes difficult to wake or systemically unwell.",
+    "tests": "Emergency neonatal assessment, observations and hospital-directed cultures.",
+    "expected": "Abnormal clinical observations; cultures may be positive but can initially be negative.",
+    "management": "Prompt hospital assessment and empiric intravenous antibiotics according to neonatal protocol.",
+    "disposition": "Emergency department immediately; call 000 for breathing difficulty, blue colour or reduced responsiveness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Maternal cardiomyopathy",
+    "features": "New breathlessness, fatigue, orthopnoea or oedema in late pregnancy or after birth.",
+    "discriminator": "Progressive breathlessness or orthopnoea rather than uncomplicated pregnancy-related fatigue.",
+    "tests": "Hospital-directed ECG and echocardiography.",
+    "expected": "Echocardiography shows reduced left ventricular systolic function.",
+    "management": "Urgent specialist heart failure treatment tailored to pregnancy or breastfeeding status.",
+    "disposition": "Same-day hospital assessment; call 000 for severe breathlessness, chest pain or collapse."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From at least 1 month before conception until 12 weeks of pregnancy",
+    "adverse": "Usually well tolerated; occasional gastrointestinal upset.",
+    "contraindications": "Higher-dose supplementation may be indicated for specific risk factors.",
+    "monitoring": "Review supplement use and individual risk.",
+    "source": "Australian Pregnancy Care Guidelines"
+   },
+   {
+    "drug": "Iodine",
+    "dose": "150 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "During pregnancy and breastfeeding",
+    "adverse": "Excess iodine can affect thyroid function.",
+    "contraindications": "Seek individual advice for pre-existing thyroid disease.",
+    "monitoring": "Review total supplement intake and thyroid status when indicated.",
+    "source": "Australian Pregnancy Care Guidelines"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualise to haemoglobin and iron-store recovery.",
+    "adverse": "Constipation, nausea and dark stools.",
+    "contraindications": "Iron overload.",
+    "monitoring": "Tolerance, haemoglobin and ferritin; repeat haemoglobin in 2–4 weeks if significant anaemia.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g daily",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "Short term as needed",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Use caution with liver disease, low body weight or excessive alcohol use.",
+    "monitoring": "Pain relief and total intake from all products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "10 days",
+    "adverse": "Gastrointestinal upset, rash; rarely hepatitis.",
+    "contraindications": "Penicillin hypersensitivity.",
+    "monitoring": "Review allergy history and clinical response within 24–48 hours.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Sertraline",
+    "dose": "25–50 mg initially; individualise titration",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualised",
+    "adverse": "Nausea, sleep disturbance and sexual dysfunction; neonatal adaptation symptoms may occur after late-pregnancy exposure.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; assess for bipolar disorder before treatment.",
+    "monitoring": "Mood, suicidality, sleep and adverse effects, especially after starting or changing dose.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for heavy bleeding with fainting or collapse, seizure, severe breathing difficulty, chest pain or confusion.",
+    "Call 000 for immediate danger from suicidal thoughts, psychosis or inability to keep the person or baby safe.",
+    "A baby who is blue, struggling to breathe or difficult to wake needs emergency help; call 000."
+   ],
+   "amber": [
+    "Contact the maternity unit immediately for reduced or changed fetal movements; do not wait until the next day.",
+    "Seek urgent same-day maternity or hospital assessment for persistent headache, visual change, upper abdominal pain, fever, offensive lochia, worsening abdominal pain or one-sided leg swelling.",
+    "A newborn with fever, poor feeding, unusual sleepiness or worsening jaundice needs urgent assessment.",
+    "Seek review within 24–48 hours if mastitis treatment is not helping, or sooner if becoming unwell."
+   ],
+   "green": [
+    "Arrange routine GP or midwife review and agree on who will coordinate the next contact.",
+    "Bring medicines, supplements and maternity discharge information; ask for a support person or interpreter if wanted.",
+    "Seek feeding or mental health support early rather than waiting for the routine postnatal visit."
+   ]
+  },
+  "pearls": [
+   "Cultural safety is determined by the person receiving care; ask rather than assume and share preferences only with consent.",
+   "Offer an Aboriginal Community Controlled Health Service or Aboriginal health worker when wanted, and plan care close to Country where safe and feasible.",
+   "Pre-eclampsia can first present after birth, and proteinuria is not required for diagnosis.",
+   "Avoid deep breast massage for mastitis; support comfortable feeding or expression and assess for abscess if not improving.",
+   "A positive mental health screen requires clinical assessment; any immediate safety concern needs urgent action.",
+   "Use current Australian Immunisation Handbook advice for pregnancy and infant vaccination, and arrange postpartum glucose testing after gestational diabetes."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pre-eclampsia or postpartum hypertension, Gestational diabetes, Postpartum infection or endometritis, Postpartum psychosis, Maternal cardiomyopathy",
+    "clue": "Ask gestation or time since birth; measure BP and assess urgent maternal symptoms."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Neonatal sepsis, Breastfeeding or lactation difficulties",
+    "clue": "Assess feeding, weight, temperature, alertness, colour and breathing; an unwell newborn needs urgent assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Pre-eclampsia or postpartum hypertension, Postpartum infection or endometritis, Neonatal sepsis",
+    "clue": "Agree on local assessment, transport and emergency transfer plans early because distance may delay care."
+   }
+  ]
  }
 }

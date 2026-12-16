@@ -473,6 +473,34 @@
   {
    "group": "Older adults",
    "advice": "Screening benefit depends on life expectancy, comorbidity, and prior screening history; individualise decisions rather than using family history alone."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A known familial variant causing childhood cancer, such as hereditary retinoblastoma, warrants prompt clinical genetics advice and age-appropriate surveillance. Parents or guardians provide consent for testing, with counselling about implications for the child and family."
+  },
+  {
+   "group": "Children",
+   "advice": "Refer for genetics assessment when the family history suggests a cancer syndrome that can affect children. Testing for an adult-onset condition is usually deferred unless results would change care during childhood."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the adolescent in counselling and seek their assent or consent as appropriate to their decision-making capacity. Discuss confidentiality and the timing and implications of testing, particularly for adult-onset conditions."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for pedigree taking and genetic counselling, rather than relying on family members. A family history may be incomplete because relatives live overseas or diagnoses cannot be confirmed; this should not preclude assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth genetics services and discuss local options for sample collection and surveillance. Plan follow-up and referral pathways around travel, cost and access to specialist services."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support for genetic counselling and consent. Support the person to make their own decisions wherever possible, without assuming incapacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take an inclusive family history, recognising that information about biological relatives or donors may be limited. Tailor cancer screening to organs present, relevant treatments and inherited risk rather than gender identity alone."
   }
  ],
  "patientEducation": [
@@ -663,5 +691,424 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "DICER1 syndrome, Li-Fraumeni syndrome, MEN1/MEN2 syndromes",
+   "clue": "A known familial variant or characteristic childhood tumour warrants prompt genetics advice; testing for an adult-onset condition is usually deferred unless it changes childhood care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Hereditary breast and ovarian cancer syndrome",
+   "clue": "Male breast cancer or a paternal family history can indicate inherited risk; record the paternal pedigree.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Hereditary breast and ovarian cancer syndrome",
+   "clue": "Discuss reproductive plans and timing of surveillance; do not start tamoxifen during pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Ashkenazi Jewish ancestry",
+   "ddx": "Hereditary breast and ovarian cancer syndrome",
+   "clue": "Founder variants may alter genetic assessment; obtain any known familial test report.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Familial clustering from shared lifestyle and environment / high background risk from age, sex, and personal medical history",
+   "clue": "Individualise screening to prior results, health and preferences; early-onset or rare cancers in relatives still warrant assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which relatives had cancer, at what age, and on which side of the family?",
+    "answers": [
+     {
+      "answer": "Early breast cancer, ovarian cancer or male breast cancer on one side",
+      "pointsTo": "Hereditary breast and ovarian cancer syndrome",
+      "why": "The combination can indicate an inherited breast–ovarian cancer predisposition."
+     },
+     {
+      "answer": "Colorectal and endometrial cancers across generations",
+      "pointsTo": "Lynch syndrome",
+      "why": "These are characteristic Lynch-associated cancers."
+     },
+     {
+      "answer": "Many bowel polyps or young colectomy",
+      "pointsTo": "Familial colorectal cancer / polyposis syndromes",
+      "why": "A high adenoma burden raises concern for an inherited polyposis syndrome."
+     },
+     {
+      "answer": "Several common cancers at older ages with shared exposures",
+      "pointsTo": "Familial clustering from shared lifestyle and environment",
+      "why": "Clustering alone does not establish a single-gene syndrome."
+     }
+    ]
+   },
+   {
+    "q": "Has a relative had genetic testing?",
+    "answers": [
+     {
+      "answer": "A pathogenic variant was found",
+      "pointsTo": "Targeted familial variant assessment",
+      "why": "The actual report guides appropriate predictive testing."
+     },
+     {
+      "answer": "A variant of uncertain significance was found",
+      "pointsTo": "Genetic counselling and risk assessment",
+      "why": "An uncertain variant is not proof of hereditary cancer risk."
+     },
+     {
+      "answer": "No testing or report available",
+      "pointsTo": "Pedigree-based assessment",
+      "why": "Testing an affected relative first is generally more informative when possible."
+     }
+    ]
+   },
+   {
+    "q": "Do you have a new lump, unexplained bleeding or another concerning symptom?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diagnostic assessment of the symptom",
+      "why": "A screening or genetics referral must not delay assessment of possible cancer."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for attendance",
+    "q": "What prompted your concern now, and what would you most like to understand or decide?",
+    "why": "Identifies the immediate concern and preferred depth of discussion."
+   },
+   {
+    "area": "Pedigree",
+    "q": "Which blood relatives on your mother's and father's sides have had cancer, and how are they related to you?",
+    "why": "Establishes lineage and degree of relationship."
+   },
+   {
+    "area": "Cancer details",
+    "q": "What was each relative's primary cancer and age at diagnosis? Was it confirmed by pathology?",
+    "why": "Cancer type and young age distinguish hereditary patterns."
+   },
+   {
+    "area": "Multiple primaries",
+    "q": "Did anyone have bilateral disease, more than one primary cancer, or a rare cancer such as male breast or medullary thyroid cancer?",
+    "why": "These findings can signal specific inherited syndromes."
+   },
+   {
+    "area": "Unaffected relatives",
+    "q": "How old are unaffected close relatives, or at what age and from what cause did they die?",
+    "why": "Provides context for the apparent family pattern."
+   },
+   {
+    "area": "Genetic results",
+    "q": "Has anyone had germline testing or tumour testing, and can you obtain the actual report?",
+    "why": "Distinguishes a familial pathogenic variant from an uncertain or tumour-only finding."
+   },
+   {
+    "area": "Colorectal and endocrine clues",
+    "q": "Has anyone had numerous bowel polyps, young colectomy, desmoid tumours, pheochromocytoma or parathyroid disease?",
+    "why": "Identifies polyposis or endocrine tumour syndromes."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had cancer, bowel polyps, a high-risk breast biopsy or relevant surgery, and at what age?",
+    "why": "Personal pathology and remaining organs change surveillance."
+   },
+   {
+    "area": "Previous screening",
+    "q": "Which screening tests have you had, when were they done, and were any results abnormal?",
+    "why": "Prevents missed follow-up and unnecessary repeat testing."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Have you noticed a new lump, unexplained bleeding, persistent bowel change, weight loss or a changing skin lesion?",
+    "why": "Symptoms require diagnostic assessment rather than screening alone."
+   },
+   {
+    "area": "Ancestry and information gaps",
+    "q": "Is there relevant ancestry, consanguinity or a known founder variant, or are family diagnoses difficult to confirm?",
+    "why": "May change the genetic assessment; missing information does not exclude risk."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do you or affected relatives smoke or have substantial alcohol, ultraviolet or occupational carcinogen exposure?",
+    "why": "Identifies shared, modifiable risk factors."
+   },
+   {
+    "area": "Reproductive plans",
+    "q": "Are pregnancy or future children relevant to your decisions, and which organs remain after any surgery?",
+    "why": "Affects counselling, surveillance and medicine choices."
+   },
+   {
+    "area": "Impact and preferences",
+    "q": "How is cancer worry affecting sleep or daily life, and what concerns do you have about testing, privacy, insurance or sharing results with relatives?",
+    "why": "Supports informed consent and psychosocial care."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Three-generation pedigree",
+    "why": "Assess cancer type, age, lineage and unaffected relatives before selecting tests.",
+    "positive": "Related early-onset cancers, multiple primaries, a rare cancer or a known familial pathogenic variant.",
+    "changes": "Guides familial cancer referral and organ-specific surveillance; absence of a pattern does not exclude inherited risk."
+   },
+   {
+    "test": "Relative's pathology and germline report, with permission",
+    "why": "Confirm the primary cancer and exact variant; distinguish germline from tumour-only testing.",
+    "positive": "A documented pathogenic or likely pathogenic germline variant.",
+    "changes": "Genetics can offer targeted familial testing; a variant of uncertain significance does not establish carrier status."
+   },
+   {
+    "test": "Germline testing after genetic counselling",
+    "why": "Test an affected relative first when feasible; select genes based on the phenotype.",
+    "positive": "A pathogenic or likely pathogenic variant consistent with the family history.",
+    "changes": "May alter surveillance and enable cascade testing; an uninformative negative result does not erase a strong family history."
+   },
+   {
+    "test": "Risk-appropriate mammography or breast MRI",
+    "why": "Screen asymptomatic eligible people according to age, anatomy and assessed risk.",
+    "positive": "A suspicious mass or architectural distortion on mammography, or suspicious enhancement on MRI.",
+    "changes": "Recall for diagnostic assessment and biopsy as indicated; a symptomatic lump needs diagnostic assessment even after a normal screen."
+   },
+   {
+    "test": "Colonoscopy",
+    "why": "Assess elevated familial bowel risk or symptoms when indicated.",
+    "positive": "Adenomas, numerous polyps or a suspicious colorectal lesion.",
+    "changes": "Histology and polyp burden guide surveillance and genetics referral."
+   },
+   {
+    "test": "Focused symptom-directed investigations",
+    "why": "Investigate a personal symptom independently of genetic risk assessment.",
+    "positive": "For example, iron deficiency anaemia in a person with concerning bowel symptoms.",
+    "changes": "Expedites diagnostic evaluation; a normal blood test does not rule out cancer."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Familial clustering from shared lifestyle and environment / high background risk from age, sex, and personal medical history",
+    "features": "Common cancers at older ages may cluster with shared smoking, alcohol or ultraviolet exposure; personal age and medical history also affect baseline risk.",
+    "discriminator": "No characteristic early-onset, rare-cancer or multiple-primary pattern is apparent, although an incomplete pedigree limits certainty.",
+    "tests": "Clinical risk assessment; no germline test is routinely required solely for nonspecific clustering.",
+    "expected": "Pedigree lacks a recognisable hereditary pattern.",
+    "management": "Offer smoking cessation, alcohol reduction, sun protection and screening appropriate to anatomy, age and assessed risk.",
+    "disposition": "GP review in 2–4 weeks if records are pending; update the pedigree every 1–2 years or sooner after a new diagnosis."
+   },
+   {
+    "tier": "common",
+    "condition": "Hereditary breast and ovarian cancer syndrome",
+    "features": "Breast and ovarian cancers, sometimes with pancreatic or prostate cancer, in biologically related relatives.",
+    "discriminator": "Early breast cancer, male breast cancer, multiple breast primaries or a familial pathogenic BRCA1/BRCA2 variant.",
+    "tests": "Obtain the familial germline report or offer genetics assessment, preferably testing an affected relative first.",
+    "expected": "A pathogenic or likely pathogenic variant in a relevant hereditary cancer gene.",
+    "management": "Arrange risk-based breast surveillance; selected high-risk people may consider tamoxifen 20 mg orally daily for 5 years after specialist risk–benefit discussion.",
+    "disposition": "Refer to a familial cancer service; GP review in 2–4 weeks to confirm referral and interim screening."
+   },
+   {
+    "tier": "common",
+    "condition": "Lynch syndrome",
+    "features": "Colorectal and endometrial cancers, with possible ovarian, gastric or upper urinary tract cancers.",
+    "discriminator": "Related cancers across generations or diagnosis at a young age.",
+    "tests": "Review affected relative's tumour mismatch-repair testing and refer for germline mismatch-repair gene assessment.",
+    "expected": "Tumour mismatch-repair deficiency and/or a pathogenic germline mismatch-repair pathway variant.",
+    "management": "Arrange specialist-directed colonoscopic surveillance; discuss aspirin prevention with the specialist after bleeding-risk assessment.",
+    "disposition": "Refer to familial cancer and gastroenterology services; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Familial colorectal cancer / polyposis syndromes, including MUTYH-associated polyposis",
+    "features": "Multiple colorectal adenomas, colorectal cancer or early colectomy; desmoid tumours can occur with APC-associated polyposis.",
+    "discriminator": "Marked adenoma burden suggests polyposis; biallelic MUTYH-associated disease can occur without an affected parent.",
+    "tests": "Obtain colonoscopy and pathology reports; genetics assessment for APC, MUTYH or other relevant genes.",
+    "expected": "Multiple adenomas and, where confirmed, a syndrome-associated pathogenic germline variant.",
+    "management": "Arrange specialist-directed colonoscopic and upper gastrointestinal surveillance; surgery may be needed for uncontrolled polyposis.",
+    "disposition": "Prompt gastroenterology and genetics referral, particularly for numerous polyps or a known familial variant; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Familial melanoma risk",
+    "features": "Multiple melanomas in relatives, multiple primary melanomas or numerous atypical naevi.",
+    "discriminator": "Melanoma clustering with pancreatic cancer can suggest a CDKN2A-associated family.",
+    "tests": "Full skin examination with dermoscopy; genetics assessment when the family pattern warrants it.",
+    "expected": "A suspicious asymmetric pigmented lesion or a relevant familial pathogenic variant.",
+    "management": "Provide sun-protection advice and arrange regular clinician skin surveillance; biopsy suspicious lesions.",
+    "disposition": "Dermatology referral for high-risk surveillance; urgently assess a changing or suspicious lesion."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Li-Fraumeni syndrome",
+    "features": "Early sarcoma, breast cancer, brain tumour or adrenocortical carcinoma in the person or family.",
+    "discriminator": "Multiple characteristic cancers at young ages or a known familial TP53 variant.",
+    "tests": "Familial cancer assessment and germline TP53 testing when indicated.",
+    "expected": "A pathogenic or likely pathogenic germline TP53 variant.",
+    "management": "Use specialist-directed surveillance and minimise unnecessary ionising radiation.",
+    "disposition": "Prompt familial cancer referral; GP review in 1–2 weeks to confirm the plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "PTEN hamartoma tumour syndrome",
+    "features": "Macrocephaly, characteristic mucocutaneous lesions and personal or familial breast, thyroid or endometrial cancer.",
+    "discriminator": "Macrocephaly with hamartomatous features and the characteristic cancer pattern.",
+    "tests": "Clinical genetics assessment and germline PTEN testing when indicated.",
+    "expected": "A pathogenic or likely pathogenic PTEN variant.",
+    "management": "Arrange syndrome-specific breast, thyroid and other surveillance through genetics.",
+    "disposition": "Refer to a familial cancer service; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Peutz-Jeghers syndrome",
+    "features": "Gastrointestinal hamartomatous polyps and mucocutaneous pigmentation.",
+    "discriminator": "Dark perioral or oral macules with characteristic polyps or a family history.",
+    "tests": "Review polyp histology and arrange genetics assessment for STK11.",
+    "expected": "Peutz-Jeghers-type hamartomatous polyps or a pathogenic STK11 variant.",
+    "management": "Specialist-directed gastrointestinal and organ-specific cancer surveillance.",
+    "disposition": "Refer to gastroenterology and genetics; urgent assessment for severe abdominal pain or suspected obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "MEN1/MEN2 syndromes",
+    "features": "MEN1 is associated with parathyroid, pancreatic neuroendocrine and pituitary tumours; MEN2 with medullary thyroid cancer and pheochromocytoma.",
+    "discriminator": "Medullary thyroid cancer or pheochromocytoma suggests MEN2; the MEN1 endocrine tumour combination suggests MEN1.",
+    "tests": "Endocrinology and genetics assessment with phenotype-directed MEN1 or RET germline testing.",
+    "expected": "A pathogenic MEN1 or RET variant matching the clinical pattern.",
+    "management": "Specialist-directed endocrine assessment and surveillance; exclude pheochromocytoma before thyroid surgery in suspected MEN2.",
+    "disposition": "Prompt endocrinology and genetics referral; urgent endocrine assessment for suspected pheochromocytoma."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hereditary diffuse gastric cancer",
+    "features": "Diffuse gastric cancer and lobular breast cancer in the patient or relatives.",
+    "discriminator": "Diffuse rather than intestinal gastric cancer, particularly at a young age or with familial lobular breast cancer.",
+    "tests": "Confirm tumour histology and refer for CDH1 or other relevant germline testing.",
+    "expected": "Diffuse gastric cancer on pathology or a pathogenic germline variant consistent with the syndrome.",
+    "management": "Discuss specialist surveillance and risk-reducing surgery where appropriate.",
+    "disposition": "Prompt familial cancer and upper gastrointestinal specialist referral; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "DICER1 syndrome",
+    "features": "Childhood pleuropulmonary blastoma, ovarian Sertoli–Leydig cell tumour or multinodular thyroid disease in a family.",
+    "discriminator": "A characteristic rare tumour in a child or young adult, especially with a DICER1 family history.",
+    "tests": "Review tumour pathology and arrange DICER1 germline assessment.",
+    "expected": "A pathogenic or likely pathogenic germline DICER1 variant.",
+    "management": "Arrange age-specific surveillance through clinical genetics.",
+    "disposition": "Refer to clinical genetics; prompt paediatric specialist assessment if a child may be affected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Birt-Hogg-Dubé syndrome",
+    "features": "Facial fibrofolliculomas, lung cysts or spontaneous pneumothorax, and renal tumours.",
+    "discriminator": "Pneumothorax or lung cysts combined with characteristic skin lesions or renal cancer.",
+    "tests": "Genetics assessment for FLCN and specialist-directed renal imaging.",
+    "expected": "A pathogenic FLCN variant or a renal lesion on imaging.",
+    "management": "Arrange renal surveillance and counsel about pneumothorax symptoms.",
+    "disposition": "Refer to genetics and an appropriate renal specialist; acute breathlessness or chest pain warrants urgent assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "von Hippel-Lindau disease",
+    "features": "Retinal or central nervous system haemangioblastomas, renal tumours and sometimes pheochromocytoma.",
+    "discriminator": "A characteristic haemangioblastoma or a known familial VHL variant.",
+    "tests": "Clinical genetics assessment for VHL and specialist-directed organ imaging.",
+    "expected": "A pathogenic VHL variant or a characteristic lesion on imaging.",
+    "management": "Arrange multidisciplinary, syndrome-specific surveillance.",
+    "disposition": "Refer to clinical genetics and relevant specialists; urgent assessment for new focal neurological or visual symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "NF1/NF2-related tumour predisposition",
+    "features": "NF1 may cause café-au-lait macules and neurofibromas; NF2-related disease may cause vestibular schwannomas and hearing symptoms.",
+    "discriminator": "Multiple characteristic skin findings suggest NF1; bilateral vestibular schwannomas suggest NF2-related disease.",
+    "tests": "Clinical examination and genetics assessment; MRI when indicated for suspected tumours.",
+    "expected": "Characteristic clinical findings, a relevant pathogenic variant or vestibular schwannoma on MRI.",
+    "management": "Arrange syndrome-specific surveillance and assessment of new or changing tumours.",
+    "disposition": "Refer to clinical genetics and the relevant specialist; promptly assess a rapidly enlarging or painful mass or new neurological deficit."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tuberous sclerosis complex",
+    "features": "Hypomelanotic macules, facial angiofibromas, seizures or renal angiomyolipomas.",
+    "discriminator": "Characteristic skin findings with seizures or renal lesions.",
+    "tests": "Clinical genetics assessment, TSC1/TSC2 testing when indicated and specialist-directed renal imaging.",
+    "expected": "Characteristic multisystem lesions or a pathogenic TSC1/TSC2 variant.",
+    "management": "Coordinate syndrome-specific neurological and renal surveillance.",
+    "disposition": "Refer to clinical genetics and relevant specialists; urgent assessment for severe flank pain or acute neurological symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tamoxifen",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "5 years",
+    "adverse": "Hot flushes, venous thromboembolism and endometrial effects.",
+    "contraindications": "Pregnancy; active or previous venous thromboembolism. Assess individual risk and concurrent medicines before prescribing.",
+    "monitoring": "Review adherence and adverse effects; promptly investigate abnormal uterine bleeding and symptoms of thrombosis.",
+    "source": "Cancer Australia guidance on risk management for women with an inherited predisposition to breast and ovarian cancer."
+   }
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "DICER1 syndrome, Li-Fraumeni syndrome, MEN1/MEN2 syndromes",
+    "clue": "A known familial variant or characteristic childhood tumour warrants prompt genetics advice; testing for an adult-onset condition is usually deferred unless it changes childhood care."
+   },
+   {
+    "variant": "Adult man",
+    "ddx": "Hereditary breast and ovarian cancer syndrome",
+    "clue": "Male breast cancer or a paternal family history can indicate inherited risk; record the paternal pedigree."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Hereditary breast and ovarian cancer syndrome",
+    "clue": "Discuss reproductive plans and timing of surveillance; do not start tamoxifen during pregnancy."
+   },
+   {
+    "variant": "Ashkenazi Jewish ancestry",
+    "ddx": "Hereditary breast and ovarian cancer syndrome",
+    "clue": "Founder variants may alter genetic assessment; obtain any known familial test report."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Familial clustering from shared lifestyle and environment / high background risk from age, sex, and personal medical history",
+    "clue": "Individualise screening to prior results, health and preferences; early-onset or rare cancers in relatives still warrant assessment."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for massive bleeding, collapse, acute neurological deficit, or new leg weakness with saddle numbness or urinary retention.",
+    "Seek emergency assessment for severe chest pain or acute breathlessness."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for a new lump, unexplained bleeding, persistent bowel change, unexplained weight loss or a changing skin lesion; do not wait for screening or genetics.",
+    "Seek urgent assessment for severe abdominal pain, especially with suspected polyposis."
+   ],
+   "green": [
+    "Book a longer GP review to complete the pedigree and check referrals and screening.",
+    "Return sooner if a relative receives a new cancer diagnosis or genetic result."
+   ]
+  },
+  "pearls": [
+   "Record maternal and paternal relatives, unaffected relatives, primary cancer types and ages at diagnosis.",
+   "When feasible, test an affected relative first; a negative test in an unaffected person can be uninformative without a known familial variant.",
+   "A variant of uncertain significance is not a confirmed cause of familial cancer.",
+   "Discuss consent, privacy, potential insurance implications and cascade testing before germline testing.",
+   "Tumour markers are not general screening tests for hereditary cancer risk, and symptoms require diagnostic assessment."
+  ]
  }
 }

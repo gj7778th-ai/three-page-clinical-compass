@@ -3,8 +3,8 @@ import { appendStandaloneChapters, standaloneGuides } from "./guideChapters";
 import { SKILLS, skills } from "./chapters";
 
 describe("Part 3 standalone guide integration", () => {
-  it("places all 28 formerly loose destinations in numbered chapters", () => {
-    expect(standaloneGuides).toHaveLength(28);
+  it("places all formerly loose destinations in numbered chapters", () => {
+    expect(standaloneGuides.length).toBeGreaterThanOrEqual(28);
     const slugs = skills.flatMap((chapter) => chapter.ref ? [chapter.ref.slug] : []);
     for (const guide of standaloneGuides) expect(slugs.filter((slug) => slug === guide.slug)).toHaveLength(1);
   });

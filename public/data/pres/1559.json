@@ -317,6 +317,30 @@
   {
    "group": "Rural and remote patients",
    "advice": "Consider telehealth, outreach, local pathology/radiology access, and clear escalation pathways for urgent referral."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ensure caregivers understand results, referral urgency and signs that require prompt reassessment. Escalate deterioration or serious concerns without waiting for routine follow-up."
+  },
+  {
+   "group": "Children",
+   "advice": "Give parents or carers clear safety-netting and confirm who will arrange and attend the referral. Review persistent or worsening symptoms if an appointment is delayed."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Explain confidentiality and assess the young person’s capacity to consent where appropriate. Agree on a private, reliable way to communicate results and referral details."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider whether pregnancy or breastfeeding affects investigation choice or referral urgency. Discuss risks and benefits rather than deferring necessary assessment solely because of pregnancy or breastfeeding."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and reasonable adjustments for investigations and appointments. Support the patient’s decision-making and confirm a reliable plan for receiving results and attending referrals."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid assumptions about anatomy, partners or healthcare needs that could delay assessment or referral. Use respectful language and discuss confidentiality when arranging follow-up."
   }
  ],
  "patientEducation": [
@@ -540,5 +564,327 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Rural or remote patients",
+   "ddx": "Workforce shortages causing access delays, Patient unable to attend because of cost, transport, work, or language barrier",
+   "clue": "Ask about travel and local service availability; arrange an accessible alternative and confirm that its wait is clinically safe.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Where did the most recent delay occur, from first presentation to specialist review?",
+    "answers": [
+     {
+      "answer": "An abnormal result was available but had no documented action",
+      "pointsTo": "Poor test-result follow-up",
+      "why": "The delay occurred after result availability."
+     },
+     {
+      "answer": "The referral was created but never transmitted",
+      "pointsTo": "Delayed referral submission",
+      "why": "The failure was before transmission."
+     },
+     {
+      "answer": "The referral was transmitted but receipt or triage is unconfirmed",
+      "pointsTo": "Referral sent but not received or triaged",
+      "why": "Sending alone does not close the referral loop."
+     }
+    ]
+   },
+   {
+    "q": "Why did the patient not attend the planned review?",
+    "answers": [
+     {
+      "answer": "Cost, transport, work or language made attendance difficult",
+      "pointsTo": "Patient unable to attend because of cost, transport, work, or language barrier",
+      "why": "The access barrier needs a practical solution, not simply another reminder."
+     }
+    ]
+   },
+   {
+    "q": "Were persistent or changing symptoms reassessed?",
+    "answers": [
+     {
+      "answer": "A benign explanation was repeatedly retained despite new evidence",
+      "pointsTo": "Clinician bias or diagnostic anchoring",
+      "why": "The working diagnosis may not have been revisited."
+     }
+    ]
+   },
+   {
+    "q": "Is any patient currently at risk of imminent harm?",
+    "answers": [
+     {
+      "answer": "A critical result is unactioned or the patient is deteriorating",
+      "pointsTo": "Serious diagnostic miss",
+      "why": "Immediate clinical escalation takes priority over the audit."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Case timeline and record audit",
+    "why": "Locate the interval in which delay occurred and identify responsibility.",
+    "positive": "Documented gap between result availability and review, or between referral decision and submission.",
+    "changes": "Assign an owner and redesign the identified step."
+   },
+   {
+    "test": "Referral reconciliation with receiving service",
+    "why": "Check whether a sent referral was received, triaged and booked.",
+    "positive": "No acknowledgement, missing referral or no appointment despite an accepted referral.",
+    "changes": "Resend or escalate as clinically indicated and track to an agreed endpoint."
+   },
+   {
+    "test": "Abnormal-result and recall queue review",
+    "why": "Identify patients who need action now and measure the backlog.",
+    "positive": "An abnormal result or missed review remains open without a documented action or owner.",
+    "changes": "Clinically prioritise the queue, contact patients and document closure."
+   },
+   {
+    "test": "Patient and staff pathway interviews",
+    "why": "Identify barriers and handover failures not visible in the record.",
+    "positive": "A patient reports unaffordable appointments or a staff member identifies unclear responsibility.",
+    "changes": "Test an access or workflow intervention matched to the reported barrier."
+   },
+   {
+    "test": "Baseline audit and run chart",
+    "why": "Measure whether a defined pathway improves over time.",
+    "positive": "A reproducible pattern of overdue actions or prolonged intervals in the selected cohort.",
+    "changes": "Set a locally agreed target, test a change and monitor outcomes and workload."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Poor test-result follow-up",
+    "features": "An abnormal result is available but review, patient contact or action is missing.",
+    "discriminator": "The breakdown occurs after the result enters the practice.",
+    "tests": "Audit abnormal-result queue and clinical records.",
+    "expected": "Result present without documented action or a responsible owner.",
+    "management": "Clinically prioritise outstanding results; assign an owner and backup; document contact, action and closure.",
+    "disposition": "Act immediately on critical results; review the remaining queue according to clinical urgency and monitor the process monthly."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed referral submission",
+    "features": "A referral decision is documented but the letter remains unsent.",
+    "discriminator": "The receiving service has not yet been sent the referral.",
+    "tests": "Compare consultation notes, referral drafts and transmission logs.",
+    "expected": "Referral decision or draft without evidence of transmission.",
+    "management": "Reassess urgency, complete and send the referral, and assign responsibility for tracking.",
+    "disposition": "Urgent suspected disease requires immediate clinical escalation; otherwise set a condition-specific deadline and review overdue referrals."
+   },
+   {
+    "tier": "common",
+    "condition": "Referral sent but not received or triaged",
+    "features": "A referral was sent but there is no acknowledgement, triage or appointment.",
+    "discriminator": "Submission is documented, but the receiving service has not confirmed progression.",
+    "tests": "Check transmission evidence and contact the receiving service.",
+    "expected": "Referral missing, awaiting triage or accepted without a booked appointment.",
+    "management": "Resend or escalate as appropriate; confirm receipt, triage and booking; notify the patient.",
+    "disposition": "Escalate immediately if the wait is clinically unsafe; otherwise track against an agreed review date."
+   },
+   {
+    "tier": "common",
+    "condition": "Incomplete documentation of safety-net advice",
+    "features": "The record lacks a documented review plan, warning signs or responsibility for follow-up.",
+    "discriminator": "The communication plan is absent or unclear; documentation alone cannot establish whether advice was given.",
+    "tests": "Review notes and ask the patient what plan they understood.",
+    "expected": "No recorded timeframe or patient cannot explain when to seek review.",
+    "management": "Give tailored written and verbal advice, confirm understanding with teach-back and document the plan.",
+    "disposition": "Arrange a clinically appropriate review and reassess immediately if red flags are reported."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient unable to attend because of cost, transport, work, or language barrier",
+    "features": "The patient identifies a practical barrier to the agreed appointment or investigation.",
+    "discriminator": "The referral or review was offered but was not accessible to the patient.",
+    "tests": "Ask the patient about attendance barriers and check booking history.",
+    "expected": "A specific barrier explains a missed or deferred appointment.",
+    "management": "Agree on an accessible alternative, including an interpreter, affordable service, transport support or flexible appointment where available.",
+    "disposition": "Confirm a new booking and follow up by the agreed date; escalate clinically if the alternative wait is unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Clinician bias or diagnostic anchoring",
+    "features": "The same explanation persists despite repeated presentations or contradictory findings.",
+    "discriminator": "New evidence did not prompt reconsideration of the working diagnosis.",
+    "tests": "Chronological case review comparing the initial diagnosis with subsequent findings.",
+    "expected": "Persistent or evolving evidence was not incorporated into the assessment.",
+    "management": "Reassess the patient, broaden the differential and seek a second clinical opinion when indicated.",
+    "disposition": "Set a symptom-specific review interval; arrange urgent assessment if current findings warrant it."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Workforce shortages causing access delays",
+    "features": "Available appointments or referral-processing capacity are insufficient for demand.",
+    "discriminator": "The bottleneck is capacity rather than an isolated missing task.",
+    "tests": "Review appointment availability, staffing and referral backlog.",
+    "expected": "Sustained backlog or waits exceeding locally agreed clinical timeframes.",
+    "management": "Triage by clinical urgency, arrange cover and consider alternative services or outreach.",
+    "disposition": "Escalate unsafe individual waits now; review capacity and backlog at practice meetings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Electronic system failure or message routing errors",
+    "features": "Results or messages do not reach the intended queue or clinician.",
+    "discriminator": "Transmission or routing logs show a technical or configuration failure.",
+    "tests": "Reconcile source reports with inboxes and audit routing logs.",
+    "expected": "A report was generated but is absent from the intended work queue.",
+    "management": "Activate a manual backup, recover affected items, correct routing and notify relevant staff.",
+    "disposition": "Clinically triage recovered items immediately; verify the fix and repeat reconciliation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fragmented care across multiple services",
+    "features": "Different services assume another clinician is responsible for results or follow-up.",
+    "discriminator": "A handover crosses organisations without an accepted owner.",
+    "tests": "Compare discharge summaries, correspondence and task ownership with the services involved.",
+    "expected": "Outstanding investigation or review with no confirmed responsible clinician.",
+    "management": "Agree and document a named owner, communicate the outstanding task and confirm patient understanding.",
+    "disposition": "Review unresolved handovers by a clinically appropriate deadline; escalate urgent outstanding tasks immediately."
+   },
+   {
+    "tier": "rare",
+    "condition": "Delayed recognition of safeguarding or family violence concerns",
+    "features": "Repeated injuries, controlling accompaniment or disclosure may reveal an unrecognised safety concern.",
+    "discriminator": "An opportunity for private assessment or a prior disclosure was missed.",
+    "tests": "Offer a private, trauma-informed conversation and review relevant prior records.",
+    "expected": "Patient describes coercion, fear or harm, or the record shows missed opportunities to assess safety.",
+    "management": "Assess immediate safety, offer confidential support and document securely; follow applicable state or territory reporting requirements.",
+    "disposition": "If immediate danger, call 000 when safe; otherwise agree on a safe follow-up and specialist support pathway."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious diagnostic miss",
+    "features": "A current critical result, serious red flag or progressive deterioration has not been acted on.",
+    "discriminator": "There is potential for serious harm if assessment or treatment is further delayed.",
+    "tests": "Immediate clinical reassessment and review of the specific outstanding result or referral.",
+    "expected": "A clinically significant abnormality or deterioration requiring urgent action.",
+    "management": "Arrange immediate condition-specific assessment and treatment; do not wait for the quality audit.",
+    "disposition": "Call 000 or send to ED when emergency assessment is needed; otherwise arrange urgent specialty assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Failure to recognise atypical presentation of serious disease",
+    "features": "A serious illness presents without its usual hallmark symptoms or with unexplained functional decline.",
+    "discriminator": "The presentation does not fit the expected pattern, but evolution or objective findings remain concerning.",
+    "tests": "Reassess the patient and compare current findings with previous observations and investigations.",
+    "expected": "New or progressive objective findings inconsistent with the original reassuring explanation.",
+    "management": "Reconsider the differential, investigate according to the current presentation and obtain a second opinion when needed.",
+    "disposition": "Same-day assessment or ED if concerning deterioration is present; otherwise set an explicit early review plan."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected stroke, severe chest pain, severe breathing difficulty, collapse or other immediate life-threatening deterioration.",
+    "Escalate a critical result or unsafe referral delay immediately. If the patient cannot be reached, use the practice escalation procedure, document attempts and consider an urgent welfare check where appropriate."
+   ],
+   "amber": [
+    "Reassess promptly if symptoms persist, evolve or return, or if an investigation or specialist appointment is delayed beyond the agreed clinically safe timeframe.",
+    "Contact the practice by the agreed date if no result or referral update has been received."
+   ],
+   "green": [
+    "Give the patient a written plan naming the responsible clinician, expected timeframe and contact method.",
+    "Track outstanding results and referrals to a documented outcome; review improvement measures monthly."
+   ]
+  },
+  "pearls": [
+   "Define the cohort, start and end points, exclusions and denominator before measuring delay.",
+   "Separate result review, patient notification, referral receipt, triage and appointment into distinct steps.",
+   "Audit and process redesign must not delay care for patients already at risk.",
+   "Use a small PDSA test and monitor unintended workload, duplicate testing and patient inconvenience.",
+   "After harm, consider open disclosure and local incident-reporting requirements; use RACGP practice standards and the Australian Open Disclosure Framework."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Rural or remote patients",
+    "ddx": "Workforce shortages causing access delays, Patient unable to attend because of cost, transport, work, or language barrier",
+    "clue": "Ask about travel and local service availability; arrange an accessible alternative and confirm that its wait is clinically safe."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Problem definition",
+    "q": "Which diagnoses or referral pathways are affected, and what exactly counts as a delay?",
+    "why": "Defines a measurable cohort and outcome."
+   },
+   {
+    "area": "Onset and recurrence",
+    "q": "When were delays first noticed, how many cases have occurred, and over what period?",
+    "why": "Establishes recurrence and the period for baseline review."
+   },
+   {
+    "area": "Current risk",
+    "q": "Are any affected patients deteriorating, awaiting action on critical results, or overdue for urgent assessment?",
+    "why": "Identifies patients needing immediate clinical escalation."
+   },
+   {
+    "area": "Case timeline",
+    "q": "For a recent case, what were the dates of first presentation, investigation, result, review, referral, acceptance and appointment?",
+    "why": "Locates the delay along the pathway."
+   },
+   {
+    "area": "Clinical consequences",
+    "q": "What harm, progression, emergency attendance or distress occurred, and what remains uncertain?",
+    "why": "Prioritises response and identifies disclosure needs."
+   },
+   {
+    "area": "Result management",
+    "q": "How are abnormal results received, assigned, reviewed, communicated and closed, including during leave?",
+    "why": "Identifies gaps in ownership and backup."
+   },
+   {
+    "area": "Referral management",
+    "q": "How do you confirm a referral was sent, received, triaged and booked, and who follows up a missing acknowledgement?",
+    "why": "Tests whether the referral loop is closed."
+   },
+   {
+    "area": "Safety-netting",
+    "q": "What are patients told about warning signs, expected timeframes and whom to contact if they hear nothing?",
+    "why": "Checks the reliability of the interim plan."
+   },
+   {
+    "area": "Patient access",
+    "q": "Have patients described cost, transport, work, language, disability or appointment availability as barriers?",
+    "why": "Identifies modifiable access delays."
+   },
+   {
+    "area": "Diagnostic reassessment",
+    "q": "Were there repeat presentations, changing findings or test results that should have prompted reconsideration of the diagnosis?",
+    "why": "Identifies missed opportunities to revise the working diagnosis."
+   },
+   {
+    "area": "Handover",
+    "q": "When care crossed clinicians or services, who explicitly accepted responsibility for outstanding tasks?",
+    "why": "Finds ownership gaps across handovers."
+   },
+   {
+    "area": "System reliability",
+    "q": "Have inbox routing, referral transmission, software changes or staff absences coincided with missed items?",
+    "why": "Identifies technical and coverage failures."
+   },
+   {
+    "area": "Measurement",
+    "q": "What data can reliably show the number overdue and the time from each defined start point to completion?",
+    "why": "Supports a reproducible baseline and run chart."
+   },
+   {
+    "area": "Improvement capacity",
+    "q": "Who will lead a small test of change, how will patients and staff contribute, and what workload or unintended effects will be monitored?",
+    "why": "Makes the intervention accountable and checks balancing measures."
+   }
+  ]
  }
 }

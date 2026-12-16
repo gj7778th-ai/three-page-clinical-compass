@@ -337,6 +337,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Use culturally safe communication, involve Aboriginal health workers where available, and consider lower threshold for follow-up when access barriers or chronic disease burden are present."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Explain the decision and safety-net plan to the parent or carer, including when to seek urgent reassessment. Fever in an infant under 3 months, poor feeding or lethargy warrants urgent assessment and may change the need for investigation or referral."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain why the referral or investigation was not arranged, check understanding and discuss alternatives. Do not rely on family members to interpret sensitive clinical information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss whether travel, local service availability or delays affected the decision, and consider telehealth or locally available investigations. Agree on a follow-up and escalation plan that accounts for distance and access to urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making to explain the reasons for the decision; involve a substitute decision-maker only where legally appropriate. Check whether reasonable adjustments are needed to make assessment, investigations or specialist care accessible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Explain the decision without assumptions about anatomy, partners or gender identity, and assess investigation or referral needs based on the person's history and relevant anatomy. Discuss confidentiality and any concerns about discrimination when considering referral options."
   }
  ],
  "patientEducation": [
@@ -686,5 +706,306 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What did you understand would happen after the previous appointment?",
+    "answers": [
+     {
+      "answer": "I expected an immediate referral.",
+      "pointsTo": "Miscommunication or expectation mismatch",
+      "why": "The recorded plan may have been conditional or different from the patient's understanding."
+     },
+     {
+      "answer": "I was told to wait and return if it did not settle.",
+      "pointsTo": "Watchful waiting",
+      "why": "Check whether a review date and escalation triggers were agreed."
+     },
+     {
+      "answer": "I was told the referral had been sent.",
+      "pointsTo": "Administrative delay or tracking failure",
+      "why": "Confirm whether it was sent, received and triaged."
+     }
+    ]
+   },
+   {
+    "q": "What has changed since the earlier decision?",
+    "answers": [
+     {
+      "answer": "Symptoms are worsening or new symptoms have appeared.",
+      "pointsTo": "New disease evolution",
+      "why": "The current threshold for investigation may differ from the original one."
+     },
+     {
+      "answer": "Symptoms have improved.",
+      "pointsTo": "Clinical decision not to investigate or refer",
+      "why": "Improvement may support observation, but does not establish what was appropriate at the time."
+     },
+     {
+      "answer": "A result was abnormal but nobody contacted me.",
+      "pointsTo": "Administrative delay or tracking failure",
+      "why": "An abnormal result may require immediate action and a review of the recall process."
+     }
+    ]
+   },
+   {
+    "q": "What would you most like from today's appointment?",
+    "answers": [
+     {
+      "answer": "An explanation and a plan.",
+      "pointsTo": "Miscommunication or expectation mismatch",
+      "why": "Revisit the reasoning and agree on review and safety-netting."
+     },
+     {
+      "answer": "A second opinion or complaint pathway.",
+      "pointsTo": "Miscommunication or expectation mismatch",
+      "why": "Offer an independent clinical review and explain how to raise a complaint."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "Which referral or investigation did you expect, and what did you hope it would clarify?",
+    "why": "Identifies the clinical question and desired outcome."
+   },
+   {
+    "area": "Original discussion",
+    "q": "What do you remember being told about whether and when it would be arranged?",
+    "why": "Distinguishes a definite promise from a conditional plan."
+   },
+   {
+    "area": "Original problem",
+    "q": "What symptoms or findings led to the earlier visit, and when did they start?",
+    "why": "Reconstructs the evidence available at the time."
+   },
+   {
+    "area": "Course",
+    "q": "What has improved, persisted or worsened since then, and over what timeframe?",
+    "why": "Determines whether the decision needs reassessment."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Do you have severe chest pain, breathing difficulty, collapse, major bleeding, confusion or a new neurological problem now?",
+    "why": "Identifies a need for emergency assessment."
+   },
+   {
+    "area": "Specific concern",
+    "q": "Is there a particular diagnosis you are worried was missed, and what makes you concerned?",
+    "why": "Directs a symptom-specific risk assessment."
+   },
+   {
+    "area": "Assessment and results",
+    "q": "What examination, tests or treatment were done, and were any results or reports outstanding?",
+    "why": "Identifies evidence and possible follow-up failures."
+   },
+   {
+    "area": "Treatment response",
+    "q": "Was a treatment trial or period of observation agreed, and what happened during it?",
+    "why": "Checks whether the planned threshold for escalation has been reached."
+   },
+   {
+    "area": "Referral tracking",
+    "q": "Were you given a referral, contacted by a service, or told it was rejected or still being triaged?",
+    "why": "Locates a possible administrative delay."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "Did cost, travel, waiting time, work, caring duties or your own preferences affect the plan?",
+    "why": "Identifies practical barriers and options acceptable to the patient."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the original problem or uncertainty affecting daily activities, sleep, work or caring?",
+    "why": "Helps determine urgency and support needs."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, accessible information or a support person help us discuss the decision?",
+    "why": "Supports informed and accessible shared decision-making."
+   },
+   {
+    "area": "Trust and safety",
+    "q": "Did you feel heard and safe at the earlier visit, and is there anything you would prefer to discuss privately?",
+    "why": "May reveal communication or safeguarding concerns."
+   },
+   {
+    "area": "Today's goal",
+    "q": "Would you like an explanation, a clinical reassessment, a second opinion, help with a complaint, or a combination?",
+    "why": "Agrees an agenda without assuming the request is only administrative."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review clinical notes, results and correspondence",
+    "why": "Reconstruct the findings, reasoning and agreed plan at the earlier visit.",
+    "positive": "Documented conditional plan, abnormal outstanding result or evidence of an omitted action.",
+    "changes": "Clarifies whether to explain the prior decision, act on a result or review a possible incident."
+   },
+   {
+    "test": "Referral and recall tracking review",
+    "why": "Determine whether an intended referral or result follow-up reached the next step.",
+    "positive": "Referral not sent or received, rejection notice, or abnormal result without documented follow-up.",
+    "changes": "Contact the service or patient, arrange the next action according to clinical urgency, and address the system failure."
+   },
+   {
+    "test": "Targeted clinical assessment and investigation",
+    "why": "Choose tests only after reassessing the original problem and current findings.",
+    "positive": "A new examination finding or disease-specific abnormal result relevant to the complaint.",
+    "changes": "May justify investigation, urgent assessment or specialist referral; a test is not a substitute for emergency transfer when indicated."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Clinical decision not to investigate or refer",
+    "features": "The earlier assessment documented low-risk findings or improvement and no immediate management benefit from the proposed test.",
+    "discriminator": "The decision was deliberate and based on the evidence available at that time.",
+    "tests": "Clinical diagnosis – no routine investigations required; review the original record.",
+    "expected": "Documented assessment, rationale and plan.",
+    "management": "Explain benefits, limitations and uncertainty; reassess current symptoms and agree a plan.",
+    "disposition": "GP review at an interval appropriate to the underlying problem; earlier if it changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Watchful waiting for a likely self-limiting or low-risk condition",
+    "features": "Observation or initial treatment was planned before escalation.",
+    "discriminator": "A defined response and review point were intended, rather than an unconditional referral.",
+    "tests": "Clinical diagnosis – no routine investigations required; check the agreed review plan.",
+    "expected": "Documented observation period or treatment trial and escalation triggers.",
+    "management": "Review the response; explain what would change the decision.",
+    "disposition": "Set a specific GP review date based on the underlying problem and advise earlier review for deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Miscommunication or expectation mismatch",
+    "features": "The patient expected a test or referral but recalls a different plan from that recorded.",
+    "discriminator": "The disagreement concerns what was communicated or understood.",
+    "tests": "Clinical diagnosis – no routine investigations required; compare the patient's account with the record.",
+    "expected": "A discrepancy or ambiguity in the documented and recalled plan.",
+    "management": "Acknowledge the concern, explain the reasoning, apologise where appropriate and use teach-back.",
+    "disposition": "Agree a written plan; offer a second GP opinion or complaint pathway if wanted."
+   },
+   {
+    "tier": "common",
+    "condition": "Administrative delay or tracking failure",
+    "features": "A referral or result follow-up was intended but not completed or confirmed.",
+    "discriminator": "Tracking shows a missing transmission, receipt, handover or recall step.",
+    "tests": "Audit referral transmission, service receipt, results and recall records.",
+    "expected": "An intended action without confirmation of completion or follow-up.",
+    "management": "Act on outstanding results, contact the receiving service and repair the tracking process; disclose an incident where appropriate.",
+    "disposition": "Arrange the outstanding action at the urgency dictated by the clinical problem; confirm completion with the patient."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Referral rejected because of insufficient information or criteria not met",
+    "features": "The service received the referral but returned or rejected it.",
+    "discriminator": "Triage feedback identifies missing information or a service-specific eligibility issue.",
+    "tests": "Review the referral and written triage response.",
+    "expected": "A rejection or request for specified additional information.",
+    "management": "Reassess the clinical need, supply relevant information or seek an alternative service.",
+    "disposition": "Advise the patient promptly of the revised plan and follow up until receipt or alternative care is confirmed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cost, access or patient preference changing the plan",
+    "features": "The proposed pathway was impractical, unaffordable or not acceptable to the patient.",
+    "discriminator": "The barrier or informed preference, rather than clinical ineligibility alone, affected the decision.",
+    "tests": "Clinical diagnosis – no routine investigations required; clarify the barrier and available services.",
+    "expected": "An identified cost, transport, availability or preference issue.",
+    "management": "Discuss feasible alternatives, including public services or telehealth where suitable, without assuming that a declined option means no care is wanted.",
+    "disposition": "Agree a practical review and escalation plan, accounting for travel and local access."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Incomplete history or examination leading to false reassurance",
+    "features": "A relevant symptom, risk factor or finding was not elicited or assessed previously.",
+    "discriminator": "Newly obtained information would have materially affected the original assessment.",
+    "tests": "Repeat a targeted history and examination; investigate according to the newly identified clinical question.",
+    "expected": "A previously undocumented finding relevant to the presenting problem.",
+    "management": "Reassess without assuming the earlier conclusion remains valid; arrange indicated tests or referral.",
+    "disposition": "Same-day assessment if urgent findings are present; otherwise set a problem-specific GP review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Occult infection or inflammatory disease",
+    "features": "Persistent or progressive symptoms may be accompanied by fever, focal signs or functional decline.",
+    "discriminator": "A new focal finding or disease-specific result supports an infectious or inflammatory cause.",
+    "tests": "Targeted examination and investigations guided by the suspected site; inflammatory markers may be considered when relevant.",
+    "expected": "A site-specific abnormal finding or raised inflammatory markers; normal markers do not exclude disease.",
+    "management": "Investigate and treat the identified cause rather than prescribing empirically for an unexplained referral delay.",
+    "disposition": "Same-day assessment for significant deterioration or suspected serious infection; otherwise arrange timely GP review and appropriate specialty referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delayed cancer diagnosis",
+    "features": "Persistent unexplained bleeding, a suspicious mass or other symptom-specific cancer warning signs.",
+    "discriminator": "A suspicious lesion or malignant tissue diagnosis identifies the cause; absence of a single red flag does not exclude cancer.",
+    "tests": "Targeted examination and site-appropriate imaging or endoscopy, with biopsy when indicated.",
+    "expected": "Suspicious lesion and, if sampled, histology showing malignancy.",
+    "management": "Arrange the appropriate diagnostic pathway and communicate the reason and urgency to the patient and receiving service.",
+    "disposition": "Urgent specialty referral according to the suspected cancer pathway; ED if acutely unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Safeguarding concern",
+    "features": "Disclosure or signs suggest abuse, neglect, coercion or immediate risk of harm.",
+    "discriminator": "A private, direct enquiry identifies a specific safety concern.",
+    "tests": "Clinical assessment of safety; no routine investigation establishes or excludes abuse.",
+    "expected": "A disclosure, observed injury or other specific concern requiring assessment.",
+    "management": "Speak privately, assess immediate safety, document objectively and follow applicable local safeguarding and reporting requirements.",
+    "disposition": "Immediate emergency or protection-service escalation for imminent danger; otherwise arrange a safety plan and timely specialist support."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cognitive bias, anchoring or diagnostic overshadowing",
+    "features": "A prior label or explanation has been repeatedly carried forward despite inconsistent or changing evidence.",
+    "discriminator": "An independent reassessment identifies important findings that the existing explanation does not account for.",
+    "tests": "Repeat targeted history and examination; select tests for the current clinical question.",
+    "expected": "A previously overlooked or contradictory clinical finding.",
+    "management": "Reframe the assessment, consider alternative explanations and seek senior or second-opinion review.",
+    "disposition": "Review urgency according to current findings; arrange a defined follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "New disease evolution",
+    "features": "The earlier presentation was low risk but symptoms, examination or function have since changed.",
+    "discriminator": "Current findings differ materially from those documented at the original visit.",
+    "tests": "Targeted reassessment and disease-specific tests based on the new findings.",
+    "expected": "A new abnormal examination or investigation finding relevant to the complaint.",
+    "management": "Make a new decision using current evidence without assuming the original decision was necessarily incorrect.",
+    "disposition": "Emergency transfer for acute red flags; otherwise arrange investigation or referral at the urgency indicated and set GP follow-up."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current severe chest pain, severe breathing difficulty, collapse, acute stroke symptoms, major bleeding with instability, or suspected anaphylaxis.",
+    "Arrange immediate emergency assessment for severe deterioration, altered mental state or suspected sepsis."
+   ],
+   "amber": [
+    "Seek prompt reassessment for worsening or persistent symptoms, new bleeding or a lump, declining function, or an abnormal result that has not been addressed.",
+    "Contact the practice if an agreed referral, result or review has not happened by the stated time."
+   ],
+   "green": [
+    "Keep the agreed review appointment and written plan.",
+    "Ask for clarification, a second opinion or the practice complaint pathway if concerns remain."
+   ]
+  },
+  "pearls": [
+   "Assess current clinical risk first; a discussion about a previous decision must not delay emergency care.",
+   "A reasonable decision at the earlier visit can require revision when new evidence emerges.",
+   "A complaint or distress does not establish health anxiety and must not replace clinical reassessment.",
+   "Document the patient's account, the evidence reviewed, uncertainty, agreed actions, review date and escalation triggers."
+  ],
+  "ageSexVariants": []
  }
 }

@@ -337,6 +337,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Ensure culturally safe care; check MBS 715 status; high prevalence of diabetes in some cohorts affects healing."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess contaminated wounds promptly, particularly in neonates. Check age-appropriate tetanus vaccination and arrange vaccine and tetanus immunoglobulin when indicated; maternal vaccination does not replace the infant’s vaccination course."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Check the primary tetanus vaccination course and whether the adolescent booster has been received. Assess capacity for consent and involve parents or carers as appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain wound care and obtain consent. Check any available vaccination records; if tetanus vaccination is uncertain or incomplete, arrange catch-up and assess the need for tetanus immunoglobulin."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Irrigate the wound promptly and arrange timely assessment for retained foreign material. Check local access to imaging, tetanus vaccine and tetanus immunoglobulin, and arrange transfer if required."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs and seek their consent, using supported decision-making where needed. Sensory or mobility impairment may make an injury less apparent or wound care harder to manage."
   }
  ],
  "patientEducation": [
@@ -563,5 +583,471 @@
    "ask": "\"Do you use any drugs with needles?\"",
    "reason": "High risk of atypical infections (MRSA, fungal) and need for BBV screening if needle was dirty."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Clinical Tetanus (lockjaw, autonomic instability)",
+   "clue": "Check age-appropriate vaccine doses and promptly assess tetanus vaccine and immunoglobulin needs; maternal vaccination does not replace the infant course.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Localised cellulitis, Diabetes mellitus",
+   "clue": "Assess lower-limb perfusion and sensation, healing capacity and documented tetanus vaccination.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Clinical Tetanus (lockjaw, autonomic instability)",
+   "clue": "Check available immunisation records and assess prophylaxis and catch-up if the primary course is uncertain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or gardening",
+   "ddx": "Retained wooden splinter (radiolucent, highly inflammatory), Clinical Tetanus (lockjaw, autonomic instability)",
+   "clue": "Ask about thorns, wood, soil and manure; inspect for retained material and assess tetanus prophylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Retained wooden splinter (radiolucent, highly inflammatory), Tendon sheath infection (kanavel signs)",
+   "clue": "Arrange timely imaging or transfer when deep material or hand infection is suspected; check local access to tetanus immunoglobulin.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What object caused the wound, and could any part have broken off?",
+    "answers": [
+     {
+      "answer": "Wood, thorn or a fragment is missing",
+      "pointsTo": "Retained wooden splinter (radiolucent, highly inflammatory)",
+      "why": "Organic material can persist despite irrigation and may not be visible on X-ray."
+     },
+     {
+      "answer": "Glass, metal or gravel",
+      "pointsTo": "Retained foreign body",
+      "why": "X-ray can identify many radiopaque fragments."
+     }
+    ]
+   },
+   {
+    "q": "Is pain increasing, severe or worse when the limb is stretched?",
+    "answers": [
+     {
+      "answer": "Pain far greater than the visible injury or rapidly worsening",
+      "pointsTo": "Necrotising fasciitis",
+      "why": "Early skin changes can be subtle despite deep infection."
+     },
+     {
+      "answer": "Severe pain on passive stretch after a crush injury",
+      "pointsTo": "Compartment syndrome",
+      "why": "This is a time-critical limb-threatening injury."
+     }
+    ]
+   },
+   {
+    "q": "Is a finger swollen, held bent or painful to straighten?",
+    "answers": [
+     {
+      "answer": "Yes, particularly after a puncture",
+      "pointsTo": "Tendon sheath infection (kanavel signs)",
+      "why": "Infectious flexor tenosynovitis needs urgent hand-surgical assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed jaw stiffness, difficulty swallowing or muscle spasms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Clinical Tetanus (lockjaw, autonomic instability)",
+      "why": "Suspected tetanus requires emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "How many tetanus-containing vaccine doses have you had, and when was the last?",
+    "answers": [
+     {
+      "answer": "Fewer than three doses, uncertain history or last dose a long time ago",
+      "pointsTo": "Tetanus prophylaxis",
+      "why": "Check the Australian Immunisation Handbook wound table for vaccine and immunoglobulin indications; time since last dose alone is not the whole assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was the wound exposed to an animal or human bite, freshwater or seawater?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exposure-specific wound infection risk",
+      "why": "Organisms and antibiotic selection differ; check current Therapeutic Guidelines and seek advice for severe water-exposed infections."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Plain X-ray of the wound region",
+    "why": "Suspected glass, metal, gravel, fracture or deep penetration.",
+    "positive": "Radiopaque fragment, fracture or gas in soft tissues.",
+    "changes": "Localise a fragment for removal; fracture or concerning gas warrants urgent surgical assessment. A negative film does not exclude wood or deep infection."
+   },
+   {
+    "test": "Ultrasound of the wound region",
+    "why": "Suspected radiolucent foreign body or abscess.",
+    "positive": "Echogenic foreign body, sometimes with shadowing, or a fluid collection.",
+    "changes": "Guide removal or drainage; persistent suspicion despite negative imaging may still require exploration."
+   },
+   {
+    "test": "Wound culture or aspirate",
+    "why": "Purulence or clinically infected wound, especially if severe or not responding.",
+    "positive": "Growth of a plausible pathogen from pus or a deep specimen.",
+    "changes": "Adjust antibiotics to the organism and susceptibility; do not swab an uninfected wound routinely."
+   },
+   {
+    "test": "FBC, CRP, blood cultures and lactate when systemically unwell",
+    "why": "Assess suspected sepsis or deep infection.",
+    "positive": "Raised inflammatory markers, positive blood cultures or elevated lactate.",
+    "changes": "Supports severity assessment and targeted treatment; normal results do not exclude necrotising infection or delay surgery."
+   },
+   {
+    "test": "HbA1c or plasma glucose",
+    "why": "Consider undiagnosed diabetes in a persistently non-healing or unusually infected wound.",
+    "positive": "HbA1c or glucose in the diagnostic range for diabetes, confirmed when required.",
+    "changes": "Arrange diabetes assessment and management; acute illness can affect glucose interpretation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Simple laceration (low contamination)",
+    "features": "Linear skin cut with viable edges and no obvious deep structure injury.",
+    "discriminator": "Wound base and function can be fully assessed after cleaning.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible uncomplicated skin laceration.",
+    "management": "Irrigate, assess depth and close if appropriate; routine antibiotics are not needed for an uncomplicated low-contamination cut. Check tetanus status.",
+    "disposition": "GP review if concerns; remove sutures at the interval appropriate to the site."
+   },
+   {
+    "tier": "common",
+    "condition": "Superficial abrasion ('road rash')",
+    "features": "Broad superficial scrape with embedded grit and oozing.",
+    "discriminator": "Epidermal loss rather than a deep linear cut; retained pigment can cause traumatic tattooing.",
+    "tests": "Clinical diagnosis – no routine investigations required; X-ray if deep radiopaque debris is suspected.",
+    "expected": "Superficial abrasion; radiopaque grit may be visible on X-ray.",
+    "management": "Provide analgesia, irrigate and remove embedded debris; dress with a non-adherent dressing and check tetanus status.",
+    "disposition": "GP wound review in 48 hours if contaminated or difficult to clean."
+   },
+   {
+    "tier": "common",
+    "condition": "Soft tissue abscess (secondary to retained material)",
+    "features": "Localised painful swelling with pus or fluctuance after injury.",
+    "discriminator": "A focal collection rather than diffuse erythema; a persistent puncture site suggests retained material.",
+    "tests": "Ultrasound if the collection or retained material is uncertain; culture pus when drained if indicated.",
+    "expected": "Fluid collection and possibly a foreign body; culture may grow a pathogen.",
+    "management": "Incise and drain when appropriate and remove any accessible foreign body. Add antibiotics if clinically indicated, guided by severity and local guidelines.",
+    "disposition": "GP review within 24–48 hours; same-day surgical or ED assessment for deep, rapidly progressive or systemically unwell presentations."
+   },
+   {
+    "tier": "common",
+    "condition": "Localised cellulitis",
+    "features": "Expanding erythema, warmth and tenderness around the wound without a focal collection.",
+    "discriminator": "Diffuse spreading skin inflammation rather than isolated wound-edge irritation.",
+    "tests": "Clinical diagnosis – no routine investigations required; culture purulent discharge if present.",
+    "expected": "Spreading erythema and warmth; culture may identify a pathogen if pus is present.",
+    "management": "For uncomplicated adult cellulitis when appropriate, flucloxacillin 500 mg orally four times daily for 5 days; check allergy, exposure and local guidance.",
+    "disposition": "GP review within 24–48 hours; ED sooner for rapid spread, systemic illness or severe pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Retained wooden splinter (radiolucent, highly inflammatory)",
+    "features": "Persistent focal pricking pain or discharge after a wood or thorn puncture.",
+    "discriminator": "A negative X-ray does not exclude wood.",
+    "tests": "Targeted ultrasound; X-ray if a radiopaque fragment is also possible.",
+    "expected": "Echogenic fragment on ultrasound, sometimes with shadowing; wood may be invisible on X-ray.",
+    "management": "Remove if accessible with adequate anaesthesia and visualisation; avoid blind probing near vital structures.",
+    "disposition": "Prompt GP or surgical removal; same-day ED or hand-surgical assessment if deep or near a tendon, joint, nerve or vessel."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tendon sheath infection (kanavel signs)",
+    "features": "Swollen finger held in flexion, tenderness along the flexor sheath and pain with passive extension.",
+    "discriminator": "Kanavel signs after a puncture suggest infectious flexor tenosynovitis.",
+    "tests": "Clinical diagnosis; surgical assessment, with cultures and imaging as directed.",
+    "expected": "Flexor sheath tenderness and pain on passive extension; operative specimens may grow bacteria.",
+    "management": "Immobilise and elevate; urgent surgical drainage and intravenous antibiotics are usually required.",
+    "disposition": "Immediate ED and hand-surgery assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Foreign body granuloma (chronic)",
+    "features": "Persistent firm nodule, discharge or local tenderness weeks to months after a wound.",
+    "discriminator": "Chronic focal reaction at a prior penetration site.",
+    "tests": "Ultrasound or X-ray according to suspected material; histology if excised and diagnosis uncertain.",
+    "expected": "Retained fragment or local inflammatory nodule; histology may show a foreign-body reaction.",
+    "management": "Remove the retained material or arrange excision if symptomatic or diagnosis is uncertain.",
+    "disposition": "GP review after imaging; non-urgent surgical referral unless infection or deep involvement is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gas gangrene (Clostridium perfringens)",
+    "features": "Rapidly worsening severe pain, swollen discoloured tissue, systemic toxicity and sometimes crepitus after a contaminated injury.",
+    "discriminator": "Rapid myonecrosis following a devitalised wound; gas may be absent early.",
+    "tests": "Clinical and urgent surgical diagnosis; tissue cultures and imaging only if they do not delay surgery.",
+    "expected": "Nonviable muscle at exploration; tissue may grow clostridia and imaging may show gas.",
+    "management": "Immediate resuscitation, urgent surgical debridement and intravenous antibiotics directed by hospital specialists.",
+    "disposition": "Call 000 for emergency transfer and immediate surgical care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clinical Tetanus (lockjaw, autonomic instability)",
+    "features": "Trismus, dysphagia, rigidity or stimulus-triggered painful spasms after a wound.",
+    "discriminator": "Generalised rigidity and spasms are a clinical diagnosis; the original wound may appear minor.",
+    "tests": "Clinical diagnosis – no routine investigation confirms or excludes tetanus.",
+    "expected": "Trismus, rigidity or spasms on clinical assessment.",
+    "management": "Minimise stimulation and arrange airway-capable emergency care, tetanus immunoglobulin, wound management and specialist treatment.",
+    "disposition": "Call 000 for immediate ED and intensive-care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain, swelling, systemic illness and sometimes skin discolouration or bullae.",
+    "discriminator": "Pain out of proportion or progression beyond the visible skin changes.",
+    "tests": "Urgent clinical and surgical assessment; blood tests and imaging must not delay exploration.",
+    "expected": "Necrotic fascia at exploration; inflammatory markers may be elevated and imaging may show fascial changes or gas.",
+    "management": "Immediate resuscitation, broad intravenous antibiotics and urgent surgical debridement.",
+    "disposition": "Call 000 for immediate ED transfer and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Compartment syndrome",
+    "features": "Severe progressive pain and tense swelling after crush or limb injury, sometimes with paraesthesia.",
+    "discriminator": "Pain with passive stretch; a palpable pulse does not exclude compartment syndrome.",
+    "tests": "Urgent clinical and surgical assessment; compartment pressure measurement if the diagnosis is uncertain.",
+    "expected": "Pain on passive stretch and a tense compartment; pressure may be elevated.",
+    "management": "Remove constricting dressings and arrange immediate assessment for fasciotomy; do not delay for imaging.",
+    "disposition": "Immediate ED and orthopaedic assessment; call 000 if transfer is needed."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Delayed wound healing, recurrent infection or reduced foot sensation.",
+    "discriminator": "An apparently minor foot wound may be deeper than reported because of neuropathy.",
+    "tests": "HbA1c or plasma glucose; assess foot sensation and perfusion.",
+    "expected": "Glucose or HbA1c in the diabetes range, or sensory or vascular deficits.",
+    "management": "Confirm and manage diabetes, assess the whole foot and offload a foot wound when appropriate.",
+    "disposition": "Prompt GP review; same-day multidisciplinary or ED assessment for an infected, deep or ischaemic foot wound."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug side effects (Steroids)",
+    "features": "Fragile skin, easy bruising and delayed healing with prolonged systemic corticosteroid exposure.",
+    "discriminator": "Medication history and thin, easily torn skin suggest a treatment-related contribution.",
+    "tests": "Clinical diagnosis – no routine investigations required; review medication history.",
+    "expected": "Current or prolonged corticosteroid use with compatible skin fragility.",
+    "management": "Protect fragile skin and review the corticosteroid indication and dose with the prescriber; do not stop long-term systemic treatment abruptly.",
+    "disposition": "GP medication and wound review within 48 hours if healing is concerning."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mechanical dysfunction",
+    "features": "Persistent limp or restricted movement after a penetrating wound.",
+    "discriminator": "Movement-related focal pain may reflect a deep retained fragment rather than primary joint pain.",
+    "tests": "Targeted X-ray or ultrasound according to suspected material and site.",
+    "expected": "A deep foreign body may be demonstrated near the painful structure.",
+    "management": "Limit aggravating movement and arrange removal or surgical exploration when a deep fragment is suspected.",
+    "disposition": "Same-day ED or surgical assessment for suspected joint penetration, tendon injury or neurovascular compromise; otherwise prompt GP review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Obesity",
+    "features": "Wound-edge tension, moisture or delayed healing, particularly in skin folds.",
+    "discriminator": "Skin-fold friction and moisture can impair local healing or mimic infection.",
+    "tests": "Clinical assessment; measure body mass index when relevant.",
+    "expected": "Excess adiposity with wound-edge tension or moisture-related skin damage.",
+    "management": "Reduce friction and moisture and support wound healing; offer individualised weight-management support when appropriate.",
+    "disposition": "GP wound review within 48 hours if closure is under tension or healing is uncertain."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "diphtheria-tetanus-acellular pertussis vaccine",
+    "dose": "0.5 mL",
+    "route": "IM",
+    "frequency": "Once when indicated",
+    "duration": "Single dose for wound prophylaxis; arrange catch-up if required",
+    "adverse": "Injection-site pain, redness or fever",
+    "contraindications": "Anaphylaxis to a previous dose or relevant component",
+    "monitoring": "Observe for at least 15 minutes after vaccination",
+    "source": "Australian Immunisation Handbook: Tetanus"
+   },
+   {
+    "drug": "tetanus immunoglobulin",
+    "dose": "250 international units",
+    "route": "IM, at a separate site from vaccine",
+    "frequency": "Once when indicated",
+    "duration": "Single dose",
+    "adverse": "Injection-site pain; rare hypersensitivity",
+    "contraindications": "Assess prior serious hypersensitivity and product precautions; seek specialist advice if needed",
+    "monitoring": "Observe for hypersensitivity",
+    "source": "Australian Immunisation Handbook: Tetanus; check current product information and wound-prophylaxis table"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days for uncomplicated adult cellulitis, subject to clinical review",
+    "adverse": "Nausea, diarrhoea, rash; rare liver injury",
+    "contraindications": "Serious penicillin hypersensitivity or previous flucloxacillin-associated liver injury",
+    "monitoring": "Review clinical response and allergy symptoms within 24–48 hours",
+    "source": "Therapeutic Guidelines: skin and soft tissue infections"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "Oral",
+    "frequency": "Up to four times daily",
+    "duration": "Short term as needed",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; use reduced dosing or seek advice in low body weight or liver disease",
+    "monitoring": "Do not exceed 4 g daily from all products in a usual adult",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for jaw stiffness, difficulty swallowing or spasms; rapidly worsening severe pain or discolouration; uncontrolled bleeding; or a cold, pale or numb limb.",
+    "Attend ED immediately for suspected tendon, joint, nerve or vessel injury, or fever with rapidly spreading infection."
+   ],
+   "amber": [
+    "Seek same-day review for spreading redness, pus, increasing swelling or pain, or a persistent foreign-body sensation.",
+    "Return promptly if the wound is not healing or continues to discharge despite treatment."
+   ],
+   "green": [
+    "Keep the dressing clean and follow the advised dressing and activity plan.",
+    "Attend the planned wound review and complete any indicated tetanus vaccine catch-up."
+   ]
+  },
+  "pearls": [
+   "Irrigation and removal of devitalised tissue or foreign material are central; antibiotics do not replace source control.",
+   "Check the Australian Immunisation Handbook for both the number of previous doses and time since the last dose. For tetanus-prone wounds, immunoglobulin may be indicated even after a previous primary course if the last dose was sufficiently long ago.",
+   "A negative X-ray does not exclude wood or a small retained fragment.",
+   "Antibiotic prophylaxis is not routine for every contaminated wound; select it according to injury, exposure, host factors and current Therapeutic Guidelines.",
+   "Closure decisions depend on contamination, tissue viability, site and patient factors, not elapsed time alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Clinical Tetanus (lockjaw, autonomic instability)",
+    "clue": "Check age-appropriate vaccine doses and promptly assess tetanus vaccine and immunoglobulin needs; maternal vaccination does not replace the infant course."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Localised cellulitis, Diabetes mellitus",
+    "clue": "Assess lower-limb perfusion and sensation, healing capacity and documented tetanus vaccination."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Clinical Tetanus (lockjaw, autonomic instability)",
+    "clue": "Check available immunisation records and assess prophylaxis and catch-up if the primary course is uncertain."
+   },
+   {
+    "variant": "Farming or gardening",
+    "ddx": "Retained wooden splinter (radiolucent, highly inflammatory), Clinical Tetanus (lockjaw, autonomic instability)",
+    "clue": "Ask about thorns, wood, soil and manure; inspect for retained material and assess tetanus prophylaxis."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Retained wooden splinter (radiolucent, highly inflammatory), Tendon sheath infection (kanavel signs)",
+    "clue": "Arrange timely imaging or transfer when deep material or hand infection is suspected; check local access to tetanus immunoglobulin."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the injury happen, and has the wound or pain changed since then?",
+    "why": "Helps assess progression, contamination and closure options."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Was this a scrape, cut, puncture, crush or bite, and how forceful was it?",
+    "why": "Predicts depth, devitalised tissue and deep injury."
+   },
+   {
+    "area": "Material",
+    "q": "What entered the wound: soil, manure, wood, thorn, glass, metal or gravel?",
+    "why": "Guides cleaning, imaging and infection risk."
+   },
+   {
+    "area": "Missing fragment",
+    "q": "Did the object break, and is any part missing or still felt inside?",
+    "why": "Raises suspicion of a retained foreign body."
+   },
+   {
+    "area": "Location and function",
+    "q": "Where is the wound, and can you move the nearby fingers, toes or joint normally against resistance?",
+    "why": "Identifies possible tendon or joint injury."
+   },
+   {
+    "area": "Neurovascular symptoms",
+    "q": "Is there numbness, tingling, weakness, unusual coldness or colour change beyond the wound?",
+    "why": "Suggests nerve or vascular injury."
+   },
+   {
+    "area": "Pain",
+    "q": "How severe is the pain, is it increasing rapidly, and does passive movement make it much worse?",
+    "why": "Screens for compartment syndrome or deep infection."
+   },
+   {
+    "area": "Infection",
+    "q": "Have redness, warmth, swelling, pus, red streaks, fever or chills developed?",
+    "why": "Distinguishes contamination from established infection."
+   },
+   {
+    "area": "Tetanus symptoms",
+    "q": "Have you noticed jaw stiffness, difficulty swallowing, muscle rigidity or spasms?",
+    "why": "Identifies possible clinical tetanus."
+   },
+   {
+    "area": "Immunisation",
+    "q": "How many tetanus-containing vaccine doses have you received, when was the last, and is there a record?",
+    "why": "Determines vaccine and immunoglobulin eligibility."
+   },
+   {
+    "area": "Exposure",
+    "q": "Was there an animal or human bite, or contact with freshwater, seawater or farm waste?",
+    "why": "Changes the likely organisms and antibiotic choice."
+   },
+   {
+    "area": "Host risks",
+    "q": "Do you have diabetes, poor circulation, reduced sensation or a condition affecting immunity?",
+    "why": "Changes healing risk and the urgency of assessment."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "Do you take corticosteroids, other immunosuppressants or anticoagulants, and have you had a serious antibiotic or vaccine reaction?",
+    "why": "Affects bleeding, healing and treatment selection."
+   },
+   {
+    "area": "First aid",
+    "q": "How was the wound cleaned, was anything removed, and have antibiotics or dressings already been used?",
+    "why": "Identifies residual contamination and prior treatment."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you use the affected limb and manage dressings, and can you return for review or reach ED if symptoms worsen?",
+    "why": "Makes the wound-care and follow-up plan practical."
+   }
+  ]
+ }
 }

@@ -495,6 +495,30 @@
   {
    "group": "Rural and remote",
    "advice": "Telehealth case conference, local pharmacy engagement, and clear monitoring responsibilities can reduce fragmentation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Clarify conflicting advice with the treating clinicians and provide caregivers with one clear feeding, treatment and follow-up plan. Arrange urgent assessment for poor feeding, breathing difficulty or unusual drowsiness."
+  },
+  {
+   "group": "Children",
+   "advice": "Involve the child and parent or guardian as appropriate, and reconcile specialist recommendations into a shared plan with clear follow-up responsibilities."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time with the adolescent and assess their capacity to participate in decisions or consent. Agree who will explain the reconciled plan to the young person and, with appropriate consent, their family."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain conflicting recommendations. Check understanding and provide an accessible written plan, considering cultural preferences and barriers to follow-up."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication and access needs, and offer accessible information and supported decision-making. Include a support person if the patient wishes, while seeking consent directly from the patient wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and ask whom they want involved in discussions. Where advice differs about identity-related care, clarify the evidence and goals with the patient and relevant clinicians without making assumptions."
   }
  ],
  "patientEducation": [
@@ -746,5 +770,402 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication list not updated after hospital discharge, Delirium or cognitive disorder causing unsafe self-management",
+   "clue": "Check actual medicine containers and for acute changes in attention or ability to manage the regimen.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "True difference in specialist opinion with competing treatment priorities",
+   "clue": "Ask about pregnancy, pregnancy planning and breastfeeding; coordinate medicine decisions with the relevant obstetric and prescribing teams.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What exactly did each specialist recommend, and when?",
+    "answers": [
+     {
+      "answer": "The newer letter explicitly replaces an earlier plan",
+      "pointsTo": "Documentation mismatch",
+      "why": "The advice may reflect a changed clinical situation rather than disagreement."
+     },
+     {
+      "answer": "Both recommendations are current but incompatible",
+      "pointsTo": "True difference in specialist opinion",
+      "why": "Direct discussion may be needed to agree on the next decision."
+     }
+    ]
+   },
+   {
+    "q": "What are you actually taking, and what has changed?",
+    "answers": [
+     {
+      "answer": "Both old and new medicines are being taken",
+      "pointsTo": "Medication list not updated after hospital discharge",
+      "why": "This may expose the patient to duplicate treatment."
+     },
+     {
+      "answer": "Treatment was stopped because the instructions were unclear",
+      "pointsTo": "Non-adherence",
+      "why": "The practical barrier needs addressing before a plan can be implemented."
+     }
+    ]
+   },
+   {
+    "q": "Did a new symptom begin after a medicine change?",
+    "answers": [
+     {
+      "answer": "Symptoms appeared soon after starting or increasing a medicine",
+      "pointsTo": "Adverse drug effect mistaken for disease progression",
+      "why": "The timing may implicate treatment, although it does not prove causation."
+     }
+    ]
+   },
+   {
+    "q": "Is there an upcoming procedure or a missed monitoring test?",
+    "answers": [
+     {
+      "answer": "Different stop or restart instructions for a high-risk medicine",
+      "pointsTo": "Conflicting perioperative advice",
+      "why": "The procedural and prescribing teams must agree on timing."
+     },
+     {
+      "answer": "No clinician has arranged the required test",
+      "pointsTo": "Fragmented follow-up",
+      "why": "A named clinician must order, check and act on the result."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Source-document and medication reconciliation",
+    "why": "Compare actual use with dated specialist letters, discharge instructions and dispensing records.",
+    "positive": "A duplicate, omission, incompatible instruction or unassigned monitoring task.",
+    "changes": "Clarify with the responsible prescriber and issue one dated plan."
+   },
+   {
+    "test": "Full blood count",
+    "why": "If bleeding, infection or marrow toxicity is suspected.",
+    "positive": "A falling haemoglobin, abnormal white cell count or low platelet count, according to the complication.",
+    "changes": "Assess urgently for the relevant cause; severity and symptoms determine disposition."
+   },
+   {
+    "test": "INR when taking warfarin",
+    "why": "Assess anticoagulation after a possible warfarin error or interaction.",
+    "positive": "INR above the patient's documented target suggests excess anticoagulant effect.",
+    "changes": "Seek urgent advice based on the INR and bleeding; a result must not delay emergency care for major bleeding."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "If diabetes medicine instructions conflict and the patient is unwell or has symptoms of hypoglycaemia.",
+    "positive": "Low glucose supports hypoglycaemia; elevated ketones with compatible illness raise concern for ketoacidosis, even without marked hyperglycaemia.",
+    "changes": "Treat hypoglycaemia immediately; suspected ketoacidosis requires emergency assessment."
+   },
+   {
+    "test": "ECG",
+    "why": "For suspected acute coronary syndrome.",
+    "positive": "New ischaemic ST-segment or T-wave changes support acute coronary syndrome.",
+    "changes": "Arrange emergency transfer; a normal ECG does not exclude acute coronary syndrome."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Documentation mismatch between private/public teams",
+    "features": "Letters or shared records contain different diagnoses or instructions.",
+    "discriminator": "Dated source documents show that one recommendation was later revised or not communicated.",
+    "tests": "Compare original specialist letters, results and shared records.",
+    "expected": "Different dates, treatment goals or superseding instructions.",
+    "management": "Confirm the current interpretation with the relevant specialists and update the shared problem list.",
+    "disposition": "If stable and no high-risk decision is pending, GP review at the next consultation; sooner if treatment is affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication list not updated after hospital discharge",
+    "features": "Discharge instructions differ from the patient's bottles, pharmacy record or GP list.",
+    "discriminator": "An old medicine remains in use despite an intended substitution, or a discharge medicine was omitted.",
+    "tests": "Reconcile bottles, patient report, discharge summary and pharmacy dispensing record.",
+    "expected": "A specific duplicate, omission or conflicting dose.",
+    "management": "Clarify the intended regimen with the discharging or prescribing team; provide an updated list.",
+    "disposition": "Same-day clarification for high-risk medicines; otherwise GP review within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient misunderstanding due to jargon or poor recall",
+    "features": "The patient's account differs from the documented instructions after several consultations.",
+    "discriminator": "Teach-back reveals a specific misunderstood instruction despite consistent source documents.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Explain the agreed instruction in plain language, use a qualified interpreter if needed and check teach-back.",
+    "disposition": "GP review within 1–2 weeks, sooner if the misunderstood instruction is time-critical."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "True difference in specialist opinion with competing treatment priorities",
+    "features": "Specialists recommend incompatible options for the same decision, sometimes because they prioritise different conditions or outcomes.",
+    "discriminator": "Both specialists confirm their advice remains current after reviewing the same information.",
+    "tests": "Review relevant specialist opinions and condition-specific results.",
+    "expected": "A documented difference in goals, interpretation or recommended action.",
+    "management": "Discuss benefits, harms and patient preferences; arrange direct specialist discussion, case conference or independent second opinion.",
+    "disposition": "Same-day specialist contact for a time-critical decision; otherwise arrange GP review after opinions are obtained, usually within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Conflicting perioperative advice",
+    "features": "Different instructions about a medicine, fasting or follow-up around a procedure.",
+    "discriminator": "The procedural team and usual prescriber have supplied incompatible stop or restart dates.",
+    "tests": "Compare the procedure booking, anaesthetic instructions and prescribing specialist's plan.",
+    "expected": "A specific timing or responsibility conflict.",
+    "management": "Contact the procedural team, anaesthetist and relevant prescriber for one written plan; do not independently prescribe bridging.",
+    "disposition": "Clarify the same day if the procedure or a medicine decision is imminent; escalate to the procedural team before proceeding if unresolved."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fragmented follow-up",
+    "features": "A required result or monitoring test has not been arranged after specialist review.",
+    "discriminator": "Each clinician assumes another is ordering or reviewing the same test.",
+    "tests": "Check the shared-care instructions, outstanding orders and result inboxes.",
+    "expected": "A specified test or result without a named responsible clinician.",
+    "management": "Agree who will order, receive, act on and communicate each result, with due dates.",
+    "disposition": "GP review within 24–72 hours for a clinically important monitoring gap; same-day contact if an overdue result may indicate immediate harm."
+   },
+   {
+    "tier": "rare",
+    "condition": "Safeguarding or coercive control affecting adherence",
+    "features": "A companion controls access to appointments, correspondence or medicines.",
+    "discriminator": "The patient privately describes being prevented from following their own treatment choices.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Speak privately, assess immediate safety, respect the patient's preferences and offer appropriate safeguarding support.",
+    "disposition": "Same-day safety response if danger is immediate; otherwise arrange a confidential GP follow-up and referral with the patient's agreement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Delirium or cognitive disorder causing unsafe self-management",
+    "features": "Inconsistent accounts, duplicate bottles or inability to follow a previously manageable regimen.",
+    "discriminator": "An acute fluctuating change in attention suggests delirium; a progressive decline suggests a cognitive disorder.",
+    "tests": "Assess attention, cognition and medication use; investigate causes according to findings.",
+    "expected": "Fluctuating inattention in delirium or persistent cognitive impairment on assessment.",
+    "management": "Assess decision-making capacity for the relevant decision, identify reversible causes and involve a chosen support person where possible.",
+    "disposition": "New suspected delirium or unsafe acute deterioration: urgent same-day assessment, often ED. Stable progressive impairment: GP review within 1–2 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bleeding due to anticoagulant error",
+    "features": "Haematemesis, melaena, heavy bleeding, collapse or new neurological symptoms after an anticoagulant error.",
+    "discriminator": "Bleeding coincides with duplicate dosing, an interaction or an incorrect restart.",
+    "tests": "Full blood count and INR if taking warfarin; assess circulation.",
+    "expected": "Haemoglobin may fall; INR may exceed the documented warfarin target.",
+    "management": "Arrange emergency care for major bleeding; communicate the anticoagulant, last dose and other medicines to the receiving team.",
+    "disposition": "Call 000 for severe bleeding, collapse or instability; ED assessment for suspected significant gastrointestinal bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or post-procedural infection",
+    "features": "Fever or rigors with worsening wound pain, purulent discharge or systemic deterioration after a procedure.",
+    "discriminator": "Progressive local wound findings or systemic illness rather than improving postoperative discomfort.",
+    "tests": "Observations and wound assessment; hospital blood cultures and other tests as clinically indicated.",
+    "expected": "Abnormal observations or purulent wound findings; cultures may identify an organism.",
+    "management": "Arrange urgent assessment and communicate the procedure, immunosuppression and recent antibiotics; do not delay transfer for tests.",
+    "disposition": "Call 000 for shock or rapidly deteriorating illness; otherwise urgent same-day ED or procedural-team assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or acute coronary syndrome",
+    "features": "Sudden focal neurological deficit or acute chest pain, potentially mistaken for an expected medicine effect.",
+    "discriminator": "Abrupt one-sided weakness, speech disturbance or ischaemic-type chest discomfort.",
+    "tests": "Emergency neurological assessment or ECG and serial troponin, as indicated.",
+    "expected": "A focal deficit, ischaemic ECG changes or a dynamic troponin rise; early tests can be normal.",
+    "management": "Call an ambulance and record symptom onset and current antithrombotic use; do not delay transfer for investigations.",
+    "disposition": "Call 000 for suspected acute stroke or acute coronary syndrome."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis or steroid withdrawal",
+    "features": "Vomiting, profound weakness, hypotension or collapse after interruption of prolonged glucocorticoid treatment.",
+    "discriminator": "Recent steroid cessation or illness in a patient at risk of adrenal insufficiency.",
+    "tests": "Clinical assessment, glucose and electrolytes; hospital cortisol sampling if feasible without delaying treatment.",
+    "expected": "Hypotension and possibly low glucose or sodium; tests must not delay treatment.",
+    "management": "If adrenal crisis is suspected in an adult, give hydrocortisone 100 mg intramuscularly or intravenously immediately if available and arrange emergency transfer.",
+    "disposition": "Call 000 for suspected adrenal crisis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis or severe hypoglycaemia",
+    "features": "Vomiting, abdominal pain or rapid breathing with ketoacidosis; sweating, confusion or reduced consciousness with hypoglycaemia.",
+    "discriminator": "Recent insulin omission or fasting-related medicine conflict; ketoacidosis can occur with near-normal glucose during sodium-glucose cotransporter 2 inhibitor use.",
+    "tests": "Capillary glucose and blood ketones.",
+    "expected": "Low glucose in hypoglycaemia; elevated ketones in suspected ketoacidosis.",
+    "management": "If conscious and able to swallow, give 15 g oral glucose for hypoglycaemia and recheck in 15 minutes. Do not give oral treatment to an unconscious patient. Arrange emergency care for suspected ketoacidosis.",
+    "disposition": "Call 000 for reduced consciousness, inability to swallow or suspected severe ketoacidosis; urgent ED assessment for suspected ketoacidosis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Non-adherence",
+    "features": "Neither specialist plan has been followed consistently.",
+    "discriminator": "The patient identifies cost, adverse effects or uncertainty about which plan to follow.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Ask without blame, address the specific barrier and agree on a feasible written regimen with the prescriber.",
+    "disposition": "Same-day review if an essential high-risk medicine has been omitted; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Adverse drug effect mistaken for disease progression",
+    "features": "A new symptom develops after a medicine is started or its dose is increased.",
+    "discriminator": "The symptom's timing and known drug effects fit the change more closely than the previous disease course.",
+    "tests": "Targeted assessment and medicine-specific monitoring where indicated.",
+    "expected": "A relevant abnormality, such as cytopenia with marrow toxicity, may support the suspected reaction; tests can be normal.",
+    "management": "Assess severity and contact the prescriber to agree on a safe medicine plan; report suspected significant reactions to the Therapeutic Goods Administration.",
+    "disposition": "ED or 000 for anaphylaxis or severe deterioration; otherwise same-day review for a significant reaction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg immediately for suspected adrenal crisis in an adult",
+    "route": "intramuscular or intravenous",
+    "frequency": "once before emergency transfer",
+    "duration": "Initial emergency dose; subsequent treatment in hospital",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis because of concerns about adverse effects.",
+    "monitoring": "Blood pressure, glucose and clinical response; do not delay transfer.",
+    "source": "Therapeutic Guidelines"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g for hypoglycaemia if conscious and able to swallow",
+    "route": "oral",
+    "frequency": "Recheck glucose after 15 minutes and repeat if still low",
+    "duration": "Until hypoglycaemia resolves or emergency care takes over",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely.",
+    "monitoring": "Capillary glucose and consciousness",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain suggestive of a heart attack, sudden stroke symptoms, severe breathlessness, collapse or severe bleeding.",
+    "Call 000 for anaphylaxis, suspected adrenal crisis or reduced consciousness.",
+    "Seek emergency assessment for suspected ketoacidosis or rapidly worsening postoperative illness."
+   ],
+   "amber": [
+    "Contact the GP or treating team the same day for conflicting instructions involving a high-risk medicine, an imminent procedure or a significant suspected adverse effect.",
+    "Seek prompt assessment for new fever, worsening wound symptoms, unexplained bruising, falls or deterioration."
+   ],
+   "green": [
+    "Bring medicine containers, letters and discharge instructions to reconciliation.",
+    "Use the agreed written plan and ask who is responsible for each test and follow-up.",
+    "If instructions remain unclear, contact the prescribing team before making an unsupervised change; seek urgent help when a dose decision cannot safely wait."
+   ]
+  },
+  "pearls": [
+   "Date each recommendation: apparent disagreement may reflect a change in circumstances.",
+   "A specialist may be treating a complication while another treats the underlying disease; clarify goals before choosing between plans.",
+   "Assign one clinician to each monitoring result and communicate the final plan to all involved.",
+   "Use teach-back and a qualified interpreter when needed; confusion is not patient failure."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication list not updated after hospital discharge, Delirium or cognitive disorder causing unsafe self-management",
+    "clue": "Check actual medicine containers and for acute changes in attention or ability to manage the regimen."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "True difference in specialist opinion with competing treatment priorities",
+    "clue": "Ask about pregnancy, pregnancy planning and breastfeeding; coordinate medicine decisions with the relevant obstetric and prescribing teams."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you most like clarified or decided today?",
+    "why": "Sets the patient's immediate priorities."
+   },
+   {
+    "area": "Advice",
+    "q": "What exactly did each specialist recommend, and did they explain why?",
+    "why": "Identifies the decision and each clinician's reasoning."
+   },
+   {
+    "area": "Timing",
+    "q": "When was each recommendation made, and was one intended to replace an earlier plan?",
+    "why": "Distinguishes updated advice from a current conflict."
+   },
+   {
+    "area": "Diagnosis",
+    "q": "What diagnoses or competing explanations have you been given?",
+    "why": "Shows whether disagreement concerns the diagnosis or treatment."
+   },
+   {
+    "area": "Documents",
+    "q": "Do you have the letters, discharge summary, test results or written procedure instructions?",
+    "why": "Allows comparison with the original advice."
+   },
+   {
+    "area": "Actual medicines",
+    "q": "What medicines and doses are you taking now, including injections, over-the-counter products and supplements?",
+    "why": "Establishes actual use rather than the intended list."
+   },
+   {
+    "area": "Changes",
+    "q": "Have you stopped, restarted, doubled or missed anything since receiving the different instructions?",
+    "why": "Identifies possible medication harm or withdrawal."
+   },
+   {
+    "area": "Symptoms and safety",
+    "q": "Have you developed bleeding, breathlessness, chest pain, fever, rash, fainting, confusion or worsening pain?",
+    "why": "Detects deterioration requiring urgent assessment."
+   },
+   {
+    "area": "Symptom course",
+    "q": "If you feel different, when did it start in relation to the medicine change, procedure or illness, and is it getting worse?",
+    "why": "Helps assess adverse effects and disease progression."
+   },
+   {
+    "area": "Procedure",
+    "q": "Is a procedure planned, and what were you told about fasting and stopping or restarting medicines?",
+    "why": "Identifies a time-critical perioperative conflict."
+   },
+   {
+    "area": "Monitoring",
+    "q": "Which tests are due, who ordered them, and who will tell you the results?",
+    "why": "Finds monitoring and result-follow-up gaps."
+   },
+   {
+    "area": "Preferences",
+    "q": "What benefits, risks or outcomes matter most to you, and what concerns you about each option?",
+    "why": "Supports a shared decision when priorities differ."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Are cost, transport, language, work, side effects or difficulty managing the medicines affecting what you can do?",
+    "why": "Makes the agreed plan achievable."
+   },
+   {
+    "area": "Support and coordination",
+    "q": "Who do you want involved, and which clinician do you usually contact when advice changes?",
+    "why": "Identifies support needs and a possible coordinator."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "If relevant, could you be pregnant, planning pregnancy or breastfeeding?",
+    "why": "May change medicine and specialist coordination decisions."
+   }
+  ]
  }
 }

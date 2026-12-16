@@ -382,6 +382,38 @@
   {
    "group": "Prior Endometriosis",
    "advice": "Even post-hysterectomy, women with a history of severe endometriosis require combined estrogen + progestogen or Tibolone to prevent malignant transformation or reactivation of residual peritoneal implants."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Menopausal-type symptoms or absent periods may indicate premature ovarian insufficiency or another cause requiring assessment. Arrange specialist input for diagnosis, hormone replacement and fertility counselling, and address confidentiality and consent."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Menopausal hormone therapy is not contraception; consider pregnancy testing when appropriate. Stop menopausal hormone therapy if pregnancy occurs, and seek specialist advice about hormone use while breastfeeding, as systemic estrogen may reduce milk supply."
+  },
+  {
+   "group": "Older adults",
+   "advice": "When starting systemic menopausal hormone therapy after age 60 or more than 10 years after menopause, discuss the less favourable balance of benefits and risks, including cardiovascular events and thrombosis. Treatment need not be stopped solely because of age; review it individually."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask how the person prefers to discuss menopause and whether they would like an Aboriginal health worker, a clinician of a particular gender or an Aboriginal Community Controlled Health Service involved. Ensure privacy and avoid assumptions about cultural beliefs or treatment preferences."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated information where available to support informed choice about benefits, risks and alternatives. Ask about the person's understanding of menopause and any medicines or traditional remedies they use."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check access to pathology, pharmacies and ongoing supplies, particularly patches or gels, and plan follow-up around travel constraints. Telehealth and shared care with a menopause specialist may improve access."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and enough time for supported decision-making; do not assume a person lacks capacity. Discuss practical issues such as applying patches or gel and include a support person only with the patient's agreement."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's preferred name and terms for their body, and ask about their organs, symptoms and treatment goals rather than making assumptions. Menopause care for trans and gender-diverse people may need coordination with gender-affirming hormone care."
   }
  ],
  "patientEducation": [
@@ -664,5 +696,464 @@
    "ask": "Are you taking any herbal supplements like Black Cohosh, Red Clover, Evening Primrose Oil, or St John's Wort?",
    "why": "Black cohosh carries rare hepatotoxicity risk; St John's Wort interacts with hepatic CYP3A4 enzymes."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Women under 40",
+   "ddx": "Premature ovarian insufficiency",
+   "clue": "Disordered or absent periods warrant pregnancy exclusion, FSH assessment and specialist discussion of fertility and bone health.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Endometrial carcinoma, Genitourinary syndrome of menopause",
+   "clue": "Investigate any postmenopausal bleeding promptly; persistent dryness and superficial dyspareunia suggest genitourinary syndrome.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was your last period, and how have your cycles changed?",
+    "answers": [
+     {
+      "answer": "Irregular cycles with new hot flushes after age 45",
+      "pointsTo": "Perimenopause",
+      "why": "The pattern supports a clinical diagnosis."
+     },
+     {
+      "answer": "Periods stopped before age 40",
+      "pointsTo": "Premature ovarian insufficiency",
+      "why": "Requires assessment for ovarian insufficiency and its consequences."
+     }
+    ]
+   },
+   {
+    "q": "Have you bled or spotted after 12 months without a period?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Endometrial carcinoma",
+      "why": "Postmenopausal bleeding needs prompt investigation before starting systemic MHT."
+     }
+    ]
+   },
+   {
+    "q": "Are dryness and painful intercourse your main concerns?",
+    "answers": [
+     {
+      "answer": "Yes, without troublesome hot flushes",
+      "pointsTo": "Genitourinary syndrome of menopause",
+      "why": "Local treatment may be sufficient."
+     }
+    ]
+   },
+   {
+    "q": "Is there itching with a thick white vaginal discharge?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vulvovaginal candidiasis",
+      "why": "Pruritus and discharge suggest infection rather than isolated vaginal atrophy."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore, stop breathing during sleep or feel sleepy during the day?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Sleep-disordered breathing can cause fatigue and night sweats."
+     }
+    ]
+   },
+   {
+    "q": "Are heat intolerance and palpitations accompanied by tremor and weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hyperthyroidism",
+      "why": "Thyroid excess can mimic vasomotor symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Did sweating begin after starting or increasing an antidepressant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Antidepressant-induced diaphoresis",
+      "why": "A temporal relationship suggests a medication adverse effect."
+     }
+    ]
+   },
+   {
+    "q": "Do attacks include a sudden severe headache, pounding heart and marked sweating?",
+    "answers": [
+     {
+      "answer": "Yes, especially with high blood pressure",
+      "pointsTo": "Phaeochromocytoma",
+      "why": "This pattern warrants prompt biochemical assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What have you heard about HRT, what concerns you most, and what would you like treatment to improve?",
+    "why": "Aligns decisions with the patient's priorities and preferences."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms begin, how have they changed, and when was your last menstrual period?",
+    "why": "Establishes the relationship to the menopause transition."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have your cycles become irregular or heavy, or have you had bleeding between periods, after sex, or after 12 months without a period?",
+    "why": "Identifies bleeding requiring investigation before MHT."
+   },
+   {
+    "area": "Vasomotor symptoms",
+    "q": "What happens during a flush, how long does it last, and how often does it occur during the day and night?",
+    "why": "Characterises symptoms and their severity."
+   },
+   {
+    "area": "Triggers and associated features",
+    "q": "Are episodes triggered by heat, alcohol or stress, and do they involve tremor, headache, palpitations, diarrhoea or weight loss?",
+    "why": "Helps distinguish common flushes from other causes."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do sweats wake you, and do you snore, gasp or feel excessively sleepy during the day?",
+    "why": "Assesses sleep impact and possible obstructive sleep apnoea."
+   },
+   {
+    "area": "Genitourinary and sexual symptoms",
+    "q": "Have you noticed vaginal dryness, itching, discharge, painful sex, urinary urgency or recurrent urinary infections?",
+    "why": "Distinguishes local menopausal symptoms from infection and other causes."
+   },
+   {
+    "area": "Mood and function",
+    "q": "How have your mood, anxiety, concentration, work and relationships been affected? Have you had thoughts of harming yourself?",
+    "why": "Assesses impact and identifies urgent mental health needs."
+   },
+   {
+    "area": "Uterus and surgery",
+    "q": "Do you still have your uterus and ovaries, and have you had endometriosis or pelvic surgery?",
+    "why": "Determines the need for endometrial protection and possible specialist input."
+   },
+   {
+    "area": "Pregnancy and contraception",
+    "q": "Could you be pregnant, and what contraception are you using?",
+    "why": "Perimenopause does not exclude pregnancy; MHT is not contraception."
+   },
+   {
+    "area": "Cancer history",
+    "q": "Have you had breast or endometrial cancer, a new breast lump, or close relatives with breast or ovarian cancer?",
+    "why": "Identifies contraindications and the need for diagnostic or familial risk assessment."
+   },
+   {
+    "area": "Thrombotic and cardiovascular history",
+    "q": "Have you or close relatives had a leg or lung clot? Have you had a stroke, heart attack, liver disease or migraine?",
+    "why": "Informs MHT suitability and route; personal VTE needs individual specialist assessment."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, hormones, supplements or herbal products do you use, and did symptoms follow a change in dose?",
+    "why": "Identifies medication-related sweating and interactions."
+   },
+   {
+    "area": "Prior treatment and screening",
+    "q": "What have you already tried, was it helpful, and are your breast and cervical screening tests up to date?",
+    "why": "Guides treatment choice and routine preventive care."
+   },
+   {
+    "area": "Systemic symptoms and exposures",
+    "q": "Have you had fever, drenching sweats, swollen glands or unexplained weight loss, or exposure to tuberculosis?",
+    "why": "Raises suspicion of lymphoma, tuberculosis or another systemic illness."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FSH",
+    "why": "Not routinely needed for typical menopause symptoms after age 45; consider in suspected early menopause or premature ovarian insufficiency.",
+    "positive": "FSH above 25 IU/L with at least 4 months of disordered or absent cycles supports premature ovarian insufficiency before age 40; repeat if the diagnosis is uncertain.",
+    "changes": "Exclude pregnancy and consider hormonal treatment effects on testing; arrange specialist assessment, fertility discussion and bone-health planning."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Amenorrhoea or irregular bleeding with pregnancy possibility must not be assumed to be menopause.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Assess pregnancy location and symptoms as appropriate; do not start MHT."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Persistent heat intolerance, tremor, palpitations or weight loss suggests thyroid excess.",
+    "positive": "Suppressed TSH with elevated free T4 supports overt hyperthyroidism.",
+    "changes": "Investigate and treat thyroid disease rather than attributing all symptoms to menopause."
+   },
+   {
+    "test": "Transvaginal ultrasound and endometrial sampling when indicated",
+    "why": "Investigate postmenopausal or concerning unscheduled bleeding.",
+    "positive": "A thickened or irregular endometrium is concerning; biopsy showing malignant endometrial cells confirms cancer.",
+    "changes": "Arrange prompt gynaecological assessment; persistent or recurrent bleeding needs assessment even if the endometrium is thin."
+   },
+   {
+    "test": "Diagnostic breast assessment",
+    "why": "A new lump or suspicious nipple or skin change needs assessment regardless of screening status.",
+    "positive": "Suspicious diagnostic imaging and malignant cells on biopsy.",
+    "changes": "Urgent breast specialist referral; a normal screening mammogram does not exclude a symptomatic cancer."
+   },
+   {
+    "test": "Plasma free or urinary fractionated metanephrines",
+    "why": "Consider for episodic headache, palpitations and sweating with suggestive hypertension.",
+    "positive": "Elevated metanephrines under appropriate collection conditions.",
+    "changes": "Arrange endocrinology assessment and confirmatory investigation; do not biopsy a suspected adrenal tumour before biochemical assessment."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Snoring, witnessed apnoeas and daytime sleepiness suggest obstructive sleep apnoea.",
+    "positive": "Recurrent obstructive respiratory events on sleep testing.",
+    "changes": "Guide sleep specialist management and treatment such as CPAP."
+   },
+   {
+    "test": "FBC and ferritin; iron studies when indicated",
+    "why": "Investigate fatigue, heavy bleeding or features suggesting iron deficiency or iron overload.",
+    "positive": "Low ferritin supports iron deficiency; raised transferrin saturation can suggest haemochromatosis.",
+    "changes": "Investigate the cause and treat the specific iron disorder."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Consider when nocturia, thirst, recurrent candidiasis or diabetes risk factors are present.",
+    "positive": "HbA1c in the diabetes range, confirmed when required.",
+    "changes": "Arrange diabetes assessment and management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Perimenopause",
+    "features": "Changing menstrual cycles with episodic hot flushes, night sweats or sleep disturbance.",
+    "discriminator": "Typical symptoms and cycle changes after age 45; assess impact and exclude concerning bleeding.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic symptoms and menstrual change; FSH is not routinely needed after age 45.",
+    "management": "If appropriate and desired, estradiol patch 25–50 micrograms/24 hours; with a uterus add micronised progesterone 200 mg orally at bedtime for 14 days of each 28-day cycle.",
+    "disposition": "GP review at 6–12 weeks; earlier for concerning bleeding or adverse effects."
+   },
+   {
+    "tier": "common",
+    "condition": "Genitourinary syndrome of menopause",
+    "features": "Persistent vaginal dryness, superficial dyspareunia and urinary urgency after estrogen decline.",
+    "discriminator": "Pale, dry vaginal tissue and loss of rugae when examination is indicated.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms and, if examined, mucosal changes consistent with estrogen deficiency.",
+    "management": "Vaginal moisturiser or lubricant; if suitable, estradiol 10 micrograms vaginally daily for 2 weeks, then twice weekly.",
+    "disposition": "GP review at 6–12 weeks; investigate bleeding or persistent focal symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Vulvovaginal candidiasis",
+    "features": "Vulval itch, soreness and thick white discharge.",
+    "discriminator": "Prominent itch and vulval inflammation favour candidiasis over isolated atrophy.",
+    "tests": "Vaginal microscopy and culture if diagnosis is uncertain, recurrent or treatment-resistant.",
+    "expected": "Yeast or fungal growth consistent with Candida.",
+    "management": "Clotrimazole 500 mg vaginal pessary once for uncomplicated infection, if appropriate.",
+    "disposition": "GP review if symptoms persist or recur; consider specialist assessment for recurrent or resistant disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Snoring, witnessed breathing pauses, unrefreshing sleep and daytime sleepiness.",
+    "discriminator": "Witnessed apnoeas and sleepiness are not explained by vasomotor symptoms alone.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas during sleep.",
+    "management": "Discuss CPAP or other sleep-specialist-directed treatment and relevant weight management.",
+    "disposition": "Refer for sleep assessment; expedite if severe sleepiness or safety-critical driving."
+   },
+   {
+    "tier": "rare",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Irregular or absent menses and possible estrogen-deficiency symptoms before age 40.",
+    "discriminator": "Ovarian insufficiency at an unusually young age, sometimes following gonadotoxic treatment.",
+    "tests": "Pregnancy test and FSH, with repeat FSH if diagnostic uncertainty.",
+    "expected": "Negative pregnancy test and FSH above 25 IU/L with at least 4 months of disordered cycles; hormonal therapy can affect interpretation.",
+    "management": "Discuss hormone replacement unless contraindicated, fertility implications and bone health; regimen individualised with specialist input.",
+    "disposition": "Refer to gynaecology or endocrinology; GP follow-up after initial results."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, profuse sweating and palpitations, often with hypertension.",
+    "discriminator": "Paroxysmal attacks with marked blood pressure elevation.",
+    "tests": "Plasma free or urinary fractionated metanephrines.",
+    "expected": "Elevated metanephrines.",
+    "management": "Arrange specialist-directed confirmation and treatment; avoid empiric beta-blockade alone.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension with acute symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Endometrial carcinoma",
+    "features": "Postmenopausal spotting or bleeding, sometimes only a single episode.",
+    "discriminator": "Bleeding after 12 months of amenorrhoea requires assessment, even if light.",
+    "tests": "Transvaginal ultrasound and endometrial biopsy as clinically indicated.",
+    "expected": "Thickened or irregular endometrium may be seen; malignant histology confirms diagnosis.",
+    "management": "Do not initiate systemic MHT while bleeding remains unexplained; treatment is specialist-directed after diagnosis.",
+    "disposition": "Prompt gynaecology referral; ED if heavy bleeding, syncope or haemodynamic compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Breast cancer",
+    "features": "New breast lump, skin tethering, nipple change or unilateral bloody discharge.",
+    "discriminator": "A new focal breast change requires diagnostic assessment even with a recent normal screening mammogram.",
+    "tests": "Diagnostic breast imaging and biopsy as indicated.",
+    "expected": "Suspicious imaging and malignant cells on biopsy.",
+    "management": "Defer systemic MHT during assessment; confirmed cancer treatment is specialist-directed.",
+    "disposition": "Urgent referral to a breast diagnostic service or breast surgeon."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "New unilateral leg swelling and pain, or acute breathlessness, pleuritic chest pain or haemoptysis.",
+    "discriminator": "Acute unilateral leg symptoms suggest DVT; respiratory symptoms raise concern for PE.",
+    "tests": "Urgent venous ultrasound for suspected DVT; CT pulmonary angiography or other imaging for suspected PE as appropriate.",
+    "expected": "Venous thrombosis on ultrasound or pulmonary arterial filling defect on CT.",
+    "management": "Urgent assessment and anticoagulation when indicated after clinical evaluation; avoid starting systemic MHT during acute thrombosis.",
+    "disposition": "ED for suspected acute DVT or PE; call 000 for severe breathlessness, chest pain, collapse or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hyperthyroidism",
+    "features": "Persistent heat intolerance, tremor, palpitations and weight loss.",
+    "discriminator": "Fine tremor and weight loss with sustained heat intolerance suggest thyroid excess.",
+    "tests": "TSH and free T4; free T3 if indicated.",
+    "expected": "Suppressed TSH with elevated thyroid hormones in overt disease.",
+    "management": "Treat the cause of thyrotoxicosis with appropriate specialist input; symptom control may be needed.",
+    "disposition": "Prompt GP review of results and endocrinology referral when indicated; ED for severe systemic illness or unstable tachyarrhythmia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Antidepressant-induced diaphoresis",
+    "features": "Excessive sweating after starting or increasing an antidepressant.",
+    "discriminator": "Sweating has a temporal relationship to the medicine or dose change.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Onset or worsening temporally linked to antidepressant use.",
+    "management": "Review benefit and adverse effects; consider a supervised dose change or alternative rather than abrupt cessation.",
+    "disposition": "GP medication review within 2–4 weeks, sooner if severe or accompanied by other concerning symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Panic disorder",
+    "features": "Recurrent abrupt episodes of intense fear with palpitations, sweating and breathlessness.",
+    "discriminator": "Unexpected panic attacks with persistent concern about further attacks or avoidance.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "History consistent with recurrent panic attacks and associated persistent concern or behavioural change.",
+    "management": "Offer cognitive behavioural therapy; consider an antidepressant where appropriate.",
+    "disposition": "GP review within 2–4 weeks; urgent mental health assessment for immediate safety concerns."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Estradiol",
+    "dose": "25–50 micrograms/24 hours",
+    "route": "Transdermal patch",
+    "frequency": "Continuous; replace according to the specific product instructions",
+    "duration": "Individualised; review at 6–12 weeks and at least annually",
+    "adverse": "Breast tenderness, headache, nausea, skin irritation",
+    "contraindications": "Unexplained vaginal bleeding, breast cancer, active thromboembolism or severe active liver disease require assessment; use with appropriate progestogen when the uterus is present.",
+    "monitoring": "Symptoms, bleeding, adverse effects and individual cardiovascular and VTE risk",
+    "source": "Australasian Menopause Society: MHT doses and regimens"
+   },
+   {
+    "drug": "Micronised progesterone",
+    "dose": "200 mg",
+    "route": "Oral",
+    "frequency": "At bedtime for 14 days of each 28-day cycle with systemic estrogen",
+    "duration": "For as long as sequential endometrial protection is required",
+    "adverse": "Drowsiness, dizziness, bloating",
+    "contraindications": "Unexplained vaginal bleeding, severe liver disease or hypersensitivity to the product",
+    "monitoring": "Bleeding pattern, sedation and adequacy of endometrial protection",
+    "source": "Australasian Menopause Society: MHT doses and regimens"
+   },
+   {
+    "drug": "Micronised progesterone",
+    "dose": "100 mg",
+    "route": "Oral",
+    "frequency": "At bedtime daily with systemic estrogen",
+    "duration": "Continuous; review with the MHT regimen",
+    "adverse": "Drowsiness, dizziness, bloating",
+    "contraindications": "Unexplained vaginal bleeding, severe liver disease or hypersensitivity to the product",
+    "monitoring": "Unscheduled bleeding, sedation and adequacy of endometrial protection",
+    "source": "Australasian Menopause Society: MHT doses and regimens"
+   },
+   {
+    "drug": "Estradiol",
+    "dose": "10 micrograms",
+    "route": "Vaginal tablet",
+    "frequency": "Daily for 2 weeks, then twice weekly",
+    "duration": "Individualised according to response",
+    "adverse": "Local irritation or discomfort",
+    "contraindications": "Unexplained genital bleeding requires investigation; discuss use with the treating oncology team after breast cancer.",
+    "monitoring": "Local symptom response and any vaginal bleeding",
+    "source": "Australasian Menopause Society: vaginal estrogen information"
+   },
+   {
+    "drug": "Clotrimazole",
+    "dose": "500 mg",
+    "route": "Vaginal pessary",
+    "frequency": "Once",
+    "duration": "Single dose for uncomplicated vulvovaginal candidiasis",
+    "adverse": "Local irritation or burning",
+    "contraindications": "Hypersensitivity to clotrimazole or product ingredients",
+    "monitoring": "Symptom resolution; reassess persistent or recurrent symptoms",
+    "source": "Australian Medicines Handbook: clotrimazole"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden severe breathlessness, chest pain, collapse or stroke symptoms.",
+    "Attend ED for heavy vaginal bleeding with dizziness, fainting or weakness.",
+    "Seek urgent same-day assessment for a newly swollen painful leg or acute breathlessness."
+   ],
+   "amber": [
+    "Report any postmenopausal bleeding promptly; do not start systemic MHT until unexplained bleeding is assessed.",
+    "Arrange prompt assessment of a new breast lump, nipple discharge or skin change.",
+    "Report heavy, persistent or new unscheduled bleeding on MHT; timing and severity determine investigation urgency.",
+    "Return promptly for fever, drenching night sweats, unexplained weight loss or swollen glands."
+   ],
+   "green": [
+    "Keep a symptom and bleeding diary and review treatment response at 6–12 weeks.",
+    "Seek earlier review for troublesome adverse effects or inadequate symptom relief.",
+    "Continue age-appropriate screening and review MHT benefits and risks at least annually."
+   ]
+  },
+  "pearls": [
+   "Typical perimenopause or menopause after age 45 is usually diagnosed clinically; FSH is not routinely required.",
+   "Systemic estrogen with an intact uterus requires adequate progestogen for endometrial protection; low-dose vaginal estrogen alone generally does not.",
+   "MHT is not contraception. Check pregnancy possibility and contraceptive needs.",
+   "Transdermal estrogen may be preferred when VTE risk is elevated, but prior VTE requires individual assessment; it is not automatically safe.",
+   "Systemic MHT is not prescribed solely to prevent cardiovascular disease. Benefit–risk varies with age, time since menopause and individual risks.",
+   "Breast and cervical screening should be current, but a screening mammogram does not rule out cancer in a person with a new breast symptom.",
+   "Other existing differentials to consider according to the history include hypothyroidism, depression, bacterial vaginosis, UTI, iron deficiency, haemochromatosis, diabetes, hyperparathyroidism, alopecia, carcinoid syndrome, systemic mastocytosis, lymphoma and tuberculosis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Women under 40",
+    "ddx": "Premature ovarian insufficiency",
+    "clue": "Disordered or absent periods warrant pregnancy exclusion, FSH assessment and specialist discussion of fertility and bone health."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Endometrial carcinoma, Genitourinary syndrome of menopause",
+    "clue": "Investigate any postmenopausal bleeding promptly; persistent dryness and superficial dyspareunia suggest genitourinary syndrome."
+   }
+  ]
+ }
 }

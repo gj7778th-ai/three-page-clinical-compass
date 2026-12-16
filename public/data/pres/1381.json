@@ -345,6 +345,18 @@
   {
    "group": "Pregnancy and postpartum",
    "advice": "The pregnant person is the decision-maker unless they lack capacity. Family members, including partners, do not override the patient’s informed choice."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or legal guardian usually provides consent, but a relative’s claim of authority should be checked. If there are child protection concerns or disagreement about necessary care, seek senior and legal advice."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Distance may make it harder to verify authority or involve a substitute decision-maker; use phone or telehealth and local services where appropriate. Do not delay urgent treatment while trying to contact family."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask the patient whom they want involved, without assuming that a biological relative has priority over a partner or chosen family. If the patient lacks capacity, check the applicable state or territory rules and any appointed decision-maker."
   }
  ],
  "patientEducation": [
@@ -732,5 +744,193 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What decision or information request needs attention now, and how urgent is it?"
+   },
+   {
+    "step": "Centre the patient",
+    "ask": "Speak with the patient privately if possible; ask whom they want involved and what support they need."
+   },
+   {
+    "step": "Establish authority",
+    "ask": "If substitute decision-making is needed, check the applicable state or territory law, documents, scope and any relevant directive."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Current request",
+    "q": "What decision does the family member want to make, or what information are they asking to receive?",
+    "why": "Separates a consent request from an information request."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the decision needed, and what would happen if it were deferred while authority is clarified?",
+    "why": "Identifies urgency and whether clarification can safely occur first."
+   },
+   {
+    "area": "Patient’s preference",
+    "q": "What would you like to happen, and who would you like involved in this discussion?",
+    "why": "Keeps the patient’s wishes central."
+   },
+   {
+    "area": "Privacy",
+    "q": "Would you like to speak without your relative present, and what information, if any, may we share with them?",
+    "why": "Clarifies confidentiality preferences and enables a private discussion."
+   },
+   {
+    "area": "Support",
+    "q": "Would an independent interpreter, communication aid, written information, more time or a support person of your choice help?",
+    "why": "Supports the patient’s participation without assuming incapacity."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what is the decision and what options have been explained to you?",
+    "why": "Helps establish the patient’s understanding of this specific decision."
+   },
+   {
+    "area": "Claimed role",
+    "q": "What role does your relative say they hold, and are they offering support or claiming the right to decide?",
+    "why": "Distinguishes informal support from claimed legal authority."
+   },
+   {
+    "area": "Evidence",
+    "q": "Is there an appointment, guardianship order or other document, and can a copy be provided?",
+    "why": "Allows the claimed authority and its scope to be checked."
+   },
+   {
+    "area": "Jurisdiction and currency",
+    "q": "Where and when was the document made, and has it been changed, revoked or replaced?",
+    "why": "Identifies possible jurisdictional or currency issues."
+   },
+   {
+    "area": "Prior wishes",
+    "q": "Have you recorded or previously discussed wishes relevant to this decision, including in an advance care directive?",
+    "why": "Identifies wishes or directions that may apply."
+   },
+   {
+    "area": "Other decision-makers",
+    "q": "Has anyone else been appointed, or is anyone disputing the relative’s role or the document?",
+    "why": "Identifies conflicting claims requiring clarification."
+   },
+   {
+    "area": "Pressure and safety",
+    "q": "Do you feel able to decide and speak freely, or is anyone pressuring, threatening or controlling you?",
+    "why": "Identifies coercion and safeguarding needs."
+   },
+   {
+    "area": "Practical impact",
+    "q": "What is the disagreement preventing you from doing, and what would help you feel safe and supported while it is resolved?",
+    "why": "Guides a practical, patient-led plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Family status or next-of-kin label is presented as conclusive authority.",
+    "need": "Distinguish an appointed decision-maker from a person who may qualify under a jurisdiction’s statutory hierarchy.",
+    "solution": "Check the relevant law and circumstances; a relative may have authority in some situations but not simply because they claim it."
+   },
+   {
+    "issue": "A financial appointment is assumed to cover personal or health decisions.",
+    "need": "Verify the document’s type, scope and operation.",
+    "solution": "Review the document and seek jurisdiction-specific advice if its effect is unclear."
+   },
+   {
+    "issue": "The family requests confidential information.",
+    "need": "Determine the patient’s consent and any applicable legal basis for disclosure.",
+    "solution": "Limit disclosure to what is authorised or otherwise permitted; an authority claim does not grant unrestricted access."
+   },
+   {
+    "issue": "Capacity or an advance care directive is disputed.",
+    "need": "Support the patient’s decision-making and establish whether any directive applies to this decision.",
+    "solution": "Document the decision-specific basis for the capacity conclusion and seek senior or legal advice about disputed documents."
+   },
+   {
+    "issue": "Pressure, threats or conflicting claims interfere with the decision.",
+    "need": "Protect the patient and avoid an unauthorised non-urgent decision.",
+    "solution": "Offer a private discussion, involve safeguarding or legal support, and pause non-urgent action while authority is clarified."
+   },
+   {
+    "issue": "The existing sheet contains unsupported performance claims and overbroad escalation advice.",
+    "need": "Avoid implying that particular observations prove capacity or abuse, or that an unclear decision-maker alone warrants an emergency call.",
+    "solution": "Review the unsupported sensitivity, specificity and likelihood-ratio claims and correct the emergency-call advice."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect the patient’s decision",
+    "detail": "A capable adult makes their own decision; an unwise choice or diagnosis alone does not establish incapacity. Provide appropriate decision-making support.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Obtain the patient’s permission to share information where required, or identify another applicable legal basis; disclose only as appropriate to that basis.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles, including APP 6"
+   },
+   {
+    "duty": "Verify substitute authority",
+    "detail": "Apply the relevant state or territory law to the decision, appointment or statutory hierarchy, and check any applicable advance care directive.",
+    "source": "Relevant state or territory guardianship and advance care directive legislation"
+   },
+   {
+    "duty": "Respond to safety concerns",
+    "detail": "Address immediate threats and follow applicable safeguarding and reporting requirements; seek advice when obligations are unclear.",
+    "source": "Relevant state or territory safeguarding and reporting law"
+   },
+   {
+    "duty": "Keep records",
+    "detail": "Record the decision, patient’s wishes, capacity reasoning, consent or refusal, disclosures, documents checked, advice obtained and agreed plan.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I understand you want to help. With your permission, I would like to hear directly from the patient first.",
+   "Being next of kin does not by itself settle who can make this decision. We need to check the applicable rules and any documents.",
+   "I cannot discuss private information until we establish what the patient has agreed to or another legal basis for sharing it."
+  ],
+  "documents": [
+   "Relevant appointment or guardianship order, including any limits or later changes",
+   "Advance care directive or other recorded wishes relevant to the decision",
+   "Record of the patient’s consent to information sharing and preferred contacts"
+  ],
+  "actions": [
+   {
+    "action": "Offer a private discussion and arrange the patient’s preferred communication supports.",
+    "who": "GP or practice team",
+    "when": "Before resolving the request, where possible"
+   },
+   {
+    "action": "Check the claimed authority, document scope and jurisdiction; record what was verified.",
+    "who": "GP",
+    "when": "Before relying on substitute consent"
+   },
+   {
+    "action": "Seek senior, legal or public guardian advice if authority or a directive remains disputed.",
+    "who": "GP",
+    "when": "Promptly; before a non-urgent decision"
+   },
+   {
+    "action": "Make a patient-led safety plan and involve relevant safeguarding services if coercion or abuse is suspected.",
+    "who": "GP and practice team",
+    "when": "Promptly, with immediate escalation for imminent danger"
+   },
+   {
+    "action": "Review the existing sheet’s unsupported diagnostic performance claims and overbroad emergency-call advice.",
+    "who": "Sheet owner or clinical editor",
+    "when": "Before publication"
+   }
+  ],
+  "switchToClinical": [
+   "A time-critical health concern or imminent danger is identified: use the relevant urgent clinical or emergency pathway without delaying for routine document verification.",
+   "A decision-specific capacity concern requires clinical assessment: use the appropriate clinical pathway while providing communication supports."
+  ]
  }
 }

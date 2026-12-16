@@ -323,6 +323,22 @@
   {
    "group": "Patients with disability or cognitive impairment",
    "advice": "Assess decision-making capacity, involve legally authorised representatives, and confirm whether communication support or accessible formats are needed."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm the identity and authority of the person requesting the records, considering any parenting orders or safety concerns. Include relevant birth and neonatal history, newborn screening results, growth and immunisation records."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to explain the transfer and obtain informed consent; do not assume a family member can interpret or act as the patient's representative. Ask about relevant overseas records and help arrange translation where practical."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on a secure transfer method and confirm receipt by the new practice, particularly if postal or internet access is limited. Provide a current health summary and medicine list promptly if the full record may take longer to arrive."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the patient's affirmed name, pronouns and safe contact arrangements, and check how these should appear in correspondence. Discuss the transfer of sensitive information, including gender-affirming care or sexual health history, without making assumptions or inadvertently disclosing it to others."
   }
  ],
  "patientEducation": [
@@ -491,5 +507,194 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Would you like a copy for yourself, a transfer to another practice, or both?"
+   },
+   {
+    "step": "Plan",
+    "ask": "What information is needed, by whom, and by when?"
+   },
+   {
+    "step": "Authorise",
+    "ask": "Can we confirm your identity, the recipient and your authority for the requested release?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Are you requesting your own copy, a direct transfer, or both?",
+    "why": "The process and recipient may differ."
+   },
+   {
+    "area": "Scope",
+    "q": "Do you want the complete record, a summary, or particular documents or date ranges?",
+    "why": "Defines what should be located and released."
+   },
+   {
+    "area": "Recipient",
+    "q": "Which practice and practitioner should receive it, and do you have their contact details?",
+    "why": "Helps prevent misdirected disclosure."
+   },
+   {
+    "area": "Timing",
+    "q": "When is your first appointment at the new practice, and is there an earlier deadline?",
+    "why": "Helps prioritise the request."
+   },
+   {
+    "area": "Urgent information",
+    "q": "Is there information the new practice needs before the full record can be transferred?",
+    "why": "A staged transfer may support continuity."
+   },
+   {
+    "area": "Previous request",
+    "q": "Has a request or consent form already been submitted, and has anyone responded?",
+    "why": "Avoids duplication and identifies delays."
+   },
+   {
+    "area": "Identity",
+    "q": "What name and contact details are held on your record, and have they changed?",
+    "why": "Helps locate the correct file and verify identity."
+   },
+   {
+    "area": "Authority",
+    "q": "Are you making the request for yourself or someone else, and what authority do you have?",
+    "why": "Determines what authorisation needs checking."
+   },
+   {
+    "area": "Sensitive material",
+    "q": "Are there parts of the record or other people's information you are concerned about sharing?",
+    "why": "Allows a focused privacy review."
+   },
+   {
+    "area": "Safety and contact",
+    "q": "Is there any concern about another person accessing the records or seeing our messages, and how can we contact you safely?",
+    "why": "Reduces the risk of unintended disclosure."
+   },
+   {
+    "area": "Format",
+    "q": "Would you prefer a secure electronic copy or paper, and can the receiving practice accept that format?",
+    "why": "Supports a practical and secure transfer."
+   },
+   {
+    "area": "Access needs",
+    "q": "Would an interpreter, accessible format or support person help you with the request?",
+    "why": "Supports informed participation."
+   },
+   {
+    "area": "Costs and concerns",
+    "q": "Have you been given a fee or timeframe, or do you have concerns about delays or what is written?",
+    "why": "Identifies disputes and information needs."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Delayed transfer",
+    "need": "An agreed timeframe and continuity arrangements",
+    "solution": "Offer an authorised summary first if needed, while the full request is processed."
+   },
+   {
+    "issue": "Identity or authority uncertain",
+    "need": "Protection against unauthorised disclosure",
+    "solution": "Use proportionate identity checks and verify any representative's authority before release."
+   },
+   {
+    "issue": "Sensitive or third-party information",
+    "need": "Individual review rather than automatic exclusion",
+    "solution": "Review the material and applicable law; seek privacy or medico-legal advice if uncertain."
+   },
+   {
+    "issue": "Fees or disagreement",
+    "need": "A clear explanation and complaint pathway",
+    "solution": "Explain any proposed charge and timeframe in advance; offer the practice complaints process."
+   },
+   {
+    "issue": "Concern about inaccurate information",
+    "need": "A way to request correction",
+    "solution": "Explain the correction process; do not promise deletion of disputed entries."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respond to access requests",
+    "detail": "For an APP-covered practice, respond within a reasonable period and provide access unless an applicable exception applies.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principle 12; OAIC guidance on access to health information"
+   },
+   {
+    "duty": "Explain any refusal",
+    "detail": "If access is refused, provide reasons and complaint information as required, and consider whether access can be given by another appropriate means.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principle 12"
+   },
+   {
+    "duty": "Handle access charges appropriately",
+    "detail": "For an APP access request, do not charge for making the request; any charge for giving access must not be excessive.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principle 12"
+   },
+   {
+    "duty": "Protect information",
+    "detail": "Verify the requester and recipient, establish authority for disclosure, and use a secure transfer method. Written consent may assist but is not universally required by privacy law.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principles 6 and 11; OAIC health privacy guidance"
+   },
+   {
+    "duty": "Consider correction requests",
+    "detail": "Consider a request to correct personal information and explain the outcome and available complaint options.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principle 13"
+   },
+   {
+    "duty": "Check other applicable law",
+    "detail": "State or territory health records, public-sector and retention laws may also apply; seek advice where the applicable rules are unclear.",
+    "source": "OAIC health privacy guidance"
+   }
+  ],
+  "sampleWording": [
+   "We can help arrange a copy or transfer. Let's confirm what you want sent, where it should go and when you need it.",
+   "Some material may need a privacy review. If we cannot provide something, we will explain the decision and how to raise a concern.",
+   "If the full transfer will take time, would you like us to arrange an authorised summary first?"
+  ],
+  "documents": [
+   "Request or consent form, if used by the practice",
+   "Evidence of representative authority, where relevant",
+   "Record of the scope, recipient, release method and date",
+   "Record of any reviewed, withheld or corrected information and the reasons"
+  ],
+  "actions": [
+   {
+    "action": "Verify identity, request scope, recipient and any representative authority.",
+    "who": "Practice records officer",
+    "when": "On receipt"
+   },
+   {
+    "action": "Explain the expected timeframe, any proposed fee and secure delivery options.",
+    "who": "Practice records officer",
+    "when": "Before processing"
+   },
+   {
+    "action": "Review sensitive or disputed material and seek advice if needed.",
+    "who": "Responsible clinician or practice manager",
+    "when": "Before release"
+   },
+   {
+    "action": "Send the authorised information securely and document the release.",
+    "who": "Practice records officer",
+    "when": "Within a reasonable period"
+   },
+   {
+    "action": "Check transfer status and confirm receipt where appropriate.",
+    "who": "Practice records officer",
+    "when": "After sending"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a separate clinical handover if time-sensitive care or unresolved follow-up needs attention during the transfer.",
+   "Arrange prompt clinical support if an immediate health or safety concern arises."
+  ]
  }
 }

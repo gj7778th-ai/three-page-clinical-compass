@@ -372,6 +372,30 @@
   {
    "group": "Remote / Rural",
    "advice": "Prioritize rapid transfer if Funnel-web bite is suspected; consult RFDS early."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Suspected envenomation with unexplained muscle spasms, persistent crying, sweating or vomiting warrants urgent emergency assessment. Assess for other causes, including infection and electrolyte abnormalities."
+  },
+  {
+   "group": "Children",
+   "advice": "Children may develop significant systemic symptoms after a redback bite; refer urgently for severe pain, sweating, vomiting or muscle cramps. Consider other causes of cramps rather than assuming a spider bite."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about exercise, supplements and substance use as possible contributors to cramps. Assess capacity to consent and offer confidential care where appropriate."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer involvement of an Aboriginal and Torres Strait Islander health worker if the patient wishes. Discuss transport and support needs early if urgent assessment or transfer is required."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to clarify the bite history, symptoms and first-aid instructions. Do not delay emergency treatment while arranging an interpreter."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and, with permission, involve a support person to identify changes from their usual pain, movement or muscle tone. Consider baseline spasticity and medicines when assessing new cramps."
   }
  ],
  "patientEducation": [
@@ -636,6 +660,441 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Mechanical strain; tendinopathy; osteoarthritis; polypharmacy; frailty-related causes · Less common: Inflammatory arthritis; nerve entrapment; stress fracture; atypical infection; multimorbidity",
    "clue": "Must not miss: Septic arthritis; fracture; malignancy; cauda equina syndrome; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Redback Spider Bite (Latrodectism), Funnel-web Spider Bite",
+   "clue": "Persistent crying, sweating, vomiting or abnormal movements after a suspected bite warrant urgent assessment; use weight-appropriate treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Drug side effects, Redback Spider Bite (Latrodectism)",
+   "clue": "Review diuretics and statins, comorbidities and medicines; significant systemic symptoms warrant ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Funnel-web Spider Bite, Mouse Spider bite",
+   "clue": "For a suspected dangerous large dark spider bite, apply pressure immobilisation and arrange ambulance or retrieval early; call 13 11 26.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Gardening or handling woodpiles",
+   "ddx": "Redback Spider Bite (Latrodectism), Funnel-web Spider Bite, Bee or Wasp Sting",
+   "clue": "Ask whether the animal was actually seen biting or stinging; exposure alone cannot identify it.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was a spider actually seen biting, and what did it look like?",
+    "answers": [
+     {
+      "answer": "A redback was seen biting",
+      "pointsTo": "Redback Spider Bite (Latrodectism)",
+      "why": "A witnessed bite is more reliable than finding a spider nearby."
+     },
+     {
+      "answer": "A large dark spider was seen biting",
+      "pointsTo": "Funnel-web Spider Bite, Mouse Spider bite",
+      "why": "Identification may be uncertain; manage a suspected funnel-web bite as an emergency."
+     },
+     {
+      "answer": "No bite was witnessed",
+      "pointsTo": "Masquerades and alternative diagnoses",
+      "why": "A skin lesion alone does not establish a spider bite."
+     }
+    ]
+   },
+   {
+    "q": "How did pain and cramps develop?",
+    "answers": [
+     {
+      "answer": "Increasing bite-site pain spreading over hours, with local sweating",
+      "pointsTo": "Redback Spider Bite (Latrodectism)",
+      "why": "The progression and regional autonomic signs are characteristic."
+     },
+     {
+      "answer": "Rapid twitching with profuse sweating or salivation",
+      "pointsTo": "Funnel-web Spider Bite, Mouse Spider bite",
+      "why": "Rapid systemic neurotoxicity requires immediate emergency care."
+     },
+     {
+      "answer": "Cramps began during exertion without spreading bite-site pain",
+      "pointsTo": "Musculoskeletal cramp/strain",
+      "why": "A separate musculoskeletal cause is possible."
+     }
+    ]
+   },
+   {
+    "q": "Is there breathing difficulty, throat tightness, faintness or widespread hives?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis to spider venom",
+      "why": "Airway, breathing or circulatory compromise after exposure needs immediate treatment."
+     }
+    ]
+   },
+   {
+    "q": "Did stiffness or spasms start days after a wound, especially with difficulty opening the mouth?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tetanus",
+      "why": "Delayed trismus and stimulus-triggered spasms are concerning."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "Did you see the spider bite you, or was the bite only suspected? Is there a safe photograph?",
+    "why": "A witnessed bite and photograph can help identification; do not handle the spider."
+   },
+   {
+    "area": "Time and course",
+    "q": "Exactly when did the bite and cramps start, and how quickly have symptoms progressed?",
+    "why": "Rapid systemic progression raises concern for funnel-web envenomation."
+   },
+   {
+    "area": "Location and activity",
+    "q": "Where were you geographically, and were you gardening, moving wood or putting on stored clothing?",
+    "why": "Exposure and location inform possible species without excluding them."
+   },
+   {
+    "area": "Bite site",
+    "q": "Where is the bite, and was the initial pain sharp or mild? Has redness or swelling changed?",
+    "why": "Characterises the wound and its progression."
+   },
+   {
+    "area": "Pain",
+    "q": "Is pain spreading up the limb or into the back, chest or abdomen, and is there sweating around the bite?",
+    "why": "Spreading pain and regional sweating suggest latrodectism."
+   },
+   {
+    "area": "Cramps",
+    "q": "Which muscles cramp, are there visible twitches or persistent stiffness, and can you walk and open your mouth normally?",
+    "why": "Distinguishes focal cramp from systemic neuromuscular symptoms or trismus."
+   },
+   {
+    "area": "Autonomic symptoms",
+    "q": "Have you developed generalised sweating, drooling, excessive tears, vomiting or a racing heart?",
+    "why": "Rapid autonomic symptoms can indicate severe envenomation."
+   },
+   {
+    "area": "Airway and circulation",
+    "q": "Have you had throat or tongue swelling, wheeze, difficulty breathing, dizziness or collapse?",
+    "why": "Identifies anaphylaxis or serious envenomation requiring 000."
+   },
+   {
+    "area": "Abdominal symptoms",
+    "q": "Is abdominal pain localised or worsening, and is there vomiting, fever or pain on movement?",
+    "why": "A surgical abdominal cause must not be attributed automatically to a bite."
+   },
+   {
+    "area": "First aid",
+    "q": "Was a cold pack, pressure bandage or any other treatment applied, and when?",
+    "why": "Checks whether first aid matches the suspected exposure."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Could this have been a bee or wasp sting, and was a stinger visible?",
+    "why": "A witnessed sting suggests a different cause of local pain."
+   },
+   {
+    "area": "Alternative cramp triggers",
+    "q": "Did cramps begin with exercise or dehydration, or after starting a diuretic, statin or other medicine?",
+    "why": "Identifies non-venom causes and possible electrolyte disturbance."
+   },
+   {
+    "area": "Wound and immunisation",
+    "q": "Was the wound contaminated, and when was your last tetanus-containing vaccine?",
+    "why": "Determines wound prophylaxis needs."
+   },
+   {
+    "area": "Impact and treatment",
+    "q": "Can you sleep, drink and use the affected limb, and what analgesia have you taken?",
+    "why": "Assesses severity and avoids duplicate analgesic dosing."
+   },
+   {
+    "area": "Relevant risks",
+    "q": "Are you pregnant, and do you have medication allergies, kidney disease or a prior severe reaction to antivenom?",
+    "why": "Informs analgesia, transfer and treatment planning."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment and observation",
+    "why": "Spider envenomation is diagnosed clinically; examine the wound, neuromuscular and autonomic signs, and vital signs.",
+    "positive": "Spreading pain with regional sweating supports latrodectism; rapid generalised sweating, salivation and fasciculations raise concern for funnel-web envenomation.",
+    "changes": "Systemic symptoms or severe pain prompt ED assessment; suspected funnel-web bite requires 000 and pressure immobilisation."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess cardiovascular effects in significant systemic illness.",
+    "positive": "Sinus tachycardia or an arrhythmia; neither identifies the venom.",
+    "changes": "Arrhythmia or instability prompts monitored emergency management."
+   },
+   {
+    "test": "Electrolytes, creatinine and creatine kinase",
+    "why": "Consider with prolonged severe cramps, weakness, dark urine or suspected dehydration or medication effect.",
+    "positive": "Electrolyte disturbance, renal impairment or elevated creatine kinase.",
+    "changes": "Guides correction and assessment for muscle injury; does not confirm a spider bite."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Assess an unwell patient or suspected glucose disturbance.",
+    "positive": "Abnormal blood glucose.",
+    "changes": "Treat a clinically significant abnormality and investigate its cause."
+   },
+   {
+    "test": "Wound culture",
+    "why": "Only if there is discharge or another appropriate specimen from a suspected infected wound.",
+    "positive": "Growth of a plausible bacterial pathogen.",
+    "changes": "May guide antibiotic choice; a swab is not routinely useful for uncomplicated cellulitis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Redback Spider Bite (Latrodectism)",
+    "features": "Pain increases and may spread regionally; sweating, piloerection, nausea or muscle pain can occur.",
+    "discriminator": "A witnessed redback bite with spreading pain and sweating around or beyond the bite is suggestive, not diagnostic by itself.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Regional pain and sometimes local or regional sweating; no routine venom blood test.",
+    "management": "Cold pack, wound care and paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day in an appropriate adult. Discuss severe cases and possible antivenom with a toxicologist or Poisons Information Centre; benefit is uncertain.",
+    "disposition": "ED for systemic cramps, severe or uncontrolled pain; local symptoms only require observation and GP review within 24 hours if not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "White-tail Spider Bite (local reaction only)",
+    "features": "Usually transient local pain, redness or swelling.",
+    "discriminator": "A witnessed bite by an identified white-tail spider with symptoms confined to the site.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local reaction without progressive systemic toxicity.",
+    "management": "Clean the site, apply a cold pack and use paracetamol for pain; assess tetanus prophylaxis.",
+    "disposition": "GP review within 24–48 hours if worsening or not settling; reassess systemic symptoms urgently."
+   },
+   {
+    "tier": "common",
+    "condition": "Bee or Wasp Sting",
+    "features": "Immediate sharp pain followed by a local wheal or swelling.",
+    "discriminator": "A witnessed sting or retained bee stinger supports the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local wheal or swelling at the sting site.",
+    "management": "Remove any visible stinger promptly, clean the site and apply a cold pack; paracetamol for pain.",
+    "disposition": "Home care for a local reaction; call 000 for airway, breathing or circulatory symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal cramp/strain",
+    "features": "Focal painful contraction or tenderness, often after exertion; mechanical spinal pain may radiate into a limb.",
+    "discriminator": "Reproducible pain with use or a brief focal cramp without progressive autonomic features suggests a musculoskeletal cause.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated strain or isolated cramp.",
+    "expected": "Focal tenderness or pain reproduced by movement; examination between cramps may be normal.",
+    "management": "Gentle stretching, activity modification and hydration; paracetamol if needed.",
+    "disposition": "GP review within 1 week if persistent; urgent assessment for progressive weakness, bladder dysfunction or severe worsening pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Orb-weaver spider bite",
+    "features": "Usually mild, short-lived local pain or swelling.",
+    "discriminator": "A witnessed bite by an identified orb-weaver with symptoms limited to the bite site.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Mild local reaction without progressive systemic features.",
+    "management": "Clean the site, apply a cold pack and use paracetamol if needed.",
+    "disposition": "GP review within 24–48 hours if symptoms worsen or fail to settle."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mouse Spider bite",
+    "features": "A large dark spider bite may cause local pain; significant systemic neurotoxicity is uncommon.",
+    "discriminator": "Species identification is uncertain at the scene, and serious envenomation can resemble funnel-web envenomation.",
+    "tests": "Clinical diagnosis – no routine investigations required initially.",
+    "expected": "Systemic envenomation may cause sweating, salivation and muscle fasciculations.",
+    "management": "If a dangerous large dark spider bite is suspected, keep still, apply pressure immobilisation to the bitten limb and call 000; hospital toxicology advice guides antivenom.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cellulitis",
+    "features": "Progressive local erythema, warmth, tenderness and swelling, sometimes with fever.",
+    "discriminator": "Expanding inflammatory skin changes over time support infection; immediate redness alone does not prove cellulitis.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated cellulitis; culture purulent discharge if present.",
+    "expected": "Expanding warm, tender erythema; a discharge culture may grow a bacterial pathogen.",
+    "management": "For suitable adults with non-purulent cellulitis, flucloxacillin 500 mg orally four times daily for 5 days; reassess antibiotic choice for allergy or local guidance.",
+    "disposition": "GP review within 24–48 hours; ED sooner for rapid progression, systemic illness or severe pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Delayed jaw stiffness, difficulty swallowing and painful generalised spasms, sometimes triggered by stimuli.",
+    "discriminator": "Trismus and stimulus-triggered spasms after a wound are concerning, especially with incomplete vaccination.",
+    "tests": "Clinical diagnosis – no routine investigation confirms or excludes tetanus.",
+    "expected": "Characteristic rigidity or spasms; wound cultures may be negative.",
+    "management": "Minimise stimulation and arrange emergency transport; hospital treatment includes wound care, tetanus immunoglobulin, antibiotics and spasm control.",
+    "disposition": "Call 000 for immediate ED transfer and specialist management."
+   },
+   {
+    "tier": "rare",
+    "condition": "Necrotising Arachnidism (suspected; unproven attribution)",
+    "features": "An ulcer or necrotic skin lesion attributed to a spider bite.",
+    "discriminator": "Necrosis should not be assumed to be caused by an Australian spider; investigate alternative causes.",
+    "tests": "Examine the lesion; consider tissue sampling or imaging according to the suspected alternative cause.",
+    "expected": "Ulceration or necrosis; findings depend on the underlying diagnosis and do not confirm a spider bite.",
+    "management": "Protect the wound and investigate for infection, vascular disease or another cause; do not prescribe antivenom for an unexplained ulcer.",
+    "disposition": "Urgent ED assessment for rapidly progressive necrosis or systemic illness; otherwise arrange prompt GP review and dermatology or wound-service referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Funnel-web Spider Bite",
+    "features": "Potentially rapid onset of pain, profuse sweating, salivation, fasciculations and respiratory or cardiovascular compromise.",
+    "discriminator": "A suspected bite by a large dark spider followed by rapidly progressive autonomic and neuromuscular signs is an emergency.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Generalised autonomic and neuromuscular signs; severe cases may develop pulmonary oedema.",
+    "management": "Call 000, keep the patient still and apply pressure immobilisation to the bitten limb; hospital provides supportive care and intravenous funnel-web antivenom when indicated.",
+    "disposition": "Immediate ambulance transfer to ED; consult Poisons Information Centre on 13 11 26."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis to spider venom",
+    "features": "Acute airway swelling, wheeze, persistent dizziness or collapse after exposure; skin signs may be absent.",
+    "discriminator": "Rapid airway, breathing or circulatory compromise after a bite supports anaphylaxis.",
+    "tests": "Clinical diagnosis – do not delay adrenaline for investigations.",
+    "expected": "Airway, breathing or circulatory compromise, with or without hives.",
+    "management": "Call 000, lay flat if tolerated and give adult adrenaline 0.5 mg intramuscularly into the mid-outer thigh; repeat after 5 minutes if symptoms persist.",
+    "disposition": "Immediate ambulance transfer to ED for monitoring and follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute surgical abdomen",
+    "features": "Progressive abdominal pain, localised tenderness, guarding, vomiting or fever.",
+    "discriminator": "Localised peritonism or worsening abdominal findings require investigation even if a bite is suspected.",
+    "tests": "Abdominal examination, blood tests and imaging directed by the suspected cause.",
+    "expected": "Cause-dependent findings, such as imaging evidence of appendiceal inflammation in appendicitis.",
+    "management": "Keep nil by mouth, provide appropriate analgesia and arrange urgent surgical assessment.",
+    "disposition": "Immediate ED referral for suspected peritonitis or another acute surgical cause."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Fear, rapid breathing, tingling and hand or foot tightening may accompany hyperventilation.",
+    "discriminator": "Symptoms occurring with hyperventilation and improving as breathing settles suggest anxiety, but do not exclude envenomation.",
+    "tests": "Clinical diagnosis – no routine investigations required once dangerous causes have been assessed.",
+    "expected": "Rapid breathing and characteristic tingling or carpopedal symptoms without progressive toxicity.",
+    "management": "Provide reassurance and coached slow breathing; address the precipitating concern.",
+    "disposition": "GP review within 1 week if recurrent or impairing function; urgent reassessment for evolving systemic signs."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug side effects",
+    "features": "Cramps or muscle pain after a medicine change; diuretics can contribute to electrolyte disturbance and statins to muscle symptoms.",
+    "discriminator": "A temporal relationship to a medicine and recurrent symptoms without bite-related progression.",
+    "tests": "Electrolytes and creatinine if diuretic-related disturbance is suspected; creatine kinase for significant muscle pain or weakness.",
+    "expected": "Possible electrolyte abnormality or elevated creatine kinase; results may be normal.",
+    "management": "Review the suspected medicine and correct any identified abnormality; do not stop essential medicines without a clinical plan.",
+    "disposition": "GP review within 24–48 hours for persistent symptoms; ED for severe weakness, dark urine or significant abnormal results."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Distal burning, tingling or altered sensation may coexist with leg discomfort or cramps.",
+    "discriminator": "Symmetrical distal sensory symptoms or hyperglycaemic symptoms suggest neuropathy or glucose disturbance rather than an acute venom effect.",
+    "tests": "Capillary glucose; HbA1c when appropriate for diagnosis or review.",
+    "expected": "Elevated glucose or HbA1c if diabetes is present; neuropathic symptoms can occur without acute hyperglycaemia.",
+    "management": "Assess glucose and feet, and individualise diabetes and neuropathic symptom management.",
+    "disposition": "GP review within 1 week for suspected diabetes or neuropathy; urgent ED assessment if acutely unwell with marked hyperglycaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; use caution and consider a lower dose in liver disease, low body weight or malnutrition",
+    "monitoring": "Pain and total intake from all products",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for uncomplicated cellulitis",
+    "adverse": "Nausea, diarrhoea, rash",
+    "contraindications": "Penicillin hypersensitivity",
+    "monitoring": "Clinical response and allergy",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution; repeat after 5 minutes if needed",
+    "route": "intramuscular, mid-outer thigh",
+    "frequency": "as required for anaphylaxis",
+    "duration": "until emergency care takes over",
+    "adverse": "Tremor, palpitations",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected funnel-web or dangerous large dark spider bite; keep still and apply pressure immobilisation to the bitten limb.",
+    "Call 000 for generalised muscle spasms, profuse sweating or salivation, breathing difficulty, collapse or rapidly worsening symptoms.",
+    "For suspected anaphylaxis, give intramuscular adrenaline immediately and call 000."
+   ],
+   "amber": [
+    "Seek urgent ED assessment for spreading severe pain, vomiting, systemic symptoms or pain uncontrolled by simple analgesia.",
+    "Seek prompt review for expanding redness, fever, pus or a worsening ulcer.",
+    "Call the Poisons Information Centre on 13 11 26 when identification or management is uncertain."
+   ],
+   "green": [
+    "For a mild local redback, white-tail or orb-weaver bite, clean the site and use a cold pack; do not apply pressure immobilisation for a confirmed redback bite.",
+    "Arrange GP review if local symptoms are not improving within 24–48 hours.",
+    "Check tetanus vaccination and wound prophylaxis needs against the Australian Immunisation Handbook."
+   ]
+  },
+  "pearls": [
+   "A suspected bite is not a confirmed spider bite; a skin lesion alone cannot identify the cause.",
+   "Do not remove a correctly applied pressure-immobilisation bandage before hospital assessment.",
+   "Redback antivenom benefit is uncertain; discuss significant cases with clinical toxicology rather than promising symptom resolution.",
+   "White-tail bites have not been shown to cause the commonly attributed necrotic ulcers; investigate other causes.",
+   "After antivenom, seek review for delayed fever, rash or joint pain that may indicate serum sickness."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Redback Spider Bite (Latrodectism), Funnel-web Spider Bite",
+    "clue": "Persistent crying, sweating, vomiting or abnormal movements after a suspected bite warrant urgent assessment; use weight-appropriate treatment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Drug side effects, Redback Spider Bite (Latrodectism)",
+    "clue": "Review diuretics and statins, comorbidities and medicines; significant systemic symptoms warrant ED assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Funnel-web Spider Bite, Mouse Spider bite",
+    "clue": "For a suspected dangerous large dark spider bite, apply pressure immobilisation and arrange ambulance or retrieval early; call 13 11 26."
+   },
+   {
+    "variant": "Gardening or handling woodpiles",
+    "ddx": "Redback Spider Bite (Latrodectism), Funnel-web Spider Bite, Bee or Wasp Sting",
+    "clue": "Ask whether the animal was actually seen biting or stinging; exposure alone cannot identify it."
+   }
+  ]
+ }
 }

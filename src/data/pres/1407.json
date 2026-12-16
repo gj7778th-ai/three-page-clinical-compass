@@ -426,6 +426,30 @@
   {
    "group": "Older adults",
    "advice": "Higher risk of falls, medication adverse effects, delirium, and polypharmacy. Consider functional rather than purely diagnostic certification."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess developmental readiness, school or training demands, and whether work tasks are safe and age-appropriate. Discuss confidentiality and the young person’s capacity to consent before involving parents, carers or employers."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about cultural, family and community obligations that may affect return-to-work planning, without making assumptions. Offer Aboriginal and Torres Strait Islander health worker or community-controlled service involvement if the patient wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain confidentiality, certification and return-to-work processes in plain language. Ask about language barriers, workplace pressures and access to support without assuming the person’s visa or employment conditions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider travel distances, limited availability of modified duties and access to rehabilitation when planning a graded return. Use telehealth and local services where appropriate, and check applicable certification requirements."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess capacity in relation to specific tasks, accessibility needs and reasonable workplace adjustments rather than diagnosis alone. Discuss what functional information the patient consents to share with the employer."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about workplace discrimination, harassment or disclosure concerns that may affect readiness to return. Use the patient’s affirmed name and pronouns, and obtain consent before sharing sensitive information."
   }
  ],
  "patientEducation": [
@@ -753,5 +777,165 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "C",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What has your employer asked you to do, and by when?",
+    "why": "Clarifies the immediate decision and deadline."
+   },
+   {
+    "area": "Document",
+    "q": "Do you need a medical certificate, a capacity assessment, an insurance form or advice about a dispute?",
+    "why": "Identifies the purpose and required format."
+   },
+   {
+    "area": "Recovery context",
+    "q": "What are you recovering from, who is treating you, and what has changed since your last review?",
+    "why": "Places the request in its clinical context."
+   },
+   {
+    "area": "Job demands",
+    "q": "What are your usual duties, hours, commute and safety-critical responsibilities?",
+    "why": "Allows capacity to be matched to actual work."
+   },
+   {
+    "area": "Current capacity",
+    "q": "Which tasks and hours can you manage now, and which do you think you cannot manage safely or sustainably?",
+    "why": "Defines practical functional limits."
+   },
+   {
+    "area": "Previous attempts",
+    "q": "Have you tried working or similar activities since becoming unwell, and what was the outcome during and afterwards?",
+    "why": "Helps assess tolerance and sustainability."
+   },
+   {
+    "area": "Adjustments",
+    "q": "Have reduced hours, alternative duties, breaks, equipment or remote work been offered, and would these be workable?",
+    "why": "Identifies feasible modifications."
+   },
+   {
+    "area": "Workplace exposures",
+    "q": "Would you face lifting, driving, machinery, heights, hazardous substances, infection risks or shift work?",
+    "why": "Identifies task-specific hazards."
+   },
+   {
+    "area": "Pressure and safety",
+    "q": "Has anyone threatened consequences, ignored restrictions or asked you to perform duties you consider unsafe?",
+    "why": "Identifies coercion and workplace safety concerns."
+   },
+   {
+    "area": "Claim context",
+    "q": "Is there a workers’ compensation, income protection or Centrelink claim, and what forms or correspondence have you received?",
+    "why": "Clarifies the relevant process and evidence requested."
+   },
+   {
+    "area": "Consent and privacy",
+    "q": "Who is asking for information, and what are you comfortable with me sharing or discussing with them?",
+    "why": "Sets boundaries for disclosure."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How is this pressure affecting your finances, caring responsibilities and confidence, and what support do you have?",
+    "why": "Identifies barriers and support needs."
+   },
+   {
+    "area": "Distress and safety",
+    "q": "Are you feeling unsafe or overwhelmed, or having thoughts of harming yourself?",
+    "why": "Identifies a need for urgent support."
+   },
+   {
+    "area": "Plan",
+    "q": "What outcome would help you today, and when could you return for reassessment?",
+    "why": "Agrees on a practical plan and review."
+   }
+  ],
+  "triage": {
+   "urgent": [
+    "Assess acute medical deterioration or immediate self-harm risk urgently; call 000 for an immediate emergency.",
+    "Do not undertake safety-critical duties while impaired; arrange prompt clinical assessment."
+   ]
+  },
+  "examination": [
+   "Perform a condition-directed assessment and observe relevant physical, cognitive or emotional function.",
+   "Document findings and limitations, distinguishing observed findings from the patient’s report."
+  ],
+  "investigations": [
+   "No routine tests are required solely for certification; investigate the underlying condition when clinically indicated.",
+   "Consider occupational therapy, rehabilitation or occupational physician assessment when functional demands are complex or disputed."
+  ],
+  "differentials": [
+   "Incomplete recovery from illness, injury or surgery",
+   "Treatment or medication effects impairing function",
+   "Mental health or sleep-related impairment",
+   "Mismatch between current capacity and workplace demands or available adjustments"
+  ],
+  "pathway": [
+   "Clarify the request, applicable form and job demands.",
+   "Assess the underlying condition and capacity for specific tasks and hours.",
+   "Discuss clinically supportable restrictions and feasible modified duties.",
+   "Document the assessment, certificate period and review date.",
+   "Communicate with relevant parties with consent, unless disclosure is otherwise authorised or required by law."
+  ],
+  "patientEducation": [
+   "A certificate records a clinical opinion; it does not guarantee employment or resolve a workplace dispute.",
+   "Bring the job description, proposed duties and relevant forms to the review."
+  ],
+  "referral": [
+   {
+    "specialist": "Occupational therapist or physiotherapist",
+    "when": "Functional assessment or rehabilitation would help define practical restrictions."
+   },
+   {
+    "specialist": "Occupational physician",
+    "when": "Capacity is disputed, the role is safety-critical or return-to-work planning is complex."
+   },
+   {
+    "specialist": "Mental health clinician",
+    "when": "Distress or a mental health condition needs additional assessment or treatment."
+   }
+  ],
+  "safetyNet": [
+   "Seek urgent help for immediate self-harm risk or acute medical deterioration.",
+   "Arrange earlier review if attempted duties cannot be performed safely or recovery worsens.",
+   "Avoid driving, machinery and other safety-critical duties while impaired."
+  ],
+  "issues": [
+   "The employer’s request may differ from the patient’s clinical capacity or the purpose of the form.",
+   "Restrictions must reflect actual duties and sustainable function, not diagnosis alone.",
+   "Pressure, bullying, financial insecurity or unavailable modified duties may obstruct a safe return.",
+   "Certificate and workers’ compensation requirements vary by jurisdiction and scheme."
+  ],
+  "duties": [
+   "Provide an independent, factual clinical opinion within the limits of the assessment.",
+   "Respect confidentiality and document consent and the scope of any disclosure; check applicable legal or scheme requirements.",
+   "Do not certify capacity, incapacity or dates that cannot be clinically supported.",
+   "Identify immediate safety risks and arrange appropriate care."
+  ],
+  "documents": [
+   "Medical certificate or applicable capacity certificate stating the assessed period and, where appropriate, functional restrictions.",
+   "Condition-specific clinical notes recording the assessment, information relied on and review plan.",
+   "Return-to-work plan with proposed duties, hours, restrictions and review arrangements where appropriate.",
+   "Relevant insurer or Centrelink form, completed for its stated purpose using supported information."
+  ],
+  "actions": [
+   "Ask the patient to provide the request, job description, proposed duties and relevant forms.",
+   "Agree on a clinically appropriate certificate or explain if the requested statement cannot be supported.",
+   "With consent, discuss feasible adjustments with the employer, insurer or case manager and record what was shared.",
+   "Arrange review and consider rehabilitation or specialist assessment if capacity remains uncertain.",
+   "Offer information about the Fair Work Ombudsman, union, workplace health and safety regulator or relevant compensation authority for non-clinical advice."
+  ],
+  "references": [
+   "RACGP: guidance on medical certificates and medical records",
+   "Safe Work Australia: National Return to Work Strategy 2020–2030",
+   "Fair Work Ombudsman: sick and carer’s leave and evidence requirements",
+   "Relevant state or territory workers’ compensation authority: certificates of capacity and return-to-work requirements"
+  ]
  }
 }

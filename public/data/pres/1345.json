@@ -585,6 +585,34 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Support access to culturally safe follow-up, travel assistance, medication supply, and vaccination catch-up; consider higher barriers to timely presentation and antibiotic access."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Immature immunity and immunosuppression can make infection rapidly serious; poor feeding, lethargy or temperature instability may be early signs. An infant under 3 months with a temperature of 38°C or higher needs urgent emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Fever or an unwell appearance after transplantation warrants prompt assessment in consultation with the paediatric transplant team. Review vaccination with the team; live vaccines are generally avoided during significant immunosuppression."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss missed immunosuppression or prophylaxis, symptoms and concerns, and support transition to adult transplant care. Assess the young person's capacity to consent in line with local law and involve family with their agreement where appropriate."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Infection may present with delirium, functional decline or little fever. Review renal function, medicine interactions and prophylaxis dosing with the transplant team."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain urgent symptoms and the plan in the person's preferred language. Depending on exposures and prior screening, discuss risks such as tuberculosis or strongyloidiasis with the transplant team."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a clear local emergency plan for fever or illness, including where to present and how to contact the transplant team; do not delay urgent assessment while awaiting specialist advice. Plan for travel, telehealth, pathology access and uninterrupted supply of immunosuppression and prophylaxis."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and ask about the person's preferred support for recognising symptoms, taking medicines and attending follow-up. Obtain consent from the person wherever they have capacity, involving a supporter or substitute decision-maker as appropriate."
   }
  ],
  "patientEducation": [
@@ -853,5 +881,412 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Migrant or refugee with previous residence in an endemic area",
+   "ddx": "Strongyloidiasis hyperinfection",
+   "clue": "Ask about previous tropical or subtropical residence and prior screening; investigate urgently if compatible illness follows intensified immunosuppression.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you have fever, rigors, confusion, faintness, breathlessness or reduced urine output?",
+    "answers": [
+     {
+      "answer": "Confusion, faintness, breathlessness at rest or markedly reduced urine output",
+      "pointsTo": "Neutropenic sepsis or other severe infection",
+      "why": "Organ dysfunction may occur without a high fever."
+     },
+     {
+      "answer": "Fever or rigors without these features",
+      "pointsTo": "Post-transplant infection",
+      "why": "Same-day clinical assessment is needed even if the patient initially appears well."
+     }
+    ]
+   },
+   {
+    "q": "When was the transplant, and have you had recent rejection treatment or missed prophylaxis?",
+    "answers": [
+     {
+      "answer": "Recent transplant, rejection treatment or missed prophylaxis",
+      "pointsTo": "Pneumocystis jirovecii pneumonia or CMV disease",
+      "why": "Recent intensified immunosuppression and prophylaxis gaps change opportunistic infection risk."
+     }
+    ]
+   },
+   {
+    "q": "Is there dysuria, graft tenderness, line-site discharge or watery diarrhoea?",
+    "answers": [
+     {
+      "answer": "Dysuria or kidney graft tenderness",
+      "pointsTo": "Urinary tract infection or pyelonephritis",
+      "why": "Urine culture and graft assessment can identify the source."
+     },
+     {
+      "answer": "Line-site discharge",
+      "pointsTo": "Catheter-related infection",
+      "why": "A vascular catheter can be a source of bloodstream infection."
+     },
+     {
+      "answer": "Watery diarrhoea after antibiotics",
+      "pointsTo": "Clostridioides difficile infection",
+      "why": "Recent antibiotics increase the likelihood of C. difficile."
+     }
+    ]
+   },
+   {
+    "q": "Have graft tests changed, or have you started an interacting medicine?",
+    "answers": [
+     {
+      "answer": "Graft function has deteriorated or immunosuppression was missed",
+      "pointsTo": "Acute rejection",
+      "why": "Rejection requires urgent transplant-team assessment and can coexist with infection."
+     },
+     {
+      "answer": "New tremor or renal dysfunction after an azole or macrolide",
+      "pointsTo": "Drug toxicity or over-immunosuppression with leucopenia",
+      "why": "Interactions can raise calcineurin inhibitor concentrations."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Transplant",
+    "q": "Which organ or stem cell transplant did you receive, when was it performed, and who is your transplant contact?",
+    "why": "Transplant type and timing guide risk and coordination."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms start, are they worsening, and what was your highest measured temperature?",
+    "why": "A changing course can signal serious infection even with little fever."
+   },
+   {
+    "area": "Systemic red flags",
+    "q": "Have you had rigors, faintness, confusion, reduced urine output or difficulty breathing at rest?",
+    "why": "These suggest organ dysfunction and need emergency assessment."
+   },
+   {
+    "area": "Respiratory",
+    "q": "Do you have cough, sputum, pleuritic pain or breathlessness, especially with exertion?",
+    "why": "Helps distinguish pneumonia and opportunistic lung infection."
+   },
+   {
+    "area": "Gastrointestinal",
+    "q": "How many loose stools are you passing, is there blood or abdominal pain, and can you keep fluids and medicines down?",
+    "why": "Identifies colitis, dehydration and unreliable immunosuppressant absorption."
+   },
+   {
+    "area": "Urinary and graft",
+    "q": "Any dysuria, frequency, flank or graft pain, change in urine output, or abnormal graft blood tests?",
+    "why": "Suggests urinary infection, obstruction or graft dysfunction."
+   },
+   {
+    "area": "Skin and devices",
+    "q": "Have you noticed painful blisters, spreading redness, wound discharge or tenderness around a line, drain or catheter?",
+    "why": "Identifies viral lesions and potential bacterial entry sites."
+   },
+   {
+    "area": "Neurological and eye symptoms",
+    "q": "Any new severe headache, neck stiffness, confusion, visual change or painful red eye?",
+    "why": "CNS or ocular infection requires urgent escalation."
+   },
+   {
+    "area": "Immunosuppression",
+    "q": "What anti-rejection medicines and doses do you take, and have doses been missed, vomited or recently changed?",
+    "why": "Adherence and intensified immunosuppression alter infection and rejection risk."
+   },
+   {
+    "area": "Prophylaxis",
+    "q": "Which antimicrobial prophylaxis medicines do you take, when are they due to stop, and have any doses been missed?",
+    "why": "Identifies gaps and breakthrough infection risk."
+   },
+   {
+    "area": "Blood counts and admissions",
+    "q": "Have you recently had chemotherapy, rejection treatment, low neutrophils, hospitalisation or intravenous antibiotics?",
+    "why": "Changes the risk of neutropenic sepsis and resistant organisms."
+   },
+   {
+    "area": "Exposures",
+    "q": "Any sick contacts, travel or previous residence overseas, soil or mould exposure, untreated water, undercooked food, animals or new sexual exposures?",
+    "why": "Directs pathogen-specific testing, including for latent infection."
+   },
+   {
+    "area": "Interactions and impact",
+    "q": "Have you started antibiotics, antifungals, supplements or grapefruit, and are symptoms affecting eating, mobility or medicine-taking?",
+    "why": "Interactions and functional decline can change urgency and drug levels."
+   },
+   {
+    "area": "Prevention and concerns",
+    "q": "What infection worries you most, are your vaccines up to date, and do you know where to seek urgent help?",
+    "why": "Supports a practical prevention and escalation plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full blood count with differential",
+    "why": "Assess neutropenia and marrow suppression.",
+    "positive": "Low absolute neutrophil count or other cytopenias.",
+    "changes": "Fever or systemic illness with neutropenia requires emergency treatment; cytopenias also prompt medicine review."
+   },
+   {
+    "test": "Blood cultures, including paired line and peripheral cultures when indicated",
+    "why": "Identify bloodstream and catheter-related infection before antibiotics if feasible.",
+    "positive": "Growth of a pathogen, with earlier positivity from the line supporting a catheter source.",
+    "changes": "Guides antimicrobial choice and catheter management; do not delay urgent treatment."
+   },
+   {
+    "test": "Urine microscopy, culture and susceptibility",
+    "why": "Investigate urinary symptoms, fever or kidney graft tenderness.",
+    "positive": "Pyuria and growth of a urinary pathogen.",
+    "changes": "Directs antibiotics and assessment for obstruction or graft infection."
+   },
+   {
+    "test": "Creatinine, electrolytes, liver tests and lactate when acutely unwell",
+    "why": "Assess graft function, organ injury and illness severity.",
+    "positive": "Rising creatinine, abnormal liver tests or elevated lactate.",
+    "changes": "Escalates assessment and guides medicine dosing; normal results do not exclude serious infection."
+   },
+   {
+    "test": "Chest imaging and respiratory pathogen testing",
+    "why": "Investigate cough, dyspnoea or hypoxaemia.",
+    "positive": "New pulmonary infiltrate or pathogen detected on an appropriate respiratory specimen.",
+    "changes": "Guides admission, isolation and organism-specific treatment."
+   },
+   {
+    "test": "Blood CMV PCR",
+    "why": "Investigate compatible systemic symptoms or graft dysfunction.",
+    "positive": "Detectable or rising CMV viral load.",
+    "changes": "Triggers transplant or infectious diseases assessment; tissue disease can occur with a negative blood PCR."
+   },
+   {
+    "test": "Stool C. difficile testing",
+    "why": "Investigate clinically significant unexplained diarrhoea, particularly after antibiotics.",
+    "positive": "Positive toxin or organism test interpreted using the local laboratory algorithm.",
+    "changes": "Supports targeted treatment and infection-control precautions."
+   },
+   {
+    "test": "Tacrolimus or ciclosporin trough concentration",
+    "why": "Assess suspected interaction, toxicity, diarrhoea or altered absorption.",
+    "positive": "Concentration above or below the patient's transplant-team target.",
+    "changes": "Contact the transplant team for interpretation and dose adjustment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Community-acquired bacterial pneumonia",
+    "features": "New cough, sputum, pleuritic pain or focal chest signs.",
+    "discriminator": "New focal infiltrate with a compatible respiratory syndrome.",
+    "tests": "Chest X-ray; respiratory and blood cultures when indicated.",
+    "expected": "New consolidation; a bacterial pathogen may be isolated.",
+    "management": "Assess oxygenation and arrange syndrome-appropriate antibiotics with the transplant team; hospital IV piperacillin-tazobactam 4.5 g every 6–8 hours may be used according to local guidance and renal function.",
+    "disposition": "Same-day transplant or hospital assessment; ED immediately for hypoxaemia or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection or pyelonephritis",
+    "features": "Dysuria, frequency, fever, flank pain or kidney graft tenderness.",
+    "discriminator": "Urinary symptoms or graft tenderness with a urinary pathogen.",
+    "tests": "Urine microscopy and culture; blood cultures if febrile; graft ultrasound if obstruction is suspected.",
+    "expected": "Pyuria and a positive urine culture; ultrasound may show hydronephrosis.",
+    "management": "Obtain urine before antibiotics if feasible; transplant team selects antibiotics using prior cultures and renal function. Drain obstruction urgently if present.",
+    "disposition": "Same-day transplant assessment; ED for fever with graft pain, sepsis, vomiting or reduced urine output."
+   },
+   {
+    "tier": "common",
+    "condition": "Catheter-related infection",
+    "features": "Line-site tenderness or purulence, or rigors associated with catheter use.",
+    "discriminator": "Matching pathogen from peripheral and line cultures, particularly with earlier line culture positivity.",
+    "tests": "Paired peripheral and line blood cultures; culture exit-site discharge if present.",
+    "expected": "Growth of the same pathogen from blood cultures or purulent discharge.",
+    "management": "Obtain cultures if feasible and arrange prompt IV antibiotics and catheter source control under hospital guidance.",
+    "disposition": "Same-day hospital and transplant-team assessment; ED immediately if systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Clostridioides difficile infection",
+    "features": "New watery diarrhoea and abdominal cramping, often after antibiotics.",
+    "discriminator": "Compatible diarrhoea with a positive stool test interpreted by the laboratory algorithm.",
+    "tests": "Stool C. difficile testing; renal function and electrolytes.",
+    "expected": "Positive C. difficile toxin or organism test; dehydration may raise creatinine.",
+    "management": "Hydration and infection-control precautions; oral vancomycin 125 mg four times daily for 10 days when appropriate, coordinated with the transplant team.",
+    "disposition": "Same-day assessment; ED for severe pain, dehydration, inability to take medicines or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Herpes zoster reactivation",
+    "features": "Painful unilateral grouped vesicles in a dermatomal distribution.",
+    "discriminator": "Dermatomal vesicles, sometimes preceded by localised neuropathic pain.",
+    "tests": "Clinical diagnosis – no routine investigations required; lesion VZV PCR if uncertain.",
+    "expected": "Typical dermatomal rash or VZV detected on lesion PCR.",
+    "management": "For localised disease, discuss promptly with the transplant team; valaciclovir 1 g orally three times daily for 7 days, adjusted for renal function. Disseminated disease may require IV antiviral treatment.",
+    "disposition": "Same-day transplant advice; ED for disseminated rash, eye involvement or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "CMV disease",
+    "features": "Prolonged fever, fatigue, diarrhoea, leucopenia or graft dysfunction.",
+    "discriminator": "Compatible organ disease with CMV detected in blood or affected tissue.",
+    "tests": "Blood CMV PCR, full blood count and organ-specific tests; tissue biopsy when indicated.",
+    "expected": "Detectable CMV DNA or CMV demonstrated in affected tissue; blood PCR can be negative in tissue disease.",
+    "management": "Specialist-directed valganciclovir 900 mg orally twice daily for suitable adults, adjusted for renal function; severe disease may require IV ganciclovir. Duration is specialist guided.",
+    "disposition": "Same-day transplant or infectious diseases advice; ED for severe colitis, respiratory symptoms or inability to take medicines."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumocystis jirovecii pneumonia",
+    "features": "Progressive dry cough, exertional breathlessness and hypoxaemia, especially without prophylaxis.",
+    "discriminator": "Exertional desaturation with diffuse ground-glass lung changes and organism detection.",
+    "tests": "Pulse oximetry, chest imaging and respiratory specimen PCR.",
+    "expected": "Hypoxaemia, bilateral ground-glass changes and Pneumocystis PCR detection.",
+    "management": "Hospital-directed trimethoprim-sulfamethoxazole, 15–20 mg/kg/day of the trimethoprim component in divided doses for 14–21 days, adjusted for renal function; assess need for adjunctive corticosteroids.",
+    "disposition": "Urgent ED assessment; call 000 for breathlessness at rest or hypoxaemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Strongyloidiasis hyperinfection",
+    "features": "Abdominal pain, diarrhoea and respiratory deterioration after intensified immunosuppression in a person with relevant exposure.",
+    "discriminator": "Larvae in stool or respiratory specimens in a compatible exposure setting; eosinophilia may be absent.",
+    "tests": "Urgent stool and respiratory specimen examination for larvae; Strongyloides serology as advised.",
+    "expected": "Strongyloides larvae detected in stool or respiratory samples.",
+    "management": "Urgent specialist-directed ivermectin and assessment for associated bacterial infection; treatment continues until parasite clearance is confirmed.",
+    "disposition": "Immediate ED and infectious diseases assessment when hyperinfection is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever or systemic deterioration after stem cell transplantation, chemotherapy or marrow-suppressing treatment; local signs may be minimal.",
+    "discriminator": "Febrile or clinically septic patient with a low absolute neutrophil count.",
+    "tests": "Immediate full blood count with differential, blood cultures and lactate where available.",
+    "expected": "Neutropenia; blood cultures may identify a pathogen but can be negative.",
+    "management": "Urgent hospital IV broad-spectrum antibiotics, such as piperacillin-tazobactam 4.5 g every 6–8 hours according to local protocol and renal function; do not delay treatment for cultures.",
+    "disposition": "Immediate ED transfer; call 000 for sepsis features or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Invasive aspergillosis",
+    "features": "Persistent fever, pleuritic pain, cough or pulmonary deterioration during profound immunosuppression.",
+    "discriminator": "Pulmonary nodules or a halo sign with supporting fungal microbiology or tissue evidence.",
+    "tests": "Urgent CT chest and specialist-directed fungal testing, including respiratory sampling and galactomannan.",
+    "expected": "Pulmonary nodules or halo sign; Aspergillus detected in respiratory samples or positive galactomannan.",
+    "management": "Urgent specialist-directed antifungal therapy; IV voriconazole may be used, with loading and maintenance dosing and close interaction monitoring.",
+    "disposition": "Immediate hospital assessment with infectious diseases and transplant teams."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute rejection with graft dysfunction and fever",
+    "features": "New graft dysfunction or tenderness, sometimes after missed immunosuppression.",
+    "discriminator": "Graft dysfunction with biopsy evidence of rejection.",
+    "tests": "Graft function blood tests and transplant imaging; graft biopsy as directed.",
+    "expected": "Deteriorating graft function and rejection changes on biopsy.",
+    "management": "Contact the transplant team urgently for biopsy and specialist-directed rejection treatment; do not independently stop immunosuppression.",
+    "disposition": "Same-day transplant assessment; ED for fever with graft dysfunction or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug toxicity or over-immunosuppression with leucopenia",
+    "features": "Tremor, hypertension, rising creatinine or cytopenias after a medicine change or interaction.",
+    "discriminator": "High calcineurin inhibitor trough or new cytopenia temporally related to a marrow-suppressing medicine.",
+    "tests": "Full blood count, creatinine, electrolytes and appropriately timed drug trough.",
+    "expected": "Low white cell count, raised creatinine or trough above the individual target.",
+    "management": "Review interacting and marrow-suppressing medicines; dose changes only with the transplant team.",
+    "disposition": "Same-day transplant advice for significant abnormalities; ED if unwell, severely cytopenic or with acute graft dysfunction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g",
+    "route": "IV",
+    "frequency": "Every 6–8 hours in hospital according to local protocol",
+    "duration": "Guided by source, cultures and specialist review",
+    "adverse": "Allergy, diarrhoea, renal effects and cytopenias.",
+    "contraindications": "Serious penicillin hypersensitivity; renal dose adjustment required.",
+    "monitoring": "Renal function, full blood count, cultures and clinical response.",
+    "source": "Therapeutic Guidelines: Antibiotic; local hospital protocol"
+   },
+   {
+    "drug": "vancomycin",
+    "dose": "125 mg for C. difficile infection",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "10 days",
+    "adverse": "Nausea and abdominal discomfort.",
+    "contraindications": "Hypersensitivity; seek specialist advice for severe colitis.",
+    "monitoring": "Stool frequency, hydration and clinical response.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "valaciclovir",
+    "dose": "1 g for localised zoster in adults with normal renal function",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "7 days",
+    "adverse": "Nausea, headache and neurotoxicity with accumulation.",
+    "contraindications": "Hypersensitivity; dose adjustment required in renal impairment.",
+    "monitoring": "Renal function, hydration and evidence of dissemination.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "valganciclovir",
+    "dose": "900 mg for CMV treatment in adults with normal renal function, under specialist direction",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "Specialist guided",
+    "adverse": "Neutropenia, anaemia and thrombocytopenia.",
+    "contraindications": "Hypersensitivity; renal dose adjustment and caution with cytopenias.",
+    "monitoring": "Full blood count, renal function and CMV viral load.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "trimethoprim-sulfamethoxazole",
+    "dose": "15–20 mg/kg/day of trimethoprim component for Pneumocystis pneumonia",
+    "route": "Oral or IV",
+    "frequency": "In divided doses under specialist direction",
+    "duration": "14–21 days",
+    "adverse": "Rash, hyperkalaemia, renal impairment and marrow suppression.",
+    "contraindications": "Previous severe sulfonamide reaction; renal adjustment and caution with hyperkalaemia.",
+    "monitoring": "Full blood count, potassium, creatinine and rash.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, collapse, severe breathlessness, markedly reduced urine output or other signs of sepsis.",
+    "Go to ED immediately for suspected neutropenic sepsis, severe dehydration, disseminated blisters or a new neurological deficit."
+   ],
+   "amber": [
+    "Seek same-day medical and transplant-team advice for any fever, rigors, new cough, diarrhoea, line discharge, painful rash or graft dysfunction.",
+    "Contact the transplant team the same day if vomiting prevents medicines being retained or immunosuppression doses are missed."
+   ],
+   "green": [
+    "If well, continue prescribed immunosuppression and prophylaxis; do not change doses without transplant advice.",
+    "Arrange routine GP and transplant follow-up to reconcile medicines, vaccines and prophylaxis stop dates."
+   ]
+  },
+  "pearls": [
+   "Fever and inflammatory markers may be absent or muted in serious post-transplant infection.",
+   "Take cultures before antibiotics when feasible, but never delay emergency treatment or transfer.",
+   "Infection and rejection can coexist; a negative blood CMV PCR does not exclude tissue-invasive disease.",
+   "Azoles and some macrolides can raise tacrolimus or ciclosporin levels; rifampicin can lower them.",
+   "Ask the transplant unit about donor-derived infection alerts and relevant recipient screening.",
+   "Use the Australian Immunisation Handbook and transplant-team advice for vaccination; live vaccines are generally avoided during significant immunosuppression."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Migrant or refugee with previous residence in an endemic area",
+    "ddx": "Strongyloidiasis hyperinfection",
+    "clue": "Ask about previous tropical or subtropical residence and prior screening; investigate urgently if compatible illness follows intensified immunosuppression."
+   }
+  ]
  }
 }

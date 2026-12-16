@@ -1,0 +1,2 @@
+GP ATLAS — CENTRELINK DISABILITY ASSESSMENT
+Contents: printable PDF handbook and forms, editable Markdown source for both, and a self-contained printable HTML version of the handbook. All 64 numbered entries are retained in a consolidated adaptation, not a verbatim chat export. Chat images and interactive widgets are not included. Protected test forms and stimuli must be obtained from official publishers. Verify official administrative requirements and instrument protocols before use.

@@ -365,6 +365,22 @@
   {
    "group": "Residents of group homes or supported accommodation",
    "advice": "Carers may assist with communication and logistics but cannot substitute for the patient's own consent unless legally authorised."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Check for hearing or vision impairment and changes from the patient’s usual cognition that may affect understanding. Assess capacity for the specific decision rather than assuming incapacity because of age or intellectual disability."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and use plain language, visual aids or translated easy-read materials as appropriate. Check understanding directly with the patient rather than relying on family to interpret or decide."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth or telephone access to disability communication or decision-support services where available, and check that the patient has the technology, privacy and support needed to participate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask whom the patient wants involved in decisions. Protect privacy about sexual orientation or gender identity, including when communicating with carers."
   }
  ],
  "patientEducation": [
@@ -653,5 +669,188 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the decision",
+    "ask": "What treatment decision do you need help understanding, and when does it need to be made?"
+   },
+   {
+    "step": "Arrange support",
+    "ask": "How would you like information explained, and who, if anyone, would you like to help?"
+   },
+   {
+    "step": "Plan the discussion",
+    "ask": "Would you like time to consider the options and talk again before deciding?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like help understanding or deciding today?",
+    "why": "Identifies the specific decision."
+   },
+   {
+    "area": "Course",
+    "q": "When did you first hear about this option, and what discussions have you had since?",
+    "why": "Establishes context and previous information."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what have you been told the option is for?",
+    "why": "Identifies the starting point for explanation."
+   },
+   {
+    "area": "Options",
+    "q": "What have you heard about other choices, including waiting or choosing no treatment?",
+    "why": "Identifies information gaps."
+   },
+   {
+    "area": "Concerns",
+    "q": "What worries or questions do you have about the choices?",
+    "why": "Focuses the discussion on the patient's concerns."
+   },
+   {
+    "area": "Values",
+    "q": "What matters most to you when making this decision?",
+    "why": "Connects the options to the patient's priorities."
+   },
+   {
+    "area": "Communication",
+    "q": "Would words, pictures, demonstrations, a communication device or an interpreter help you most?",
+    "why": "Tailors accessible communication."
+   },
+   {
+    "area": "Setting",
+    "q": "Is there a place, time or way of talking that makes it easier for you to concentrate?",
+    "why": "Improves the conditions for participation."
+   },
+   {
+    "area": "Support people",
+    "q": "Who would you like to help you, and what would you like them to do?",
+    "why": "Keeps the patient's preferences central."
+   },
+   {
+    "area": "Privacy",
+    "q": "Would you like to speak with me alone for part of the discussion, and what may I share with others?",
+    "why": "Protects privacy and supports a free discussion."
+   },
+   {
+    "area": "Pressure and safety",
+    "q": "Has anyone pressured you to choose, or made you worried about what might happen if you disagree?",
+    "why": "Identifies possible coercion or safeguarding needs."
+   },
+   {
+    "area": "Timing",
+    "q": "How much time have you been given, and would you like more time or another appointment?",
+    "why": "Identifies time pressure and support needs."
+   },
+   {
+    "area": "Authority",
+    "q": "Is there a guardian or another formal decision-maker, or any document you would like us to know about?",
+    "why": "Identifies authority that may need verification."
+   },
+   {
+    "area": "Follow-up",
+    "q": "How would you like to receive a summary and contact us if you have more questions or change your mind?",
+    "why": "Makes ongoing participation accessible."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Communication support",
+    "need": "Accessible information without assuming incapacity.",
+    "solution": "Use the patient's preferred format, one idea at a time, and invite them to explain the information in their own words."
+   },
+   {
+    "issue": "Consent and capacity",
+    "need": "A decision-specific approach that respects the patient's choice.",
+    "solution": "Presume capacity, provide support and document the basis for any concern. An unfamiliar, changing or unwise choice alone does not establish incapacity."
+   },
+   {
+    "issue": "Support versus substitution",
+    "need": "Distinguish a chosen helper from an authorised substitute decision-maker.",
+    "solution": "If substitution is necessary, verify the person's authority and its scope under the relevant state or territory law; involve the patient as far as possible."
+   },
+   {
+    "issue": "Privacy and coercion",
+    "need": "A voluntary decision and appropriate confidentiality.",
+    "solution": "Offer a private conversation, agree what may be shared and use the local safeguarding pathway if concerns arise."
+   },
+   {
+    "issue": "Existing sheet safety and accuracy",
+    "need": "Correct overbroad emergency and capacity statements.",
+    "solution": "Review the 000 list: urgency or difficulty participating alone does not automatically require an ambulance. Remove claims that an inconsistent or unreasoned choice alone establishes incapacity and unverified sensitivity or specificity labels."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed consent",
+    "detail": "Explain relevant benefits, risks, alternatives and the option of no treatment in a way the patient can understand; support questions and voluntary choice.",
+    "source": "Australian Commission on Safety and Quality in Health Care: Informed consent guidance"
+   },
+   {
+    "duty": "Respect confidentiality",
+    "detail": "Discuss information sharing with the patient and disclose as authorised or otherwise permitted or required by law.",
+    "source": "Medical Board of Australia: Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Verify substitute authority",
+    "detail": "If the patient lacks capacity for the particular decision, check the applicable state or territory law and any relevant appointment or order.",
+    "source": "Relevant state or territory guardianship and consent law"
+   },
+   {
+    "duty": "Document",
+    "detail": "Record the decision, information and supports provided, the patient's views, consent discussion and any verified substitute authority.",
+    "source": "Medical Board of Australia: Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I will explain each choice in a way that works for you. Please stop me or ask questions at any time.",
+   "Would you like someone you trust to help, or would you prefer to talk alone?",
+   "Can you tell me in your own words what you understand about the choices?",
+   "If this is not urgent, we can make another time to talk before you decide."
+  ],
+  "documents": [
+   "Patient-selected easy-read information or communication profile",
+   "Relevant guardianship, appointment or tribunal documents, if any",
+   "Accessible written summary of the discussion and agreed next steps"
+  ],
+  "actions": [
+   {
+    "action": "Arrange preferred communication aids, interpreter or chosen support person.",
+    "who": "GP and practice team, with the patient",
+    "when": "Before or during the discussion"
+   },
+   {
+    "action": "Provide accessible information and allow time for questions and consideration.",
+    "who": "GP",
+    "when": "Before seeking consent"
+   },
+   {
+    "action": "Verify any claimed substitute decision-making authority and seek local legal advice if unclear.",
+    "who": "GP and practice team",
+    "when": "Before relying on substitute consent"
+   },
+   {
+    "action": "Agree on follow-up and document the patient's preferences and discussion.",
+    "who": "GP",
+    "when": "At the end of the consultation"
+   },
+   {
+    "action": "Review and correct the existing sheet's emergency and capacity statements.",
+    "who": "Sheet owner or clinical reviewer",
+    "when": "Before publication or use"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange appropriate clinical review if an urgent health concern arises. Call 000 for a medical emergency or immediate danger."
+  ]
  }
 }

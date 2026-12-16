@@ -349,6 +349,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Partner with Aboriginal Community Controlled Health Services (ACCHS), Indigenous family safety workers, and community elders while respecting patient choice and confidentiality."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the young person alone, assess decision-making capacity and explain confidentiality and its limits. Check for sexual coercion and dependence on the partner for care; follow applicable state or territory child protection reporting requirements."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately about reproductive coercion, injuries and access to antenatal or postnatal care. Arrange obstetric assessment when indicated and develop a safety plan that considers care for the parent and baby."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss safe ways to contact support, including whether phone or telehealth conversations and messages can be kept private from the partner. Plan for transport, emergency care and alternative personal care if local services are limited."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask privately whether the partner withholds personal care, medication, mobility aids or communication devices, and what support the person needs to communicate and make decisions. With consent, help arrange independent care and disability advocacy without assuming that leaving the partner is immediately safe or practical."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's chosen name and pronouns, and ask privately about threats to disclose their identity or restrict access to affirming care. Offer inclusive support services and agree on safe ways to communicate without inadvertently outing them."
   }
  ],
  "patientEducation": [
@@ -702,5 +722,183 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Private conversation",
+    "ask": "Can we speak privately, using communication support that you choose?"
+   },
+   {
+    "step": "Immediate priorities",
+    "ask": "What would you like help with today, and is there anything that needs to happen before you leave?"
+   },
+   {
+    "step": "Plan together",
+    "ask": "What options feel safe and practical for you, including for personal care?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like us to help you with today?",
+    "why": "Keeps the person's priorities central."
+   },
+   {
+    "area": "Privacy",
+    "q": "Can you speak freely now, and is your partner nearby or able to hear us?",
+    "why": "Avoids unsafe disclosure."
+   },
+   {
+    "area": "Communication",
+    "q": "How would you prefer to communicate, and would an independent interpreter or communication supporter help?",
+    "why": "Supports accessible, independent participation."
+   },
+   {
+    "area": "Course",
+    "q": "When did you first become concerned, and has the situation changed recently?",
+    "why": "Identifies escalation and urgency."
+   },
+   {
+    "area": "Control",
+    "q": "What happens when you ask for care, decline something, or try to make your own decisions?",
+    "why": "Identifies coercion around daily care."
+   },
+   {
+    "area": "Care dependence",
+    "q": "Which personal care tasks do you rely on your partner for, and who else could safely help?",
+    "why": "Plans continuity of essential support."
+   },
+   {
+    "area": "Equipment and communication",
+    "q": "Can you independently access your mobility equipment, communication device, phone and charger?",
+    "why": "Identifies practical barriers to seeking help."
+   },
+   {
+    "area": "Immediate danger",
+    "q": "Are you afraid of what might happen today, or have there been threats, weapons or escalating violence?",
+    "why": "Guides immediate safety planning."
+   },
+   {
+    "area": "Other people",
+    "q": "Are children, other dependants or pets also at risk, and what support do they need?",
+    "why": "Includes others in the safety plan and identifies reporting considerations."
+   },
+   {
+    "area": "Money and services",
+    "q": "Who can access your money, benefits or disability supports, and are you able to choose your support workers?",
+    "why": "Identifies financial control and service barriers."
+   },
+   {
+    "area": "Previous help",
+    "q": "Have you contacted anyone before, and did that make things safer or more difficult?",
+    "why": "Builds on experience and avoids repeating unsafe actions."
+   },
+   {
+    "area": "Safe contact",
+    "q": "Could your partner see your phone, messages, location, online accounts or mail? How may we safely contact you?",
+    "why": "Reduces the risk of surveillance or retaliation."
+   },
+   {
+    "area": "Tonight's arrangements",
+    "q": "Where would you feel safest today, and who can help with transfers, food and toileting there?",
+    "why": "Makes the plan workable with personal care needs."
+   },
+   {
+    "area": "Preferences",
+    "q": "Would you like an independent disability advocate or family violence service involved, and is there anyone you do not want contacted?",
+    "why": "Supports choice and consent."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Partner controls access to personal care",
+    "need": "A safe alternative for essential daily support.",
+    "solution": "With consent, arrange independent workers or accessible crisis accommodation; confirm who can provide care before any move."
+   },
+   {
+    "issue": "Surveillance or retaliation",
+    "need": "A communication and safety plan that does not increase danger.",
+    "solution": "Agree on safe contact methods and assess device and account privacy before sending information or changing settings."
+   },
+   {
+    "issue": "Control of money or disability supports",
+    "need": "Independent advice about practical and legal options.",
+    "solution": "Offer disability advocacy and legal assistance; discuss nominee arrangements without assuming they can be changed immediately."
+   },
+   {
+    "issue": "Existing sheet contains unsupported numerical claims and billing information",
+    "need": "Reliable, current guidance.",
+    "solution": "Flag the sheet for review against authoritative sources; do not rely on unverified statistics, service descriptions or item numbers."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Privacy and consent",
+    "detail": "Explain confidentiality and its limits; seek consent before referrals or information sharing unless a legal exception applies.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice; Australian Privacy Principles"
+   },
+   {
+    "duty": "Supported decision-making",
+    "detail": "Communicate accessibly, presume decision-making capacity and offer independent support; do not assume dependence means incapacity.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   },
+   {
+    "duty": "Reporting",
+    "detail": "Check applicable state or territory reporting laws and service-specific obligations, particularly if a child is at risk. Adult abuse is not automatically reportable in every situation.",
+    "source": "Applicable state or territory law"
+   },
+   {
+    "duty": "Records",
+    "detail": "Record the person's account and agreed plan accurately and confidentially; consider whether access to records or correspondence could create risk.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "Thank you for telling me. You deserve to be safe, and this is not your fault.",
+   "You do not have to decide today whether to leave. We can work on options that fit your needs.",
+   "Before we contact anyone, let's agree on what can be shared and how to keep communication safe."
+  ],
+  "documents": [
+   "A safety plan in a format and location the person considers safe.",
+   "A factual record of the disclosure, preferences, consent, referrals and agreed contact arrangements."
+  ],
+  "actions": [
+   {
+    "action": "If there is immediate danger, help contact police or emergency services on 000; plan accessible assistance.",
+    "who": "GP and person, with consent where practicable",
+    "when": "Immediately"
+   },
+   {
+    "action": "Offer connection to 1800RESPECT and an independent disability advocate.",
+    "who": "GP, with the person's consent",
+    "when": "During the consultation if safe"
+   },
+   {
+    "action": "Confirm safe personal care, transport, equipment and accommodation arrangements.",
+    "who": "Person and GP, with chosen support services",
+    "when": "Before leaving if needed"
+   },
+   {
+    "action": "Consider the NDIS Quality and Safeguards Commission for concerns involving NDIS supports or services; seek independent advice about other complaint pathways.",
+    "who": "Person, advocate or GP as appropriate",
+    "when": "With consent and according to urgency"
+   },
+   {
+    "action": "Arrange follow-up using only the agreed safe contact method.",
+    "who": "GP and person",
+    "when": "At an agreed safe time"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger, serious injury or recent strangulation: arrange urgent emergency assistance.",
+   "Recent sexual assault or another urgent health concern: offer prompt clinical or specialist support, respecting the person's choices.",
+   "Immediate risk of self-harm: arrange urgent emergency assistance."
+  ]
  }
 }

@@ -373,6 +373,22 @@
   {
    "group": "Pregnancy",
    "advice": "Use interpreters and accessible written information for antenatal care. Be careful with sedating medicines and ensure informed consent for procedures."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess hearing, vision and developmental responses using age-appropriate methods, and communicate findings and decisions accessibly with parents or carers. Refer promptly if there are concerns about hearing or vision, even if newborn screening was normal."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time to speak without a parent or carer and explain confidentiality and its limits. Use an independent interpreter or communication support when needed, and assess the young person’s capacity to consent to the specific decision."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange telephone or video interpreters, captioning or specialist services according to the patient’s needs and available connectivity. Consider local health workers and outreach audiology or eye services, while ensuring urgent problems are assessed without delay."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask and use the person’s name and pronouns, and check whether they can communicate privately when using telehealth or an interpreter. Offer an independent interpreter rather than relying on family or community members, and explain confidentiality."
   }
  ],
  "patientEducation": [
@@ -777,5 +793,415 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Age-related hearing loss, Dementia, Delirium, Medication adverse effect causing sedation or confusion",
+   "clue": "Check sensory aids and baseline function; acute fluctuating attention requires urgent delirium assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Autism spectrum disorder, Cerumen impaction",
+   "clue": "Use developmentally appropriate communication and arrange hearing assessment when communication development is concerning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "English language or health-literacy barrier",
+   "clue": "Ask for the preferred language and dialect; offer an accredited interpreter without assuming literacy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Cerumen impaction, English language or health-literacy barrier",
+   "clue": "Ask about preferred language and culturally safe supports; examine the ears when hearing difficulty is reported.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Age-related hearing loss, English language or health-literacy barrier",
+   "clue": "Arrange accessible telephone or video interpreting and outreach audiology where appropriate; do not delay urgent assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would make it easier to communicate today?",
+    "answers": [
+     {
+      "answer": "I need a quiet room, hearing loop or captions.",
+      "pointsTo": "Hearing impairment",
+      "why": "Identifies useful adjustments without assuming cognitive impairment."
+     },
+     {
+      "answer": "I need large print, more light or information read aloud.",
+      "pointsTo": "Vision impairment",
+      "why": "Identifies the format needed for safe participation."
+     },
+     {
+      "answer": "I prefer an interpreter or Auslan interpreter.",
+      "pointsTo": "Language or signed-language access",
+      "why": "Supports accurate communication and consent."
+     }
+    ]
+   },
+   {
+    "q": "Is the difficulty new or different from your usual communication?",
+    "answers": [
+     {
+      "answer": "It started suddenly, with weakness or trouble finding words.",
+      "pointsTo": "Stroke",
+      "why": "Sudden focal symptoms require an emergency stroke pathway."
+     },
+     {
+      "answer": "Attention or alertness has changed over hours or days.",
+      "pointsTo": "Delirium",
+      "why": "An acute fluctuating change needs urgent assessment."
+     },
+     {
+      "answer": "It has been present for years.",
+      "pointsTo": "Established disability or sensory impairment",
+      "why": "Ask about established supports rather than assuming incapacity."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you try to express yourself?",
+    "answers": [
+     {
+      "answer": "I know what I want to say but cannot find the words.",
+      "pointsTo": "Aphasia",
+      "why": "Word-finding difficulty may follow stroke or acquired brain injury."
+     },
+     {
+      "answer": "My speech is slurred but I can find the words.",
+      "pointsTo": "Dysarthria",
+      "why": "A speech motor problem needs assessment, urgently if new."
+     },
+     {
+      "answer": "My speech changes with episodes of other neurological symptoms.",
+      "pointsTo": "Functional neurological disorder",
+      "why": "Requires assessment for positive functional signs and appropriate neurological evaluation."
+     }
+    ]
+   },
+   {
+    "q": "Is anything making it hard to concentrate or feel safe here?",
+    "answers": [
+     {
+      "answer": "Pain, anxiety or sensory overload.",
+      "pointsTo": "Distress or unmet sensory needs",
+      "why": "Reducing the trigger and addressing pain may improve participation."
+     },
+     {
+      "answer": "I cannot speak freely with my companion present.",
+      "pointsTo": "Possible coercion or abuse",
+      "why": "Offer a private discussion with independent communication support."
+     },
+     {
+      "answer": "I feel unsafe or have thoughts of harming myself.",
+      "pointsTo": "Severe mood disorder or immediate safety risk",
+      "why": "Requires direct risk assessment using accessible communication."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What would you like help with today, and what needs to be decided?",
+    "why": "Sets the agenda and identifies decisions requiring accessible information."
+   },
+   {
+    "area": "Communication method",
+    "q": "How do you prefer to communicate: speech, Auslan, writing, pictures, gesture or a device?",
+    "why": "Allows the consultation to use the patient's preferred method."
+   },
+   {
+    "area": "Language",
+    "q": "What spoken or signed language and dialect do you prefer for health care, and would you like an accredited interpreter?",
+    "why": "Enables appropriate interpreter booking without assuming English proficiency."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Has this communication difficulty been present for a long time, or did it start or change recently? Exactly when?",
+    "why": "Distinguishes established needs from acute neurological or medical change."
+   },
+   {
+    "area": "Hearing",
+    "q": "Do you miss words, hear better in one ear, or have ear pain, discharge, tinnitus or a sudden hearing change?",
+    "why": "Identifies hearing barriers and urgent ear symptoms."
+   },
+   {
+    "area": "Vision",
+    "q": "Can you read labels and recognise faces with your usual glasses? Is any vision loss sudden, painful or associated with flashes?",
+    "why": "Identifies functional needs and urgent eye symptoms."
+   },
+   {
+    "area": "Devices",
+    "q": "Are your glasses, hearing aids, implant equipment or communication device available and working today?",
+    "why": "A missing or faulty aid may be readily corrected."
+   },
+   {
+    "area": "Speech",
+    "q": "Is the difficulty finding words, understanding others, forming clear speech, or physically communicating?",
+    "why": "Distinguishes language, speech and motor communication difficulties."
+   },
+   {
+    "area": "Attention and cognition",
+    "q": "Have you or someone you trust noticed a change in memory, attention, alertness or everyday function? Does it fluctuate?",
+    "why": "Identifies possible delirium or progressive cognitive impairment."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had weakness, facial droop, severe headache, fever, a fall, head injury or low blood glucose symptoms?",
+    "why": "Identifies emergency causes of a new communication problem."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Have you started or changed any medicines, including sleeping tablets, pain medicines or antihistamines, or used alcohol or other drugs?",
+    "why": "Sedating or anticholinergic exposures can impair attention and communication."
+   },
+   {
+    "area": "Environment and impact",
+    "q": "Do noise, lighting, pain, anxiety or a busy room make communication harder? What has this stopped you doing?",
+    "why": "Guides immediate adjustments and assesses functional impact."
+   },
+   {
+    "area": "Support and privacy",
+    "q": "Who would you like involved, what would you like them to do, and would you like time to speak privately?",
+    "why": "Supports autonomy and provides an opportunity to disclose coercion or abuse."
+   },
+   {
+    "area": "Information and follow-up",
+    "q": "What format works for instructions and forms, and how should we contact you with results?",
+    "why": "Makes the plan and follow-up accessible."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Otoscopy and hearing assessment; audiology if indicated",
+    "why": "Assess reported hearing difficulty after checking the hearing aid.",
+    "positive": "Obstructing wax on otoscopy or hearing loss on audiometry.",
+    "changes": "Treat wax when appropriate; arrange audiology or ENT according to findings and urgency."
+   },
+   {
+    "test": "Visual acuity with usual correction and pinhole",
+    "why": "Assess reported difficulty seeing print or faces.",
+    "positive": "Reduced acuity that improves with pinhole suggests refractive error.",
+    "changes": "Arrange optometry; sudden loss, pain or other acute eye symptoms need urgent assessment."
+   },
+   {
+    "test": "4AT when acute cognitive change is suspected",
+    "why": "Screen for delirium alongside clinical assessment and collateral history.",
+    "positive": "A score of 4 or more suggests possible delirium; a lower score does not exclude it.",
+    "changes": "Arrange urgent assessment for causes; account for sensory and language barriers when interpreting the result."
+   },
+   {
+    "test": "Capillary blood glucose",
+    "why": "Rapidly assess a reversible cause of acute confusion or impaired speech.",
+    "positive": "Glucose below 4 mmol/L indicates hypoglycaemia.",
+    "changes": "Give fast-acting glucose if safe to swallow and escalate according to consciousness and response."
+   },
+   {
+    "test": "Decision-specific capacity assessment",
+    "why": "Assess consent when there is a genuine concern after communication supports are in place.",
+    "positive": "Inability to understand, retain, use or weigh relevant information, or communicate a choice despite appropriate support.",
+    "changes": "Document findings, address reversible barriers and apply relevant state or territory substitute-decision law if needed."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Age-related hearing loss",
+    "features": "Gradual bilateral difficulty hearing speech, particularly in background noise.",
+    "discriminator": "Speech is easier to follow in a quiet room with functioning hearing aids.",
+    "tests": "Otoscopy and formal audiometry.",
+    "expected": "Audiometry shows bilateral sensorineural hearing loss, often affecting high frequencies.",
+    "management": "Face the patient, reduce noise and check hearing aids; use the patient's preferred hearing supports.",
+    "disposition": "Arrange audiology and GP review after assessment; sudden hearing loss requires same-day urgent ENT or ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncorrected refractive error",
+    "features": "Difficulty reading or seeing at a particular distance, often improved with glasses.",
+    "discriminator": "Reduced visual acuity improves with pinhole.",
+    "tests": "Visual acuity with usual correction and pinhole.",
+    "expected": "Acuity improves with pinhole.",
+    "management": "Provide accessible print or verbal information and arrange refraction and suitable glasses.",
+    "disposition": "Refer to optometry routinely; GP review after assessment if the barrier persists."
+   },
+   {
+    "tier": "common",
+    "condition": "English language or health-literacy barrier",
+    "features": "The patient prefers another language or finds medical wording or forms difficult.",
+    "discriminator": "Understanding improves with an accredited interpreter or accessible plain-language explanation.",
+    "tests": "Clinical assessment of communication preferences; no routine investigations required.",
+    "expected": "Patient identifies a preferred language, interpreter or information format.",
+    "management": "Book an accredited interpreter, use plain language and teach-back, and offer suitable translated material.",
+    "disposition": "Arrange interpreter-supported follow-up as needed and record preferences for future visits."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cerumen impaction",
+    "features": "Blocked ear and reduced hearing, sometimes with hearing-aid dysfunction.",
+    "discriminator": "Wax obstructs the ear canal on otoscopy.",
+    "tests": "Otoscopy.",
+    "expected": "Impacted wax obscures the canal or tympanic membrane.",
+    "management": "Soften and remove wax when appropriate; avoid irrigation if perforation, active discharge or other contraindication is suspected.",
+    "disposition": "Recheck hearing after clearance; refer to audiology or ENT if hearing loss persists or wax cannot be safely removed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dementia",
+    "features": "Progressive decline in memory or other cognitive abilities affecting usual function.",
+    "discriminator": "Decline persists after hearing, vision and language needs are supported.",
+    "tests": "Collateral history and cognitive assessment using an appropriate tool.",
+    "expected": "Persistent cognitive and functional impairment consistent with the clinical syndrome.",
+    "management": "Use supported decision-making, assess reversible contributors and develop a care plan with the patient's chosen supports.",
+    "disposition": "Arrange GP review within weeks and refer to a memory clinic, geriatrician or neurologist when diagnosis or management is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Autism spectrum disorder",
+    "features": "Long-standing differences in communication and sensory processing.",
+    "discriminator": "The patient identifies predictable communication or sensory adjustments that improve participation.",
+    "tests": "Clinical assessment of access needs; no routine investigations required.",
+    "expected": "Individual preferences or triggers are identified; an access assessment alone does not diagnose autism.",
+    "management": "Offer a predictable agenda, clear language, sensory adjustments and preferred communication aids.",
+    "disposition": "Document adjustments and arrange longer follow-up as needed; refer for assessment or allied health support if requested and appropriate."
+   },
+   {
+    "tier": "rare",
+    "condition": "Locked-in syndrome",
+    "features": "Severe paralysis with preserved awareness and very limited voluntary movement.",
+    "discriminator": "Reliable responses may be possible through vertical eye movement or blinking.",
+    "tests": "Neurological examination and brain imaging directed by the treating team.",
+    "expected": "Preserved alertness with severe motor impairment; imaging may show a brainstem lesion.",
+    "management": "Establish a reliable eye-based yes/no system and protect airway and other immediate needs.",
+    "disposition": "New presentation: call 000 for ED and urgent neurological assessment; established cases need neurology and speech pathology support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute or fluctuating change in attention and awareness, sometimes with altered alertness.",
+    "discriminator": "Change occurs over hours to days from the person's usual baseline.",
+    "tests": "4AT, observations and glucose; further tests guided by clinical findings.",
+    "expected": "4AT may be 4 or more; an underlying physiological abnormality may be found.",
+    "management": "Support hearing and vision, review medicines and begin assessment and treatment of the underlying cause.",
+    "disposition": "Arrange urgent same-day medical assessment; send to ED or call 000 if acutely unwell, unsafe or unable to be assessed safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden aphasia, dysarthria, facial weakness, limb weakness or visual loss.",
+    "discriminator": "Abrupt onset of a focal neurological deficit.",
+    "tests": "Emergency stroke assessment and brain imaging.",
+    "expected": "A focal neurological deficit; imaging may show haemorrhage or ischaemic changes.",
+    "management": "Note last known well time and activate the emergency stroke pathway.",
+    "disposition": "Call 000 immediately; do not delay transfer for routine GP investigations."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Acute confusion, sweating, tremor or impaired speech, particularly in someone using glucose-lowering medicines.",
+    "discriminator": "Low capillary glucose during symptoms.",
+    "tests": "Immediate capillary blood glucose.",
+    "expected": "Glucose below 4 mmol/L.",
+    "management": "If awake and safe to swallow, give 15 g fast-acting glucose and recheck in 15 minutes; repeat if still low. If unable to swallow safely, give nothing orally and call 000.",
+    "disposition": "Call 000 for impaired consciousness, seizure or failure to recover; arrange same-day clinical review of the cause and medicines after recovery."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neglect or abuse preventing safe communication",
+    "features": "A companion controls access to communication, answers persistently for the patient or prevents private discussion.",
+    "discriminator": "The patient discloses harm or expresses fear when offered a safe private conversation.",
+    "tests": "Private clinical and safeguarding assessment with independent communication support; no routine investigation establishes or excludes abuse.",
+    "expected": "Disclosure, concerning findings or an identified immediate safety risk may be present.",
+    "management": "Offer privacy and an independent interpreter or communication support; document the patient's account and make a safety plan.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt social work or safeguarding support and follow applicable local reporting requirements."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication adverse effect causing sedation or confusion",
+    "features": "Drowsiness, confusion or blurred vision after starting or increasing a medicine.",
+    "discriminator": "The change follows exposure to a sedating or anticholinergic medicine.",
+    "tests": "Medication reconciliation and clinical assessment.",
+    "expected": "A relevant recent medicine change or cumulative sedative or anticholinergic exposure.",
+    "management": "Review the suspected medicine and other causes; adjust or stop treatment only after assessing indication and withdrawal risk.",
+    "disposition": "Review promptly, including after any medicine change; ED or 000 if markedly drowsy, acutely confused or otherwise unstable."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g",
+    "route": "Oral",
+    "frequency": "Once; recheck glucose after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "Until glucose has recovered or emergency help takes over",
+    "adverse": "Nausea; aspiration if given to someone unable to swallow safely",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely",
+    "monitoring": "Capillary glucose and consciousness",
+    "source": "Diabetes Australia: hypoglycaemia management"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden facial droop, weakness, new speech difficulty or other suspected stroke symptoms.",
+    "Call 000 for reduced consciousness, seizure, severe acute illness or hypoglycaemia when swallowing is unsafe.",
+    "Call 000 for immediate danger from violence or abuse.",
+    "Arrange same-day urgent ENT or ED assessment for sudden hearing loss, and urgent eye assessment for sudden vision loss or a painful red eye."
+   ],
+   "amber": [
+    "Arrange urgent same-day assessment for new or fluctuating confusion, even if communication improves with aids.",
+    "Contact the practice promptly if medicines or instructions cannot be understood, doses are missed, or communication equipment fails.",
+    "Seek prompt review if a patient cannot speak privately, feels unsafe, or consent remains uncertain despite support."
+   ],
+   "green": [
+    "Record preferred language, interpreter, communication aids and contact method for future visits.",
+    "Arrange accessible follow-up and use teach-back to confirm the agreed plan."
+   ]
+  },
+  "pearls": [
+   "Communication disability, use of an interpreter or an unwise decision does not by itself establish lack of capacity.",
+   "Support communication before assessing capacity; capacity is specific to the decision and may fluctuate.",
+   "Use an independent accredited interpreter for clinical discussions; involve family or other supporters according to the patient's wishes.",
+   "A cognitive screening score is not a capacity assessment, and sensory or language barriers can affect its interpretation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Age-related hearing loss, Dementia, Delirium, Medication adverse effect causing sedation or confusion",
+    "clue": "Check sensory aids and baseline function; acute fluctuating attention requires urgent delirium assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Autism spectrum disorder, Cerumen impaction",
+    "clue": "Use developmentally appropriate communication and arrange hearing assessment when communication development is concerning."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "English language or health-literacy barrier",
+    "clue": "Ask for the preferred language and dialect; offer an accredited interpreter without assuming literacy."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Cerumen impaction, English language or health-literacy barrier",
+    "clue": "Ask about preferred language and culturally safe supports; examine the ears when hearing difficulty is reported."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Age-related hearing loss, English language or health-literacy barrier",
+    "clue": "Arrange accessible telephone or video interpreting and outreach audiology where appropriate; do not delay urgent assessment."
+   }
+  ]
  }
 }

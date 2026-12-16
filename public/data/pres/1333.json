@@ -689,5 +689,435 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "If a sibling needs a stem cell transplant, directed collection of a newborn’s cord blood may be possible but must be arranged with the maternity and transplant teams before birth. Parents provide consent, and collection must not compromise care of the baby or birthing parent."
+  },
+  {
+   "group": "Children",
+   "advice": "A child may be considered as a stem cell donor for a sibling in exceptional circumstances. Refer to a paediatric transplant team for an independent assessment, the child’s assent where possible, and the consent and legal requirements applicable in the relevant state or territory."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s understanding and wishes privately, including any pressure to donate, and arrange independent donor advocacy. Consent and legal requirements for a donor under 18 vary by jurisdiction and donation type."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Tell the transplant team about pregnancy, plans for pregnancy or breastfeeding before donor testing or treatment. Living organ donation is generally deferred during pregnancy; the team can advise on timing and the safety of any stem cell donation medicines."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Age alone does not rule out donation, but the transplant team will assess the donor’s overall health, organ function and procedure risks. Review comorbidities and medicines, and discuss how donation could affect future health."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal and Torres Strait Islander health worker or liaison officer and ask whom the person wants involved in discussions. Respect kinship and cultural obligations while confirming privately that donation is voluntary."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited healthcare interpreter rather than the recipient or another family member for consent and confidential discussions. Ask the transplant social worker to clarify eligibility, costs and support, including for people without Medicare."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss which tests and follow-up can be arranged locally or by telehealth and which require travel to a transplant centre. Ask about state or territory patient travel and accommodation assistance early."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication aids, and offer supported decision-making without assuming the person lacks capacity. Assess consent individually and involve an independent advocate if the person wishes or there are concerns about pressure."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and ask sensitively about anatomy, medicines and relevant health risks rather than making assumptions from identity. Explain that donor suitability and infection-risk questions are assessed individually and kept confidential."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Voluntary informed donor inquiry",
+   "clue": "Ask about pregnancy, breastfeeding and plans; generally defer living organ donation during pregnancy and discuss future timing with the transplant team.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypertension, Type 2 diabetes, Chronic kidney disease",
+   "clue": "Review blood pressure, kidney function, comorbidities and medicines; age alone does not exclude donation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Chronic hepatitis B",
+   "clue": "Country of birth and exposure history may alter hepatitis B likelihood; offer confidential screening and an accredited interpreter.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which organ has your relative asked about, and what has their transplant team told you?",
+    "answers": [
+     {
+      "answer": "Kidney or part of the liver from me",
+      "pointsTo": "Living organ donor assessment",
+      "why": "The donor's evaluation and risks differ by organ."
+     },
+     {
+      "answer": "I am unsure what donation is being requested",
+      "pointsTo": "Clarification with the transplant coordinator",
+      "why": "Do not assume the requested donation is an organ or that it is medically possible."
+     }
+    ]
+   },
+   {
+    "q": "Can you speak freely about whether you want to donate?",
+    "answers": [
+     {
+      "answer": "I feel free to decide",
+      "pointsTo": "Voluntary donor inquiry",
+      "why": "Offer independent assessment and explain the right to withdraw."
+     },
+     {
+      "answer": "I am frightened of the consequences if I refuse",
+      "pointsTo": "Coercion or family violence",
+      "why": "Pause progression and assess safety privately."
+     }
+    ]
+   },
+   {
+    "q": "Have you or relatives had kidney disease, cysts, stones or early kidney failure?",
+    "answers": [
+     {
+      "answer": "Several relatives have kidney cysts or kidney failure",
+      "pointsTo": "Autosomal dominant polycystic kidney disease",
+      "why": "A related donor may share the recipient's inherited kidney disease."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant, breastfeeding or planning pregnancy?",
+    "answers": [
+     {
+      "answer": "Pregnant or planning pregnancy soon",
+      "pointsTo": "Donation timing and pregnancy counselling",
+      "why": "Living organ donation is generally deferred during pregnancy; future pregnancy risks and timing need individual discussion."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which organ is requested, who asked you, and has a transplant coordinator contacted you?",
+    "why": "Clarifies the pathway and the source of information."
+   },
+   {
+    "area": "Timing",
+    "q": "When were you asked, how soon is a decision expected, and do you feel rushed?",
+    "why": "Identifies urgency and pressure that may compromise consent."
+   },
+   {
+    "area": "Own wishes",
+    "q": "When you think about donating, what do you want, and what would happen if you said no?",
+    "why": "Explores ambivalence, coercion and safety."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you been told about surgery, recovery, long-term risks and your right to withdraw?",
+    "why": "Identifies information gaps for informed consent."
+   },
+   {
+    "area": "Health history",
+    "q": "Have you had high blood pressure, diabetes, kidney disease, stones, liver disease, heart disease, cancer or blood clots?",
+    "why": "Identifies conditions that change donor risk and work-up."
+   },
+   {
+    "area": "Family history",
+    "q": "What caused your relative's organ failure, and have others in your family had cysts, kidney failure or an inherited disease?",
+    "why": "A related donor may share the recipient's disease risk."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you noticed blood or foam in your urine, swelling, jaundice, dark urine, weight loss or reduced exercise tolerance?",
+    "why": "May uncover renal, liver or systemic disease."
+   },
+   {
+    "area": "Infections and exposures",
+    "q": "Have you had hepatitis, HIV, tuberculosis, transfusions, injecting drug use, tattoos, or overseas residence or travel relevant to infection screening?",
+    "why": "Guides confidential donor and recipient infection-risk assessment."
+   },
+   {
+    "area": "Surgery and anaesthesia",
+    "q": "Have you had abdominal surgery, anaesthetic complications, difficult breathing during sleep or a previous clot?",
+    "why": "Identifies operative and anaesthetic risks."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, painkillers, supplements, tobacco, alcohol or other drugs do you use?",
+    "why": "Identifies renal, liver and perioperative risks."
+   },
+   {
+    "area": "Reproductive plans",
+    "q": "Could you be pregnant, are you breastfeeding, or are you considering pregnancy after donation?",
+    "why": "Affects timing, testing and counselling."
+   },
+   {
+    "area": "Mental health",
+    "q": "Has the request affected your sleep, mood or concentration, or led to hopelessness or thoughts of self-harm?",
+    "why": "Identifies distress and immediate safety needs."
+   },
+   {
+    "area": "Practical impact",
+    "q": "How would assessment and recovery affect your work, income, travel, caring responsibilities and support at home?",
+    "why": "Identifies barriers that social work may help address."
+   },
+   {
+    "area": "Privacy and communication",
+    "q": "Would you prefer an interpreter or advocate, and what information may be shared with your family or the transplant team?",
+    "why": "Supports independent communication and confidentiality."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial blood pressure",
+    "why": "Hypertension affects kidney and cardiovascular risk.",
+    "positive": "Repeated elevated readings, confirmed with home or ambulatory monitoring when appropriate.",
+    "changes": "Treat hypertension and discuss donor suitability with the transplant team."
+   },
+   {
+    "test": "Creatinine, eGFR, urinalysis and urine ACR",
+    "why": "Detect reduced renal reserve, haematuria or albuminuria before kidney donation.",
+    "positive": "Reduced eGFR, persistent haematuria or elevated ACR.",
+    "changes": "Repeat and investigate abnormalities; refer to nephrology before donor clearance."
+   },
+   {
+    "test": "HbA1c or fasting glucose",
+    "why": "Detect dysglycaemia relevant to long-term kidney and cardiovascular risk.",
+    "positive": "HbA1c or fasting glucose in the diabetes range, confirmed when required.",
+    "changes": "Manage dysglycaemia and individualise donor assessment."
+   },
+   {
+    "test": "Liver biochemistry and, when indicated, INR",
+    "why": "Assess possible liver injury or impaired synthetic function, particularly for liver donation.",
+    "positive": "Elevated liver enzymes or bilirubin, or prolonged INR.",
+    "changes": "Investigate the cause and discuss with hepatology before donor clearance."
+   },
+   {
+    "test": "Hepatitis B and C, HIV and other infection screening per transplant protocol",
+    "why": "Identify infections affecting donor care or recipient transmission risk.",
+    "positive": "Reactive screening test, with confirmatory testing as appropriate.",
+    "changes": "Arrange confidential confirmation and specialist advice; the transplant team determines the pathway."
+   },
+   {
+    "test": "Pregnancy test when pregnancy is possible",
+    "why": "Pregnancy changes imaging, anaesthetic and donation planning.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Defer elective living organ donation and discuss timing with the transplant team."
+   },
+   {
+    "test": "Organ imaging arranged by the transplant service",
+    "why": "Assess organ anatomy, stones, cysts, lesions and suitability for surgery.",
+    "positive": "Clinically relevant abnormal anatomy, renal cysts or stones, or liver steatosis or lesions.",
+    "changes": "Specialists determine whether further imaging, review or deferral is needed."
+   },
+   {
+    "test": "Private psychosocial and capacity assessment",
+    "why": "Assess understanding, voluntariness, safety and recovery supports.",
+    "positive": "Pressure, impaired understanding, significant distress or unmet support needs.",
+    "changes": "Pause progression where appropriate and offer independent support and reassessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Voluntary informed donor inquiry",
+    "features": "Person wishes to explore living donation without committing to surgery.",
+    "discriminator": "Can explain their own choice and knows they may withdraw.",
+    "tests": "Clinical assessment – no routine investigations required to establish the inquiry.",
+    "expected": "A consistent, freely expressed preference and understanding of the next steps.",
+    "management": "Provide organ-specific information, explain separate donor assessment and confirm confidentiality preferences.",
+    "disposition": "Offer referral to the transplant coordinator; GP review within 2–4 weeks or sooner if needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Practical recovery barriers",
+    "features": "Concern about lost income, travel, childcare or lack of help after surgery.",
+    "discriminator": "A specific unmet practical need rather than unwillingness to donate.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Identified work, financial, transport or support gap.",
+    "management": "Offer transplant social work input and discuss available leave, travel and accommodation support.",
+    "disposition": "Social work referral during assessment; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychological distress",
+    "features": "Guilt, anxiety, insomnia or low mood linked to the donation request.",
+    "discriminator": "Symptoms and functional impact emerge or worsen around the request.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Distress or impaired function on private mental health assessment.",
+    "management": "Explore coping and self-harm risk; offer counselling or psychology and allow time for the decision.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if safety is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypertension",
+    "features": "Repeated high blood pressure or prior antihypertensive treatment.",
+    "discriminator": "Persistently raised out-of-office readings rather than an isolated anxious reading.",
+    "tests": "Home or ambulatory blood pressure monitoring; creatinine, eGFR and urine ACR.",
+    "expected": "Persistently elevated blood pressure; kidney tests may also be abnormal.",
+    "management": "Confirm and treat hypertension; for an appropriate adult, amlodipine 5 mg orally once daily is one possible initial medicine. Individualise treatment.",
+    "disposition": "GP review within 2–4 weeks after treatment change; transplant nephrology assesses donation suitability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Type 2 diabetes",
+    "features": "Prior dysglycaemia, metabolic risk factors or elevated glucose.",
+    "discriminator": "Persistent glucose or HbA1c in the diabetes range.",
+    "tests": "HbA1c or fasting plasma glucose; repeat to confirm if asymptomatic.",
+    "expected": "HbA1c at least 6.5% or fasting plasma glucose at least 7.0 mmol/L, confirmed when required.",
+    "management": "Provide diabetes education and individualised lifestyle and medicine management; assess renal and cardiovascular risk.",
+    "disposition": "GP review within 1–2 weeks for confirmed results; transplant team assesses donor risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic kidney disease",
+    "features": "Persistent albuminuria, haematuria or reduced kidney function.",
+    "discriminator": "Abnormal renal markers persist rather than resolving after an acute illness.",
+    "tests": "Creatinine/eGFR, urine ACR and urinalysis, repeated to establish persistence.",
+    "expected": "Reduced eGFR or kidney damage markers present for at least 3 months.",
+    "management": "Investigate cause, manage blood pressure and avoid unnecessary nephrotoxins; do not assume suitability for kidney donation.",
+    "disposition": "GP review of abnormal results within 1–2 weeks; nephrology referral according to severity and transplant assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Metabolic dysfunction-associated steatotic liver disease",
+    "features": "Steatosis in a person with metabolic risk factors, sometimes with raised ALT.",
+    "discriminator": "Liver steatosis with cardiometabolic risk factors after assessment for other causes.",
+    "tests": "Liver biochemistry and liver ultrasound; fibrosis assessment when indicated.",
+    "expected": "Steatosis on imaging, with or without elevated ALT.",
+    "management": "Address weight and metabolic risks, assess alcohol intake and review medicines; transplant hepatology determines liver donor suitability.",
+    "disposition": "GP review within 2–4 weeks; hepatology referral for suspected fibrosis, persistent abnormalities or liver donor assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic hepatitis B",
+    "features": "Known hepatitis B or relevant family, migration or blood exposure history.",
+    "discriminator": "Persistent hepatitis B surface antigen positivity.",
+    "tests": "HBsAg, anti-HBc and anti-HBs; HBV DNA and liver assessment if infection is confirmed.",
+    "expected": "HBsAg positive for at least 6 months; HBV DNA may be detectable.",
+    "management": "Arrange confidential specialist assessment of liver disease and transmission risk; antiviral treatment is individualised.",
+    "disposition": "GP review of results within 1–2 weeks; refer to hepatology or an experienced hepatitis B clinician and inform the donor team with consent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autosomal dominant polycystic kidney disease",
+    "features": "Recipient or multiple relatives have kidney cysts, enlarged kidneys or early kidney failure.",
+    "discriminator": "A biologically related prospective donor may be at inherited risk despite feeling well.",
+    "tests": "Renal ultrasound and, when appropriate, genetic assessment directed by nephrology.",
+    "expected": "Bilateral renal cysts or a disease-causing familial variant; a normal scan may not exclude disease in a young donor.",
+    "management": "Do not clear the donor on a normal screening result alone when familial risk remains; offer genetic counselling.",
+    "disposition": "Refer to transplant nephrology and clinical genetics during donor assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or family violence",
+    "features": "Threats, intimidation, financial inducement or inability to decline safely.",
+    "discriminator": "The person reports feared consequences or cannot speak freely without the requester.",
+    "tests": "Private clinical and safety assessment – no routine investigations required.",
+    "expected": "Disclosure or evidence of pressure, threats or unsafe circumstances.",
+    "management": "Pause donation progression, normalise refusal, offer independent advocacy and create a safety plan without disclosing reasons to family.",
+    "disposition": "Same-day social work or family violence support if unsafe; call 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postoperative pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, syncope or unilateral leg swelling after donation surgery.",
+    "discriminator": "Acute cardiopulmonary symptoms following recent surgery.",
+    "tests": "Emergency assessment and CT pulmonary angiography when appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Arrange emergency transfer; hospital team assesses and starts anticoagulation when appropriate.",
+    "disposition": "Call 000 for severe breathlessness, chest pain or collapse; otherwise immediate ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Colorectal cancer",
+    "features": "Unexplained iron deficiency anaemia, rectal bleeding, altered bowel habit or weight loss during donor assessment.",
+    "discriminator": "Persistent iron deficiency or bowel symptoms rather than an asymptomatic donor work-up alone.",
+    "tests": "Full blood count, ferritin and diagnostic colonoscopy.",
+    "expected": "Iron deficiency anaemia and a colorectal lesion confirmed by biopsy.",
+    "management": "Investigate suspected cancer promptly and defer elective donation pending assessment.",
+    "disposition": "Urgent gastroenterology or colorectal referral; ED for severe bleeding, obstruction or haemodynamic instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amlodipine",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if indicated; reassess and titrate individually.",
+    "adverse": "Ankle oedema, flushing, headache, dizziness.",
+    "contraindications": "Hypersensitivity; use caution with symptomatic hypotension or severe hepatic impairment.",
+    "monitoring": "Blood pressure, dizziness and peripheral oedema.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg to 1 g; maximum 4 g in 24 hours for an adult",
+    "route": "oral",
+    "frequency": "every 4–6 hours as required",
+    "duration": "Short term after surgery, according to the discharge plan.",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; assess dose carefully in liver disease, low body weight or malnutrition.",
+    "monitoring": "Total dose from all products; liver risk and pain control.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse or immediate danger from violence.",
+    "Arrange emergency mental health assessment for imminent self-harm risk or inability to remain safe.",
+    "After donation, seek immediate ED assessment for new breathlessness, chest pain, unilateral leg swelling or heavy bleeding."
+   ],
+   "amber": [
+    "Seek urgent same-day review for fever, worsening wound redness or discharge, jaundice, severe abdominal pain, persistent vomiting or reduced urine output.",
+    "Contact the GP or transplant coordinator promptly about new abnormal kidney tests, pregnancy, pressure to donate or worsening distress.",
+    "A person may decline or withdraw privately before organ retrieval; agree on what may be shared with the team and family."
+   ],
+   "green": [
+    "Arrange private follow-up to discuss questions and the donor assessment pathway without obligation to proceed.",
+    "After kidney donation, arrange ongoing shared care, including at least annual blood pressure, eGFR and urine ACR review.",
+    "Avoid unnecessary NSAIDs after kidney donation unless advised by the treating team."
+   ]
+  },
+  "pearls": [
+   "Donor suitability is determined by the transplant service; an initial GP discussion does not commit the person to donation.",
+   "Consent must be informed and voluntary. Ambivalence alone is not a diagnosis or proof of coercion.",
+   "Explain that kidney donation permanently reduces renal reserve; living liver donation is major surgery with distinct bleeding and bile-leak risks.",
+   "Use an accredited interpreter rather than the recipient or a family member for confidential consent discussions.",
+   "Coordinate investigations with the transplant service to avoid unnecessary duplication; obtain informed consent for infection testing."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Voluntary informed donor inquiry",
+    "clue": "Ask about pregnancy, breastfeeding and plans; generally defer living organ donation during pregnancy and discuss future timing with the transplant team."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypertension, Type 2 diabetes, Chronic kidney disease",
+    "clue": "Review blood pressure, kidney function, comorbidities and medicines; age alone does not exclude donation."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Chronic hepatitis B",
+    "clue": "Country of birth and exposure history may alter hepatitis B likelihood; offer confidential screening and an accredited interpreter."
+   }
+  ]
  }
 }

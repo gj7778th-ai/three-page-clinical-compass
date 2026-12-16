@@ -1,9 +1,16 @@
+import { BackToChapter } from "@/components/BackToChapter";
+import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
+import { splitDdx } from "@/lib/ddxTiers";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { loadCondition } from "@/lib/conditionSheets";
+import { loadCondition, builtConditions, type ConditionSheet } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
 import { findAllDrugs } from "@/lib/standardTx";
+import { useConditionCatalog } from "@/lib/conditionCatalog";
+import { useShowConditions } from "@/lib/devPreview";
+import { ComingSoon } from "@/components/ComingSoon";
+
 
 /** Teaching pictures for any classic physical sign named in these findings. */
 function SignPics({ texts }: { texts: string[] }) {
@@ -21,15 +28,18 @@ function SignPics({ texts }: { texts: string[] }) {
   );
 }
 
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 export const Route = createFileRoute("/c/$num")({
   loader: async ({ params }) => {
-    const c = await loadCondition(Number(params.num));
-    if (!c) throw notFound();
-    return { c };
+    const n = Number(params.num);
+    if (!builtConditions.has(n)) throw notFound();
+    return { c: (await loadCondition(n)) ?? null };
   },
+  ssr: false, // the sheet is released only to the signed-in owner and editors until Part 5 is public
   head: ({ loaderData }) => {
-    const t = loaderData ? `C${loaderData.c.n} ${loaderData.c.title} – GP Reference` : "Condition – GP Reference";
-    const d = loaderData?.c.mc?.definition ?? loaderData?.c.short.summary ?? "";
+    const t = loaderData?.c ? `C${loaderData.c.n} ${loaderData.c.title} – GP Reference` : "Condition – GP Reference";
+    const d = loaderData?.c?.mc?.definition ?? loaderData?.c?.short.summary ?? "";
     return {
       meta: [
         { title: t }, { name: "description", content: d },
@@ -60,18 +70,33 @@ function B({ label, text }: { label: string; text: string }) {
 const TABS = ["Short Notes", "Detailed Notes", "Questions"] as const;
 
 function Page() {
+  const show = useShowConditions();
   const { c } = Route.useLoaderData();
+  if (!show || !c) return <ComingSoon part="Part 5 – Conditions by Specialty" />;
+  return <ConditionPage base={c} />;
+}
+
+function ConditionPage({ base }: { base: ConditionSheet }) {
+  const owner = useIsOwner();
+  const { data: ov } = useOverride("condition", String(base.n));
+  const c = applyJsonOverride(base, ov);
+  const conditions = useConditionCatalog();
   const s = c.short, l = c.long, mc = c.mc;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Short Notes");
   const definition = mc?.definition || l.definition || s.summary;
   const riskFactors = mc?.riskFactors ?? [];
   const classification = mc?.classification ?? [];
 
+  if (ov?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
-      <nav className="no-print mb-4 flex gap-4">
-        <Link to="/book" className="underline">← Back to book</Link>
-        <button onClick={() => window.print()} className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Print / Save PDF</button>
+      <OwnerToolbar kind="condition" id={String(base.n)} source={base} />
+      <nav className="no-print mb-4 flex flex-wrap gap-2 sm:gap-4">
+        <BackToChapter className="underline" />
+        {(() => { const condOrder = conditions.map((x) => x.n).sort((a, b) => a - b); const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">
+          {prev != null && <Link to="/c/$num" params={{ num: String(prev) }} className="rounded border px-3 py-1 font-semibold">‹ Previous</Link>}
+          {next != null && <Link to="/c/$num" params={{ num: String(next) }} className="rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next ›</Link>}
+        </span>); })()}
       </nav>
 
       <header className="sheet-header mb-3">
@@ -79,6 +104,8 @@ function Page() {
         <div>
           <p className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{c.system}</p>
           <h1 className="sheet-title text-3xl">{c.title}</h1>
+          
+          {(c as any).mergedInto ? <p className="text-sm font-bold">This topic is merged into <Link to="/c/$num" params={{ num: String((c as any).mergedInto) }} className="underline">C{(c as any).mergedInto}</Link>. Use that sheet; this copy is kept only so old links work.</p> : null}
         </div>
       </header>
 
@@ -160,11 +187,11 @@ function Page() {
               <table className="grid-t w-full"><tbody>{l.drugSexHistory.map((x, i) => <tr key={i}><td className="font-semibold">{x.topic}</td><td>{x.ask}</td></tr>)}</tbody></table>
             </>) : null}
           </Box>
-          <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} />{l.examNumbers?.length ? <table className="grid-t mt-2 w-full"><tbody>{l.examNumbers.map((x, i) => <tr key={i}><td className="font-semibold">{x.sign}</td><td className="whitespace-nowrap text-[0.85em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table> : null}</Box>
+          <Box title="4. Examination" color="teal"><L items={l.examination} /><SignPics texts={l.examination} />{l.examNumbers?.length ? <table className="grid-t mt-2 w-full"><tbody>{l.examNumbers.map((x, i) => <tr key={i}><td className="font-semibold">{x.sign}</td><td className="whitespace-nowrap text-[0.85em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table> : null}</Box>
           <Box title="5. Investigations & expected findings" color="orange">
-            <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.85em]">{[x.sn, x.sp, x.lr].filter(Boolean).join(" · ")}</td>}</tr>)}</tbody></table>
+            <table className="grid-t w-full"><tbody>{l.investigations.map((x, i) => <tr key={i}><td className="font-semibold">{x.test}</td><td>{x.finding}</td>{(x.sn || x.sp || x.lr) && <td className="whitespace-nowrap text-[0.85em]"><DiagnosticAccuracy claim={x} /></td>}</tr>)}</tbody></table>
           </Box>
-          <Box title="6. Differential diagnosis" color="purple"><L items={l.differentials} /></Box>
+          <Box title="6. Differential diagnosis" color="purple">{(() => { const t = splitDdx(l.differentials); return <>{t.other.length > 0 && <div className="mb-2 rounded-sm border-l-4 border-sec-green pl-2"><b className="text-sec-green">Common / other causes</b><L items={t.other} /></div>}{t.mustNotMiss.length > 0 && <div className="rounded-sm border-l-4 border-sec-red pl-2"><b className="text-sec-red">⚠ Must not miss</b><L items={t.mustNotMiss} /></div>}</>; })()}</Box>
           <Box title="7. Management" color="green">
             <b>Immediate</b><L items={l.management.immediate} />
             <b>Non-drug</b><L items={l.management.nonDrug} />
@@ -184,18 +211,10 @@ function Page() {
             {findAllDrugs(c.title) ? <p className="mt-2"><b>All drug options:</b> {findAllDrugs(c.title)}</p> : null}
           </Box>
         </div>
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Box title="10. Referral" color="orange"><L items={l.referral} /></Box>
           <Box title="11. Follow-up & safety-netting" color="blue"><L items={l.followUp} /></Box>
           <Box title="12. Patient education" color="teal"><L items={l.patientEducation} /></Box>
-          <Box title="13. GP domains" color="purple">
-            <b>Screening</b><L items={l.gpDomains.screening} />
-            <b>Care plan</b><L items={l.gpDomains.carePlan} />
-            <b>Immunisation</b><L items={l.gpDomains.immunisation} />
-            {l.gpDomains.populationHealth?.length ? (<><b>Population health</b><L items={l.gpDomains.populationHealth} /></>) : null}
-            {l.gpDomains.depressionScreening?.length ? (<><b>Depression screening</b><L items={l.gpDomains.depressionScreening} /></>) : null}
-          </Box>
-          <Box title="14. Consultation script" color="blue"><p className="italic">{l.consultScript}</p></Box>
           <Box title="References" color="red"><L items={l.references} /></Box>
         </div>
       </div>

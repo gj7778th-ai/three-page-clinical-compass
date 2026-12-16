@@ -724,5 +724,428 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "An infant may be a transplant recipient, but suitability and timing depend on size, growth and medical stability and require a paediatric transplant team. Parents or guardians provide consent; paired donation may be considered when an adult donor is incompatible."
+  },
+  {
+   "group": "Children",
+   "advice": "A child may receive a kidney through a paired donation arrangement if an eligible adult donor is incompatible. Involve the paediatric transplant team, obtain consent from a parent or guardian, and seek the child’s assent in an age-appropriate way."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the adolescent in discussions about transplant options and seek their assent or consent as appropriate to their capacity and jurisdiction. Address privacy, peer support and transition to adult care; living kidney donation by minors is subject to strict legal restrictions."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Discuss pregnancy plans with the transplant team before donation or transplantation: kidney donation may increase the risk of gestational hypertension or pre-eclampsia in a later pregnancy. Transplant recipients need pre-pregnancy medication review because some immunosuppressants are unsafe in pregnancy or breastfeeding."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess donor and recipient suitability individually rather than excluding someone on age alone. Cardiovascular disease, diabetes, kidney function, frailty and likely benefit from transplantation are particularly relevant."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe discussions, including involvement of an Aboriginal or Torres Strait Islander health worker and family or community members as the patient wishes. Explore kinship obligations, privacy and the practical impact of travel away from Country without assuming the person’s preferences."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified health interpreter for donor and recipient discussions and consent rather than relying on family members. Explain the paired donation process, confidentiality and Australian eligibility arrangements in the person’s preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss travel, accommodation, time away from work or family, and access to donor assessment and post-transplant follow-up. The transplant team can advise on telehealth and available travel or accommodation assistance."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information, communication supports and reasonable adjustments, and assess decision-making capacity individually. Use supported decision-making where needed and ensure a potential donor’s consent is voluntary and free from coercion."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and recognise partners and chosen family as potential donors or support people. Assess infection risks and donor suitability individually without assumptions based on sexual orientation or gender identity."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or future pregnancy planning",
+   "ddx": "Pregnancy-related deferral",
+   "clue": "Test for pregnancy when possible; defer elective donation during pregnancy and discuss future gestational hypertension and pre-eclampsia risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Temporary deferral while medical issues are optimised, Undiagnosed CKD or hereditary kidney disease",
+   "clue": "Assess kidney function trends, blood pressure and cardiovascular fitness individually rather than excluding on age alone.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Active infection or transmissible disease",
+   "clue": "Take a migration and exposure history to guide transplant-unit infection screening; use a qualified interpreter when needed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What have you been told about compatibility with your intended recipient?",
+    "answers": [
+     {
+      "answer": "We were told our blood groups or crossmatch are incompatible.",
+      "pointsTo": "Paired kidney donation for incompatible donor-recipient pairs",
+      "why": "The transplant unit can assess whether an exchange may identify a compatible match."
+     },
+     {
+      "answer": "We have been told we are compatible.",
+      "pointsTo": "Direct living kidney donation",
+      "why": "Direct donation may be possible after full donor and recipient assessment."
+     }
+    ]
+   },
+   {
+    "q": "Can we speak privately about whether you want to donate?",
+    "answers": [
+     {
+      "answer": "I feel pressured or cannot safely say no.",
+      "pointsTo": "Coercion masquerading as altruism",
+      "why": "Consent must be voluntary; arrange confidential donor support."
+     },
+     {
+      "answer": "I am unsure and need more time.",
+      "pointsTo": "Temporary deferral while medical issues are optimised",
+      "why": "The person can pause assessment and discuss concerns privately without committing to surgery."
+     }
+    ]
+   },
+   {
+    "q": "Have you had kidney disease, abnormal urine tests or relatives with kidney failure?",
+    "answers": [
+     {
+      "answer": "Yes, or I have a strong family history.",
+      "pointsTo": "Undiagnosed CKD or hereditary kidney disease",
+      "why": "Reduced kidney reserve or inherited disease may make donation unsafe."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or considering pregnancy?",
+    "answers": [
+     {
+      "answer": "I am pregnant.",
+      "pointsTo": "Pregnancy-related deferral",
+      "why": "Elective donor nephrectomy is deferred during pregnancy."
+     },
+     {
+      "answer": "I might want to become pregnant later.",
+      "pointsTo": "Pregnancy-related deferral",
+      "why": "Discuss timing and the increased risk of gestational hypertension or pre-eclampsia after donation."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and understanding",
+    "q": "What led you to consider donation, and what do you understand about how a paired exchange works?",
+    "why": "Identifies goals and knowledge gaps."
+   },
+   {
+    "area": "Compatibility and alternatives",
+    "q": "What has the transplant team said about your compatibility, direct donation and other transplant options?",
+    "why": "Clarifies the reason for considering exchange."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "In private, do you feel free to decline or stop, and has anyone applied emotional, financial or other pressure?",
+    "why": "Identifies coercion and safety needs."
+   },
+   {
+    "area": "Consent",
+    "q": "Can you tell me what you understand about surgical risks, long-term kidney health and the possibility that a match may not be found?",
+    "why": "Checks understanding before referral and consent."
+   },
+   {
+    "area": "Kidney history",
+    "q": "Have you had reduced kidney function, blood or protein in urine, stones, recurrent urine infections or kidney surgery?",
+    "why": "Identifies possible reduced renal reserve."
+   },
+   {
+    "area": "Family history",
+    "q": "Have relatives had kidney failure, kidney cysts, early dialysis, hearing loss or unexplained urinary abnormalities?",
+    "why": "Raises suspicion of hereditary kidney disease."
+   },
+   {
+    "area": "Cardiometabolic risk",
+    "q": "Have you had high blood pressure, diabetes, heart disease, stroke or sleep apnoea, and what treatment do you take?",
+    "why": "Identifies donor and anaesthetic risks."
+   },
+   {
+    "area": "Surgical history",
+    "q": "Have you had abdominal operations, difficult anaesthesia, excessive bleeding or blood clots?",
+    "why": "Guides surgical and anaesthetic assessment."
+   },
+   {
+    "area": "Infection and exposures",
+    "q": "Have you had hepatitis, HIV, tuberculosis or other significant infections, or lived or travelled where particular infections are common?",
+    "why": "Guides transplant-unit infection screening."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, anti-inflammatories, supplements, tobacco, alcohol or other drugs do you use?",
+    "why": "Identifies kidney, surgical and psychosocial risks."
+   },
+   {
+    "area": "Reproductive plans",
+    "q": "Could you be pregnant, are you trying to conceive, or do you hope to have children in the future?",
+    "why": "Guides pregnancy testing, timing and counselling."
+   },
+   {
+    "area": "Mental health and support",
+    "q": "How is your mental health, who supports you, and how might you feel if the exchange is delayed or does not proceed?",
+    "why": "Identifies support needs and expectations."
+   },
+   {
+    "area": "Practical impact",
+    "q": "How would assessment, travel, time off work, childcare and recovery affect you financially and practically?",
+    "why": "Helps plan social work and recovery support."
+   },
+   {
+    "area": "Current concerns",
+    "q": "Do you currently have fever, urinary symptoms, chest pain, breathlessness or another new illness?",
+    "why": "Identifies illness requiring assessment before elective donation."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serum creatinine, eGFR and electrolytes",
+    "why": "Estimate baseline kidney function and review trends.",
+    "positive": "Reduced eGFR or a falling trend.",
+    "changes": "Refer to transplant nephrology; further assessment may preclude donation."
+   },
+   {
+    "test": "Urinalysis and urine albumin-to-creatinine ratio",
+    "why": "Screen for kidney damage.",
+    "positive": "Persistent haematuria or albuminuria.",
+    "changes": "Repeat and investigate the cause with nephrology before donor acceptance."
+   },
+   {
+    "test": "Repeated office blood pressure; home or ambulatory monitoring if indicated",
+    "why": "Distinguish sustained hypertension from an isolated clinic reading.",
+    "positive": "Persistently elevated out-of-office or repeated clinic readings.",
+    "changes": "Assess cardiovascular and kidney risk, treat if indicated and seek transplant review."
+   },
+   {
+    "test": "HbA1c or fasting glucose",
+    "why": "Screen for diabetes or increased metabolic risk.",
+    "positive": "A result consistent with diabetes, confirmed as clinically appropriate.",
+    "changes": "Arrange diabetes assessment and transplant-centre review of donor suitability."
+   },
+   {
+    "test": "ABO group, HLA typing and crossmatch as directed by the transplant unit",
+    "why": "Assess compatibility with the intended recipient and potential exchange matches.",
+    "positive": "ABO incompatibility or a positive donor-recipient crossmatch.",
+    "changes": "The unit considers exchange and confirms compatibility with any proposed match."
+   },
+   {
+    "test": "Infection screening and exposure-directed tests under transplant protocol",
+    "why": "Identify infections that may affect donor safety or be transmitted.",
+    "positive": "Evidence of active infection or clinically relevant transmissible infection.",
+    "changes": "Defer or modify the pathway while the transplant team assesses and manages the finding."
+   },
+   {
+    "test": "Pregnancy test when pregnancy is possible",
+    "why": "Identify pregnancy before elective surgery.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Defer donor surgery and arrange appropriate pregnancy care."
+   },
+   {
+    "test": "Renal imaging, usually CT angiography, arranged by the transplant unit",
+    "why": "Define kidney anatomy and surgical suitability.",
+    "positive": "Solitary kidney, significant structural abnormality or anatomy complicating surgery.",
+    "changes": "Transplant surgeons determine whether donation is safe or should not proceed."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Paired kidney donation for incompatible donor-recipient pairs",
+    "features": "A willing donor has an intended recipient but a compatibility barrier.",
+    "discriminator": "An exchange may allow compatible transplantation through another donor-recipient pair.",
+    "tests": "Transplant-unit ABO, HLA and crossmatch testing.",
+    "expected": "Incompatibility with the intended recipient; a proposed exchange requires acceptable compatibility testing.",
+    "management": "Explain matching, uncertain waiting time, surgical risks and the right to withdraw; arrange independent donor assessment.",
+    "disposition": "Refer routinely to the transplant coordinator; GP review within 2–4 weeks or as needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Temporary deferral while medical issues are optimised",
+    "features": "A potentially modifiable issue, such as persistently elevated blood pressure, needs assessment before donation.",
+    "discriminator": "Deferral permits reassessment and is not necessarily permanent exclusion.",
+    "tests": "Repeated blood pressure and, if indicated, home or ambulatory monitoring.",
+    "expected": "Persistently elevated readings if hypertension is present.",
+    "management": "Confirm and treat hypertension according to clinical need; for a suitable adult, amlodipine 5 mg orally daily may be used, with transplant-team coordination.",
+    "disposition": "GP review in 2–4 weeks after treatment initiation; transplant unit determines eligibility."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Undiagnosed CKD or hereditary kidney disease",
+    "features": "Persistent urinary abnormalities, reduced kidney function or relatives with kidney failure, cysts or hearing loss.",
+    "discriminator": "A family pattern or persistent kidney abnormality suggests reduced donor reserve or inherited disease.",
+    "tests": "Creatinine/eGFR trend, urinalysis, urine ACR and renal imaging; genetic assessment if indicated.",
+    "expected": "Persistent haematuria or albuminuria, reduced eGFR, or imaging findings consistent with the suspected disorder.",
+    "management": "Do not clear for donation; investigate the cause and minimise nephrotoxic exposures.",
+    "disposition": "Refer to nephrology/transplant nephrology; timing depends on severity. GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pregnancy-related deferral",
+    "features": "Current pregnancy or plans for pregnancy around the proposed donation.",
+    "discriminator": "Current pregnancy requires deferral; future pregnancy calls for individual risk and timing counselling.",
+    "tests": "Pregnancy test when pregnancy is possible.",
+    "expected": "Positive test in current pregnancy.",
+    "management": "Defer elective donation during pregnancy; discuss the increased risk of gestational hypertension or pre-eclampsia in a later pregnancy.",
+    "disposition": "Notify the transplant unit and arrange pregnancy or preconception care; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Surgical ineligibility from prior abdominal surgery or anaesthetic risk",
+    "features": "Major abdominal operations, difficult anaesthesia or a history of serious peri-operative complications.",
+    "discriminator": "Prior operative records or anaesthetic complications may alter the feasibility or safety of nephrectomy.",
+    "tests": "Transplant surgical and anaesthetic review, operative records and renal vascular imaging.",
+    "expected": "Anatomy or documented anaesthetic risk that materially increases operative risk.",
+    "management": "Obtain relevant records and address modifiable risks; the surgical team determines whether nephrectomy is appropriate.",
+    "disposition": "Refer to transplant surgery and pre-anaesthetic clinic; GP review after their assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psychiatric illness impairing consent",
+    "features": "Severe symptoms interfere with understanding, weighing information or communicating a stable decision.",
+    "discriminator": "Impaired decision-making capacity is assessed individually; a psychiatric diagnosis alone does not establish incapacity.",
+    "tests": "Clinical capacity and mental health assessment.",
+    "expected": "Inability to understand, retain, use or communicate the relevant decision despite appropriate support.",
+    "management": "Pause consent, provide decision-making support and treat the illness according to the clinical assessment.",
+    "disposition": "Refer to transplant mental health services; urgent psychiatric assessment if immediate safety concerns."
+   },
+   {
+    "tier": "rare",
+    "condition": "Unrecognised systemic autoimmune disease affecting kidneys",
+    "features": "Haematuria or proteinuria accompanied by disease-specific clues such as inflammatory rash, arthritis or systemic symptoms.",
+    "discriminator": "Urinary abnormalities with systemic inflammatory features suggest immune-mediated kidney disease.",
+    "tests": "Urinalysis, urine ACR, creatinine/eGFR and autoimmune tests directed by clinical findings.",
+    "expected": "Haematuria or albuminuria with supportive disease-specific serology when present.",
+    "management": "Defer donor clearance and investigate the underlying disease; treatment is specialist-directed.",
+    "disposition": "Refer to nephrology, urgently if rapidly worsening kidney function or systemic illness; GP review within 1–2 weeks otherwise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Solitary kidney or congenital renal anomaly",
+    "features": "A previously unknown single kidney or structural anomaly discovered during donor assessment.",
+    "discriminator": "Imaging defines the number, structure and function of kidneys.",
+    "tests": "Transplant-unit renal imaging; functional assessment if indicated.",
+    "expected": "A solitary kidney or congenital structural abnormality.",
+    "management": "A person with a solitary kidney should not undergo living kidney donation; assess other anomalies individually.",
+    "disposition": "Transplant nephrology and surgical review; GP follow-up after results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active infection or transmissible disease",
+    "features": "Current fever or infection symptoms, relevant exposure history, or a positive donor infection screen.",
+    "discriminator": "Active infection may endanger the donor or be transmitted to the recipient.",
+    "tests": "Transplant-protocol infection screening and symptom-directed cultures or other tests.",
+    "expected": "A pathogen-specific positive test or evidence of active infection.",
+    "management": "Defer donation while the transplant team evaluates and treats the infection; use pathogen-specific treatment.",
+    "disposition": "Contact the transplant unit promptly; ED for sepsis symptoms or severe illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coercion masquerading as altruism",
+    "features": "The person appears willing in front of others but privately describes pressure, fear or inability to decline.",
+    "discriminator": "A private discussion may reveal that apparent agreement is not voluntary.",
+    "tests": "Clinical diagnosis – no routine investigations required; confidential psychosocial assessment.",
+    "expected": "Disclosure of pressure or inability to make a free decision.",
+    "management": "Pause the process, offer independent donor advocacy and discuss a confidential withdrawal plan; assess immediate safety.",
+    "disposition": "Prompt transplant social worker or donor advocate review; urgent safety services if threatened."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Direct living kidney donation",
+    "features": "The person wishes to donate to a named recipient and compatibility testing is acceptable.",
+    "discriminator": "A direct pathway may be available without an exchange.",
+    "tests": "Transplant-unit ABO, HLA and crossmatch testing.",
+    "expected": "Acceptable compatibility with the intended recipient.",
+    "management": "Discuss direct donation and proceed only after independent donor assessment and consent.",
+    "disposition": "Routine transplant coordinator referral; GP review within 2–4 weeks or as needed."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Non-directed altruistic donation",
+    "features": "The person wishes to donate without choosing a specific recipient.",
+    "discriminator": "There is no intended donor-recipient pair.",
+    "tests": "Clinical diagnosis – no routine investigations required to identify the request; transplant-unit donor work-up follows.",
+    "expected": "The person confirms an independent wish to donate without a nominated recipient.",
+    "management": "Explain the non-directed pathway, risks, voluntariness and independent psychosocial assessment.",
+    "disposition": "Routine referral to a transplant coordinator for pathway-specific assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amlodipine",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if indicated; reassess after initiation",
+    "adverse": "Peripheral oedema, flushing, headache",
+    "contraindications": "Severe hypotension; hypersensitivity",
+    "monitoring": "Blood pressure and oedema; coordinate donor eligibility review with the transplant unit.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for chest pain, severe breathlessness, collapse or severe illness.",
+    "After surgery, seek urgent assessment for heavy wound bleeding, rapidly worsening abdominal pain, markedly reduced urine output or breathlessness.",
+    "If threatened or unsafe because of pressure to donate, seek immediate safety assistance."
+   ],
+   "amber": [
+    "Contact the transplant team promptly for pregnancy, fever, a new major illness or a new medicine during assessment.",
+    "After surgery, contact the transplant team promptly for fever, wound redness, increasing pain or calf swelling; seek urgent care if severe.",
+    "Request a private review if uncertain, distressed or pressured; donation can be paused."
+   ],
+   "green": [
+    "Keep transplant assessment appointments and a current medicine list.",
+    "After donation, arrange blood pressure, kidney function and urine ACR checks at least annually, or more often as advised.",
+    "Avoid NSAIDs unless the transplant team explicitly advises otherwise."
+   ]
+  },
+  "pearls": [
+   "Paired exchange may help an incompatible pair, but matching and transplantation are not guaranteed.",
+   "A donor can withdraw; discuss a confidential withdrawal plan with the transplant team.",
+   "Compatibility does not establish donor suitability: medical, surgical and independent psychosocial assessment remain necessary.",
+   "The transplant unit determines acceptance and peri-operative management; GP care continues during assessment and long-term follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or future pregnancy planning",
+    "ddx": "Pregnancy-related deferral",
+    "clue": "Test for pregnancy when possible; defer elective donation during pregnancy and discuss future gestational hypertension and pre-eclampsia risk."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Temporary deferral while medical issues are optimised, Undiagnosed CKD or hereditary kidney disease",
+    "clue": "Assess kidney function trends, blood pressure and cardiovascular fitness individually rather than excluding on age alone."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Active infection or transmissible disease",
+    "clue": "Take a migration and exposure history to guide transplant-unit infection screening; use a qualified interpreter when needed."
+   }
+  ]
  }
 }

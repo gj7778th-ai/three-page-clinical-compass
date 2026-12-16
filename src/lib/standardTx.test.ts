@@ -14,3 +14,11 @@ describe("exhaustive drug lists", () => {
   it("glaucoma lists latanoprost and timolol", async () => { const { findAllDrugs } = await import("./standardTx"); const t = findAllDrugs("Glaucoma")!; expect(t).toMatch(/latanoprost/); expect(t).toMatch(/timolol/); });
   it("chlamydia lists doxycycline", async () => { const { findAllDrugs } = await import("./standardTx"); expect(findAllDrugs("Chlamydia")!).toMatch(/doxycycline/); });
 });
+describe("no false genetics referrals", () => {
+  for (const c of ["Pronator teres syndrome", "Chronic fatigue syndrome", "Serotonin syndrome", "Subclavian steal syndrome", "Nephrotic syndrome"])
+    it(`${c} gets no genetic counselling`, () => expect(`${findStandardTx(c)?.tx ?? ""} ${findStandardTx(c)?.refer ?? ""}`).not.toMatch(/genetic/i));
+  it("pronator syndrome gets hand surgeon referral", () => expect(findStandardTx("Pronator syndrome")?.refer).toMatch(/surgeon/));
+  it("Down syndrome as trisomy still gets genetics", () => expect(findStandardTx("Trisomy 21")?.refer).toMatch(/genetics/i));
+  it("arthritis gets no empirical antibiotic", () => expect(findStandardTx("Rheumatoid arthritis")?.tx ?? "").not.toMatch(/antibiotic/i));
+  it("special advice comes from the title only", () => expect(specialActionsFor("Ankle swelling").map((s) => s.key)).not.toContain("Pelvic floor"));
+});

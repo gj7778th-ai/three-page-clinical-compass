@@ -397,6 +397,34 @@
   {
    "group": "Male Partner",
    "advice": "Sperm health contributes 50% of the embryo's genetics. Advise partner to cease smoking, avoid recreational drugs, limit alcohol, avoid testicular hyperthermia (saunas, hot tubs, tight cycling gear), optimise weight, and review gonadotoxic prescription medications."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess capacity to consent and explain confidentiality and its limits; offer time alone to discuss pregnancy intentions, contraception and reproductive coercion. Provide non-judgemental advice and support, involving a trusted adult if the adolescent wishes or safety requires it."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If pregnancy is possible now, offer a pregnancy test and tailor medication and supplement advice accordingly. For someone breastfeeding, discuss nutrition, pregnancy spacing and the safety of medicines for both breastfeeding and a future pregnancy."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, strengths-based care and ask whether the person would like an Aboriginal or Torres Strait Islander health worker or Aboriginal Community Controlled Health Service involved. Discuss preventive checks and vaccination in a way that respects family, community and the person's preferences."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly for confidential reproductive discussions. Review immunisation records and offer infection screening guided by clinical history, country of origin and exposure."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan preconception blood tests, vaccinations and medication reviews early, allowing for travel and limited local services. Offer telehealth and coordinate specialist or fertility referrals when needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and make reasonable adjustments for communication, examination and appointments; obtain consent directly from the person wherever possible. Review how the disability, medicines and available supports may affect pregnancy and parenting, with specialist input as appropriate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about the person's reproductive goals, relevant anatomy and plans for donor conception or assisted reproduction. For a person taking testosterone who plans to carry a pregnancy, discuss stopping it before conception and arrange individualised specialist advice; testosterone is not reliable contraception."
   }
  ],
  "patientEducation": [
@@ -691,5 +719,489 @@
    "why": "Guides optimal intercourse timing (every 2-3 days across cycle days 10-18) and identifies sexual dysfunction or vaginismus early."
   }
  ],
- "n": 1273
+ "n": 1273,
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult woman aged 35 years or older",
+   "ddx": "Premature ovarian insufficiency, Endometriosis",
+   "clue": "Discuss age-related fertility decline and seek assessment after 6 months of unsuccessful attempts, or sooner with known risk factors.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or breastfeeding",
+   "ddx": "Teratogenic medication exposure, Non-immune status to rubella or varicella",
+   "clue": "Offer a pregnancy test if pregnancy is possible; avoid live vaccines during pregnancy and review medicines for both pregnancy and breastfeeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with Mediterranean, Middle Eastern, African or Asian ancestry",
+   "ddx": "Haemoglobinopathy carrier trait",
+   "clue": "Consider FBE and haemoglobinopathy testing, including partner testing when a carrier state is identified.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Non-immune status to rubella or varicella, Haemoglobinopathy carrier trait",
+   "clue": "Review available vaccination records and offer testing guided by origin, family history and exposure; use a qualified interpreter if needed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When do you hope to conceive, and could you already be pregnant?",
+    "answers": [
+     {
+      "answer": "Pregnancy is possible now",
+      "pointsTo": "Pregnancy test and medication review",
+      "why": "Results affect vaccination and prescribing decisions."
+     },
+     {
+      "answer": "Planning to start soon",
+      "pointsTo": "Folic acid, iodine and immunisation review",
+      "why": "Some interventions need to start before conception."
+     }
+    ]
+   },
+   {
+    "q": "Are your periods regular, and have you been trying to conceive?",
+    "answers": [
+     {
+      "answer": "Irregular or absent periods",
+      "pointsTo": "PCOS, premature ovarian insufficiency or hyperprolactinaemia",
+      "why": "Oligomenorrhoea can indicate anovulation."
+     },
+     {
+      "answer": "Severe cyclical pelvic pain",
+      "pointsTo": "Endometriosis",
+      "why": "Endometriosis can affect fertility."
+     }
+    ]
+   },
+   {
+    "q": "Do you take medicines for seizures, acne, blood pressure or inflammatory disease?",
+    "answers": [
+     {
+      "answer": "Valproate, isotretinoin, an ACE inhibitor or methotrexate",
+      "pointsTo": "Teratogenic medication exposure",
+      "why": "A supervised preconception medication plan is needed."
+     }
+    ]
+   },
+   {
+    "q": "Have you or a biological relative had a genetic condition or a pregnancy affected by a neural tube defect?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Genetic counselling and folate risk assessment",
+      "why": "Testing and folate dose depend on the condition and family history."
+     }
+    ]
+   },
+   {
+    "q": "Have you had diabetes, hypertension, thyroid disease or heart disease?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Condition-specific preconception assessment",
+      "why": "Disease control and treatment may need adjustment before pregnancy."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pregnancy test if pregnancy is possible",
+    "why": "Clarifies whether preconception or early-pregnancy advice applies.",
+    "positive": "Positive urine or serum hCG",
+    "changes": "Arrange early antenatal care; urgently review potentially harmful medicines and avoid live vaccines."
+   },
+   {
+    "test": "FBE and ferritin",
+    "why": "Identify iron deficiency and microcytosis.",
+    "positive": "Ferritin below 30 micrograms/L suggests depleted iron stores; low MCV with normal iron raises haemoglobinopathy suspicion.",
+    "changes": "Replace iron if deficient; investigate the cause or arrange haemoglobinopathy testing when indicated."
+   },
+   {
+    "test": "Rubella and varicella immunity assessment",
+    "why": "Identify susceptibility before pregnancy.",
+    "positive": "Negative or equivocal rubella IgG, or lack of evidence of varicella immunity",
+    "changes": "Offer indicated vaccination before conception and avoid pregnancy for 28 days after a live vaccine."
+   },
+   {
+    "test": "HbA1c or fasting glucose when risk factors are present",
+    "why": "Detect previously unrecognised diabetes.",
+    "positive": "HbA1c at least 6.5% or fasting glucose at least 7.0 mmol/L; confirm in an asymptomatic person.",
+    "changes": "Arrange diabetes assessment and preconception optimisation."
+   },
+   {
+    "test": "TSH, with free T4 if abnormal",
+    "why": "Assess suspected thyroid disease or monitor known hypothyroidism.",
+    "positive": "Elevated TSH above the laboratory reference range with low free T4 indicates overt primary hypothyroidism.",
+    "changes": "Treat overt disease; individualise management of subclinical disease."
+   },
+   {
+    "test": "Reproductive genetic carrier screening",
+    "why": "Offer informed screening before conception for cystic fibrosis, spinal muscular atrophy and fragile X syndrome, or discuss an expanded panel.",
+    "positive": "A reportable pathogenic variant or relevant FMR1 expansion",
+    "changes": "Offer genetic counselling and appropriate partner testing; reproductive risk depends on the condition."
+   },
+   {
+    "test": "HIV, syphilis, hepatitis B and hepatitis C testing",
+    "why": "Discuss screening based on antenatal recommendations, vaccination history and exposure.",
+    "positive": "Reactive screening test with confirmatory testing as appropriate",
+    "changes": "Arrange condition-specific treatment or specialist care and partner notification where indicated."
+   },
+   {
+    "test": "Chlamydia and gonorrhoea nucleic acid amplification testing",
+    "why": "Test according to sexual history, age and exposure risk.",
+    "positive": "Organism detected",
+    "changes": "Treat according to current Australian guidelines and arrange partner notification and follow-up."
+   },
+   {
+    "test": "Blood group and red-cell antibody screen",
+    "why": "Identify RhD status and clinically significant alloantibodies.",
+    "positive": "Clinically significant red-cell antibody detected",
+    "changes": "Discuss fetal risk and specialist antenatal follow-up; RhD-negative status alone is not alloimmunisation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polycystic ovary syndrome",
+    "features": "Persistent irregular cycles, hirsutism or acne.",
+    "discriminator": "Oligo-ovulation plus hyperandrogenism after exclusion of other causes.",
+    "tests": "Pregnancy test and targeted TSH, prolactin and androgen testing.",
+    "expected": "Elevated testosterone may support biochemical hyperandrogenism; pregnancy test is negative.",
+    "management": "Discuss sustainable lifestyle measures and ovulation induction if pregnancy is desired; specialist-directed letrozole may be appropriate.",
+    "disposition": "GP review in 2–4 weeks; refer for fertility assessment without waiting 12 months if anovulation persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency with or without anaemia",
+    "features": "Heavy periods, fatigue or reduced iron intake.",
+    "discriminator": "Low ferritin indicates depleted iron stores, even before anaemia develops.",
+    "tests": "FBE and ferritin.",
+    "expected": "Ferritin below 30 micrograms/L; haemoglobin and MCV may be low.",
+    "management": "Treat the cause and offer ferrous sulfate 325 mg orally daily or on alternate days.",
+    "disposition": "GP review with FBE and ferritin in 6–8 weeks; investigate persistent deficiency."
+   },
+   {
+    "tier": "common",
+    "condition": "Non-immune status to rubella or varicella",
+    "features": "No documented immunity or incomplete vaccination history.",
+    "discriminator": "Susceptibility can be addressed before pregnancy with live vaccination.",
+    "tests": "Rubella IgG and varicella immunity assessment.",
+    "expected": "Rubella IgG negative or equivocal, or no evidence of varicella immunity.",
+    "management": "Offer indicated MMR or varicella vaccination when not pregnant; use contraception for 28 days after each live vaccine.",
+    "disposition": "GP vaccination review in 1–2 weeks; complete any required varicella series before attempting conception."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic hypertension",
+    "features": "Repeated elevated clinic blood pressure or known hypertension.",
+    "discriminator": "Home or ambulatory readings distinguish sustained hypertension from white-coat elevation.",
+    "tests": "Home or ambulatory blood pressure, renal function and urine albumin-to-creatinine ratio.",
+    "expected": "Persistently elevated out-of-office blood pressure supports chronic hypertension.",
+    "management": "Review antihypertensives before conception; labetalol 100 mg orally twice daily is one option when appropriate.",
+    "disposition": "GP review within 1–2 weeks after treatment change; refer to obstetric medicine for difficult control."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pre-gestational type 2 diabetes mellitus",
+    "features": "Previous gestational diabetes, recurrent candidiasis or metabolic risk factors.",
+    "discriminator": "Persistent diagnostic-range glucose or HbA1c indicates diabetes rather than isolated pregnancy-related hyperglycaemia.",
+    "tests": "HbA1c or fasting glucose; confirm an abnormal result if asymptomatic.",
+    "expected": "HbA1c at least 6.5% or fasting glucose at least 7.0 mmol/L.",
+    "management": "Use contraception during optimisation; offer folic acid 5 mg orally daily and individualise glucose-lowering treatment with a diabetes team.",
+    "disposition": "Refer to diabetes/endocrinology preconception care promptly; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary hypothyroidism",
+    "features": "Cold intolerance, constipation, fatigue or known thyroid disease.",
+    "discriminator": "Low free T4 with elevated TSH indicates overt primary hypothyroidism.",
+    "tests": "TSH and free T4.",
+    "expected": "TSH above the laboratory reference range with low free T4 in overt disease.",
+    "management": "Treat overt hypothyroidism with levothyroxine; individualise starting dose and assess subclinical disease rather than treating a TSH above 2.5 alone.",
+    "disposition": "Repeat TSH in 4–6 weeks after a dose change; refer to endocrinology if control is difficult."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Haemoglobinopathy carrier trait",
+    "features": "Lifelong microcytosis or family history of thalassaemia.",
+    "discriminator": "Microcytosis with normal iron stores suggests a carrier state.",
+    "tests": "FBE, ferritin and haemoglobin analysis; molecular testing when indicated.",
+    "expected": "Low MCV with normal ferritin; raised HbA2 may support beta-thalassaemia trait. Alpha-thalassaemia trait may have normal haemoglobin analysis.",
+    "management": "Offer counselling and testing of the biological reproductive partner; avoid iron unless deficient.",
+    "disposition": "GP results review in 2–4 weeks; refer to genetics if reproductive risk is identified."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Endometriosis",
+    "features": "Progressive dysmenorrhoea, deep dyspareunia or cyclical bowel pain.",
+    "discriminator": "Cyclical pelvic pain with fertility concerns is suggestive, although imaging can be normal.",
+    "tests": "Pelvic ultrasound if indicated.",
+    "expected": "An ovarian endometrioma or deep endometriosis may be seen; a normal scan does not exclude disease.",
+    "management": "Offer individualised pain management and discuss fertility goals; avoid suppressive hormonal treatment while actively trying to conceive.",
+    "disposition": "Refer to gynaecology for significant pain or fertility concerns; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Monogenic disorder carrier state",
+    "features": "Often asymptomatic; a family history may be absent.",
+    "discriminator": "Risk to offspring depends on the gene, inheritance pattern and, for recessive conditions, partner status.",
+    "tests": "Offered reproductive carrier screening with informed consent.",
+    "expected": "A pathogenic variant or relevant FMR1 expansion is reported.",
+    "management": "Explain residual risk and offer condition-specific genetic counselling and partner testing where appropriate.",
+    "disposition": "Review results in 2–4 weeks; refer to clinical genetics for an increased reproductive risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Oligomenorrhoea or amenorrhoea before age 40, sometimes with hot flushes.",
+    "discriminator": "Elevated FSH with disrupted cycles before age 40 supports the diagnosis after pregnancy is excluded.",
+    "tests": "Pregnancy test, FSH and estradiol; repeat FSH when needed.",
+    "expected": "Negative pregnancy test and elevated FSH, often with low estradiol.",
+    "management": "Discuss intermittent ovarian activity, fertility options and hormone replacement where appropriate.",
+    "disposition": "Refer to gynaecology or reproductive endocrinology promptly; GP review of results within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Antiphospholipid syndrome",
+    "features": "Prior thrombosis or characteristic recurrent pregnancy morbidity.",
+    "discriminator": "Persistent antiphospholipid antibodies together with qualifying clinical history support the diagnosis.",
+    "tests": "Lupus anticoagulant, anticardiolipin and anti-beta-2 glycoprotein I antibodies.",
+    "expected": "Relevant antibodies persist on repeat testing at least 12 weeks apart.",
+    "management": "Arrange an individualised preconception antithrombotic plan; treatment depends on thrombotic and obstetric history.",
+    "disposition": "Refer to obstetric medicine or haematology before conception; GP review after initial results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe maternal congenital heart disease",
+    "features": "Cyanosis, exertional syncope, marked breathlessness or known pulmonary hypertension.",
+    "discriminator": "Eisenmenger syndrome or pulmonary arterial hypertension confers very high pregnancy risk.",
+    "tests": "Oxygen saturation, ECG and echocardiography.",
+    "expected": "Echocardiography may show congenital structural disease and elevated pulmonary pressures.",
+    "management": "Discuss highly effective contraception and avoid pregnancy pending specialist counselling; do not independently change cardiac therapy.",
+    "disposition": "Urgent cardiology and maternal-fetal medicine referral; ED for acute deterioration, syncope or chest pain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Teratogenic medication exposure",
+    "features": "Current valproate, isotretinoin, methotrexate, an ACE inhibitor or other potentially harmful medicine.",
+    "discriminator": "Risk and required contraception interval are medicine-specific.",
+    "tests": "Medication reconciliation and pregnancy test if pregnancy is possible.",
+    "expected": "A potentially harmful medicine is identified; hCG may be positive if conception has occurred.",
+    "management": "Use reliable contraception and arrange a supervised alternative or cessation plan. Do not abruptly stop antiseizure medicines.",
+    "disposition": "Review before stopping contraception; same-day GP or specialist advice if pregnancy is confirmed during exposure."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coeliac disease",
+    "features": "Persistent iron deficiency, bloating or a family history, sometimes without gastrointestinal symptoms.",
+    "discriminator": "Unexplained or treatment-resistant iron deficiency can be the presenting clue.",
+    "tests": "Coeliac serology including tissue transglutaminase IgA and total IgA while eating gluten.",
+    "expected": "Positive tissue transglutaminase IgA with adequate total IgA.",
+    "management": "Continue gluten until diagnostic assessment is complete; replace deficiencies and provide dietetic support after diagnosis.",
+    "disposition": "Review results within 1–2 weeks; refer to gastroenterology for confirmation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hyperprolactinaemia due to pituitary microadenoma",
+    "features": "Oligomenorrhoea or amenorrhoea, sometimes galactorrhoea.",
+    "discriminator": "Persistent prolactin elevation after excluding pregnancy, hypothyroidism and medicine effects warrants pituitary assessment.",
+    "tests": "Pregnancy test, prolactin and TSH; pituitary MRI if persistent unexplained elevation.",
+    "expected": "Repeated elevated prolactin and a pituitary microadenoma on MRI.",
+    "management": "Arrange endocrinology-directed dopamine agonist treatment when indicated.",
+    "disposition": "Refer to endocrinology; urgent assessment for new visual disturbance or severe headache."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Start at least 1 month before conception and continue through the first 12 weeks of pregnancy.",
+    "adverse": "Occasional gastrointestinal upset.",
+    "contraindications": "Hypersensitivity; assess and treat suspected vitamin B12 deficiency.",
+    "monitoring": "Confirm adherence; assess B12 when deficiency is a risk.",
+    "source": "RACGP Red Book: preconception care"
+   },
+   {
+    "drug": "Folic acid",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "For identified high-risk patients, start before conception and continue through the first 12 weeks.",
+    "adverse": "Occasional gastrointestinal upset.",
+    "contraindications": "Hypersensitivity; assess and treat suspected vitamin B12 deficiency.",
+    "monitoring": "Review indication and adherence; consider B12 assessment and antiseizure medicine interactions.",
+    "source": "RACGP Red Book: preconception care"
+   },
+   {
+    "drug": "Potassium iodide",
+    "dose": "150 micrograms elemental iodine",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Preconception, pregnancy and breastfeeding.",
+    "adverse": "Gastrointestinal upset or metallic taste.",
+    "contraindications": "Hypersensitivity; seek individual advice for pre-existing thyroid disease.",
+    "monitoring": "Review total iodine from supplements and thyroid care where relevant.",
+    "source": "NHMRC iodine supplementation advice"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg, approximately 105 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or alternate days",
+    "duration": "Individualise to response and iron-store replenishment.",
+    "adverse": "Constipation, nausea and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Repeat FBE and ferritin in 6–8 weeks; separate from levothyroxine by at least 4 hours.",
+    "source": "Australian Medicines Handbook: oral iron"
+   },
+   {
+    "drug": "Labetalol",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily initially",
+    "duration": "Individualise and titrate to blood pressure response.",
+    "adverse": "Fatigue, dizziness, bradycardia and bronchospasm.",
+    "contraindications": "Asthma, significant bradycardia or heart block.",
+    "monitoring": "Blood pressure, pulse and symptoms after initiation or dose change.",
+    "source": "Australian Medicines Handbook: labetalol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, severe chest pain, active suicidal intent or another immediate emergency.",
+    "Seek emergency assessment for a positive pregnancy test with unilateral pelvic pain, significant bleeding, fainting or shoulder-tip pain.",
+    "Seek urgent assessment for severe headache or visual loss with suspected pituitary disease."
+   ],
+   "amber": [
+    "If pregnancy occurs while taking a potentially harmful medicine, contact a GP or relevant specialist the same day; do not abruptly stop antiseizure treatment.",
+    "Arrange prompt review for persistent very high blood pressure, worsening cardiac symptoms, absent periods or new neurological symptoms.",
+    "Seek fertility assessment after 12 months of trying if under 35, after 6 months if 35 or older, or earlier for known anovulation, tubal disease or endometriosis."
+   ],
+   "green": [
+    "Review initial results and vaccination plans with the GP in 1–2 weeks.",
+    "Use contraception until medicine transitions and the 28-day interval after live vaccination are complete.",
+    "Book an early antenatal appointment after a positive pregnancy test."
+   ]
+  },
+  "pearls": [
+   "A TSH above 2.5 mIU/L alone does not diagnose hypothyroidism; interpret it using the laboratory range, free T4 and clinical context.",
+   "Folic acid is usually taken through 12 weeks of pregnancy; iodine supplementation generally continues through pregnancy and breastfeeding.",
+   "Do not abruptly stop valproate or another antiseizure medicine. Arrange a neurologist-led plan before conception.",
+   "Carrier screening is optional and does not exclude every genetic condition. Fragile X risk is not the same as the 25% risk for an autosomal recessive carrier couple.",
+   "Review the existing sheet's claimed examination and imaging sensitivity values before use; they should not be treated as established for this presentation.",
+   "A healthy person may need only preventive care rather than a disease diagnosis. Offer screening and tests according to history, risk and informed choice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult woman aged 35 years or older",
+    "ddx": "Premature ovarian insufficiency, Endometriosis",
+    "clue": "Discuss age-related fertility decline and seek assessment after 6 months of unsuccessful attempts, or sooner with known risk factors."
+   },
+   {
+    "variant": "Pregnancy or breastfeeding",
+    "ddx": "Teratogenic medication exposure, Non-immune status to rubella or varicella",
+    "clue": "Offer a pregnancy test if pregnancy is possible; avoid live vaccines during pregnancy and review medicines for both pregnancy and breastfeeding."
+   },
+   {
+    "variant": "People with Mediterranean, Middle Eastern, African or Asian ancestry",
+    "ddx": "Haemoglobinopathy carrier trait",
+    "clue": "Consider FBE and haemoglobinopathy testing, including partner testing when a carrier state is identified."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Non-immune status to rubella or varicella, Haemoglobinopathy carrier trait",
+    "clue": "Review available vaccination records and offer testing guided by origin, family history and exposure; use a qualified interpreter if needed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Pregnancy goals and timing",
+    "q": "When would you like to start trying, could you already be pregnant, and what contraception are you using now?",
+    "why": "Sets the timing of testing, vaccination and medicine changes."
+   },
+   {
+    "area": "Menstrual history",
+    "q": "When was your last period, how regular are your cycles, and have you had absent or unusually heavy periods?",
+    "why": "Identifies possible pregnancy, anovulation and iron loss."
+   },
+   {
+    "area": "Fertility",
+    "q": "Have you previously tried to conceive, for how long, and is intercourse or donor conception planned?",
+    "why": "Guides fertility assessment and inclusive planning."
+   },
+   {
+    "area": "Pelvic symptoms",
+    "q": "Do you have severe period pain, pain with sex, cyclical bowel symptoms or bleeding between periods?",
+    "why": "Identifies possible endometriosis or other pelvic pathology."
+   },
+   {
+    "area": "Previous pregnancies",
+    "q": "Have you had pregnancies, miscarriages, ectopic pregnancy, preterm birth, pre-eclampsia or gestational diabetes?",
+    "why": "Identifies recurrence risks and preconception referral needs."
+   },
+   {
+    "area": "Medical conditions",
+    "q": "Do you have diabetes, high blood pressure, kidney or thyroid disease, epilepsy, asthma, lupus or heart disease? How well controlled are they?",
+    "why": "Identifies conditions needing optimisation before conception."
+   },
+   {
+    "area": "Cardiac red flags",
+    "q": "Do you get breathless with ordinary activity, faint with exertion, have chest pain or have a known heart murmur or congenital heart condition?",
+    "why": "May identify high-risk cardiac disease."
+   },
+   {
+    "area": "Medicines and supplements",
+    "q": "What prescribed medicines, over-the-counter products, vitamins, herbs and recreational substances do you use, including acne and seizure treatments?",
+    "why": "Identifies potential teratogens, interactions and excess supplement intake."
+   },
+   {
+    "area": "Family and genetic history",
+    "q": "Do you or the biological reproductive partner have relatives with inherited disorders, thalassaemia, developmental disability or a neural tube defect?",
+    "why": "Guides genetic counselling, carrier testing and folate dose."
+   },
+   {
+    "area": "Vaccination and infection",
+    "q": "Do you have vaccination records or a history of chickenpox, and have you had hepatitis, an STI or a recent exposure?",
+    "why": "Guides immunity assessment and exposure-based infection testing."
+   },
+   {
+    "area": "Nutrition and procedures",
+    "q": "What does a usual day's diet look like, and have you had bariatric surgery, coeliac disease or trouble absorbing nutrients?",
+    "why": "Identifies iron, B12 and folate deficiency risks."
+   },
+   {
+    "area": "Alcohol, smoking and other drugs",
+    "q": "How often do you drink alcohol, smoke, vape or use other drugs, and what support would help you change?",
+    "why": "Supports non-judgemental risk reduction."
+   },
+   {
+    "area": "Occupational and travel exposures",
+    "q": "Does your work or travel involve lead, solvents, radiation, infectious exposures or medicines that may require precautions?",
+    "why": "Identifies exposure-specific changes before conception."
+   },
+   {
+    "area": "Mental health and safety",
+    "q": "How is your mental health, and do you feel safe and free to make your own decisions about pregnancy and contraception?",
+    "why": "Identifies support needs, coercion and the risks of abrupt psychiatric medicine changes."
+   },
+   {
+    "area": "Partner health",
+    "q": "Does the biological reproductive partner have a relevant genetic condition, fertility concern, anabolic steroid use or other medicine exposure?",
+    "why": "May change carrier counselling or fertility planning."
+   }
+  ]
+ }
 }

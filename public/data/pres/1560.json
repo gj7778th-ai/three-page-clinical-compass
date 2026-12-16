@@ -393,6 +393,30 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Use culturally safe, strengths-based communication and shared decision-making. Ensure follow-up is accessible, and address system barriers such as transport and continuity of care."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess promptly for deterioration, which may be subtle, and involve parents or carers in disclosure and follow-up. When medicines or fluids are implicated, check weight, concentration and dose calculations."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person's capacity to participate in decisions and discuss confidentiality and its limits before disclosure. Where appropriate, include a trusted adult in the review and prevention plan with the adolescent's agreement."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter for disclosure and review rather than relying on family members. Check understanding and consider whether language, health literacy or access barriers contributed to the event."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Review whether delayed access, transfer or communication between services contributed to the event. Make a feasible follow-up and escalation plan that accounts for travel, local services and telehealth availability."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication supports, and involve chosen supporters while respecting the person's decision-making capacity and consent. Consider whether inaccessible care, equipment or handovers contributed to the event."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's name and pronouns and ask how they wish sensitive information to be shared or recorded. Consider whether discrimination, assumptions or confidentiality concerns contributed to the event or may affect follow-up."
   }
  ],
  "patientEducation": [
@@ -608,5 +632,357 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infants and children",
+   "ddx": "Adverse drug event, Anaphylaxis",
+   "clue": "Check current weight, concentration and dose calculations; use weight-based adrenaline dosing and involve a parent or carer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adults 65+",
+   "ddx": "Adverse drug event, Falls or environmental injury, Major bleeding",
+   "clue": "Review polypharmacy, anticoagulants, renal function and falls risk after transfers of care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Adverse drug event, Major bleeding",
+   "clue": "Assess pregnancy-related and fetal risks and coordinate urgent obstetric advice when relevant.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happened, and what harm is continuing?",
+    "answers": [
+     {
+      "answer": "Breathing difficulty, collapse or heavy bleeding",
+      "pointsTo": "Immediate clinical emergency",
+      "why": "Stabilisation and emergency transfer take priority over the review."
+     },
+     {
+      "answer": "No harm occurred",
+      "pointsTo": "Near miss or no-harm incident",
+      "why": "A near miss is intercepted before reaching the patient; a no-harm incident reaches them."
+     }
+    ]
+   },
+   {
+    "q": "Did the event follow a medicine or procedure?",
+    "answers": [
+     {
+      "answer": "Medicine, dose or administration did not match the plan",
+      "pointsTo": "Adverse drug event",
+      "why": "Reconcile the intended, dispensed and administered medicines."
+     },
+     {
+      "answer": "New symptoms followed a procedure",
+      "pointsTo": "Procedure-related complication",
+      "why": "Review the site, timing, procedure record and clinical course."
+     }
+    ]
+   },
+   {
+    "q": "Was a test result or handover missed?",
+    "answers": [
+     {
+      "answer": "An abnormal result was not acknowledged or acted on",
+      "pointsTo": "Result follow-up failure",
+      "why": "Check the result timeline, assigned owner and patient notification."
+     }
+    ]
+   },
+   {
+    "q": "What does the patient need from this review?",
+    "answers": [
+     {
+      "answer": "An explanation, apology or follow-up",
+      "pointsTo": "Open disclosure and recovery plan",
+      "why": "Discuss known facts, uncertainty, immediate needs and a named contact."
+     },
+     {
+      "answer": "A change to prevent recurrence",
+      "pointsTo": "System improvement",
+      "why": "Agree an action, owner, deadline and measure of effectiveness."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Event and timeline",
+    "q": "In your own words, what happened, where and when, and what happened immediately afterwards?",
+    "why": "Establish the sequence and the patient's account."
+   },
+   {
+    "area": "Expected care",
+    "q": "What had you understood would happen, and where did care differ from that plan?",
+    "why": "Identify the relevant variance without assuming fault."
+   },
+   {
+    "area": "Current harm",
+    "q": "What symptoms or injuries are present now, and are they improving or worsening?",
+    "why": "Identify ongoing harm and the urgency of assessment."
+   },
+   {
+    "area": "Emergency features",
+    "q": "Has there been difficulty breathing, swelling, collapse, severe bleeding, fever or confusion?",
+    "why": "Detect deterioration requiring immediate escalation."
+   },
+   {
+    "area": "Treatment and impact",
+    "q": "What treatment, transfer or admission was needed, and how has the event affected daily life?",
+    "why": "Characterise harm and recovery needs."
+   },
+   {
+    "area": "Medicine exposure",
+    "q": "Which medicines or vaccines were involved, including dose, route, time, product and batch if known?",
+    "why": "Support reconciliation and product-specific reporting."
+   },
+   {
+    "area": "Previous reactions",
+    "q": "Were there previous similar reactions, allergies or warnings, and were these known to the treating team?",
+    "why": "Identify susceptibility and opportunities to prevent re-exposure."
+   },
+   {
+    "area": "Procedure",
+    "q": "If a procedure was involved, what site and procedure were planned, what consent was discussed, and what occurred?",
+    "why": "Check the intended procedure against the record and outcome."
+   },
+   {
+    "area": "Results and handover",
+    "q": "Were any results, referrals or discharge instructions expected, and who was responsible for acting on them?",
+    "why": "Identify gaps in closed-loop follow-up."
+   },
+   {
+    "area": "Contributors",
+    "q": "Were there confusing instructions, equipment problems, interruptions, workload pressures or communication barriers?",
+    "why": "Explore task, team, equipment and organisational contributors."
+   },
+   {
+    "area": "Disclosure and communication",
+    "q": "What explanation or apology have you received, and would an interpreter or support person help?",
+    "why": "Plan accessible, patient-centred disclosure."
+   },
+   {
+    "area": "Prevention and follow-up",
+    "q": "What matters most to you now, what change might prevent recurrence, and how would you like to be updated?",
+    "why": "Agree immediate needs, prevention priorities and communication."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original clinical records and timestamped chronology",
+    "why": "Compare the intended and actual sequence without relying on hindsight alone.",
+    "positive": "A documented discrepancy, delay or unclosed handover.",
+    "changes": "Defines where further review and a targeted safeguard are needed."
+   },
+   {
+    "test": "Medicines reconciliation",
+    "why": "Compare prescribing, dispensing and administration with the patient's actual use.",
+    "positive": "A mismatch in medicine, patient, dose, route or frequency.",
+    "changes": "Corrects the regimen, directs monitoring and supports pharmacist review."
+   },
+   {
+    "test": "Targeted clinical observations and examination",
+    "why": "Identify current harm and deterioration.",
+    "positive": "Abnormal vital signs or findings specific to the suspected injury.",
+    "changes": "Determines emergency transfer, treatment and monitoring."
+   },
+   {
+    "test": "Targeted pathology or imaging",
+    "why": "Investigate the suspected harm rather than order a routine incident panel.",
+    "positive": "A finding consistent with the suspected complication, such as falling haemoglobin with bleeding.",
+    "changes": "Guides treatment, specialist assessment and follow-up."
+   },
+   {
+    "test": "Structured contributory-factors review",
+    "why": "Examine patient, task, team, equipment and organisational factors.",
+    "positive": "A reproducible workflow vulnerability or missing safeguard.",
+    "changes": "Supports a specific improvement with an owner, deadline and re-audit."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Adverse drug event",
+    "features": "New harm after medicine use, including a reaction or error.",
+    "discriminator": "Timing, dose and administration history fit the medicine; an error may show a mismatch with the intended regimen.",
+    "tests": "Medicines reconciliation; targeted renal function, glucose, INR or drug level when relevant.",
+    "expected": "A regimen discrepancy or an abnormal result consistent with the suspected medicine effect; tests may be normal.",
+    "management": "Stop or withhold the suspected medicine when appropriate, treat the specific harm, document the reaction phenotype and seek pharmacist or toxicology advice.",
+    "disposition": "ED for severe toxicity; otherwise GP review within 1–2 days or sooner according to risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Procedure-related complication",
+    "features": "New pain, bleeding, wound change or organ-specific symptoms after a procedure.",
+    "discriminator": "Symptoms localise to the procedure site or develop in a plausible post-procedure timeframe.",
+    "tests": "Targeted examination; imaging or blood tests according to suspected injury.",
+    "expected": "A site abnormality or investigation finding matching the complication.",
+    "management": "Control immediate harm, assess the site, and contact the procedural clinician; use treatment specific to the identified complication.",
+    "disposition": "ED for severe pain, major bleeding or deterioration; otherwise contact the procedural clinician promptly and arrange GP review within 1–2 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication failure",
+    "features": "Conflicting instructions or information missing during a handover.",
+    "discriminator": "The receiving clinician or patient did not receive or understand a critical instruction.",
+    "tests": "Review handover records, instructions and accounts from those involved.",
+    "expected": "A missing, contradictory or unacknowledged communication.",
+    "management": "Clarify the current care plan, communicate it directly to the patient and receiving clinician, and assign a follow-up owner.",
+    "disposition": "Resolve urgent care gaps immediately; GP or responsible clinician to confirm the handover within 1–2 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed diagnosis",
+    "features": "Progressive symptoms, repeat presentations or a diagnosis made later than expected.",
+    "discriminator": "The chronology shows an earlier missed opportunity to investigate, review or escalate.",
+    "tests": "Review earlier presentations and investigate the current symptoms according to the suspected diagnosis.",
+    "expected": "Evidence of the diagnosis together with a documented delay or missed opportunity.",
+    "management": "Assess and treat the current condition; arrange the indicated investigation or referral without waiting for the incident review.",
+    "disposition": "ED for current red flags; otherwise urgent or routine specialty referral according to the diagnosis, with a documented GP review date."
+   },
+   {
+    "tier": "common",
+    "condition": "Falls or environmental injury",
+    "features": "Injury after a fall, trip or contact with unsafe surroundings or equipment.",
+    "discriminator": "A specific environmental hazard or loss of balance precedes the injury.",
+    "tests": "Examine the injured area and assess gait; imaging if fracture or head injury is suspected.",
+    "expected": "Injury findings or imaging consistent with the mechanism.",
+    "management": "Treat the injury, remove the hazard and review falls risks and contributing medicines.",
+    "disposition": "ED for suspected serious injury; otherwise GP review within 1–2 days if injured and arrange falls assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Result follow-up failure",
+    "features": "A test result is available but not acknowledged, communicated or acted on.",
+    "discriminator": "The result and audit trail show a break between receipt and the required action.",
+    "tests": "Review the result, inbox audit trail and documented follow-up responsibility.",
+    "expected": "An unreviewed or unactioned result, or absent patient notification.",
+    "management": "Act on the result according to its clinical significance, notify the patient and assign a named owner for completion.",
+    "disposition": "Escalate critical results immediately; otherwise arrange GP review within the timeframe required by the result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Specimen mislabelling or wrong patient sample",
+    "features": "Specimen identifiers do not match the request or the result is inconsistent with the clinical context.",
+    "discriminator": "A discrepancy is found in patient identifiers or specimen collection records.",
+    "tests": "Check identifiers with the laboratory and review collection records; recollect if advised.",
+    "expected": "A confirmed identifier mismatch or an invalidated result.",
+    "management": "Contact the laboratory immediately, prevent action on an unreliable result and arrange correct recollection.",
+    "disposition": "Urgent clinician and laboratory review; GP to confirm the replacement result and notify the patient."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wrong-site or wrong-patient procedure",
+    "features": "A procedure was performed on a person or site other than the one intended.",
+    "discriminator": "Identity, consent or site documentation conflicts with the procedure performed.",
+    "tests": "Check identity, consent, site marking and procedure records.",
+    "expected": "A confirmed mismatch between the intended and performed procedure.",
+    "management": "Assess and treat injury, preserve factual records, disclose to the patient and escalate through clinical governance.",
+    "disposition": "Immediate senior clinician and procedural specialty review; ED if injury requires emergency care. Report according to local and jurisdictional requirements."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, breathing difficulty or circulatory compromise after a possible trigger; skin signs may be absent.",
+    "discriminator": "Acute airway, breathing or circulation involvement, with or without skin changes.",
+    "tests": "Clinical diagnosis; do not delay treatment for tests.",
+    "expected": "Compatible acute clinical findings.",
+    "management": "Give adrenaline 0.5 mg IM into the outer mid-thigh in adults; repeat every 5 minutes if needed. Lay the patient flat, call 000 and monitor.",
+    "disposition": "Ambulance to ED for observation and further treatment; arrange allergy specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis after procedure",
+    "features": "Suspected procedure-site infection with fever or hypothermia, tachycardia, hypotension or altered consciousness.",
+    "discriminator": "Systemic deterioration associated with a plausible infected procedure site.",
+    "tests": "Vital signs and targeted examination; blood cultures and lactate in acute care when indicated.",
+    "expected": "Physiological abnormalities consistent with sepsis; cultures may identify the organism but can be negative.",
+    "management": "Call 000 for systemic deterioration; urgent hospital assessment, antibiotics and source control as indicated.",
+    "disposition": "Immediate ED transfer; notify the procedural team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major bleeding",
+    "features": "Heavy visible bleeding, collapse, hypotension or suspected internal bleeding after care.",
+    "discriminator": "Haemodynamic compromise or ongoing substantial blood loss.",
+    "tests": "Vital signs, examination, FBC and coagulation studies; imaging in hospital if internal bleeding is suspected.",
+    "expected": "Ongoing blood loss or shock; haemoglobin may initially be normal.",
+    "management": "Call 000, apply direct pressure to accessible bleeding and arrange urgent hospital treatment; communicate anticoagulant use.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Underlying disease progression",
+    "features": "Symptoms continue the pattern of the original illness rather than beginning as a distinct treatment-related syndrome.",
+    "discriminator": "The clinical course fits progression of the underlying disease, although concurrent treatment harm may also occur.",
+    "tests": "Disease-specific examination and investigations guided by the presenting symptoms.",
+    "expected": "Findings consistent with progression of the established disease.",
+    "management": "Treat the underlying condition and reassess for concurrent adverse effects; do not assume timing proves or excludes causation.",
+    "disposition": "Urgency depends on current severity; arrange GP or relevant specialty review and document the interval."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for adults",
+    "route": "IM into the outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if needed",
+    "duration": "Until clinical response or emergency care takes over",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, pulse, blood pressure and recurrence of symptoms",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, airway swelling, collapse, major bleeding, new confusion or rapidly worsening illness.",
+    "Arrange immediate ED assessment for suspected sepsis, serious procedure injury or severe medicine toxicity."
+   ],
+   "amber": [
+    "Seek same-day clinical advice for increasing pain, fever, wound redness, recurrent bleeding or uncertainty about a medicine or result.",
+    "Contact the named clinician promptly if a planned referral, result or follow-up does not occur."
+   ],
+   "green": [
+    "Keep the updated medicine list, written care plan and review contact details together.",
+    "Attend the agreed follow-up and report persistent symptoms or concerns."
+   ]
+  },
+  "pearls": [
+   "Treat the patient first; a formal review must not delay urgent care.",
+   "Separate observed facts from recollections and hypotheses, and preserve original records.",
+   "Provide open disclosure, an apology, a contact person and updates as facts become clearer; check applicable local and state or territory obligations.",
+   "Report suspected medicine or vaccine adverse events through the appropriate TGA or jurisdictional pathway and use the local incident system.",
+   "Choose specific prevention actions with named owners, deadlines and a measurable re-audit; avoid relying on education alone.",
+   "Antihistamines and corticosteroids do not replace adrenaline for anaphylaxis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infants and children",
+    "ddx": "Adverse drug event, Anaphylaxis",
+    "clue": "Check current weight, concentration and dose calculations; use weight-based adrenaline dosing and involve a parent or carer."
+   },
+   {
+    "variant": "Older adults 65+",
+    "ddx": "Adverse drug event, Falls or environmental injury, Major bleeding",
+    "clue": "Review polypharmacy, anticoagulants, renal function and falls risk after transfers of care."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Adverse drug event, Major bleeding",
+    "clue": "Assess pregnancy-related and fetal risks and coordinate urgent obstetric advice when relevant."
+   }
+  ]
  }
 }

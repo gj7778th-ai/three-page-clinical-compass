@@ -429,6 +429,22 @@
   {
    "group": "Frail Elderly & Cognitive Impairment",
    "advice": "Classified as VERY HIGH RISK. Defective counter-regulatory hormone responses, blunt autonomic symptoms (hypo unawareness), and impaired thirst perception place elderly patients at severe risk of stroke, falls, and hyperosmolar hyperglycaemic state. Fasting is exempt under Islamic law without the need to ever make up days (perpetual Fidyah applies)."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about the person’s fasting goals without assuming religious or cultural practices, and offer culturally safe care with an Aboriginal health worker if desired. Consider access to suitable food, glucose-monitoring supplies and diabetes care when making the fasting plan."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about usual Ramadan meals, fasting practices and concerns about medicines. Explain that glucose testing does not break the fast, and agree on when to stop fasting, including for glucose below 4 mmol/L or above 16.7 mmol/L."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a pre-Ramadan medication and monitoring plan, using telehealth or local diabetes services where needed. Check access to glucose strips or sensors, treatment for hypoglycaemia and urgent care, particularly if insulin or a sulfonylurea is used."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt the fasting and glucose-monitoring plan to the person’s vision, dexterity, communication and support needs; assess decision-making capacity for the specific decision rather than assuming incapacity. With consent, involve a support person in recognising hypoglycaemia and knowing when to break the fast."
   }
  ],
  "patientEducation": [
@@ -716,7 +732,7 @@
    "pointsTo": "Assesses willingness to adhere to medical red lines (BGL <3.9 mmol/L). Directly invokes theological exemptions (rukhsah) to dispel guilt and prevent life-threatening neuroglycopenia. [IDF-DAR Guidelines 2021; Qur'an 2:185]"
   },
   {
-   "patientSays": "I take Jardiance and Diamicron every morning. Can I just take them before dawn at Suhoor?",
+   "patientSays": "I take empagliflozin and gliclazide every morning. Can I just take them before dawn at Suhoor?",
    "ask": "Do you notice feeling lightheaded, shaky, or very thirsty in the late afternoon, and have you been told what can happen if you take morning water-shedding or pancreas-stimulating pills before a long dry fast?",
    "pointsTo": "Directly targets the highest-risk oral medications: morning sulfonylureas trigger severe 4:00 PM hypos; daytime SGLT2 inhibitors cause dehydration and euglycaemic DKA. Regimen must be restructured immediately. [Therapeutic Guidelines: Endocrinology; AMH]"
   },
@@ -776,5 +792,428 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Diabetic ketoacidosis, including euglycaemic ketoacidosis",
+   "clue": "Advise against fasting and arrange prompt diabetes-in-pregnancy specialist review; check ketones if unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Diabetic ketoacidosis, including euglycaemic ketoacidosis",
+   "clue": "Type 1 diabetes and insulin dependence require paediatric diabetes-team advice before any fasting.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hyperosmolar hyperglycaemic state, Hypoglycaemia, including hypoglycaemia unawareness, Orthostatic hypotension",
+   "clue": "Assess frailty, cognition, falls, hydration and ability to monitor and treat lows.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving strenuous physical work",
+   "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Hyperglycaemic dehydration, Orthostatic hypotension",
+   "clue": "Ask about heat, exertion and access to glucose testing, fluids and rapid carbohydrate during work.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which diabetes medicines do you take, and have you had a severe hypo or ketoacidosis recently?",
+    "answers": [
+     {
+      "answer": "Insulin or a sulfonylurea, particularly with a recent severe hypo",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Prolonged fasting increases hypo risk; recent severe episodes warrant advice against fasting and specialist review."
+     },
+     {
+      "answer": "Type 1 diabetes or recent ketoacidosis",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Insulin deficiency and fasting can precipitate ketoacidosis; basal insulin must not be stopped."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking empagliflozin or dapagliflozin, and have you been vomiting or eating very little?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Euglycaemic diabetic ketoacidosis",
+      "why": "Ketoacidosis can occur despite glucose below the usual hyperglycaemic range; check blood ketones when unwell."
+     }
+    ]
+   },
+   {
+    "q": "If your glucose is below 4 mmol/L during the fast, what would you do?",
+    "answers": [
+     {
+      "answer": "I would wait until sunset",
+      "pointsTo": "Unsafe hypoglycaemia management",
+      "why": "Explore concerns without judgement; agree on immediate treatment and offer spiritual support if wanted."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant, planning pregnancy or breastfeeding?",
+    "answers": [
+     {
+      "answer": "Pregnant",
+      "pointsTo": "Diabetes in pregnancy",
+      "why": "Fasting can risk maternal and fetal health; advise against it and arrange diabetes-in-pregnancy review."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary blood glucose",
+    "why": "Establish current glucose and guide a personalised fasting plan.",
+    "positive": "Below 4 mmol/L indicates hypoglycaemia; above 16.7 mmol/L requires the fast to be stopped.",
+    "changes": "Treat a low immediately; assess marked hyperglycaemia, hydration and ketones when indicated. Confirm a CGM reading with a finger-prick if it does not match symptoms."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess recent glycaemic control before Ramadan.",
+    "positive": "Elevated above the person's individual target suggests suboptimal control.",
+    "changes": "Informs risk assessment and treatment planning; does not replace glucose monitoring or measure acute hypoglycaemia."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Identify kidney impairment or dehydration that changes fasting and medicine safety.",
+    "positive": "Reduced eGFR, a rise in creatinine from baseline or electrolyte disturbance.",
+    "changes": "Adjust renal-dependent medicines, assess for acute kidney injury and advise against fasting when risk is high."
+   },
+   {
+    "test": "Urine albumin-to-creatinine ratio",
+    "why": "Screen for diabetic kidney disease as part of routine diabetes care.",
+    "positive": "Persistently elevated albumin-to-creatinine ratio.",
+    "changes": "Guides kidney and cardiovascular risk management; confirm persistent abnormalities."
+   },
+   {
+    "test": "Capillary blood ketones",
+    "why": "Check when unwell, particularly with type 1 diabetes, significant hyperglycaemia or SGLT2 inhibitor use.",
+    "positive": "Elevated beta-hydroxybutyrate; 1.5 mmol/L or more requires urgent medical assessment.",
+    "changes": "Stop fasting; assess for ketoacidosis even if glucose is not markedly elevated. Arrange ED assessment if ketones are 1.5 mmol/L or more, or the person is significantly unwell."
+   },
+   {
+    "test": "Venous blood gas and laboratory glucose, electrolytes and ketones",
+    "why": "Assess suspected ketoacidosis or hyperosmolar crisis in hospital.",
+    "positive": "Metabolic acidosis with raised ketones in ketoacidosis; marked hyperglycaemia and hyperosmolality in HHS.",
+    "changes": "Urgent hospital treatment and monitoring of fluids, insulin and electrolytes."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hypoglycaemia, including hypoglycaemia unawareness",
+    "features": "Tremor, sweating or hunger; confusion or collapse may occur without warning in impaired awareness.",
+    "discriminator": "Insulin or sulfonylurea use during a prolonged fast; symptoms may improve after glucose.",
+    "tests": "Immediate capillary glucose.",
+    "expected": "Glucose below 4 mmol/L.",
+    "management": "Stop fasting. If conscious and able to swallow, give 15 g rapid-acting carbohydrate, recheck after 15 minutes and repeat if still below 4 mmol/L. If unable to swallow, give no oral intake; a trained helper may give glucagon 1 mg IM and call 000.",
+    "disposition": "Call 000 for impaired consciousness, seizure or inability to swallow. Same-day GP or diabetes-team review after a significant or recurrent hypo; advise against further fasting until reviewed."
+   },
+   {
+    "tier": "common",
+    "condition": "Hyperglycaemic dehydration",
+    "features": "Thirst, polyuria, dry mouth and dizziness after high glucose and limited fluid intake.",
+    "discriminator": "Osmotic symptoms with elevated glucose and clinical volume depletion.",
+    "tests": "Capillary glucose, electrolytes and creatinine; blood ketones if unwell.",
+    "expected": "Elevated glucose; creatinine may rise and electrolytes may be abnormal.",
+    "management": "Stop fasting, drink water if able, assess medicines and treat the cause; do not give an unplanned insulin correction without an individual plan.",
+    "disposition": "Same-day GP assessment; ED for inability to drink, confusion, marked dehydration or significant ketones."
+   },
+   {
+    "tier": "common",
+    "condition": "Postprandial hyperglycaemia",
+    "features": "Glucose rises after Iftar, sometimes with thirst or polyuria.",
+    "discriminator": "Repeated post-Iftar elevation in relation to meal carbohydrate or insufficient meal-time treatment.",
+    "tests": "Paired pre-Iftar and approximately 2-hour post-Iftar glucose readings.",
+    "expected": "A repeated post-meal rise above the person's agreed target.",
+    "management": "Review meal composition and portions; adjust diabetes treatment with the prescribing clinician rather than automatically increasing insulin.",
+    "disposition": "GP or diabetes educator review within a week; stop fasting and seek same-day advice for glucose above 16.7 mmol/L."
+   },
+   {
+    "tier": "common",
+    "condition": "Orthostatic hypotension",
+    "features": "Lightheadedness or visual dimming on standing, relieved by sitting or lying.",
+    "discriminator": "Symptoms reproduced on standing, particularly with fluid restriction or hypotensive medicines.",
+    "tests": "Lying and standing blood pressure and pulse.",
+    "expected": "A sustained postural blood pressure fall with corresponding symptoms.",
+    "management": "Stop fasting, sit or lie down and rehydrate if able; review diuretics and other blood-pressure medicines with a clinician.",
+    "disposition": "Same-day assessment if persistent; ED or 000 for syncope with injury, shock or inability to drink."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Caffeine-withdrawal headache",
+    "features": "Headache beginning after a reduction in habitual caffeine, often early in Ramadan.",
+    "discriminator": "Temporal relationship to missed caffeine without focal neurological signs; glucose testing is needed if hypo is possible.",
+    "tests": "Clinical diagnosis; check capillary glucose if symptoms could be hypoglycaemia.",
+    "expected": "Typical withdrawal history; glucose is not low.",
+    "management": "Consider gradual caffeine reduction before Ramadan, sleep and hydration during non-fasting hours; paracetamol 500–1000 mg orally as needed, up to four times daily, maximum 4 g daily in adults when appropriate.",
+    "disposition": "GP review if persistent or recurrent; ED for sudden severe headache or neurological deficit."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute kidney injury",
+    "features": "Reduced urine output, thirst or weakness after volume depletion; sometimes asymptomatic.",
+    "discriminator": "Creatinine rises from baseline in the setting of dehydration or intercurrent illness.",
+    "tests": "Creatinine, eGFR, electrolytes and urinalysis.",
+    "expected": "Acute creatinine rise, potentially with potassium disturbance.",
+    "management": "Stop fasting, assess volume status and medication-related risks; rehydrate and temporarily withhold relevant medicines under a sick-day plan.",
+    "disposition": "Same-day assessment; ED for oliguria, significant electrolyte disturbance, severe dehydration or inability to drink."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis, including euglycaemic ketoacidosis",
+    "features": "Nausea, vomiting, abdominal pain, deep breathing or drowsiness.",
+    "discriminator": "Raised ketones and metabolic acidosis; glucose may be only mildly elevated with an SGLT2 inhibitor.",
+    "tests": "Capillary glucose and blood ketones; venous blood gas, electrolytes and laboratory ketones in ED.",
+    "expected": "Raised beta-hydroxybutyrate with metabolic acidosis; glucose can be near normal.",
+    "management": "Stop fasting; withhold the SGLT2 inhibitor if taking one. Do not stop basal insulin. Hospital treatment requires IV fluids, insulin and electrolyte management.",
+    "disposition": "Immediate ED assessment; call 000 if severely unwell, drowsy or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hyperosmolar hyperglycaemic state",
+    "features": "Progressive thirst, polyuria, profound dehydration and confusion, often in older people with type 2 diabetes.",
+    "discriminator": "Severe hyperglycaemia and hyperosmolality with little or no significant ketoacidosis.",
+    "tests": "Laboratory glucose, electrolytes, osmolality, blood ketones and venous blood gas.",
+    "expected": "Markedly elevated glucose and osmolality, without significant ketotic acidosis.",
+    "management": "Stop fasting; urgent hospital-directed IV fluids, electrolyte monitoring and insulin.",
+    "disposition": "Call 000 for confusion, collapse or severe dehydration; otherwise immediate ED transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ischaemic stroke",
+    "features": "Sudden facial weakness, arm weakness, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological deficit; hypoglycaemia can mimic stroke and must be checked promptly.",
+    "tests": "Immediate capillary glucose and urgent brain imaging in hospital.",
+    "expected": "CT may initially be normal or show early ischaemia; imaging excludes haemorrhage and guides treatment.",
+    "management": "Stop fasting; record time last known well and arrange emergency stroke treatment.",
+    "disposition": "Call 000 immediately; do not delay transfer for investigations."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute mesenteric ischaemia",
+    "features": "Sudden severe abdominal pain, sometimes initially with little abdominal tenderness.",
+    "discriminator": "Pain disproportionate to examination, especially with vascular disease or atrial fibrillation.",
+    "tests": "Urgent hospital blood tests and CT angiography.",
+    "expected": "CT angiography may show arterial occlusion or bowel ischaemic changes.",
+    "management": "Stop oral intake and fasting; urgent hospital resuscitation and vascular or surgical assessment.",
+    "disposition": "Immediate ED transfer; call 000 if severe pain or unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Retinal vein occlusion",
+    "features": "Sudden painless blurred vision or loss of vision in one eye.",
+    "discriminator": "Unilateral visual change with retinal venous dilatation and haemorrhages on fundus examination.",
+    "tests": "Dilated retinal examination and optical coherence tomography by an eye specialist.",
+    "expected": "Retinal haemorrhages and dilated tortuous veins, with possible macular oedema.",
+    "management": "Urgent ophthalmic assessment; treatment such as intravitreal therapy depends on findings.",
+    "disposition": "Same-day ophthalmology or ED assessment for sudden visual loss."
+   },
+   {
+    "tier": "rare",
+    "condition": "Refeeding syndrome",
+    "features": "Weakness, oedema, arrhythmia or confusion after feeding resumes in a significantly malnourished person.",
+    "discriminator": "Occurs after substantial malnutrition or prolonged inadequate intake, not ordinary Ramadan fasting alone.",
+    "tests": "Phosphate, potassium, magnesium and glucose before and during refeeding.",
+    "expected": "A fall in phosphate, often with low potassium or magnesium after feeding starts.",
+    "management": "Stop fasting; arrange monitored nutritional reintroduction, thiamine and electrolyte replacement under a hospital protocol.",
+    "disposition": "Urgent ED or inpatient assessment if suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Postprandial somnolence",
+    "features": "Sleepiness after Iftar, particularly after a large meal or disrupted overnight sleep.",
+    "discriminator": "Transient symptoms linked to a meal without persistent confusion or other acute illness.",
+    "tests": "Clinical assessment; capillary glucose if symptoms are marked or could represent a hypo or hyperglycaemia.",
+    "expected": "Glucose within the person's usual range and no other concerning findings.",
+    "management": "Review meal size, sleep and hydration; avoid attributing persistent altered consciousness to a meal.",
+    "disposition": "GP review within a week if recurrent; urgent assessment for persistent confusion or inability to stay awake."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute gastroenteritis",
+    "features": "Vomiting or diarrhoea and abdominal cramps, sometimes with sick contacts.",
+    "discriminator": "Diarrhoeal illness and exposure history support gastroenteritis, but do not exclude ketoacidosis.",
+    "tests": "Clinical diagnosis; check glucose, blood ketones and renal function when unwell, especially with type 1 diabetes or SGLT2 inhibitor use.",
+    "expected": "Clinical pattern of gastroenteritis without significant ketonaemia or metabolic acidosis.",
+    "management": "Stop fasting, take oral rehydration solution if tolerated and follow an individual diabetes sick-day plan; do not stop basal insulin.",
+    "disposition": "Same-day review if vomiting or unable to maintain intake; ED for significant ketones, persistent vomiting, dehydration or altered consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g rapid-acting carbohydrate",
+    "route": "oral",
+    "frequency": "Repeat after 15 minutes if glucose remains below 4 mmol/L",
+    "duration": "Until glucose is at least 4 mmol/L, followed by longer-acting carbohydrate or a meal if needed",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely.",
+    "monitoring": "Recheck capillary glucose after each treatment.",
+    "source": "National Diabetes Services Scheme: hypoglycaemia guidance"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg for an adult",
+    "route": "intramuscular",
+    "frequency": "Once by a trained helper for severe hypoglycaemia while awaiting ambulance",
+    "duration": "Emergency treatment",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Phaeochromocytoma; do not delay emergency care if severe hypoglycaemia is suspected.",
+    "monitoring": "Call 000; place on side and monitor breathing and glucose. Give oral carbohydrate once fully awake and able to swallow.",
+    "source": "Australian Medicines Handbook; National Diabetes Services Scheme"
+   },
+   {
+    "drug": "Metformin",
+    "dose": "Continue the individual's prescribed dose, with timing adjusted to meals after clinician review.",
+    "route": "oral",
+    "frequency": "With Iftar and/or Suhoor according to the prescribed formulation and regimen",
+    "duration": "Ongoing if appropriate",
+    "adverse": "Nausea and diarrhoea; lactic acidosis is rare.",
+    "contraindications": "Severe renal impairment or metabolic acidosis; withhold during significant dehydration or acute illness under a sick-day plan.",
+    "monitoring": "Renal function, tolerance and glucose.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Insulin glargine",
+    "dose": "Individualise the existing basal dose with the diabetes clinician; do not omit basal insulin in type 1 diabetes.",
+    "route": "subcutaneous",
+    "frequency": "As prescribed",
+    "duration": "Ongoing",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia requires immediate treatment and regimen review.",
+    "monitoring": "Individualised glucose monitoring, including before Iftar and whenever symptoms occur; check ketones when unwell.",
+    "source": "Australian Medicines Handbook; IDF-DAR Practical Guidelines 2021"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, unconsciousness, inability to swallow, severe confusion, stroke symptoms or collapse. Give nothing by mouth if swallowing is unsafe.",
+    "Stop fasting and seek immediate ED assessment for suspected ketoacidosis, persistent vomiting, severe abdominal pain, deep breathing or blood ketones at or above 1.5 mmol/L. Ketoacidosis can occur without high glucose.",
+    "If glucose is below 4 mmol/L, stop fasting and treat immediately with 15 g rapid-acting carbohydrate if safe to swallow; recheck in 15 minutes."
+   ],
+   "amber": [
+    "Stop fasting if glucose is above 16.7 mmol/L or during acute illness; hydrate if safe and seek same-day medical advice. Check ketones when indicated.",
+    "Contact the diabetes team promptly for recurrent lows, persistent readings outside the agreed range, dizziness or difficulty following the medicine plan. Do not resume fasting after a significant hypo until reviewed."
+   ],
+   "green": [
+    "Arrange a pre-Ramadan review ideally 6–8 weeks beforehand and an early fasting-period check; continue monitoring throughout Ramadan.",
+    "Carry glucose treatment and monitoring supplies. Finger-prick testing and insulin injections are generally accepted as not breaking the fast; offer discussion with a trusted religious adviser if desired.",
+    "Agree on a written plan for Iftar, Suhoor, sick days and the return to usual meals and medicine timing at Eid."
+   ]
+  },
+  "pearls": [
+   "Use the complete IDF-DAR 2021 scoring tool rather than assigning a score from a single feature. Advise against fasting when clinical risk is high; a low score does not guarantee safety.",
+   "If a person chooses to fast despite advice, respect their decision, check understanding and provide a non-punitive harm-minimisation plan. Assess capacity when there is reason to doubt it, not simply because the person disagrees.",
+   "Insulin and sulfonylurea changes must be individualised to the regimen, meals and glucose pattern; avoid blanket dose reductions or automatic shifts of all medicines to Iftar.",
+   "SGLT2 inhibitors warrant a fasting-specific risk review and sick-day plan. Euglycaemic ketoacidosis is possible even with near-normal glucose.",
+   "Discuss fluid goals individually, particularly with kidney or heart failure. Offer a credentialled diabetes educator and dietitian."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Diabetic ketoacidosis, including euglycaemic ketoacidosis",
+    "clue": "Advise against fasting and arrange prompt diabetes-in-pregnancy specialist review; check ketones if unwell."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Diabetic ketoacidosis, including euglycaemic ketoacidosis",
+    "clue": "Type 1 diabetes and insulin dependence require paediatric diabetes-team advice before any fasting."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hyperosmolar hyperglycaemic state, Hypoglycaemia, including hypoglycaemia unawareness, Orthostatic hypotension",
+    "clue": "Assess frailty, cognition, falls, hydration and ability to monitor and treat lows."
+   },
+   {
+    "variant": "Occupation or activity involving strenuous physical work",
+    "ddx": "Hypoglycaemia, including hypoglycaemia unawareness, Hyperglycaemic dehydration, Orthostatic hypotension",
+    "clue": "Ask about heat, exertion and access to glucose testing, fluids and rapid carbohydrate during work."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Fasting plans",
+    "q": "When does Ramadan start for you, how long will the daily fast be, and do you plan to fast every day?",
+    "why": "Establishes exposure and time available for preparation."
+   },
+   {
+    "area": "Diabetes",
+    "q": "What type of diabetes do you have, how long have you had it, and what were your recent HbA1c and usual glucose readings?",
+    "why": "Establishes baseline control and insulin-deficiency risk."
+   },
+   {
+    "area": "Medicine regimen",
+    "q": "What are the names, doses and usual times of all your diabetes medicines, including insulin, gliclazide and SGLT2 inhibitors?",
+    "why": "Identifies medicines that need individual timing or safety review."
+   },
+   {
+    "area": "Previous fasting",
+    "q": "Have you fasted before with diabetes, and what happened to your glucose, medicines and health?",
+    "why": "Identifies prior problems and practical strategies."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "In the past three months, have you had glucose below 4 mmol/L, needed another person's help, or lost consciousness? Do you usually feel warning symptoms?",
+    "why": "Identifies severe episodes and impaired awareness."
+   },
+   {
+    "area": "Hyperglycaemia and ketones",
+    "q": "Have you had very high readings, ketones or ketoacidosis recently, or been admitted to hospital for diabetes?",
+    "why": "Identifies instability and risk of metabolic emergencies."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Have you had thirst, frequent urination, dizziness, sweating, confusion, headache, vomiting, abdominal pain or unusual breathing? When did they start and do they occur during the fast or after Iftar?",
+    "why": "Distinguishes immediate illness from a planned fasting consultation."
+   },
+   {
+    "area": "Complications",
+    "q": "Do you have kidney disease, heart disease, stroke, nerve damage, vision problems or foot ulcers?",
+    "why": "Changes fasting risk and medicine or fluid advice."
+   },
+   {
+    "area": "Meals and fluids",
+    "q": "What and when do you usually eat at Suhoor and Iftar, and how much can you drink between sunset and dawn? Do you have a fluid restriction?",
+    "why": "Supports a realistic meal and hydration plan."
+   },
+   {
+    "area": "Activity and sleep",
+    "q": "What are your work hours, heat exposure, exercise, Taraweeh activity and sleep pattern during Ramadan?",
+    "why": "Identifies exertion, dehydration and overnight hypo risks."
+   },
+   {
+    "area": "Monitoring",
+    "q": "How do you check glucose, do you have enough strips or sensors and ketone supplies, and can you act on the results?",
+    "why": "Checks access and ability to follow a monitoring and sick-day plan."
+   },
+   {
+    "area": "Pregnancy and life stage",
+    "q": "Could you be pregnant, are you planning pregnancy, or are you breastfeeding?",
+    "why": "Pregnancy and breastfeeding can change risks and treatment needs."
+   },
+   {
+    "area": "Beliefs and support",
+    "q": "What does fasting mean to you, what concerns do you have about breaking it, and would you like an interpreter, family member or religious adviser involved?",
+    "why": "Enables culturally safe shared planning without assumptions."
+   },
+   {
+    "area": "Emergency plan",
+    "q": "If your glucose falls below 4 mmol/L or you become unwell during the day, what would you do, and who could help?",
+    "why": "Checks readiness to stop fasting, treat a hypo and access urgent care."
+   }
+  ]
  }
 }

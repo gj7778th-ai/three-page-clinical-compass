@@ -443,6 +443,30 @@
   {
    "group": "People experiencing homelessness",
    "advice": "Prioritise safety, practical dispensing intervals, and linkage to outreach, substance use, and mental health services."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess the infant and the indication directly when a caregiver requests a controlled medicine; do not assume misuse or dismiss genuine pain. Urgently assess poor feeding, reduced responsiveness or breathing difficulty."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child’s symptoms and speak with them as developmentally appropriate, rather than relying solely on a caregiver’s request. If the request or medication history raises safeguarding concerns, follow local child protection procedures."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain the request, medication history and prescribing decision. Ask about medicines obtained overseas and explain Australian prescribing and dispensing requirements without assuming misuse."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider limited access to regular prescribers, pharmacies and addiction services when assessing the request. Check the relevant real-time prescription monitoring system where available and arrange practical follow-up or telehealth; avoid abrupt interruption of established dependence treatment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making to assess symptoms, treatment goals and consent. Speak directly with the patient where possible, and clarify a carer’s authority before sharing information or acting on their request."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns and ask confidentially about substance use and previous healthcare experiences without assumptions based on identity. Explain prescribing decisions respectfully and offer a safe pathway for ongoing care."
   }
  ],
  "patientEducation": [
@@ -818,5 +842,180 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What are you requesting today, and what outcome do you hope for?"
+   },
+   {
+    "step": "Understand",
+    "ask": "What has changed in your usual care, and what makes the request urgent?"
+   },
+   {
+    "step": "Verify",
+    "ask": "Can we review your records and contact your usual care team?"
+   },
+   {
+    "step": "Agree",
+    "ask": "What support and follow-up would be practical if the request cannot be granted today?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Insufficient information to justify the request",
+    "need": "A fair, independent decision without assumptions about intent.",
+    "solution": "Explain what information is missing, seek relevant records and decline the request if it cannot be justified."
+   },
+   {
+    "issue": "Interrupted continuity",
+    "need": "A coordinated plan rather than an isolated refusal.",
+    "solution": "With consent, contact the usual prescriber or pharmacy and arrange timely follow-up."
+   },
+   {
+    "issue": "Coercion or unsafe home circumstances",
+    "need": "Privacy and a safe way to discuss the request.",
+    "solution": "Offer a private conversation and discuss support options without involving others unless appropriate."
+   },
+   {
+    "issue": "Distress about refusal",
+    "need": "Respectful communication and continued access to care.",
+    "solution": "State the decision clearly, avoid labels and agree on the next step."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Practise within applicable requirements",
+    "detail": "Check current state or territory rules, including any applicable authority and real-time monitoring requirements.",
+    "source": "Relevant state or territory health department"
+   },
+   {
+    "duty": "Communicate and document",
+    "detail": "Explain the decision, listen to the patient's concerns and record the reasoning, information sought and follow-up plan.",
+    "source": "Medical Board of Australia: Good medical practice"
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Seek consent to obtain or share information where required; explain any applicable legal exceptions.",
+    "source": "Office of the Australian Information Commissioner: Australian Privacy Principles"
+   },
+   {
+    "duty": "Support continuity",
+    "detail": "Offer appropriate review or referral rather than treating refusal of the request as refusal of care.",
+    "source": "RACGP: Prescribing drugs of dependence in general practice"
+   }
+  ],
+  "sampleWording": [
+   "I understand why you are asking. I don't yet have enough information to agree to this request safely.",
+   "I won't be able to provide what you have requested today, but I do want to help with a plan.",
+   "With your permission, can we contact your usual care team and arrange a review?",
+   "Is there anything about this decision that makes you feel unsafe or unable to manage until review?"
+  ],
+  "documents": [
+   "Relevant discharge summary or care plan",
+   "Contact details for the usual prescriber and pharmacy",
+   "Patient-held treatment information or correspondence",
+   "Written follow-up and contact plan"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, explain the decision and document the discussion.",
+    "who": "GP",
+    "when": "Today"
+   },
+   {
+    "action": "Seek relevant records and contact the usual care team with appropriate consent.",
+    "who": "GP or practice team",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Arrange a practical review and provide clear contact details.",
+    "who": "GP and patient",
+    "when": "Before leaving"
+   },
+   {
+    "action": "Check applicable local legal and monitoring requirements.",
+    "who": "GP",
+    "when": "Before any prescribing decision"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate concern about overdose, impaired consciousness, breathing, severe withdrawal or self-harm requires urgent clinical assessment; call 000 for an emergency.",
+   "Concern about interruption of established treatment requires prompt clinical assessment, not an administrative decision alone.",
+   "A new or worsening health concern requires a clinical assessment."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly are you asking us to do today?",
+    "why": "Defines the decision being requested."
+   },
+   {
+    "area": "Desired outcome",
+    "q": "What do you hope this will help you achieve?",
+    "why": "Identifies the patient's priorities."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you realise you would need help, and what makes it urgent today?",
+    "why": "Clarifies timing and urgency."
+   },
+   {
+    "area": "Previous arrangements",
+    "q": "Who has usually managed this for you, and what was the agreed plan?",
+    "why": "Establishes continuity and prior expectations."
+   },
+   {
+    "area": "Change in access",
+    "q": "What has changed that means your usual care team cannot help now?",
+    "why": "Identifies a gap in access."
+   },
+   {
+    "area": "Records",
+    "q": "Do you have a care plan, discharge letter or contact details we can use?",
+    "why": "Identifies sources for verification."
+   },
+   {
+    "area": "Consent",
+    "q": "May we contact your usual prescriber or pharmacy, and is there anything you would like us to know first?",
+    "why": "Supports coordinated, privacy-aware care."
+   },
+   {
+    "area": "Previous attempts",
+    "q": "What have you already tried to resolve the request, and what response did you receive?",
+    "why": "Avoids duplication and identifies barriers."
+   },
+   {
+    "area": "Practical impact",
+    "q": "What would be hardest for you if the request cannot be granted today?",
+    "why": "Guides a workable follow-up plan."
+   },
+   {
+    "area": "Safety and pressure",
+    "q": "Is anyone pressuring you about this request, or would you prefer to talk privately?",
+    "why": "Creates an opportunity to disclose coercion."
+   },
+   {
+    "area": "Immediate concerns",
+    "q": "Are you worried about your safety or about an interruption to your usual treatment before review?",
+    "why": "Identifies a need for prompt clinical assessment."
+   },
+   {
+    "area": "Access needs",
+    "q": "Would an interpreter, support person or accessible information help you participate in the plan?",
+    "why": "Supports informed participation."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What appointment time, location or contact method would work for you?",
+    "why": "Makes continuity more practical."
+   }
+  ]
  }
 }

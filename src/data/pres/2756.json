@@ -374,6 +374,38 @@
   {
    "group": "Post-Viral (Long COVID)",
    "advice": "Avoid pushing through fatigue; emphasize 'Pacing' and autonomic screening."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, weight gain, hydration and alertness; fatigue may present as poor feeding or reduced responsiveness. A lethargic infant or an infant under 3 months with fever needs urgent emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about sleep, growth, school function and diet, and consider iron deficiency, sleep-disordered breathing and chronic illness. Investigate persistent fatigue or fatigue accompanied by weight loss, pallor, bruising or fever."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss sleep, mood, substance use, eating patterns and school pressures. Consider iron deficiency, particularly with heavy menstrual bleeding, and assess suicide risk when indicated."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Use a culturally safe, strengths-based approach and offer involvement of an Aboriginal health worker or practitioner if the patient wishes. Consider anaemia, diabetes, kidney disease and sleep problems according to the individual's history and local context."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about diet, migration history and barriers to care without relying on family to interpret. Consider iron deficiency, haemoglobinopathies and infections based on individual risk and country of origin."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan investigations and follow-up around access to pathology, transport and telehealth. Arrange timely in-person assessment or transfer when red flags are present or the patient is deteriorating."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person and, with consent, their support person about changes from usual function, sleep, pain and medicines. Adapt communication and examination to their needs, and do not assume fatigue is part of the disability."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's name and pronouns and ask confidential, relevant questions without assuming anatomy, partners or hormone use. Consider sleep, mental health, medications and iron deficiency from menstrual bleeding where relevant."
   }
  ],
  "patientEducation": [
@@ -470,7 +502,10 @@
   "exam": [
    {
     "sign": "Conjunctival pallor",
-    "suggests": "Anaemia"
+    "suggests": "Anaemia",
+    "lr": "LR+ 4.49; LR− 0.61",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Delayed relaxation of ankle jerks",
@@ -625,5 +660,527 @@
    "ask": "\"Are you taking any over-the-counter aids to help you sleep?\"",
    "reason": "Sedating antihistamines cause significant next-day 'hangover' fatigue."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Iron Deficiency (with or without anaemia)",
+   "clue": "Ask about feeding and weight gain; reduced responsiveness or fever under 3 months requires urgent emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Iron Deficiency (with or without anaemia), Depression or Anxiety, Inadequate sleep/Lifestyle burnout",
+   "clue": "Ask confidentially about heavy periods, school function, sleep and self-harm.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron Deficiency (with or without anaemia), Hypothyroidism, Depression or Anxiety",
+   "clue": "Ask about bleeding, sleep and mood; assess urgently for severe symptoms or self-harm risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Chronic Heart Failure, Occult Malignancy (Lymphoma, Colon cancer, Chronic Myeloid Leukaemia), Hypothyroidism",
+   "clue": "Ask about functional decline, exertional breathlessness and weight loss; start thyroid replacement cautiously if cardiac disease is present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Endocarditis",
+   "clue": "Persistent fever or a new murmur warrants same-day hospital assessment and blood cultures.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with restrictive diets",
+   "ddx": "Iron Deficiency (with or without anaemia), Vitamin B12 deficiency",
+   "clue": "Ask about dietary intake and supplements; check ferritin or B12 when clinically indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you snore loudly, gasp in your sleep or struggle to stay awake when driving?",
+    "answers": [
+     {
+      "answer": "Witnessed apnoeas or gasping",
+      "pointsTo": "Obstructive Sleep Apnoea",
+      "why": "Suggests sleep-disordered breathing; arrange a sleep assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does activity cause a delayed, disproportionate worsening of symptoms?",
+    "answers": [
+     {
+      "answer": "Yes, followed by a prolonged crash",
+      "pointsTo": "Post-viral fatigue; ME/CFS",
+      "why": "Suggests post-exertional malaise; avoid pushing through symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost interest or pleasure, or had thoughts of harming yourself?",
+    "answers": [
+     {
+      "answer": "Persistent anhedonia or low mood",
+      "pointsTo": "Depression or Anxiety",
+      "why": "Assess depressive symptoms, function and suicide risk."
+     },
+     {
+      "answer": "Current intent or plan for self-harm",
+      "pointsTo": "Immediate safety assessment",
+      "why": "Requires urgent mental health assessment and protection from harm."
+     }
+    ]
+   },
+   {
+    "q": "Do your muscles actually weaken with repeated use, or do you feel generally exhausted?",
+    "answers": [
+     {
+      "answer": "Drooping eyelids or double vision that worsens with use",
+      "pointsTo": "Myasthenia Gravis",
+      "why": "Fluctuating ocular weakness is a discriminating clue."
+     }
+    ]
+   },
+   {
+    "q": "Have you had widespread pain with sleep that does not refresh you?",
+    "answers": [
+     {
+      "answer": "Persistent widespread pain and unrefreshing sleep",
+      "pointsTo": "Fibromyalgia",
+      "why": "A widespread pain syndrome may account for fatigue; assess clinically and review competing diagnoses."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed a sun-sensitive rash, mouth ulcers or swollen joints?",
+    "answers": [
+     {
+      "answer": "Yes, especially with joint swelling",
+      "pointsTo": "Systemic Lupus Erythematosus (SLE)",
+      "why": "A multisystem inflammatory pattern warrants targeted assessment, including urine testing."
+     }
+    ]
+   },
+   {
+    "q": "Do you have bone pain or proximal muscle weakness, limited sun exposure or malabsorption?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vitamin D deficiency",
+      "why": "Testing is more useful when there are symptoms or specific risk factors."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess anaemia, iron stores and other blood-count abnormalities.",
+    "positive": "Low haemoglobin or low ferritin; ferritin may be falsely normal or high with inflammation.",
+    "changes": "Treat deficiency and investigate its cause; urgent assessment for severe anaemia or concerning cytopenias."
+   },
+   {
+    "test": "TSH, with free T4 if abnormal",
+    "why": "Assess suspected thyroid dysfunction.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Consider thyroid replacement and follow TSH after initiation."
+   },
+   {
+    "test": "HbA1c or plasma glucose",
+    "why": "Assess for diabetes, especially with thirst or polyuria.",
+    "positive": "HbA1c at least 6.5% or diagnostic plasma glucose; confirm an asymptomatic abnormal result.",
+    "changes": "Assess severity and initiate diabetes care; use plasma glucose when HbA1c is unreliable."
+   },
+   {
+    "test": "Creatinine, eGFR and urine albumin-to-creatinine ratio",
+    "why": "Assess kidney function and albuminuria.",
+    "positive": "Persistently reduced eGFR or increased albuminuria.",
+    "changes": "Confirm chronicity, assess cause and cardiovascular risk, and adjust medicines."
+   },
+   {
+    "test": "Coeliac serology: total IgA and tissue transglutaminase IgA",
+    "why": "Target testing to compatible symptoms, unexplained iron deficiency or relevant risk.",
+    "positive": "Positive tissue transglutaminase IgA with sufficient total IgA.",
+    "changes": "Refer for diagnostic assessment; continue eating gluten until testing is complete."
+   },
+   {
+    "test": "Vitamin B12",
+    "why": "Assess macrocytosis, neuropathy or dietary and malabsorption risks.",
+    "positive": "Low B12, interpreted with the clinical picture.",
+    "changes": "Replace B12, investigate the cause and assess neurological involvement."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Confirm suspected obstructive sleep apnoea; questionnaires alone do not diagnose it.",
+    "positive": "Obstructive respiratory events on home testing or polysomnography.",
+    "changes": "Arrange sleep-directed treatment and assess fitness to drive."
+   },
+   {
+    "test": "Morning serum cortisol",
+    "why": "Investigate suspected adrenal insufficiency in a stable patient.",
+    "positive": "Low morning cortisol; an indeterminate result may require a stimulation test.",
+    "changes": "Discuss promptly with endocrinology; do not delay emergency treatment if adrenal crisis is suspected."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Target to clinical suspicion of endocarditis.",
+    "positive": "Repeated cultures growing a causative organism.",
+    "changes": "Arrange urgent hospital assessment; obtain cultures before antibiotics when feasible without delaying urgent care."
+   },
+   {
+    "test": "ANA and urine testing",
+    "why": "Target to a clinical pattern suggesting SLE, not isolated fatigue.",
+    "positive": "Positive ANA with compatible clinical features; proteinuria or haematuria may suggest renal involvement.",
+    "changes": "Arrange further disease-specific testing and rheumatology assessment; urgent review for suspected organ involvement."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Depression or Anxiety",
+    "features": "Persistent low mood or anhedonia; excessive worry or hyperarousal.",
+    "discriminator": "Loss of pleasure or pervasive uncontrollable worry, with functional impairment.",
+    "tests": "Clinical assessment; PHQ-9 or GAD-7 may help quantify symptoms.",
+    "expected": "Symptoms and impairment consistent with depression or anxiety; a screening score alone is not diagnostic.",
+    "management": "Offer psychological therapy and address safety; for appropriate adults consider escitalopram 10 mg orally daily.",
+    "disposition": "Review within 1–2 weeks after starting medication; urgent mental health assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron Deficiency (with or without anaemia)",
+    "features": "Exertional breathlessness, reduced exercise tolerance, restless legs or heavy menstrual bleeding.",
+    "discriminator": "Low iron stores can cause symptoms even when haemoglobin is normal.",
+    "tests": "FBC and ferritin; investigate menstrual or gastrointestinal blood loss as indicated.",
+    "expected": "Low ferritin, with or without low haemoglobin or microcytosis.",
+    "management": "Treat the cause; consider ferrous sulfate providing 65 mg elemental iron orally daily or on alternate days.",
+    "disposition": "Review tolerance and response in 2–4 weeks; arrange urgent assessment for active significant bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Obstructive Sleep Apnoea",
+    "features": "Loud snoring, witnessed apnoeas, gasping and daytime sleepiness.",
+    "discriminator": "Sleepiness despite adequate time in bed, especially with witnessed breathing pauses.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive breathing events during sleep.",
+    "management": "Arrange sleep-directed treatment, including continuous positive airway pressure when indicated; avoid driving while sleepy.",
+    "disposition": "Refer to a sleep service; expedite assessment if sleepiness affects driving or safety-critical work."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin and slowed thinking.",
+    "discriminator": "A cluster of cold intolerance, constipation and bradycardia.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in primary hypothyroidism.",
+    "management": "For confirmed overt disease, consider levothyroxine; an older adult may start at 25–50 micrograms orally daily, with a lower starting dose considered for cardiac disease.",
+    "disposition": "GP review and TSH approximately 6–8 weeks after starting or changing the dose."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetes Mellitus (Type 2)",
+    "features": "Thirst, polyuria, recurrent infections or blurred vision.",
+    "discriminator": "Polyuria and polydipsia with hyperglycaemia.",
+    "tests": "HbA1c or plasma glucose.",
+    "expected": "Diagnostic hyperglycaemia; confirm an abnormal result if asymptomatic.",
+    "management": "Discuss nutrition and activity; if appropriate, start metformin 500 mg orally daily with food and titrate to tolerance.",
+    "disposition": "GP review within 2–4 weeks; same-day urgent assessment for marked hyperglycaemia with vomiting, dehydration or altered consciousness."
+   },
+   {
+    "tier": "common",
+    "condition": "Inadequate sleep/Lifestyle burnout",
+    "features": "Short sleep opportunity, shift work or sustained work or caring demands.",
+    "discriminator": "Fatigue follows inadequate sleep or sustained overload and may improve with adequate rest.",
+    "tests": "Clinical diagnosis – no routine investigations required for this cause alone.",
+    "expected": "History demonstrates insufficient sleep or sustained overload.",
+    "management": "Agree on a practical sleep schedule, reduce workload where possible and review sedating substances.",
+    "disposition": "GP review in 2–4 weeks; reassess if fatigue persists despite changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac Disease",
+    "features": "Bloating, chronic diarrhoea, weight loss or unexplained iron deficiency.",
+    "discriminator": "Iron deficiency or gastrointestinal symptoms associated with malabsorption.",
+    "tests": "Total IgA and tissue transglutaminase IgA while eating gluten.",
+    "expected": "Positive coeliac serology; diagnosis generally requires specialist confirmation.",
+    "management": "Continue gluten until diagnostic testing is complete; arrange dietitian support after diagnosis.",
+    "disposition": "Refer to gastroenterology; GP review when results return."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic Kidney Disease",
+    "features": "Often asymptomatic initially; may have hypertension, oedema or nocturia.",
+    "discriminator": "Persistent kidney function abnormality or albuminuria.",
+    "tests": "Creatinine/eGFR and urine albumin-to-creatinine ratio.",
+    "expected": "Reduced eGFR or increased albuminuria persisting for at least 3 months.",
+    "management": "Manage blood pressure and cardiovascular risk; review nephrotoxic medicines and adjust doses to kidney function.",
+    "disposition": "GP review of results and repeat testing; refer to nephrology for significant or progressive abnormalities."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-viral fatigue (e.g., Post-COVID, Glandular fever)",
+    "features": "Fatigue beginning after a viral illness, sometimes with cognitive symptoms or post-exertional worsening.",
+    "discriminator": "Clear temporal relationship to infection; delayed symptom exacerbation after exertion suggests post-exertional malaise.",
+    "tests": "Clinical assessment; targeted tests if infection or another cause is suspected.",
+    "expected": "Compatible illness course; no single routine test confirms post-viral fatigue.",
+    "management": "Use activity pacing if exertion triggers deterioration; manage sleep, pain and orthostatic symptoms individually. Assess for ME/CFS if characteristic symptoms persist; do not require 6 months to provide support.",
+    "disposition": "GP review in 2–4 weeks; consider specialist or multidisciplinary referral for persistent impairment or diagnostic uncertainty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin B12 deficiency",
+    "features": "Paraesthesia, impaired balance, glossitis or dietary restriction.",
+    "discriminator": "Neurological symptoms may occur without anaemia.",
+    "tests": "FBC and serum B12.",
+    "expected": "Low B12, sometimes with macrocytosis.",
+    "management": "Replace B12 and investigate the cause; injection regimen depends on neurological features and cause.",
+    "disposition": "GP review within 1–2 weeks; expedite specialist assessment for progressive neurological deficits."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chronic Heart Failure",
+    "features": "Exertional dyspnoea, orthopnoea, ankle swelling and reduced exercise tolerance.",
+    "discriminator": "Orthopnoea with raised jugular venous pressure or peripheral oedema.",
+    "tests": "ECG and echocardiography; BNP or NT-proBNP where available.",
+    "expected": "Echocardiography shows structural or functional cardiac abnormality; natriuretic peptides may be elevated.",
+    "management": "Assess fluid status and arrange condition-directed heart failure treatment; urgent treatment if decompensated.",
+    "disposition": "Same-day ED for severe breathlessness, hypoxia or pulmonary oedema; otherwise prompt GP and cardiac assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult Malignancy (Lymphoma, Colon cancer, Chronic Myeloid Leukaemia)",
+    "features": "Unexplained weight loss, drenching night sweats, persistent nodes, altered bowel habit or iron deficiency.",
+    "discriminator": "Persistent lymphadenopathy suggests lymphoma; bowel symptoms or iron deficiency suggest colorectal cancer; marked leucocytosis may suggest leukaemia.",
+    "tests": "FBC and targeted examination; arrange imaging, endoscopy or blood film according to findings.",
+    "expected": "May show a mass, suspicious nodes, iron deficiency or abnormal blood count; normal initial tests do not exclude cancer.",
+    "management": "Expedite diagnostic investigation; treatment depends on cancer type and stage.",
+    "disposition": "Urgent specialist referral for suspicious findings; ED for severe bleeding or acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal Insufficiency (Addison's)",
+    "features": "Weight loss, postural dizziness, nausea, salt craving or hyperpigmentation.",
+    "discriminator": "Hypotension and hyperpigmentation with possible hyponatraemia or hyperkalaemia.",
+    "tests": "Electrolytes and morning cortisol if stable; stimulation testing as directed by endocrinology.",
+    "expected": "Low cortisol with compatible electrolyte abnormalities; confirmation may require stimulation testing.",
+    "management": "If adrenal crisis is suspected, give hydrocortisone 100 mg IV or IM immediately and arrange emergency transfer; do not wait for test results.",
+    "disposition": "Call 000 for suspected crisis; prompt endocrinology assessment for stable suspected disease."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Endocarditis",
+    "features": "Persistent fever, sweats or malaise, especially with a prosthetic valve or injecting drug use.",
+    "discriminator": "Fever with a new regurgitant murmur, embolic signs or relevant cardiac risk.",
+    "tests": "Multiple blood cultures and echocardiography.",
+    "expected": "Positive blood cultures and/or valvular vegetation.",
+    "management": "Arrange urgent hospital assessment and intravenous antimicrobial treatment guided by cultures and specialist advice.",
+    "disposition": "Same-day ED assessment; call 000 if septic or unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myasthenia Gravis",
+    "features": "Fluctuating ptosis, diplopia, dysarthria or limb weakness.",
+    "discriminator": "True muscle weakness worsens with repeated use and improves with rest.",
+    "tests": "Acetylcholine receptor antibodies and specialist neurophysiology.",
+    "expected": "Positive antibodies or a characteristic neuromuscular transmission abnormality; negative antibodies do not exclude disease.",
+    "management": "Arrange neurologist-directed treatment; assess swallowing and breathing.",
+    "disposition": "Urgent neurology referral; ED immediately for breathing difficulty or significant swallowing weakness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous sulfate",
+    "dose": "65 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or alternate days",
+    "duration": "Individualise to haemoglobin response and iron-store replenishment",
+    "adverse": "Nausea, constipation and dark stools",
+    "contraindications": "Iron overload or hypersensitivity",
+    "monitoring": "Haemoglobin response and ferritin; identify the cause of deficiency",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "levothyroxine",
+    "dose": "25–50 micrograms in an older adult; individualise, especially with cardiac disease",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Usually long term",
+    "adverse": "Excess dosing may cause palpitations, insomnia and bone loss",
+    "contraindications": "Untreated adrenal insufficiency",
+    "monitoring": "TSH approximately 6–8 weeks after dose changes; separate from iron by at least 4 hours",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "escitalopram",
+    "dose": "10 mg for an appropriate adult",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise to response and relapse risk",
+    "adverse": "Nausea, sexual dysfunction and initial agitation",
+    "contraindications": "Concurrent monoamine oxidase inhibitor or known QT prolongation",
+    "monitoring": "Mood, suicide risk, adverse effects and interactions; review within 1–2 weeks",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg with food initially; titrate to tolerance",
+    "route": "oral",
+    "frequency": "daily initially",
+    "duration": "Long term if effective and tolerated",
+    "adverse": "Diarrhoea, nausea and rare lactic acidosis",
+    "contraindications": "eGFR below 30 mL/min/1.73 m²",
+    "monitoring": "Renal function, HbA1c and B12 when clinically indicated",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg",
+    "route": "intravenous or intramuscular",
+    "frequency": "immediately for suspected adrenal crisis",
+    "duration": "Initial emergency dose; subsequent treatment in hospital",
+    "adverse": "Hyperglycaemia and fluid retention",
+    "contraindications": "Do not withhold for suspected adrenal crisis because of relative contraindications",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response",
+    "source": "Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, sudden confusion or new focal neurological deficit.",
+    "Call 000 for suspected adrenal crisis with collapse or severe hypotension; give emergency hydrocortisone if available.",
+    "Attend ED immediately for significant active bleeding, severe weakness affecting breathing or swallowing, or imminent self-harm risk."
+   ],
+   "amber": [
+    "Arrange prompt medical review for unexplained weight loss, persistent fever or drenching sweats, new lumps, worsening breathlessness or progressive weakness.",
+    "Seek same-day assessment for vomiting or dehydration with marked thirst and polyuria, or suspected endocarditis.",
+    "Do not drive while sleepy; arrange prompt assessment if sleepiness affects driving or safety-critical work."
+   ],
+   "green": [
+    "Review initial results and functional impact with the GP within 2–4 weeks, sooner if symptoms worsen.",
+    "Keep a brief sleep and activity diary; if activity causes a delayed crash, pace rather than push through.",
+    "Normal initial tests do not make fatigue unreal; return if it persists or new symptoms develop."
+   ]
+  },
+  "pearls": [
+   "Fatigue, sleepiness and objective muscle weakness are different symptoms and guide different investigations.",
+   "Investigate the cause of iron deficiency even when haemoglobin is normal; ferritin can be misleadingly normal during inflammation.",
+   "ME/CFS requires characteristic symptoms including post-exertional malaise; normal blood tests alone do not establish the diagnosis.",
+   "Do not prescribe fixed incremental exercise increases for post-exertional malaise.",
+   "Weight loss and night sweats need prompt assessment, but do not alone require an ambulance in an otherwise stable patient.",
+   "The existing sheet gives conflicting elemental iron content for ferrous sulfate 325 mg; check the actual product label before prescribing."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Iron Deficiency (with or without anaemia)",
+    "clue": "Ask about feeding and weight gain; reduced responsiveness or fever under 3 months requires urgent emergency assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Iron Deficiency (with or without anaemia), Depression or Anxiety, Inadequate sleep/Lifestyle burnout",
+    "clue": "Ask confidentially about heavy periods, school function, sleep and self-harm."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Iron Deficiency (with or without anaemia), Hypothyroidism, Depression or Anxiety",
+    "clue": "Ask about bleeding, sleep and mood; assess urgently for severe symptoms or self-harm risk."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Chronic Heart Failure, Occult Malignancy (Lymphoma, Colon cancer, Chronic Myeloid Leukaemia), Hypothyroidism",
+    "clue": "Ask about functional decline, exertional breathlessness and weight loss; start thyroid replacement cautiously if cardiac disease is present."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Endocarditis",
+    "clue": "Persistent fever or a new murmur warrants same-day hospital assessment and blood cultures."
+   },
+   {
+    "variant": "People with restrictive diets",
+    "ddx": "Iron Deficiency (with or without anaemia), Vitamin B12 deficiency",
+    "clue": "Ask about dietary intake and supplements; check ferritin or B12 when clinically indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fatigue start, was onset sudden or gradual, and is it constant or fluctuating?",
+    "why": "Establishes duration, trajectory and urgency."
+   },
+   {
+    "area": "Character",
+    "q": "Do you feel sleepy, generally exhausted, short of breath, or actually weak when using muscles?",
+    "why": "Distinguishes sleepiness, fatigue, cardiopulmonary limitation and neuromuscular weakness."
+   },
+   {
+    "area": "Function",
+    "q": "What can you no longer do at work, home, school or when driving?",
+    "why": "Measures impairment and identifies immediate safety concerns."
+   },
+   {
+    "area": "Sleep",
+    "q": "How many hours do you sleep, is it refreshing, and has anyone noticed snoring, pauses or gasping?",
+    "why": "Identifies insufficient sleep and possible sleep apnoea."
+   },
+   {
+    "area": "Exertion",
+    "q": "Does physical or mental activity cause a delayed worsening, and how long does recovery take?",
+    "why": "Identifies post-exertional malaise and guides pacing."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "Have you felt persistently low, lost interest, felt excessively worried, or had thoughts of self-harm?",
+    "why": "Screens for mood symptoms and immediate safety needs."
+   },
+   {
+    "area": "Systemic red flags",
+    "q": "Have you had unexplained weight loss, persistent fever, drenching night sweats or new lumps?",
+    "why": "Identifies possible malignancy or chronic infection."
+   },
+   {
+    "area": "Cardiorespiratory",
+    "q": "Do you get chest pain, exertional breathlessness, palpitations, ankle swelling or breathlessness lying flat?",
+    "why": "Identifies cardiac disease, anaemia or urgent cardiopulmonary illness."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Are periods heavy, or have you noticed black tarry stools, visible blood or a change in bowel habit?",
+    "why": "Identifies blood loss and possible gastrointestinal pathology."
+   },
+   {
+    "area": "Endocrine and metabolic",
+    "q": "Have you noticed thirst, frequent urination, cold intolerance, constipation, dizziness on standing or salt craving?",
+    "why": "Targets diabetes, thyroid disease and adrenal insufficiency."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Do you have tingling, imbalance, drooping eyelids, double vision or difficulty swallowing?",
+    "why": "Identifies B12 deficiency or fatigable neuromuscular weakness."
+   },
+   {
+    "area": "Diet and gastrointestinal symptoms",
+    "q": "What do you usually eat, and have you had dietary restriction, diarrhoea, bloating or prior bowel surgery?",
+    "why": "Assesses nutritional deficiency and malabsorption."
+   },
+   {
+    "area": "Infection and exposure",
+    "q": "Did symptoms follow an infection, and are there relevant travel, sexual, occupational or injecting exposures?",
+    "why": "Guides targeted infection testing rather than indiscriminate screening."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed, over-the-counter or recreational substances do you use, including sleep aids, alcohol and caffeine?",
+    "why": "Identifies sedation, disrupted sleep and medication effects."
+   }
+  ]
+ }
 }

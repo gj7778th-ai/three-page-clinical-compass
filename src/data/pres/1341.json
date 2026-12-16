@@ -904,5 +904,432 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange early discussion with a paediatric organ-failure or transplant service; causes may include congenital or inherited disease, and deterioration can be rapid. Parents or guardians usually provide consent, with specialist support for complex decisions."
+  },
+  {
+   "group": "Children",
+   "advice": "Refer to a paediatric specialist for assessment of transplant suitability, growth, nutrition and developmental needs. Include the child in discussions in a developmentally appropriate way and obtain consent from a parent or guardian as required."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the young person in confidential, age-appropriate discussions about treatment, fertility, adherence and transition to adult services. Assess capacity to consent according to the decision and applicable law."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Discuss pregnancy plans or an existing pregnancy promptly with the organ specialist and a high-risk obstetric team, as organ failure and transplant medicines can affect both parent and baby. Review medicines and breastfeeding plans with specialists; do not stop immunosuppression without advice."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assessment should consider frailty, function, comorbidities, cognition and the person's goals rather than age alone. Review medicines and social support while arranging specialist assessment of transplant suitability."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including involvement of an Aboriginal and Torres Strait Islander health worker or liaison officer if the patient wishes. Discuss impacts of travel, time away from Country, family and community, and support for accommodation and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter for transplant discussions and consent rather than relying on family members. Ask about practical barriers, including health-system navigation, Medicare or other coverage, and access to ongoing medicines and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate early with the transplant centre about telehealth, travel, accommodation and timely transfer if the patient's condition deteriorates. Discuss how the patient can be contacted and reach the centre quickly if an organ becomes available."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication aids, and offer supported decision-making or involve a substitute decision-maker where legally required. Assess transport, carer support and assistance needed for investigations and post-transplant care without assuming disability precludes transplantation."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns, and ask whom they want involved in decisions and support. Discuss relevant anatomy, medicines, fertility and sexual health without assumptions; HIV status alone does not automatically exclude transplant assessment."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Advanced kidney failure, Decompensated cirrhosis, Bone marrow failure",
+   "clue": "Congenital or inherited disease may underlie organ failure; discuss early with a paediatric specialist and transplant service.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Reversible acute kidney injury, Decompensated cirrhosis",
+   "clue": "Pregnancy-related acute organ dysfunction needs urgent obstetric and organ-specialist assessment; review potentially teratogenic medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Decompensated cirrhosis",
+   "clue": "Ask about hepatitis and tuberculosis exposure; use an accredited interpreter and arrange centre-directed infection screening.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which organ is failing, and has a specialist already discussed transplantation?",
+    "answers": [
+     {
+      "answer": "Kidney failure or dialysis",
+      "pointsTo": "Advanced kidney failure",
+      "why": "Clarifies the nephrology and kidney transplant pathway."
+     },
+     {
+      "answer": "Cirrhosis with ascites or encephalopathy",
+      "pointsTo": "Decompensated cirrhosis",
+      "why": "Prior complications indicate advanced liver disease."
+     },
+     {
+      "answer": "Heart failure with recurrent admissions",
+      "pointsTo": "Advanced heart failure",
+      "why": "Recurrent decompensation warrants specialist assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you suddenly more breathless, confused, bleeding, passing very little urine, or feverish?",
+    "answers": [
+     {
+      "answer": "Severe breathlessness, confusion, major bleeding or collapse",
+      "pointsTo": "Immediate organ decompensation",
+      "why": "Emergency stabilisation takes priority over outpatient referral."
+     },
+     {
+      "answer": "Fever or rigors, especially with a line",
+      "pointsTo": "Sepsis",
+      "why": "Infection can rapidly worsen organ failure."
+     }
+    ]
+   },
+   {
+    "q": "Has a living donor offered, and can they discuss their decision privately?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Independent living-donor assessment",
+      "why": "Donation must be voluntary; the donor may withdraw confidentially."
+     }
+    ]
+   },
+   {
+    "q": "What might make appointments, treatment or travel difficult?",
+    "answers": [
+     {
+      "answer": "Transport, housing, cost, caring or medicine difficulties",
+      "pointsTo": "Transplant social work and care coordination",
+      "why": "Practical support can address barriers without delaying referral."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, electrolytes, creatinine and bicarbonate",
+    "why": "Assess anaemia, kidney function, potassium and acid-base status.",
+    "positive": "Anaemia, rising creatinine, hyperkalaemia or low bicarbonate.",
+    "changes": "Urgent abnormalities require same-day specialist or emergency assessment."
+   },
+   {
+    "test": "Liver biochemistry, albumin and INR",
+    "why": "Assess liver injury and synthetic function.",
+    "positive": "Raised bilirubin or INR and low albumin.",
+    "changes": "Supports liver disease staging; acute encephalopathy or bleeding requires emergency care."
+   },
+   {
+    "test": "Echocardiogram",
+    "why": "Characterise cardiac structure and function in suspected advanced heart failure.",
+    "positive": "Reduced ventricular systolic function or significant structural disease.",
+    "changes": "Guides heart failure treatment and transplant service assessment."
+   },
+   {
+    "test": "Spirometry and oxygen assessment",
+    "why": "Objectively assess severity of established chronic lung disease.",
+    "positive": "Persistent airflow obstruction and, in advanced disease, hypoxaemia.",
+    "changes": "Supports lung specialist referral and oxygen assessment."
+   },
+   {
+    "test": "Blood cultures and serum lactate in hospital when sepsis is suspected",
+    "why": "Identify bloodstream infection and assess severity without delaying treatment.",
+    "positive": "Pathogen growth or elevated lactate.",
+    "changes": "Guides antimicrobial treatment, source control and escalation."
+   },
+   {
+    "test": "HBV, HCV and HIV serology, with further testing directed by the transplant team",
+    "why": "Identify infections needing treatment or a transplant-specific prevention plan.",
+    "positive": "Positive infection markers confirmed with appropriate follow-up testing.",
+    "changes": "Coordinate infectious diseases and transplant care; a positive result is not automatically an exclusion."
+   },
+   {
+    "test": "Blood group, HLA typing and antibody testing",
+    "why": "Assess donor compatibility and sensitisation when requested by the transplant centre.",
+    "positive": "HLA antibodies or donor-specific antibodies.",
+    "changes": "The centre plans matching and crossmatching."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Advanced kidney failure",
+    "features": "Progressive loss of kidney function, pruritus, nausea, fluid retention or dialysis dependence.",
+    "discriminator": "Persistently reduced kidney function or an established dialysis history.",
+    "tests": "Creatinine, eGFR, potassium, bicarbonate and urine ACR if producing urine.",
+    "expected": "Markedly reduced eGFR; potassium may be raised and bicarbonate low.",
+    "management": "Continue prescribed dialysis; for symptomatic fluid overload with residual urine, specialist-directed furosemide 20–80 mg orally daily may be used.",
+    "disposition": "Refer to nephrology and the kidney transplant service; GP review within days to two weeks. Severe hyperkalaemia symptoms or acute pulmonary oedema: ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Decompensated cirrhosis",
+    "features": "Ascites, jaundice, muscle wasting, variceal bleeding or encephalopathy.",
+    "discriminator": "Prior ascites, encephalopathy or variceal bleeding indicates decompensation.",
+    "tests": "Bilirubin, albumin, INR and liver ultrasound.",
+    "expected": "Raised bilirubin or INR, low albumin and cirrhotic morphology or ascites.",
+    "management": "For established encephalopathy, specialist-directed lactulose 15–30 mL orally two to three times daily, titrated to 2–3 soft stools daily; avoid dehydration.",
+    "disposition": "Refer to hepatology and a liver transplant service; GP review within days. New confusion or gastrointestinal bleeding: ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Advanced heart failure",
+    "features": "Orthopnoea, exertional breathlessness, oedema and recurrent heart failure admissions.",
+    "discriminator": "Persistent symptoms despite optimised heart failure treatment.",
+    "tests": "ECG and echocardiogram.",
+    "expected": "Echocardiogram may show reduced ventricular function or significant structural disease.",
+    "management": "Continue specialist-directed heart failure therapy; for congestion, furosemide 20–80 mg orally daily may be used with renal and electrolyte monitoring.",
+    "disposition": "Refer to an advanced heart failure service; GP review within days. Pulmonary oedema, shock or severe chest pain: ED by ambulance."
+   },
+   {
+    "tier": "common",
+    "condition": "End-stage lung disease",
+    "features": "Severe exercise limitation, chronic hypoxaemia or recurrent exacerbations in established lung disease.",
+    "discriminator": "Progressive breathlessness despite optimised disease-specific treatment.",
+    "tests": "Spirometry, oxygen assessment and chest imaging appropriate to the underlying disease.",
+    "expected": "Severe airflow obstruction in COPD or imaging evidence of advanced fibrosis in fibrotic disease; hypoxaemia may be present.",
+    "management": "Optimise disease-specific inhaled treatment and pulmonary rehabilitation; prescribe oxygen only after appropriate assessment.",
+    "disposition": "Refer to respiratory and lung transplant services; GP review within days to two weeks. Severe respiratory distress: ED by ambulance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Type 1 diabetes requiring pancreas transplant assessment",
+    "features": "Type 1 diabetes with severe recurrent hypoglycaemia or advanced diabetic kidney failure.",
+    "discriminator": "Recurrent severe hypoglycaemia despite specialist diabetes management, or consideration of simultaneous kidney-pancreas transplantation.",
+    "tests": "Glucose records, HbA1c and kidney function.",
+    "expected": "Documented severe hypoglycaemic episodes or advanced kidney impairment.",
+    "management": "Continue individualised insulin and glucose monitoring; arrange specialist review of hypoglycaemia prevention.",
+    "disposition": "Refer to endocrinology and the transplant centre; review promptly after severe hypoglycaemia. Persistent altered consciousness: call 000."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bone marrow failure",
+    "features": "Fatigue, recurrent infections, bruising or bleeding with reduced blood counts.",
+    "discriminator": "Cytopenias involving one or more blood cell lines.",
+    "tests": "FBC, blood film and specialist-directed bone marrow examination.",
+    "expected": "Cytopenias with marrow findings defining the underlying disorder.",
+    "management": "Haematology-directed supportive care and assessment for allogeneic stem cell transplantation.",
+    "disposition": "Urgent haematology referral; fever with suspected neutropenia, major bleeding or instability: ED immediately."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chronic intestinal failure",
+    "features": "Persistent malabsorption, weight loss, dehydration or dependence on parenteral nutrition.",
+    "discriminator": "Inability to maintain hydration or nutrition through the gut despite specialist support.",
+    "tests": "Electrolytes, magnesium, weight trend and specialist nutritional assessment.",
+    "expected": "Electrolyte depletion, weight loss or documented dependence on intravenous nutrition.",
+    "management": "Continue specialist-managed fluid and nutrition support and central-line care.",
+    "disposition": "Refer to an intestinal failure service for transplant assessment when indicated; fever or rigors with a central line: ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Fever or hypothermia, rigors, confusion, hypotension or a suspected infected line.",
+    "discriminator": "Acute systemic illness with an infection source and signs of organ dysfunction.",
+    "tests": "Blood cultures, lactate and source-directed tests in hospital.",
+    "expected": "Pathogen growth or elevated lactate may be present; normal results do not exclude sepsis.",
+    "management": "Arrange immediate hospital treatment with prompt antimicrobials and source control; do not delay transfer for tests.",
+    "disposition": "Call 000 for suspected sepsis with instability or altered consciousness; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active or recurrent malignancy",
+    "features": "New focal lump, unexplained bleeding, progressive weight loss or recurrence symptoms.",
+    "discriminator": "A new focal cancer symptom or relevant previous cancer history.",
+    "tests": "Site-specific imaging, biopsy or other investigations guided by the suspected cancer.",
+    "expected": "Suspicious lesion with malignant histology if confirmed.",
+    "management": "Arrange cancer-specific investigation and treatment; discuss implications with the transplant team.",
+    "disposition": "Urgent referral according to the suspected cancer pathway; GP review of results within one to two weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Reversible acute kidney injury",
+    "features": "Recent rise in creatinine after dehydration, obstruction or an acute illness.",
+    "discriminator": "A rapid change from previous kidney function suggests an acute, potentially reversible component.",
+    "tests": "Serial creatinine and electrolytes, urinalysis and renal ultrasound if obstruction is suspected.",
+    "expected": "Recent creatinine rise; ultrasound may show urinary tract obstruction.",
+    "management": "Treat the cause, review nephrotoxins and arrange urgent relief of obstruction when present.",
+    "disposition": "Same-day hospital assessment for severe injury, anuria, hyperkalaemia or obstruction with systemic illness; otherwise urgent nephrology advice."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced organ dysfunction",
+    "features": "Deterioration after a medicine, dose change or complementary product, with the pattern depending on the affected organ.",
+    "discriminator": "Temporal relationship between exposure and abnormal organ tests.",
+    "tests": "Medicine reconciliation and targeted kidney, liver or blood count testing.",
+    "expected": "A new abnormality consistent with the suspected exposure; improvement after withdrawal can support the diagnosis.",
+    "management": "Withhold the suspected harmful agent when clinically appropriate and seek specialist or poisons advice; do not stop essential treatment without a plan.",
+    "disposition": "Same-day assessment for severe injury or suspected overdose; otherwise GP review within days with repeat tests."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression or adjustment disorder",
+    "features": "Persistent low mood, loss of interest, sleep disturbance or withdrawal during serious illness.",
+    "discriminator": "Psychological symptoms and functional impairment persist beyond fatigue attributable to organ disease.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment identifies depressive or adjustment symptoms and their effect on function.",
+    "management": "Offer psychological support and a mental health treatment plan; select any medicine with attention to organ function and interactions.",
+    "disposition": "GP review within one to two weeks; immediate crisis or ED assessment for imminent self-harm risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "furosemide",
+    "dose": "20–80 mg, individualised to indication and response",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "ongoing if indicated; reassess",
+    "adverse": "Dehydration, hypotension, electrolyte disturbance and acute kidney injury.",
+    "contraindications": "Severe hypovolaemia; anuria without response.",
+    "monitoring": "Weight, blood pressure, electrolytes and creatinine.",
+    "source": "Therapeutic Guidelines; confirm indication-specific dosing in the current edition."
+   },
+   {
+    "drug": "lactulose",
+    "dose": "15–30 mL; titrate to 2–3 soft stools daily",
+    "route": "oral",
+    "frequency": "two to three times daily",
+    "duration": "As directed for hepatic encephalopathy",
+    "adverse": "Diarrhoea, bloating, cramps and dehydration.",
+    "contraindications": "Bowel obstruction or galactosaemia.",
+    "monitoring": "Mental state, stool frequency, hydration and electrolytes.",
+    "source": "Therapeutic Guidelines; specialist-directed hepatic encephalopathy treatment."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, new confusion, major bleeding or suspected sepsis with instability.",
+    "Fever with suspected neutropenia, an infected central line or rigors requires immediate ED assessment.",
+    "Seek emergency assessment for anuria with acute illness or suspected severe hyperkalaemia."
+   ],
+   "amber": [
+    "Seek same-day advice for worsening urine output, new fever, increasing jaundice, rapid fluid accumulation or worsening breathlessness.",
+    "Contact the treating team promptly about a new cancer diagnosis, pregnancy or difficulty attending dialysis or essential treatment."
+   ],
+   "green": [
+    "Keep dialysis and specialist appointments, take medicines as agreed and bring an updated medicine list.",
+    "Contact the transplant service if contact details change; follow the agreed call-up and after-hours plan."
+   ]
+  },
+  "pearls": [
+   "Referral initiates specialist assessment; it does not guarantee listing or an organ offer. Do not delay referral while completing every investigation.",
+   "Frailty, malnutrition, substance use and practical barriers merit support and individual assessment, not automatic exclusion.",
+   "A living donor needs independent assessment and may withdraw confidentially.",
+   "Review vaccination and dental care before immunosuppression with the transplant team and Australian Immunisation Handbook.",
+   "Avoid NSAIDs in advanced kidney disease, heart failure and decompensated cirrhosis unless specifically advised."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Advanced kidney failure, Decompensated cirrhosis, Bone marrow failure",
+    "clue": "Congenital or inherited disease may underlie organ failure; discuss early with a paediatric specialist and transplant service."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Reversible acute kidney injury, Decompensated cirrhosis",
+    "clue": "Pregnancy-related acute organ dysfunction needs urgent obstetric and organ-specialist assessment; review potentially teratogenic medicines."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Decompensated cirrhosis",
+    "clue": "Ask about hepatitis and tuberculosis exposure; use an accredited interpreter and arrange centre-directed infection screening."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "Which organ is failing, what cause and stage were you told, and who made the diagnosis?",
+    "why": "Identifies the correct specialist pathway."
+   },
+   {
+    "area": "Course",
+    "q": "How quickly have symptoms or blood tests changed, and have you recently been admitted?",
+    "why": "Distinguishes planned assessment from acute deterioration."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "How far can you walk, and do you have breathlessness at rest, orthopnoea, chest pain, fainting or rapidly increasing swelling?",
+    "why": "Identifies cardiopulmonary decompensation and functional impact."
+   },
+   {
+    "area": "Kidney function",
+    "q": "Has urine output changed, and do you have nausea, itching or difficulty completing dialysis?",
+    "why": "Identifies uraemia, fluid problems and dialysis barriers."
+   },
+   {
+    "area": "Liver complications",
+    "q": "Have you developed jaundice, abdominal swelling, confusion, vomiting blood or black stools?",
+    "why": "Screens for decompensated liver disease and emergency complications."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, cough, urinary symptoms, dental infection or redness or pain around a line?",
+    "why": "Identifies an infection source requiring prompt treatment."
+   },
+   {
+    "area": "Previous care",
+    "q": "What treatments have you received, including dialysis, oxygen, drainage procedures, transfusions or prior transplantation?",
+    "why": "Clarifies disease severity, prior treatment and possible sensitisation."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, over-the-counter drugs, supplements or herbal products do you take, and has anything recently changed?",
+    "why": "Identifies toxicity, interactions and the need for organ-specific dose adjustment."
+   },
+   {
+    "area": "Comorbidity and cancer",
+    "q": "Have you had cancer, heart or lung disease, diabetes, or new lumps, bleeding or unexplained weight loss?",
+    "why": "Identifies conditions needing investigation alongside transplant assessment."
+   },
+   {
+    "area": "Infection exposure",
+    "q": "Have you had hepatitis, HIV, tuberculosis exposure, previous transfusions, or relevant overseas residence or travel?",
+    "why": "Directs transplant infection screening and prevention."
+   },
+   {
+    "area": "Function and nutrition",
+    "q": "Can you manage meals, shopping, stairs and medicines independently, and have you lost weight, muscle or had falls?",
+    "why": "Identifies frailty and opportunities for nutrition and rehabilitation support."
+   },
+   {
+    "area": "Substance use and mood",
+    "q": "Do you smoke, drink alcohol or use other drugs, and how are you coping emotionally?",
+    "why": "Offers non-judgemental cessation, addiction and mental health support."
+   },
+   {
+    "area": "Access and support",
+    "q": "What help do you have with transport, housing, costs, caring responsibilities, appointments and taking medicines?",
+    "why": "Identifies practical support needed before and after transplant."
+   },
+   {
+    "area": "Donor and reproductive history",
+    "q": "Has anyone offered living donation, and are pregnancy, pregnancy plans or previous pregnancies relevant?",
+    "why": "Supports independent donor assessment, safe planning and sensitisation history."
+   }
+  ]
  }
 }

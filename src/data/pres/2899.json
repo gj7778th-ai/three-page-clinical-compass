@@ -364,6 +364,26 @@
   {
    "group": "Pregnant Women",
    "advice": "Severe peripartum haemorrhage is a leading cause of maternal mortality in Jehovah's Witnesses. Create a formal multidisciplinary birth plan by 28 weeks detailing acceptable fractions, prophylactic cell salvage, and early surgical thresholds (e.g., Bakri balloon, embolisation, hysterectomy)."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess decision-making capacity for the specific decision without assuming it is impaired by age, and check for a valid advance care directive. Review anaemia and medicines that increase bleeding risk, and document which blood products or alternatives the patient accepts."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker or trusted family member in discussing blood refusal and alternatives. Do not assume that cultural identity determines the patient's religious beliefs or treatment choices."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified healthcare interpreter to discuss the risks of refusing transfusion and the acceptability of specific blood products and alternatives. Avoid relying on family members to interpret consent discussions, and document the patient's own choices."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Document the patient's choices early and agree on a bleeding-management and transfer plan with the receiving service. Check local access to acceptable blood-conservation measures and alternatives, as well as transport time in an emergency."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making to help the patient express their choices; do not assume disability means a lack of capacity. If capacity is impaired, check for an applicable advance care directive and follow the relevant state or territory substitute decision-making requirements."
   }
  ],
  "patientEducation": [
@@ -459,9 +479,14 @@
    {
     "sign": "Severe conjunctival and sublingual pallor",
     "suggests": "Severe anaemia (Hb <70 g/L)",
-    "sn": "Sn 60-70%",
-    "sp": "Sp 85-90%",
-    "lr": "LR+ 5.2"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 60-70%",
+     "sp": "Sp 85-90%",
+     "lr": "LR+ 5.2"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Resting tachycardia (>100 bpm) with wide pulse pressure",
@@ -704,5 +729,201 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish the request",
+    "ask": "Is this decision for you or for a child, and is there an upcoming procedure or an immediate concern?"
+   },
+   {
+    "step": "Understand personal boundaries",
+    "ask": "Which blood components, fractions or procedures would you accept, decline or like more information about?"
+   },
+   {
+    "step": "Agree on a plan",
+    "ask": "How would you like your choices documented and shared with your treating teams?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The sheet assumes all Jehovah's Witnesses make identical choices.",
+    "need": "Record the individual patient's decisions without stereotyping.",
+    "solution": "Discuss each relevant component, fraction and procedure separately, including any conditions."
+   },
+   {
+    "issue": "The sheet overstates legal rules for children and adolescents.",
+    "need": "Apply the law of the relevant state or territory to the circumstances.",
+    "solution": "Seek urgent senior and legal advice when a child's essential treatment is disputed; do not assume a court order or second opinion is always required."
+   },
+   {
+    "issue": "The sheet implies a signed directive is needed for an adult refusal to be binding.",
+    "need": "Recognise a current, informed refusal by an adult with decision-making capacity.",
+    "solution": "Document the discussion and offer advance care planning for future loss of capacity."
+   },
+   {
+    "issue": "The sheet uses a cognitive score as proof of capacity and includes unsupported accuracy figures.",
+    "need": "Use a decision-specific approach and avoid unsupported claims.",
+    "solution": "Remove the score-based claim and unverified figures; support the person to understand and communicate their decision."
+   },
+   {
+    "issue": "The sheet presents fixed treatment plans and targets as universal.",
+    "need": "Avoid promises that alternatives eliminate risk or suit everyone.",
+    "solution": "Replace blanket recommendations with individual specialist planning and clear discussion of limits."
+   },
+   {
+    "issue": "The sheet uses judgmental language about parents.",
+    "need": "Maintain respectful communication while protecting the child's interests.",
+    "solution": "Remove inflammatory wording and explain legal processes without blame."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect an informed adult refusal",
+    "detail": "A capable adult may refuse transfusion, even if refusal may result in death. Document the decision and its scope.",
+    "source": "Hunter and New England Area Health Service v A [2009] NSWSC 761"
+   },
+   {
+    "duty": "Support a voluntary decision",
+    "detail": "Offer a private discussion, accessible information and a qualified interpreter if needed; do not assume family or religious representatives speak for the patient.",
+    "source": "RACGP, Informed consent"
+   },
+   {
+    "duty": "Consider prior wishes",
+    "detail": "If the person cannot decide, check for an applicable advance care directive and follow the relevant jurisdiction's law and substitute decision-making framework.",
+    "source": "Hunter and New England Area Health Service v A [2009] NSWSC 761"
+   },
+   {
+    "duty": "Protect a child while respecting the family",
+    "detail": "In a dispute about essential care, seek senior and jurisdiction-specific legal advice promptly; emergency powers and court processes vary.",
+    "source": "Royal Children's Hospital Melbourne, clinical guidance on refusal of blood products"
+   },
+   {
+    "duty": "Coordinate continuity",
+    "detail": "With the patient's consent, communicate the agreed plan to relevant teams and arrange timely handover if a clinician cannot provide the requested care.",
+    "source": "RACGP, Informed consent"
+   }
+  ],
+  "sampleWording": [
+   "Thank you for telling me. I will listen to your own choices and make sure the team knows them.",
+   "Some decisions are personal. Could we go through what you would accept, decline or want more time to consider?",
+   "Would you like a few minutes to discuss this privately, or would you prefer someone you trust to join us?",
+   "If this concerns a child, the law can differ from the rules for adults. We can seek advice together about the situation."
+  ],
+  "documents": [
+   "Patient's current advance care directive or refusal document, if available",
+   "Blood refusal card or written statement of individual choices",
+   "Record of the discussion, including accepted, declined and undecided options",
+   "Applicable appointment of a substitute decision-maker",
+   "Agreed plan and handover to the treating team"
+  ],
+  "actions": [
+   {
+    "action": "Clarify and document the person's choices and any conditions; offer private discussion and communication support.",
+    "who": "GP and patient",
+    "when": "At this consultation"
+   },
+   {
+    "action": "Check existing documents and offer state- or territory-specific advance care planning information.",
+    "who": "GP and patient",
+    "when": "At this consultation or planned follow-up"
+   },
+   {
+    "action": "Share the agreed plan with the treating service and offer liaison committee involvement only with the patient's permission.",
+    "who": "GP, patient and treating team",
+    "when": "Before any planned procedure"
+   },
+   {
+    "action": "Obtain senior and local legal advice if a child's essential care is disputed.",
+    "who": "Treating team",
+    "when": "Promptly; urgently if care is time-critical"
+   },
+   {
+    "action": "Review the plan and document any change in preference.",
+    "who": "GP and patient",
+    "when": "When circumstances or preferences change"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like help with today: documenting your wishes, planning a procedure or discussing someone else's care?",
+    "why": "Defines the task."
+   },
+   {
+    "area": "Person concerned",
+    "q": "Is this decision for you, your child or another person you support?",
+    "why": "Identifies whose choices and legal framework apply."
+   },
+   {
+    "area": "Timing",
+    "q": "Is there a planned procedure, pregnancy or other situation prompting this discussion, and when is it expected?",
+    "why": "Sets the planning timeframe."
+   },
+   {
+    "area": "Course of decisions",
+    "q": "Have your preferences changed since you last discussed or documented them?",
+    "why": "Checks that records reflect current wishes."
+   },
+   {
+    "area": "Components",
+    "q": "Which blood components do you personally decline or accept?",
+    "why": "Avoids assuming a uniform position."
+   },
+   {
+    "area": "Fractions",
+    "q": "Are there blood-derived fractions you would accept, decline or prefer to consider further?",
+    "why": "Identifies individual choices and uncertainties."
+   },
+   {
+    "area": "Procedures",
+    "q": "What are your wishes about procedures involving your own blood, and do any conditions matter to you?",
+    "why": "Captures procedure-specific boundaries."
+   },
+   {
+    "area": "Limits",
+    "q": "Would your decisions remain the same if clinicians considered transfusion necessary to prevent death?",
+    "why": "Clarifies scope in an emergency."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you already been told about the risks and available alternatives, and what would you like explained differently?",
+    "why": "Identifies information needs."
+   },
+   {
+    "area": "Previous discussions",
+    "q": "Have you discussed these choices with a hospital team before, and was a plan recorded?",
+    "why": "Helps locate and reconcile existing plans."
+   },
+   {
+    "area": "Documents",
+    "q": "Do you have a directive, refusal card or other written statement, and where is it kept?",
+    "why": "Helps make relevant documents available."
+   },
+   {
+    "area": "Decision support",
+    "q": "Would you prefer to talk privately, and is anyone you would like involved in supporting your decision?",
+    "why": "Supports a voluntary choice."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, accessible format or more time help you consider the options?",
+    "why": "Makes the discussion accessible."
+   },
+   {
+    "area": "Sharing",
+    "q": "Who may we share your plan with, including your hospital team or a Hospital Liaison Committee?",
+    "why": "Respects privacy and coordinates care."
+   }
+  ],
+  "switchToClinical": [
+   "If there is an immediate life-threatening emergency, call 000 and communicate the person's known wishes to the responding team.",
+   "If essential treatment for a child is urgently disputed, involve the senior treating team and local legal service immediately."
+  ]
  }
 }

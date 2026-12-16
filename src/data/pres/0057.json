@@ -41,10 +41,10 @@
   ],
   "call000": [
    "Severe respiratory distress or impending airway obstruction",
-   "Massive haemoptysis (>100mL in 24 hours)",
+   "Life-threatening haemoptysis: substantial or brisk bleeding, airway compromise, hypoxaemia or circulatory compromise; do not wait for a measured volume threshold.",
    "Sudden onset dyspnoea with pleuritic chest pain",
    "Stridor or audible wheeze with cyanosis",
-   "Signs of tension pneumothorax (tracheal deviation, hypotension)"
+   "Suspected tension pneumothorax: acute respiratory compromise with unilateral markedly reduced air entry; do not wait for tracheal deviation or hypotension, which may be late signs."
   ]
  },
  "history": {
@@ -386,6 +386,26 @@
   {
    "group": "Elderly",
    "advice": "Higher risk of aspiration and CCF. Chronic cough in a smoker is cancer until proven otherwise."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Consider pertussis, which may cause apnoea without a typical whoop. Apnoea, cyanosis, respiratory distress or fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about vaping, smoking and other inhaled exposures. Assess the young person’s capacity to consent and explain the limits of confidentiality."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Consider tuberculosis based on country of origin, exposure and symptoms; arrange appropriate infection precautions and assessment if suspected. Use a professional interpreter rather than relying on family members."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan timely access to chest X-ray, sputum testing and specialist advice where needed, using telehealth when appropriate. Arrange urgent transfer for hypoxia, significant respiratory distress or other concerning deterioration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Consider aspiration or impaired airway clearance, particularly with swallowing difficulties or neuromuscular conditions. Adapt communication and involve a support person with the patient’s consent."
   }
  ],
  "patientEducation": [
@@ -428,7 +448,9 @@
   "RACGP Red Book: Lung Cancer Screening and Smoking Cessation, 2016",
   "Therapeutic Guidelines: Respiratory - Management of Chronic Cough, 2023",
   "AJGP: Chronic cough - A step-by-step diagnostic approach, 2020",
-  "Australian Immunisation Handbook: Pertussis vaccination, 2024"
+  "Australian Immunisation Handbook: Pertussis vaccination, 2024",
+  "NSW Emergency Care Institute. Massive haemoptysis (accessed 2026-12-15). https://aci.health.nsw.gov.au/networks/eci/clinical/tools/respiratory/massive-haemoptysis",
+  "Victorian State Trauma System. Immediately life threatening injuries (accessed 2026-12-15). https://trauma.reach.vic.gov.au/specialist/thoracic-trauma/immediately-life-threatening-injuries/"
  ],
  "presentation": "Doctor, I have had a cough for several weeks.",
  "discriminators": [
@@ -713,6 +735,471 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Viral URTI; post-infectious cough; asthma; polypharmacy; frailty-related causes · Less common: Pneumonia; COPD; bronchiectasis; GORD; atypical infection; multimorbidity",
    "clue": "Must not miss: Lung cancer; tuberculosis; pulmonary embolism; heart failure; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Pertussis (Whooping cough), Pneumonia / Bronchiolitis, Tracheobronchomalacia",
+   "clue": "Apnoea, cyanosis or poor feeding requires urgent assessment; consider nasopharyngeal pertussis PCR.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Foreign body inhalation (especially in children/elderly), Asthma (Cough-variant asthma), Bronchiectasis",
+   "clue": "Ask about sudden choking or persistent wet cough. A normal chest X-ray does not exclude an inhaled foreign body.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Lung Cancer (Primary or metastatic), Heart Failure (Pulmonary congestion), Chronic Bronchitis (COPD), Foreign body inhalation (especially in children/elderly)",
+   "clue": "Ask about smoking, swallowing difficulty and a change in cough; obtain a chest X-ray when cancer is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a high-TB-incidence country",
+   "ddx": "Tuberculosis (TB)",
+   "clue": "Assess exposure history, weight loss, night sweats and haemoptysis; arrange chest X-ray and sputum TB NAAT and culture if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children, particularly in remote communities",
+   "ddx": "Bronchiectasis",
+   "clue": "A wet cough lasting more than four weeks warrants assessment, including chest X-ray and age-appropriate spirometry.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Mining or other work with silica exposure",
+   "ddx": "Interstitial Lung Disease (ILD), Lung Cancer (Primary or metastatic), Tuberculosis (TB)",
+   "clue": "Take a detailed dust-exposure history; consider chest imaging and lung function testing.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the cough start, did it follow an infection, and is it improving, stable or worsening?",
+    "why": "Distinguishes a resolving post-infectious cough from progressive disease."
+   },
+   {
+    "area": "Sudden onset",
+    "q": "Did it begin suddenly while eating, choking or inhaling an object?",
+    "why": "Abrupt onset raises concern for foreign-body aspiration."
+   },
+   {
+    "area": "Cough and sputum",
+    "q": "Is the cough dry or productive? How much sputum is there, and has that changed?",
+    "why": "Daily sputum or recurrent increases can suggest chronic airway disease."
+   },
+   {
+    "area": "Blood",
+    "q": "Have you coughed up blood? How much, how often and when?",
+    "why": "Haemoptysis requires prompt assessment; substantial bleeding threatens the airway."
+   },
+   {
+    "area": "Pattern and triggers",
+    "q": "Is it worse at night, with exercise, cold air, dust or particular environments?",
+    "why": "Variable triggers suggest asthma or an exposure-related cause."
+   },
+   {
+    "area": "Upper airway",
+    "q": "Do you have nasal blockage, sneezing, a runny nose or frequent throat clearing?",
+    "why": "Concurrent rhinitis or rhinosinusitis may contribute to cough."
+   },
+   {
+    "area": "Reflux and swallowing",
+    "q": "Do you get heartburn, sour regurgitation or coughing and choking when eating or drinking?",
+    "why": "Typical reflux symptoms and swallowing-related cough direct different assessments."
+   },
+   {
+    "area": "Breathing and pain",
+    "q": "Are you wheezy or breathless at rest or on exertion? Is there chest pain?",
+    "why": "Identifies respiratory compromise and possible cardiopulmonary disease."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Do you need extra pillows to breathe, wake suddenly breathless or have swollen ankles?",
+    "why": "Orthopnoea, nocturnal breathlessness and oedema suggest heart failure."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, night sweats, unexplained weight loss or persistent hoarseness?",
+    "why": "Raises concern for significant infection or malignancy."
+   },
+   {
+    "area": "Pertussis",
+    "q": "Do coughing fits cause vomiting or a whoop? Has a close contact had a prolonged cough, and are you around young infants?",
+    "why": "Assesses pertussis likelihood and risk to vulnerable contacts."
+   },
+   {
+    "area": "TB and immune risk",
+    "q": "Have you had TB or contact with TB, lived in a high-incidence country, or taken immune-suppressing treatment?",
+    "why": "Identifies risk of TB and other significant infections."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter and complementary medicines do you take, including ACE inhibitors, and when were they started?",
+    "why": "ACE inhibitor cough can begin months after treatment starts."
+   },
+   {
+    "area": "Inhaled exposures",
+    "q": "Do you smoke or vape, or encounter dust, asbestos, fumes, mould or smoke at work or home? Is the cough better away from an exposure?",
+    "why": "Identifies inhaled irritants and occupational patterns."
+   },
+   {
+    "area": "Impact and treatment",
+    "q": "How is the cough affecting sleep, work and daily life? What have you tried and did it help?",
+    "why": "Establishes impact, previous response and priorities for care."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did the cough follow an infection and is it gradually improving?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Post-infectious cough",
+      "why": "A cough can persist for weeks after infection."
+     },
+     {
+      "answer": "No; it is worsening",
+      "pointsTo": "Progressive respiratory or cardiac disease",
+      "why": "Progression warrants reassessment rather than reassurance alone."
+     }
+    ]
+   },
+   {
+    "q": "Is it triggered by exercise, cold air or allergens, or accompanied by wheeze?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma",
+      "why": "Variable symptoms and triggers support objective airway assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there nasal symptoms, heartburn or sour regurgitation?",
+    "answers": [
+     {
+      "answer": "Nasal symptoms and throat clearing",
+      "pointsTo": "Upper-airway cough syndrome",
+      "why": "Rhinitis or rhinosinusitis can contribute to cough."
+     },
+     {
+      "answer": "Heartburn or regurgitation",
+      "pointsTo": "Gastro-oesophageal reflux disease",
+      "why": "Typical reflux symptoms support, but do not prove, an association."
+     }
+    ]
+   },
+   {
+    "q": "Do coughing fits cause vomiting, or has a contact had pertussis?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pertussis",
+      "why": "Paroxysms and post-tussive vomiting are suggestive even without a whoop."
+     }
+    ]
+   },
+   {
+    "q": "Have you coughed up blood or lost weight without trying?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lung cancer, TB or another serious cause",
+      "why": "Prompt assessment is needed; a normal chest X-ray does not exclude cancer."
+     }
+    ]
+   },
+   {
+    "q": "Do you take an ACE inhibitor?",
+    "answers": [
+     {
+      "answer": "Yes, with a persistent dry cough",
+      "pointsTo": "ACE inhibitor-associated cough",
+      "why": "A supervised medication substitution and subsequent improvement support the diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Did coughing start suddenly during a choking episode?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inhaled foreign body",
+      "why": "A normal chest X-ray does not exclude an aspirated object."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry and respiratory observations",
+    "why": "Assess severity and immediate need for escalation.",
+    "positive": "Low oxygen saturation, increased respiratory rate or increased work of breathing.",
+    "changes": "Escalate according to severity and baseline."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Initial imaging for adult chronic cough; arrange earlier for red flags or concerning examination findings.",
+    "positive": "Mass, consolidation, interstitial change, effusion or pulmonary congestion.",
+    "changes": "Direct further imaging, treatment or referral; normal imaging does not exclude serious disease."
+   },
+   {
+    "test": "Spirometry with bronchodilator responsiveness",
+    "why": "Assess for obstructive airway disease.",
+    "positive": "Persistent airflow obstruction or significant bronchodilator responsiveness.",
+    "changes": "Supports COPD or asthma assessment; normal spirometry does not exclude asthma."
+   },
+   {
+    "test": "Pertussis nasopharyngeal PCR",
+    "why": "Test when symptoms or exposure suggest pertussis; sensitivity decreases later in illness.",
+    "positive": "Bordetella pertussis detected.",
+    "changes": "Arrange notification and public health advice; assess treatment, exclusion and contact management."
+   },
+   {
+    "test": "Sputum bacterial culture",
+    "why": "Consider with persistent productive cough, suspected bronchiectasis or a significant exacerbation.",
+    "positive": "A clinically relevant respiratory pathogen is isolated.",
+    "changes": "Guide antimicrobial choice in context; colonisation is possible."
+   },
+   {
+    "test": "Sputum TB nucleic acid amplification and mycobacterial culture",
+    "why": "Investigate suspected pulmonary TB with infection precautions and specialist advice.",
+    "positive": "Mycobacterium tuberculosis complex detected or cultured.",
+    "changes": "Arrange urgent TB service involvement, notification and directed treatment."
+   },
+   {
+    "test": "CT chest",
+    "why": "Characterise suspicious imaging or investigate concern for malignancy, bronchiectasis or interstitial disease.",
+    "positive": "Suspicious lesion, bronchiectasis or interstitial abnormalities.",
+    "changes": "Direct specialist referral and further investigation; select the protocol for the question."
+   },
+   {
+    "test": "ECG, natriuretic peptide and echocardiography",
+    "why": "Consider when breathlessness, orthopnoea, oedema or examination suggests heart failure.",
+    "positive": "Elevated natriuretic peptide or cardiac structural or functional abnormality.",
+    "changes": "Arrange cardiac management or referral according to severity."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-infectious cough",
+    "features": "Cough persists after a respiratory infection and gradually improves.",
+    "discriminator": "Subacute course without progressive symptoms or red flags.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and improving.",
+    "expected": "Improvement over time; no focal findings on assessment.",
+    "management": "Explain expected recovery and avoid irritants.",
+    "disposition": "GP review in 2–4 weeks if not resolving; earlier if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Upper-airway cough syndrome",
+    "features": "Nasal congestion, rhinorrhoea and frequent throat clearing.",
+    "discriminator": "Prominent concurrent rhinitis or rhinosinusitis symptoms.",
+    "tests": "Nasal examination; clinical diagnosis when presentation is typical.",
+    "expected": "Swollen nasal mucosa or nasal discharge.",
+    "management": "For allergic rhinitis, mometasone 100 micrograms per nostril intranasally once daily.",
+    "disposition": "GP review response and technique in 2–4 weeks; ENT referral for persistent unilateral symptoms or refractory disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma, including cough-variant asthma",
+    "features": "Variable cough, sometimes with wheeze or chest tightness.",
+    "discriminator": "Symptoms triggered by exercise, cold air or allergens, often worse overnight.",
+    "tests": "Spirometry with bronchodilator responsiveness; further objective testing if nondiagnostic.",
+    "expected": "Variable airflow obstruction or bronchodilator responsiveness; spirometry can be normal between episodes.",
+    "management": "Confirm diagnosis where possible; use an inhaled corticosteroid-containing regimen and reliever appropriate to age and severity.",
+    "disposition": "GP review control, technique and response in 2–4 weeks; ED for severe acute breathlessness."
+   },
+   {
+    "tier": "common",
+    "condition": "COPD with chronic bronchitis",
+    "features": "Chronic cough and sputum, often with exertional breathlessness and smoking exposure.",
+    "discriminator": "Persistent airflow obstruction after bronchodilator in the appropriate clinical context.",
+    "tests": "Post-bronchodilator spirometry and chest X-ray.",
+    "expected": "Persistent airflow obstruction; X-ray may show hyperinflation or be normal.",
+    "management": "Support smoking cessation, optimise inhaled bronchodilator treatment and offer pulmonary rehabilitation.",
+    "disposition": "GP review after treatment changes in 2–4 weeks; ED for severe exacerbation or respiratory distress."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Cough with heartburn or sour regurgitation, sometimes after meals or lying down.",
+    "discriminator": "Typical reflux symptoms support an association but do not prove cough causation.",
+    "tests": "Clinical diagnosis of typical reflux; investigate dysphagia or other alarm symptoms.",
+    "expected": "Typical heartburn or regurgitation; no routine test is needed for uncomplicated typical symptoms.",
+    "management": "Treat symptomatic reflux; pantoprazole 40 mg orally once daily can be used for an initial trial.",
+    "disposition": "GP review in 4–8 weeks; urgent assessment for progressive dysphagia or gastrointestinal bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "ACE inhibitor-associated cough",
+    "features": "Persistent dry cough during ACE inhibitor treatment.",
+    "discriminator": "Cough improves after supervised withdrawal, although resolution can take weeks.",
+    "tests": "Medication review and supervised substitution.",
+    "expected": "Cough reduces after stopping the ACE inhibitor.",
+    "management": "Arrange an appropriate alternative with the prescriber; do not delay indicated investigations.",
+    "disposition": "GP review blood pressure and cough in 2–4 weeks; review renal function and electrolytes as appropriate to the replacement."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pertussis",
+    "features": "Prolonged paroxysmal cough, sometimes with a whoop or post-tussive vomiting.",
+    "discriminator": "Characteristic coughing fits or exposure; vaccination does not exclude infection.",
+    "tests": "Nasopharyngeal PCR, interpreted against time since onset.",
+    "expected": "Bordetella pertussis detected; a negative late PCR does not exclude prior infection.",
+    "management": "When indicated, adult azithromycin 500 mg orally on day 1, then 250 mg daily on days 2–5; notify and seek public health advice about exclusion and contacts.",
+    "disposition": "GP review if worsening; urgent paediatric or ED assessment for an infant with apnoea, cyanosis or respiratory distress."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bronchiectasis",
+    "features": "Persistent productive cough, recurrent chest infections and sometimes haemoptysis.",
+    "discriminator": "Chronic daily sputum or repeated infective exacerbations.",
+    "tests": "Sputum culture and high-resolution CT chest.",
+    "expected": "Dilated bronchi on CT; sputum may grow a respiratory pathogen.",
+    "management": "Arrange airway-clearance physiotherapy, treat exacerbations using culture to guide antibiotics and assess underlying causes.",
+    "disposition": "Refer to respiratory medicine; GP review within 1–2 weeks during an exacerbation, sooner if deteriorating."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia or bronchiolitis",
+    "features": "Cough with fever, breathlessness or focal chest findings; presentation varies with age.",
+    "discriminator": "A new infiltrate supports pneumonia; infant bronchiolitis typically has a viral prodrome and increased work of breathing.",
+    "tests": "Clinical assessment and oxygen saturation; chest X-ray if pneumonia is suspected or severity warrants it.",
+    "expected": "Focal consolidation in pneumonia; bronchiolitis is usually a clinical diagnosis.",
+    "management": "Provide supportive care; prescribe an appropriate antibiotic for suspected bacterial pneumonia according to severity and local guidance.",
+    "disposition": "Review within 24–48 hours if managed in the community; ED for hypoxia, severe distress or inability to maintain hydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Interstitial lung disease",
+    "features": "Persistent dry cough and progressive exertional breathlessness, sometimes with fine inspiratory crackles.",
+    "discriminator": "Bibasal fine inspiratory crackles and restrictive physiology suggest pulmonary fibrosis.",
+    "tests": "Chest X-ray, lung function testing and high-resolution CT chest.",
+    "expected": "Restrictive physiology or reduced gas transfer; CT may show interstitial or fibrotic changes.",
+    "management": "Assess oxygenation and relevant exposures; specialist-directed treatment depends on the ILD subtype.",
+    "disposition": "Refer to respiratory medicine promptly; ED for acute hypoxia or rapid deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tracheobronchomalacia",
+    "features": "Persistent cough, difficulty clearing secretions or recurrent respiratory infections.",
+    "discriminator": "Expiratory airway collapse may cause a characteristic barking cough or expiratory wheeze.",
+    "tests": "Specialist-directed dynamic expiratory CT or bronchoscopy.",
+    "expected": "Excessive expiratory collapse of the central airways.",
+    "management": "Optimise airway clearance and treat associated conditions; respiratory specialist to assess airway support options.",
+    "disposition": "Refer to respiratory medicine; ED for significant airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "Persistent or changing cough, haemoptysis, weight loss or hoarseness.",
+    "discriminator": "Suspicious imaging or persistent clinical concern, particularly with relevant exposures.",
+    "tests": "Urgent chest X-ray; CT chest and tissue diagnosis through a lung cancer pathway as indicated.",
+    "expected": "Suspicious mass, nodule or lymphadenopathy; X-ray can be normal.",
+    "management": "Arrange urgent respiratory or lung cancer pathway assessment; do not dismiss ongoing suspicion because of a normal X-ray.",
+    "disposition": "Urgent specialist referral; ED for substantial haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary tuberculosis",
+    "features": "Prolonged cough, fever, night sweats, weight loss or haemoptysis.",
+    "discriminator": "TB exposure, residence in a high-incidence setting or immunosuppression.",
+    "tests": "Chest X-ray and sputum TB nucleic acid amplification and mycobacterial culture.",
+    "expected": "TB organism detected or cultured; imaging may show cavitation or infiltrates.",
+    "management": "Arrange infection precautions and urgent TB service advice, notification and specialist-directed treatment.",
+    "disposition": "Urgent same-day TB service discussion; ED if severely unwell, with advance notification of suspected infectious TB."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heart failure",
+    "features": "Cough with breathlessness, orthopnoea, nocturnal breathlessness or peripheral oedema.",
+    "discriminator": "Signs of congestion with cardiac structural or functional abnormality.",
+    "tests": "ECG, chest X-ray, natriuretic peptide and echocardiography as appropriate.",
+    "expected": "Pulmonary congestion, elevated natriuretic peptide or abnormal cardiac function.",
+    "management": "Assess severity and treat congestion and the underlying cardiac condition; monitor renal function and electrolytes if using diuretics.",
+    "disposition": "Same-day assessment for new or worsening congestion; ED for acute pulmonary oedema, hypoxia or severe breathlessness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inhaled foreign body",
+    "features": "Persistent cough after an aspiration or choking episode, sometimes with focal wheeze.",
+    "discriminator": "Abrupt onset during eating or inhalation.",
+    "tests": "Chest X-ray; bronchoscopy if suspicion remains even with normal imaging.",
+    "expected": "Object, focal air trapping or collapse may be seen; bronchoscopy can identify an occult object.",
+    "management": "Arrange urgent airway assessment and bronchoscopic removal when indicated.",
+    "disposition": "Urgent respiratory or ENT assessment; call 000 for significant airway obstruction or severe distress."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "mometasone",
+    "dose": "100 micrograms in each nostril using a 50 microgram-per-spray preparation",
+    "route": "intranasal",
+    "frequency": "once daily",
+    "duration": "Review after 2–4 weeks",
+    "adverse": "Nasal irritation and epistaxis.",
+    "contraindications": "Hypersensitivity; assess recent nasal surgery or untreated nasal infection.",
+    "monitoring": "Nasal symptoms, technique and bleeding.",
+    "source": "Australian product information; adult allergic rhinitis dosing."
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "500 mg on day 1, then 250 mg daily on days 2–5",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea and QT prolongation.",
+    "contraindications": "Macrolide hypersensitivity; assess QT risk and interacting medicines.",
+    "monitoring": "Tolerance, interactions and public health follow-up.",
+    "source": "Australian Immunisation Handbook: pertussis; check current local treatment guidance."
+   },
+   {
+    "drug": "pantoprazole",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review after 4–8 weeks",
+    "adverse": "Headache and diarrhoea; long-term use may have additional risks.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Reflux symptoms, alarm features and ongoing need.",
+    "source": "Australian product information; adult reflux dosing."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, cyanosis, stridor, collapse or substantial haemoptysis.",
+    "Seek emergency assessment for sudden significant breathlessness or severe chest pain."
+   ],
+   "amber": [
+    "Arrange prompt assessment for any haemoptysis, worsening breathlessness, persistent fever, unexplained weight loss or persistent hoarseness.",
+    "Seek prompt assessment for suspected TB or pertussis, especially when vulnerable contacts may be exposed.",
+    "Review sooner if cough worsens or does not improve as expected; ensure investigation results are followed up."
+   ],
+   "green": [
+    "If stable and improving, avoid smoke and other triggers and attend the planned review.",
+    "Track symptoms and treatment response; more than one cause may contribute."
+   ]
+  },
+  "pearls": [
+   "In adults, subacute cough lasts 3–8 weeks and chronic cough lasts more than 8 weeks. Children need an age-specific approach, including assessment of cough lasting more than 4 weeks.",
+   "Chest X-ray and spirometry are initial investigations for adult chronic cough, but normal results do not exclude asthma, cancer or a foreign body.",
+   "Investigate red flags without waiting for sequential treatment trials or ACE inhibitor withdrawal.",
+   "Treat identified rhinitis, asthma or symptomatic reflux rather than automatically prescribing all three treatments; isolated cough alone is a poor reason for empiric acid suppression.",
+   "Sarcoidosis can cause persistent dry cough with hilar lymphadenopathy or extrapulmonary features; investigate and refer according to clinical suspicion.",
+   "Consider pulmonary embolism when cough accompanies sudden breathlessness, pleuritic pain or haemoptysis; assess urgently.",
+   "Pertussis antibiotics are most useful early and may reduce transmission; seek public health advice about timing, exclusion and vulnerable contacts.",
+   "If TB is suspected, arrange infection precautions before bringing the patient into shared waiting areas.",
+   "Do not give honey to infants under 12 months."
+  ]
+ }
 }

@@ -412,6 +412,30 @@
   {
    "group": "Centrelink / insurance requests",
    "advice": "If the request is for welfare or insurance rather than a simple employer certificate, clarify the exact form and whether an independent medical assessment is needed."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess recovery against the actual job demands, including stamina, mobility and any lingering cognitive symptoms. Consider comorbidities and medicines without assuming reduced capacity based on age."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, where the patient wishes, involve an Aboriginal health worker or practitioner. Discuss what information the certificate will share and obtain consent before disclosing clinical details."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify job duties, symptoms and certificate requirements. Explain confidentiality and seek consent before sharing health information with an employer."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Telehealth may be appropriate if the clinician can assess capacity sufficiently; arrange an in-person review if examination is needed. Consider travel and access constraints when planning review and return-to-work dates."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess capacity against the person’s usual function and specific duties, including any workplace adjustments or supports. Describe relevant restrictions rather than assuming the disability itself prevents work."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns and ask how they want to be identified on the certificate. Avoid disclosing information that could reveal their sexuality, gender identity or sensitive health history without consent."
   }
  ],
  "patientEducation": [
@@ -813,5 +837,179 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify request",
+    "ask": "Who requested the certificate, for what purpose, and by when?"
+   },
+   {
+    "step": "Define work demands",
+    "ask": "What are the usual duties, hours, hazards and available adjustments?"
+   },
+   {
+    "step": "Agree on the process",
+    "ask": "What information may be shared, and is a separate capacity assessment or report needed?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Is the request for evidence of time off, clearance to return, or a statement of capacity and restrictions?",
+    "why": "Determines the document needed."
+   },
+   {
+    "area": "Recipient",
+    "q": "Is the document for your employer, an insurer, a compensation authority or another organisation?",
+    "why": "Different recipients may require different forms."
+   },
+   {
+    "area": "Timing",
+    "q": "What dates were you absent, when do you propose returning, and when is the document due?",
+    "why": "Clarifies the period and urgency."
+   },
+   {
+    "area": "Prior certification",
+    "q": "Were you seen during the absence, and do you already have a certificate or discharge advice covering it?",
+    "why": "Identifies supporting records and limits on retrospective statements."
+   },
+   {
+    "area": "Employer request",
+    "q": "Has the employer provided a form, policy or specific questions? Can you share them?",
+    "why": "Avoids producing the wrong document."
+   },
+   {
+    "area": "Usual duties",
+    "q": "What is your role, and what physical, cognitive and interpersonal tasks make up a typical shift?",
+    "why": "Capacity must relate to actual duties."
+   },
+   {
+    "area": "Work pattern",
+    "q": "What are your usual shift length, hours, breaks and overtime requirements?",
+    "why": "Identifies demands relevant to a return plan."
+   },
+   {
+    "area": "Safety-critical tasks",
+    "q": "Does your work involve driving, machinery, heights or responsibility for other people's safety?",
+    "why": "Identifies duties needing particular care before certification."
+   },
+   {
+    "area": "Workplace exposures",
+    "q": "Do you handle food or work closely with patients, children or other vulnerable people, and are there workplace exclusion policies?",
+    "why": "Identifies setting-specific return requirements."
+   },
+   {
+    "area": "Adjustments",
+    "q": "Could your employer offer modified duties, shorter shifts, extra breaks or a staged return?",
+    "why": "Identifies practical options if restrictions are needed."
+   },
+   {
+    "area": "Patient priorities",
+    "q": "What outcome are you hoping for, and are there tasks or workplace circumstances you want considered?",
+    "why": "Keeps the plan relevant to the patient's needs."
+   },
+   {
+    "area": "Disclosure",
+    "q": "What information are you comfortable sharing, and do you consent to any contact with your employer or insurer?",
+    "why": "Supports confidentiality and informed disclosure."
+   },
+   {
+    "area": "Compensation or dispute",
+    "q": "Is there a workers compensation claim, insurance request, workplace dispute or request for an independent opinion?",
+    "why": "May require a different process or specialist input."
+   },
+   {
+    "area": "Access and follow-up",
+    "q": "Do you need an interpreter or support person, and can you return for review if the certificate needs updating?",
+    "why": "Supports understanding and a workable review plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear document request",
+    "need": "Distinguish a leave certificate from a return-to-work capacity statement or detailed report.",
+    "solution": "Review the request and agree on the scope before writing."
+   },
+   {
+    "issue": "Capacity is not yet established",
+    "need": "A defensible opinion linked to the actual job.",
+    "solution": "Arrange a clinical capacity assessment; do not promise clearance in advance."
+   },
+   {
+    "issue": "Retrospective request",
+    "need": "Accuracy about dates and the basis of the opinion.",
+    "solution": "Date the document when issued and clearly distinguish reported history from what can be supported."
+   },
+   {
+    "issue": "Privacy",
+    "need": "Share only information needed for the agreed purpose.",
+    "solution": "Discuss proposed wording and obtain consent before sharing health details or contacting third parties."
+   },
+   {
+    "issue": "Complex or safety-critical work",
+    "need": "An opinion within the clinician's competence and the relevant workplace requirements.",
+    "solution": "Seek occupational physician or other appropriate specialist input where needed."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Accurate certification",
+    "detail": "Provide an honest, supportable opinion, identify its limitations and do not certify facts beyond available knowledge.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Confidentiality",
+    "detail": "Discuss the intended recipient and disclosure; obtain consent before releasing health information unless disclosure is otherwise authorised or required by law.",
+    "source": "Office of the Australian Information Commissioner, Guide to health privacy"
+   },
+   {
+    "duty": "Evidence of leave",
+    "detail": "Clarify the employer's evidence request; workplace leave evidence and a fitness-for-work opinion are not necessarily the same document.",
+    "source": "Fair Work Ombudsman, Sick and carer's leave"
+   }
+  ],
+  "sampleWording": [
+   "Following assessment on [date], [name] is fit for usual duties from [date].",
+   "Following assessment on [date], [name] is fit for modified duties from [date], subject to [specific restrictions], with review on [date].",
+   "I assessed [name] on [date]. In my opinion, they are unfit for work from [date] to [date], inclusive."
+  ],
+  "documents": [
+   "Employer request, policy or form",
+   "Job description, shift pattern and relevant task requirements",
+   "Previous certificates or relevant discharge advice",
+   "Workers compensation or insurer forms, if applicable"
+  ],
+  "actions": [
+   {
+    "action": "Bring the requested form and job details.",
+    "who": "Patient",
+    "when": "Before the assessment"
+   },
+   {
+    "action": "Assess capacity and decide whether a certificate or further opinion is appropriate.",
+    "who": "GP",
+    "when": "At the appointment"
+   },
+   {
+    "action": "Agree on restrictions, dates, review arrangements and permitted disclosure.",
+    "who": "GP and patient",
+    "when": "Before issuing the document"
+   },
+   {
+    "action": "Discuss feasible adjustments with the employer, with the patient's consent where clinician contact is needed.",
+    "who": "Patient and employer",
+    "when": "Before return to work"
+   }
+  ],
+  "switchToClinical": [
+   "A capacity opinion requires clinical assessment rather than an administrative discussion alone.",
+   "If an urgent health or immediate safety concern is identified, prioritise appropriate urgent care over certification."
+  ]
  }
 }

@@ -377,6 +377,26 @@
   {
    "group": "Rural/Remote",
    "advice": "Advise carrying two autoinjectors if help is >30 minutes away."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Anaphylaxis may present with sudden floppiness, pallor or reduced responsiveness after a sting. For anaphylaxis, give intramuscular adrenaline 0.01 mg/kg of 1 mg/mL solution and call 000."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Encourage adolescents with a prescribed adrenaline autoinjector to carry it themselves and ensure friends know how to use it. Assess the young person’s capacity to consent and involve them in decisions about follow-up."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker. Discuss practical access to autoinjectors, emergency transport and allergy specialist follow-up where needed."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to explain signs of anaphylaxis and demonstrate autoinjector use when prescribed. Provide a written or pictorial action plan in the patient’s preferred language where available."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the patient’s preferred communication method and involve a support person with their consent. If an autoinjector is prescribed, ensure the patient and relevant carers can recognise anaphylaxis and use it promptly."
   }
  ],
  "patientEducation": [
@@ -614,5 +634,441 @@
    "ask": "Have you had any alcohol today?",
    "why": "Alcohol is a co-factor that can lower the threshold for a severe allergic reaction."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Anaphylaxis",
+   "clue": "Sudden pallor, floppiness or reduced responsiveness after a sting warrants immediate assessment and weight-based IM adrenaline if anaphylaxis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anaphylaxis",
+   "clue": "Give IM adrenaline promptly; position a pregnant patient on the left side while awaiting ambulance transfer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Kounis Syndrome, Anaphylaxis",
+   "clue": "Chest pain after a sting warrants urgent ECG and ED assessment; do not withhold adrenaline for anaphylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Beekeeping or frequent outdoor work",
+   "ddx": "Toxic reaction from multiple simultaneous stings, Anaphylaxis",
+   "clue": "Ask about the number of stings and prior systemic reactions; numerous simultaneous stings warrant ED assessment for toxicity.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Anaphylaxis",
+   "clue": "Plan for delayed ambulance access and discuss carrying two prescribed adrenaline autoinjectors.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Since the sting, have you had difficulty breathing, throat or tongue swelling, collapse, or severe abdominal pain or vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Severe gastrointestinal symptoms after an insect sting can indicate anaphylaxis even without skin signs."
+     },
+     {
+      "answer": "No; symptoms are confined to the sting site",
+      "pointsTo": "Normal local reaction or large local reaction",
+      "why": "Local swelling alone does not establish anaphylaxis."
+     }
+    ]
+   },
+   {
+    "q": "How many times were you stung?",
+    "answers": [
+     {
+      "answer": "Many simultaneous stings",
+      "pointsTo": "Toxic reaction from multiple simultaneous stings",
+      "why": "A large venom load can cause systemic toxicity independently of allergy."
+     }
+    ]
+   },
+   {
+    "q": "Did you feel faint immediately after the sting?",
+    "answers": [
+     {
+      "answer": "Yes, with pallor and a slow pulse, improving when lying flat",
+      "pointsTo": "Vasovagal syncope",
+      "why": "The pattern supports a vasovagal episode, but does not exclude anaphylaxis if other features are present."
+     }
+    ]
+   },
+   {
+    "q": "Did redness expand gradually over one to two days, or did fever and increasing pain develop?",
+    "answers": [
+     {
+      "answer": "Swelling enlarged but I otherwise feel well",
+      "pointsTo": "Large local reaction",
+      "why": "Inflammatory swelling can peak after 24–48 hours without infection."
+     },
+     {
+      "answer": "Increasing pain or spreading redness with fever",
+      "pointsTo": "Cellulitis",
+      "why": "Delayed progressive tenderness and systemic illness raise concern for infection."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "When were you stung, and how quickly did each symptom begin and change?",
+    "why": "Distinguishes immediate systemic reactions from evolving local inflammation or infection."
+   },
+   {
+    "area": "Exposure",
+    "q": "Did you see the insect, find a stinger, or see a tick attached?",
+    "why": "Helps identify the culprit and safe removal method."
+   },
+   {
+    "area": "Venom load",
+    "q": "How many stings were there, and were they sustained at the same time?",
+    "why": "Multiple stings can cause venom toxicity."
+   },
+   {
+    "area": "Site",
+    "q": "Where were you stung, including inside the mouth or near the throat?",
+    "why": "Local swelling at a critical site can threaten the airway."
+   },
+   {
+    "area": "Local course",
+    "q": "How large is the swelling, how quickly has it spread, and is it itchy or increasingly painful?",
+    "why": "Helps distinguish local inflammation from secondary infection."
+   },
+   {
+    "area": "Airway",
+    "q": "Have your tongue or throat swollen, or has your voice become hoarse or swallowing difficult?",
+    "why": "Identifies potentially life-threatening airway involvement."
+   },
+   {
+    "area": "Breathing",
+    "q": "Have you had wheeze, persistent cough, chest tightness or difficulty breathing?",
+    "why": "Respiratory symptoms can indicate anaphylaxis."
+   },
+   {
+    "area": "Circulation",
+    "q": "Have you felt dizzy or faint, collapsed, or appeared pale or floppy?",
+    "why": "Identifies possible shock or syncope."
+   },
+   {
+    "area": "Skin",
+    "q": "Have hives, flushing or swelling appeared away from the sting site?",
+    "why": "Suggests a systemic allergic reaction."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had severe abdominal pain or repeated vomiting since the sting?",
+    "why": "These can be signs of insect-sting anaphylaxis."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Have you had chest pain, pressure or new palpitations?",
+    "why": "May identify allergic acute coronary syndrome or another cardiac emergency."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you developed fever, worsening tenderness, pus or red streaks?",
+    "why": "Raises suspicion of secondary infection."
+   },
+   {
+    "area": "Previous reactions",
+    "q": "What happened after previous stings, and have you had anaphylaxis, venom testing or immunotherapy?",
+    "why": "A previous systemic reaction affects recurrence risk and specialist assessment."
+   },
+   {
+    "area": "Treatment and medicines",
+    "q": "What first aid or medicines have you used, including adrenaline, and do you take a beta-blocker or ACE inhibitor?",
+    "why": "Assesses response and factors relevant to emergency management."
+   },
+   {
+    "area": "Health and exposure",
+    "q": "Do you have asthma, cardiovascular disease or mastocytosis, and are you frequently exposed through work or activities?",
+    "why": "These affect risk assessment and prevention planning."
+   },
+   {
+    "area": "Alternative exposures",
+    "q": "Did you eat fish, drink alcohol or start a medicine shortly before the symptoms?",
+    "why": "Helps identify an alternative cause of flushing or urticaria."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment and vital signs",
+    "why": "Anaphylaxis is diagnosed clinically; treatment must not wait for tests.",
+    "positive": "Airway or breathing compromise, hypotension or collapse, or severe gastrointestinal symptoms after an insect sting.",
+    "changes": "Give IM adrenaline immediately and call 000."
+   },
+   {
+    "test": "Acute and baseline serum tryptase",
+    "why": "Supports assessment of suspected mast-cell activation and underlying mast-cell disease.",
+    "positive": "An acute rise compared with a later baseline supports mast-cell activation; persistently elevated baseline prompts specialist assessment.",
+    "changes": "Supports allergy investigation but a normal result does not exclude anaphylaxis or mastocytosis."
+   },
+   {
+    "test": "Venom-specific IgE and specialist skin testing",
+    "why": "Helps identify venom sensitisation after a systemic reaction.",
+    "positive": "Venom-specific IgE detected or a positive venom skin test.",
+    "changes": "Guides specialist assessment for venom immunotherapy; sensitisation alone does not prove clinical allergy. Early negative tests may require repeat testing."
+   },
+   {
+    "test": "ECG and serial troponin",
+    "why": "Assess chest pain or suspected myocardial injury after a sting.",
+    "positive": "New ischaemic ECG changes and/or a dynamic troponin rise.",
+    "changes": "Urgent ED assessment for acute coronary syndrome; a normal initial ECG does not exclude it."
+   },
+   {
+    "test": "Creatine kinase, renal function, electrolytes and urinalysis",
+    "why": "Assess suspected toxicity after multiple stings.",
+    "positive": "Raised creatine kinase, renal impairment, electrolyte disturbance or haem pigment in urine.",
+    "changes": "Guides hospital monitoring and treatment of rhabdomyolysis and organ injury."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal local reaction",
+    "features": "Immediate pain, redness and limited swelling at the sting site.",
+    "discriminator": "Symptoms remain local and settle over hours to a few days.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Local inflammation without systemic features.",
+    "management": "Remove any bee stinger promptly by the quickest available method; apply a cold pack and elevate the limb. Adult paracetamol 1 g orally up to four times daily as needed, maximum 4 g daily.",
+    "disposition": "Home care if otherwise well; GP review if worsening or not settling."
+   },
+   {
+    "tier": "common",
+    "condition": "Large local reaction",
+    "features": "Extensive itchy swelling centred on the sting, often enlarging over 24–48 hours.",
+    "discriminator": "Swelling may exceed 10 cm without fever or systemic allergic features.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Large local swelling without evidence of systemic illness.",
+    "management": "Cold pack and elevation; adult loratadine 10 mg orally once daily for itch. Antibiotics are not routine.",
+    "disposition": "GP review if worsening or not improving; urgent assessment for swelling in the mouth or throat."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cellulitis",
+    "features": "Progressive painful, warm erythema, sometimes with fever or lymphangitis after a sting.",
+    "discriminator": "Increasing tenderness and systemic illness favour infection over an itchy large local reaction.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Spreading tender erythema, sometimes with fever or lymphangitis.",
+    "management": "For uncomplicated infection in an appropriate adult, flucloxacillin 500 mg orally four times daily for 5–7 days; choose an alternative if penicillin-allergic.",
+    "disposition": "GP review in 24–48 hours; ED for rapid progression, systemic toxicity or inability to take oral treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Urticaria",
+    "features": "Transient itchy raised wheals appearing away from the sting site.",
+    "discriminator": "Individual wheals move or resolve, rather than remaining fixed at the sting.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Blanching, transient wheals.",
+    "management": "If isolated urticaria without anaphylaxis, adult cetirizine 10 mg orally once daily; assess for a trigger and evolving systemic features.",
+    "disposition": "Observe for progression; GP review within 1 week and allergy referral if a systemic sting reaction is suspected. ED if anaphylaxis develops."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vasovagal syncope",
+    "features": "Immediate nausea, pallor, sweating and faintness after pain or distress, often with bradycardia.",
+    "discriminator": "Improves when supine; no persistent airway or breathing compromise.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Pallor and often a slow pulse with recovery when lying flat.",
+    "management": "Lay flat, elevate legs and monitor vital signs; treat as anaphylaxis if suggestive features develop or the diagnosis is uncertain.",
+    "disposition": "ED for persistent altered consciousness, abnormal observations or diagnostic uncertainty; otherwise GP review if recurrent."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Panic attack",
+    "features": "Abrupt fear, rapid breathing, palpitations and tingling after the sting.",
+    "discriminator": "Hyperventilation and fear occur without objective airway swelling, wheeze or shock.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Anxiety and hyperventilation with otherwise reassuring examination.",
+    "management": "Reassure and coach slow breathing after assessment for acute medical causes.",
+    "disposition": "GP review if episodes recur or impair function; ED if concerning physical signs or diagnostic uncertainty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Scombroid poisoning",
+    "features": "Flushing, headache, palpitations and sometimes diarrhoea soon after fish consumption.",
+    "discriminator": "Others who ate the same fish may also be affected.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible symptoms shortly after eating implicated fish.",
+    "management": "Stop eating the fish; for mild symptoms, adult cetirizine 10 mg orally once daily. Treat anaphylaxis immediately if present.",
+    "disposition": "ED for breathing difficulty, collapse or severe symptoms; GP review if symptoms persist."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Other insect stings or tick bite",
+    "features": "A wasp or jumper ant may sting; a tick may remain attached.",
+    "discriminator": "Culprit identification and a visible attached tick alter removal and allergy testing.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Witnessed culprit or characteristic attached tick.",
+    "management": "Apply a cold pack for a local sting. For an attached tick, use an appropriate tick-freezing product and allow it to drop off; do not forcibly remove it.",
+    "disposition": "Urgent assessment for systemic symptoms; refer systemic reactions for culprit-specific allergy assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic mastocytosis",
+    "features": "Recurrent or severe sting anaphylaxis, sometimes with little or no urticaria.",
+    "discriminator": "Severe hypotensive reactions to a small venom exposure or persistently elevated baseline tryptase raise suspicion.",
+    "tests": "Baseline serum tryptase; specialist assessment, potentially including bone marrow investigation.",
+    "expected": "Baseline tryptase may be persistently elevated; specialist testing may identify abnormal mast-cell aggregates or mutations.",
+    "management": "Treat any acute anaphylaxis with IM adrenaline; specialist assessment for mast-cell disease and venom immunotherapy.",
+    "disposition": "Allergy/immunology referral after stabilisation, with haematology involvement when indicated; a normal baseline tryptase does not exclude disease."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway or breathing difficulty, hypotension or collapse, or severe abdominal pain or vomiting after a sting; skin signs may be absent.",
+    "discriminator": "Life-threatening systemic involvement rather than swelling confined to the sting site.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible acute systemic features; do not wait for test results.",
+    "management": "Call 000; lay flat and do not allow standing or walking. Give adrenaline 1 mg/mL, 0.01 mg/kg IM into the outer mid-thigh, maximum 0.5 mg; repeat after 5 minutes if not improving. Give oxygen and IV fluids when available.",
+    "disposition": "Ambulance to ED for observation even if improved; provide an adrenaline autoinjector and ASCIA action plan and refer to allergy/immunology for venom immunotherapy assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Kounis Syndrome",
+    "features": "Chest pain or ischaemic symptoms occurring with an allergic reaction after a sting.",
+    "discriminator": "Temporal association of allergic features with myocardial ischaemia.",
+    "tests": "ECG and serial troponin.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise; initial tests may be normal.",
+    "management": "Call 000; treat concurrent anaphylaxis promptly with IM adrenaline and arrange emergency acute coronary syndrome assessment.",
+    "disposition": "Immediate ambulance transfer to ED; cardiology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Toxic reaction from multiple simultaneous stings",
+    "features": "Numerous stings followed by vomiting, weakness, dark urine or systemic deterioration.",
+    "discriminator": "Large venom load can cause rhabdomyolysis and organ injury without an allergic mechanism.",
+    "tests": "Creatine kinase, renal function, electrolytes and urinalysis.",
+    "expected": "Elevated creatine kinase, haem pigment in urine, renal impairment or electrolyte disturbance may develop.",
+    "management": "Remove bee stingers promptly; arrange IV fluids and hospital monitoring. Give IM adrenaline if anaphylaxis is also present.",
+    "disposition": "Urgent ED assessment and observation; ambulance if unwell or extensive exposure."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg",
+    "route": "IM into outer mid-thigh",
+    "frequency": "Immediately; repeat after 5 minutes if not improving",
+    "duration": "Emergency treatment until response or ambulance handover",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, blood pressure, pulse and response",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   },
+   {
+    "drug": "loratadine",
+    "dose": "10 mg adult",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "while itch persists",
+    "adverse": "Headache or fatigue",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Itch and swelling; watch for systemic symptoms",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "cetirizine",
+    "dose": "10 mg adult",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "while urticaria persists",
+    "adverse": "Drowsiness and dry mouth",
+    "contraindications": "Hypersensitivity; severe renal impairment",
+    "monitoring": "Symptom relief and sedation",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg adult",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, diarrhoea and rash; rare cholestatic liver injury",
+    "contraindications": "Penicillin hypersensitivity",
+    "monitoring": "Clinical response and adverse effects",
+    "source": "Therapeutic Guidelines: cellulitis"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g adult, maximum 4 g daily",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "short term",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; use caution in liver disease",
+    "monitoring": "Pain relief and total daily intake from all products",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, tongue or throat swelling, collapse, persistent dizziness or severe abdominal pain or vomiting after a sting. Give prescribed adrenaline immediately.",
+    "Lay the person flat; do not let them stand or walk. If breathing is difficult, they may sit with legs outstretched; in pregnancy, lie on the left side.",
+    "After adrenaline, travel to ED by ambulance even if symptoms improve.",
+    "Call 000 for chest pain, or seek urgent ED assessment after numerous stings or for swelling inside the mouth or throat."
+   ],
+   "amber": [
+    "Seek GP review within 24–48 hours for spreading painful redness, fever, red streaks or worsening swelling.",
+    "After a systemic sting reaction, arrange allergy/immunology referral; review the action plan and autoinjector technique with the GP within 1 week."
+   ],
+   "green": [
+    "For an isolated local reaction, promptly remove any bee stinger by the quickest available method, use a cold pack and elevate the limb.",
+    "Return for review if local symptoms are not settling or new symptoms develop.",
+    "If prescribed an adrenaline autoinjector, carry it and an ASCIA action plan and practise with a trainer."
+   ]
+  },
+  "pearls": [
+   "Anaphylaxis can occur without hives; severe abdominal pain or vomiting after an insect sting is an anaphylaxis sign.",
+   "Antihistamines and corticosteroids do not replace adrenaline for anaphylaxis; routine corticosteroids are not required after anaphylaxis.",
+   "A large local reaction can worsen over 24–48 hours without being cellulitis.",
+   "Venom-specific IgE indicates sensitisation, not necessarily clinical allergy; specialist interpretation and occasionally repeat testing are needed.",
+   "Venom immunotherapy is specialist-led and is considered after systemic sting reactions.",
+   "Remove a bee stinger as quickly as possible; do not delay removal to find a card."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Anaphylaxis",
+    "clue": "Sudden pallor, floppiness or reduced responsiveness after a sting warrants immediate assessment and weight-based IM adrenaline if anaphylaxis is suspected."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Anaphylaxis",
+    "clue": "Give IM adrenaline promptly; position a pregnant patient on the left side while awaiting ambulance transfer."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Kounis Syndrome, Anaphylaxis",
+    "clue": "Chest pain after a sting warrants urgent ECG and ED assessment; do not withhold adrenaline for anaphylaxis."
+   },
+   {
+    "variant": "Beekeeping or frequent outdoor work",
+    "ddx": "Toxic reaction from multiple simultaneous stings, Anaphylaxis",
+    "clue": "Ask about the number of stings and prior systemic reactions; numerous simultaneous stings warrant ED assessment for toxicity."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Anaphylaxis",
+    "clue": "Plan for delayed ambulance access and discuss carrying two prescribed adrenaline autoinjectors."
+   }
+  ]
+ }
 }

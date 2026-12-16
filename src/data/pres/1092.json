@@ -390,6 +390,38 @@
   {
    "group": "Menstruating Females",
    "advice": "Screen all females with heavy menstrual bleeding from menarche for vWD (~15-20% prevalence in this cohort)."
+  },
+  {
+   "group": "Children",
+   "advice": "Clarify the affected relative’s diagnosis and inheritance pattern, and seek haematology advice about targeted testing before procedures or after significant bleeding. Discuss testing with parents or guardians and involve the child in decisions according to their maturity."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion of bleeding with menstruation, sport, dental work and surgery, and assess capacity to consent to testing. Discuss how a confirmed diagnosis may affect future reproductive choices and transition to adult care."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review anticoagulants, antiplatelets and other causes of bleeding rather than attributing new symptoms solely to family history. New spontaneous bleeding or extensive bruising warrants urgent assessment for an acquired bleeding disorder."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask how the patient would like family and kinship relationships discussed, and offer involvement of an Aboriginal and Torres Strait Islander health worker if desired. Obtain permission before sharing genetic or bleeding information with relatives."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for discussion of inheritance, testing and consent rather than relying on family members. Recognise that family diagnoses or records may be unavailable and arrange assessment based on the available history."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use telehealth to coordinate haematology advice and confirm local arrangements for specimen collection and transport. Provide a bleeding action plan, including where to seek urgent care and how to access treatment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making when discussing family history and testing. Seek the patient’s consent to involve a supporter, and make a practical plan for accessing investigations and urgent care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s preferred terms and ask about relevant bleeding symptoms and biological relatives without assuming gender, anatomy or family structure. Discuss reproductive implications where relevant and keep genetic information confidential."
   }
  ],
  "patientEducation": [
@@ -697,6 +729,461 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Medication effect; diabetes; thyroid dysfunction; polypharmacy; frailty-related causes · Less common: Pituitary disease; hyperparathyroidism; adrenal disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Thyroid storm; adrenal crisis; severe electrolyte disturbance; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Haemophilia A or B, including carriership, Rare inherited factor deficiency",
+   "clue": "A known affected relative warrants early neonatal and haematology planning, including vitamin K and procedures.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "von Willebrand disease, Inherited platelet function disorder, Iron deficiency anaemia",
+   "clue": "Heavy menstrual bleeding from menarche or prolonged dental bleeding warrants bleeding assessment and ferritin.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "von Willebrand disease, Haemophilia A or B, including carriership, Acquired haemophilia",
+   "clue": "Plan delivery with obstetrics and haematology; delayed postpartum bleeding can occur, and new unexplained bleeding may indicate an inhibitor.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acquired haemophilia, Medicine-induced platelet dysfunction, Vascular purpura",
+   "clue": "New extensive spontaneous bruising is not explained by family history alone; check APTT and seek urgent advice if bleeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Ashkenazi Jewish ancestry",
+   "ddx": "Factor XI deficiency",
+   "clue": "Ask about the family’s confirmed diagnosis and bleeding after dental or surgical procedures; consider targeted factor XI testing.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which relative has a diagnosed disorder, and what is its name?",
+    "answers": [
+     {
+      "answer": "A relative has a confirmed specific disorder",
+      "pointsTo": "Targeted assessment for that disorder",
+      "why": "The relative’s laboratory or genetic result can guide testing even if the patient has not bled."
+     },
+     {
+      "answer": "The diagnosis is unknown",
+      "pointsTo": "Bleeding phenotype and family pedigree",
+      "why": "A family history of bleeding alone does not establish inheritance or diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Where and when does bleeding occur?",
+    "answers": [
+     {
+      "answer": "Recurrent nose or gum bleeding, or heavy periods",
+      "pointsTo": "von Willebrand disease or platelet disorders",
+      "why": "Mucocutaneous bleeding suggests impaired primary haemostasis."
+     },
+     {
+      "answer": "Spontaneous joint swelling or deep muscle bleeding",
+      "pointsTo": "Haemophilia A/B",
+      "why": "Deep bleeding suggests a coagulation factor disorder."
+     },
+     {
+      "answer": "New extensive bruising without a lifelong history",
+      "pointsTo": "Acquired haemophilia",
+      "why": "An acquired factor VIII inhibitor can cause severe spontaneous bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Is there an upcoming operation, dental extraction or birth?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Procedure-specific haemostasis plan",
+      "why": "Contact haematology and the procedural team before the procedure; do not rely on normal screening tests alone."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Index case",
+    "q": "Which biological relative is affected, what is their exact diagnosis, and can their laboratory or genetic report be obtained with permission?",
+    "why": "Enables targeted testing."
+   },
+   {
+    "area": "Pedigree",
+    "q": "Which relatives on each side have bleeding, and are both males and females affected across generations?",
+    "why": "Helps assess the inheritance pattern."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did your bleeding or bruising begin, and has it been lifelong, intermittent or newly worsening?",
+    "why": "Distinguishes inherited from acquired patterns."
+   },
+   {
+    "area": "Bruising",
+    "q": "Do bruises occur without injury, form large lumps, or appear in unusual places?",
+    "why": "Identifies potentially significant spontaneous bleeding."
+   },
+   {
+    "area": "Nose and mouth",
+    "q": "How often do nose or gum bleeds occur, how long do they last, and have they needed packing or cautery?",
+    "why": "Characterises mucosal bleeding severity."
+   },
+   {
+    "area": "Procedures",
+    "q": "After dental extraction, surgery, circumcision or injections, was bleeding immediate or delayed, and did it require treatment?",
+    "why": "Identifies abnormal haemostatic challenge responses."
+   },
+   {
+    "area": "Deep bleeding",
+    "q": "Have you had a painful swollen joint or a deep muscle haematoma after little or no injury?",
+    "why": "Suggests a factor deficiency and may require urgent care."
+   },
+   {
+    "area": "Menstruation",
+    "q": "If you menstruate, how long do periods last, do you flood or pass clots, and was flow heavy from menarche?",
+    "why": "Assesses heavy menstrual bleeding and inherited risk."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Have you had heavy bleeding after birth or miscarriage, or are you pregnant or planning pregnancy?",
+    "why": "Identifies obstetric bleeding risk and planning needs."
+   },
+   {
+    "area": "Other bleeding",
+    "q": "Have you noticed blood in urine or stool, black stools, or vomiting blood?",
+    "why": "Identifies potentially serious urinary or gastrointestinal bleeding."
+   },
+   {
+    "area": "Consequences",
+    "q": "Have you needed iron, transfusion, hospital care or time away from school or work because of bleeding?",
+    "why": "Measures severity and impact."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take aspirin, anti-inflammatories, anticoagulants, antidepressants or supplements, and how much alcohol do you drink?",
+    "why": "Identifies acquired bleeding contributors."
+   },
+   {
+    "area": "Associated conditions",
+    "q": "Do you have liver, kidney or thyroid disease, restricted food intake, joint hypermobility or recurrent nosebleeds with visible lip spots?",
+    "why": "Looks for disease-specific alternative causes."
+   },
+   {
+    "area": "Current urgency",
+    "q": "Do you currently have uncontrolled bleeding, severe headache, fainting, a rapidly enlarging swelling or new hip or groin pain?",
+    "why": "Identifies possible major haemorrhage."
+   },
+   {
+    "area": "Future challenges",
+    "q": "Is an operation, dental extraction or other invasive procedure planned, and when?",
+    "why": "Allows time for a haemostasis plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, platelet count and blood film",
+    "why": "Assess anaemia, platelet number and morphology.",
+    "positive": "Low haemoglobin or platelet count; film may show abnormal platelet morphology.",
+    "changes": "Urgent assessment for severe thrombocytopenia or symptomatic anaemia; abnormal morphology guides specialist testing."
+   },
+   {
+    "test": "PT/INR, APTT and fibrinogen",
+    "why": "Screen coagulation pathways when bleeding history or family diagnosis warrants assessment.",
+    "positive": "Prolonged PT or APTT, or low fibrinogen, depending on the disorder.",
+    "changes": "Guides mixing and factor studies; normal results do not exclude mild von Willebrand disease, platelet dysfunction or factor XIII deficiency."
+   },
+   {
+    "test": "von Willebrand factor antigen and activity, and factor VIII",
+    "why": "Investigate mucosal bleeding or a relevant family diagnosis.",
+    "positive": "Reduced von Willebrand factor antigen or activity, sometimes with reduced factor VIII.",
+    "changes": "Refer for interpretation, repeat testing when appropriate and subtype assessment; levels vary with stress, illness and pregnancy."
+   },
+   {
+    "test": "APTT mixing study and factor assays",
+    "why": "Investigate unexplained prolonged APTT or target a known familial factor deficiency.",
+    "positive": "Correction suggests deficiency; time-dependent failure to correct can suggest an inhibitor. A specific factor assay confirms reduced activity.",
+    "changes": "Urgent haematology discussion for suspected inhibitor or significant bleeding; mixing results alone are not diagnostic."
+   },
+   {
+    "test": "Ferritin",
+    "why": "Assess iron depletion in heavy menstrual or other chronic bleeding.",
+    "positive": "Low ferritin supports iron deficiency.",
+    "changes": "Replace iron and investigate and treat the bleeding source."
+   },
+   {
+    "test": "Liver and renal function, and thyroid-stimulating hormone when indicated",
+    "why": "Assess relevant acquired contributors to bleeding.",
+    "positive": "Abnormal liver or renal function, or raised thyroid-stimulating hormone with low free thyroxine.",
+    "changes": "Investigate and treat the identified contributor; do not assume it excludes a familial disorder."
+   },
+   {
+    "test": "Targeted familial genetic or specialist platelet-function testing",
+    "why": "Clarify risk when the family diagnosis, phenotype or initial tests justify it.",
+    "positive": "The known familial pathogenic variant or a characteristic platelet-function defect.",
+    "changes": "Haematology or genetics interprets results and advises on procedures and family testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "von Willebrand disease",
+    "features": "Recurrent epistaxis, heavy menstrual bleeding or prolonged dental bleeding.",
+    "discriminator": "Often affects relatives of either sex; routine APTT may be normal.",
+    "tests": "von Willebrand factor antigen and activity; factor VIII.",
+    "expected": "Reduced antigen or activity, sometimes reduced factor VIII; repeat testing may be needed.",
+    "management": "For appropriate adults with mucosal bleeding, tranexamic acid 1 g orally three times daily for 3–5 days; specialist-directed desmopressin or factor therapy when indicated.",
+    "disposition": "Haematology referral for suspected disease; GP review of results within 1 week. Urgent assessment for uncontrolled bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Thrombocytopenia, including immune thrombocytopenia",
+    "features": "Petechiae, purpura and mucosal bleeding.",
+    "discriminator": "Low platelet count rather than isolated factor deficiency; immune thrombocytopenia is a diagnosis of exclusion.",
+    "tests": "FBC and blood film.",
+    "expected": "Reduced platelet count, with film helping exclude clumping or other blood disorders.",
+    "management": "Avoid additional platelet-impairing medicines where possible; treat the cause with haematology advice.",
+    "disposition": "Same-day assessment for severe thrombocytopenia or active bleeding; otherwise review promptly and refer according to count and clinical context."
+   },
+   {
+    "tier": "common",
+    "condition": "Vascular purpura",
+    "features": "Flat bruises on sun-exposed forearms after minor trauma.",
+    "discriminator": "Fragile skin without a history of abnormal surgical or mucosal bleeding.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical superficial purpura and skin fragility.",
+    "management": "Protect skin from trauma and review contributing medicines.",
+    "disposition": "GP review if bruising changes, becomes spontaneous or is accompanied by mucosal bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Haemophilia A or B, including carriership",
+    "features": "Joint or muscle bleeding, or prolonged bleeding after procedures.",
+    "discriminator": "A family history consistent with X-linked inheritance; females with the familial variant can also have clinically significant bleeding.",
+    "tests": "Factor VIII and IX activity, targeted to the family diagnosis; APTT.",
+    "expected": "Reduced factor VIII in haemophilia A or factor IX in haemophilia B; APTT may be normal in mild disease.",
+    "management": "Factor VIII or IX replacement under haemophilia-centre direction; avoid aspirin and NSAIDs unless specifically advised.",
+    "disposition": "Refer to a haemophilia treatment centre; same-day specialist contact or ED for suspected joint, muscle or significant traumatic bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Factor XI deficiency",
+    "features": "Bleeding after dental work or surgery, especially at mucosal sites.",
+    "discriminator": "Bleeding severity may not closely match factor XI activity.",
+    "tests": "Factor XI activity and APTT.",
+    "expected": "Reduced factor XI activity; APTT may be prolonged.",
+    "management": "Haematology-directed procedural plan; tranexamic acid may be used for suitable mucosal bleeding.",
+    "disposition": "Refer to haematology before invasive procedures; urgent assessment for significant bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inherited platelet function disorder",
+    "features": "Lifelong mucosal bleeding, heavy periods or bleeding after dental work.",
+    "discriminator": "Bleeding can occur despite a normal platelet count and normal PT/APTT.",
+    "tests": "Specialist platelet aggregation and function studies.",
+    "expected": "Disorder-specific abnormal platelet responses; absent aggregation to most agonists in Glanzmann thrombasthenia.",
+    "management": "Avoid platelet-impairing medicines; haematology-directed antifibrinolytic or other treatment for bleeding and procedures.",
+    "disposition": "Refer to haematology; ED for uncontrolled bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ehlers–Danlos syndrome",
+    "features": "Easy bruising with joint hypermobility or skin hyperextensibility.",
+    "discriminator": "Connective-tissue findings and family pattern, rather than a characteristic coagulation test abnormality.",
+    "tests": "Clinical assessment; targeted genetics assessment when a heritable subtype is suspected.",
+    "expected": "Characteristic clinical features or a pathogenic variant in an appropriate subtype.",
+    "management": "Protect vulnerable skin and joints; develop an individual procedural plan.",
+    "disposition": "Refer to an appropriate genetics or specialist service when indicated; urgent assessment for suspected vascular complications."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary haemorrhagic telangiectasia",
+    "features": "Recurrent spontaneous epistaxis and mucocutaneous telangiectasia.",
+    "discriminator": "Affected relatives and lip, tongue or fingertip telangiectasia suggest vascular malformations.",
+    "tests": "Specialist clinical assessment and targeted genetic testing when indicated.",
+    "expected": "Characteristic clinical findings or an identified familial pathogenic variant.",
+    "management": "Nasal moisturisation and local epistaxis treatment; specialist assessment for visceral arteriovenous malformations.",
+    "disposition": "Refer to an HHT-experienced service; ED for uncontrolled bleeding or neurological symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare inherited factor deficiency",
+    "features": "Lifelong bleeding after procedures or, in severe cases, spontaneous bleeding.",
+    "discriminator": "Specific factor deficiency determines the pattern; factor XIII deficiency can have normal PT and APTT.",
+    "tests": "Targeted factor activity assays based on family diagnosis and coagulation results.",
+    "expected": "Reduced activity of the affected factor, such as fibrinogen or factor II, V, VII, X or XIII.",
+    "management": "Haematology-directed factor replacement or other haemostatic treatment specific to the deficiency.",
+    "disposition": "Refer to a haemophilia centre; urgent assessment for major bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acquired haemophilia",
+    "features": "New extensive spontaneous bruising, soft-tissue or mucosal bleeding.",
+    "discriminator": "Usually no lifelong bleeding history; can occur postpartum or in older adults.",
+    "tests": "APTT, time-dependent mixing study, factor VIII activity and inhibitor assay.",
+    "expected": "Prolonged APTT, reduced factor VIII and a factor VIII inhibitor; mixing may fail to correct after incubation.",
+    "management": "Urgent haematology-directed haemostatic treatment and inhibitor eradication.",
+    "disposition": "ED and same-day haematology consultation for suspected active bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracranial haemorrhage",
+    "features": "Sudden severe headache, vomiting, altered consciousness or focal neurological deficit.",
+    "discriminator": "May follow head injury or occur spontaneously in a severe bleeding disorder.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Acute intracranial blood.",
+    "management": "Emergency resuscitation and haemostatic treatment in consultation with the haemophilia centre; do not delay transfer for testing.",
+    "disposition": "Call 000 for neurological symptoms or deterioration. Any head injury in a person with a known or strongly suspected significant bleeding disorder needs urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Iliopsoas haemorrhage",
+    "features": "Hip or groin pain, difficulty extending the hip, or femoral nerve symptoms.",
+    "discriminator": "Deep retroperitoneal bleeding may occur without obvious external bruising.",
+    "tests": "Urgent CT or MRI abdomen and pelvis in hospital.",
+    "expected": "Iliopsoas haematoma, potentially with retroperitoneal extension.",
+    "management": "Emergency haemostatic treatment and monitoring with haematology guidance.",
+    "disposition": "Urgent ED transfer; call 000 if unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine-induced platelet dysfunction",
+    "features": "New bruising or mucosal bleeding after starting a platelet-impairing medicine.",
+    "discriminator": "Aspirin or an NSAID exposure with a compatible time course; platelet count can be normal.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bleeding temporally associated with the medicine.",
+    "management": "Stop non-essential NSAIDs; discuss prescribed aspirin or other antithrombotics with the prescriber before changing them.",
+    "disposition": "GP review within 1 week or sooner if bleeding persists; urgent assessment for significant bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor or reduced exercise tolerance with heavy menstrual or other chronic blood loss.",
+    "discriminator": "Iron deficiency is a consequence of bleeding, not an explanation for a familial bleeding tendency.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low ferritin, with low haemoglobin if anaemia is present.",
+    "management": "Ferrous sulfate 325 mg orally daily or on alternate days, if appropriate; investigate and treat the bleeding source.",
+    "disposition": "GP review in 2–4 weeks to assess tolerance and haemoglobin response; urgent assessment for severe symptoms or ongoing major bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Scurvy",
+    "features": "Bruising, perifollicular haemorrhage, corkscrew hairs and swollen or bleeding gums.",
+    "discriminator": "Markedly restricted dietary vitamin C intake.",
+    "tests": "Dietary assessment and plasma vitamin C when needed.",
+    "expected": "Very low vitamin C level in a compatible clinical context.",
+    "management": "Vitamin C replacement and correction of dietary deficiency.",
+    "disposition": "GP review within 1–2 weeks; dietitian referral when food access or nutritional restriction persists."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Tranexamic acid",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "3–5 days for appropriate adult mucosal or menstrual bleeding",
+    "adverse": "Nausea, vomiting or diarrhoea; rare visual disturbance.",
+    "contraindications": "Active thromboembolic disease; seek specialist advice for haematuria or significant renal impairment.",
+    "monitoring": "Bleeding response and renal function when relevant; assess individual thrombosis risk.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg, approximately 65 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Continue until anaemia and iron stores are replenished.",
+    "adverse": "Constipation, nausea, abdominal discomfort and dark stools.",
+    "contraindications": "Iron overload or known hypersensitivity.",
+    "monitoring": "Haemoglobin response, tolerance and ferritin.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Desmopressin",
+    "dose": "0.3 micrograms/kg",
+    "route": "intravenous or subcutaneous",
+    "frequency": "Specialist-directed",
+    "duration": "Specialist-directed",
+    "adverse": "Hyponatraemia, headache and flushing.",
+    "contraindications": "Hyponatraemia; suitability depends on cardiovascular and other risks.",
+    "monitoring": "Fluid restriction and serum sodium as directed; confirm suitability and response with haematology.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Factor VIII or factor IX concentrate",
+    "dose": "Weight-based dose determined by the haemophilia centre.",
+    "route": "intravenous",
+    "frequency": "Specialist-directed",
+    "duration": "According to bleeding site and procedural plan.",
+    "adverse": "Infusion reactions and inhibitor development.",
+    "contraindications": "Known product hypersensitivity; specialist assessment required.",
+    "monitoring": "Clinical haemostasis, factor levels and inhibitor testing as directed.",
+    "source": "Australian Haemophilia Centre Directors’ Organisation"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe headache with neurological symptoms, collapse, shock, airway-threatening swelling or rapidly expanding haematoma.",
+    "Attend ED urgently for uncontrolled bleeding, suspected joint or deep muscle bleeding, blood in vomit or black stools, or head injury with a known or strongly suspected significant bleeding disorder.",
+    "For suspected major bleeding, contact the haemophilia centre if available, but do not delay emergency transfer."
+   ],
+   "amber": [
+    "Seek same-day advice for new substantial spontaneous bruising, recurrent prolonged bleeding, or worsening hip or groin pain.",
+    "Contact the GP or haematology team promptly if an invasive procedure or pregnancy is imminent and no haemostasis plan exists.",
+    "If nosebleeding continues despite 15 minutes of uninterrupted pressure to the soft nose, seek urgent care."
+   ],
+   "green": [
+    "Review initial results within 1 week and arrange targeted testing or referral based on the family diagnosis and bleeding history.",
+    "Record bleeding episodes and inform clinicians and dentists of the family history before procedures.",
+    "Avoid non-essential aspirin and NSAIDs; do not stop prescribed antithrombotics without discussing the indication with the prescriber."
+   ]
+  },
+  "pearls": [
+   "A normal PT, APTT or bleeding assessment score does not exclude a mild inherited disorder or negate targeted testing for a known familial diagnosis.",
+   "Use an age-appropriate ISTH bleeding assessment tool to document phenotype, not as the sole decision-maker for referral.",
+   "Obtain the affected relative’s confirmed diagnosis or result with consent; do not assume all bleeding in a family has the same cause.",
+   "Von Willebrand factor levels rise with stress, illness and pregnancy; specialist interpretation and repeat testing may be required.",
+   "Do not withhold newborn vitamin K because of a possible bleeding disorder: arrange prompt neonatal and haematology advice about safe administration.",
+   "The existing sheet’s unrelated endocrine variant differentials are not applicable to this presentation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Haemophilia A or B, including carriership, Rare inherited factor deficiency",
+    "clue": "A known affected relative warrants early neonatal and haematology planning, including vitamin K and procedures."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "von Willebrand disease, Inherited platelet function disorder, Iron deficiency anaemia",
+    "clue": "Heavy menstrual bleeding from menarche or prolonged dental bleeding warrants bleeding assessment and ferritin."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "von Willebrand disease, Haemophilia A or B, including carriership, Acquired haemophilia",
+    "clue": "Plan delivery with obstetrics and haematology; delayed postpartum bleeding can occur, and new unexplained bleeding may indicate an inhibitor."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acquired haemophilia, Medicine-induced platelet dysfunction, Vascular purpura",
+    "clue": "New extensive spontaneous bruising is not explained by family history alone; check APTT and seek urgent advice if bleeding."
+   },
+   {
+    "variant": "Ashkenazi Jewish ancestry",
+    "ddx": "Factor XI deficiency",
+    "clue": "Ask about the family’s confirmed diagnosis and bleeding after dental or surgical procedures; consider targeted factor XI testing."
+   }
+  ]
+ }
 }

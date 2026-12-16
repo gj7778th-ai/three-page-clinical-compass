@@ -300,6 +300,26 @@
   {
    "group": "People with disability",
    "advice": "Assess capacity specifically, provide supported decision-making, and exclude coercion or substitute decision-making unless legally relevant."
+  },
+  {
+   "group": "Children",
+   "advice": "Living donation by a child is subject to strict legal requirements that vary by jurisdiction. Seek urgent guidance from the transplant service and relevant legal or child protection advisers; assess the child’s wishes separately from family pressure."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the young person privately about family pressure and assess their understanding and wishes. Refer to the transplant service for independent assessment and advice about consent and applicable law."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Explore pressure arising from dependence on family or a sense of obligation, and assess decision-making capacity without assuming incapacity because of age. The transplant service can assess health risks and suitability individually."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer a private consultation, including telehealth where suitable, and connect the patient with the transplant service. Discuss travel, accommodation, time away from work and access to follow-up, and ask about available assistance."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask whom the patient wants involved, without assuming family relationships or support. Offer a confidential discussion about pressure from partners, family or chosen family, and address concerns about discrimination in transplant assessment."
   }
  ],
  "patientEducation": [
@@ -575,5 +595,391 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Family pressure without overt threats, Coercive control or family violence",
+   "clue": "Speak privately and seek transplant-service, child safeguarding and jurisdiction-specific legal advice; do not assume adult donor rules apply.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Safeguarding risk in an intellectually disabled or cognitively impaired adult, Coercive control or family violence",
+   "clue": "Explore dependence and possible cognitive change; provide decision support without presuming incapacity.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Family pressure without overt threats, Human trafficking or exploitation",
+   "clue": "Ask privately about visa, travel and document control; offer an independent professional interpreter.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Family pressure without overt threats, Ambivalence or uncertainty about donation",
+   "clue": "Ask about travel, accommodation, time off work and access to a private independent assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "If nobody else knew your decision, what would you want to do?",
+    "answers": [
+     {
+      "answer": "I want to donate after considering the risks.",
+      "pointsTo": "Genuine altruistic willingness",
+      "why": "Supports a voluntary preference but does not replace independent assessment."
+     },
+     {
+      "answer": "I do not know or feel torn.",
+      "pointsTo": "Ambivalence or uncertainty",
+      "why": "The decision can be paused while the patient considers their options."
+     },
+     {
+      "answer": "I would say no, but I feel unable to.",
+      "pointsTo": "Family pressure",
+      "why": "Explore guilt, dependence and consequences of refusal privately."
+     }
+    ]
+   },
+   {
+    "q": "What do you think would happen if you refused or changed your mind?",
+    "answers": [
+     {
+      "answer": "I fear threats, violence, homelessness or being watched.",
+      "pointsTo": "Coercive control or family violence",
+      "why": "Assess immediate safety and offer specialist support."
+     },
+     {
+      "answer": "My family would be disappointed or say I am responsible.",
+      "pointsTo": "Family pressure",
+      "why": "Guilt can compromise voluntariness even without overt threats."
+     }
+    ]
+   },
+   {
+    "q": "Can you explain what donation involves and what choices you have?",
+    "answers": [
+     {
+      "answer": "I understand the operation, alternatives and that I can stop.",
+      "pointsTo": "Genuine altruistic willingness",
+      "why": "Teach-back helps assess understanding; the transplant centre provides detailed counselling."
+     },
+     {
+      "answer": "I cannot explain the decision even with accessible support.",
+      "pointsTo": "Safeguarding risk in an intellectually disabled or cognitively impaired adult",
+      "why": "Assess decision-specific capacity and possible coercion without assuming incapacity."
+     }
+    ]
+   },
+   {
+    "q": "Has this situation affected your mood or made you think about harming yourself?",
+    "answers": [
+     {
+      "answer": "I feel hopeless and have thoughts of suicide.",
+      "pointsTo": "Depression",
+      "why": "Assess intent, plan, means and immediate safety urgently."
+     },
+     {
+      "answer": "I mainly fear the operation and recovery.",
+      "pointsTo": "Anxiety about surgery and recovery",
+      "why": "Offer independent, accurate information without persuading the patient to donate."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone offering payment, controlling your documents or arranging travel for donation?",
+    "answers": [
+     {
+      "answer": "Yes, and I cannot safely refuse or leave.",
+      "pointsTo": "Human trafficking or exploitation",
+      "why": "Consider immediate safety, exploitation and specialist safeguarding support."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private voluntariness and decision-specific capacity assessment",
+    "why": "Explore choice, understanding, appreciation, reasoning and ability to communicate, with supports as needed.",
+    "positive": "The patient fears consequences of refusal or cannot demonstrate a decision-specific ability despite appropriate support.",
+    "changes": "Pause donation; address safety or reversible barriers and seek independent assessment."
+   },
+   {
+    "test": "Blood pressure, urinalysis and creatinine/eGFR",
+    "why": "Identify kidney or cardiovascular concerns if the patient chooses donor assessment or otherwise has a clinical indication.",
+    "positive": "Elevated blood pressure, persistent urine protein or reduced eGFR.",
+    "changes": "Confirm and investigate abnormalities; inform the transplant team with consent."
+   },
+   {
+    "test": "FBC, liver tests and HbA1c or glucose",
+    "why": "Assess baseline health if requested by the donor service or clinically indicated.",
+    "positive": "Anaemia, abnormal liver enzymes or elevated glucose.",
+    "changes": "Investigate and manage the abnormality; donor suitability remains a transplant-centre decision."
+   },
+   {
+    "test": "Blood-borne virus screening with informed consent",
+    "why": "HIV and hepatitis B and C screening may be needed for donor assessment, following the centre's protocol.",
+    "positive": "Reactive HIV or hepatitis C screening test, or hepatitis B surface antigen detected.",
+    "changes": "Arrange confirmatory testing and appropriate care; discuss results confidentially and coordinate with the donor team with consent."
+   },
+   {
+    "test": "Pregnancy test when relevant and with consent",
+    "why": "Identify pregnancy before an elective donor procedure.",
+    "positive": "Positive pregnancy test.",
+    "changes": "Pause elective donation and discuss pregnancy care and timing with the transplant service."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Genuine altruistic willingness with no coercion",
+    "features": "Expresses a personal wish to help while acknowledging risks and alternatives.",
+    "discriminator": "Can consider refusal or withdrawal without fear of repercussions.",
+    "tests": "Clinical assessment – no routine investigations required to establish voluntariness.",
+    "expected": "Not applicable.",
+    "management": "Respect the choice and offer independent donor information without persuasion.",
+    "disposition": "With consent, refer to the living donor service; GP review within 1–2 weeks or as agreed."
+   },
+   {
+    "tier": "common",
+    "condition": "Family pressure without overt threats",
+    "features": "Repeated requests, guilt or expectations of responsibility; financial or work dependence may intensify pressure.",
+    "discriminator": "The patient's own preference differs from what they feel expected to say.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Normalise refusal, pause the decision and offer confidential social work or counselling support.",
+    "disposition": "GP review within 1 week; refer to an independent donor service if the patient wishes."
+   },
+   {
+    "tier": "common",
+    "condition": "Ambivalence or uncertainty about donation",
+    "features": "Feels torn between helping the recipient and concerns about personal risks or recovery.",
+    "discriminator": "Uncertainty persists even when the patient is offered privacy and time.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Allow time, provide balanced information and support either decision.",
+    "disposition": "GP review within 1 week; offer independent donor counselling if desired."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety about surgery and recovery",
+    "features": "Worry specifically about anaesthesia, complications, pain, recovery or time away from work.",
+    "discriminator": "Anxiety centres on the procedure rather than fear of another person's response.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer factual information and psychological support; do not use medication to facilitate consent.",
+    "disposition": "GP review within 1–2 weeks; donor team counselling if the patient wishes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Adjustment disorder",
+    "features": "Distress and impaired functioning emerging in response to the recipient's illness or donation request.",
+    "discriminator": "Symptoms are linked to the identifiable stressor and exceed the person's usual coping.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer supportive counselling, practical assistance and psychological therapy according to need.",
+    "disposition": "GP review within 1 week; refer to psychology if symptoms persist or function is significantly affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depression with impaired decision-making",
+    "features": "Persistent low mood or loss of interest, hopelessness, sleep or appetite change, and possible suicidal thoughts.",
+    "discriminator": "Depressive symptoms extend beyond the donation discussion and affect daily function.",
+    "tests": "Clinical mental health and suicide risk assessment; targeted physical tests if clinically indicated.",
+    "expected": "Depressive symptoms with functional impairment; possible suicidal ideation.",
+    "management": "Treat depression according to severity and patient preference; develop a safety plan if indicated and assess capacity for this decision.",
+    "disposition": "GP review within 1 week or sooner according to risk; urgent mental health assessment or ED for imminent self-harm risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Trauma response",
+    "features": "Intrusive memories, avoidance, hyperarousal or dissociation linked to a traumatic experience.",
+    "discriminator": "Donation discussions or family contact trigger a recognisable trauma response.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Use a trauma-informed approach, establish safety and offer trauma-focused psychological care.",
+    "disposition": "GP review within 1 week; refer to a trauma-informed psychologist when the patient agrees."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Problematic alcohol or substance use",
+    "features": "Recurrent substance use causing impaired control, withdrawal or harm to health or functioning.",
+    "discriminator": "Intoxication or withdrawal may temporarily interfere with a reliable decision.",
+    "tests": "Clinical assessment – no routine toxicology required.",
+    "expected": "Not applicable.",
+    "management": "Defer consent discussions during intoxication or withdrawal; offer non-judgemental alcohol and drug treatment.",
+    "disposition": "GP review within 1 week; urgent ED assessment for severe withdrawal, overdose or medical instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Human trafficking or exploitation",
+    "features": "Possible recruitment or transport for organ removal involving threats, deception, control of documents or promised payment.",
+    "discriminator": "The patient cannot safely leave or refuse and another person controls travel, money or identity documents.",
+    "tests": "Clinical and safeguarding assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Speak privately, avoid confronting the suspected exploiter, and offer a safe connection to specialist support and police with the patient's involvement where safe.",
+    "disposition": "Immediate safeguarding action; call 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercive control or family violence",
+    "features": "Threats, surveillance, isolation, intimidation or physical violence linked to the donation decision.",
+    "discriminator": "The patient fears harm or other serious consequences if they refuse.",
+    "tests": "Private violence and immediate safety assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Make a patient-led safety plan, discuss safe contact and records, and offer domestic and family violence support; explain confidentiality limits.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt specialist support and GP review within days."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe mental illness impairing capacity",
+    "features": "Psychosis, disorganised thinking or a fixed delusional belief about an obligation to donate.",
+    "discriminator": "The stated obligation arises from a delusional belief rather than an actual request alone.",
+    "tests": "Mental state and decision-specific capacity assessment; targeted medical assessment if clinically indicated.",
+    "expected": "Delusions or disorganisation affecting understanding, appreciation or reasoning.",
+    "management": "Pause donation and arrange psychiatric assessment; treat the underlying illness and reassess capacity with appropriate support.",
+    "disposition": "Urgent mental health assessment; ED if immediate safety or acute medical concerns."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Safeguarding risk in an intellectually disabled or cognitively impaired adult",
+    "features": "Difficulty understanding or communicating the decision, particularly when another person dominates the discussion.",
+    "discriminator": "Capacity concerns persist despite accessible information, adequate time and independent decision-making support.",
+    "tests": "Decision-specific capacity and safeguarding assessment.",
+    "expected": "Difficulty demonstrating one or more decision-making abilities despite appropriate support, or evidence of undue influence.",
+    "management": "Do not presume incapacity; provide supported decision-making, assess privately and seek relevant legal and safeguarding advice.",
+    "disposition": "Pause the donor pathway; arrange prompt GP review and independent specialist assessment."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, confinement or danger, or imminent risk of suicide.",
+    "Seek urgent ED or mental health assessment for an overdose, severe withdrawal, acute psychosis or inability to remain safe."
+   ],
+   "amber": [
+    "Contact the GP promptly if pressure escalates, mood worsens or the patient cannot safely refuse.",
+    "Pause the donor process if the patient is uncertain, feels coerced or cannot participate freely in assessment."
+   ],
+   "green": [
+    "The patient may decline or change their mind and can ask to speak with the donor team privately.",
+    "Arrange follow-up using a safe contact method agreed with the patient."
+   ]
+  },
+  "pearls": [
+   "See the patient alone; use an independent professional interpreter rather than a family member when needed.",
+   "Consent requires both decision-specific capacity and voluntariness; one does not establish the other.",
+   "Ask the donor service how it can protect the patient's privacy when communicating a decision; do not promise absolute confidentiality.",
+   "No medicine treats coercion. Do not start sedating medication simply to make donor assessment easier.",
+   "Routine donor testing should not be used to pressure an undecided patient; the transplant centre directs the donor work-up.",
+   "Document the patient's own words and safety concerns objectively, considering who may access the record."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Family pressure without overt threats, Coercive control or family violence",
+    "clue": "Speak privately and seek transplant-service, child safeguarding and jurisdiction-specific legal advice; do not assume adult donor rules apply."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Safeguarding risk in an intellectually disabled or cognitively impaired adult, Coercive control or family violence",
+    "clue": "Explore dependence and possible cognitive change; provide decision support without presuming incapacity."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Family pressure without overt threats, Human trafficking or exploitation",
+    "clue": "Ask privately about visa, travel and document control; offer an independent professional interpreter."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Family pressure without overt threats, Ambivalence or uncertainty about donation",
+    "clue": "Ask about travel, accommodation, time off work and access to a private independent assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and timing",
+    "q": "Who first asked you to donate, which organ was discussed, and when did the requests begin?",
+    "why": "Establishes the decision context and course of pressure."
+   },
+   {
+    "area": "Patient preference",
+    "q": "What would you choose if nobody else knew your decision?",
+    "why": "Separates the patient's preference from others' expectations."
+   },
+   {
+    "area": "Course of pressure",
+    "q": "How often are you being asked, and has the pressure changed over time?",
+    "why": "Identifies persistence or escalation."
+   },
+   {
+    "area": "Refusal",
+    "q": "What do you think would happen if you said no or changed your mind?",
+    "why": "Explores repercussions and voluntariness."
+   },
+   {
+    "area": "Safety",
+    "q": "Has anyone threatened, hurt, monitored or prevented you from leaving or speaking privately?",
+    "why": "Identifies immediate danger and coercive control."
+   },
+   {
+    "area": "Guilt and obligation",
+    "q": "Has anyone suggested you would be responsible if the recipient became sicker or died?",
+    "why": "Identifies guilt-based pressure."
+   },
+   {
+    "area": "Exploitation",
+    "q": "Has anyone offered payment, arranged travel or taken control of your documents in relation to donation?",
+    "why": "Screens for exploitation or trafficking."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what do you understand about the operation, recovery, risks and alternatives?",
+    "why": "Checks the information needed for an informed decision."
+   },
+   {
+    "area": "Autonomy",
+    "q": "What have you been told about your ability to pause, refuse or withdraw?",
+    "why": "Identifies misinformation and barriers to refusal."
+   },
+   {
+    "area": "Practical impact",
+    "q": "How would donation or refusal affect your work, income, housing, visa, travel or caring responsibilities?",
+    "why": "Identifies dependence and practical barriers."
+   },
+   {
+    "area": "Mental health",
+    "q": "How has this affected your mood, sleep, concentration and ability to manage daily life?",
+    "why": "Assesses distress and functional impact."
+   },
+   {
+    "area": "Self-harm",
+    "q": "Have you felt hopeless or had thoughts of harming yourself or ending your life?",
+    "why": "Identifies need for urgent safety assessment."
+   },
+   {
+    "area": "Capacity and supports",
+    "q": "Would an interpreter, accessible information or an independent support person help you understand and make this decision?",
+    "why": "Supports communication and decision-specific capacity."
+   },
+   {
+    "area": "Medical context",
+    "q": "Do you have kidney or liver disease, diabetes, high blood pressure, relevant infections or a current or possible pregnancy?",
+    "why": "Identifies matters for clinical care and donor-service assessment if the patient chooses to proceed."
+   },
+   {
+    "area": "Safe follow-up",
+    "q": "Who knows about this appointment, and what is a safe way for us to contact you or record the plan?",
+    "why": "Reduces the risk of disclosure or retaliation."
+   }
+  ]
  }
 }

@@ -356,6 +356,30 @@
   {
    "group": "Athletes (Ultra-endurance)",
    "advice": "High risk of EAH due to excessive water intake. Advise 'drink to thirst' rather than a set volume."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Heat illness can develop during training; stop exercise, move to a cool place and drink to thirst. Assess the adolescent’s capacity to consent and involve a parent or carer where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Avoid overheating during training and drink to thirst, including while breastfeeding. Seek prompt assessment if dizziness persists despite rest and fluids, or if there is reduced urine output."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker. Discuss practical access to cool spaces and drinking water without making assumptions about circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to assess symptoms and explain rehydration and heat-illness warning signs. Check understanding using teach-back rather than relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan for potentially delayed access to care: stop training, move to shade and cool the person while arranging help. Call 000 for confusion, collapse or suspected heatstroke."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about assistance needed to access fluids, communicate symptoms or move to a cool place; some disabilities or medicines can also impair temperature regulation. Tailor the rehydration plan to the person’s swallowing ability and usual supports."
   }
  ],
  "patientEducation": [
@@ -628,6 +652,446 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Dental caries; poor oral intake; inadequate dietary intake; polypharmacy; frailty-related causes · Less common: Dysphagia; malabsorption; iron or B12 deficiency; atypical infection; multimorbidity",
    "clue": "Must not miss: Oropharyngeal cancer; aspiration; severe malnutrition; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Endurance or ultra-endurance sport",
+   "ddx": "Exercise-Associated Hyponatraemia, Exertional Heatstroke, Exertional Rhabdomyolysis",
+   "clue": "Ask about duration, fluid volume and weight change; check sodium urgently if symptomatic after excessive drinking.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Mild Exertional Dehydration, Acute Kidney Injury",
+   "clue": "Reduced thirst and medicines can increase risk; check renal function when symptoms persist or urine output falls.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or outdoor work",
+   "ddx": "Heat Exhaustion, Exertional Heatstroke",
+   "clue": "Prolonged heat exposure and protective clothing increase heat load; confusion requires immediate cooling and 000.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How much and what did you drink, and did your weight change during training?",
+    "answers": [
+     {
+      "answer": "Large fluid intake with weight gain or bloating",
+      "pointsTo": "Exercise-Associated Hyponatraemia",
+      "why": "Fluid excess can dilute serum sodium; measure sodium before directing further fluids."
+     },
+     {
+      "answer": "Marked weight loss with thirst and limited intake",
+      "pointsTo": "Mild Exertional Dehydration",
+      "why": "Supports fluid deficit, although weight change is not an exact measure of the deficit."
+     }
+    ]
+   },
+   {
+    "q": "Was there confusion, collapse or a seizure during or after exercise?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exertional Heatstroke, Exercise-Associated Hyponatraemia",
+      "why": "Both can cause cerebral dysfunction and require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are muscles unusually painful or swollen, or is urine cola-coloured?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exertional Rhabdomyolysis",
+      "why": "Muscle injury can release myoglobin and cause acute kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Did you faint during exercise or only after stopping?",
+    "answers": [
+     {
+      "answer": "During exercise, particularly with palpitations",
+      "pointsTo": "Cardiac Arrhythmia",
+      "why": "Exertional syncope may indicate a dangerous cardiac cause."
+     },
+     {
+      "answer": "After stopping, with nausea or dimming vision and rapid recovery",
+      "pointsTo": "Vasovagal Syncope",
+      "why": "Post-exercise pooling and a typical prodrome support a reflex mechanism."
+     }
+    ]
+   },
+   {
+    "q": "Were thirst and frequent urination present before this session?",
+    "answers": [
+     {
+      "answer": "Yes, especially with weight loss",
+      "pointsTo": "Diabetes Mellitus",
+      "why": "Hyperglycaemia can cause osmotic diuresis rather than simple sweat loss."
+     }
+    ]
+   },
+   {
+    "q": "Do you take glucocorticoids or have known adrenal insufficiency?",
+    "answers": [
+     {
+      "answer": "Yes, with vomiting, marked weakness or collapse",
+      "pointsTo": "Adrenal Insufficiency",
+      "why": "Illness or exertional stress can precipitate adrenal crisis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Rectal core temperature",
+    "why": "Preferred field measure when exertional heatstroke is suspected and trained staff and equipment are available.",
+    "positive": "Core temperature commonly above 40°C with CNS dysfunction; temperature may fall before measurement.",
+    "changes": "Start immediate whole-body cooling and call 000; do not delay for measurement."
+   },
+   {
+    "test": "Serum or point-of-care sodium and UEC",
+    "why": "Distinguish exercise-associated hyponatraemia and assess potassium and kidney function.",
+    "positive": "Sodium below 135 mmol/L supports hyponatraemia; rising creatinine or abnormal potassium indicates organ or electrolyte injury.",
+    "changes": "Severe neurological symptoms require emergency treatment; fluid choice depends on sodium and clinical assessment."
+   },
+   {
+    "test": "Urine dipstick and microscopy",
+    "why": "Assess dark urine when muscle injury or renal disease is suspected.",
+    "positive": "Dipstick haem with few or no red cells on microscopy supports myoglobinuria.",
+    "changes": "Obtain CK and renal tests and arrange urgent assessment; a negative result does not reliably exclude rhabdomyolysis."
+   },
+   {
+    "test": "Creatine kinase",
+    "why": "Assess disproportionate muscle pain, swelling, weakness or dark urine.",
+    "positive": "Markedly raised CK supports rhabdomyolysis; an early result can precede the peak.",
+    "changes": "Arrange ED assessment and serial CK, electrolytes and creatinine when clinically suspected."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess exertional syncope, palpitations or suspected potassium disturbance.",
+    "positive": "Arrhythmia, conduction abnormality or peaked T waves.",
+    "changes": "An unstable rhythm or concerning exertional syncope requires emergency transfer."
+   },
+   {
+    "test": "Capillary blood glucose and ketones",
+    "why": "Assess unexplained thirst, polyuria, altered consciousness or suspected diabetes.",
+    "positive": "Elevated glucose, especially with raised ketones, supports hyperglycaemic illness.",
+    "changes": "Hyperglycaemia with ketones or systemic illness requires urgent ED assessment."
+   },
+   {
+    "test": "Postural pulse and blood pressure",
+    "why": "Assess symptoms of volume depletion if safe to stand.",
+    "positive": "A symptomatic postural blood pressure fall supports circulatory volume depletion.",
+    "changes": "Persistent hypotension, syncope or poor perfusion warrants urgent escalation; a normal result does not exclude illness."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mild Exertional Dehydration",
+    "features": "Thirst, dry mouth and reduced urine after substantial sweat loss.",
+    "discriminator": "Alert, stable and improving with rest and oral fluids; no history of fluid overconsumption.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical fluid deficit without concerning neurological or circulatory findings.",
+    "management": "Stop exercise, cool down and sip oral rehydration solution or fluids with food to thirst; avoid forced drinking.",
+    "disposition": "Review with GP within 24–48 hours if not resolving; same-day assessment if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Heat Exhaustion",
+    "features": "Heavy sweating, headache, nausea and weakness after exercise in heat.",
+    "discriminator": "Mental status remains normal; persistent CNS dysfunction suggests a more serious diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required when recovery is prompt.",
+    "expected": "Heat exposure with fatigue and intact cognition.",
+    "management": "Stop exercise, move to shade, remove excess clothing, mist and fan; give oral fluids if fully alert.",
+    "disposition": "Observe until clearly improving; ED if persistent symptoms, vomiting, collapse or neurological change. GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Exercise-Associated Muscle Cramps",
+    "features": "Painful involuntary contraction in a heavily worked muscle during or after exertion.",
+    "discriminator": "Localised cramp resolves with gentle stretch; no persistent muscle swelling or weakness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Palpable local muscle contraction with relief on stretching.",
+    "management": "Stop activity, gently stretch and rest the affected muscle; drink to thirst.",
+    "disposition": "GP review within a few days if recurrent or not resolving; urgent review for persistent severe pain, swelling or weakness."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal Syncope",
+    "features": "Brief loss of consciousness after stopping exercise, often with nausea, warmth or dimming vision.",
+    "discriminator": "Typical prodrome and rapid, complete recovery while supine.",
+    "tests": "ECG and clinical assessment.",
+    "expected": "Normal ECG and examination after recovery support a reflex cause.",
+    "management": "Lie supine, elevate legs and rest; address triggers once alert.",
+    "disposition": "Same-day assessment after a first episode; ED for injury, incomplete recovery, exertional syncope or concerning ECG."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Kidney Injury",
+    "features": "Oliguria after prolonged exertion, fluid loss or NSAID use.",
+    "discriminator": "Creatinine rises from the person's baseline, with or without potassium abnormalities.",
+    "tests": "UEC and creatinine; urine dipstick.",
+    "expected": "Rising creatinine from baseline, potentially with hyperkalaemia.",
+    "management": "Stop NSAIDs and other nephrotoxins where safe; assess volume status and correct the cause under clinical supervision.",
+    "disposition": "ED for anuria, significant oliguria, hyperkalaemia or systemic illness; otherwise same-day assessment and repeat renal function as clinically indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cardiac Arrhythmia",
+    "features": "Palpitations, sudden collapse or light-headedness during exercise.",
+    "discriminator": "Abrupt syncope without prodrome or an abnormal rhythm during symptoms.",
+    "tests": "ECG; electrolytes when indicated.",
+    "expected": "Documented tachyarrhythmia, bradyarrhythmia or conduction abnormality; ECG can be normal between episodes.",
+    "management": "Stop exercise; manage an unstable rhythm through emergency resuscitation protocols.",
+    "disposition": "Call 000 for current syncope, chest pain, instability or sustained palpitations; urgent cardiology assessment for unexplained exertional syncope."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal Insufficiency",
+    "features": "Severe weakness, vomiting and hypotension, especially with known adrenal disease or recent glucocorticoid cessation.",
+    "discriminator": "Persistent hypotension with relevant steroid exposure, hyperpigmentation or recurrent unexplained episodes.",
+    "tests": "UEC, glucose and cortisol if readily obtainable without delaying treatment.",
+    "expected": "Hyponatraemia, possible hyperkalaemia or hypoglycaemia; low cortisol supports the diagnosis.",
+    "management": "Suspected adult adrenal crisis: hydrocortisone 100 mg IM or IV immediately and emergency isotonic fluid resuscitation.",
+    "disposition": "Call 000 and transfer to ED; endocrinology follow-up after stabilisation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Exercise-Associated Hyponatraemia",
+    "features": "Headache, nausea, bloating or confusion during or after prolonged exercise.",
+    "discriminator": "Excess fluid intake or weight gain during exercise; confirmation requires sodium measurement.",
+    "tests": "Urgent blood sodium.",
+    "expected": "Sodium below 135 mmol/L; severe symptoms can occur without a specific sodium threshold.",
+    "management": "For confirmed mild, stable cases, restrict further fluid pending clinical review. Encephalopathy or seizure requires urgent hypertonic sodium chloride 3% under emergency protocol; avoid hypotonic fluids.",
+    "disposition": "Call 000 for confusion, seizure or deterioration; same-day monitored assessment for suspected symptomatic hyponatraemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Exertional Rhabdomyolysis",
+    "features": "Disproportionate muscle pain, swelling or weakness, sometimes with cola-coloured urine.",
+    "discriminator": "Marked muscle injury after intense or unfamiliar exercise, rather than a brief isolated cramp.",
+    "tests": "CK, UEC and creatinine; urine dipstick and microscopy.",
+    "expected": "Marked CK elevation; urine haem with few red cells may indicate myoglobinuria.",
+    "management": "Stop exercise, avoid NSAIDs and arrange urgent assessment for IV sodium chloride 0.9%, guided by renal function and volume status.",
+    "disposition": "ED immediately for suspected rhabdomyolysis; call 000 if severely unwell. Serial CK and renal tests and individualised return-to-exercise follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Exertional Heatstroke",
+    "features": "Collapse or altered mental state associated with strenuous exercise and heat production.",
+    "discriminator": "CNS dysfunction with elevated core temperature, often above 40°C; skin may be wet and temperature may fall before assessment.",
+    "tests": "Rectal core temperature if available without delaying cooling; UEC, glucose, CK and other organ-function tests in ED.",
+    "expected": "Hyperthermia with CNS dysfunction; subsequent renal, muscle or liver injury may be present.",
+    "management": "Call 000; immediately begin cold-water immersion if feasible, or continuous wetting and fanning with ice packs. Do not give oral fluids if consciousness is impaired.",
+    "disposition": "Emergency ambulance transfer while cooling continues; specialist-directed return to exercise after recovery."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes Mellitus",
+    "features": "Thirst and frequent large-volume urination preceding training, sometimes with weight loss.",
+    "discriminator": "Symptoms persist outside exercise and glucose is elevated.",
+    "tests": "Capillary or laboratory glucose; blood ketones if unwell or glucose is high.",
+    "expected": "Elevated glucose; raised ketones suggest insulin deficiency.",
+    "management": "Assess for hyperglycaemic emergency; arrange confirmatory testing and diabetes treatment if clinically stable.",
+    "disposition": "ED immediately for vomiting, abdominal pain, drowsiness or raised ketones; otherwise prompt GP review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Episodic fear with rapid breathing, tingling and palpitations.",
+    "discriminator": "Symptoms occur with anxiety triggers and settle as breathing slows, after appropriate assessment for physical causes.",
+    "tests": "Clinical diagnosis – no routine investigations required once concerning alternatives are assessed.",
+    "expected": "Typical anxiety episode without unexplained physiological instability.",
+    "management": "Reassure, support slow breathing and discuss psychological treatment if recurrent.",
+    "disposition": "GP review within 1–2 weeks if recurrent; urgent reassessment for syncope, chest pain or persistent symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gastro-oesophageal Reflux",
+    "features": "Retro-sternal burning or sour regurgitation, often after meals or lying down.",
+    "discriminator": "A reproducible reflux pattern; exertional chest discomfort cannot safely be assumed to be reflux.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Characteristic heartburn and regurgitation without alarm features.",
+    "management": "Avoid personal triggers and large meals before exercise; consider an antacid as directed.",
+    "disposition": "GP review within 1–2 weeks if persistent; ED for exertional chest pressure, associated syncope or ongoing chest pain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol Intoxication/Withdrawal",
+    "features": "Impaired coordination after alcohol use, or tremor, sweating and agitation after reduction in heavy use.",
+    "discriminator": "Timing and pattern of alcohol use; withdrawal may progress to seizures or delirium.",
+    "tests": "Clinical assessment and blood glucose; blood alcohol when it will inform care.",
+    "expected": "Elevated blood alcohol in intoxication; withdrawal is a clinical diagnosis and may occur as alcohol levels fall.",
+    "management": "Protect airway and assess glucose in intoxication; manage withdrawal using a supervised local withdrawal protocol.",
+    "disposition": "Call 000 for reduced consciousness, seizure or delirium; same-day assessment for significant withdrawal risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Oral rehydration solution",
+    "dose": "Small sips to thirst, prepared according to product instructions",
+    "route": "Oral",
+    "frequency": "As tolerated",
+    "duration": "Until recovered",
+    "adverse": "Nausea if taken rapidly; excess fluid may worsen hyponatraemia.",
+    "contraindications": "Impaired consciousness or inability to swallow safely",
+    "monitoring": "Symptoms, oral tolerance and urine output; reassess if not improving.",
+    "source": "Therapeutic Guidelines"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg for an adult with suspected adrenal crisis",
+    "route": "IM or IV",
+    "frequency": "Immediately, once before emergency transfer",
+    "duration": "Subsequent treatment directed by emergency team",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not delay treatment for suspected adrenal crisis.",
+    "monitoring": "Blood pressure, glucose and electrolytes",
+    "source": "Therapeutic Guidelines"
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "Titrate to clinical status under emergency protocol",
+    "route": "IV",
+    "frequency": "As clinically directed",
+    "duration": "Until reassessed by treating team",
+    "adverse": "Fluid overload and hyperchloraemia",
+    "contraindications": "Use caution with cardiac or renal impairment; assess sodium when hyponatraemia is possible.",
+    "monitoring": "Perfusion, urine output, electrolytes and signs of fluid overload",
+    "source": "Therapeutic Guidelines"
+   },
+   {
+    "drug": "Sodium chloride 3%",
+    "dose": "Per local emergency protocol for severe symptomatic hyponatraemia",
+    "route": "IV",
+    "frequency": "As directed by emergency team",
+    "duration": "Until neurological improvement and specialist reassessment",
+    "adverse": "Overcorrection of sodium and osmotic demyelination",
+    "contraindications": "Not for routine rehydration; requires urgent sodium-guided care.",
+    "monitoring": "Neurological state and serial serum sodium",
+    "source": "Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, seizure, collapse, severe breathlessness, shock or suspected heatstroke; begin cooling immediately if heatstroke is possible.",
+    "Go to ED immediately for cola-coloured urine with severe muscle pain or weakness, or very little or no urine.",
+    "Call 000 for exertional collapse with chest pain, sustained palpitations or incomplete recovery."
+   ],
+   "amber": [
+    "Seek same-day assessment for persistent dizziness, repeated vomiting, bloating after heavy drinking, reduced urine, or symptoms not improving with rest and cooling.",
+    "Do not continue drinking large volumes if hyponatraemia is suspected; seek sodium testing."
+   ],
+   "green": [
+    "If alert and improving, rest in a cool place, drink to thirst and resume food as tolerated.",
+    "Return to training only after symptoms have resolved; seek an individualised plan after significant heat illness."
+   ]
+  },
+  "pearls": [
+   "A normal or falling temperature after cooling does not exclude earlier heatstroke; do not delay cooling or transfer.",
+   "Post-exercise weight change is useful context but is not an exact fluid-deficit measurement; avoid mandatory replacement volumes.",
+   "Dark urine and a negative early CK or urine dipstick do not reliably exclude rhabdomyolysis.",
+   "Avoid NSAIDs during suspected dehydration or kidney injury.",
+   "Severe symptomatic hyponatraemia is an emergency requiring hypertonic saline, not water or routine fluid restriction alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Endurance or ultra-endurance sport",
+    "ddx": "Exercise-Associated Hyponatraemia, Exertional Heatstroke, Exertional Rhabdomyolysis",
+    "clue": "Ask about duration, fluid volume and weight change; check sodium urgently if symptomatic after excessive drinking."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Mild Exertional Dehydration, Acute Kidney Injury",
+    "clue": "Reduced thirst and medicines can increase risk; check renal function when symptoms persist or urine output falls."
+   },
+   {
+    "variant": "Farming or outdoor work",
+    "ddx": "Heat Exhaustion, Exertional Heatstroke",
+    "clue": "Prolonged heat exposure and protective clothing increase heat load; confusion requires immediate cooling and 000."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms start relative to exercise, and are they improving, persisting or worsening?",
+    "why": "Distinguishes prompt recovery from evolving illness."
+   },
+   {
+    "area": "Training load",
+    "q": "What activity did you do, for how long and at what intensity? Was it unfamiliar or unusually hard?",
+    "why": "Prolonged or unaccustomed exertion increases heat illness and muscle injury risk."
+   },
+   {
+    "area": "Environment",
+    "q": "How hot and humid was it, and were you wearing heavy or protective clothing? Were you acclimatised?",
+    "why": "Identifies heat load and impaired cooling."
+   },
+   {
+    "area": "Fluid intake",
+    "q": "How much water, electrolyte drink and other fluid did you drink before, during and after exercise?",
+    "why": "Both low intake and overdrinking change the differential."
+   },
+   {
+    "area": "Weight change",
+    "q": "If measured under similar conditions, what were your weights before and after the session?",
+    "why": "Weight gain supports possible fluid excess; loss provides context for sweat loss."
+   },
+   {
+    "area": "Fluid losses",
+    "q": "How much were you sweating, and have you had vomiting, diarrhoea or fever?",
+    "why": "Identifies additional fluid and electrolyte losses."
+   },
+   {
+    "area": "Urine",
+    "q": "When did you last urinate, how much, and was it unusually dark or cola-coloured?",
+    "why": "Oliguria and cola-coloured urine can signal kidney or muscle injury."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had a severe headache, confusion, unusual behaviour, collapse or a seizure?",
+    "why": "Identifies possible heatstroke or symptomatic hyponatraemia."
+   },
+   {
+    "area": "Muscle symptoms",
+    "q": "Which muscles hurt or cramped, and is there persistent swelling, tenderness or weakness?",
+    "why": "Separates a resolving local cramp from possible rhabdomyolysis."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Did you have chest pain, palpitations or fainting during exercise, and was there a warning before you fainted?",
+    "why": "Exertional syncope or palpitations can indicate arrhythmia."
+   },
+   {
+    "area": "Intake and function",
+    "q": "Can you keep fluids down, stand and walk normally, and think clearly?",
+    "why": "Assesses oral treatment safety and need for urgent care."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Do you use NSAIDs, diuretics, lithium, glucocorticoids, pre-workout stimulants, alcohol or performance-enhancing drugs?",
+    "why": "These can alter heat tolerance, kidney risk or adrenal response."
+   },
+   {
+    "area": "Prior health",
+    "q": "Do you have kidney disease, diabetes, adrenal insufficiency, heart disease or previous similar episodes?",
+    "why": "Identifies causes and complications that change assessment and fluid treatment."
+   },
+   {
+    "area": "Symptoms outside training",
+    "q": "Before this session, had you noticed ongoing thirst, frequent urination, weight loss or recurrent heartburn?",
+    "why": "Looks for diabetes or reflux masquerading as an exercise-related problem."
+   }
+  ]
+ }
 }

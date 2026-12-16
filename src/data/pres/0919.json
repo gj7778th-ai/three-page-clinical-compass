@@ -331,6 +331,38 @@
   {
    "group": "Immunocompromised",
    "advice": "Increased risk of aggressive skin cancers and atypical infections/abscesses."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A rapidly enlarging infantile haemangioma near the eye or airway needs urgent specialist assessment because it may threaten vision or breathing. An infant under 3 months with a temperature of 38°C or higher needs urgent emergency assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess a growing testicular or soft-tissue lump promptly; a solid testicular lump requires urgent ultrasound and urological referral. Offer confidential discussion and involve the adolescent in consent according to their capacity."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Do not attribute a growing breast lump to pregnancy or lactation without assessment; arrange prompt breast ultrasound and specialist review when indicated. A painful breast lump with fever requires same-day assessment for abscess."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe consultation and, if desired, involvement of an Aboriginal or Torres Strait Islander health worker. Agree on a practical plan for investigations, referral and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family to explain the need for urgent assessment and obtain informed consent. Check understanding and help arrange accessible investigations and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely imaging and specialist advice without waiting for the next routine visiting clinic. Consider travel, accommodation and telehealth support; urgent transfer may be needed if the patient is systemically unwell."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and examination arrangements, and allow extra time if needed. Assess decision-making capacity individually and offer supported decision-making without assuming incapacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Assess breast, chest or genital lumps according to the person's anatomy and relevant hormone or surgical history, rather than assumptions based on gender identity. Ask permission before examination and use the person's preferred terms for their body."
   }
  ],
  "patientEducation": [
@@ -574,5 +606,388 @@
    "ask": "\"Have you ever injected drugs?\"",
    "reason": "Increases risk of mycotic aneurysms or deep tissue abscesses."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Soft tissue sarcoma, including rhabdomyosarcoma",
+   "clue": "A rapidly enlarging unexplained mass needs urgent paediatric specialist assessment; arrange imaging without delaying referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Merkel cell carcinoma, metastatic deposit, angiosarcoma",
+   "clue": "A rapidly growing skin nodule or persistent bruise-like scalp lesion warrants urgent biopsy or specialist assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Abscess",
+   "clue": "Ask about injection at the site; assess for deep infection and systemic illness before drainage.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there stridor, breathing difficulty, uncontrolled bleeding or new limb weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency assessment",
+      "why": "The lump may threaten the airway, circulation or neurological function."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Lump assessment",
+      "why": "Document size, depth, growth, skin changes and regional nodes."
+     }
+    ]
+   },
+   {
+    "q": "Is the lump deep, rapidly enlarging, fixed or 5 cm or larger?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Soft tissue sarcoma",
+      "why": "Arrange urgent imaging and sarcoma service advice; do not delay referral for imaging."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Other lump causes",
+      "why": "A small superficial lump can still be malignant; investigate unexplained growth."
+     }
+    ]
+   },
+   {
+    "q": "Is it hot, red and painful with a fluctuant centre?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Abscess",
+      "why": "A collection may require drainage; assess for systemic illness."
+     }
+    ]
+   },
+   {
+    "q": "Is it a new, rapidly growing skin nodule?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Nodular melanoma, Merkel cell carcinoma or keratoacanthoma",
+      "why": "These require prompt tissue diagnosis; melanoma may be amelanotic."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Ultrasound of lump",
+    "why": "Characterise a superficial or uncertain mass and its relationship to fascia.",
+    "positive": "Solid, deep, vascular or irregular mass is concerning; a fluid collection supports abscess or cyst.",
+    "changes": "Indeterminate or suspicious findings prompt urgent sarcoma service advice and MRI; a suspicious clinical examination warrants referral even if ultrasound appears reassuring."
+   },
+   {
+    "test": "MRI of the affected region",
+    "why": "Map a suspected sarcoma before biopsy or surgery.",
+    "positive": "A deep, heterogeneous or infiltrative soft tissue mass raises suspicion.",
+    "changes": "Supports specialist biopsy and operative planning; MRI alone cannot exclude sarcoma."
+   },
+   {
+    "test": "Specialist-planned core biopsy",
+    "why": "Obtain tissue architecture from a suspected soft tissue sarcoma without compromising definitive surgery.",
+    "positive": "Malignant mesenchymal tumour on histopathology.",
+    "changes": "Guides sarcoma classification and treatment; biopsy tract should be planned by the treating team."
+   },
+   {
+    "test": "Skin lesion biopsy or diagnostic excision",
+    "why": "Distinguish rapidly growing cutaneous malignancies.",
+    "positive": "Histopathology identifies melanoma, Merkel cell carcinoma, squamous cell carcinoma or another tumour.",
+    "changes": "Determines urgency, staging and definitive treatment; suspected melanoma is usually excised with a narrow margin when feasible."
+   },
+   {
+    "test": "FBC and CRP when infection is suspected",
+    "why": "Assess inflammatory response and systemic illness.",
+    "positive": "Neutrophilia or raised CRP may support infection.",
+    "changes": "Supports escalation when clinically unwell; normal results do not exclude a deep infection."
+   },
+   {
+    "test": "Pus culture when an abscess is drained",
+    "why": "Identify the organism, particularly in recurrent, severe or atypical infection.",
+    "positive": "Growth of a causative organism with susceptibility results.",
+    "changes": "Allows targeted antibiotic treatment if antibiotics are required."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Lipoma",
+    "features": "Soft, lobulated, mobile subcutaneous mass, usually slowly growing.",
+    "discriminator": "A new rapid increase or deep location is atypical and needs investigation.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical stable superficial lipoma; ultrasound if uncertain.",
+    "expected": "When imaged, a well-defined fatty subcutaneous mass.",
+    "management": "Observe a confidently diagnosed, asymptomatic lesion; consider elective excision if symptomatic.",
+    "disposition": "GP review if changing; urgent imaging and referral if rapidly growing, deep or otherwise suspicious."
+   },
+   {
+    "tier": "common",
+    "condition": "Epidermoid cyst",
+    "features": "Skin-attached, rounded lump, sometimes with expressed keratin.",
+    "discriminator": "A central punctum supports an epidermoid cyst; inflammation can cause rapid enlargement.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "A punctum and skin attachment; ultrasound if uncertain may show a well-defined cystic lesion.",
+    "management": "Do not squeeze; excise the cyst wall electively if recurrent or troublesome, usually after inflammation settles. Drain a fluctuant infected collection.",
+    "disposition": "GP review in 48 hours if infected; review sooner for spreading redness or fever."
+   },
+   {
+    "tier": "common",
+    "condition": "Abscess",
+    "features": "Rapidly developing painful, warm, erythematous lump, often fluctuant.",
+    "discriminator": "A focal pus collection distinguishes an abscess from uncomplicated cellulitis.",
+    "tests": "Clinical examination; ultrasound if the collection or depth is uncertain; culture drained pus when indicated.",
+    "expected": "Ultrasound shows a fluid collection; culture may grow a causative bacterium.",
+    "management": "Incision and drainage when appropriate. Add antibiotics for surrounding cellulitis or systemic illness; for suitable adults, cephalexin 500 mg orally four times daily for 5 days.",
+    "disposition": "Review within 48 hours; same-day ED for sepsis, rapidly spreading infection or a deep or high-risk site."
+   },
+   {
+    "tier": "common",
+    "condition": "Ganglion",
+    "features": "Smooth, rounded lump adjacent to a joint or tendon sheath, commonly at the wrist.",
+    "discriminator": "May transilluminate and vary in size with activity.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical; ultrasound if uncertain.",
+    "expected": "Ultrasound shows a cyst related to a joint or tendon sheath.",
+    "management": "Reassure if typical and asymptomatic; discuss aspiration or surgical assessment if painful or limiting function.",
+    "disposition": "GP review if enlarging or symptomatic; refer to hand surgery if persistent functional impairment or diagnostic uncertainty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dermatofibrosarcoma protuberans",
+    "features": "Firm, skin-bound plaque or multinodular mass, often on the trunk.",
+    "discriminator": "A longstanding plaque developing projecting nodules suggests this locally infiltrative tumour.",
+    "tests": "Dermatology or surgical assessment and biopsy.",
+    "expected": "Histopathology shows dermatofibrosarcoma protuberans.",
+    "management": "Specialist-planned excision with margin control.",
+    "disposition": "Urgent dermatology or surgical oncology referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Keratoacanthoma",
+    "features": "Rapidly growing dome-shaped skin nodule with a central keratin plug.",
+    "discriminator": "A crateriform keratin-filled centre is characteristic, but it cannot reliably be distinguished from squamous cell carcinoma clinically.",
+    "tests": "Diagnostic excision and histopathology.",
+    "expected": "Crateriform squamous proliferation; pathology assesses for squamous cell carcinoma.",
+    "management": "Arrange complete diagnostic excision; manage as possible squamous cell carcinoma rather than waiting for regression.",
+    "disposition": "Prompt GP or dermatology assessment; review histopathology within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Angiosarcoma",
+    "features": "Expanding red-purple patch or nodules, sometimes bruise-like, particularly on the scalp or face.",
+    "discriminator": "A persistent or enlarging bruise-like lesion without convincing trauma warrants biopsy.",
+    "tests": "Urgent specialist skin biopsy; MRI when deeper extent needs assessment.",
+    "expected": "Histopathology shows malignant vascular tumour.",
+    "management": "Specialist-planned treatment, potentially including surgery and radiotherapy.",
+    "disposition": "Urgent dermatology or sarcoma service referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Metastatic deposit",
+    "features": "Firm, often fixed skin or subcutaneous nodule; may be multiple.",
+    "discriminator": "A firm umbilical nodule can be a Sister Mary Joseph nodule from intra-abdominal malignancy.",
+    "tests": "Biopsy of the nodule and site-directed imaging.",
+    "expected": "Histopathology shows metastatic malignancy; imaging may identify a primary tumour.",
+    "management": "Specialist-directed treatment according to the primary cancer and extent.",
+    "disposition": "Urgent oncology or appropriate organ-specific specialist referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Soft tissue sarcoma, including rhabdomyosarcoma",
+    "features": "Enlarging, often painless solid mass; may be deep, firm or larger than 5 cm.",
+    "discriminator": "Rapid growth or deep location is concerning even if the mass is small or painless; rhabdomyosarcoma is particularly relevant in children.",
+    "tests": "Urgent ultrasound or MRI as appropriate, followed by specialist-planned core biopsy.",
+    "expected": "Imaging shows a solid mass; biopsy establishes sarcoma subtype.",
+    "management": "Do not excise or biopsy a suspected sarcoma in general practice; arrange sarcoma team assessment before biopsy.",
+    "disposition": "Urgent sarcoma service referral without waiting for imaging; urgent paediatric specialist assessment for a suspicious childhood mass."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Nodular melanoma",
+    "features": "New, firm, rapidly growing skin nodule, pigmented or pink.",
+    "discriminator": "A progressively enlarging firm nodule may be amelanotic and lack the usual ABCD features.",
+    "tests": "Prompt full-thickness diagnostic excision where feasible, with a narrow margin.",
+    "expected": "Histopathology confirms melanoma and reports Breslow thickness.",
+    "management": "Arrange diagnostic excision or urgent specialist biopsy; subsequent treatment is guided by pathology.",
+    "disposition": "Urgent dermatology or melanoma specialist referral; actively follow up pathology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Merkel cell carcinoma",
+    "features": "Rapidly growing, firm, painless red or violaceous skin nodule, often on sun-exposed skin.",
+    "discriminator": "Rapid growth in an older or immunosuppressed person is particularly concerning.",
+    "tests": "Urgent skin biopsy and histopathology.",
+    "expected": "Histopathology and immunohistochemistry confirm Merkel cell carcinoma.",
+    "management": "Specialist-directed excision and staging; nodal assessment is considered by the treating team.",
+    "disposition": "Urgent dermatology or surgical oncology referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Haematoma",
+    "features": "Tender swelling with bruising after a clear injury or bleeding event; anticoagulants increase bleeding risk.",
+    "discriminator": "A convincing temporal relationship to injury and subsequent reduction in size support haematoma.",
+    "tests": "Clinical assessment; ultrasound if diagnosis or extent is uncertain.",
+    "expected": "Ultrasound may show a blood collection; a persistent solid component is concerning.",
+    "management": "Rest and ice initially; review anticoagulant use and bleeding risk. Do not assume an unexplained or enlarging mass is a haematoma.",
+    "disposition": "GP review within 1–2 weeks to confirm improvement; urgent imaging and sarcoma referral if enlarging or not resolving as expected. ED for major bleeding or neurovascular compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myositis ossificans",
+    "features": "Painful firm muscle swelling developing after a contusion, often in a limb.",
+    "discriminator": "Progressive peripheral calcification following trauma can mimic a bone or soft tissue tumour.",
+    "tests": "Plain X-ray and, if uncertain, MRI or specialist assessment.",
+    "expected": "Maturing peripheral ossification may be visible on X-ray; early X-rays can be normal.",
+    "management": "Avoid repeated trauma; provide analgesia and guided rehabilitation once assessed.",
+    "disposition": "GP review of symptoms and imaging; urgent sarcoma service advice if imaging is atypical or the mass continues to enlarge."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "cephalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea, rash; rarely severe allergy.",
+    "contraindications": "Serious cephalexin or relevant beta-lactam hypersensitivity.",
+    "monitoring": "Review infection within 48 hours; adjust for renal impairment where appropriate.",
+    "source": "Therapeutic Guidelines: antibiotic guidance; check current edition."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g, maximum 4 g daily",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek dose advice in significant liver disease.",
+    "monitoring": "Check total intake from all products; lower doses may be needed for low body weight or liver disease.",
+    "source": "Australian Medicines Handbook; check current edition."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stridor, severe breathing difficulty, uncontrolled bleeding or sudden major weakness.",
+    "Attend ED urgently for sepsis, rapidly spreading infection, severe pain with a tense swelling, or a cold or weak limb."
+   ],
+   "amber": [
+    "Seek urgent reassessment for rapid growth, new numbness, skin ulceration, fever or a lump that is not resolving after presumed injury.",
+    "Do not wait for imaging before referring a clinically suspicious mass to a sarcoma service."
+   ],
+   "green": [
+    "Book a review to receive every imaging and pathology result.",
+    "For a confidently benign, low-risk lump, document dimensions and review within 4 weeks or sooner if it changes."
+   ]
+  },
+  "pearls": [
+   "Any one of rapid growth, deep location or size of 5 cm or more warrants urgent investigation and consideration of sarcoma referral; pain is not required.",
+   "A small or superficial mass can still be malignant.",
+   "Ultrasound is useful for superficial masses, but an apparently reassuring result does not override concerning growth or examination.",
+   "A suspected sarcoma biopsy must be planned by the treating specialist team.",
+   "A pink, firm, growing nodule can be amelanotic melanoma."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Soft tissue sarcoma, including rhabdomyosarcoma",
+    "clue": "A rapidly enlarging unexplained mass needs urgent paediatric specialist assessment; arrange imaging without delaying referral."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Merkel cell carcinoma, metastatic deposit, angiosarcoma",
+    "clue": "A rapidly growing skin nodule or persistent bruise-like scalp lesion warrants urgent biopsy or specialist assessment."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Abscess",
+    "clue": "Ask about injection at the site; assess for deep infection and systemic illness before drainage."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and growth",
+    "q": "When did you first notice the lump, and how has its size changed over days or weeks?",
+    "why": "Rapid or progressive growth increases concern."
+   },
+   {
+    "area": "Site and depth",
+    "q": "Where did it start, and does it seem to be in the skin, under the skin or deeper in a muscle?",
+    "why": "Site and depth guide imaging and referral."
+   },
+   {
+    "area": "Character",
+    "q": "Is it painful or tender, and does it feel soft, firm or fixed?",
+    "why": "Painful inflammation and a firm fixed mass suggest different pathways."
+   },
+   {
+    "area": "Skin changes",
+    "q": "Has the skin become red, hot, bruised, ulcerated or changed colour, or is there a central opening or plug?",
+    "why": "Helps distinguish infection, cyst and suspicious skin tumours."
+   },
+   {
+    "area": "Bleeding and discharge",
+    "q": "Has it bled, leaked pus or discharged thick material?",
+    "why": "Discharge may suggest a cyst or infection; spontaneous bleeding may accompany malignancy."
+   },
+   {
+    "area": "Trauma and bleeding",
+    "q": "Was there a definite injury before it appeared, and is the swelling now getting smaller? Do you take anticoagulants?",
+    "why": "Tests the haematoma explanation without overlooking a persistent tumour."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, night sweats, unexplained weight loss or fatigue?",
+    "why": "May indicate systemic infection or malignancy."
+   },
+   {
+    "area": "Neurovascular symptoms",
+    "q": "Have you noticed numbness, weakness, increasing pain, a cold limb or swelling beyond the lump?",
+    "why": "Identifies possible nerve or vascular compromise."
+   },
+   {
+    "area": "Airway and swallowing",
+    "q": "For a neck or upper chest lump, have you had noisy breathing, breathlessness, voice change or difficulty swallowing?",
+    "why": "Identifies potentially urgent compression."
+   },
+   {
+    "area": "Functional impact",
+    "q": "Does the lump restrict movement, sleep, work or daily activities?",
+    "why": "Establishes impact and urgency of symptom management."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Has there been a recent wound, procedure, dental infection or injection at or near the site?",
+    "why": "Identifies a possible source of abscess or deep infection."
+   },
+   {
+    "area": "Cancer history",
+    "q": "Have you had skin cancer, another cancer or radiotherapy near this area?",
+    "why": "Raises suspicion of recurrence, metastasis or radiation-associated malignancy."
+   },
+   {
+    "area": "Host factors",
+    "q": "Do you have diabetes, immune suppression or a condition such as neurofibromatosis?",
+    "why": "Changes the likelihood of infection or particular malignancies."
+   },
+   {
+    "area": "Previous assessment",
+    "q": "Has this lump been scanned, drained, biopsied or removed before, and did it return?",
+    "why": "Prior results and recurrence inform the diagnostic and referral plan."
+   }
+  ]
+ }
 }

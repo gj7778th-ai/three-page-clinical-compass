@@ -308,6 +308,38 @@
   {
    "group": "Outdoor Workers",
    "advice": "Encourage regular 'warm-up' breaks and dry sock changes."
+  },
+  {
+   "group": "Children",
+   "advice": "Children can lose heat rapidly; assess temperature, blood glucose and skin for frostbite. Consider inadequate shelter, supervision or neglect where relevant, without making assumptions."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about outdoor exposure, substance use and whether they have a safe place to stay. Assess capacity to consent according to maturity and applicable state or territory law."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Significant hypothermia in pregnancy warrants urgent hospital assessment and rewarming, with fetal assessment as appropriate. Support continuation of breastfeeding where practicable during treatment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker. Ask about access to warm housing, transport and follow-up without making assumptions."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to assess exposure and explain warming and warning signs; avoid relying on children to interpret. Ask about access to heating, suitable clothing and safe accommodation."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent ambulance retrieval for suspected moderate or severe hypothermia or significant frostbite. While awaiting help, move the person to shelter, remove wet clothing, insulate them and handle them gently."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Impaired sensation, mobility or autonomic function can delay recognition of cold injury; inspect exposed skin and assess temperature. Use the person's preferred communication method and include a support person with their consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about safe accommodation, particularly for young people at risk of homelessness. Offer inclusive services and maintain confidentiality when discussing referral options."
   }
  ],
  "patientEducation": [
@@ -629,6 +661,407 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Hypothermia, Hypoglycaemia, Sepsis",
+   "clue": "A cold, lethargic or poorly feeding infant needs urgent temperature and glucose assessment; infection may present without fever.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypothermia, Sepsis, Hypothyroidism / myxoedema coma",
+   "clue": "Confusion or functional decline may be prominent; check core temperature, glucose, medicines and possible infection.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Outdoor work or prolonged immersion",
+   "ddx": "Trench foot / immersion foot, Frostbite, Hypothermia",
+   "clue": "Ask about duration of wet exposure, freezing conditions and ability to prevent refreezing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Alcohol dependence or malnutrition",
+   "ddx": "Hypothermia, Hypoglycaemia, Wernicke encephalopathy",
+   "clue": "Check glucose and look for ataxia or eye signs; give urgent parenteral thiamine when Wernicke encephalopathy is suspected.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there confusion, collapse or difficulty walking after exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothermia, Hypoglycaemia, Sepsis, Wernicke encephalopathy",
+      "why": "Altered consciousness or ataxia requires immediate assessment and glucose testing."
+     }
+    ]
+   },
+   {
+    "q": "Were the hands or feet wet and cold for hours, or actually frozen?",
+    "answers": [
+     {
+      "answer": "Wet and cold without freezing",
+      "pointsTo": "Trench foot / immersion foot",
+      "why": "Prolonged damp exposure causes non-freezing cold injury."
+     },
+     {
+      "answer": "Hard, frozen or blistered tissue",
+      "pointsTo": "Frostbite",
+      "why": "Frozen tissue and subsequent blistering suggest frostbite."
+     }
+    ]
+   },
+   {
+    "q": "Do the skin changes occur in distinct attacks or persist for days?",
+    "answers": [
+     {
+      "answer": "Brief white or blue finger attacks",
+      "pointsTo": "Raynaud's phenomenon",
+      "why": "Episodic colour change after cold suggests vasospasm."
+     },
+     {
+      "answer": "Itchy red-purple lumps lasting days",
+      "pointsTo": "Chilblains",
+      "why": "Persistent inflammatory lesions follow damp cold exposure."
+     },
+     {
+      "answer": "Transient wheals after cold contact",
+      "pointsTo": "Cold urticaria",
+      "why": "Rapid whealing suggests cold-triggered urticaria."
+     }
+    ]
+   },
+   {
+    "q": "Was there alcohol or sedative use, poor nutrition, or difficulty accessing shelter?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothermia, Wernicke encephalopathy, alcohol use, depression",
+      "why": "Assess impaired judgement, nutritional risk and self-neglect without assuming the cause."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Low-reading core temperature",
+    "why": "Establish systemic hypothermia and severity; peripheral measurements may be unreliable.",
+    "positive": "Core temperature below 35°C.",
+    "changes": "Below 32°C or impaired consciousness prompts 000 and gentle handling; do not delay transfer for measurement."
+   },
+   {
+    "test": "Bedside blood glucose",
+    "why": "Identify a rapidly treatable cause of altered consciousness.",
+    "positive": "Low glucose concurrent with symptoms.",
+    "changes": "Treat promptly and recheck; arrange emergency transfer if severely symptomatic."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess rhythm and conduction in systemic hypothermia.",
+    "positive": "Bradycardia, prolonged intervals, atrial fibrillation or J waves.",
+    "changes": "Arrhythmia or significant bradycardia warrants monitored emergency care; J waves are not specific to hypothermia."
+   },
+   {
+    "test": "FBC, electrolytes, creatinine and glucose",
+    "why": "Assess anaemia, electrolyte disturbance and kidney injury where systemic illness is suspected.",
+    "positive": "Low haemoglobin, hyponatraemia, hyperkalaemia or elevated creatinine, depending on cause.",
+    "changes": "Guides urgent treatment and investigation; results do not exclude sepsis or adrenal crisis."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate unexplained hypothermia or persistent cold intolerance.",
+    "positive": "Elevated TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Supports thyroid replacement or emergency treatment if myxoedema coma is suspected."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess for diabetes when distal sensory loss predates exposure.",
+    "positive": "HbA1c in the diabetes diagnostic range.",
+    "changes": "Supports diabetes assessment and longer-term foot protection; does not diagnose cold injury."
+   },
+   {
+    "test": "Blood cultures and lactate",
+    "why": "Investigate suspected sepsis in hospital.",
+    "positive": "Pathogen growth or elevated lactate.",
+    "changes": "Guides antimicrobial treatment and resuscitation; normal results do not rule out sepsis and must not delay treatment."
+   },
+   {
+    "test": "Cold stimulation test",
+    "why": "Support suspected cold urticaria when safe.",
+    "positive": "A local wheal develops after a standardised cold stimulus and rewarming.",
+    "changes": "Supports diagnosis; a negative test does not exclude it. Avoid unsupervised testing after systemic reactions."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hypothermia",
+    "features": "Core temperature below 35°C after exposure; shivering, clumsiness or slowing, progressing to impaired consciousness.",
+    "discriminator": "Systemic cooling rather than isolated skin symptoms.",
+    "tests": "Low-reading core temperature; ECG; bedside glucose.",
+    "expected": "Temperature below 35°C; ECG may show bradycardia, prolonged intervals or J waves.",
+    "management": "Remove wet clothing, insulate and shelter. If fully alert and able to swallow, give warm sweet drinks. If significantly unwell, keep horizontal and handle gently.",
+    "disposition": "000 for impaired consciousness, instability or core temperature below 32°C. Mild cases need same-day assessment and observation until rewarmed and safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Chilblains (pernio)",
+    "features": "Itchy or painful red-purple digital papules or plaques developing after damp cold and lasting days.",
+    "discriminator": "Persistent inflammatory lesions rather than brief colour attacks.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical acral lesions after cold exposure.",
+    "management": "Keep warm and dry; avoid further cold and protect broken skin.",
+    "disposition": "GP review in 1–2 weeks; earlier for spreading redness, ulceration or worsening pain. Consider dermatology for recurrent or atypical lesions."
+   },
+   {
+    "tier": "common",
+    "condition": "Raynaud's phenomenon",
+    "features": "Recurrent, sharply demarcated white or blue digits triggered by cold, often painful on rewarming.",
+    "discriminator": "Episodic colour change resolving between attacks; not every attack has three colours.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical primary Raynaud's.",
+    "expected": "Reproducible cold-triggered colour attacks without tissue loss.",
+    "management": "Keep the whole body and digits warm; stop smoking and avoid nicotine.",
+    "disposition": "GP review in 2–4 weeks if recurrent; urgent vascular or rheumatology assessment for persistent ischaemia or digital ulceration."
+   },
+   {
+    "tier": "common",
+    "condition": "Cold urticaria",
+    "features": "Itchy transient wheals at cold-exposed sites, often appearing during rewarming.",
+    "discriminator": "Individual wheals resolve rather than persisting for days.",
+    "tests": "Clinical assessment; supervised cold stimulation test if appropriate.",
+    "expected": "Local wheal after cold stimulus and rewarming; a negative test does not exclude the diagnosis.",
+    "management": "Avoid cold-water immersion; cetirizine 10 mg orally once daily for adults if symptomatic.",
+    "disposition": "GP review in 1–2 weeks; refer to allergy/immunology for systemic reactions or persistent symptoms. Call 000 for anaphylaxis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Trench foot / immersion foot",
+    "features": "Numb, pale or swollen feet after prolonged wet, cold exposure without tissue freezing; painful tingling can follow rewarming.",
+    "discriminator": "Prolonged damp exposure with sensory disturbance and no frozen tissue.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic exposure history and distal sensory or skin changes.",
+    "management": "Remove wet footwear, gently dry, protect and gradually warm in air; rest and elevate. Avoid rubbing and direct heat.",
+    "disposition": "Same-day assessment if persistent numbness, skin breakdown or severe pain; GP review within 48 hours and podiatry if sensory deficit persists."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Frostbite",
+    "features": "Frozen, numb, pale tissue; after rewarming, blisters may develop. Haemorrhagic blisters or persistent tissue discolouration suggest deeper injury.",
+    "discriminator": "Hard or frozen tissue after freezing exposure; depth may not be clear initially.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Frozen tissue or characteristic post-rewarming skin changes.",
+    "management": "Protect from trauma; do not rub. Rewarm in circulating water at 37–39°C only when refreezing can be prevented; avoid direct heat.",
+    "disposition": "Same-day ED assessment for suspected frostbite; 000 for extensive injury, systemic hypothermia or instability. Deep injury needs urgent specialist assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism / myxoedema coma",
+    "features": "Cold intolerance, fatigue, constipation and bradycardia; decompensation can cause hypothermia and altered consciousness.",
+    "discriminator": "Persistent hypothyroid symptoms preceding exposure, or severe systemic deterioration.",
+    "tests": "TSH and free T4; glucose and electrolytes.",
+    "expected": "Usually raised TSH and low free T4 in primary hypothyroidism; hyponatraemia may occur.",
+    "management": "Suspected myxoedema coma requires urgent hospital supportive care and thyroid and glucocorticoid treatment under specialist guidance.",
+    "disposition": "000 for suspected coma or instability; otherwise GP review of results within 1 week."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger or confusion, seizure or reduced consciousness, particularly with diabetes treatment or poor intake.",
+    "discriminator": "Symptoms with low bedside glucose, potentially improving after glucose.",
+    "tests": "Immediate bedside blood glucose.",
+    "expected": "Low glucose concurrent with symptoms.",
+    "management": "If awake and safe to swallow, give fast-acting oral glucose and recheck. If unable to swallow, give emergency parenteral glucose or glucagon according to local protocol.",
+    "disposition": "000 for seizure, impaired consciousness or persistent symptoms; same-day assessment to identify the cause."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Hypothermia with acute deterioration, confusion or a possible infection source; fever may be absent.",
+    "discriminator": "Infective symptoms or signs with systemic illness, not explained solely by exposure.",
+    "tests": "Blood cultures, lactate, FBC and renal function in hospital.",
+    "expected": "Cultures may grow a pathogen and lactate may be elevated; normal results do not exclude sepsis.",
+    "management": "Urgent resuscitation, cultures when feasible and prompt antimicrobial treatment under a sepsis pathway; do not delay transfer.",
+    "disposition": "000 for suspected sepsis with confusion, shock or other acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal insufficiency / adrenal crisis",
+    "features": "Profound weakness, vomiting, abdominal pain and hypotension, especially with known adrenal disease or recent glucocorticoid withdrawal.",
+    "discriminator": "Shock or marked postural symptoms in a patient with adrenal risk factors.",
+    "tests": "Electrolytes, glucose and cortisol if obtainable without delaying treatment.",
+    "expected": "Hyponatraemia, sometimes hyperkalaemia or hypoglycaemia; cortisol may be low.",
+    "management": "Give hydrocortisone 100 mg IV or IM immediately in a suspected adult crisis, with urgent fluid resuscitation; do not wait for cortisol results.",
+    "disposition": "000 and immediate ED transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait ataxia or abnormal eye movements in a person with alcohol dependence or malnutrition.",
+    "discriminator": "Nutritional risk with neurological signs; the full triad is often absent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible neurological findings and nutritional risk; absence of the full triad does not exclude it.",
+    "management": "Give urgent parenteral thiamine according to the local hospital protocol; do not delay treatment awaiting tests.",
+    "disposition": "Immediate ED transfer; 000 if confused, unable to walk safely or otherwise unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus with peripheral neuropathy",
+    "features": "Chronic, usually symmetrical distal numbness or burning that may predate cold exposure.",
+    "discriminator": "Persistent stocking-pattern sensory loss rather than a new focal injury alone.",
+    "tests": "HbA1c and foot sensory examination.",
+    "expected": "HbA1c in the diabetes diagnostic range and reduced distal protective sensation.",
+    "management": "Protect and inspect feet, optimise diabetes care and arrange podiatry; avoid unmonitored heat on numb skin.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment for a new ulcer, infection or acute ischaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Cetirizine",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "While symptomatic; review in 1–2 weeks",
+    "adverse": "Drowsiness, dry mouth",
+    "contraindications": "Hypersensitivity; adjust dose in renal impairment.",
+    "monitoring": "Wheal frequency, sedation and any systemic reactions.",
+    "source": "ASCIA urticaria guidance; Australian product information"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg for an adult with suspected adrenal crisis",
+    "route": "IV or IM",
+    "frequency": "Immediately as an initial emergency dose",
+    "duration": "Further dosing in hospital",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not withhold in a suspected life-threatening adrenal crisis.",
+    "monitoring": "Blood pressure, glucose and electrolytes; urgent hospital monitoring.",
+    "source": "Australian clinical guidance for adrenal crisis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, collapse, seizure, breathing difficulty, severe lethargy, instability or suspected core temperature below 32°C.",
+    "Call 000 for cold-triggered wheals with throat swelling, breathing difficulty or collapse.",
+    "Seek emergency care for extensive frozen tissue, haemorrhagic blisters or suspected sepsis or adrenal crisis."
+   ],
+   "amber": [
+    "Arrange same-day assessment for persistent numbness, severe pain, blistering, skin breakdown or worsening colour after rewarming.",
+    "Seek prompt review for spreading redness, fever, discharge or an ulcer."
+   ],
+   "green": [
+    "For mild symptoms, use dry insulation and shelter, and warm drinks only if fully alert and able to swallow.",
+    "Avoid rubbing, direct heat and refreezing; arrange safe shelter and follow-up."
+   ]
+  },
+  "pearls": [
+   "Shivering and consciousness do not reliably predict an exact core temperature; absence of shivering alone does not establish severity.",
+   "J waves are not pathognomonic for hypothermia. Absence of woody tissue does not exclude deep frostbite, and normal lactate or a low qSOFA score does not exclude sepsis.",
+   "Frostnip is reversible superficial cooling without tissue freezing; distinguish it from superficial frostbite, which involves frozen tissue.",
+   "Anaemia can contribute to cold intolerance and fatigue: assess pallor and consider FBC and ferritin when indicated.",
+   "Alcohol use and depression may contribute to exposure or self-neglect; assess safely and offer support without assuming either diagnosis.",
+   "The existing sheet's diagnostic accuracy estimates and unrelated occupational-exposure variant differentials should not be relied on."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Hypothermia, Hypoglycaemia, Sepsis",
+    "clue": "A cold, lethargic or poorly feeding infant needs urgent temperature and glucose assessment; infection may present without fever."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypothermia, Sepsis, Hypothyroidism / myxoedema coma",
+    "clue": "Confusion or functional decline may be prominent; check core temperature, glucose, medicines and possible infection."
+   },
+   {
+    "variant": "Outdoor work or prolonged immersion",
+    "ddx": "Trench foot / immersion foot, Frostbite, Hypothermia",
+    "clue": "Ask about duration of wet exposure, freezing conditions and ability to prevent refreezing."
+   },
+   {
+    "variant": "Alcohol dependence or malnutrition",
+    "ddx": "Hypothermia, Hypoglycaemia, Wernicke encephalopathy",
+    "clue": "Check glucose and look for ataxia or eye signs; give urgent parenteral thiamine when Wernicke encephalopathy is suspected."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "When did exposure start and end, and how long were you cold?",
+    "why": "Estimates duration and ongoing risk."
+   },
+   {
+    "area": "Environment",
+    "q": "Were you in wind, rain, snow or cold water, and were your clothes or footwear wet?",
+    "why": "Distinguishes freezing from prolonged damp exposure."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Were you shivering, unusually sleepy, confused, unsteady or unable to coordinate your hands?",
+    "why": "Identifies potentially serious systemic hypothermia."
+   },
+   {
+    "area": "Collapse",
+    "q": "Did you faint, fall, become unconscious, have a seizure or develop breathing difficulty?",
+    "why": "Identifies immediate resuscitation and transfer needs."
+   },
+   {
+    "area": "Local symptoms",
+    "q": "Which areas became numb, painful or tingling, and did symptoms start during exposure or rewarming?",
+    "why": "Maps injury and its course."
+   },
+   {
+    "area": "Skin changes",
+    "q": "Did the skin become white, blue, hard or frozen, and have blisters or dark areas appeared?",
+    "why": "Identifies possible frostbite and tissue damage."
+   },
+   {
+    "area": "Prior wet exposure",
+    "q": "Were your feet wet in tight boots for hours or days, and are they swollen or painful now?",
+    "why": "Supports non-freezing immersion injury."
+   },
+   {
+    "area": "Episodic symptoms",
+    "q": "Do your fingers repeatedly turn sharply white or blue in cold, then recover on warming?",
+    "why": "Identifies Raynaud's attacks."
+   },
+   {
+    "area": "Rash",
+    "q": "Are the lesions fleeting itchy wheals, or red-purple lumps lasting days? Did swimming or cold water cause dizziness or breathing symptoms?",
+    "why": "Distinguishes cold urticaria from chilblains and screens for systemic reactions."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, cough, urinary symptoms, a wound, spreading redness or a recent infection?",
+    "why": "Looks for sepsis or a secondary skin infection."
+   },
+   {
+    "area": "Predisposing illness",
+    "q": "Do you have diabetes, thyroid or adrenal disease, or numbness that existed before this exposure?",
+    "why": "Identifies alternative causes and impaired cold perception."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Have you taken insulin, other diabetes medicines, steroids, sedatives, alcohol or other drugs recently; have steroids been stopped?",
+    "why": "Identifies hypoglycaemia, impaired judgement and adrenal crisis risk."
+   },
+   {
+    "area": "Nutrition and function",
+    "q": "Have you been eating normally, and can you walk and care for the affected areas?",
+    "why": "Assesses nutritional risk, neurological impairment and ability to self-manage."
+   },
+   {
+    "area": "Rewarming and safety",
+    "q": "How have you tried to warm yourself, could the area freeze again, and do you have access to dry clothes, heating and shelter?",
+    "why": "Identifies burn or refreezing risk and barriers to safe discharge."
+   }
+  ]
+ }
 }

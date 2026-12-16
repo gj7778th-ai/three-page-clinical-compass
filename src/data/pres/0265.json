@@ -139,7 +139,73 @@
    "detail": "Mandatory for recurrent lesions in the EXACT same location to exclude sebaceous carcinoma."
   }
  ],
- "riskTool": null,
+ "riskTool": {
+  "name": "Recurring Eyelid Lesion Clinical Risk Assessment (qualitative; not a validated score)",
+  "columns": [
+   "Feature",
+   "Lower Risk",
+   "High Risk (Red Flags)"
+  ],
+  "rows": [
+   [
+    "Lesion",
+    "Localised tender lid-margin nodule or stable, painless lump",
+    "Rapidly enlarging, ulcerated, bleeding or irregular lesion; loss of lashes or lid-margin distortion"
+   ],
+   [
+    "Recurrence and persistence",
+    "Lesions occur at different sites and resolve",
+    "Recurrent lesion at the same site, particularly in an older adult, or persistent unilateral blepharitis: consider sebaceous carcinoma or another malignancy"
+   ],
+   [
+    "Vision and cornea",
+    "Normal visual acuity and no corneal symptoms",
+    "Reduced vision, photophobia, corneal opacity or contact-lens-associated red painful eye"
+   ],
+   [
+    "Eye movements and position",
+    "Normal, painless eye movements; no proptosis",
+    "Painful or restricted eye movements, diplopia or proptosis: possible orbital cellulitis"
+   ],
+   [
+    "Spread and systemic illness",
+    "Swelling confined to a small part of the eyelid; otherwise well",
+    "Diffuse or spreading eyelid erythema, fever or systemic illness: consider preseptal or orbital cellulitis"
+   ],
+   [
+    "Medial canthus",
+    "No focal swelling over the lacrimal sac",
+    "Painful swelling and redness at the medial canthus: possible dacryocystitis"
+   ],
+   [
+    "Child or immunocompromised patient",
+    "Well child with a small lesion and normal visual behaviour",
+    "Young child with a large lesion affecting vision, an unwell child, or rapidly progressive infection in an immunocompromised patient"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Localised lesion; no red flags",
+    "action": "Use warm compresses and lid hygiene; assess for blepharitis, meibomian gland dysfunction and rosacea. Review if worsening, not improving or recurrent."
+   },
+   {
+    "band": "Suspected preseptal cellulitis or dacryocystitis",
+    "action": "Arrange same-day assessment and appropriate systemic antibiotics. Refer to emergency care if systemically unwell, examination is inadequate, orbital involvement is possible or outpatient treatment is unsuitable."
+   },
+   {
+    "band": "Possible orbital cellulitis or vision-threatening eye disease",
+    "action": "Send immediately to an emergency department for urgent assessment. Call 000 if severely unwell, septic or unable to travel safely."
+   },
+   {
+    "band": "Possible eyelid malignancy",
+    "action": "Urgently refer to ophthalmology for assessment and possible biopsy; do not assume a same-site recurrence is benign."
+   },
+   {
+    "band": "Persistent benign-appearing lesion or visual obstruction",
+    "action": "Refer to ophthalmology if persistent despite conservative care, typically after 6–8 weeks, or sooner if vision is affected, particularly in a child."
+   }
+  ]
+ },
  "pathway": [
   "Identify lesion: Hordeolum (painful/infectious) vs Chalazion (non-tender/granuloma).",
   "Apply conservative management: Warm compresses and lid hygiene for 2-4 weeks.",
@@ -306,6 +372,30 @@
   {
    "group": "Contact Lens Wearers",
    "advice": "Discard current lenses and case. No lens wear until 48h after complete resolution of infection."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "In a neonate, eyelid swelling or eye discharge warrants same-day assessment for neonatal conjunctivitis or other infection. Consider nasolacrimal duct obstruction or dacryocystitis if there is persistent watering or discharge; fever or spreading redness requires urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess for blepharitis and acne or rosacea contributing to recurrent lesions. Offer time alone for a confidential discussion and assess capacity to consent in line with local law."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including involvement of an Aboriginal health worker if the patient wishes. In communities where trachoma is endemic, assess recurrent eye symptoms with awareness of local trachoma screening and referral pathways."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family members, and check understanding of eyelid care and follow-up. Consider previous eye disease, including trachoma, when relevant to the person's history and examination."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange accessible follow-up, including telehealth or clinical photographs where appropriate, and plan referral for a persistent or recurrent lesion. Reduced vision, fever, spreading redness or painful or restricted eye movement requires urgent in-person assessment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt examination and instructions to the person's communication, sensory and mobility needs, and discuss practical support for warm compresses and lid hygiene. Seek the person's consent and involve a support person or substitute decision-maker as appropriate."
   }
  ],
  "patientEducation": [
@@ -538,6 +628,397 @@
    "topic": "Skincare/Makeup",
    "ask": "What products do you use around your eyes, and do you share them or leave makeup on overnight?",
    "why": "Contaminated makeup or poor hygiene leads to bacterial colonization and recurrent hordeola."
+  }
+ ],
+ "aiDrafted": [
+  "riskTool",
+  "specialPopulations",
+  "template"
+ ],
+ "review": "AI-drafted, unreviewed",
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the current lump start, how quickly did it develop, and how long have previous episodes lasted?",
+    "why": "Distinguishes an acute infection from a persistent lesion."
+   },
+   {
+    "area": "Recurrence",
+    "q": "How often do lumps recur, and do they return in exactly the same spot or at different sites?",
+    "why": "Same-site recurrence warrants assessment for malignancy."
+   },
+   {
+    "area": "Site and character",
+    "q": "Which eyelid and eye are affected? Is the lump at the lash line, deeper in the lid, or near the inner corner?",
+    "why": "Localisation helps distinguish gland and lacrimal sac disease."
+   },
+   {
+    "area": "Pain and discharge",
+    "q": "Is the lump tender or painless? Has it formed a pustule, drained pus, bled or ulcerated?",
+    "why": "Helps identify infection and atypical lesions."
+   },
+   {
+    "area": "Visual red flags",
+    "q": "Any blurred or double vision, light sensitivity, or difficulty opening the eye?",
+    "why": "Identifies possible vision-threatening disease or an inadequate examination."
+   },
+   {
+    "area": "Orbital and systemic symptoms",
+    "q": "Is there deep eye pain, pain on moving the eye, bulging, fever, or rapidly spreading redness?",
+    "why": "Screens for orbital cellulitis or spreading infection."
+   },
+   {
+    "area": "Lid margin symptoms",
+    "q": "Do both eyes feel gritty, irritated or dry, especially on waking? Are the lashes crusted?",
+    "why": "Suggests blepharitis or meibomian gland dysfunction."
+   },
+   {
+    "area": "Skin symptoms",
+    "q": "Do you have facial flushing, persistent redness, papules, dandruff or greasy scales around the brows?",
+    "why": "Identifies associated rosacea or seborrhoeic dermatitis."
+   },
+   {
+    "area": "Conjunctival symptoms",
+    "q": "Is the white of the eye red or watery, and did symptoms follow a cold or contact with someone with a red eye?",
+    "why": "Supports a conjunctival rather than a focal lid process."
+   },
+   {
+    "area": "Lacrimal symptoms",
+    "q": "Is there watering or discharge with a painful swelling beside the nose at the inner corner of the eye?",
+    "why": "Suggests dacryocystitis."
+   },
+   {
+    "area": "Exposure and hygiene",
+    "q": "Do you wear contact lenses or eye makeup, share products, sleep in makeup, or frequently rub your eyes?",
+    "why": "Identifies modifiable irritation and infection exposures."
+   },
+   {
+    "area": "Medicines and treatment",
+    "q": "Have you used warm compresses, lid wipes, antibiotics, eye drops or isotretinoin? What helped, and were any drops old or shared?",
+    "why": "Assesses treatment response and possible drug-related lid disease."
+   },
+   {
+    "area": "Medical and cancer history",
+    "q": "Do you have diabetes, other recurrent infections, immune suppression, prior eyelid cancer or surgery, or a lesion that has lost lashes?",
+    "why": "Identifies infection risk and suspicious recurrence."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Is the lump affecting vision, work, sleep or daily activities, and can you manage compresses and return for review?",
+    "why": "Guides urgency and a practical care plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is the lump tender and centred on a lash, or deeper in the eyelid?",
+    "answers": [
+     {
+      "answer": "Tender pustule at a lash",
+      "pointsTo": "External hordeolum",
+      "why": "Acutely inflamed lash-associated gland."
+     },
+     {
+      "answer": "Tender deeper lid swelling",
+      "pointsTo": "Internal hordeolum",
+      "why": "Suggests an infected meibomian gland."
+     },
+     {
+      "answer": "Firm, usually painless deeper lump",
+      "pointsTo": "Chalazion",
+      "why": "Suggests a sterile meibomian gland granuloma."
+     }
+    ]
+   },
+   {
+    "q": "Is there pain with eye movement, double vision or a bulging eye?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Orbital cellulitis",
+      "why": "Possible postseptal infection requires immediate ED assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does the lesion recur at the same site or cause lash loss or lid distortion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Eyelid malignancy",
+      "why": "Sebaceous carcinoma and other cancers can mimic benign lid disease."
+     }
+    ]
+   },
+   {
+    "q": "Are there chronic bilateral crusting and gritty eyes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Blepharitis",
+      "why": "Chronic lid-margin inflammation predisposes to recurrent lesions."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Visual acuity, pupil assessment and eye movements",
+    "why": "Assess for vision-threatening or orbital involvement.",
+    "positive": "Reduced acuity, an abnormal pupil response, diplopia or painful/restricted movements.",
+    "changes": "Immediate ED assessment when orbital involvement or acute visual compromise is suspected."
+   },
+   {
+    "test": "Lid-margin examination and lid eversion",
+    "why": "Localise the lesion and identify gland plugging, crusts or suspicious architecture.",
+    "positive": "Lash-base pustule, plugged meibomian openings, lid-margin crusting or lash loss.",
+    "changes": "Directs local treatment or urgent ophthalmology referral for suspicious findings."
+   },
+   {
+    "test": "Purulent discharge swab for microscopy and culture",
+    "why": "Consider with significant discharge or treatment failure.",
+    "positive": "Growth of a pathogenic organism with reported susceptibilities.",
+    "changes": "Guides antibiotic choice; do not delay urgent treatment for results."
+   },
+   {
+    "test": "HbA1c or blood glucose",
+    "why": "Consider diabetes testing in recurrent infections when clinically indicated.",
+    "positive": "Elevated glucose or HbA1c consistent with diabetes, confirmed as appropriate.",
+    "changes": "Arrange diabetes assessment and management."
+   },
+   {
+    "test": "Ophthalmology-directed eyelid biopsy",
+    "why": "Assess same-site recurrence, suspicious lid changes or persistent unilateral inflammation.",
+    "positive": "Histopathology showing eyelid malignancy.",
+    "changes": "Specialist-directed cancer treatment; a same-site recurrence needs assessment even before a biopsy result."
+   },
+   {
+    "test": "Orbital imaging",
+    "why": "Hospital assessment of suspected orbital cellulitis or abscess.",
+    "positive": "Postseptal inflammation or an orbital collection.",
+    "changes": "Guides inpatient antibiotics and possible drainage; do not delay ED transfer."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "External hordeolum",
+    "features": "Acute, tender red nodule or pustule at a lash.",
+    "discriminator": "Centred on a lash-associated gland.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Localised tender lash-base lesion.",
+    "management": "Warm clean compress for 5–10 minutes twice daily; do not squeeze. Antibiotics are not routinely needed for a localised lesion.",
+    "disposition": "GP review if worsening or not improving within 48–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Internal hordeolum",
+    "features": "Acute tender swelling deeper in the eyelid.",
+    "discriminator": "Inflamed meibomian gland, sometimes visible on lid eversion.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Focal tender swelling on the tarsal side of the lid.",
+    "management": "Warm compresses and lid hygiene; do not squeeze. Assess for spreading infection.",
+    "disposition": "GP review within 48–72 hours if not improving; earlier if spreading or systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Chalazion",
+    "features": "Firm, usually painless lid nodule developing over weeks.",
+    "discriminator": "Deeper tarsal lump without an acute lash-base pustule.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Localised non-tender meibomian gland nodule.",
+    "management": "Warm compresses and gentle massage; antibiotics do not treat a sterile chalazion.",
+    "disposition": "Refer to ophthalmology if persistent after 6–8 weeks, sooner if vision is affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Blepharitis",
+    "features": "Chronic bilateral lid irritation with lash-base crusting.",
+    "discriminator": "Inflammation is centred on the lid margins rather than one discrete mass.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Crusts and inflammation along the lid margins.",
+    "management": "Daily warm compresses and gentle lid-margin cleaning with saline or lid wipes; lubricating drops if dry.",
+    "disposition": "GP review in about 4 weeks; refer if persistent unilateral inflammation or uncertain diagnosis."
+   },
+   {
+    "tier": "common",
+    "condition": "Meibomian gland dysfunction",
+    "features": "Gritty or dry eyes with recurrent gland blockage.",
+    "discriminator": "Capped gland openings and thickened secretions on gentle expression.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Plugged meibomian openings or thick secretions.",
+    "management": "Warm compresses, gentle lid massage and lubricating drops as needed.",
+    "disposition": "GP review in about 4 weeks; optometry or ophthalmology review if persistent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Preseptal cellulitis",
+    "features": "Diffuse tender eyelid erythema and swelling.",
+    "discriminator": "Eye movements and vision are preserved; there is no proptosis.",
+    "tests": "Clinical diagnosis – no routine investigations required in an uncomplicated, adequately examined patient",
+    "expected": "Diffuse anterior eyelid inflammation with normal ocular examination.",
+    "management": "If suitable for outpatient treatment, adult flucloxacillin 500 mg orally four times daily for 5–7 days; check allergy and local guidance.",
+    "disposition": "Same-day assessment and review within 24 hours; ED if unwell, examination is inadequate, orbital involvement is possible or outpatient care is unsuitable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Seborrhoeic dermatitis",
+    "features": "Greasy scales involving lashes, eyebrows or scalp.",
+    "discriminator": "Wider seborrhoeic distribution beyond the eyelid margin.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Greasy scale on affected skin and lashes.",
+    "management": "Gentle lid cleaning and treatment of affected scalp or facial skin; avoid getting skin treatments in the eye.",
+    "disposition": "GP review in 4 weeks; dermatology referral if refractory."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ocular rosacea",
+    "features": "Gritty eyes and recurrent lid inflammation with facial flushing or papules.",
+    "discriminator": "Lid-margin telangiectasia alongside characteristic facial findings.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Lid-margin telangiectasia with compatible facial rosacea.",
+    "management": "Lid hygiene and lubricants; consider adult doxycycline 50–100 mg orally daily for 4–12 weeks when persistent, after checking contraindications.",
+    "disposition": "GP review at 4 weeks; urgent ophthalmology assessment for pain, photophobia or reduced vision."
+   },
+   {
+    "tier": "rare",
+    "condition": "Eyelid molluscum contagiosum",
+    "features": "Small pearly eyelid papule, sometimes with persistent unilateral irritation.",
+    "discriminator": "Central umbilication of the papule.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Pearly, centrally umbilicated lid papule.",
+    "management": "Avoid picking; ophthalmology can treat a symptomatic lid-margin lesion.",
+    "disposition": "Routine ophthalmology referral if causing conjunctivitis, persistent irritation or diagnostic uncertainty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Orbital cellulitis",
+    "features": "Swollen erythematous eyelid with deep pain, fever or impaired vision.",
+    "discriminator": "Proptosis, painful or restricted eye movements, or diplopia.",
+    "tests": "Urgent hospital examination and orbital imaging as indicated",
+    "expected": "Postseptal inflammation or an orbital collection on imaging.",
+    "management": "Immediate ED transfer for hospital intravenous antibiotics and ophthalmology assessment.",
+    "disposition": "ED immediately; call 000 if severely unwell or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sebaceous carcinoma",
+    "features": "Persistent or same-site recurrent lid lesion, sometimes with unilateral chronic lid inflammation.",
+    "discriminator": "Lash loss, lid-margin distortion or an atypical recurrent lesion.",
+    "tests": "Ophthalmology-directed biopsy",
+    "expected": "Histopathology showing sebaceous carcinoma.",
+    "management": "Urgent specialist assessment and biopsy; do not assume repeat recurrence is benign.",
+    "disposition": "Urgent ophthalmology referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Basal cell carcinoma of the eyelid",
+    "features": "Slowly enlarging pearly nodule or non-healing ulcer.",
+    "discriminator": "Telangiectasia, rolled border or local lash loss.",
+    "tests": "Specialist-directed biopsy",
+    "expected": "Histopathology showing basal cell carcinoma.",
+    "management": "Specialist assessment and biopsy with definitive treatment planned to preserve eyelid function.",
+    "disposition": "Urgent ophthalmology or appropriate skin cancer specialist referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute dacryocystitis",
+    "features": "Painful red swelling over the lacrimal sac, often with watering or discharge.",
+    "discriminator": "Swelling is below the medial canthus beside the nose.",
+    "tests": "Clinical diagnosis; culture discharge if available",
+    "expected": "Focal lacrimal sac tenderness, sometimes with purulent discharge.",
+    "management": "Same-day assessment for systemic antibiotics; avoid squeezing the lacrimal sac.",
+    "disposition": "Same-day ophthalmology or ED assessment; immediate ED if febrile, systemically unwell or orbital signs are present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Viral conjunctivitis",
+    "features": "Red eye with watery discharge, often following an upper respiratory infection.",
+    "discriminator": "Diffuse conjunctival redness and follicles rather than a focal lid nodule.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Watery discharge and conjunctival inflammation.",
+    "management": "Lubricating drops, cool compresses and hand hygiene; avoid sharing towels.",
+    "disposition": "GP review if not improving; urgent eye assessment for pain, photophobia or reduced vision."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Isotretinoin-associated meibomian gland dysfunction",
+    "features": "Dry, irritated eyes and lid-margin dysfunction developing during isotretinoin treatment.",
+    "discriminator": "Temporal association with isotretinoin exposure and plugged glands.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Dry ocular surface and abnormal meibomian secretions.",
+    "management": "Lubricants and lid hygiene; discuss the adverse effect with the prescribing clinician. Avoid combining isotretinoin with tetracyclines.",
+    "disposition": "GP or prescriber review within 2–4 weeks; ophthalmology if persistent or vision is affected."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg in adults",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, diarrhoea, rash; rare cholestatic liver injury.",
+    "contraindications": "Penicillin hypersensitivity.",
+    "monitoring": "Review preseptal cellulitis within 24 hours; escalate for deterioration.",
+    "source": "Australian Medicines Handbook; check local antimicrobial guidance."
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "50–100 mg in adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "4–12 weeks for persistent ocular rosacea",
+    "adverse": "Photosensitivity, gastrointestinal upset and oesophageal irritation.",
+    "contraindications": "Pregnancy, tetracycline hypersensitivity and concomitant isotretinoin.",
+    "monitoring": "Review response and tolerance at 4 weeks; take with water and remain upright.",
+    "source": "Australian Medicines Handbook; existing sheet ocular rosacea regimen."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Go to ED immediately for reduced vision, double vision, bulging eye, or painful or restricted eye movements.",
+    "Go to ED for severe eye pain, fever with worsening swelling, or when swelling prevents an adequate eye examination.",
+    "Call 000 if severely unwell, possibly septic or unable to travel safely."
+   ],
+   "amber": [
+    "Seek same-day assessment for spreading eyelid redness or painful swelling at the inner corner of the eye.",
+    "Arrange urgent ophthalmology assessment for a same-site recurrent lesion, lash loss, ulceration, bleeding or persistent unilateral lid inflammation.",
+    "Seek review within 48–72 hours if an acute localised lesion is not improving, or sooner if worsening."
+   ],
+   "green": [
+    "Use a comfortably warm, not hot, clean compress for 5–10 minutes twice daily; do not squeeze the lump.",
+    "Clean lid margins gently, avoid eye makeup during a flare, and do not use old or shared eye drops.",
+    "Arrange review if a benign-appearing lump persists despite care; a lesion affecting vision needs earlier assessment."
+   ]
+  },
+  "pearls": [
+   "A painful acute nodule suggests a hordeolum; a firm, usually painless residual nodule suggests a chalazion.",
+   "Recurrent lesions warrant examination for lid-margin inflammation, meibomian dysfunction and rosacea.",
+   "Antibiotics are not routinely required for a localised hordeolum or a sterile chalazion; spreading infection needs systemic assessment and treatment.",
+   "Same-site recurrence is not automatically cancer, but warrants urgent ophthalmology assessment for possible biopsy.",
+   "Do not rely on normal eye movements alone to dismiss suspected orbital disease when examination is incomplete or the patient is deteriorating."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Molluscum contagiosum, Pre-septal cellulitis, Orbital cellulitis",
+   "clue": "Look for pearly umbilicated lid lesions. Eyelid swelling with proptosis, painful eye movement or reduced vision requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sebaceous Cell Carcinoma, Basal Cell Carcinoma",
+   "clue": "A lesion recurring in the same location, lash loss or altered lid architecture warrants prompt ophthalmology assessment and consideration of biopsy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Outdoor occupation or activity",
+   "ddx": "Basal Cell Carcinoma",
+   "clue": "Cumulative UV exposure increases risk; inspect for a pearly lesion, telangiectasia, ulceration or lash loss.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -347,6 +347,30 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "High rates of H. pylori; ensure culturally safe access to endoscopy if red flags present."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Regurgitation is common and usually does not need acid-suppressing medicine. Bilious vomiting, haematemesis, poor feeding or faltering growth requires prompt assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Recurrent upper abdominal pain has several causes and should not automatically be treated as adult indigestion. Dysphagia, gastrointestinal bleeding, persistent vomiting or weight loss warrants further assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion about symptoms, medicines, alcohol and eating patterns, and assess the young person’s capacity to consent. Investigate dysphagia, bleeding, persistent vomiting or weight loss."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to H. pylori testing and endoscopy where indicated, including travel or telehealth arrangements. Arrange urgent transfer for haematemesis, melaena or suspected cardiac chest pain."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and support decision-making; unexplained distress or behavioural change may be a sign of pain in someone with communication difficulties. Consider swallowing difficulties, constipation and medicine-related symptoms."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and avoid assumptions about anatomy, partners or pregnancy potential. If pregnancy is possible, assess it confidentially because it may affect investigation and treatment choices."
   }
  ],
  "patientEducation": [
@@ -440,9 +464,14 @@
    {
     "sign": "Murphy's sign positive",
     "suggests": "Cholecystitis",
-    "sn": "Sn 48-65%",
-    "sp": "Sp 79-96%",
-    "lr": "LR+ 2.8"
+    "lr": "LR+ 2.8 (95% CI 0.8–8.6)",
+    "legacyAccuracy": {
+     "sn": "Sn 48-65%",
+     "sp": "Sp 79-96%",
+     "lr": "LR+ 2.8"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12503981/",
+    "context": "Acute cholecystitis, adults with abdominal pain (Trowbridge, 2003)"
    },
    {
     "sign": "Virchow's node",
@@ -454,9 +483,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "GI blood loss / Anaemia",
-    "sn": "Sn 15-20%",
-    "sp": "Sp 98%",
-    "lr": "LR+ 9.6"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 15-20%",
+     "sp": "Sp 98%",
+     "lr": "LR+ 9.6"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    }
   ],
   "ecg": [],
@@ -626,6 +660,435 @@
    "topic": "Illicit Drug Use",
    "ask": "\"Do you use any recreational drugs? I ask because some, like cocaine or methamphetamines, can cause severe stomach pain or reduced blood flow to the gut.\"",
    "why": "Sympathomimetics can cause mesenteric ischaemia or aggravate dyspeptic symptoms through altered GI motility."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the discomfort start, how often does it occur, and is it new, progressive or recurrent?",
+    "why": "Establishes duration and concerning change."
+   },
+   {
+    "area": "Pain character",
+    "q": "Where is the discomfort, what does it feel like, how severe is it, and does it spread to your back, chest, jaw or arm?",
+    "why": "Helps distinguish gastrointestinal, biliary, pancreatic and cardiac pain."
+   },
+   {
+    "area": "Timing and triggers",
+    "q": "How long do episodes last, and do meals, exertion, bending or lying down bring them on?",
+    "why": "Identifies reflux, biliary and possible cardiac patterns."
+   },
+   {
+    "area": "Reflux",
+    "q": "Do you get burning behind the breastbone or an acid taste or fluid coming into your mouth?",
+    "why": "Identifies typical reflux symptoms."
+   },
+   {
+    "area": "Fullness and intake",
+    "q": "Do you become full unusually quickly, feel uncomfortably full after eating, or have nausea or bloating?",
+    "why": "Characterises dyspepsia and its effect on intake."
+   },
+   {
+    "area": "Swallowing and vomiting",
+    "q": "Does food stick or hurt when you swallow? Are you vomiting repeatedly, and can you keep fluids down?",
+    "why": "Screens for obstruction and dehydration."
+   },
+   {
+    "area": "Bleeding and anaemia",
+    "q": "Have you vomited blood or coffee-ground material, passed black tarry stools, or had fatigue, faintness or breathlessness?",
+    "why": "Screens for gastrointestinal bleeding and anaemia."
+   },
+   {
+    "area": "Weight and appetite",
+    "q": "Have you lost weight without trying or had a persistent loss of appetite?",
+    "why": "Identifies alarm features."
+   },
+   {
+    "area": "Cardiac features",
+    "q": "Does the discomfort occur with exertion or come with sweating, breathlessness, nausea or faintness?",
+    "why": "Screens for cardiac ischaemia."
+   },
+   {
+    "area": "Biliary and pancreatic features",
+    "q": "Have you had sustained upper abdominal pain, fever, yellow eyes, dark urine or pain spreading through to your back?",
+    "why": "Identifies potentially urgent biliary or pancreatic disease."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Has your bowel habit changed, and does pain improve or worsen when you open your bowels?",
+    "why": "Assesses a possible bowel-related cause."
+   },
+   {
+    "area": "Medicines and treatment",
+    "q": "What prescribed, over-the-counter and complementary medicines do you take, including anti-inflammatories, aspirin and acid suppressants? What has helped?",
+    "why": "Identifies medicine-related injury and factors affecting H. pylori testing."
+   },
+   {
+    "area": "Previous history and exposures",
+    "q": "Have you had an ulcer, H. pylori treatment or gastroscopy? Is there a family history of upper gastrointestinal cancer, or have you lived where H. pylori is common?",
+    "why": "Informs infection and malignancy risk."
+   },
+   {
+    "area": "Lifestyle",
+    "q": "How much alcohol do you drink, do you smoke, and do particular foods or large late meals affect symptoms?",
+    "why": "Identifies relevant exposures and triggers."
+   },
+   {
+    "area": "Impact and pregnancy",
+    "q": "How are symptoms affecting eating, sleep and work? Could you be pregnant, if relevant?",
+    "why": "Assesses impact and guides investigation and treatment."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there burning behind the breastbone or acid regurgitation, especially after meals or lying down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "GORD",
+      "why": "A typical reflux pattern supports a clinical diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Is there bothersome early fullness or post-meal fullness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Functional dyspepsia or gastroparesis",
+      "why": "Prominent vomiting or diabetes with autonomic neuropathy raises concern for delayed gastric emptying."
+     }
+    ]
+   },
+   {
+    "q": "Is discomfort exertional or associated with sweating or breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Cardiac ischaemia can present as epigastric discomfort."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe sustained right upper abdominal pain with fever or jaundice?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cholecystitis or cholangitis",
+      "why": "Possible infection or obstruction needs urgent hospital assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there persistent severe epigastric pain radiating to the back with vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute pancreatitis",
+      "why": "The sustained pain pattern warrants urgent assessment and lipase testing."
+     }
+    ]
+   },
+   {
+    "q": "Is food sticking, vomiting persistent, or weight falling unintentionally?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Upper gastrointestinal malignancy or obstruction",
+      "why": "Alarm features require prompt investigation."
+     }
+    ]
+   },
+   {
+    "q": "Is there sudden severe abdominal pain, especially if the pain seems disproportionate to the examination?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Mesenteric ischaemia",
+      "why": "Possible bowel ischaemia requires emergency assessment and CT angiography."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe upper abdominal pain with repeated unproductive retching?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastric volvulus",
+      "why": "Acute gastric obstruction requires emergency imaging and surgical assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "H. pylori urea breath test or stool antigen",
+    "why": "Detects active infection in appropriately selected patients with dyspepsia or ulcer disease.",
+    "positive": "A positive result supports current H. pylori infection.",
+    "changes": "Offer guideline-directed eradication. Confirm clearance at least 4 weeks after antibiotics, withholding PPI for 2 weeks and antibiotics for 4 weeks before testing."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Assess for anaemia and iron deficiency when clinically indicated.",
+    "positive": "Anaemia or low ferritin may indicate blood loss.",
+    "changes": "Investigate the cause; suspected bleeding or unexplained iron deficiency may require endoscopy."
+   },
+   {
+    "test": "Gastroscopy with biopsy when indicated",
+    "why": "Investigates alarm features, selected new symptoms in older patients, ulcers and persistent unexplained symptoms.",
+    "positive": "An ulcer, obstruction or suspicious lesion may be seen; biopsy can establish pathology.",
+    "changes": "Directs treatment, follow-up or urgent specialist care."
+   },
+   {
+    "test": "ECG and serial troponins in emergency care",
+    "why": "Assess suspected cardiac ischaemia.",
+    "positive": "Ischaemic ECG changes or a dynamic troponin rise support acute coronary syndrome.",
+    "changes": "Directs emergency cardiac management; initial normal results do not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Liver function tests and right upper abdominal ultrasound",
+    "why": "Investigate suspected gallstones, cholecystitis or biliary obstruction.",
+    "positive": "Gallstones, gallbladder inflammatory changes or duct dilatation support biliary disease.",
+    "changes": "Arrange urgent hospital assessment for suspected infection or obstruction; otherwise consider surgical review."
+   },
+   {
+    "test": "Lipase",
+    "why": "Investigates sustained severe upper abdominal pain suggestive of pancreatitis.",
+    "positive": "A significant elevation supports pancreatitis in the appropriate clinical context.",
+    "changes": "Arrange hospital assessment and investigation of the cause."
+   },
+   {
+    "test": "Coeliac serology",
+    "why": "Investigates compatible symptoms or iron deficiency while the patient is eating gluten.",
+    "positive": "Elevated tissue transglutaminase IgA with adequate total IgA supports coeliac disease.",
+    "changes": "Refer for diagnostic confirmation; do not start a gluten-free diet before testing is complete."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "GORD",
+    "features": "Retrosternal burning or acid regurgitation.",
+    "discriminator": "Often worse after meals, bending or lying down.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Typical heartburn or acid regurgitation; endoscopy, if indicated, may show erosive oesophagitis.",
+    "management": "Reduce individual triggers; consider pantoprazole 20 mg orally once daily for an initial 4-week trial, then step down if appropriate.",
+    "disposition": "GP review in about 4 weeks; prompt assessment for dysphagia or other alarm features."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional dyspepsia",
+    "features": "Bothersome epigastric pain or burning, early satiety or post-meal fullness.",
+    "discriminator": "No explanatory structural cause after appropriate evaluation.",
+    "tests": "H. pylori breath test or stool antigen; selective gastroscopy according to risk.",
+    "expected": "No explanatory structural lesion on gastroscopy when performed.",
+    "management": "Explain the diagnosis, address relevant triggers and consider pantoprazole 20 mg orally once daily for an initial 4-week trial.",
+    "disposition": "GP review in about 4 weeks; consider gastroenterology referral if persistent or refractory."
+   },
+   {
+    "tier": "common",
+    "condition": "Peptic ulcer disease",
+    "features": "Epigastric pain, sometimes with nausea or bleeding.",
+    "discriminator": "H. pylori infection or NSAID exposure increases likelihood; meal timing alone is unreliable.",
+    "tests": "H. pylori breath test or stool antigen; gastroscopy when indicated.",
+    "expected": "A positive H. pylori test if infected; a gastric or duodenal mucosal ulcer on gastroscopy.",
+    "management": "Stop ulcerogenic medicines where possible, provide acid suppression and treat H. pylori if present using the current Australian regimen.",
+    "disposition": "GP review within 4 weeks; arrange indicated endoscopic follow-up, especially for a gastric ulcer. ED for bleeding or suspected perforation."
+   },
+   {
+    "tier": "common",
+    "condition": "NSAID-induced gastritis",
+    "features": "Epigastric discomfort or nausea following NSAID exposure.",
+    "discriminator": "Symptoms develop or worsen with NSAID use; injury can also be silent.",
+    "tests": "Gastroscopy if indicated by alarm features, bleeding or persistent symptoms.",
+    "expected": "Gastroscopy may show gastric mucosal inflammation or erosions.",
+    "management": "Stop the NSAID if clinically possible, review analgesic alternatives and consider pantoprazole 20 mg orally once daily for an initial 4-week trial.",
+    "disposition": "GP review within 4 weeks; ED for haematemesis, melaena or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Biliary colic",
+    "features": "Episodic steady right upper quadrant or epigastric pain, sometimes after meals.",
+    "discriminator": "Discrete episodes with recovery between them.",
+    "tests": "Right upper abdominal ultrasound and liver function tests.",
+    "expected": "Gallstones on ultrasound; liver tests can be normal between episodes.",
+    "management": "Provide analgesia and discuss elective treatment of symptomatic gallstones.",
+    "disposition": "GP review after ultrasound and refer to general surgery; same-day hospital assessment for persistent pain, fever or jaundice."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Oesophageal spasm",
+    "features": "Intermittent chest pain or dysphagia.",
+    "discriminator": "Intermittent swallowing difficulty with premature oesophageal contractions on manometry.",
+    "tests": "Gastroenterologist-directed gastroscopy and oesophageal manometry.",
+    "expected": "Premature contractions on manometry; gastroscopy helps assess structural causes.",
+    "management": "Exclude cardiac ischaemia when appropriate and seek specialist-directed treatment.",
+    "disposition": "Refer to gastroenterology; ED for current concerning chest pain or inability to swallow."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Bloating, abdominal discomfort, diarrhoea or iron deficiency.",
+    "discriminator": "Iron deficiency or chronic diarrhoea with positive coeliac serology while eating gluten.",
+    "tests": "Tissue transglutaminase IgA and total IgA; specialist-directed duodenal biopsy.",
+    "expected": "Elevated tissue transglutaminase IgA and, on biopsy, compatible villous injury.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation, start a strict gluten-free diet with dietitian support.",
+    "disposition": "GP review when results return; refer to gastroenterology for confirmation and follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic pancreatitis",
+    "features": "Recurrent or persistent epigastric pain radiating to the back; later steatorrhoea or weight loss.",
+    "discriminator": "Pancreatic calcification or exocrine insufficiency supports chronic disease.",
+    "tests": "Pancreatic imaging and faecal elastase when exocrine insufficiency is suspected.",
+    "expected": "Imaging may show pancreatic calcification or duct changes; low faecal elastase supports exocrine insufficiency.",
+    "management": "Support alcohol and smoking cessation, address nutrition and seek specialist advice about pancreatic enzyme replacement and pain management.",
+    "disposition": "Refer to gastroenterology; urgent hospital assessment for severe acute pain or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Irritable bowel syndrome",
+    "features": "Recurrent abdominal pain associated with altered stool frequency or form.",
+    "discriminator": "Pain is related to defecation or change in bowel habit, rather than isolated reflux.",
+    "tests": "Clinical assessment; selective full blood count and coeliac serology where indicated.",
+    "expected": "A compatible bowel-symptom pattern without an alternative explanation; selected tests are usually normal.",
+    "management": "Explain the diagnosis and consider dietary adjustments, including dietitian-supported low-FODMAP treatment if appropriate.",
+    "disposition": "GP review in 4–6 weeks; investigate alarm features or a significant change in symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gastrinoma",
+    "features": "Recurrent or difficult-to-heal peptic ulcers, sometimes with diarrhoea.",
+    "discriminator": "Multiple or refractory ulcers despite appropriate treatment raise suspicion.",
+    "tests": "Specialist-directed fasting gastrin testing with gastric acid assessment and tumour localisation.",
+    "expected": "Inappropriately elevated gastrin in the presence of gastric acid hypersecretion.",
+    "management": "Specialist-directed acid suppression and assessment for definitive tumour treatment.",
+    "disposition": "Refer promptly to gastroenterology or endocrinology; ED for ulcer bleeding or perforation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Epigastric or chest discomfort, sometimes with sweating, nausea or breathlessness.",
+    "discriminator": "Exertional symptoms or autonomic features increase concern, but presentations can be atypical.",
+    "tests": "Serial ECGs and troponins in emergency care.",
+    "expected": "Ischaemic ECG changes or a dynamic troponin rise; early results may be normal.",
+    "management": "Call 000 for current concerning symptoms and arrange emergency cardiac care.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Upper gastrointestinal malignancy",
+    "features": "Progressive dysphagia, weight loss, persistent vomiting or iron deficiency anaemia.",
+    "discriminator": "A progressive course or alarm feature warrants prompt investigation regardless of age.",
+    "tests": "Gastroscopy with biopsy of suspicious lesions.",
+    "expected": "A suspicious mass or ulcer with malignancy confirmed on biopsy.",
+    "management": "Arrange urgent diagnostic assessment and specialist treatment according to pathology and stage.",
+    "disposition": "Urgent gastroenterology referral; ED if unable to swallow fluids, bleeding or unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Leaking abdominal aortic aneurysm",
+    "features": "Sudden abdominal or back pain, collapse or hypotension.",
+    "discriminator": "A pulsatile abdominal mass may be present but its absence does not exclude rupture.",
+    "tests": "Emergency bedside aortic ultrasound; CT angiography if stable and directed by the emergency team.",
+    "expected": "An abdominal aortic aneurysm on ultrasound; CT may show leakage or rupture.",
+    "management": "Call 000, arrange emergency resuscitation and urgent vascular surgical assessment.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perforated peptic ulcer",
+    "features": "Sudden severe abdominal pain with possible rigidity or shock.",
+    "discriminator": "Abrupt onset and peritonism suggest perforation.",
+    "tests": "Emergency imaging, including CT when appropriate, and surgical assessment.",
+    "expected": "Free intraperitoneal air may be seen; a normal plain X-ray does not exclude perforation.",
+    "management": "Call 000 and arrange emergency resuscitation and surgical care.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic gastroparesis",
+    "features": "Early satiety, post-meal fullness, nausea and vomiting in a person with diabetes.",
+    "discriminator": "Delayed gastric emptying without mechanical obstruction, particularly with diabetic autonomic neuropathy.",
+    "tests": "Exclude obstruction; specialist-directed gastric emptying study.",
+    "expected": "Delayed gastric emptying on a validated study without mechanical obstruction.",
+    "management": "Review medicines that delay gastric emptying, optimise diabetes care and seek specialist dietary and treatment advice.",
+    "disposition": "Refer to gastroenterology; same-day hospital assessment for dehydration or inability to keep fluids down."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "pantoprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Initial 4-week trial for uncomplicated reflux; review response.",
+    "adverse": "Headache, diarrhoea or nausea; rare acute interstitial nephritis.",
+    "contraindications": "Hypersensitivity to pantoprazole.",
+    "monitoring": "Review symptoms and ongoing indication; use the lowest effective regimen after control where appropriate.",
+    "source": "Australian Medicines Handbook: proton pump inhibitors."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for vomiting blood, black tarry stools with acute illness, fainting or signs of shock.",
+    "Call 000 for suspected cardiac pain, sudden severe abdominal pain or swallowing difficulty with airway compromise."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for new or progressive swallowing difficulty, persistent vomiting, dehydration, jaundice or fever with upper abdominal pain.",
+    "Arrange prompt review for unintentional weight loss, anaemia or persistent or worsening symptoms."
+   ],
+   "green": [
+    "Review an initial treatment trial in about 4 weeks, sooner if symptoms worsen.",
+    "After H. pylori treatment, arrange a test of cure with the required medicine-free intervals."
+   ]
+  },
+  "pearls": [
+   "Alarm features require prompt assessment regardless of age. New symptoms after age 50 warrant a lower threshold for endoscopy, but age alone does not establish emergency urgency.",
+   "Do not delay emergency assessment of suspected bleeding, perforation or cardiac ischaemia while arranging routine H. pylori testing or gastroscopy.",
+   "The existing sheet's 7–14-day eradication range and automatic metronidazole substitution for penicillin allergy are not universal regimens. Check current Australian Therapeutic Guidelines, allergy history, prior antibiotic exposure and interactions.",
+   "A negative H. pylori test can be falsely reassuring if PPIs or antibiotics were taken within the relevant withholding period.",
+   "Do not automatically step down a PPI when there is an ongoing indication such as severe erosive oesophagitis or necessary ulcer prophylaxis; review individually.",
+   "The numerical diagnostic accuracy claims in the existing sheet should not be relied on without checking their sources and applicability."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adult woman",
+   "ddx": "Biliary colic / Cholecystitis",
+   "clue": "Gallstones are more common in women; assess for RUQ pain and consider abdominal ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "GORD (heartburn, regurgitation), Biliary colic / Cholecystitis",
+   "clue": "Reflux and gallstones are more likely around pregnancy; assess persistent RUQ pain with liver function tests and ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Gastric or Oesophageal Adenocarcinoma, Acute Coronary Syndrome, Abdominal Aortic Aneurysm, Mesenteric ischaemia",
+   "clue": "New or persistent dyspepsia warrants assessment for malignancy; severe or sudden pain, exertional symptoms or systemic illness need urgent evaluation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Abdominal Aortic Aneurysm",
+   "clue": "Risk is higher in older men, particularly those with a smoking history; sudden epigastric or back pain needs emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant from a high-gastric-cancer-incidence region",
+   "ddx": "Gastric or Oesophageal Adenocarcinoma, Peptic Ulcer Disease (gastric or duodenal)",
+   "clue": "Country of origin and family history can affect gastric cancer risk; consider H. pylori testing and a lower threshold for gastroscopy.",
+   "kind": "age-sex"
   }
  ]
 }

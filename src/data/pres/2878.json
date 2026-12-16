@@ -349,6 +349,26 @@
   {
    "group": "LGBTIQA+ Individuals",
    "advice": "Face unique coercive tactics including threats of forced outing, identity invalidation, and limited access to heteronormative emergency domestic violence shelters."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask privately about infants’ exposure to violence and assess any injuries, feeding or developmental concerns. Consider immediate safety and child protection reporting obligations, which vary by jurisdiction."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private consultation and assess for dating violence, sexual coercion and technology-facilitated abuse. Explain confidentiality and its limits, including any mandatory reporting obligations, and assess capacity to consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider elder abuse, including financial exploitation or neglect by a partner or caregiver, and speak with the patient alone where possible. Assess decision-making capacity without assuming impairment and support the patient’s choices and safety."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services, transport and community privacy may make leaving or seeking help difficult. Offer discreet access to telephone or telehealth support when the patient has a safe, private device and connection."
+  },
+  {
+   "group": "People with disability",
+   "advice": "A partner or caregiver may control money, communication, medication or essential support. Speak with the patient privately using accessible communication and an independent interpreter or support person of their choice, while respecting their decision-making autonomy."
   }
  ],
  "patientEducation": [
@@ -705,5 +725,406 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Coercive control with systematic financial deprivation and physical assault, Reproductive coercion",
+   "clue": "Ask privately about dating violence, sexual pressure and digital monitoring; explain consent and confidentiality limits.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Reproductive coercion, Coercive control with systematic financial deprivation and physical assault",
+   "clue": "Ask privately about contraceptive sabotage and escalating violence; abdominal trauma, bleeding or reduced fetal movements require urgent obstetric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Coercive control with systematic financial deprivation and physical assault, Medical non-adherence due to perpetrator withholding funds or prescription medications",
+   "clue": "Ask privately about partner or caregiver control of finances and essential medicines; assess capacity without assuming impairment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is your partner nearby, or do they monitor your phone or location?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Immediate safety and confidential communication",
+      "why": "Contact, records or visible resources may expose the patient to further harm."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Private safety assessment",
+      "why": "Agree on safe contact methods rather than assuming ongoing privacy."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone put pressure on your neck or stopped you breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Non-fatal strangulation",
+      "why": "Urgent assessment is needed even without visible injury."
+     }
+    ]
+   },
+   {
+    "q": "Has your partner threatened to kill you or the children, used a weapon, or become more dangerous as you consider leaving?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate violence risk",
+      "why": "Arrange urgent, collaborative safety planning and emergency assistance if danger is immediate."
+     }
+    ]
+   },
+   {
+    "q": "Has your partner forced sex or interfered with contraception?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Sexual assault or reproductive coercion",
+      "why": "Time-sensitive pregnancy prevention, HIV PEP and forensic options may be available."
+     }
+    ]
+   },
+   {
+    "q": "Have you been hit or shaken around the head, or lost consciousness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Traumatic brain injury",
+      "why": "Neurological assessment and possible urgent imaging are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment of strangulation",
+    "why": "Assess airway, voice, swallowing and neurological symptoms after neck pressure.",
+    "positive": "Hoarseness, dysphagia, neck swelling or a neurological deficit.",
+    "changes": "Emergency transfer for airway assessment and consideration of imaging; absence of marks does not exclude serious injury."
+   },
+   {
+    "test": "CT angiography of the neck",
+    "why": "Hospital assessment for suspected blunt cerebrovascular injury after neck trauma.",
+    "positive": "Arterial intimal flap, narrowing or pseudoaneurysm.",
+    "changes": "Urgent stroke or vascular specialist management."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Head injury with features warranting emergency imaging.",
+    "positive": "Intracranial haemorrhage or other acute traumatic abnormality.",
+    "changes": "Urgent hospital and potentially neurosurgical management; a normal scan does not exclude concussion."
+   },
+   {
+    "test": "Urine or serum pregnancy test",
+    "why": "Assess possible pregnancy after sexual assault or reproductive coercion.",
+    "positive": "Detectable hCG.",
+    "changes": "Arrange pregnancy-specific counselling and care; a negative test immediately after exposure does not exclude a new pregnancy."
+   },
+   {
+    "test": "Site-specific chlamydia and gonorrhoea NAAT",
+    "why": "Assess infection after sexual exposure, with consent.",
+    "positive": "Chlamydia trachomatis or Neisseria gonorrhoeae detected at an exposed site.",
+    "changes": "Pathogen-specific treatment and safe follow-up; early testing may require repetition."
+   },
+   {
+    "test": "HIV, hepatitis B, hepatitis C and syphilis serology",
+    "why": "Establish baseline infection or hepatitis B immune status after sexual exposure.",
+    "positive": "A reactive infection test, or hepatitis B serology indicating susceptibility.",
+    "changes": "Arrange confirmatory testing, treatment or prevention as appropriate; baseline negative results do not exclude very recent infection."
+   },
+   {
+    "test": "FBC, blood film and coagulation studies",
+    "why": "Assess unexplained or disproportionate bruising when a bleeding disorder is suspected.",
+    "positive": "Thrombocytopenia or an abnormal coagulation result.",
+    "changes": "Investigate or refer for a bleeding disorder without dismissing a disclosure of violence."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Coercive control with systematic financial deprivation and physical assault",
+    "features": "Restricted access to money, monitored spending, coerced debt or prevention of work, alongside assault.",
+    "discriminator": "A repeated pattern of control that restricts autonomy, rather than an isolated financial disagreement.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Disclosure of controlling behaviours and their impact.",
+    "management": "Listen and validate; collaboratively plan physical and digital safety. With consent, connect to specialist family violence support and financial counselling.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange a safe GP review within 24–48 hours and offer 1800RESPECT and National Debt Helpline referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute Stress Disorder / Post-Traumatic Stress Disorder secondary to domestic abuse",
+    "features": "Intrusive memories, avoidance, hyperarousal or dissociation following traumatic events.",
+    "discriminator": "Trauma-linked symptoms and their duration and functional impact distinguish acute stress disorder from PTSD.",
+    "tests": "Clinical assessment; a PTSD checklist may help assess symptoms.",
+    "expected": "Trauma-related symptoms with clinically significant distress or impairment.",
+    "management": "Provide grounding, practical support and trauma-informed psychological care; assess suicide risk. Avoid routine sedatives after head injury or strangulation.",
+    "disposition": "Same-day crisis assessment or ED for imminent suicide risk; otherwise arrange safe GP review within 1–2 weeks and trauma-focused mental health referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Reproductive coercion",
+    "features": "Contraceptive sabotage, forced pregnancy or pressure to terminate a pregnancy.",
+    "discriminator": "Interference with reproductive choices or contraception against the patient's wishes.",
+    "tests": "Pregnancy test when pregnancy is possible.",
+    "expected": "Positive hCG if an established pregnancy is present; an early negative test may precede detectability.",
+    "management": "Discuss confidential, patient-chosen contraception and pregnancy options. If eligible after recent exposure, offer ulipristal acetate 30 mg orally once within 120 hours or levonorgestrel 1.5 mg orally once within 72 hours; discuss a copper intrauterine device with a trained provider.",
+    "disposition": "Urgent same-day sexual health or contraception review when emergency contraception is time-sensitive; repeat pregnancy test 3 weeks after exposure."
+   },
+   {
+    "tier": "common",
+    "condition": "Traumatic brain injury from repeated concussive impacts or asphyxia",
+    "features": "Head blows or shaking followed by headache, confusion, amnesia or dizziness.",
+    "discriminator": "Symptoms temporally related to head trauma, particularly loss of consciousness or persistent vomiting.",
+    "tests": "Neurological assessment; non-contrast CT brain if indicated by head injury assessment.",
+    "expected": "Confusion or focal deficit; CT may show haemorrhage but can be normal in concussion.",
+    "management": "Stabilise and arrange emergency transfer for concerning findings; provide concussion advice and avoid further head injury.",
+    "disposition": "ED immediately for reduced consciousness, repeated vomiting, worsening headache or focal deficit; otherwise GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sexually transmitted infection acquired through forced intercourse",
+    "features": "Genital discharge, dysuria, pelvic pain or an asymptomatic infection after exposure.",
+    "discriminator": "Organism detected at an exposed anatomical site; symptoms alone do not identify the pathogen.",
+    "tests": "Consented site-specific chlamydia and gonorrhoea NAAT and HIV, syphilis, hepatitis B and hepatitis C serology.",
+    "expected": "A pathogen-specific positive NAAT or reactive serology; early negative tests may need repeating.",
+    "management": "Treat according to the identified pathogen and current Australian sexual health guidance; discuss HIV PEP urgently if exposure was within 72 hours and hepatitis B prevention if non-immune.",
+    "disposition": "Same-day sexual assault or sexual health service when PEP or forensic care is time-sensitive; arrange confidential results and follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Factitious disorder imposed on another / proxy abuse within family context",
+    "features": "A caregiver may fabricate or induce illness in a dependent person.",
+    "discriminator": "Inconsistent reported illness or evidence of induced symptoms, assessed without relying on suspicion alone.",
+    "tests": "Review clinical records and assess the affected person; targeted tests depend on the alleged illness or suspected induction.",
+    "expected": "Objective findings inconsistent with the reported course, or evidence of induced harm.",
+    "management": "Protect and assess the affected person; document objective findings and consult paediatric or safeguarding specialists.",
+    "disposition": "Urgent hospital safeguarding assessment if current harm is suspected; report when the relevant jurisdictional threshold is met."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chemical poisoning or intentional drug overdose administered by intimate partner",
+    "features": "Unexpected sedation, confusion or collapse after food, drink or medication provided by another person.",
+    "discriminator": "A temporal relationship to an exposure or an unexplained toxidrome.",
+    "tests": "Targeted toxicology and blood tests guided by the exposure; discuss specimen collection with the treating service.",
+    "expected": "Detection of a relevant substance or a compatible biochemical abnormality; a negative screen does not exclude poisoning.",
+    "management": "Support airway, breathing and circulation; discuss treatment with the Poisons Information Centre on 13 11 26. Preserve forensic options with consent.",
+    "disposition": "ED immediately for suspected acute poisoning, reduced consciousness or breathing difficulty."
+   },
+   {
+    "tier": "rare",
+    "condition": "Traumatic asphyxia with acute tracheal or laryngeal fracture",
+    "features": "Neck trauma with stridor, voice change, swelling, crepitus or subcutaneous emphysema.",
+    "discriminator": "Airway symptoms or palpable neck crepitus after direct neck trauma.",
+    "tests": "Urgent airway examination; hospital-directed CT neck or flexible laryngoscopy if safe.",
+    "expected": "Airway swelling, mucosal injury, cartilage fracture or soft-tissue emphysema.",
+    "management": "Call 000; minimise agitation and arrange urgent expert airway and ENT management.",
+    "disposition": "Immediate emergency transfer with airway-capable support."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic coagulopathy mimicking traumatic bruising",
+    "features": "Bruising with spontaneous bleeding, heavy menstrual bleeding, mucosal bleeding or a personal or family bleeding history.",
+    "discriminator": "Bleeding at multiple sites or disproportionate bleeding after minor injury; a bleeding disorder can coexist with assault.",
+    "tests": "FBC, blood film, coagulation studies and, when indicated, von Willebrand testing.",
+    "expected": "Low platelets, abnormal coagulation or reduced von Willebrand factor, depending on cause.",
+    "management": "Avoid medicines that increase bleeding risk and treat or investigate the specific disorder with specialist advice.",
+    "disposition": "ED for significant active bleeding; otherwise prompt GP review of results and haematology referral as indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation with secondary soft tissue injury",
+    "features": "Neck pressure with pain, voice or swallowing change, breathing difficulty, confusion or loss of consciousness.",
+    "discriminator": "Any neck compression is important; there may be no visible marks.",
+    "tests": "Airway and neurological assessment; hospital-directed imaging or laryngoscopy based on findings.",
+    "expected": "Neck tenderness, swelling or voice change may be present, but examination can be normal.",
+    "management": "Arrange urgent same-day emergency assessment. Call 000 for airway symptoms, neurological deficit or other acute deterioration.",
+    "disposition": "ED now; after discharge arrange a safe GP review within 24–48 hours and clear return precautions."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carotid or vertebral artery dissection post-strangulation",
+    "features": "Neck or head pain, focal weakness, visual disturbance, speech difficulty or other neurological symptoms after neck trauma.",
+    "discriminator": "New focal or transient neurological symptoms after neck compression.",
+    "tests": "Urgent CT angiography of the neck and brain as directed by the hospital team.",
+    "expected": "Arterial narrowing, intimal flap or pseudoaneurysm.",
+    "management": "Call 000 and arrange emergency stroke and vascular assessment; hospital specialists determine antithrombotic treatment.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medical non-adherence due to perpetrator withholding funds or prescription medications",
+    "features": "Missed doses, unfilled prescriptions or deteriorating chronic disease despite an apparent treatment plan.",
+    "discriminator": "The partner restricts access to medicines, money, transport or appointments.",
+    "tests": "Assess the affected medical condition with condition-specific monitoring.",
+    "expected": "Condition-specific evidence of poor control, such as elevated glucose when diabetes treatment is withheld.",
+    "management": "Arrange safe access to essential medicines and prescriptions with the patient's agreement; address barriers through family violence and social work support.",
+    "disposition": "Urgent assessment if withholding creates immediate medical danger; otherwise review safely within 24–48 hours."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed; maximum 4 g in 24 hours",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; use a lower maximum dose or seek advice in low body weight, liver disease or other risk of hepatotoxicity",
+    "monitoring": "Pain, total paracetamol intake and evolving injury symptoms",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ulipristal acetate",
+    "dose": "30 mg",
+    "route": "oral",
+    "frequency": "Once, as soon as possible within 120 hours of exposure",
+    "duration": "Single dose",
+    "adverse": "Nausea, headache and menstrual disturbance",
+    "contraindications": "Severe asthma treated with oral glucocorticoids; check interactions and suitability",
+    "monitoring": "Pregnancy test 3 weeks after exposure; discuss delaying progestogen-containing contraception for 5 days and using barrier protection",
+    "source": "Australian Medicines Handbook; Australian sexual health guidance"
+   },
+   {
+    "drug": "Levonorgestrel",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "Once, as soon as possible within 72 hours of exposure",
+    "duration": "Single dose",
+    "adverse": "Nausea, spotting and menstrual disturbance",
+    "contraindications": "Hypersensitivity; check enzyme-inducing medicines and discuss alternatives",
+    "monitoring": "Pregnancy test 3 weeks after exposure; seek advice if vomiting occurs soon after dosing",
+    "source": "Australian Medicines Handbook; Australian sexual health guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, threats with a weapon, severe injury, or an unsafe situation involving children.",
+    "Call 000 for breathing difficulty, stridor, rapidly increasing neck swelling, focal weakness, speech difficulty or reduced consciousness after neck pressure.",
+    "Attend ED urgently for suspected acute poisoning, severe or worsening head injury, significant bleeding, or imminent suicide risk."
+   ],
+   "amber": [
+    "Any strangulation warrants urgent same-day emergency assessment, even without visible marks; seek immediate reassessment for new voice, swallowing, breathing or neurological symptoms.",
+    "After recent sexual assault, seek same-day care: HIV PEP is time-sensitive within 72 hours, and emergency contraception and forensic options are also time-sensitive.",
+    "If children may be harmed or exposed to violence, assess their immediate safety and consult child protection or safeguarding services according to local law."
+   ],
+   "green": [
+    "Agree on a safe way and time to contact the patient; do not leave messages, send correspondence or change digital settings without checking safety.",
+    "If safe, offer 1800RESPECT on 1800 737 732 and the National Debt Helpline on 1800 007 007.",
+    "Arrange confidential follow-up within 24–48 hours, or sooner if safety or medical needs change."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone, validate the disclosure and explain confidentiality and its legal limits.",
+   "Use LIVES: listen, inquire about needs, validate, enhance safety and support.",
+   "Document findings objectively, including the patient's own words and consent for photographs; check local record and electronic-sharing settings rather than promising information is automatically hidden.",
+   "Do not make police reporting or leaving the relationship a condition of care; explain any applicable mandatory reporting obligations.",
+   "Offer an independent professional interpreter, not the partner or a family member.",
+   "A normal neck examination does not exclude injury after strangulation; imaging decisions are made through urgent clinical assessment.",
+   "Do not rely on the numerical sensitivity or specificity figures in the existing sheet without verification.",
+   "Forensic examination is voluntary and should be offered without delaying necessary medical treatment."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Coercive control with systematic financial deprivation and physical assault, Reproductive coercion",
+    "clue": "Ask privately about dating violence, sexual pressure and digital monitoring; explain consent and confidentiality limits."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Reproductive coercion, Coercive control with systematic financial deprivation and physical assault",
+    "clue": "Ask privately about contraceptive sabotage and escalating violence; abdominal trauma, bleeding or reduced fetal movements require urgent obstetric assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Coercive control with systematic financial deprivation and physical assault, Medical non-adherence due to perpetrator withholding funds or prescription medications",
+    "clue": "Ask privately about partner or caregiver control of finances and essential medicines; assess capacity without assuming impairment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy and immediate safety",
+    "q": "Is it safe to talk here, and can your partner see your location, messages or health information?",
+    "why": "Determines safe consultation and contact arrangements."
+   },
+   {
+    "area": "Onset and pattern",
+    "q": "When did the hurt or control begin, and has it become more frequent or severe?",
+    "why": "Identifies escalation and immediate safety needs."
+   },
+   {
+    "area": "Physical violence",
+    "q": "What happened most recently, where were you hurt, and what symptoms have developed since?",
+    "why": "Guides injury assessment without assuming a particular mechanism."
+   },
+   {
+    "area": "Strangulation",
+    "q": "Has your partner put hands or anything else around your neck, or covered your mouth or nose? Did you lose consciousness or have trouble breathing, speaking or swallowing?",
+    "why": "Identifies potentially life-threatening neck or airway injury."
+   },
+   {
+    "area": "Head injury",
+    "q": "Have you been hit or shaken around the head, and have you had headache, vomiting, memory gaps, dizziness or weakness?",
+    "why": "Identifies possible brain injury and emergency features."
+   },
+   {
+    "area": "Threats and weapons",
+    "q": "Has your partner threatened to kill or seriously harm you, the children, pets or themselves, or do they have access to weapons?",
+    "why": "Identifies serious immediate threats."
+   },
+   {
+    "area": "Separation and stalking",
+    "q": "Have you considered leaving or tried to separate, and has your partner followed, stalked or threatened you around that time?",
+    "why": "Separation and stalking can increase danger."
+   },
+   {
+    "area": "Economic abuse",
+    "q": "Can you access your own money and documents? Has your partner stopped you working, monitored spending or taken out debts in your name?",
+    "why": "Identifies financial control and practical barriers to safety."
+   },
+   {
+    "area": "Sexual violence",
+    "q": "Has your partner pressured or forced you into sexual activity, and when was the most recent unwanted contact?",
+    "why": "Guides time-sensitive medical and voluntary forensic options."
+   },
+   {
+    "area": "Reproductive control",
+    "q": "Has your partner interfered with contraception or pressured you about pregnancy or termination? Could you be pregnant?",
+    "why": "Identifies reproductive coercion and pregnancy-related needs."
+   },
+   {
+    "area": "Medication and substances",
+    "q": "Has your partner withheld your medicines or made you take alcohol, drugs or medication, or have you felt unexpectedly sedated after a drink?",
+    "why": "Identifies treatment interruption, withdrawal or possible poisoning."
+   },
+   {
+    "area": "Children and dependants",
+    "q": "Are children or other dependants exposed to the violence, directly hurt, or currently with your partner?",
+    "why": "Assesses immediate safety and safeguarding obligations."
+   },
+   {
+    "area": "Mental health",
+    "q": "How has this affected your sleep, mood and daily life? Have you felt unable to go on or thought about harming yourself?",
+    "why": "Assesses trauma impact and suicide risk."
+   },
+   {
+    "area": "Supports and next steps",
+    "q": "What feels safest for you today, who can you trust, and how may we contact you without putting you at risk?",
+    "why": "Supports an individualised plan and safe follow-up."
+   }
+  ]
  }
 }

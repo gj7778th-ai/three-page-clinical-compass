@@ -341,6 +341,38 @@
   {
    "group": "Smokers",
    "advice": "Highest risk group for bladder cancer; ensure smoking cessation advice is given as part of the consult."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Pink nappy staining can be caused by urate crystals, but suspected blood should be assessed with a urine sample. Haematuria with fever, poor feeding or an unwell appearance requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider UTI, trauma, stones and glomerulonephritis, including after a recent throat or skin infection. Haematuria with oedema, hypertension, significant proteinuria or reduced urine output warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential, age-appropriate discussion and assess menstrual contamination, sexual activity, STIs and pregnancy where relevant. Explain confidentiality and its limits before discussing sensitive matters."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including an Aboriginal health worker or liaison officer if the patient wishes. Consider kidney disease, including post-streptococcal glomerulonephritis after skin or throat infections, and arrange accessible follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family, especially when discussing cancer or intimate symptoms. Ask about relevant travel and freshwater exposure, as urinary schistosomiasis can cause haematuria."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urine testing, imaging and specialist review through locally available pathways, accounting for travel and telehealth access. Make a clear follow-up plan for results and referral, even if visible bleeding resolves."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and supported decision-making, and obtain consent directly from the patient wherever possible. Ask about assistance needed for urine collection and examine or investigate with adaptations that preserve dignity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's name and pronouns, and assess urinary, genital and reproductive anatomy and exposures without assumptions based on identity. Discuss intimate examination and sample collection sensitively, offering choice and a chaperone where available."
   }
  ],
  "patientEducation": [
@@ -555,5 +587,459 @@
    "ask": "\"Do you experience any pain during sex or unusual discharge?\"",
    "reason": "Urethritis from STIs can cause haematuria and dysuria."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Urinary Tract Infection, Urolithiasis, IgA Nephropathy",
+   "clue": "Check blood pressure, urine protein and kidney function; oedema or reduced urine output needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Urinary Tract Infection, Urolithiasis, Pseudohaematuria",
+   "clue": "Confirm pregnancy, send urine culture and use pregnancy-appropriate imaging and antibiotics.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Bladder Carcinoma, Renal Cell Carcinoma, Benign Prostatic Hyperplasia",
+   "clue": "Promptly refer unexplained visible haematuria for urological assessment, even if it resolves.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller or migrant with endemic freshwater exposure",
+   "ddx": "Schistosomiasis, Tuberculosis of the urinary tract",
+   "clue": "Ask about freshwater exposure and TB history; request targeted testing where indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the blood visible and painless?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bladder Carcinoma",
+      "why": "Visible painless haematuria warrants prompt urological assessment, even if it stops."
+     }
+    ]
+   },
+   {
+    "q": "Is there dysuria and urinary frequency?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urinary Tract Infection",
+      "why": "Lower urinary symptoms support infection; send urine for culture."
+     }
+    ]
+   },
+   {
+    "q": "Does severe flank pain come in waves and radiate to the groin?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urolithiasis",
+      "why": "This pattern suggests ureteric obstruction by a stone."
+     }
+    ]
+   },
+   {
+    "q": "Is the urine cola-coloured, with swelling or a recent sore throat?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "IgA Nephropathy",
+      "why": "Haematuria during or shortly after a respiratory infection suggests a glomerular source."
+     }
+    ]
+   },
+   {
+    "q": "Did the colour change follow strenuous exercise?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exercise-induced haematuria",
+      "why": "Resolution after rest supports this diagnosis; persistent blood needs investigation."
+     }
+    ]
+   },
+   {
+    "q": "Could the blood be vaginal, or did red urine follow a food or medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pseudohaematuria",
+      "why": "Menstrual contamination or urinary pigments can mimic urinary bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Have you had cyclophosphamide or pelvic radiotherapy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cyclophosphamide-induced haemorrhagic cystitis or radiation cystitis",
+      "why": "Either can cause bleeding, but malignancy still requires consideration."
+     }
+    ]
+   },
+   {
+    "q": "Do you take an anticoagulant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anticoagulation-related bleeding",
+      "why": "Anticoagulation can worsen bleeding but does not exclude an underlying lesion."
+     }
+    ]
+   },
+   {
+    "q": "Have you had persistent left flank pain and haematuria without another explanation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Nutcracker syndrome",
+      "why": "Left renal vein compression is an uncommon cause requiring specialist assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the blood, and has it happened once, repeatedly or continuously?",
+    "why": "Establishes urgency and recurrence."
+   },
+   {
+    "area": "Appearance",
+    "q": "Is the urine pink, bright red or cola-coloured, and have you passed clots?",
+    "why": "Clots suggest nonglomerular bleeding and may obstruct the bladder."
+   },
+   {
+    "area": "Timing",
+    "q": "Is blood present at the start, throughout or at the end of urination?",
+    "why": "May help localise the bleeding source."
+   },
+   {
+    "area": "Voiding and impact",
+    "q": "Can you pass urine normally, or are you straining, passing only drops or unable to empty?",
+    "why": "Identifies retention and obstructive symptoms."
+   },
+   {
+    "area": "Pain",
+    "q": "Do you have flank, abdominal, suprapubic or groin pain; is it constant or in waves?",
+    "why": "Characterises renal colic and other causes."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had burning, frequency, urgency, fever, chills or rigors?",
+    "why": "Identifies cystitis or possible upper urinary infection."
+   },
+   {
+    "area": "Glomerular symptoms",
+    "q": "Have you noticed frothy urine, facial or leg swelling, less urine, or a recent throat or skin infection?",
+    "why": "Screens for proteinuria and nephritic disease."
+   },
+   {
+    "area": "Cancer symptoms",
+    "q": "Have you had unexplained weight loss, persistent flank pain or new urinary symptoms?",
+    "why": "Assesses associated malignancy features."
+   },
+   {
+    "area": "Smoking and occupation",
+    "q": "Have you smoked, or worked with dyes, rubber or industrial chemicals?",
+    "why": "Assesses urothelial cancer risk."
+   },
+   {
+    "area": "Medicines and treatment",
+    "q": "Do you take anticoagulants or antiplatelets, or have you had cyclophosphamide or pelvic radiotherapy?",
+    "why": "Identifies bleeding and bladder injury exposures without excluding malignancy."
+   },
+   {
+    "area": "Exercise and trauma",
+    "q": "Did the bleeding follow strenuous exercise, a fall, a blow or a urinary procedure?",
+    "why": "Identifies transient exercise-related bleeding or injury."
+   },
+   {
+    "area": "Menstrual and sexual history",
+    "q": "Could menstrual or vaginal bleeding have contaminated the sample? Is pregnancy possible, or is there genital discharge or STI exposure?",
+    "why": "Guides sample collection, pregnancy testing and STI assessment."
+   },
+   {
+    "area": "Travel",
+    "q": "Have you lived in or travelled to an area with schistosomiasis, and swum or waded in freshwater there?",
+    "why": "Identifies exposure to urinary schistosomiasis."
+   },
+   {
+    "area": "Past and family history",
+    "q": "Have you had stones, kidney disease, urinary infections or cancer, or a family history of kidney disease or stones?",
+    "why": "Changes the likelihood of recurrent stones and inherited renal disease."
+   },
+   {
+    "area": "Patient concerns",
+    "q": "What worries you most about the bleeding, and what might make tests or specialist appointments difficult?",
+    "why": "Addresses cancer concerns and practical barriers to follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine dipstick and fresh urine microscopy",
+    "why": "Confirm whether apparent blood is due to red cells and assess for protein.",
+    "positive": "Red cells on microscopy confirm haematuria; dysmorphic red cells or red-cell casts suggest a glomerular source.",
+    "changes": "Dipstick blood without red cells suggests pigment or cell breakdown rather than confirmed haematuria."
+   },
+   {
+    "test": "Midstream urine microscopy, culture and susceptibility",
+    "why": "Assess symptomatic patients for urinary infection.",
+    "positive": "Pyuria with growth of a urinary pathogen supports infection.",
+    "changes": "Guide antibiotic selection and repeat urine testing after treatment; persistent or unexplained visible bleeding still needs assessment."
+   },
+   {
+    "test": "Urine albumin-to-creatinine or protein-to-creatinine ratio",
+    "why": "Quantify proteinuria when renal disease is suspected.",
+    "positive": "Elevated urine albumin or protein supports kidney involvement.",
+    "changes": "Proteinuria with haematuria, hypertension or impaired renal function prompts nephrology assessment."
+   },
+   {
+    "test": "Creatinine, eGFR, electrolytes and full blood count",
+    "why": "Assess kidney function, anaemia and systemic illness.",
+    "positive": "Rising creatinine suggests acute kidney injury; low haemoglobin may indicate significant blood loss.",
+    "changes": "Acute deterioration or significant anaemia may require emergency assessment and affects imaging and medicine choices."
+   },
+   {
+    "test": "Renal tract ultrasound",
+    "why": "Assess kidneys and bladder for masses or obstruction where appropriate.",
+    "positive": "A renal mass or hydronephrosis is an actionable finding.",
+    "changes": "Abnormal findings guide urgent referral; a normal ultrasound does not exclude bladder cancer."
+   },
+   {
+    "test": "CT urogram and cystoscopy",
+    "why": "Evaluate unexplained visible haematuria or other high-risk haematuria, guided by urology and contrast suitability.",
+    "positive": "An upper tract filling defect or a bladder lesion suggests malignancy.",
+    "changes": "Urology arranges tissue diagnosis and treatment; imaging does not replace cystoscopy."
+   },
+   {
+    "test": "Non-contrast CT kidney, ureter and bladder",
+    "why": "Investigate suspected ureteric stone when imaging is indicated.",
+    "positive": "A ureteric calculus, sometimes with upstream dilatation.",
+    "changes": "Stone position, size and obstruction guide urological management; use pregnancy-appropriate imaging when relevant."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Inform investigation and treatment when pregnancy is possible.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Avoid unnecessary ionising radiation and select pregnancy-appropriate medicines and referral."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Urinary Tract Infection",
+    "features": "Dysuria, frequency and urgency; fever or flank tenderness suggests upper tract involvement.",
+    "discriminator": "Acute irritative symptoms with bacteriuria.",
+    "tests": "Urine microscopy, culture and susceptibility.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "For an appropriate non-pregnant adult with uncomplicated cystitis, trimethoprim 300 mg orally at night for 3 days if suitable; adjust to culture and local resistance.",
+    "disposition": "Review culture and symptoms within 48–72 hours; repeat urine testing after treatment, typically at 6 weeks. ED if septic or unable to tolerate fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Urolithiasis",
+    "features": "Sudden colicky flank pain radiating towards the groin, often with nausea.",
+    "discriminator": "Waves of severe pain with difficulty finding a comfortable position.",
+    "tests": "Urine microscopy; non-contrast CT kidney, ureter and bladder when indicated.",
+    "expected": "Urinary red cells and a ureteric calculus, sometimes with hydronephrosis.",
+    "management": "Provide analgesia, such as paracetamol 1 g orally every 6 hours as needed, maximum 4 g daily in a suitable adult; strain urine for stone analysis.",
+    "disposition": "ED for fever, uncontrolled pain, anuria or suspected infected obstruction; otherwise GP review within 1–2 days and urology follow-up according to imaging."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign Prostatic Hyperplasia",
+    "features": "Gradual weak stream, hesitancy and nocturia with a smoothly enlarged prostate.",
+    "discriminator": "Progressive obstructive lower urinary tract symptoms.",
+    "tests": "Bladder ultrasound with post-void residual and prostate examination.",
+    "expected": "Enlarged prostate and possibly elevated residual urine.",
+    "management": "Discuss voiding measures and consider tamsulosin 400 micrograms orally once daily if appropriate.",
+    "disposition": "GP review in 2–4 weeks; urgent urology assessment for retention or unexplained visible haematuria."
+   },
+   {
+    "tier": "common",
+    "condition": "Exercise-induced haematuria",
+    "features": "Blood appears after strenuous exercise and resolves with rest.",
+    "discriminator": "Clear temporal relationship to exercise without other concerning features.",
+    "tests": "Repeat urine microscopy after 48–72 hours without strenuous exercise.",
+    "expected": "Haematuria clears after rest.",
+    "management": "Rest from the provoking activity and maintain normal hydration.",
+    "disposition": "GP review of repeat result; investigate persistent or recurrent haematuria rather than attributing it to exercise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Prostate Cancer",
+    "features": "May be asymptomatic; a hard or nodular prostate or progressive obstructive symptoms can occur.",
+    "discriminator": "Suspicious prostate examination or persistently elevated PSA.",
+    "tests": "Prostate examination and PSA after informed discussion; specialist biopsy if indicated.",
+    "expected": "A hard nodule, elevated PSA or malignant tissue on biopsy.",
+    "management": "Discuss findings and arrange urological assessment; definitive treatment depends on stage and patient preferences.",
+    "disposition": "Refer to urology promptly for suspicious findings; visible haematuria also needs a bladder and upper tract assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "IgA Nephropathy",
+    "features": "Recurrent cola-coloured urine during or shortly after a respiratory infection, sometimes with proteinuria.",
+    "discriminator": "Haematuria coinciding with a mucosal infection.",
+    "tests": "Urine microscopy and protein ratio, creatinine and blood pressure; kidney biopsy when indicated.",
+    "expected": "Dysmorphic red cells or casts, possible proteinuria, and mesangial IgA deposits on biopsy.",
+    "management": "Manage blood pressure and proteinuria with nephrology guidance; avoid nephrotoxins.",
+    "disposition": "Refer to nephrology; same-day assessment for rising creatinine, significant oedema, severe hypertension or reduced urine output."
+   },
+   {
+    "tier": "rare",
+    "condition": "Schistosomiasis",
+    "features": "Terminal haematuria after freshwater exposure in an endemic area.",
+    "discriminator": "Freshwater contact during travel or residence in an endemic region.",
+    "tests": "Urine microscopy for ova and schistosomiasis serology.",
+    "expected": "Schistosoma haematobium eggs in urine or supportive serology.",
+    "management": "Arrange specialist-directed praziquantel treatment and assess for urinary tract complications.",
+    "disposition": "Refer to infectious diseases or travel medicine; involve urology for persistent haematuria or urinary tract abnormalities."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tuberculosis of the urinary tract",
+    "features": "Chronic urinary symptoms, haematuria and sterile pyuria, often with relevant TB exposure.",
+    "discriminator": "Persistent pyuria with negative routine bacterial cultures.",
+    "tests": "Multiple early-morning urine samples for mycobacterial culture and nucleic acid testing.",
+    "expected": "Mycobacterium tuberculosis detected by culture or molecular testing.",
+    "management": "Arrange specialist-directed multidrug tuberculosis treatment.",
+    "disposition": "Prompt infectious diseases or TB service referral; urology assessment for obstruction or structural damage."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bladder Carcinoma",
+    "features": "Often intermittent, painless visible haematuria; smoking or chemical exposure increases risk.",
+    "discriminator": "Visible haematuria without a convincing benign explanation.",
+    "tests": "Cystoscopy and upper tract imaging, usually CT urogram if appropriate.",
+    "expected": "A bladder lesion on cystoscopy, confirmed by tissue pathology.",
+    "management": "Arrange urological assessment for cystoscopy and biopsy or resection; support smoking cessation.",
+    "disposition": "Urgent urology referral even if bleeding resolves; ED for clot retention or heavy bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Renal Cell Carcinoma",
+    "features": "Haematuria may occur with persistent flank pain, weight loss or a renal mass.",
+    "discriminator": "A solid renal mass on imaging.",
+    "tests": "Renal ultrasound or contrast-enhanced renal CT when appropriate.",
+    "expected": "A solid enhancing renal mass on CT.",
+    "management": "Arrange specialist staging and discuss surgical or other treatment with urology.",
+    "disposition": "Urgent urology referral for a suspicious renal mass."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Renal Artery Embolism",
+    "features": "Abrupt severe flank pain, sometimes with haematuria, in a patient with atrial fibrillation or another embolic risk.",
+    "discriminator": "Sudden persistent pain with an embolic risk and no clear stone.",
+    "tests": "Urgent CT angiography and renal function tests.",
+    "expected": "A renal arterial filling defect or renal perfusion defect.",
+    "management": "Arrange immediate hospital assessment for specialist vascular management and anticoagulation when appropriate.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pseudohaematuria",
+    "features": "Red urine or apparent blood associated with menstruation, foods such as beetroot, or urinary pigments from medicines.",
+    "discriminator": "A clean sample away from vaginal bleeding lacks urinary red cells, or pigment-coloured urine is negative for blood.",
+    "tests": "Repeat clean-catch urine dipstick and microscopy.",
+    "expected": "No urinary red cells in an uncontaminated sample; pigment-related discolouration may have a negative blood dipstick.",
+    "management": "Address the source of contamination or pigment and confirm the result with an appropriately collected sample.",
+    "disposition": "GP review when repeat results are available; investigate if true haematuria is confirmed."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "trimethoprim",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "at night",
+    "duration": "3 days",
+    "adverse": "Nausea, rash, hyperkalaemia.",
+    "contraindications": "Avoid in pregnancy where possible, particularly the first trimester; check suitability in renal impairment and folate deficiency.",
+    "monitoring": "Review culture and clinical response; consider potassium and renal function in at-risk patients.",
+    "source": "Therapeutic Guidelines: urinary tract infection"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g, maximum 4 g per day in a suitable adult",
+    "route": "oral",
+    "frequency": "every 6 hours as needed",
+    "duration": "short term",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Severe hepatic impairment or hypersensitivity; a lower dose may be needed in frail or low-weight adults.",
+    "monitoring": "Check total paracetamol from all products and response to pain relief.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "tamsulosin",
+    "dose": "400 micrograms",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if effective and tolerated",
+    "adverse": "Dizziness, postural hypotension, ejaculatory disturbance.",
+    "contraindications": "Hypersensitivity or history of orthostatic hypotension.",
+    "monitoring": "Review urinary symptoms, dizziness and blood pressure.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED immediately for inability to pass urine, large clots, heavy bleeding, collapse or severe weakness.",
+    "Attend ED urgently for fever or rigors with flank pain, severe uncontrolled pain, confusion, or markedly reduced urine output."
+   ],
+   "amber": [
+    "Arrange prompt GP review for recurrent visible blood, persistent urinary symptoms, new swelling or increasing fatigue.",
+    "Do not wait for bleeding to recur before attending an arranged urology appointment."
+   ],
+   "green": [
+    "Review culture and imaging results as arranged, even if symptoms resolve.",
+    "After treatment of infection, repeat urine testing as agreed, typically at 6 weeks."
+   ]
+  },
+  "pearls": [
+   "Visible haematuria requires prompt assessment but is not invariably an immediate emergency; instability, clot retention and sepsis are emergencies.",
+   "Anticoagulation can worsen haematuria but does not explain away an underlying malignancy. Assess bleeding severity and anticoagulation urgently; check INR if taking warfarin.",
+   "Cyclophosphamide can cause haemorrhagic cystitis; discuss treatment urgently with the treating specialist and arrange urological assessment.",
+   "Nutcracker syndrome is a diagnosis considered after assessment for more common causes; specialist imaging may show left renal vein compression.",
+   "A positive dipstick alone does not confirm red cells. Haemoglobin or myoglobin can produce a positive blood result without red cells on microscopy.",
+   "Proteinuria, dysmorphic red cells, casts or impaired kidney function suggest glomerular disease; urological and nephrological assessments may both be needed.",
+   "A normal ultrasound or CT does not replace cystoscopy when bladder assessment is indicated."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Urinary Tract Infection, Urolithiasis, IgA Nephropathy",
+    "clue": "Check blood pressure, urine protein and kidney function; oedema or reduced urine output needs urgent assessment."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Urinary Tract Infection, Urolithiasis, Pseudohaematuria",
+    "clue": "Confirm pregnancy, send urine culture and use pregnancy-appropriate imaging and antibiotics."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Bladder Carcinoma, Renal Cell Carcinoma, Benign Prostatic Hyperplasia",
+    "clue": "Promptly refer unexplained visible haematuria for urological assessment, even if it resolves."
+   },
+   {
+    "variant": "Returned traveller or migrant with endemic freshwater exposure",
+    "ddx": "Schistosomiasis, Tuberculosis of the urinary tract",
+    "clue": "Ask about freshwater exposure and TB history; request targeted testing where indicated."
+   }
+  ]
+ }
 }

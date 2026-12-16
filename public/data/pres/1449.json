@@ -711,6 +711,26 @@
   {
    "group": "Children with disability or neurodiversity",
    "advice": "Ask about the child’s normal baseline behaviour, communication style, feeding, sleep, and triggers; deterioration may present as change in behaviour rather than verbal symptoms."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Obtain birth, feeding, weight and immunisation history from the caregiver and available records. An infant under 3 months with a temperature of 38°C or higher needs urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time alone and assess the young person’s capacity to consent, recognising that confidentiality may have legal and safety limits. Agree on what information can be shared with parents and the usual GP."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If an adolescent is pregnant or breastfeeding, check existing antenatal or postnatal care arrangements and medicine suitability. Avoid interrupting established care while arranging follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check access to records, medicines, transport and follow-up, including telehealth where appropriate. Agree on a safety-net plan that accounts for travel time and local emergency services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the child’s affirmed name and pronouns and ask privately what information may be shared with caregivers. Maintain confidentiality about identity or relationships unless disclosure is required for safety or by law."
   }
  ],
  "patientEducation": [
@@ -875,5 +895,189 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What non-clinical help is needed while the usual GP is unavailable, and when is it needed?"
+   },
+   {
+    "step": "Confirm",
+    "ask": "Who is requesting help, what is their relationship to the child, and whose authority or agreement is needed?"
+   },
+   {
+    "step": "Plan",
+    "ask": "What information is available, who can provide the missing information, and how will the request be followed up?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly do you need today: a form, certificate, record, referral administration or help contacting the usual practice?",
+    "why": "Defines the task and its limits."
+   },
+   {
+    "area": "Purpose",
+    "q": "Who requested it, what will it be used for, and what information do they actually need?",
+    "why": "Avoids unnecessary disclosure."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the request arise, what is the deadline, and what happens if it is delayed?",
+    "why": "Prioritises time-sensitive work."
+   },
+   {
+    "area": "Previous steps",
+    "q": "What have you already tried, and has anyone at the usual practice agreed to take action?",
+    "why": "Avoids duplication and missed handovers."
+   },
+   {
+    "area": "Usual GP",
+    "q": "Which practice usually cares for the child, when might it reopen, and is there a covering clinician or contact?",
+    "why": "Identifies a continuity pathway."
+   },
+   {
+    "area": "Identity and role",
+    "q": "What is your relationship to the child, and who normally makes decisions or manages their appointments?",
+    "why": "Clarifies practical responsibilities."
+   },
+   {
+    "area": "Authority",
+    "q": "Are there guardianship, care or court arrangements relevant to consent or receiving information, and can we see the relevant documents?",
+    "why": "Identifies limits on authority without assuming them."
+   },
+   {
+    "area": "Child's participation",
+    "q": "How would the child like to participate, and is there anything they would prefer to discuss privately?",
+    "why": "Supports age-appropriate involvement and privacy."
+   },
+   {
+    "area": "Records",
+    "q": "Which relevant letters, plans or existing forms do you have, and what information is missing?",
+    "why": "Shows what can be verified."
+   },
+   {
+    "area": "Information sharing",
+    "q": "Who may we contact or send information to, what may be shared, and is there anyone who should not be contacted for safety reasons?",
+    "why": "Plans appropriate and safe communication."
+   },
+   {
+    "area": "Certificate or form",
+    "q": "What period and statements does the document cover, and what evidence is available for each statement?",
+    "why": "Prevents unsupported certification."
+   },
+   {
+    "area": "Access needs",
+    "q": "Would an interpreter, accessible format, Aboriginal health worker, transport support or another communication approach help?",
+    "why": "Makes the process accessible and culturally safe."
+   },
+   {
+    "area": "Safety and confidentiality",
+    "q": "Are there family or contact arrangements that could make a call, message or release of information unsafe?",
+    "why": "Avoids inadvertent disclosure or harm."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What is a safe way to contact you, who will receive the outcome, and what should happen if the usual GP remains unavailable?",
+    "why": "Assigns a reliable follow-up route."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The request depends on unavailable records",
+    "need": "Reliable information and a clear timeframe.",
+    "solution": "Seek relevant records through an authorised channel; explain what cannot yet be completed and arrange follow-up."
+   },
+   {
+    "issue": "Authority or information sharing is unclear",
+    "need": "A lawful, child-centred decision.",
+    "solution": "Check relevant documentation, the child's capacity and applicable local law; seek practice or legal advice if uncertainty remains."
+   },
+   {
+    "issue": "A form asks for statements that cannot be verified",
+    "need": "Accurate documentation.",
+    "solution": "Complete only supportable statements, identify limitations and do not backdate."
+   },
+   {
+    "issue": "Continuity is disrupted",
+    "need": "A named person and a plan for outstanding work.",
+    "solution": "Agree who will contact the usual practice, track the request and communicate the outcome."
+   },
+   {
+    "issue": "Family conflict or safety concern affects contact",
+    "need": "Safe communication and appropriate safeguarding.",
+    "solution": "Agree on safe contact methods, document concerns factually and use the relevant local safeguarding pathway."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect privacy",
+    "detail": "Limit collection, use and disclosure to what is appropriate and lawful; document consent or the basis for disclosure.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Consider the child's decision-making capacity",
+    "detail": "Involve the child appropriately and consider their capacity, confidentiality and applicable state or territory law rather than assuming a parent always decides.",
+    "source": "RACGP, Standards for general practices"
+   },
+   {
+    "duty": "Maintain accurate records and continuity",
+    "detail": "Record the request, verified facts, information gaps, decisions and responsibility for follow-up.",
+    "source": "RACGP, Standards for general practices"
+   },
+   {
+    "duty": "Respond to child safety concerns",
+    "detail": "Follow the applicable state or territory reporting requirements and local safeguarding procedures; seek advice when uncertain.",
+    "source": "Australian Institute of Family Studies, Mandatory reporting of child abuse and neglect"
+   }
+  ],
+  "sampleWording": [
+   "I can help with the parts we can verify today. For the rest, we may need information from the usual practice.",
+   "Let's agree who can receive information and the safest way to contact them.",
+   "I cannot certify something I cannot verify, but I can explain what information is needed."
+  ],
+  "documents": [
+   "The form or written request, including its deadline and recipient",
+   "Relevant existing letters, plans or previous forms",
+   "Relevant guardianship, care or court documents, if applicable",
+   "Authorisation for record sharing, where required"
+  ],
+  "actions": [
+   {
+    "action": "Confirm the request, deadline, identity and relevant authority.",
+    "who": "Interim GP or practice staff",
+    "when": "At the initial contact"
+   },
+   {
+    "action": "Request necessary records using an authorised and safe contact method.",
+    "who": "Practice staff, with the child or authorised decision-maker as appropriate",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Complete only the parts supported by available information and explain any limits.",
+    "who": "Interim GP",
+    "when": "Before issuing a document"
+   },
+   {
+    "action": "Track outstanding information and tell the family the outcome or revised timeframe.",
+    "who": "Named practice staff member",
+    "when": "By the agreed follow-up date"
+   },
+   {
+    "action": "Provide an appropriate handover to the usual GP.",
+    "who": "Interim GP",
+    "when": "When available and with appropriate authority"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a clinical assessment if the request reveals a new health concern or requires a clinical decision.",
+   "If there is immediate danger, call 000."
+  ]
  }
 }

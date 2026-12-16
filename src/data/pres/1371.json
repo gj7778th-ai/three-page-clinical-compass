@@ -345,6 +345,30 @@
   {
    "group": "Family violence / coercion",
    "advice": "If the request may be controlled by another family member, seek privacy, avoid acting as a messenger, and use a trauma-informed approach."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A family request does not replace assessment of the infant, and prescribing requires an accurate weight and age. Arrange urgent assessment for an infant under 3 months with a temperature of 38°C or higher, or for any infant who is lethargic, feeding poorly or having difficulty breathing."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer the adolescent a private consultation and assess their capacity to consent; a parent’s request does not automatically authorise treatment. Explain confidentiality and its limits, including when safety concerns require disclosure."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on the requesting family member, particularly when obtaining consent or discussing sensitive information. Arrange a direct consultation and check the person’s understanding and preferences."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "If distance or limited appointments prompted the request, explore telehealth or local outreach while maintaining consent, documentation and a plan for examination when needed. Direct the family to urgent local services when remote assessment would be unsafe."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Do not assume that a disability means the person cannot consent; offer accessible communication and supported decision-making. If they lack capacity for the decision, identify the appropriate substitute decision-maker and involve the person as much as possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns and do not assume their relationship or consent based on the requester’s account. Offer a private consultation and avoid disclosing sexual orientation, gender identity or treatment details without permission."
   }
  ],
  "patientEducation": [
@@ -704,5 +728,188 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What is being requested for whom, and is the GP personally related to the family member?"
+   },
+   {
+    "step": "Establish urgency",
+    "ask": "Is immediate help needed, or can the person use a normal appointment pathway?"
+   },
+   {
+    "step": "Check authority and privacy",
+    "ask": "Can the family member speak directly, and what have they agreed may be discussed?"
+   },
+   {
+    "step": "Agree a pathway",
+    "ask": "Which independent clinician or accessible service can meet the person’s needs?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Informal request",
+    "need": "A decision based on the actual person’s circumstances, not a shortcut through another patient’s consultation.",
+    "solution": "Offer a separate appointment or direct contact through an appropriate service."
+   },
+   {
+    "issue": "GP treating their own close relative",
+    "need": "Independent judgment and clear professional boundaries.",
+    "solution": "Prefer an independent clinician for non-urgent care; consider exceptional circumstances and document the rationale."
+   },
+   {
+    "issue": "Confidentiality or third-party pressure",
+    "need": "The person’s wishes and a safe opportunity to speak privately.",
+    "solution": "Do not disclose private information merely because the requester is family; arrange direct contact where possible."
+   },
+   {
+    "issue": "Capacity or authority is unclear",
+    "need": "Decision-specific support and, if needed, a lawful decision-maker.",
+    "solution": "Support the person’s participation and seek advice about applicable state or territory law when authority is uncertain."
+   },
+   {
+    "issue": "Access barriers",
+    "need": "A practical alternative rather than a refusal alone.",
+    "solution": "Explore an independent GP, suitable telehealth, after-hours care, interpreter or Aboriginal Community Controlled Health Service."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Professional boundaries",
+    "detail": "Avoid providing medical care to anyone with whom the doctor has a close personal relationship where possible; emergencies and other exceptional circumstances may require a different response.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Consent and confidentiality",
+    "detail": "Respect the person’s consent and privacy; a family relationship alone does not authorise disclosure. Recognise applicable legal exceptions.",
+    "source": "Medical Board of Australia, Good medical practice; Australian Privacy Principles"
+   },
+   {
+    "duty": "Records",
+    "detail": "Keep accurate, contemporaneous records of relevant discussions, decisions and actions in the appropriate record.",
+    "source": "Medical Board of Australia, Good medical practice"
+   },
+   {
+    "duty": "Emergency assistance",
+    "detail": "Offer assistance in an emergency, taking account of personal safety, skills and available options.",
+    "source": "Medical Board of Australia, Good medical practice"
+   }
+  ],
+  "sampleWording": [
+   "I want to help your family member safely. What would they like us to do, and can we speak with them directly?",
+   "I cannot share their private information just because you are related. With their permission, we can discuss what they want shared.",
+   "If this is my own close relative, an independent clinician is usually the better choice. Let’s find an accessible option.",
+   "If help is needed immediately, we should use the emergency pathway rather than wait for an appointment."
+  ],
+  "documents": [
+   "Record the request, advice and agreed next steps in the appropriate patient record, limiting third-party information to what is relevant.",
+   "If care is provided to the family member, document their consent, actions and reasons in their own record.",
+   "Record any authority for information sharing and its scope; note any exceptional reason for treating a close relative."
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, urgency and relationships without disclosing confidential information.",
+    "who": "GP",
+    "when": "During the request"
+   },
+   {
+    "action": "Arrange a private, direct conversation with the family member where possible, using an interpreter or communication support if needed.",
+    "who": "GP and practice team",
+    "when": "Before non-urgent decisions"
+   },
+   {
+    "action": "Help identify an independent clinician or accessible alternative and confirm how contact will be made.",
+    "who": "GP and practice team",
+    "when": "Before closing the discussion"
+   },
+   {
+    "action": "Seek medical defence or legal advice if authority, privacy or professional boundaries remain uncertain.",
+    "who": "GP",
+    "when": "When uncertainty persists"
+   }
+  ],
+  "switchToClinical": [
+   "If immediate emergency help is needed, provide assistance within scope and call 000 when appropriate.",
+   "If the family member seeks care directly, arrange an appropriate clinical encounter rather than continuing an informal third-party discussion."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly would you like me to do for your family member today?",
+    "why": "Identifies the decision or action being sought."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you first need this help, and what has changed since then?",
+    "why": "Clarifies the course and time pressure of the request."
+   },
+   {
+    "area": "Urgency",
+    "q": "Do you believe they need immediate help, or is there time to arrange an appointment?",
+    "why": "Separates emergency access from a non-urgent process request."
+   },
+   {
+    "area": "Relationships",
+    "q": "How are you related to them, and what is their relationship with me as a GP?",
+    "why": "Distinguishes a patient’s relative from the GP’s own close relative."
+   },
+   {
+    "area": "Person’s wishes",
+    "q": "What has your family member said they want, and are they available to speak for themselves?",
+    "why": "Centres the person whose care is being requested."
+   },
+   {
+    "area": "Information sharing",
+    "q": "Have they agreed to my discussing their information with you, and what have they agreed can be shared?",
+    "why": "Clarifies consent and its scope without assuming family access."
+   },
+   {
+    "area": "Existing care",
+    "q": "Who normally provides their care, and have they already contacted that service about this request?",
+    "why": "Supports continuity and avoids conflicting arrangements."
+   },
+   {
+    "area": "Reason for shortcut",
+    "q": "What has made the usual appointment process difficult or unsuitable this time?",
+    "why": "Identifies the trigger for the informal request."
+   },
+   {
+    "area": "Access",
+    "q": "Are cost, transport, appointment availability, work or caring responsibilities affecting their access?",
+    "why": "Helps find a workable alternative."
+   },
+   {
+    "area": "Communication",
+    "q": "Would they prefer an interpreter, accessible communication, a support person or a culturally appropriate service?",
+    "why": "Supports informed and culturally safe participation."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Is there a safe way for them to speak privately and make their own choice about involving family?",
+    "why": "Identifies possible pressure or unsafe information sharing."
+   },
+   {
+    "area": "Decision support",
+    "q": "Do they need support to make this decision, and has anyone been formally authorised to decide on their behalf?",
+    "why": "Guides supported decision-making and checks authority without assuming incapacity."
+   },
+   {
+    "area": "Impact",
+    "q": "What will happen for them and for you if this cannot be arranged today?",
+    "why": "Identifies practical consequences and support needs."
+   },
+   {
+    "area": "Preferred next step",
+    "q": "Would they prefer their usual GP, another independent clinician, telehealth or an after-hours service, and what help is needed to arrange it?",
+    "why": "Builds an acceptable, actionable plan."
+   }
+  ]
  }
 }

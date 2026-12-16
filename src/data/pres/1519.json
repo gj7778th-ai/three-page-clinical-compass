@@ -499,6 +499,26 @@
   {
    "group": "Remote communities",
    "advice": "Prepare for prolonged delay, weather disruption, limited fuel, and limited refrigeration/cold chain; send spare oxygen and written plan with the patient if feasible."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Seek early paediatric or neonatal retrieval advice; monitor breathing, temperature and blood glucose, and maintain warmth. Apnoea, poor feeding or lethargy can signal rapid deterioration."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and offer confidential discussion where appropriate. Involve a parent or trusted support person with their agreement where possible, and explain what information must be shared with the retrieval team."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter, including by telephone, to explain the emergency and transfer plan and support consent. Document the preferred language and interpreter needs for the receiving team."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person about their preferred communication and support needs, and involve their chosen supporter. Share their usual function, communication aids and any essential equipment with the retrieval team."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s name and pronouns and ask about relevant anatomy, pregnancy possibility or medicines without assumptions. Protect confidentiality and share sensitive information with the retrieval team only when clinically necessary or with permission."
   }
  ],
  "patientEducation": [
@@ -862,5 +882,416 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Dehydration, Hypoglycaemia, Sepsis, including meningococcal sepsis",
+   "clue": "Poor feeding, lethargy or apnoea can signal serious illness; check glucose, maintain warmth and seek early paediatric retrieval advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Ectopic pregnancy, Major haemorrhage",
+   "clue": "Ask gestation and about bleeding, pain or recent birth; obtain urgent obstetric advice and assess for shock.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis, including meningococcal sepsis, Cardiac ischaemia or arrhythmia",
+   "clue": "New confusion or functional decline may be prominent; assess observations, glucose and ECG as indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient speaking normally, or is there noisy breathing or tongue swelling?",
+    "answers": [
+     {
+      "answer": "Rapid swelling or wheeze after an exposure",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway or breathing involvement can occur without a rash."
+     }
+    ]
+   },
+   {
+    "q": "What changed and when was the patient last known well?",
+    "answers": [
+     {
+      "answer": "Sudden face, arm or speech change",
+      "pointsTo": "Stroke/TIA",
+      "why": "Onset and last-known-well time determine time-critical stroke pathways."
+     },
+     {
+      "answer": "Sweating, confusion or seizure",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Check glucose immediately; hypoglycaemia can mimic stroke."
+     }
+    ]
+   },
+   {
+    "q": "Is there chest pain, palpitations or collapse?",
+    "answers": [
+     {
+      "answer": "Persistent pressure-like pain with sweating",
+      "pointsTo": "Cardiac ischaemia",
+      "why": "Obtain an ECG and escalate for possible acute coronary syndrome."
+     },
+     {
+      "answer": "Sudden palpitations with syncope",
+      "pointsTo": "Arrhythmia",
+      "why": "An ECG may identify a rhythm requiring urgent treatment."
+     }
+    ]
+   },
+   {
+    "q": "Could there have been an overdose, medication error or chemical exposure?",
+    "answers": [
+     {
+      "answer": "Drowsiness and slow breathing after an opioid",
+      "pointsTo": "Toxic ingestion/poisoning",
+      "why": "Support ventilation and obtain urgent toxicology advice; call the Poisons Information Centre on 13 11 26."
+     }
+    ]
+   },
+   {
+    "q": "Have there been large fluid losses or very high glucose readings?",
+    "answers": [
+     {
+      "answer": "Thirst, vomiting and high glucose, especially with ketones",
+      "pointsTo": "Hyperglycaemic crisis",
+      "why": "Check glucose and ketones if available and urgently discuss transfer."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care glucose",
+    "why": "Altered consciousness, seizure or focal deficit",
+    "positive": "Low glucose supports hypoglycaemia; markedly elevated glucose raises concern for hyperglycaemic crisis.",
+    "changes": "Treat low glucose immediately; check ketones and escalate if hyperglycaemic crisis is suspected."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Chest pain, collapse or palpitations",
+    "positive": "ST elevation in an appropriate clinical context or a significant arrhythmia",
+    "changes": "Transmit or discuss the ECG with the receiving team; activate the appropriate cardiac pathway."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Abdominal pain, bleeding or shock when pregnancy is possible",
+    "positive": "Positive urine or serum hCG",
+    "changes": "Urgently consider ectopic pregnancy and obtain obstetric advice; a positive result does not establish pregnancy location."
+   },
+   {
+    "test": "Blood cultures and lactate, if available",
+    "why": "Suspected sepsis",
+    "positive": "A pathogen in blood cultures or elevated lactate",
+    "changes": "Cultures can guide later antibiotics; elevated lactate supports escalation. Neither is required before treatment."
+   },
+   {
+    "test": "Serial observations",
+    "why": "Detect deterioration while awaiting transfer",
+    "positive": "Falling blood pressure or oxygen saturation, rising respiratory rate, or worsening consciousness",
+    "changes": "Reassess ABCDE, intervene and immediately update retrieval coordination."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dehydration",
+    "features": "Recent vomiting, diarrhoea or poor intake with thirst and reduced urine.",
+    "discriminator": "Fluid loss precedes symptoms; mucous membranes may be dry.",
+    "tests": "Clinical assessment; electrolytes and creatinine if available.",
+    "expected": "Signs of volume depletion; creatinine may be elevated.",
+    "management": "Oral rehydration if alert and safe to drink; isotonic IV fluid with reassessment if unable to drink or poorly perfused.",
+    "disposition": "Reassess observations and urine output while awaiting transfer; escalate shock or ongoing losses."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma/COPD flare",
+    "features": "Increased breathlessness and wheeze; COPD flare may include increased sputum.",
+    "discriminator": "Known obstructive airways disease with reduced air entry or prolonged expiration.",
+    "tests": "Pulse oximetry; peak flow for asthma if feasible.",
+    "expected": "Low oxygen saturation or reduced peak flow in a severe episode.",
+    "management": "For adult acute asthma, salbutamol 4–12 puffs via spacer every 20 minutes for the first hour; give oxygen if hypoxaemic and reassess. Manage COPD oxygen according to the patient's target and local protocol.",
+    "disposition": "Urgent ED transfer for severe symptoms; re-contact retrieval immediately for exhaustion or poor response."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple fracture or soft tissue injury",
+    "features": "Local pain, swelling and impaired use after injury.",
+    "discriminator": "Focal bony tenderness suggests fracture; document distal circulation and sensation.",
+    "tests": "X-ray if available and it will not delay necessary transfer.",
+    "expected": "Fracture line or displacement if a fracture is present; soft tissue injury may have no bony abnormality.",
+    "management": "Splint and reassess distal neurovascular status; adult paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "ED or orthopaedic assessment as indicated; urgently escalate an open injury or impaired distal perfusion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with unilateral lower abdominal pain, vaginal bleeding or syncope.",
+    "discriminator": "Pregnancy with pain or bleeding before an intrauterine pregnancy has been confirmed.",
+    "tests": "Pregnancy test; pelvic ultrasound if immediately available without delaying transfer.",
+    "expected": "Positive hCG; ultrasound may show an adnexal pregnancy or free fluid.",
+    "management": "Obtain IV access, monitor for bleeding and seek urgent obstetric advice; resuscitate shock within local protocol.",
+    "disposition": "Immediate ED/obstetric transfer; re-contact retrieval urgently if unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tension pneumothorax",
+    "features": "Sudden severe breathlessness with unilateral reduced chest movement and breath sounds, sometimes after trauma.",
+    "discriminator": "Respiratory or circulatory compromise with a strongly suggestive unilateral examination.",
+    "tests": "Clinical diagnosis in an unstable patient; ultrasound may show absent lung sliding if immediately available.",
+    "expected": "Unilateral reduced air entry; absent lung sliding may support pneumothorax.",
+    "management": "Give oxygen and perform urgent decompression if trained and indicated by local protocol; do not wait for imaging.",
+    "disposition": "Immediate retrieval and ED transfer; update the team after decompression."
+   },
+   {
+    "tier": "rare",
+    "condition": "Compartment syndrome",
+    "features": "Severe escalating limb pain after injury, sometimes with swelling or paraesthesia.",
+    "discriminator": "Pain on passive stretch or pain out of proportion; a palpable pulse does not exclude it.",
+    "tests": "Clinical diagnosis; compartment pressure measurement only if available without delaying surgery.",
+    "expected": "Tense compartment and severe pain on passive stretch; pressure may be elevated.",
+    "management": "Remove constricting dressings, keep the limb at heart level, provide monitored analgesia and urgently contact surgery.",
+    "disposition": "Immediate ED/orthopaedic transfer for possible fasciotomy."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, wheeze or collapse after a possible allergen exposure.",
+    "discriminator": "Airway, breathing or circulatory compromise may occur without skin signs.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Acute compatible airway, breathing or circulatory involvement.",
+    "management": "Lay flat; do not allow standing or walking. Give adult adrenaline 0.5 mg IM into the outer mid-thigh, repeat every 5 minutes if needed; support airway and circulation.",
+    "disposition": "Immediate ambulance/ED transfer even after improvement; re-contact retrieval for persistent symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis, including meningococcal sepsis",
+    "features": "Suspected infection with new confusion, poor perfusion or rapid breathing; meningococcal disease may produce a non-blanching rash.",
+    "discriminator": "A rapidly progressive non-blanching rash with systemic illness is particularly concerning.",
+    "tests": "Blood cultures and lactate if available without delaying antibiotics.",
+    "expected": "Cultures may grow a pathogen; lactate may be elevated. Normal results do not exclude sepsis.",
+    "management": "Give prompt IV antibiotics according to local sepsis or meningococcal protocol; give isotonic fluid with reassessment and seek retrieval advice.",
+    "disposition": "Immediate ED transfer; escalate urgently for shock or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardiac ischaemia or arrhythmia",
+    "features": "Ischaemia may cause prolonged central pressure and sweating; arrhythmia may cause abrupt palpitations or syncope.",
+    "discriminator": "An ECG during symptoms can identify ST elevation or a clinically significant rhythm.",
+    "tests": "12-lead ECG; troponin if available without delaying transfer.",
+    "expected": "ST elevation with compatible symptoms, an abnormal rhythm, or a rising troponin in myocardial injury.",
+    "management": "Rest, monitor and discuss the ECG immediately with the receiving team; treat the identified syndrome under the local acute cardiac protocol.",
+    "disposition": "Urgent ED transfer; immediate retrieval escalation for ongoing pain, collapse or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke/TIA",
+    "features": "Sudden unilateral weakness, facial droop, speech disturbance or visual loss.",
+    "discriminator": "Document last known well, including if symptoms have resolved.",
+    "tests": "Point-of-care glucose; urgent brain imaging at the receiving hospital.",
+    "expected": "Glucose may be normal; brain imaging may show infarction or haemorrhage and can initially be normal in ischaemic stroke.",
+    "management": "Protect airway, correct hypoglycaemia if present and activate the stroke pathway. Do not give aspirin until haemorrhage has been excluded.",
+    "disposition": "Immediate ED/stroke-service transfer, including for resolved symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major haemorrhage",
+    "features": "Heavy external bleeding or suspected concealed blood loss with pallor, tachycardia or collapse.",
+    "discriminator": "Mechanism, visible blood loss or a bleeding source with deteriorating perfusion.",
+    "tests": "Full blood count and group and crossmatch if available without delaying transfer.",
+    "expected": "Haemoglobin may fall, but an early normal result does not exclude major acute bleeding.",
+    "management": "Apply direct pressure; use a tourniquet for life-threatening limb bleeding if indicated and trained. For significant traumatic bleeding, give tranexamic acid 1 g IV over 10 minutes as early as possible and within 3 hours of injury, then 1 g over 8 hours if protocol permits.",
+    "disposition": "Immediate trauma/ED retrieval; notify the receiving service of ongoing bleeding and treatments."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion, seizure or focal neurological symptoms, particularly with insulin or sulfonylurea use.",
+    "discriminator": "Symptoms occur with low bedside glucose and may improve after glucose treatment.",
+    "tests": "Immediate point-of-care glucose.",
+    "expected": "Low blood glucose.",
+    "management": "If alert and swallowing safely, give 15–20 g fast-acting carbohydrate. If unable to swallow, give adult glucose 10% 100–200 mL IV; recheck glucose after 10–15 minutes.",
+    "disposition": "Continue serial glucose monitoring during transfer; urgently escalate recurrent hypoglycaemia, especially after sulfonylurea exposure."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.5 mg",
+    "route": "IM, outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if needed",
+    "duration": "Until response or retrieval team takes over",
+    "adverse": "Tremor, palpitations, tachycardia",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, blood pressure and response",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   },
+   {
+    "drug": "Glucose",
+    "dose": "10% solution, 100–200 mL in adults",
+    "route": "IV",
+    "frequency": "Repeat if needed after reassessment",
+    "duration": "Until hypoglycaemia is corrected; recurrence requires further treatment",
+    "adverse": "Extravasation injury, recurrent hypoglycaemia",
+    "contraindications": "Use an established IV line; do not give oral glucose to a patient who cannot swallow safely.",
+    "monitoring": "Glucose at 10–15 minutes and serially thereafter",
+    "source": "Existing sheet; confirm against local emergency protocol"
+   },
+   {
+    "drug": "Salbutamol",
+    "dose": "4–12 puffs in adults",
+    "route": "Inhaled via spacer",
+    "frequency": "Every 20 minutes for the first hour",
+    "duration": "Reassess after each treatment",
+    "adverse": "Tremor, tachycardia, hypokalaemia",
+    "contraindications": "Caution with significant arrhythmia; do not withhold indicated emergency treatment.",
+    "monitoring": "Work of breathing, oxygen saturation, heart rate and response",
+    "source": "Australian Asthma Handbook; confirm dose with local acute asthma protocol"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g in adults; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while awaiting assessment",
+    "adverse": "Overdose can cause liver injury",
+    "contraindications": "Caution with liver disease, low body weight and other paracetamol-containing products.",
+    "monitoring": "Pain response and total dose from all products",
+    "source": "Existing sheet; confirm against Australian Medicines Handbook"
+   },
+   {
+    "drug": "Tranexamic acid",
+    "dose": "1 g over 10 minutes, then 1 g over 8 hours",
+    "route": "IV",
+    "frequency": "Once for eligible significant traumatic bleeding",
+    "duration": "Start as early as possible and within 3 hours of injury",
+    "adverse": "Nausea and hypotension with rapid administration",
+    "contraindications": "Use according to local trauma protocol; seek specialist advice for relevant clotting or intracranial conditions.",
+    "monitoring": "Bleeding, blood pressure and infusion",
+    "source": "ANZCOR trauma guidance; local major trauma protocol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Airway obstruction, worsening breathing, collapse, major bleeding, seizure or new neurological deficit: call 000 or immediately re-contact retrieval; begin ABCDE treatment.",
+    "If the patient becomes unresponsive and is not breathing normally, start CPR and follow dispatcher instructions.",
+    "Do not leave an unstable patient unattended; advise retrieval immediately if staffing or equipment can no longer support the patient."
+   ],
+   "amber": [
+    "Worsening pain, confusion, urine output or observation trends: repeat ABCDE and update retrieval coordination promptly.",
+    "Confirm transport mode, estimated arrival, receiving service, escort and contingency if weather or access delays transfer."
+   ],
+   "green": [
+    "Continue observations at a frequency matched to acuity and the retrieval plan; document trends and treatment response.",
+    "Send SBAR handover, observations, medication times and doses, allergies, ECGs and outstanding results.",
+    "After discharge, arrange local GP follow-up within 24–72 hours when clinically appropriate."
+   ]
+  },
+  "pearls": [
+   "Treat immediate threats and call for help before pursuing a definitive diagnosis.",
+   "Do not delay time-critical treatment or transfer for investigations that will not change immediate management.",
+   "Hyperventilation or anxiety should not be assumed until dangerous physiological causes have been considered.",
+   "Re-contact retrieval whenever the patient deteriorates or local capability becomes insufficient."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Dehydration, Hypoglycaemia, Sepsis, including meningococcal sepsis",
+    "clue": "Poor feeding, lethargy or apnoea can signal serious illness; check glucose, maintain warmth and seek early paediatric retrieval advice."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Ectopic pregnancy, Major haemorrhage",
+    "clue": "Ask gestation and about bleeding, pain or recent birth; obtain urgent obstetric advice and assess for shock."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis, including meningococcal sepsis, Cardiac ischaemia or arrhythmia",
+    "clue": "New confusion or functional decline may be prominent; assess observations, glucose and ECG as indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "What happened first, when did it start, and what has changed since the transfer call?",
+    "why": "Establishes trajectory and need to re-escalate."
+   },
+   {
+    "area": "Airway",
+    "q": "Has the voice changed, or is there drooling, stridor, vomiting or tongue swelling?",
+    "why": "Identifies threatened airway."
+   },
+   {
+    "area": "Breathing",
+    "q": "Can the patient speak in full sentences; is there wheeze, chest pain or sudden one-sided breathing difficulty?",
+    "why": "Distinguishes severe bronchospasm and possible pneumothorax."
+   },
+   {
+    "area": "Circulation",
+    "q": "Has there been collapse, heavy bleeding, black stool, vomiting blood or very little urine?",
+    "why": "Identifies haemorrhage and poor perfusion."
+   },
+   {
+    "area": "Neurology",
+    "q": "Was there a seizure, new weakness, facial droop or speech change, and when was the patient last known well?",
+    "why": "Guides seizure and time-critical stroke pathways."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and is it escalating or worse when the injured limb is passively stretched?",
+    "why": "Assesses analgesia needs and possible compartment syndrome."
+   },
+   {
+    "area": "Infection",
+    "q": "Is there fever or rigors, a possible infection source, rapidly progressive rash or new confusion?",
+    "why": "Raises suspicion of sepsis or meningococcal disease."
+   },
+   {
+    "area": "Allergic exposure",
+    "q": "Did symptoms follow a food, medicine, sting or other exposure, and were there hives, swelling, wheeze or collapse?",
+    "why": "Identifies a possible anaphylaxis trigger and organ involvement."
+   },
+   {
+    "area": "Glucose and medicines",
+    "q": "Does the patient have diabetes, what insulin or glucose-lowering medicines were taken, and when did they last eat?",
+    "why": "Identifies hypoglycaemia and recurrence risk."
+   },
+   {
+    "area": "Toxic exposure",
+    "q": "Could there have been an overdose, medication mix-up, alcohol, drug or chemical exposure; what, how much and when?",
+    "why": "Directs urgent toxicology advice and treatment."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could the patient be pregnant or recently postpartum; is there bleeding, abdominal pain, severe headache or reduced fetal movement?",
+    "why": "Identifies time-critical obstetric complications."
+   },
+   {
+    "area": "Baseline and treatment",
+    "q": "What is the patient's usual function, major medical history, allergies and regular medicines, including anticoagulants?",
+    "why": "Interprets change and informs treatment and handover."
+   },
+   {
+    "area": "Transfer resources",
+    "q": "What are the current observations, treatments and responses, and are oxygen, monitoring, trained staff and a backup plan available?",
+    "why": "Determines whether waiting remains safe."
+   },
+   {
+    "area": "Communication and needs",
+    "q": "Does the patient need an interpreter, communication aid, essential equipment or a chosen support person?",
+    "why": "Supports safe communication and transfer."
+   }
+  ]
  }
 }

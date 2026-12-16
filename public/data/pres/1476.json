@@ -387,6 +387,22 @@
   {
    "group": "Rural and remote patients",
    "advice": "Telehealth, e-consult, and shared care may be more practical than face-to-face review. Provide pathology and imaging locally where possible."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use paediatric referral pathways and include age, gestational and birth history, growth and feeding concerns where relevant. Fever of 38°C or higher in an infant under 3 months requires urgent emergency assessment, not a routine referral."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter when discussing the referral and obtain informed consent; avoid relying on family members to interpret. With the patient's permission, include interpreter and language needs and any relevant overseas records in the referral."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, access and support needs and include agreed accommodations in the referral. Support the patient to participate in the decision and obtain their consent; do not assume disability means lack of decision-making capacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the patient's preferences for specialist care and use their affirmed name and pronouns. Discuss what identity information is clinically relevant and obtain permission before including it in the referral."
   }
  ],
  "patientEducation": [
@@ -771,5 +787,330 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Sepsis",
+   "clue": "Temperature of 38°C or higher requires urgent emergency assessment rather than routine referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome, Sepsis, Medication adverse effect",
+   "clue": "Acute illness may present with functional decline or confusion; assess observations and recent medicine changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Sepsis",
+   "clue": "Suspected serious infection warrants urgent maternity or emergency assessment; document pregnancy or postpartum status in the handover.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you want the specialist to help with?",
+    "answers": [
+     {
+      "answer": "Diagnosis, treatment or a procedure not available in general practice",
+      "pointsTo": "Specialist indication or chronic condition needing shared care",
+      "why": "Defines the clinical question and appropriate specialty."
+     },
+     {
+      "answer": "A second opinion or reassurance",
+      "pointsTo": "Second opinion or health anxiety",
+      "why": "Explore the concern and previous assessments without assuming the cause."
+     },
+     {
+      "answer": "Help accessing care or changing clinician",
+      "pointsTo": "Access or communication barrier",
+      "why": "A different pathway or communication repair may address the need."
+     }
+    ]
+   },
+   {
+    "q": "What has changed since the referral was suggested?",
+    "answers": [
+     {
+      "answer": "Sudden chest pain, focal weakness, collapse or severe breathlessness",
+      "pointsTo": "Acute coronary syndrome or stroke",
+      "why": "Emergency assessment takes precedence over a routine referral."
+     },
+     {
+      "answer": "Progressive symptoms or an unexplained abnormal result",
+      "pointsTo": "Cancer with red-flag features or treatment failure",
+      "why": "Reassess urgency and the referral destination."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Which specialist or service are you hoping to see, and what do you want them to do?",
+    "why": "Frames the referral question."
+   },
+   {
+    "area": "Context",
+    "q": "Who suggested the referral, and what did they say it was for?",
+    "why": "Clarifies the request and any prior plan."
+   },
+   {
+    "area": "Expectations",
+    "q": "What outcome would make the appointment worthwhile for you?",
+    "why": "Aligns the pathway with the patient's goals."
+   },
+   {
+    "area": "Concern",
+    "q": "What worries you most, and is there a diagnosis you are concerned has been missed?",
+    "why": "Identifies concerns and directs assessment."
+   },
+   {
+    "area": "Course",
+    "q": "When did the underlying problem start, and what has changed recently?",
+    "why": "Distinguishes stable problems from deterioration."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the problem affecting work, sleep, mobility or other daily activities?",
+    "why": "Helps assess severity and interim support needs."
+   },
+   {
+    "area": "Previous care",
+    "q": "Which treatments have you tried, for how long, and with what benefit or adverse effects?",
+    "why": "Documents treatment response and possible medication harm."
+   },
+   {
+    "area": "Prior investigations",
+    "q": "What tests or specialist opinions have you already had, and can we obtain the reports?",
+    "why": "Avoids duplication and improves triage."
+   },
+   {
+    "area": "Urgency",
+    "q": "Have you developed sudden severe symptoms, fainting, chest pain, breathing difficulty, bleeding or new weakness?",
+    "why": "Identifies problems needing immediate assessment."
+   },
+   {
+    "area": "Mental health safety",
+    "q": "Has distress led to thoughts of suicide or harm, and do you feel safe now?",
+    "why": "Identifies an immediate safety need."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, non-prescription products and supplements do you use, and have any recently changed?",
+    "why": "Supports reconciliation and detection of adverse effects."
+   },
+   {
+    "area": "Access",
+    "q": "Do cost, transport, waiting time, language, disability or caring responsibilities affect which service you can attend?",
+    "why": "Helps choose an accessible pathway."
+   },
+   {
+    "area": "Pathway preferences",
+    "q": "Would you prefer public or private care, telehealth, or a particular specialist, and have you contacted them already?",
+    "why": "Clarifies practical options and existing arrangements."
+   },
+   {
+    "area": "Continuity",
+    "q": "What support do you need while waiting, and how should we contact you about results and appointments?",
+    "why": "Agrees interim care and closes the referral loop."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Targeted examination and observations",
+    "why": "Triage the underlying complaint rather than the referral request itself.",
+    "positive": "For example, new focal weakness, hypotension or hypoxaemia.",
+    "changes": "Prompt emergency escalation when findings suggest immediate risk."
+   },
+   {
+    "test": "ECG for suspected acute coronary syndrome",
+    "why": "Identify time-critical myocardial ischaemia.",
+    "positive": "ST elevation or dynamic ischaemic changes.",
+    "changes": "Immediate ambulance transfer; a non-diagnostic ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Hospital troponin for suspected acute coronary syndrome",
+    "why": "Assess for myocardial injury alongside serial ECGs and clinical assessment.",
+    "positive": "A rise or fall with a value above the assay's upper reference limit.",
+    "changes": "Supports urgent hospital management; do not delay transfer to obtain it in general practice."
+   },
+   {
+    "test": "Condition-directed pathology or imaging",
+    "why": "Investigate a specific concern or provide information needed for referral triage.",
+    "positive": "A finding relevant to the suspected disease, such as an imaging-detected mass.",
+    "changes": "May alter the destination or urgency; do not delay emergency care for routine tests."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chronic condition needing specialist input or shared care",
+    "features": "Persistent disease, functional impairment, a procedural need or inadequate response to appropriate primary care.",
+    "discriminator": "A specific clinical question or treatment decision requires specialist input.",
+    "tests": "Condition-directed investigations only.",
+    "expected": "Disease-specific abnormalities or documented treatment response, if present.",
+    "management": "Optimise condition-specific care within GP scope and send treatments, results and the agreed question.",
+    "disposition": "Refer to the relevant specialty with urgency matched to the condition; agree a GP review date while waiting."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication adverse effect",
+    "features": "New symptoms after starting a medicine, increasing its dose or adding an interacting drug.",
+    "discriminator": "A plausible temporal relationship and known adverse effect; other causes still require assessment.",
+    "tests": "Medication reconciliation and investigations directed by the suspected reaction.",
+    "expected": "A plausible exposure and, where relevant, an objective drug-related abnormality.",
+    "management": "Review the suspected drug and interactions; stop or adjust it when clinically safe, with prescriber advice where needed.",
+    "disposition": "Urgent ED assessment for a severe reaction; otherwise review promptly and refer to the initiating specialist if needed."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder",
+    "features": "Possible falsification or induction of illness without an evident external reward.",
+    "discriminator": "Reliable evidence of deception is required; unexplained symptoms or disagreement alone are insufficient.",
+    "tests": "Clinical assessment and review of records with appropriate consent.",
+    "expected": "Evidence that symptoms or findings were deliberately falsified or induced.",
+    "management": "Maintain a respectful therapeutic relationship, minimise unnecessary procedures and seek specialist advice.",
+    "disposition": "Arrange planned GP continuity and psychiatric consultation; escalate immediately if there is imminent harm."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden focal weakness, facial droop, speech disturbance or visual loss, including symptoms that have resolved.",
+    "discriminator": "Abrupt focal neurological symptoms are time-critical even if transient.",
+    "tests": "Emergency neurological assessment and brain imaging.",
+    "expected": "A focal deficit may be present; imaging may show infarction or haemorrhage, but can initially be normal.",
+    "management": "Call 000, record symptom onset or last-known-well time and hand over; do not delay for routine referral.",
+    "disposition": "Immediate ambulance transfer to ED, including for suspected transient ischaemic attack."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New chest pressure or pain, potentially with sweating, nausea or breathlessness.",
+    "discriminator": "Ischaemic symptoms at rest or with recent deterioration warrant emergency assessment even with an initially normal ECG.",
+    "tests": "ECG and hospital serial troponin.",
+    "expected": "ECG may show ischaemic changes; troponin may rise or fall above the reference limit, but either can initially be normal.",
+    "management": "Call 000; give aspirin 300 mg orally to chew if no serious aspirin allergy or active bleeding and appropriate to the clinical situation.",
+    "disposition": "Immediate ambulance transfer to ED with handover."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, confusion, hypotension or other signs of organ dysfunction.",
+    "discriminator": "Systemic illness and organ dysfunction in the setting of infection require urgent escalation.",
+    "tests": "Observations and hospital lactate, blood cultures and infection-directed tests.",
+    "expected": "Lactate may be elevated and cultures may identify a pathogen; normal results do not exclude sepsis.",
+    "management": "Call 000 for a seriously unwell patient; support airway and circulation and arrange urgent hospital treatment, including antimicrobials under the local sepsis pathway.",
+    "disposition": "Immediate ED transfer with direct handover."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidal intent or severe mental illness",
+    "features": "Current suicidal intent, a plan or access to means; severe psychosis may impair safety.",
+    "discriminator": "Immediate intent, inability to maintain safety or unsafe behaviour requires emergency intervention.",
+    "tests": "Clinical mental state and direct suicide risk assessment.",
+    "expected": "Current intent or plan, access to means, or impaired ability to remain safe.",
+    "management": "Stay with the patient, reduce access to immediate means where safe and contact emergency or crisis services.",
+    "disposition": "Call 000 or arrange immediate emergency mental health assessment; use applicable state or territory law when required."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cancer with red-flag features",
+    "features": "An unexplained persistent mass, progressive dysphagia or other site-specific alarm feature.",
+    "discriminator": "A persistent or progressive site-specific abnormality requires investigation rather than reassurance alone.",
+    "tests": "Site-directed examination, imaging, endoscopy or biopsy as appropriate.",
+    "expected": "A suspicious lesion or tissue diagnosis of malignancy.",
+    "management": "Arrange appropriate urgent investigation and contact the relevant specialty with the clinical concern and available results.",
+    "disposition": "Expedited specialty referral according to the suspected cancer and local pathway; GP review when results return or sooner if deterioration occurs."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Health anxiety",
+    "features": "Persistent fear of serious illness and repeated reassurance-seeking despite appropriate assessment.",
+    "discriminator": "Preoccupation with illness persists beyond reassurance; do not assume new symptoms are anxiety.",
+    "tests": "Clinical assessment; no routine investigations required solely to diagnose health anxiety.",
+    "expected": "Persistent illness-related worry and behaviours causing distress or impairment.",
+    "management": "Acknowledge the concern, agree a consistent review plan and offer psychological therapy.",
+    "disposition": "Arrange planned GP follow-up; refer to psychology or mental health services according to severity and preference."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Somatic symptom disorder",
+    "features": "Distressing symptoms with disproportionate, persistent thoughts, anxiety or behaviours related to them.",
+    "discriminator": "The diagnosis concerns the response to symptoms, not whether symptoms are medically explained.",
+    "tests": "Clinical assessment; investigate new findings according to the presentation.",
+    "expected": "Persistent symptom-related distress or behaviours causing substantial impairment.",
+    "management": "Validate symptoms, set functional goals and consider psychological therapy alongside appropriate medical care.",
+    "disposition": "Schedule regular GP reviews and consider psychology or psychiatry referral if impairment persists."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Safeguarding or coercion concern",
+    "features": "A referral request accompanied by controlling behaviour, an unsafe home situation or a patient unable to speak freely.",
+    "discriminator": "Disclosure or observed evidence of coercion or abuse, assessed privately and without assumptions.",
+    "tests": "Private clinical and safety assessment; no routine investigation establishes coercion.",
+    "expected": "Disclosure or other credible evidence of a safety concern.",
+    "management": "Ask privately, offer a safety plan and connect the patient with appropriate support; follow applicable reporting obligations.",
+    "disposition": "Immediate emergency services if danger is imminent; otherwise arrange timely GP follow-up and specialist safeguarding support with consent where appropriate."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once",
+    "duration": "Single emergency dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Serious aspirin allergy or active bleeding.",
+    "monitoring": "Observe for bleeding or allergic reaction and hand over administration to ambulance staff.",
+    "source": "Australian Medicines Handbook; acute coronary syndrome guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected stroke, acute coronary syndrome, severe breathing difficulty, collapse, serious infection with rapid deterioration or immediate suicide risk.",
+    "Do not wait for a routine specialist appointment when an emergency is suspected."
+   ],
+   "amber": [
+    "Contact the GP promptly for worsening symptoms, new functional decline, concerning results or an excessive referral delay.",
+    "For an urgent referral, confirm the receiving service has accepted it and document the handover."
+   ],
+   "green": [
+    "Agree an interim management and review plan, including who will check results and referral receipt.",
+    "Bring current medicines, relevant reports and questions to the specialist appointment."
+   ]
+  },
+  "pearls": [
+   "A request for referral is not itself a diagnosis: assess the underlying concern and identify the question the specialist can answer.",
+   "A second opinion can be appropriate even when previous investigations are reassuring.",
+   "Include relevant findings, treatments tried, medicines, allergies, urgency and the agreed clinical question in the referral.",
+   "Do not order blanket investigations solely to make a referral appear complete.",
+   "Document the plan for checking results, appointment acceptance and care during the wait."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Sepsis",
+    "clue": "Temperature of 38°C or higher requires urgent emergency assessment rather than routine referral."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome, Sepsis, Medication adverse effect",
+    "clue": "Acute illness may present with functional decline or confusion; assess observations and recent medicine changes."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Sepsis",
+    "clue": "Suspected serious infection warrants urgent maternity or emergency assessment; document pregnancy or postpartum status in the handover."
+   }
+  ]
  }
 }

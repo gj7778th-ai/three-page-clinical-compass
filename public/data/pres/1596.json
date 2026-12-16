@@ -555,6 +555,34 @@
   {
    "group": "Cognitive impairment",
    "advice": "Simplify regimens, use dose administration aids, involve carers, and consider capacity for consent and self-management."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate the plan with the infant’s paediatric specialists and caregivers. Check medicines and doses against current weight, feeding needs and organ function."
+  },
+  {
+   "group": "Children",
+   "advice": "Agree priorities with the child and family, considering growth, development, school and treatment burden. Coordinate prescribing and monitoring with paediatric services."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the young person in decisions, assess their capacity to consent and explain confidentiality. Plan a supported transition to adult services, including help with medicines and appointments."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for assessment and shared decisions rather than relying on family members. Reconcile medicines, including those obtained overseas, and discuss costs and access."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan reviews and monitoring around travel, local services, telehealth and medicine supply. Agree what can be managed locally and when escalation or transfer is needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, appointment and treatment needs, and involve supporters chosen by the person. Assess decision-making capacity for the specific decision rather than assuming incapacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide inclusive, confidential care and ask about medicines without assuming use of gender-affirming treatment. Where relevant, check interactions and monitoring needs when integrating gender-affirming medicines into the plan."
   }
  ],
  "patientEducation": [
@@ -985,5 +1013,371 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Frailty and sarcopenia causing intolerance of standard dosing, Delirium",
+   "clue": "Ask about falls, weight loss and baseline function; a sudden change in attention needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or preconception",
+   "ddx": "Competing guideline targets, Polypharmacy with adverse effects masquerading as new disease",
+   "clue": "Review pregnancy intentions and medicine safety early; coordinate substitutions with the relevant specialists rather than stopping essential treatment without a plan.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Medication non-adherence from complexity or cost",
+   "clue": "Offer a qualified interpreter and reconcile medicines obtained overseas as well as local prescriptions.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which outcome matters most to you, and which part of the plan is hardest to sustain?",
+    "answers": [
+     {
+      "answer": "Fewer tablets or appointments matter more than a distant preventive benefit",
+      "pointsTo": "Competing guideline targets",
+      "why": "The balance of benefit and burden may not match the person's goals."
+     }
+    ]
+   },
+   {
+    "q": "Did a symptom begin or worsen after a medicine was started or changed?",
+    "answers": [
+     {
+      "answer": "Dizziness, falls or confusion followed a dose increase",
+      "pointsTo": "Polypharmacy with adverse effects masquerading as new disease",
+      "why": "The timing suggests a potentially reversible medicine-related harm."
+     }
+    ]
+   },
+   {
+    "q": "What makes it difficult to take medicines as agreed?",
+    "answers": [
+     {
+      "answer": "Cost, complex timing or difficulty opening packs",
+      "pointsTo": "Medication non-adherence from complexity or cost",
+      "why": "Practical barriers can make treatment appear ineffective."
+     }
+    ]
+   },
+   {
+    "q": "Has there been a recent sudden change in attention or usual function?",
+    "answers": [
+     {
+      "answer": "New fluctuating confusion over hours or days",
+      "pointsTo": "Delirium",
+      "why": "Acute inattention warrants urgent assessment for a reversible cause."
+     }
+    ]
+   },
+   {
+    "q": "Have any specialists given you conflicting instructions?",
+    "answers": [
+     {
+      "answer": "Two prescribers have changed the same medicine or set different targets",
+      "pointsTo": "Competing guideline targets",
+      "why": "The plan needs reconciliation with the prescribers and the patient."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What matters most now: symptom relief, independence, avoiding hospital, living longer, or something else?",
+    "why": "Sets the outcomes against which treatment trade-offs are judged."
+   },
+   {
+    "area": "Course",
+    "q": "Which conditions have worsened recently, and which are stable? Were there recent admissions or specialist changes?",
+    "why": "Identifies the dominant problem and transition-related risks."
+   },
+   {
+    "area": "Treatment conflicts",
+    "q": "Which instructions or targets from different clinicians seem to conflict?",
+    "why": "Identifies decisions needing coordination."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter, complementary and as-needed medicines do you actually take, including inhalers, drops and injections?",
+    "why": "Reveals omissions, duplication and hidden interactions."
+   },
+   {
+    "area": "Indication and benefit",
+    "q": "What do you understand each medicine is for, and which benefits have you noticed?",
+    "why": "Links each treatment to an indication and a valued outcome."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have dizziness, falls, bleeding, low glucose, constipation, nausea, sleepiness or confusion followed a medicine change?",
+    "why": "Detects potentially reversible treatment harm."
+   },
+   {
+    "area": "Regimen feasibility",
+    "q": "How often are doses missed, doubled or deliberately skipped, and what gets in the way?",
+    "why": "Distinguishes access, practical and preference-related barriers."
+   },
+   {
+    "area": "Function and frailty",
+    "q": "Have walking, falls, weight, appetite or your ability to wash, shop and manage medicines changed?",
+    "why": "Identifies frailty and loss of independence."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or someone close to you noticed memory problems or difficulty organising medicines? Was any change sudden?",
+    "why": "Separates longer-term cognitive difficulty from possible delirium."
+   },
+   {
+    "area": "Acute red flags",
+    "q": "Have you had new chest pain, severe breathlessness, fainting, black stools, severe low glucose or sudden weakness or speech trouble?",
+    "why": "Identifies problems requiring immediate escalation rather than routine planning."
+   },
+   {
+    "area": "Access and support",
+    "q": "Do cost, food, housing, language, transport, packaging or caring responsibilities make the plan difficult? Who would you like involved?",
+    "why": "Makes the agreed plan feasible and identifies chosen supports."
+   },
+   {
+    "area": "Substances",
+    "q": "How much alcohol do you drink, and do you use cannabis, non-prescribed opioids, sedatives or other drugs?",
+    "why": "Identifies interactions and substance-related barriers to care."
+   },
+   {
+    "area": "Preferences and prognosis",
+    "q": "What have you been told about the likely course of your illnesses, and what benefits or burdens would make a treatment worthwhile?",
+    "why": "Relates time to benefit to the person's preferences without assuming prognosis."
+   },
+   {
+    "area": "Future care",
+    "q": "If your health worsens, what care or hospital treatment would you want, and is there an advance care plan?",
+    "why": "Supports an agreed escalation plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicines reconciliation with dispensing and discharge records",
+    "why": "Identify discrepancies, duplication, interactions and actual use.",
+    "positive": "A current medicine, dose or indication differs between the patient's use and the records.",
+    "changes": "Clarify with prescribers and update one agreed list."
+   },
+   {
+    "test": "Lying and standing blood pressure",
+    "why": "Assess dizziness or falls when treatment may cause hypotension.",
+    "positive": "A symptomatic blood pressure drop on standing.",
+    "changes": "Review volume status and contributing medicines."
+   },
+   {
+    "test": "UEC and eGFR",
+    "why": "Assess kidney function and electrolytes when relevant to medicines or acute illness.",
+    "positive": "Creatinine has risen or potassium or sodium is abnormal compared with baseline.",
+    "changes": "Assess urgency and adjust implicated treatment and monitoring."
+   },
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Rapidly assess confusion, collapse or suspected hypoglycaemia.",
+    "positive": "Blood glucose below 4 mmol/L.",
+    "changes": "Treat immediately and reassess; investigate the cause."
+   },
+   {
+    "test": "FBC and targeted iron studies",
+    "why": "Investigate suspected bleeding or anaemia.",
+    "positive": "Low haemoglobin, with iron deficiency if iron studies support it.",
+    "changes": "Assess bleeding urgency and investigate the cause."
+   },
+   {
+    "test": "Attention assessment and collateral history",
+    "why": "Identify an acute change in cognition or function.",
+    "positive": "New inattention with a fluctuating course.",
+    "changes": "Urgently assess delirium and its causes."
+   },
+   {
+    "test": "HbA1c when relevant to diabetes decisions",
+    "why": "Assess longer-term glucose management against an individualised goal.",
+    "positive": "A result outside the agreed range or unexpectedly low for the treatment context.",
+    "changes": "Review treatment alongside glucose readings and hypoglycaemia history; HbA1c alone does not diagnose hypoglycaemia."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polypharmacy with adverse effects masquerading as new disease",
+    "features": "New dizziness, sedation, constipation or falls after a medicine change.",
+    "discriminator": "The timing and known effect of a specific medicine fit the symptom.",
+    "tests": "Medicines reconciliation; targeted observations and blood tests.",
+    "expected": "A plausible medicine–symptom temporal association, with a relevant abnormal observation or test when present.",
+    "management": "Review indication and interactions; agree a supervised dose reduction, substitution or withdrawal where appropriate.",
+    "disposition": "GP review within 1–4 weeks, sooner for significant harm; pharmacist review for complex regimens."
+   },
+   {
+    "tier": "common",
+    "condition": "Competing guideline targets",
+    "features": "Treatments for one chronic condition worsen another or impose burdens the patient considers unacceptable.",
+    "discriminator": "Conflicting targets or treatment fatigue persist despite otherwise appropriate disease-specific care.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A documented conflict between proposed treatment, feasibility and the person's priorities.",
+    "management": "Agree individualised targets and a single coordinated plan; reconcile differing specialist advice.",
+    "disposition": "GP review within 1–4 weeks after a major change; discuss unresolved conflicts with the relevant specialists."
+   },
+   {
+    "tier": "common",
+    "condition": "Frailty and sarcopenia causing intolerance of standard dosing",
+    "features": "Unintentional weight loss, weakness, slow walking and reduced ability to manage daily activities.",
+    "discriminator": "Reduced physiological reserve and functional decline change tolerance of treatment.",
+    "tests": "Weight trend, gait and functional assessment.",
+    "expected": "Weight loss, slow mobility or increased dependence compared with baseline.",
+    "management": "Review treatment burden and doses; address nutrition, strength, mobility and falls risks.",
+    "disposition": "GP review within 2–4 weeks; refer to physiotherapy, dietetics or geriatrics according to need."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Undiagnosed cognitive impairment affecting self-management",
+    "features": "Progressive difficulty remembering doses, organising prescriptions or managing appointments.",
+    "discriminator": "Persistent impairment affects more than one everyday task and is not an acute fluctuation.",
+    "tests": "Brief cognitive assessment and collateral functional history.",
+    "expected": "Impaired performance with corroborated decline from previous function.",
+    "management": "Assess reversible contributors and decision-specific capacity; simplify medicines and involve a chosen supporter.",
+    "disposition": "GP review within 2–4 weeks; refer to geriatrics or a memory service if diagnosis or management is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depression or grief reducing adherence and function",
+    "features": "Persistent low mood or loss of interest, withdrawal and reduced self-care.",
+    "discriminator": "Mood symptoms and loss of pleasure precede or accompany the apparent treatment failure.",
+    "tests": "Clinical assessment, including suicide risk; PHQ-9 can support assessment.",
+    "expected": "Depressive symptoms causing distress or functional impairment.",
+    "management": "Agree psychological support and consider condition-specific treatment after reviewing interactions and preferences.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for significant suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance use disorder complicating chronic disease care",
+    "features": "Loss of control over substance use, continued use despite harm, or withdrawal symptoms.",
+    "discriminator": "A clear relationship between substance use and missed treatment, injury or interacting medicines.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A history consistent with impaired control and substance-related harm.",
+    "management": "Provide non-judgemental assessment, harm reduction and a withdrawal plan appropriate to the substance.",
+    "disposition": "GP review within 1–2 weeks; refer to alcohol and other drug services; ED for severe withdrawal or overdose."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare drug–drug interactions causing organ toxicity",
+    "features": "New organ dysfunction after adding or changing an interacting medicine.",
+    "discriminator": "The interaction and timing plausibly explain a specific toxicity.",
+    "tests": "Interaction check and organ-specific tests, such as UEC for suspected renal toxicity.",
+    "expected": "A recognised interaction with a corresponding abnormal result, such as rising creatinine.",
+    "management": "Withhold or change the implicated medicine when clinically indicated; obtain pharmacist or specialist advice.",
+    "disposition": "Same-day assessment for significant organ dysfunction; ED if severe or rapidly worsening."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or occult infection",
+    "features": "Acute deterioration, fever or low temperature, confusion, rapid breathing or poor perfusion.",
+    "discriminator": "A suspected infection with systemic deterioration; fever may be absent.",
+    "tests": "Observations and source-directed examination; FBC, cultures and other tests as clinically indicated.",
+    "expected": "Abnormal vital signs or evidence of an infection source; normal early tests do not exclude sepsis.",
+    "management": "Arrange immediate emergency assessment; initiate local sepsis pathway if available.",
+    "disposition": "Call 000 for suspected sepsis with acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, confusion, behavioural change or reduced consciousness, particularly with insulin or a sulfonylurea.",
+    "discriminator": "Symptoms coincide with a measured low glucose.",
+    "tests": "Immediate point-of-care blood glucose.",
+    "expected": "Blood glucose below 4 mmol/L.",
+    "management": "If alert and able to swallow, give 15 g fast-acting glucose orally and recheck in 15 minutes; repeat if still below 4 mmol/L.",
+    "disposition": "Call 000 if unable to swallow, unconscious, having a seizure or not recovering; arrange prompt review of the cause and medicines."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or TIA",
+    "features": "Sudden facial weakness, arm weakness, speech disturbance or other focal neurological deficit.",
+    "discriminator": "Abrupt focal symptoms, even if they subsequently resolve.",
+    "tests": "Urgent neurological assessment and brain imaging in hospital.",
+    "expected": "A focal neurological deficit and, in some patients, acute ischaemia or haemorrhage on imaging; early imaging can be normal.",
+    "management": "Record time last known well and arrange emergency transport; do not delay for GP investigations.",
+    "disposition": "Call 000 immediately, including for resolved suspected TIA symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute fluctuating confusion, inattention and altered awareness or behaviour.",
+    "discriminator": "A change over hours to days from the person's usual cognition.",
+    "tests": "Attention assessment and collateral history; targeted investigation for the cause.",
+    "expected": "New inattention and fluctuation, with an identified precipitant when found.",
+    "management": "Urgently assess and treat the cause; support orientation, hydration and safety.",
+    "disposition": "Same-day urgent assessment; ED if unsafe, severely unwell or the cause cannot be managed promptly in the community."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication non-adherence from complexity or cost",
+    "features": "Apparent treatment failure despite prescriptions, with missed, rationed or duplicated doses.",
+    "discriminator": "The regimen actually taken differs from the agreed regimen because of a practical barrier.",
+    "tests": "Non-judgemental medicines reconciliation and, with consent, dispensing history.",
+    "expected": "A discrepancy between prescribed and actual use or a relevant refill gap.",
+    "management": "Address the identified barrier, simplify timing and arrange pharmacy support or an aid if suitable.",
+    "disposition": "GP review within 1–4 weeks; refer for pharmacist medicines review when needed."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "glucose",
+    "dose": "15 g fast-acting carbohydrate",
+    "route": "oral",
+    "frequency": "Once; recheck blood glucose after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "Until glucose has recovered; follow with longer-acting carbohydrate if the next meal is not due",
+    "adverse": "Nausea; aspiration if given to someone unable to swallow safely",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely",
+    "monitoring": "Blood glucose and consciousness; investigate the cause",
+    "source": "Diabetes Australia, hypoglycaemia guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, new stroke symptoms, major bleeding, suspected sepsis with deterioration, or severe hypoglycaemia with impaired consciousness."
+   ],
+   "amber": [
+    "Seek same-day assessment for new confusion, repeated falls, black stools, persistent low glucose, poor intake or rapidly worsening function.",
+    "Contact the practice promptly after a hospital admission or an unexpected medicine change."
+   ],
+   "green": [
+    "Keep an agreed medicines list and care plan; bring all medicines to reviews.",
+    "Book the agreed review after changes and contact the practice if the plan cannot be followed."
+   ]
+  },
+  "pearls": [
+   "Agree priorities before changing targets; treatment burden and time to benefit matter.",
+   "Reconcile medicines after transitions and tell relevant prescribers and the pharmacy about agreed changes.",
+   "Deprescribe stepwise with a monitoring and restart plan; do not abruptly stop medicines that require tapering.",
+   "Consider pharmacist review, allied health and palliative care when appropriate; limited prognosis does not automatically mean all preventive treatment should stop."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Frailty and sarcopenia causing intolerance of standard dosing, Delirium",
+    "clue": "Ask about falls, weight loss and baseline function; a sudden change in attention needs urgent assessment."
+   },
+   {
+    "variant": "Pregnancy or preconception",
+    "ddx": "Competing guideline targets, Polypharmacy with adverse effects masquerading as new disease",
+    "clue": "Review pregnancy intentions and medicine safety early; coordinate substitutions with the relevant specialists rather than stopping essential treatment without a plan."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Medication non-adherence from complexity or cost",
+    "clue": "Offer a qualified interpreter and reconcile medicines obtained overseas as well as local prescriptions."
+   }
+  ]
  }
 }

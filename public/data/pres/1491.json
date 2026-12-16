@@ -579,6 +579,26 @@
   {
    "group": "Pregnancy",
    "advice": "Avoid delay for urgent antenatal or acute symptoms. Mobility may worsen due to pelvic girdle pain or oedema; consider physio, supports and safe medicines."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask about the caregiver’s transport, suitable child restraint and ability to attend with feeding supplies. A fever of 38°C or higher in an infant under 3 months needs urgent in-person assessment; transport difficulties should not delay care."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider caregiver availability, school hours, suitable child restraints and the child’s mobility or equipment needs when arranging appointments. Coordinate with school or community services and offer telehealth when clinically appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about independent transport, cost and whether attending with a parent is safe or preferred. Explain confidentiality and consent, and offer private telehealth or youth-friendly local services when appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to discuss transport options, appointment arrangements and eligibility for services; do not rely on children to interpret. Provide translated or easy-to-follow directions and check whether cost or unfamiliarity with the health system is a barrier."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether travel to a safe, affirming service or privacy during telehealth is a barrier. Offer choices of inclusive local services and transport arrangements without assuming that family support is available."
   }
  ],
  "patientEducation": [
@@ -808,5 +828,365 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Frailty or deconditioning, Osteoarthritis, Cognitive impairment, Hip fracture",
+   "clue": "Check transfers, falls, daily function and support needs; sudden inability to bear weight after a fall needs emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Transport difficulty",
+   "clue": "Ask about distance, weather, accessible vehicles and local services; check state patient travel assistance and bundle appointments.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Where does the journey to care break down?",
+    "answers": [
+     {
+      "answer": "No affordable or accessible vehicle, driver or public transport",
+      "pointsTo": "Transport difficulty",
+      "why": "The travel system, rather than walking ability alone, prevents attendance."
+     },
+     {
+      "answer": "The entrance, toilet or waiting area is inaccessible",
+      "pointsTo": "Service accessibility barrier",
+      "why": "A different room, venue or consultation mode may remove the barrier."
+     },
+     {
+      "answer": "Pain or stiffness prevents walking or transfers",
+      "pointsTo": "Osteoarthritis or another musculoskeletal condition",
+      "why": "Movement-related symptoms warrant a targeted functional and joint assessment."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you try to leave home?",
+    "answers": [
+     {
+      "answer": "I become frightened or avoid the journey",
+      "pointsTo": "Anxiety or agoraphobia",
+      "why": "Fear of being unable to escape or obtain help may drive avoidance."
+     },
+     {
+      "answer": "I forget the booking or cannot organise the steps",
+      "pointsTo": "Cognitive impairment",
+      "why": "Memory and executive difficulties can disrupt appointments and medicines."
+     },
+     {
+      "answer": "Someone stops me leaving or controls my transport",
+      "pointsTo": "Domestic violence or coercive control",
+      "why": "Restricted movement may be a safety issue rather than a transport shortage."
+     }
+    ]
+   },
+   {
+    "q": "Has your ability to move changed suddenly?",
+    "answers": [
+     {
+      "answer": "Sudden face droop, arm weakness or speech difficulty",
+      "pointsTo": "Stroke or transient ischaemic attack",
+      "why": "Time-critical assessment is needed even if symptoms resolve."
+     },
+     {
+      "answer": "New inability to bear weight after a fall",
+      "pointsTo": "Hip fracture",
+      "why": "A fracture needs urgent imaging and safe transfer."
+     },
+     {
+      "answer": "Severe breathlessness or breathlessness at rest",
+      "pointsTo": "Decompensated heart failure or another emergency",
+      "why": "Travel difficulty may be caused by acute cardiopulmonary illness."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did getting to care become difficult, and was the change sudden or gradual?",
+    "why": "Distinguishes a longstanding access problem from acute or progressive functional loss."
+   },
+   {
+    "area": "Journey",
+    "q": "Talk me through leaving home, entering the vehicle, travelling, parking and entering the service. Which step fails?",
+    "why": "Locates the barrier that needs an adjustment."
+   },
+   {
+    "area": "Mobility",
+    "q": "How far can you walk, and can you manage stairs, transfers and your mobility aid without help?",
+    "why": "Establishes practical function and transport requirements."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Does pain, stiffness, weakness, dizziness, breathlessness or fatigue stop the journey? What brings it on and what relieves it?",
+    "why": "Identifies potentially treatable causes of limited travel."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you had chest pain, severe breathlessness, collapse, new one-sided weakness or trouble speaking?",
+    "why": "Identifies emergencies that must not wait for routine transport."
+   },
+   {
+    "area": "Falls and skin",
+    "q": "Have you fallen, become unable to bear weight, or noticed a new wound, pressure area, foot ulcer or spreading redness?",
+    "why": "Detects injury and skin complications that can deteriorate at home."
+   },
+   {
+    "area": "Daily function",
+    "q": "Can you get to the toilet, wash, dress, prepare food and take your medicines safely?",
+    "why": "Identifies immediate support needs and unsafe self-care."
+   },
+   {
+    "area": "Missed care",
+    "q": "Which appointments, tests, prescriptions or treatments have you missed, and when is the next one due?",
+    "why": "Prioritises delayed care and medicine supply."
+   },
+   {
+    "area": "Transport and cost",
+    "q": "What transport is available, what does it cost, and can it carry your equipment and support person?",
+    "why": "Determines whether a proposed transport option is usable."
+   },
+   {
+    "area": "Supports",
+    "q": "Who helps you travel or manage bookings, and what happens if that person is unavailable?",
+    "why": "Identifies carer dependence and the need for a backup plan."
+   },
+   {
+    "area": "Communication and cognition",
+    "q": "Do hearing, vision, language, remembering dates or understanding instructions make appointments harder?",
+    "why": "Guides accessible communication, interpreter use and cognitive assessment."
+   },
+   {
+    "area": "Telehealth and home care",
+    "q": "Could you use a private phone or video consultation, and would a home visit or local outreach service be easier?",
+    "why": "Tests whether alternative care modes are feasible and safe."
+   },
+   {
+    "area": "Safety and autonomy",
+    "q": "When it is safe to speak privately: does anyone control your money, transport or ability to attend care?",
+    "why": "Identifies coercive control without assuming the accompanying person is safe."
+   },
+   {
+    "area": "Existing services and preferences",
+    "q": "Have you tried community transport, patient travel assistance, disability or aged-care services? What would you prefer us to arrange?",
+    "why": "Avoids duplicating unsuccessful arrangements and supports patient choice."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Observed sit-to-stand, transfers and gait, if safe",
+    "why": "Determine which physical steps of the journey require assistance.",
+    "positive": "Unable to rise, transfer or walk safely without assistance.",
+    "changes": "Arrange suitable transport, equipment and physiotherapy or occupational therapy; escalate if function has acutely deteriorated."
+   },
+   {
+    "test": "Postural blood pressure when dizziness or falls are reported",
+    "why": "Assess for orthostatic hypotension contributing to unsafe travel.",
+    "positive": "A sustained fall in blood pressure on standing accompanied by relevant symptoms.",
+    "changes": "Review hydration and medicines and assess the cause."
+   },
+   {
+    "test": "Focused cognitive assessment when memory or planning problems are reported",
+    "why": "Assess whether cognitive difficulty contributes to missed care.",
+    "positive": "Impaired recall or executive performance inconsistent with usual function.",
+    "changes": "Assess reversible contributors and arrange accessible reminders and consent-based support."
+   },
+   {
+    "test": "Focused neurological examination for new weakness or speech change",
+    "why": "Identify a possible stroke.",
+    "positive": "New focal weakness, facial asymmetry or speech deficit.",
+    "changes": "Call 000; do not delay transfer for outpatient investigations."
+   },
+   {
+    "test": "Foot and wound examination when diabetes, immobility or a wound is present",
+    "why": "Detect ulcers and infection that the patient may not be able to inspect.",
+    "positive": "An ulcer, spreading erythema, deep tissue involvement or impaired foot sensation.",
+    "changes": "Arrange wound care and offloading; severe infection requires emergency assessment."
+   },
+   {
+    "test": "Referral and transport completion check",
+    "why": "A referral alone does not establish that care is accessible.",
+    "positive": "No confirmed booking, accessible vehicle, interpreter or workable arrival plan.",
+    "changes": "Assign a team member to resolve the gap and confirm the plan with the patient."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Transport difficulty",
+    "features": "Missed care because of distance, cost, absent transport or inability to enter a vehicle.",
+    "discriminator": "The patient wants care but a specific step in the journey is not feasible.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A reproducible transport or cost barrier is identified.",
+    "management": "Arrange accessible community transport or applicable state patient travel assistance; combine appointments or offer safe telehealth.",
+    "disposition": "GP or practice-team review within 1–4 weeks; earlier if essential care is overdue."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Activity-related joint pain and stiffness limiting walking or vehicle transfers.",
+    "discriminator": "Pain is localised to an affected joint and worsens with loading.",
+    "tests": "Joint and gait examination; plain X-ray if diagnosis is uncertain or it will change management.",
+    "expected": "Restricted or painful movement; X-ray may show joint-space narrowing and osteophytes.",
+    "management": "Offer tailored exercise, weight management if appropriate and mobility aids. For suitable adults, paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review in 2–4 weeks; physiotherapy or occupational therapy for persistent functional limitation."
+   },
+   {
+    "tier": "common",
+    "condition": "Frailty or deconditioning",
+    "features": "Gradual slowing, weakness, falls or increasing dependence in daily activities.",
+    "discriminator": "Reduced reserve affects several activities, not just a single painful joint.",
+    "tests": "Functional assessment, gait and medication review.",
+    "expected": "Slow or unsafe gait, difficulty rising from a chair or need for assistance with daily tasks.",
+    "management": "Address reversible contributors, nutrition and medicines; arrange supported strength and balance activity and home services.",
+    "disposition": "GP review within 1–2 weeks if function is declining; refer to geriatrics for complex decline."
+   },
+   {
+    "tier": "common",
+    "condition": "Cognitive impairment",
+    "features": "Repeatedly loses appointment details, medicines or transport instructions.",
+    "discriminator": "Difficulty with recall or planning also affects other everyday tasks.",
+    "tests": "Cognitive assessment and collateral history with consent; targeted tests for reversible contributors.",
+    "expected": "Impaired recall or executive function compared with previous ability.",
+    "management": "Use simple written reminders and, with consent, involve a trusted support person; assess reversible causes.",
+    "disposition": "GP review within 2–4 weeks; refer to a memory service or geriatrician for progressive or uncertain impairment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinson disease",
+    "features": "Gradually progressive slowness, reduced arm swing and difficulty turning or initiating gait.",
+    "discriminator": "Bradykinesia with rigidity or a rest tremor.",
+    "tests": "Clinical neurological examination.",
+    "expected": "Bradykinesia with rigidity or rest tremor; gait may be shuffling.",
+    "management": "Arrange physiotherapy and falls precautions; dopaminergic treatment is individualised with specialist input.",
+    "disposition": "Refer to neurology for diagnostic assessment; GP review within 2–4 weeks or sooner for rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diabetic foot disease",
+    "features": "Foot ulcer or deformity that limits walking, sometimes with little pain.",
+    "discriminator": "Loss of protective sensation can allow an ulcer to progress unnoticed.",
+    "tests": "Inspect and probe the wound as appropriate; assess sensation, pulses and infection.",
+    "expected": "Ulceration with impaired protective sensation; infection may cause erythema, warmth or discharge.",
+    "management": "Protect and offload the foot; arrange wound care and targeted infection treatment when indicated.",
+    "disposition": "Urgent diabetic foot service assessment; ED for systemic illness, rapidly spreading infection or threatened limb."
+   },
+   {
+    "tier": "rare",
+    "condition": "Motor neurone disease",
+    "features": "Progressive, usually painless weakness causing falls, foot drop or difficulty using the hands.",
+    "discriminator": "Progressive weakness with upper and lower motor neurone signs and relatively preserved sensation.",
+    "tests": "Neurological examination and specialist-directed nerve conduction studies and electromyography.",
+    "expected": "Weakness with mixed upper and lower motor neurone signs; electromyography may show active and chronic denervation.",
+    "management": "Arrange urgent neurology assessment, mobility support and assessment of swallowing or breathing symptoms.",
+    "disposition": "Urgent neurology referral; ED for new breathing difficulty or inability to swallow safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial droop, one-sided weakness or speech disturbance.",
+    "discriminator": "Abrupt focal neurological deficit, even if it has resolved.",
+    "tests": "Emergency neurological assessment and brain imaging.",
+    "expected": "Focal deficit may be present; imaging may show infarction or haemorrhage, but can initially be normal.",
+    "management": "Call 000, record symptom onset or last-known-well time and avoid oral food or drink until swallowing is assessed.",
+    "disposition": "Immediate ambulance transfer to ED, including for resolved symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute confusion, marked weakness, abnormal breathing or other signs of systemic illness.",
+    "discriminator": "Acute deterioration in the context of a likely infection.",
+    "tests": "Urgent observations and emergency blood tests, lactate and cultures as clinically indicated.",
+    "expected": "Abnormal vital signs or lactate may be present; cultures may identify an organism but can be negative.",
+    "management": "Call 000 for suspected severe sepsis; hospital treatment includes prompt antimicrobials and resuscitation as indicated.",
+    "disposition": "Immediate ED assessment; do not delay transfer for outpatient tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hip fracture",
+    "features": "Hip or groin pain and inability to walk after a fall.",
+    "discriminator": "Pain on attempted movement or weight-bearing after trauma; the leg may be shortened or externally rotated.",
+    "tests": "Urgent hip and pelvis X-rays; further imaging if suspicion remains despite normal X-rays.",
+    "expected": "Fracture may be visible on X-ray; an occult fracture may require further imaging.",
+    "management": "Keep the patient comfortable and avoid forced movement; arrange ambulance transfer.",
+    "disposition": "Immediate ED assessment and orthopaedic review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Decompensated heart failure",
+    "features": "Worsening breathlessness, orthopnoea and leg swelling that restrict travel.",
+    "discriminator": "New or worsening fluid-congestion symptoms, especially breathlessness when lying flat.",
+    "tests": "Observations, cardiac and respiratory examination, ECG and chest X-ray in an appropriate setting.",
+    "expected": "Hypoxia, crackles or oedema may be present; chest X-ray may show pulmonary congestion.",
+    "management": "Arrange urgent assessment; hospital clinicians may give oxygen if hypoxaemic and diuretics for congestion.",
+    "disposition": "Call 000 for severe breathlessness, hypoxia or instability; otherwise arrange same-day urgent assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Domestic violence or coercive control",
+    "features": "Appointments are missed because another person controls transport, money, communication or permission to leave.",
+    "discriminator": "The barrier becomes apparent during a safe, private conversation.",
+    "tests": "Clinical assessment – no routine investigations required",
+    "expected": "Disclosure or evidence of restricted autonomy or threats.",
+    "management": "Ask privately, validate the disclosure and offer a patient-led safety plan and specialist family violence support; document safely.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt confidential follow-up and referral with the patient's agreement."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review benefit and ongoing need",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Severe liver failure; assess overdose risk.",
+    "monitoring": "Total dose from all products, pain and function; consider a lower maximum in frailty or liver disease.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, sudden face or arm weakness or speech difficulty, severe breathlessness, collapse, suspected hip fracture or immediate danger.",
+    "Call 000 for severe illness with suspected infection or a rapidly deteriorating infected wound; do not wait for routine transport."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening breathlessness, a new foot ulcer or spreading redness, or rapid deterioration in mobility or self-care.",
+    "Contact the practice promptly if essential medicines are running out or a time-sensitive test or referral cannot be attended."
+   ],
+   "green": [
+    "Agree on a workable consultation and transport plan, including a backup contact.",
+    "Review whether appointments and supports were actually accessed within 1–4 weeks, sooner when needs are urgent."
+   ]
+  },
+  "pearls": [
+   "Missed appointments can reflect inaccessible systems rather than unwillingness to engage.",
+   "Telehealth is useful only when the clinical problem can be assessed safely and the patient can communicate privately.",
+   "Ask permission before involving carers; arrange an accredited interpreter when needed.",
+   "Confirm eligibility and local availability of transport, disability and aged-care supports rather than assuming coverage."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Frailty or deconditioning, Osteoarthritis, Cognitive impairment, Hip fracture",
+    "clue": "Check transfers, falls, daily function and support needs; sudden inability to bear weight after a fall needs emergency assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Transport difficulty",
+    "clue": "Ask about distance, weather, accessible vehicles and local services; check state patient travel assistance and bundle appointments."
+   }
+  ]
  }
 }

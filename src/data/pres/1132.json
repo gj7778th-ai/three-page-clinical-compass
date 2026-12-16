@@ -313,6 +313,42 @@
   {
    "group": "Cachectic patients",
    "advice": "Focus on nutritional support and energy conservation rather than aggressive exercise."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess changes from the infant’s usual feeding, alertness and interaction with caregivers. Marked lethargy, poor feeding or breathing difficulty requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess fatigue through changes in play, sleep and function, and consider infection, anaemia and medicine effects. Fever in an immunocompromised child or a sudden deterioration warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask how fatigue affects school, social life and independence, and involve the adolescent in decisions according to their capacity and applicable consent laws. Offer time to speak privately as well as with family."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess potentially treatable contributors such as anaemia and coordinate care with maternity and palliative care teams. Review the safety of proposed medicines in pregnancy or breastfeeding before prescribing."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with permission, involve an Aboriginal and Torres Strait Islander health worker or liaison officer. Ask about the person’s wishes for family involvement, place of care and cultural or spiritual needs."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter when needed to discuss fatigue, treatment choices and goals of care. Ask about the person’s preferences for family involvement rather than relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan fatigue assessment and follow-up around travel, telehealth and local service availability. Agree on who to contact after hours and how to access urgent care if symptoms suddenly worsen."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess fatigue against the person’s usual function and use their preferred communication methods and supports. Offer supported decision-making and ask permission before involving carers."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns and ask whom they want involved in care decisions. Recognise chosen family and address concerns about discrimination or privacy that may affect access to support."
   }
  ],
  "patientEducation": [
@@ -403,9 +439,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Anaemia (Hb <90)",
-    "sn": "Sn 50%",
-    "sp": "Sp 90%",
-    "lr": "LR+ 5.0"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 50%",
+     "sp": "Sp 90%",
+     "lr": "LR+ 5.0"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Slow tongue protrusion/relaxation",
@@ -532,5 +573,376 @@
    "ask": "\"Is pain, anxiety, or having to use the bathroom keeping you awake at night?\"",
    "reason": "Poor sleep quality is a reversible driver of daytime fatigue."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypoactive delirium, Opioid-induced somnolence, Urinary tract infection",
+   "clue": "Ask carers about an acute change in attention or alertness and review sedating medicines; investigate UTI when there are compatible symptoms or signs.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is this tiredness, sleepiness, loss of motivation or weakness?",
+    "answers": [
+     {
+      "answer": "Sleepiness after an opioid increase",
+      "pointsTo": "Opioid-induced somnolence",
+      "why": "Temporal association suggests a medicine effect or accumulation."
+     },
+     {
+      "answer": "Heavy legs with new back pain",
+      "pointsTo": "Spinal cord compression",
+      "why": "New neurological symptoms require urgent assessment."
+     },
+     {
+      "answer": "Persistent tiredness not relieved by rest",
+      "pointsTo": "Cancer-related fatigue",
+      "why": "This pattern is typical but does not exclude treatable contributors."
+     }
+    ]
+   },
+   {
+    "q": "Have you had thirst, constipation or new confusion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypercalcaemia of malignancy",
+      "why": "These can accompany elevated calcium."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost pleasure in things, felt hopeless or thought life is not worth living?",
+    "answers": [
+     {
+      "answer": "Persistent anhedonia or hopelessness",
+      "pointsTo": "Major depressive disorder",
+      "why": "Psychological symptoms help distinguish depression from physical fatigue."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fatigue start, and was the change sudden or gradual?",
+    "why": "Sudden deterioration raises concern for an acute complication."
+   },
+   {
+    "area": "Nature",
+    "q": "Does fatigue feel like exhaustion, sleepiness, difficulty concentrating, lack of motivation or muscle weakness?",
+    "why": "The dominant experience directs assessment."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "How severe is it from 0 to 10, and can you still wash, eat, walk and do what matters to you?",
+    "why": "Establishes baseline severity and functional impact."
+   },
+   {
+    "area": "Pattern and triggers",
+    "q": "Is it worse at a particular time or after activity, cancer treatment or medicines, and does rest help?",
+    "why": "Identifies treatment associations and opportunities to pace activities."
+   },
+   {
+    "area": "Goals",
+    "q": "What would you most like enough energy to do, and which tests or treatments would fit your goals?",
+    "why": "Aligns investigation and treatment burden with priorities."
+   },
+   {
+    "area": "Sleep and symptoms",
+    "q": "How are you sleeping, and do pain, breathlessness, anxiety or frequent urination wake you?",
+    "why": "Disturbed sleep and uncontrolled symptoms can worsen fatigue."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have opioids, breakthrough doses, sedatives, anti-nausea medicines or steroids recently changed or stopped?",
+    "why": "Identifies sedation, accumulation and possible steroid withdrawal."
+   },
+   {
+    "area": "Cancer treatment",
+    "q": "Have you received immunotherapy, chemotherapy, radiotherapy or neck irradiation, and when?",
+    "why": "Treatment timing may suggest endocrine or other toxicity."
+   },
+   {
+    "area": "Anaemia and bleeding",
+    "q": "Are you more breathless on exertion or having palpitations, black stools or other bleeding?",
+    "why": "Suggests symptomatic anaemia or blood loss."
+   },
+   {
+    "area": "Intake and fluid loss",
+    "q": "How much are you drinking and eating, and have vomiting, diarrhoea or difficulty swallowing reduced intake?",
+    "why": "Assesses potentially reversible dehydration."
+   },
+   {
+    "area": "Metabolic symptoms",
+    "q": "Have you developed unusual thirst, constipation, nausea, increased urination or confusion?",
+    "why": "Can suggest hypercalcaemia."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, chills, cough, painful urination or a new infection site?",
+    "why": "Identifies possible infection and need for urgent assessment."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Is there new or worsening back pain, leg weakness, difficulty walking, saddle numbness or a change in bladder or bowel control?",
+    "why": "Screens for spinal cord compression."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "Have you lost interest or felt persistently hopeless, and have you had thoughts of harming yourself?",
+    "why": "Assesses depression and immediate safety."
+   },
+   {
+    "area": "Cognition and carer observations",
+    "q": "Has anyone noticed a sudden change in your attention, alertness or usual behaviour?",
+    "why": "Hypoactive delirium may be mistaken for ordinary tiredness."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC",
+    "why": "Assess breathlessness, pallor or suspected bleeding when the result would guide care.",
+    "positive": "Low haemoglobin supports anaemia; abnormal white cells may support but do not establish infection.",
+    "changes": "Consider cause-directed treatment or transfusion according to symptoms, likely benefit and goals, not a haemoglobin threshold alone."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess dehydration, renal dysfunction and electrolyte disturbance.",
+    "positive": "Renal impairment or abnormal sodium may identify a contributor or drug-accumulation risk.",
+    "changes": "Adjust medicines and consider fluids or other treatment consistent with goals."
+   },
+   {
+    "test": "Albumin-adjusted calcium",
+    "why": "Investigate thirst, constipation or altered cognition in a person with malignancy.",
+    "positive": "Calcium above the laboratory reference range supports hypercalcaemia.",
+    "changes": "Assess severity and arrange treatment urgently when symptomatic."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess suspected hypothyroidism, especially after immunotherapy or neck irradiation.",
+    "positive": "High TSH with low free T4 supports primary hypothyroidism; low free T4 with an inappropriately low or normal TSH suggests central disease.",
+    "changes": "Guide thyroid replacement; assess for adrenal insufficiency before replacement if central endocrine dysfunction is suspected."
+   },
+   {
+    "test": "Morning cortisol and ACTH",
+    "why": "Investigate suspected adrenal insufficiency, particularly after immunotherapy or prolonged corticosteroid use.",
+    "positive": "Low cortisol with an appropriately interpreted ACTH supports adrenal insufficiency.",
+    "changes": "Seek endocrine advice; do not delay emergency hydrocortisone for testing if adrenal crisis is suspected."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Cancer-related fatigue",
+    "features": "Persistent physical or cognitive exhaustion out of proportion to activity, often not relieved by rest.",
+    "discriminator": "Track impact on meaningful activities and assess for treatable contributors.",
+    "tests": "Clinical assessment; targeted investigations only if results would change care.",
+    "expected": "No single diagnostic test; assessment may show fatigue without a reversible dominant cause.",
+    "management": "Pace and prioritise activities, arrange occupational therapy and support gentle activity as tolerated. Consider a short dexamethasone trial for selected patients with advanced cancer.",
+    "disposition": "GP or palliative care review within 1 week; earlier if rapidly worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Opioid-induced somnolence",
+    "features": "Increasing drowsiness after opioid initiation, dose escalation or worsening renal function.",
+    "discriminator": "Sedation with slowed breathing or pinpoint pupils suggests opioid toxicity.",
+    "tests": "Clinical assessment of alertness and respiratory rate; renal function if it will guide dosing.",
+    "expected": "Excess sedation; reduced respiratory rate in significant toxicity, sometimes with impaired renal function.",
+    "management": "Urgently review opioid and other sedative doses; withhold further opioid if toxicity is suspected and seek urgent clinical advice. Severe respiratory depression requires emergency resuscitation and clinician-administered naloxone if consistent with the care plan.",
+    "disposition": "Same-day review for increasing sedation; call 000 for unresponsiveness or severe respiratory depression unless an agreed comfort-focused plan directs otherwise."
+   },
+   {
+    "tier": "common",
+    "condition": "Symptomatic anaemia",
+    "features": "Fatigue with exertional breathlessness, palpitations or pallor.",
+    "discriminator": "A new fall in haemoglobin alongside symptoms supports a contribution from anaemia.",
+    "tests": "FBC; iron studies if iron deficiency is suspected and treatment is appropriate.",
+    "expected": "Low haemoglobin; low ferritin supports iron deficiency.",
+    "management": "Treat the identified cause where appropriate; consider oral iron for confirmed iron deficiency or transfusion for burdensome symptoms after discussing expected benefit and burden.",
+    "disposition": "GP or palliative review within days; urgent assessment for active major bleeding, chest pain or severe breathlessness."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration / poor oral intake",
+    "features": "Reduced intake or fluid loss with thirst, dry mouth, dizziness or reduced urine output.",
+    "discriminator": "Recent vomiting, diarrhoea or inability to drink supports volume depletion.",
+    "tests": "Clinical assessment; electrolytes and renal function if results will change management.",
+    "expected": "Postural symptoms or signs of volume depletion; possible raised urea and creatinine.",
+    "management": "Offer small frequent drinks and mouth care; address the cause. Consider a time-limited fluid trial if likely to improve comfort and consistent with goals.",
+    "disposition": "Same-day review if unable to drink or markedly dizzy; urgent assessment for shock, tailored to the care plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypoactive delirium",
+    "features": "Acute fluctuating inattention with reduced activity, withdrawal or drowsiness.",
+    "discriminator": "Change from baseline attention and awareness distinguishes delirium from stable fatigue.",
+    "tests": "Clinical assessment including attention and collateral history; targeted tests for triggers.",
+    "expected": "Acute or fluctuating impaired attention and awareness.",
+    "management": "Provide a calm familiar environment, address distress and assess reversible precipitants in line with goals.",
+    "disposition": "Same-day GP or palliative assessment; emergency assessment for sudden severe altered consciousness if consistent with the care plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Steroid myopathy",
+    "features": "Gradual, usually painless proximal weakness after prolonged corticosteroid exposure.",
+    "discriminator": "Difficulty rising from a chair or climbing steps with relatively preserved sensation.",
+    "tests": "Clinical strength assessment; creatine kinase if needed to assess alternative muscle disease.",
+    "expected": "Symmetrical proximal weakness; creatine kinase is often normal.",
+    "management": "Review the corticosteroid indication and reduce gradually if safe; support function with physiotherapy.",
+    "disposition": "GP or palliative review within 1 week; do not stop prolonged steroids abruptly."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paraneoplastic neuromuscular syndrome",
+    "features": "Subacute proximal weakness, sometimes with dry mouth or reduced reflexes.",
+    "discriminator": "In Lambert–Eaton syndrome, strength can transiently improve after repeated contraction.",
+    "tests": "Neurological assessment and specialist-directed nerve conduction studies, including repetitive stimulation.",
+    "expected": "An incremental muscle response on high-frequency stimulation supports Lambert–Eaton syndrome.",
+    "management": "Discuss investigation and cancer-directed or neurological treatment with specialists according to goals.",
+    "disposition": "Prompt neurology referral; urgent assessment for swallowing or breathing weakness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Superior vena cava obstruction",
+    "features": "Facial or neck swelling, venous distension and breathlessness, often worse when lying flat.",
+    "discriminator": "Upper-body swelling and prominent chest wall veins point to impaired venous drainage.",
+    "tests": "Contrast CT of the chest if consistent with goals and appropriate to renal function.",
+    "expected": "Superior vena cava compression or obstruction.",
+    "management": "Keep the patient upright and urgently discuss cancer-directed treatment or venous stenting with the treating team.",
+    "disposition": "Same-day oncology or hospital assessment; call 000 for stridor, severe breathlessness or altered consciousness unless the care plan directs otherwise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypercalcaemia of malignancy",
+    "features": "Thirst, constipation, nausea, polyuria and increasing lethargy or confusion.",
+    "discriminator": "New neurocognitive symptoms with elevated calcium require urgent attention.",
+    "tests": "Albumin-adjusted calcium and renal function.",
+    "expected": "Calcium above the laboratory reference range, sometimes with renal impairment.",
+    "management": "Arrange hydration and consideration of intravenous antiresorptive treatment according to severity, renal function and goals.",
+    "disposition": "Same-day assessment for symptomatic hypercalcaemia; ED for severe symptoms if hospital treatment is consistent with goals."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal insufficiency",
+    "features": "Profound fatigue, nausea, postural dizziness or hypotension after immunotherapy or corticosteroid withdrawal.",
+    "discriminator": "Acute hypotension or vomiting suggests adrenal crisis.",
+    "tests": "Cortisol, ACTH, electrolytes and glucose if feasible before treatment.",
+    "expected": "Low cortisol; hyponatraemia or hypoglycaemia may be present.",
+    "management": "For suspected crisis, give hydrocortisone 100 mg IV or IM immediately and arrange emergency fluids and further treatment; do not delay treatment for blood tests.",
+    "disposition": "Call 000 for suspected crisis unless an agreed comfort-focused plan directs otherwise; urgent endocrine and palliative input."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord compression",
+    "features": "New or progressive back pain with leg weakness, altered sensation or bladder or bowel dysfunction.",
+    "discriminator": "New neurological deficit in a person with cancer is an oncological emergency.",
+    "tests": "Urgent whole-spine MRI and neurological examination.",
+    "expected": "MRI showing spinal canal compression by tumour.",
+    "management": "Minimise spinal movement if instability is suspected; urgently discuss dexamethasone and definitive treatment with the oncology or spinal team.",
+    "disposition": "Immediate ED or specialist emergency pathway if consistent with goals; call 000 when safe transport is not otherwise possible."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Major depressive disorder",
+    "features": "Persistent depressed mood or anhedonia, hopelessness or feelings of worthlessness.",
+    "discriminator": "Pervasive loss of pleasure and self-worth are more informative than fatigue alone in advanced illness.",
+    "tests": "Clinical mental health and suicide-risk assessment; a validated screening tool may support assessment.",
+    "expected": "Depressive symptoms and associated impairment on clinical assessment.",
+    "management": "Offer psychological support and consider an antidepressant for diagnosed depression in light of prognosis, preferences and likely time to benefit.",
+    "disposition": "Review within 1 week; same-day mental health assessment for suicidal intent or inability to stay safe."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue with cold intolerance, constipation, dry skin or slowed thinking, particularly after neck irradiation or immunotherapy.",
+    "discriminator": "Central hypothyroidism can follow immunotherapy and may coexist with adrenal insufficiency.",
+    "tests": "TSH and free T4.",
+    "expected": "Low free T4 with high TSH in primary disease; low free T4 with low or inappropriately normal TSH in central disease.",
+    "management": "Consider levothyroxine replacement; if central disease is suspected, assess and treat adrenal insufficiency first with endocrine advice.",
+    "disposition": "GP review within 1 week; urgent endocrine discussion if central dysfunction or adrenal insufficiency is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Urinary tract infection",
+    "features": "New urinary symptoms or fever with functional decline; older patients may present with delirium.",
+    "discriminator": "New dysuria, frequency, fever or flank pain supports infection; fatigue or bacteriuria alone does not establish symptomatic UTI.",
+    "tests": "Urinalysis and urine culture when symptomatic and treatment would be considered.",
+    "expected": "Pyuria and growth of a urinary pathogen support infection in a compatible clinical context.",
+    "management": "Offer fluids as tolerated and select an antibiotic using local guidance, culture results, renal function and goals of care.",
+    "disposition": "Same-day review for systemic illness or delirium; ED for suspected sepsis if consistent with goals."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "dexamethasone",
+    "dose": "2–4 mg",
+    "route": "oral",
+    "frequency": "each morning",
+    "duration": "Short trial, typically 7–14 days, for selected patients with advanced cancer",
+    "adverse": "Insomnia, agitation, hyperglycaemia, infection and proximal weakness.",
+    "contraindications": "Assess risks carefully with active infection, psychosis, uncontrolled diabetes or peptic ulcer disease.",
+    "monitoring": "Review benefit, sleep, mood and glucose within 1 week; plan cessation and assess tapering needs if there has been prior prolonged steroid use.",
+    "source": "Therapeutic Guidelines: Palliative Care; Australian Medicines Handbook."
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise for confirmed iron deficiency and goals of care.",
+    "adverse": "Constipation, nausea and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Tolerance and haemoglobin response; reassess iron studies as clinically appropriate.",
+    "source": "Australian Medicines Handbook."
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg",
+    "route": "IV or IM",
+    "frequency": "Immediately for suspected adrenal crisis",
+    "duration": "Initial emergency dose; subsequent treatment in hospital.",
+    "adverse": "Hyperglycaemia and fluid retention.",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis while awaiting tests.",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response.",
+    "source": "Therapeutic Guidelines: Endocrinology; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, unresponsiveness, suspected adrenal crisis or major bleeding, unless an agreed comfort-focused plan directs otherwise.",
+    "New back pain with leg weakness or bladder or bowel changes needs immediate assessment for cord compression.",
+    "Sudden severe confusion or a rapid neurological decline needs emergency assessment in line with goals of care."
+   ],
+   "amber": [
+    "Contact the GP or palliative team the same day for increasing drowsiness, new confusion, fever, inability to drink, or rapidly worsening weakness.",
+    "Report steroid-related agitation, insomnia or marked thirst, and worsening constipation or breathlessness."
+   ],
+   "green": [
+    "Record fatigue severity and its effect on a meaningful activity; pace tasks and rest before exhaustion.",
+    "Agree on a named contact and after-hours plan, including what to do if hospital transfer is not wanted."
+   ]
+  },
+  "pearls": [
+   "Choose investigations according to symptoms, expected benefit and the person's goals; severe fatigue alone does not mandate a comfort-only approach.",
+   "Fatigue is often multifactorial. Look for reversible causes without assuming that every abnormal result is responsible.",
+   "Dexamethasone may provide short-term benefit for selected people with advanced cancer; stop an ineffective trial safely and avoid describing it as a general tonic.",
+   "Psychostimulants are not routine treatment for cancer-related fatigue; discuss refractory cases with specialist palliative care."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypoactive delirium, Opioid-induced somnolence, Urinary tract infection",
+    "clue": "Ask carers about an acute change in attention or alertness and review sedating medicines; investigate UTI when there are compatible symptoms or signs."
+   }
+  ]
+ }
 }

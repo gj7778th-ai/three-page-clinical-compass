@@ -1,0 +1,52 @@
+{
+ "osce": [
+  {
+   "title": "A wound from the garden",
+   "alignment": "Procedural skills and emergency: wound assessment, foreign body, irrigation and tetanus prophylaxis",
+   "scenario": "You are the GP in a busy clinic. Leanne, a 52-year-old woman, presents after slipping while pruning roses in her backyard an hour ago and landing on a broken garden stake. She has a 3 cm puncture-laceration on the lateral lower leg with mud on the skin. She has type 2 diabetes treated with metformin. Observations are normal. A dressing pack, saline, local anaesthetic and sutures are available; X-ray is on site. You have 8 minutes to examine the wound, explain your management and complete the key steps.",
+   "candidate_task": "Examine the wound, describe your management to Leanne and the examiner, and answer the examiner's questions.",
+   "simulated_patient_opening": "Doctor, I have a wound. It's just a scratch from the garden, really.",
+   "actor_prompts": [
+    "If asked what she fell on, say an old wooden stake that splintered.",
+    "If asked about tetanus, say she cannot remember her last injection.",
+    "If the candidate has not looked inside the wound, the examiner asks: 'What might still be in this wound and how would you find it?'",
+    "If the candidate has not cleaned the wound, the examiner asks: 'What will you do before deciding to close it?'",
+    "If the candidate has not discussed tetanus, the examiner asks: 'Is there anything else this wound needs?'"
+   ],
+   "lab_report": {
+    "title": "X-ray right lower leg",
+    "rows": [
+     [
+      "Finding",
+      "No radio-opaque foreign body; no fracture"
+     ],
+     [
+      "Comment",
+      "Wood is usually radiolucent; ultrasound advised if a foreign body is suspected"
+     ]
+    ]
+   },
+   "examiner_rubric": [
+    "Takes a focused history: mechanism (splintered wooden stake), contamination, diabetes, allergies.",
+    "Asks about possible retained foreign body and explores the wound base; recognises wood is radiolucent and requests ultrasound after a normal X-ray.",
+    "Performs or describes distal neurovascular examination.",
+    "Irrigates copiously with saline or potable water and debrides devitalised tissue under local anaesthetic.",
+    "Leaves a puncture/contaminated wound open or uses delayed primary closure rather than tight primary suturing.",
+    "Asks tetanus history; gives tetanus-containing vaccine and tetanus immunoglobulin 250 IU IM because the history is unknown and the wound is tetanus-prone.",
+    "Considers antibiotics given diabetes and contamination (e.g. cefalexin 500 mg 6-hourly for 5 days).",
+    "Checks glucose control and arranges wound review in 24\u201348 hours; safety-nets for infection and tetanus symptoms."
+   ],
+   "model_answer_brief": "Splintered wooden stake puncture in a person with diabetes: explore for foreign body; X-ray will miss wood, so arrange ultrasound. Irrigate copiously, debride, leave open or delayed closure. Unknown tetanus history with a tetanus-prone wound: tetanus-containing vaccine plus tetanus immunoglobulin 250 IU IM, then complete the course. Consider cefalexin; review in 24\u201348 h with safety-netting.",
+   "critical_errors": [
+    "Does not inspect or probe the puncture track for wooden splinter, or accepts a normal X-ray without ultrasound for radiolucent wood.",
+    "Closes the puncture without saline lavage and debridement of mud.",
+    "Omits the immunisation question, so no vaccine booster and no immunoglobulin is offered."
+   ],
+   "timing": "8 minutes",
+   "difficulty": "difficult",
+   "topic": "Wound and laceration management",
+   "source": "Owner-requested station (development)",
+   "review": "AI-drafted, unreviewed"
+  }
+ ]
+}

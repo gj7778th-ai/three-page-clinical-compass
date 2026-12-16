@@ -369,6 +369,34 @@
   {
    "group": "Patients with Co-occurring Mental Illness",
    "advice": "A psychiatric diagnosis (e.g. bipolar, schizophrenia, major depression) does NOT automatically invalidate legal capacity. However, if refusal is directly motivated by an active delusion or depressive nihilism, capacity is vitiated; evaluate under relevant State Mental Health Act."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Parents or guardians usually make treatment decisions, but refusal of essential care may require urgent senior, child protection or legal advice under state or territory law. In an emergency, treat in accordance with applicable law while seeking advice."
+  },
+  {
+   "group": "Children",
+   "advice": "Involve the child in discussions at a level appropriate to their development and assess whether they can understand the proposed decision. If parental refusal places the child at serious risk, seek senior, child protection or legal advice promptly."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity for the specific decision rather than relying on age alone, and offer a confidential discussion. The effect of a capable minor’s refusal and the role of parents or courts vary by jurisdiction; seek legal advice for high-stakes decisions."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "A pregnant or breastfeeding patient with decision-making capacity can refuse recommended treatment. Discuss implications for the patient and baby, reasonable alternatives and a safety plan without coercion."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Explore whether travel, cost, limited services or concerns about confidentiality contribute to refusal. Offer feasible alternatives such as telehealth, local follow-up or transport support, and agree on what to do if symptoms worsen."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Support decision-making with accessible information, communication aids and adequate time, involving a trusted supporter if the patient wishes. Do not presume incapacity from disability; if capacity is lacking, follow the applicable substitute decision-making framework."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Offer an affirming, confidential discussion and ask whether previous discrimination or concerns about disclosure affect the patient’s treatment choices. Respect their choice of support person and offer an appropriate alternative clinician or service if requested."
   }
  ],
  "patientEducation": [
@@ -756,5 +784,190 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Which recommendation are you declining, and is your decision about all or only part of it?"
+   },
+   {
+    "step": "Explore",
+    "ask": "What matters most to you in making this decision, and what support would help?"
+   },
+   {
+    "step": "Agree",
+    "ask": "What ongoing care, follow-up and communication would you be willing to consider?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Autonomy and informed refusal",
+    "need": "Ensure the patient understands the recommendation, reasonable alternatives and material consequences of refusal.",
+    "solution": "Use plain language and teach-back; respect a capable adult’s voluntary refusal, subject to applicable law."
+   },
+   {
+    "issue": "Supported decision-making",
+    "need": "Avoid assuming incapacity because a decision seems unwise or because of disability or diagnosis.",
+    "solution": "Offer an interpreter, accessible information, communication aids, time and a chosen support person."
+   },
+   {
+    "issue": "Potential pressure",
+    "need": "Understand whether the decision reflects the patient’s own wishes.",
+    "solution": "Offer a private conversation and discuss safe support options without assuming coercion."
+   },
+   {
+    "issue": "Jurisdiction and emergency authority",
+    "need": "The existing sheet overstates when emergency treatment may proceed and treats capacity rules as uniform.",
+    "solution": "Check applicable state or territory law, any valid and applicable advance directive, and decision-maker authority; seek urgent senior or legal advice when uncertain."
+   },
+   {
+    "issue": "Unverified and prescriptive sheet content",
+    "need": "The existing sheet includes unsupported diagnostic performance figures and potentially unsafe blanket alternative-care claims.",
+    "solution": "Remove unverified figures and have clinical content independently reviewed; do not assume an alternative is appropriate merely because recommended care is refused."
+   },
+   {
+    "issue": "Consent documentation",
+    "need": "A signed refusal form does not replace an informed discussion and is not universally mandatory.",
+    "solution": "Record the discussion and decision contemporaneously; document any form offered or declined."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed choice",
+    "detail": "Explain relevant options and material risks in a way the patient can understand, and respect their decisions.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Provide respectful, accessible care",
+    "detail": "Support participation, privacy and involvement of people the patient chooses.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Maintain records and continuity",
+    "detail": "Keep accurate records of the discussion, decision, agreed plan and follow-up; do not abandon the patient because of refusal.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Apply local decision-making law",
+    "detail": "When capacity is lacking or disputed, check applicable advance directive, substitute decision-maker and emergency provisions rather than assuming a uniform national rule.",
+    "source": "Relevant state or territory legislation and local health service policy"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Decision",
+    "q": "What exactly have you decided not to accept, and is there anything in the proposed plan you would still consider?",
+    "why": "Defines the scope of refusal."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you decide this, and has your view changed since the recommendation was first discussed?",
+    "why": "Clarifies the course and whether the decision is settled."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what is being recommended and why?",
+    "why": "Identifies gaps in understanding."
+   },
+   {
+    "area": "Consequences",
+    "q": "What is your understanding of the possible benefits, risks and consequences of declining?",
+    "why": "Checks whether the decision is informed."
+   },
+   {
+    "area": "Values",
+    "q": "What matters most to you when weighing these options?",
+    "why": "Identifies the patient’s priorities."
+   },
+   {
+    "area": "Concerns",
+    "q": "Which parts of the recommendation worry you most, and what experiences or information have shaped those concerns?",
+    "why": "Identifies concerns that may be addressed."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Do cost, travel, work, caring responsibilities or access affect what you can accept?",
+    "why": "Identifies remediable barriers."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an accredited interpreter, different format, more time or a communication aid help you decide?",
+    "why": "Supports an accessible discussion."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "Would you like to speak privately? Do you feel able to make this choice without pressure from anyone?",
+    "why": "Explores freedom from coercion."
+   },
+   {
+    "area": "Support",
+    "q": "Is there someone you want involved in the discussion, or anyone you do not want involved?",
+    "why": "Respects preferences and confidentiality."
+   },
+   {
+    "area": "Alternatives",
+    "q": "What other approaches or forms of support would you be willing to discuss, if appropriate?",
+    "why": "Opens a discussion about feasible ongoing care."
+   },
+   {
+    "area": "Future planning",
+    "q": "Have you documented your wishes or appointed someone to make decisions if you cannot do so later?",
+    "why": "Identifies relevant planning documents."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What follow-up would you accept, and how would you prefer us to contact you?",
+    "why": "Supports continuity on agreed terms."
+   },
+   {
+    "area": "Reconsideration",
+    "q": "What, if anything, might make you want to revisit this decision, and what would help you do that?",
+    "why": "Keeps the door open without pressure."
+   }
+  ],
+  "sampleWording": [
+   "I respect that this is your decision. Can you tell me what matters most to you about it?",
+   "I remain concerned about the risks we discussed, but refusing this recommendation does not mean we will stop caring for you.",
+   "You can change your mind or ask for another discussion at any time."
+  ],
+  "documents": [
+   "Contemporaneous record of the recommendation, information discussed, patient’s understanding and stated reasons, decision and agreed follow-up.",
+   "Relevant advance care directive or appointment document, if available; check validity and applicability under local law.",
+   "Any refusal form offered or completed; a form does not replace documentation of the discussion."
+  ],
+  "actions": [
+   {
+    "action": "Clarify the refusal, explain material consequences and offer decision-making support.",
+    "who": "GP and patient",
+    "when": "During the discussion"
+   },
+   {
+    "action": "Agree on feasible ongoing care, review arrangements and how to seek urgent help.",
+    "who": "GP and patient",
+    "when": "Before the consultation ends"
+   },
+   {
+    "action": "Document the discussion and communicate the agreed plan to others only with appropriate consent or authority.",
+    "who": "GP",
+    "when": "Contemporaneously"
+   },
+   {
+    "action": "Seek senior, medical defence or legal advice on a high-stakes impasse or uncertain legal authority.",
+    "who": "GP",
+    "when": "Promptly; urgently if the decision cannot safely wait"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate deterioration or an urgent threat to life: initiate the appropriate emergency pathway while respecting applicable law and known wishes.",
+   "Concern about immediate self-harm risk: arrange urgent clinical assessment and safety support.",
+   "Uncertainty about decision-making capacity for this decision: arrange a supported, decision-specific clinical assessment and seek advice as needed.",
+   "Concern about coercion, abuse or a child at serious risk: arrange appropriate safeguarding and urgent senior or legal advice."
+  ]
  }
 }

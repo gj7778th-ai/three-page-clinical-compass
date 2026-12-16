@@ -9,7 +9,7 @@ export function topicMeta(id: string) {
   const seq = Number(id.replace(/^(PR|S)/, ""));
   for (const c of isPr ? procedures : skills) {
     const t = c.topics.find((x) => x.seq === seq);
-    if (t) return { title: t.t, chapter: c.name, part: isPr ? "Part 4 – Practical Procedures" : "Part 3 – Clinical Skills, Investigations, Tools & Guides" };
+    if (t) return { title: t.t, chapter: c.name, part: isPr ? "Part 3 – Practical Procedures and Skin Surgery and Treatments in General Family Practice" : "Part 4 – Clinical Skills, Investigations, Tools & Guides" };
   }
   return null;
 }

@@ -21,9 +21,10 @@ export type Poster = {
   findings: { f: string; icon: string; img?: string; sig: string; lr?: string }[];
   presentations: { t: string; q: string }[];
   ddx: string[]; tests: string[]; redFlags: string[];
+  plates?: { src: string; caption: string }[];
 };
 
-export const POSTERS: Record<string, Poster> = {
+const BASE_POSTERS: Record<string, Poster> = {
   cvs: {
     title: "Cardiovascular System (CVS)", icon: "❤️",
     history: [
@@ -144,3 +145,6 @@ export const POSTERS: Record<string, Poster> = {
     redFlags: ["Peritonitis, haemodynamic instability", "GI bleed (haematemesis, melaena)", "Painless jaundice, weight loss", "Dysphagia, persistent vomiting", "Iron deficiency anaemia in men/postmenopausal women", "Suspected AAA, ectopic pregnancy, ischaemic bowel"],
   },
 };
+
+import { EXTRA_POSTERS, PLATES } from "./extra";
+export const POSTERS: Record<string, Poster> = Object.fromEntries(Object.entries({ ...BASE_POSTERS, ...EXTRA_POSTERS }).map(([k, v]) => [k, PLATES[k] ? { ...v, plates: PLATES[k] } : v]));

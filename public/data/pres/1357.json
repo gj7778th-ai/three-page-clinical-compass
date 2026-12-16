@@ -401,6 +401,18 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Be alert to barriers, mistrust from past experiences, and the need for culturally safe, accurate documentation and advocacy."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child’s function using age-appropriate milestones and, with appropriate consent, relevant information from carers or school. Do not overstate impairment, even if the child or a carer requests it."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to understand the report and discuss confidentiality and who will receive it. Record their actual functional limitations rather than exaggerating them."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited access to specialists or functional assessments may leave gaps in the evidence. Document the available findings and their limitations accurately, and consider telehealth or local allied health input where feasible."
   }
  ],
  "patientEducation": [
@@ -715,5 +727,177 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What report is needed, by whom, for what purpose and by when?"
+   },
+   {
+    "step": "Understand",
+    "ask": "Which wording is being requested, and what outcome or concern is behind it?"
+   },
+   {
+    "step": "Agree",
+    "ask": "Explain the limits of an accurate report, its proposed recipient, consent and any fee."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What has the insurer asked the GP to address, and can we look at the request together?",
+    "why": "Defines the report’s scope."
+   },
+   {
+    "area": "Wording",
+    "q": "What exactly would you like me to say differently, and why?",
+    "why": "Distinguishes clarification from misrepresentation."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the report due, and has the insurer allowed an extension?",
+    "why": "Plans a realistic response."
+   },
+   {
+    "area": "Claim",
+    "q": "What type of insurance claim is this, and what decision is the report intended to inform?",
+    "why": "Identifies the report’s purpose."
+   },
+   {
+    "area": "Outcome",
+    "q": "What are you hoping will happen if the report supports your claim?",
+    "why": "Identifies practical needs."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you been told the insurer needs, and is any part of the process unclear?",
+    "why": "Addresses misunderstanding."
+   },
+   {
+    "area": "Function",
+    "q": "Which everyday, work or study tasks do you want described, including changes over time and on better and worse days?",
+    "why": "Supports a balanced functional account."
+   },
+   {
+    "area": "Evidence",
+    "q": "What existing reports or records do you think explain your limitations, and may we review them?",
+    "why": "Identifies relevant evidence."
+   },
+   {
+    "area": "Previous decisions",
+    "q": "Has a report or claim decision previously overlooked or misstated something important to you?",
+    "why": "Finds potentially correctable omissions."
+   },
+   {
+    "area": "Pressure",
+    "q": "Has anyone suggested wording or pressured or threatened you about this claim?",
+    "why": "Identifies coercion."
+   },
+   {
+    "area": "Consequences",
+    "q": "What would happen for you financially, at work or at home if the claim were delayed or declined?",
+    "why": "Identifies support needs."
+   },
+   {
+    "area": "Disclosure",
+    "q": "Who do you understand will receive the report, and what information are you comfortable sharing?",
+    "why": "Clarifies consent and privacy concerns."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, accessible information or a trusted support person help you discuss the report?",
+    "why": "Supports informed participation."
+   },
+   {
+    "area": "Support",
+    "q": "Would you like help finding independent insurance, legal or financial advice?",
+    "why": "Offers lawful practical support."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Requested exaggeration",
+    "need": "Maintain honesty without assuming fraudulent intent.",
+    "solution": "Decline misleading wording and offer an accurate, balanced report."
+   },
+   {
+    "issue": "Uncertain or fluctuating limitations",
+    "need": "Avoid unsupported absolutes and distinguish sources.",
+    "solution": "Attribute patient-reported limitations, describe variability and state the basis and limits of any opinion."
+   },
+   {
+    "issue": "Pressure or vulnerability",
+    "need": "Understand financial, interpersonal and safety concerns.",
+    "solution": "Offer a private discussion and appropriate support; defer the report if necessary."
+   },
+   {
+    "issue": "Existing sheet contains unsupported credibility claims",
+    "need": "Avoid treating inconsistency as proof of deception.",
+    "solution": "Remove the unsubstantiated claim of high specificity and avoid diagnostic labels based on claim behaviour."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be honest and accurate",
+    "detail": "Do not sign a report known to be false or misleading; identify relevant limitations and uncertainty.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Clarify consent, recipient and scope before disclosure; seek advice if a legal request or exception applies.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Keep records",
+    "detail": "Record the request, response, consent and basis for the report factually and without accusatory language.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I want to support your claim, but I cannot write something I believe is inaccurate. I can describe your reported difficulties, relevant records and my opinion, including any uncertainty.",
+   "You have told me that your ability varies from day to day. With your permission, I can include that and explain the information available to me."
+  ],
+  "documents": [
+   "Insurer’s request and report form, including deadline and intended recipient",
+   "Relevant existing reports and records, with permission to obtain them where needed",
+   "Consent and agreed scope of disclosure",
+   "Final report and a record of what was sent and to whom"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, deadline, recipient, consent and any report fee.",
+    "who": "GP and patient",
+    "when": "Before preparing the report"
+   },
+   {
+    "action": "Decline inaccurate wording and offer a balanced report within the GP’s knowledge and expertise.",
+    "who": "GP",
+    "when": "At the consultation"
+   },
+   {
+    "action": "Review relevant existing records and identify gaps or the need for an independent opinion.",
+    "who": "GP, with patient permission where needed",
+    "when": "Before finalising the report"
+   },
+   {
+    "action": "Offer legal, financial or advocacy support if wanted; seek medico-legal advice about disputed obligations.",
+    "who": "GP and patient",
+    "when": "As needed"
+   },
+   {
+    "action": "Document the discussion and arrange follow-up if the report is deferred.",
+    "who": "GP",
+    "when": "After the consultation"
+   }
+  ],
+  "switchToClinical": [
+   "If immediate safety concerns or severe distress arise, pause the administrative task and arrange appropriate urgent support; call 000 for immediate danger."
+  ]
  }
 }

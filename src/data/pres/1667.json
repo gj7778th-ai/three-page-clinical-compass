@@ -346,6 +346,18 @@
   {
    "group": "Residential Aged Care Facility (RACF) Residents",
    "advice": "Red flags include unpaid residential care fees, empty facility trust accounts, inability to afford podiatry or hairdressing, and threats by family to withdraw resident if fees are pursued."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services and close community networks may make confidential disclosure difficult. Offer a private consultation and, where safe, telehealth access to elder abuse or legal support services."
+  },
+  {
+   "group": "People with disability",
+   "advice": "A carer’s control over communication, transport or banking can increase vulnerability to financial exploitation. Use accessible communication and supported decision-making, assess capacity for the specific financial decision, and speak with the patient privately."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Fear of being outed or discrimination may deter disclosure, particularly if an alleged perpetrator controls care or finances. Ask privately about trusted people, including chosen family, and seek consent before sharing information about identity or relationships."
   }
  ],
  "patientEducation": [
@@ -711,5 +723,356 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Financial abuse by a trusted person, Legitimate intergenerational gifting or family accommodation agreement",
+   "clue": "Ask how the person understands the arrangement and whether sharing is voluntary; offer culturally safe support without assuming kinship obligations are abuse.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Financial abuse by a trusted person",
+   "clue": "If language support is needed, offer an independent credentialed interpreter for the private interview rather than relying on a relative.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Financial abuse by a trusted person",
+   "clue": "Limited local anonymity may affect disclosure; agree on a confidential contact method and offer remote advocacy where safe.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who controls your money, and can you buy what you need without asking permission?",
+    "answers": [
+     {
+      "answer": "Someone restricts access or takes money without agreement",
+      "pointsTo": "Financial abuse by a trusted person",
+      "why": "Loss of control or unauthorised use warrants private assessment."
+     },
+     {
+      "answer": "I chose to give money and can change the arrangement",
+      "pointsTo": "Legitimate intergenerational gifting or family accommodation agreement",
+      "why": "An informed, voluntary decision is not abuse merely because others disagree."
+     }
+    ]
+   },
+   {
+    "q": "Have you sent money or provided account access to someone who contacted you online or by phone?",
+    "answers": [
+     {
+      "answer": "Yes, especially after a request for secrecy or urgent payment",
+      "pointsTo": "External scam or identity theft",
+      "why": "Urgent bank contact may limit further loss."
+     }
+    ]
+   },
+   {
+    "q": "Have you forgotten bills or found it harder to manage familiar financial tasks?",
+    "answers": [
+     {
+      "answer": "Yes, with progressive memory or everyday functioning problems",
+      "pointsTo": "Cognitive decline with financial disorganisation",
+      "why": "Assess cognition and the specific financial decision without assuming incapacity."
+     }
+    ]
+   },
+   {
+    "q": "Are you afraid to go home, or has anyone threatened or hurt you?",
+    "answers": [
+     {
+      "answer": "Yes, and I am in immediate danger",
+      "pointsTo": "Severe domestic and family violence",
+      "why": "Immediate safety takes priority over financial investigation."
+     }
+    ]
+   },
+   {
+    "q": "Have these difficulties left you feeling that life is not worth living or thinking of ending your life?",
+    "answers": [
+     {
+      "answer": "Yes, with intent or a plan",
+      "pointsTo": "Acute suicidal crisis",
+      "why": "Immediate safety assessment and emergency care are required."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Private access",
+    "q": "Can we speak privately, and is it safe for us to contact you about this appointment?",
+    "why": "Enables disclosure and reduces the risk of interception or retaliation."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a problem with money, and has it changed recently?",
+    "why": "Establishes timing, escalation and potential triggers."
+   },
+   {
+    "area": "Financial autonomy",
+    "q": "Who holds your cards, PINs and passwords, and can you see your statements and decide how your money is spent?",
+    "why": "Identifies loss of access or control."
+   },
+   {
+    "area": "Transactions",
+    "q": "Have you noticed withdrawals, transfers, debts or missing belongings that you did not understand or agree to?",
+    "why": "Identifies specific transactions for investigation."
+   },
+   {
+    "area": "Documents and property",
+    "q": "Have you signed a power of attorney, loan, property transfer, will or care agreement recently, and did an independent adviser explain it to you alone?",
+    "why": "Identifies potentially misunderstood or coerced transactions."
+   },
+   {
+    "area": "Voluntary arrangements",
+    "q": "What did you agree to give or pay, what did you expect in return, and can you change your mind?",
+    "why": "Distinguishes voluntary arrangements from pressure or unmet care promises."
+   },
+   {
+    "area": "Coercion and isolation",
+    "q": "Has anyone pressured, threatened or frightened you about money, housing or care, or stopped you seeing others?",
+    "why": "Identifies coercive control and escalating danger."
+   },
+   {
+    "area": "Essentials and impact",
+    "q": "Can you afford and obtain food, heating, transport and your medicines? What have you gone without?",
+    "why": "Identifies immediate deprivation and clinical consequences."
+   },
+   {
+    "area": "Scams",
+    "q": "Has anyone contacted you by phone, message or online asking for transfers, gift cards, identity details or remote computer access?",
+    "why": "Identifies fraud and time-sensitive account compromise."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you had difficulty remembering payments, understanding statements or managing tasks that were previously familiar?",
+    "why": "Identifies possible cognitive change affecting financial decisions."
+   },
+   {
+    "area": "Mood and behaviour",
+    "q": "Have you been persistently low or lost interest, or had a period of unusually high energy, little sleep and uncharacteristic spending?",
+    "why": "Identifies depression or mania as contributors to financial difficulty."
+   },
+   {
+    "area": "Gambling",
+    "q": "Have gambling or betting losses contributed to the shortfall, and have you felt unable to stop?",
+    "why": "Identifies a potentially concealed cause of financial loss."
+   },
+   {
+    "area": "Suicide and physical safety",
+    "q": "Has anyone hurt you, and have you thought about ending your life? If so, do you have a plan or access to means?",
+    "why": "Identifies urgent physical and mental health risks."
+   },
+   {
+    "area": "Preferences and support",
+    "q": "What would you like help with, who do you trust independently of the person involved, and is there a safe way to contact you?",
+    "why": "Supports a patient-directed and confidential safety plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private history and decision-specific capacity assessment",
+    "why": "Assess the person's understanding, retention, weighing and communication about the particular financial decision, with appropriate support.",
+    "positive": "Specific difficulty understanding or weighing the relevant decision despite support; document the decision, findings and timing.",
+    "changes": "Seek specialist capacity advice when uncertain and consider jurisdiction-specific safeguarding options. A cognitive score alone does not establish incapacity."
+   },
+   {
+    "test": "Targeted cognitive assessment",
+    "why": "When progressive memory or functional change is reported, assess cognition with an appropriate tool and collateral, with consent where possible.",
+    "positive": "Impairment consistent with the reported cognitive and functional difficulties.",
+    "changes": "Investigate cognitive impairment and consider geriatric assessment; do not use a score alone to determine financial capacity."
+   },
+   {
+    "test": "Targeted blood tests",
+    "why": "If cognitive change, poor intake or clinical illness is present, select tests such as full blood count, electrolytes, renal function, thyroid function and vitamin B12 according to the assessment.",
+    "positive": "For example, anaemia, electrolyte disturbance, abnormal thyroid function or low vitamin B12.",
+    "changes": "Treat the identified abnormality and reassess cognition and clinical status."
+   },
+   {
+    "test": "Financial records and authority documents",
+    "why": "With the patient's consent and where safe, review relevant statements, transactions and power-of-attorney documents.",
+    "positive": "Unexplained transactions, missing funds or an authority inconsistent with the patient's account.",
+    "changes": "Support contact with the bank, independent legal advice or the relevant public advocate; records are not by themselves proof of abuse."
+   },
+   {
+    "test": "Mental state and suicide risk assessment",
+    "why": "Assess mood, psychosis, suicidal thoughts, intent, plan and access to means when indicated.",
+    "positive": "Suicidal intent or plan, severe mood disturbance or psychotic symptoms.",
+    "changes": "Arrange urgent mental health assessment or emergency care according to immediate risk."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Financial abuse by a trusted person",
+    "features": "Unauthorised withdrawals, restricted access to funds or pressure to sign documents; the person involved may be family, a partner, an attorney or a paid carer.",
+    "discriminator": "The patient describes lack of agreement, fear or inability to change the arrangement; a coerced property transfer may threaten housing.",
+    "tests": "Clinical assessment; review relevant transactions and authority documents with consent where safe.",
+    "expected": "Patient account or records identify disputed transactions, control or coercion.",
+    "management": "Interview privately, document the patient's words, assess immediate safety and capacity for the relevant decision, and offer independent legal and advocacy support. Do not confront the suspected person.",
+    "disposition": "Arrange a safe GP review within 1–2 weeks, sooner if escalating; urgently contact appropriate state or territory safeguarding services when needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Cognitive decline with financial disorganisation",
+    "features": "Progressive difficulty remembering bills, locating statements or completing previously familiar banking tasks.",
+    "discriminator": "Everyday cognitive and functional decline accompanies the financial errors.",
+    "tests": "Targeted cognitive and functional assessment; clinically indicated blood tests.",
+    "expected": "Cognitive or functional impairment consistent with the history; a reversible abnormality may be identified.",
+    "management": "Support decision-making and assess capacity for the particular decision; investigate and treat identified contributors.",
+    "disposition": "GP review within 2–4 weeks; refer to geriatrics or a memory service if diagnosis or capacity is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "External scam or identity theft",
+    "features": "Unexpected transfers, gift-card purchases, disclosure of identity details or remote computer access following phone, online or romance contact.",
+    "discriminator": "A contact requests secrecy, urgent payment or access to accounts.",
+    "tests": "Clinical assessment and, with consent, review of messages or transactions.",
+    "expected": "A suspicious request or transaction consistent with the patient's account.",
+    "management": "With the patient's agreement, contact the bank fraud team immediately; offer Scamwatch and IDCARE support and secure compromised accounts.",
+    "disposition": "Same-day bank contact; GP review within 1–2 weeks for safety and wellbeing."
+   },
+   {
+    "tier": "common",
+    "condition": "Late-life depression",
+    "features": "Persistent low mood or loss of interest, reduced motivation and difficulty managing bills or daily tasks.",
+    "discriminator": "Mood and loss of interest are prominent and accompanied by functional change.",
+    "tests": "Clinical mental health assessment, including direct suicide enquiry.",
+    "expected": "Depressive symptoms and associated impairment on clinical assessment.",
+    "management": "Offer psychological support and address practical needs; consider depression treatment according to severity and patient preference.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if suicide risk or severe impairment is present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bipolar affective disorder with mania or hypomania",
+    "features": "Episodic unusually elevated or irritable mood, increased energy, reduced need for sleep and excessive spending.",
+    "discriminator": "A distinct mood and activity change accompanies the spending.",
+    "tests": "Clinical mental state assessment; investigate contributing medical causes when indicated.",
+    "expected": "Elevated or irritable mood with increased activity and impaired judgment on assessment.",
+    "management": "Assess risk, support the patient to protect finances and arrange urgent psychiatric assessment.",
+    "disposition": "Same-day mental health assessment; ED if severely unwell, unsafe or unable to care for self."
+   },
+   {
+    "tier": "rare",
+    "condition": "Frontotemporal dementia",
+    "features": "Progressive early personality or behavioural change, disinhibition and loss of social judgment with reckless transactions.",
+    "discriminator": "Behavioural change is prominent early and may precede obvious memory complaints.",
+    "tests": "Cognitive and functional assessment; specialist-directed brain imaging when appropriate.",
+    "expected": "Progressive executive or behavioural impairment; imaging may show frontal or temporal atrophy.",
+    "management": "Support decision-making and assess the specific financial capacity concern; arrange specialist assessment.",
+    "disposition": "Refer to geriatrics, neurology or a memory service; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Late-onset psychosis with delusions of theft",
+    "features": "Persistent, fixed theft beliefs with other psychotic symptoms or functional deterioration.",
+    "discriminator": "A fixed belief persists despite careful assessment, but genuine theft must not be dismissed solely because psychosis is suspected.",
+    "tests": "Clinical mental state assessment and targeted assessment for medical contributors.",
+    "expected": "Delusional beliefs or other psychotic symptoms on clinical assessment.",
+    "management": "Assess safety and medical contributors; arrange specialist mental health assessment without dismissing the allegation.",
+    "disposition": "Urgent psychogeriatric or mental health referral; ED if immediate risk or inability to care for self."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe physical neglect and malnutrition",
+    "features": "Inadequate food, fluids, heating or essential medicines with weight loss, dehydration or hypothermia.",
+    "discriminator": "Current physical compromise or inability to obtain essential care.",
+    "tests": "Physical and nutritional assessment; electrolytes and renal function when clinically indicated.",
+    "expected": "Weight loss or signs of dehydration, hypothermia or illness; blood tests may show renal or electrolyte abnormalities.",
+    "management": "Provide urgent clinical treatment and arrange safe access to food, fluids and medicines.",
+    "disposition": "ED via 000 for severe dehydration, hypothermia or serious illness; otherwise same-day assessment and support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe domestic and family violence",
+    "features": "Threats, assault, confinement or strangulation associated with demands for money or property.",
+    "discriminator": "Immediate threat or recent physical assault, particularly strangulation.",
+    "tests": "Clinical assessment for injury, including strangulation-related symptoms; further investigations guided by findings.",
+    "expected": "Patient disclosure or injuries consistent with assault; injury may be absent after strangulation.",
+    "management": "Ensure privacy and immediate safety; do not confront the alleged perpetrator. Arrange emergency assessment of injuries.",
+    "disposition": "Call 000 for immediate danger or serious injury; urgent ED assessment after suspected strangulation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute suicidal crisis",
+    "features": "Suicidal thoughts after financial loss, betrayal or threatened housing, particularly with a plan or intent.",
+    "discriminator": "Current intent, access to means or inability to remain safe.",
+    "tests": "Direct clinical suicide risk assessment.",
+    "expected": "Disclosure of suicidal thoughts, plan, intent or access to means.",
+    "management": "Stay with the patient, address immediate safety and arrange emergency mental health assessment.",
+    "disposition": "Call 000 or arrange ED transfer for immediate risk; same-day mental health assessment for other significant risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Legitimate intergenerational gifting or family accommodation agreement",
+    "features": "A patient chooses to give money or property or contribute to family accommodation.",
+    "discriminator": "The person understands the relevant decision and describes it as voluntary, even if relatives disagree.",
+    "tests": "Clinical assessment of voluntariness and decision-specific capacity; document review with consent if requested.",
+    "expected": "The patient can explain the decision and its consequences without evidence of coercion.",
+    "management": "Respect the decision, offer independent legal advice and clarify expectations without assuming abuse.",
+    "disposition": "GP review within 1–2 weeks if concerns remain; routine review otherwise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gambling disorder",
+    "features": "Repeated gambling losses, concealed betting or financial shortfalls despite attempts to stop.",
+    "discriminator": "The patient identifies their own gambling as the source of losses.",
+    "tests": "Clinical assessment of gambling behaviour and its consequences.",
+    "expected": "Recurrent gambling with impaired control and financial or personal harm.",
+    "management": "Offer non-judgmental gambling counselling and patient-directed financial safeguards; assess mood and suicide risk.",
+    "disposition": "Refer to gambling support; GP review within 1–2 weeks, urgently if suicidal."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, serious injury, severe physical illness or imminent suicide risk.",
+    "Arrange urgent ED assessment after suspected strangulation, even if visible injury is absent."
+   ],
+   "amber": [
+    "Arrange same-day assessment for escalating threats, inability to obtain essentials, acute confusion or significant suicidal thoughts.",
+    "With the patient's agreement, contact the bank immediately after a suspected scam or unauthorised transaction.",
+    "Seek urgent jurisdiction-specific safeguarding advice if financial capacity is impaired and an attorney or carer is suspected of exploitation."
+   ],
+   "green": [
+    "Agree on a safe way to contact the patient and review within 1–2 weeks if concerns persist.",
+    "Offer 1800 ELDERHelp on 1800 353 331 and, where relevant, Older Persons Advocacy Network on 1800 700 600; provide details discreetly."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone using a routine, non-confrontational approach; do not assume the accompanying person is safe.",
+   "Presume capacity and support the person to decide. Capacity is specific to the decision and time; dementia or an unwise choice alone does not establish incapacity.",
+   "Record observations and the patient's exact words separately from interpretations. Financial abuse and cognitive impairment can coexist.",
+   "Consent and confidentiality remain important; check applicable state or territory law and reporting obligations rather than assuming universal mandatory reporting.",
+   "Do not order routine urine cultures or brain imaging solely because exploitation or contested capacity is suspected; investigate according to clinical indications.",
+   "Sources: RACGP White Book; RACGP Silver Book; Australian Law Reform Commission, Elder Abuse—A National Legal Response."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Financial abuse by a trusted person, Legitimate intergenerational gifting or family accommodation agreement",
+    "clue": "Ask how the person understands the arrangement and whether sharing is voluntary; offer culturally safe support without assuming kinship obligations are abuse."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Financial abuse by a trusted person",
+    "clue": "If language support is needed, offer an independent credentialed interpreter for the private interview rather than relying on a relative."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Financial abuse by a trusted person",
+    "clue": "Limited local anonymity may affect disclosure; agree on a confidential contact method and offer remote advocacy where safe."
+   }
+  ]
  }
 }

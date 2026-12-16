@@ -414,6 +414,30 @@
   {
    "group": "Immunocompromised",
    "advice": "Broaden coverage for opportunistic organisms (e.g. PJP, fungi). Low threshold for hospitalisation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently for fast breathing, poor feeding or lethargy. An infant under 3 months with a temperature of 38°C or higher needs immediate emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Viral infections are common causes; assess work of breathing, oxygen saturation and hydration. Hypoxaemia, severe respiratory distress or inability to maintain fluids warrants urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately and without judgment about smoking and vaping, and explain confidentiality and its limits. Mycoplasma pneumoniae is a possible cause of pneumonia in this age group."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members. Consider tuberculosis when symptoms are prolonged or accompanied by weight loss or night sweats, guided by individual exposure and travel history."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check oxygen saturation where possible and arrange urgent transport for hypoxaemia or severe respiratory distress. Account for travel, antibiotic availability and reliable follow-up when deciding where treatment should occur."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person's needs, involving a support person with their consent. Consider aspiration when swallowing difficulties are present, and ask about changes from the person's usual breathing and functioning."
   }
  ],
  "patientEducation": [
@@ -725,5 +749,508 @@
   "What are you worried this might be?",
   "What have you tried so far, including any antibiotics, and do you have any antibiotic allergies—what reaction did you have?",
   "If you are safe to recover at home, who could help you, and could you get urgent care if your breathing worsens?"
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you breathless at rest, unable to speak normally, confused or faint?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Severe respiratory illness or shock",
+      "why": "Immediate assessment and emergency transfer may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Did a fever and cough develop with breathlessness or pain on breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Community-acquired pneumonia",
+      "why": "The combination warrants examination and consideration of chest imaging."
+     }
+    ]
+   },
+   {
+    "q": "Did breathlessness or pleuritic pain start suddenly, or have you coughed up blood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism or another urgent chest condition",
+      "why": "These features need assessment beyond a presumptive infection diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Is your breathing worse lying flat or at night, with new ankle swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Heart failure",
+      "why": "Orthopnoea and oedema suggest congestion; pneumonia can coexist."
+     }
+    ]
+   },
+   {
+    "q": "Is wheeze triggered by exercise, allergens or viral illness, and relieved by a reliever inhaler?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma exacerbation",
+      "why": "Variable symptoms and bronchodilator response support asthma."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms follow choking, vomiting or a period of reduced consciousness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Aspiration-associated lung injury or pneumonia",
+      "why": "The event informs assessment and prevention but does not itself prove bacterial infection."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bird or livestock exposure, or exposure to cooling towers?",
+    "answers": [
+     {
+      "answer": "Birds or their droppings",
+      "pointsTo": "Psittacosis",
+      "why": "Bird exposure guides targeted testing and treatment."
+     },
+     {
+      "answer": "Livestock or birthing products",
+      "pointsTo": "Q fever",
+      "why": "Animal exposure and possible hepatitis warrant targeted assessment."
+     },
+     {
+      "answer": "Cooling tower or relevant travel",
+      "pointsTo": "Legionella pneumonia",
+      "why": "Environmental exposure can guide testing and public health action."
+     }
+    ]
+   },
+   {
+    "q": "Have cough and weight loss persisted for weeks, with night sweats or tuberculosis exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tuberculosis or lung malignancy",
+      "why": "Prolonged symptoms require investigation and appropriate infection precautions."
+     }
+    ]
+   },
+   {
+    "q": "Did the illness begin with sore throat, runny nose, myalgia or contact with someone with a respiratory virus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Influenza, COVID-19 or another viral respiratory infection",
+      "why": "Viral testing may guide precautions and treatment; bacterial coinfection remains possible."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain sharp only on breathing, without substantial breathlessness or systemic illness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pleurisy",
+      "why": "Pleuritic pain can follow viral illness, but pneumonia, pulmonary embolism and pneumothorax must be considered."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms occur with panic or rapid breathing, on exertion with pallor, or after meals and when lying down?",
+    "answers": [
+     {
+      "answer": "Panic and rapid breathing",
+      "pointsTo": "Anxiety-related hyperventilation",
+      "why": "Consider after assessing for physical causes of breathlessness."
+     },
+     {
+      "answer": "Exertional symptoms and pallor",
+      "pointsTo": "Anaemia",
+      "why": "A full blood count can identify low haemoglobin."
+     },
+     {
+      "answer": "Burning or cough after meals or when lying down",
+      "pointsTo": "Gastro-oesophageal reflux",
+      "why": "A positional or meal-related pattern supports reflux as a cough contributor."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the cough and breathing difficulty begin? Are they worsening, and did you improve before becoming unwell again?",
+    "why": "Establishes tempo and possible secondary infection."
+   },
+   {
+    "area": "Cough and sputum",
+    "q": "Is the cough dry or productive? How much sputum is there, and have you coughed up blood?",
+    "why": "Characterises the illness and identifies haemoptysis."
+   },
+   {
+    "area": "Fever",
+    "q": "Have you measured a temperature, had shaking chills or sweats, or felt unusually cold?",
+    "why": "Assesses systemic illness; fever may be absent."
+   },
+   {
+    "area": "Breathlessness and impact",
+    "q": "Are you short of breath at rest, while speaking or only on exertion? What can you no longer do compared with usual?",
+    "why": "Assesses severity and change from baseline."
+   },
+   {
+    "area": "Chest pain",
+    "q": "Where is the pain, when did it start, and is it sharp with breathing or a pressure spreading to your arm or jaw?",
+    "why": "Identifies pleuritic and potentially cardiac pain."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had a sore throat, runny nose, muscle aches, headache, vomiting or diarrhoea?",
+    "why": "Identifies associated viral and systemic features."
+   },
+   {
+    "area": "Red flags",
+    "q": "Have you fainted, become unusually drowsy or confused, noticed blue lips, or passed much less urine?",
+    "why": "Identifies possible hypoxia, shock or dehydration."
+   },
+   {
+    "area": "Intake and support",
+    "q": "Can you drink, eat and take tablets? Who can help you at home, and can you reach urgent care?",
+    "why": "Helps determine whether home treatment is feasible."
+   },
+   {
+    "area": "Cardiorespiratory history",
+    "q": "Do you have asthma, COPD, bronchiectasis or heart failure? Is there more wheeze or sputum, breathlessness lying flat, or ankle swelling?",
+    "why": "Identifies alternative or coexisting diagnoses."
+   },
+   {
+    "area": "Thromboembolism",
+    "q": "Have you had a previous clot, one-sided leg swelling, recent surgery or immobility, cancer, pregnancy or recent birth, or oestrogen treatment?",
+    "why": "Assesses pulmonary embolism risk."
+   },
+   {
+    "area": "Aspiration",
+    "q": "Have you choked on food or drink, had trouble swallowing, vomited, or recently been unconscious or heavily intoxicated?",
+    "why": "Identifies aspiration risk and need for swallowing assessment."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you had sick contacts or recent travel, or contact with birds, livestock, animal birthing products or cooling towers?",
+    "why": "Guides targeted viral and environmental testing."
+   },
+   {
+    "area": "Tuberculosis",
+    "q": "Have you had tuberculosis contact, lived or travelled in a high-incidence setting, or had prolonged cough, night sweats or weight loss?",
+    "why": "Identifies possible tuberculosis and need for precautions."
+   },
+   {
+    "area": "Risk and immunity",
+    "q": "Do you smoke or vape, drink alcohol heavily, or have diabetes, cancer, HIV or another condition affecting immunity?",
+    "why": "Assesses infection, aspiration and opportunistic infection risk."
+   },
+   {
+    "area": "Medicines and prevention",
+    "q": "Have you recently taken antibiotics or immune-suppressing medicines? What antibiotic allergies have you had and what was the reaction? Are your respiratory vaccinations current?",
+    "why": "Informs treatment selection and prevention."
+   },
+   {
+    "area": "Recurrence",
+    "q": "Have you had previous chest X-ray-confirmed pneumonia, particularly in the same part of the lung, or cough or weight loss between episodes?",
+    "why": "Raises concern for structural disease or an obstructing lesion."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Observations and pulse oximetry",
+    "why": "Assess oxygenation and severity alongside respiratory rate, blood pressure, pulse, temperature and mental state.",
+    "positive": "New hypoxaemia, hypotension or confusion indicates potentially severe illness.",
+    "changes": "Escalate urgently; interpret oxygen saturation against baseline and clinical context."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess for an infiltrate, effusion or alternative explanation.",
+    "positive": "A new focal infiltrate supports pneumonia; pleural fluid suggests a possible complication.",
+    "changes": "Guide treatment and referral; an early or normal film does not always exclude pneumonia."
+   },
+   {
+    "test": "FBC, electrolytes, urea and creatinine",
+    "why": "Assess systemic illness, renal function and complications when clinically indicated.",
+    "positive": "Renal impairment or marked biochemical disturbance may indicate greater illness severity.",
+    "changes": "Inform admission decisions and medicine dosing; urea is part of CURB-65, not SMART-COP."
+   },
+   {
+    "test": "Respiratory viral PCR",
+    "why": "Consider testing for influenza, COVID-19 or RSV when results will affect treatment or infection control.",
+    "positive": "Detected viral nucleic acid supports viral infection but does not exclude bacterial coinfection.",
+    "changes": "Guide precautions and consideration of eligible antiviral treatment."
+   },
+   {
+    "test": "Sputum microscopy, culture and susceptibility",
+    "why": "Consider in severe illness, treatment failure or when a useful specimen can guide therapy.",
+    "positive": "A predominant plausible pathogen in a good-quality specimen may identify the cause.",
+    "changes": "Refine antibiotics according to susceptibility and clinical context."
+   },
+   {
+    "test": "Blood cultures and lactate",
+    "why": "Consider in hospital for severe pneumonia or suspected sepsis; obtain cultures before antibiotics if this does not delay treatment.",
+    "positive": "A relevant organism in blood supports bacteraemia; elevated lactate may indicate tissue hypoperfusion.",
+    "changes": "Guide targeted antibiotics and resuscitation. Normal lactate does not rule out sepsis."
+   },
+   {
+    "test": "Legionella testing",
+    "why": "Consider in severe pneumonia or with relevant travel, outbreak or environmental exposure.",
+    "positive": "Positive respiratory PCR or urinary antigen supports infection; urinary antigen does not detect every species.",
+    "changes": "Guide antimicrobial treatment and public health action."
+   },
+   {
+    "test": "Tuberculosis sputum testing",
+    "why": "Arrange sputum PCR, acid-fast bacilli testing and culture when tuberculosis is suspected.",
+    "positive": "Positive PCR or culture supports tuberculosis.",
+    "changes": "Use airborne precautions and seek tuberculosis service advice; negative initial tests do not necessarily exclude disease."
+   },
+   {
+    "test": "Targeted psittacosis or Q fever testing",
+    "why": "Consider after relevant bird or livestock exposure, in discussion with the laboratory or infectious diseases service.",
+    "positive": "Organism-specific PCR or appropriately timed serology supports the relevant infection.",
+    "changes": "Guide treatment and jurisdictional public health notification."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Community-acquired pneumonia",
+    "features": "Acute cough, fever, breathlessness or pleuritic pain, sometimes with focal crackles or bronchial breathing.",
+    "discriminator": "A new infiltrate supports pneumonia; symptoms and radiographic pattern alone do not reliably identify the pathogen.",
+    "tests": "Observations, pulse oximetry and chest X-ray.",
+    "expected": "A new focal or patchy infiltrate; hypoxaemia may occur.",
+    "management": "For a suitable adult with mild suspected bacterial pneumonia, amoxicillin 1 g orally three times daily for 5 days; assess severity and allergy.",
+    "disposition": "GP review within 48 hours if safely managed at home; ED for severe illness or inability to manage at home."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute bronchitis",
+    "features": "Acute cough, sometimes productive, often after upper respiratory symptoms.",
+    "discriminator": "No focal consolidation or severe systemic illness; coloured sputum alone does not establish bacterial infection.",
+    "tests": "Clinical diagnosis – no routine investigations required; chest X-ray if pneumonia is suspected.",
+    "expected": "If performed, chest X-ray shows no new infiltrate.",
+    "management": "Supportive care; antibiotics are usually unnecessary.",
+    "disposition": "GP review if worsening, not improving as expected or cough persists."
+   },
+   {
+    "tier": "common",
+    "condition": "COPD exacerbation",
+    "features": "Increased breathlessness, cough or sputum from the person's usual COPD baseline, often with wheeze.",
+    "discriminator": "A sustained change from established baseline symptoms supports an exacerbation.",
+    "tests": "Pulse oximetry; chest X-ray if pneumonia, pneumothorax or another complication is suspected.",
+    "expected": "Oxygen saturation may be below the person's usual baseline; a chest X-ray may show hyperinflation.",
+    "management": "Increase short-acting inhaled bronchodilator use according to the action plan; assess need for corticosteroids and antibiotics.",
+    "disposition": "Same-day GP review for a significant change; ED for severe distress, new hypoxaemia or poor response."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bronchiectasis",
+    "features": "Chronic daily productive cough, recurrent chest infections and sometimes haemoptysis.",
+    "discriminator": "Persistent sputum production between infections suggests structural airway disease.",
+    "tests": "Sputum culture and high-resolution chest CT when indicated.",
+    "expected": "CT shows abnormally dilated bronchi; sputum may grow a respiratory pathogen.",
+    "management": "Airway clearance and pathogen-guided antibiotics for an exacerbation; review inhaler use and underlying causes.",
+    "disposition": "GP review within 48 hours during an exacerbation; respiratory referral for assessment or recurrent infections."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Legionella pneumonia",
+    "features": "Pneumonia with high fever, headache or diarrhoea, sometimes after travel or cooling-tower exposure.",
+    "discriminator": "Relevant exposure and organism-specific testing support the diagnosis; hyponatraemia is not specific.",
+    "tests": "Respiratory specimen PCR and/or urinary antigen; electrolytes.",
+    "expected": "Positive Legionella PCR or urinary antigen; sodium may be low.",
+    "management": "Start an antibiotic active against Legionella, such as doxycycline, guided by severity and current Therapeutic Guidelines.",
+    "disposition": "ED for severe illness or hypoxaemia; arrange prompt review and follow local notification requirements."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pneumocystis jirovecii pneumonia",
+    "features": "Progressive breathlessness, dry cough and hypoxaemia in a person with substantial immunosuppression.",
+    "discriminator": "Immune suppression and compatible diffuse imaging raise suspicion.",
+    "tests": "Chest imaging and respiratory specimen PCR with specialist guidance.",
+    "expected": "Bilateral ground-glass opacities on CT and positive respiratory PCR support the diagnosis.",
+    "management": "Arrange urgent specialist-directed treatment, commonly trimethoprim/sulfamethoxazole; assess oxygenation.",
+    "disposition": "Urgent ED and respiratory or infectious diseases assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cryptogenic organising pneumonia",
+    "features": "Subacute cough and breathlessness with persistent or migratory pulmonary opacities.",
+    "discriminator": "Consider after assessment for infection and secondary causes of organising pneumonia.",
+    "tests": "Chest CT and respiratory assessment; tissue sampling may be needed.",
+    "expected": "Patchy, sometimes migratory consolidation; compatible organising pneumonia on tissue if sampled.",
+    "management": "Specialist-directed treatment after excluding secondary causes; corticosteroids may be indicated.",
+    "disposition": "Prompt respiratory referral; ED if hypoxaemic or rapidly deteriorating."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain or haemoptysis, sometimes with thromboembolic risk factors.",
+    "discriminator": "Fever can occur; clinical probability and appropriate testing are required.",
+    "tests": "Validated clinical probability assessment followed by D-dimer or CT pulmonary angiography as appropriate.",
+    "expected": "CT pulmonary angiography may show a pulmonary arterial filling defect.",
+    "management": "Arrange urgent assessment; anticoagulation depends on probability, confirmation and bleeding risk.",
+    "disposition": "ED urgently when suspected; call 000 for instability or severe respiratory distress."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tuberculosis",
+    "features": "Persistent cough, weight loss, night sweats or haemoptysis, particularly with relevant exposure.",
+    "discriminator": "Microbiological assessment is required; a normal or nonspecific chest X-ray does not reliably exclude disease.",
+    "tests": "Sputum PCR, acid-fast bacilli testing and culture; chest imaging.",
+    "expected": "Positive sputum PCR or culture; imaging may show upper-lobe infiltrates or cavities.",
+    "management": "Arrange airborne precautions and prompt tuberculosis service advice; treatment is specialist-directed.",
+    "disposition": "Urgent tuberculosis service assessment; ED if severely unwell, with advance infection-control notification."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "Persistent cough, haemoptysis, weight loss or recurrent infection in the same location.",
+    "discriminator": "Persistent opacity or an obstructing lesion after infection treatment raises suspicion.",
+    "tests": "Follow-up chest imaging and chest CT or specialist assessment when indicated.",
+    "expected": "A persistent focal opacity, mass or obstructing lesion may be seen.",
+    "management": "Arrange diagnostic imaging and specialist investigation rather than repeated empiric antibiotics alone.",
+    "disposition": "Urgent respiratory or suspected-cancer pathway referral for suspicious findings; ED for substantial haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute heart failure",
+    "features": "Breathlessness, orthopnoea, crackles and peripheral oedema.",
+    "discriminator": "Fluid overload and positional breathlessness support cardiac congestion.",
+    "tests": "ECG, chest X-ray and natriuretic peptide; echocardiography when appropriate.",
+    "expected": "Chest X-ray may show pulmonary oedema or pleural effusions; natriuretic peptide may be elevated.",
+    "management": "Treat congestion and precipitating causes; acute pulmonary oedema generally requires hospital-based treatment.",
+    "disposition": "Urgent ED assessment for pulmonary oedema or significant respiratory distress; call 000 if unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Deep rapid breathing with thirst, polyuria, vomiting, abdominal pain or drowsiness in a person with diabetes or possible new diabetes.",
+    "discriminator": "Kussmaul breathing reflects metabolic acidosis rather than a primary lung infection; infection can precipitate ketoacidosis.",
+    "tests": "Blood glucose, blood ketones and venous blood gas.",
+    "expected": "Elevated ketones and metabolic acidosis, usually with elevated glucose.",
+    "management": "Urgent hospital fluids, insulin and electrolyte management under a diabetic ketoacidosis protocol.",
+    "disposition": "Call 000 or arrange immediate ED transfer; do not delay for outpatient investigations."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "amoxicillin",
+    "dose": "1 g for an adult with mild community-acquired pneumonia",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "5 days",
+    "adverse": "Diarrhoea, nausea, rash and hypersensitivity.",
+    "contraindications": "Previous serious immediate hypersensitivity to a penicillin; clarify the allergy history.",
+    "monitoring": "Review clinical response within 48 hours, oral intake and adverse effects; consider renal function.",
+    "source": "Therapeutic Guidelines: community-acquired pneumonia; Australian Medicines Handbook."
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg for an adult when selected for mild community-acquired pneumonia",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5 days",
+    "adverse": "Photosensitivity, nausea and oesophageal irritation.",
+    "contraindications": "Avoid in pregnancy; check age and other patient-specific restrictions.",
+    "monitoring": "Review response and tolerance; separate from iron, calcium and antacids according to product advice.",
+    "source": "Therapeutic Guidelines: community-acquired pneumonia; Australian Medicines Handbook."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "Up to 1 g per dose for an otherwise suitable adult",
+    "route": "oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "As needed",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek individual dosing advice for significant liver disease or low body weight.",
+    "monitoring": "Maximum 4 g in 24 hours for an otherwise suitable adult; include paracetamol in combination products.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or rapidly worsening breathlessness, blue lips, collapse or new confusion.",
+    "Call 000 for severe chest pain or signs of shock."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for worsening breathlessness, new haemoptysis, inability to keep fluids or medicines down, or markedly reduced urine.",
+    "Arrange review within 48 hours for pneumonia treated at home; seek earlier care if deteriorating."
+   ],
+   "green": [
+    "Rest, drink according to thirst unless fluid-restricted, and take medicines as directed.",
+    "Cough and fatigue can persist during recovery; return if symptoms persist, recur or fail to improve."
+   ]
+  },
+  "pearls": [
+   "Severity scores support rather than replace clinical judgement, baseline oxygenation, access to care and social assessment.",
+   "SMART-COP predicts need for intensive respiratory or vasopressor support; urea belongs to CURB-65, not SMART-COP.",
+   "A normal lactate or absence of qSOFA criteria does not rule out sepsis.",
+   "Chest X-ray supports diagnosis but can be initially negative; do not delay urgent treatment in a severely unwell patient.",
+   "Aspiration pneumonitis after a witnessed event does not automatically require antibiotics; assess for bacterial aspiration pneumonia and swallowing risk.",
+   "Influenza, COVID-19 and other viruses can cause pneumonia; consider testing and antivirals when results and eligibility will change management.",
+   "Bird and livestock exposures can point to psittacosis and Q fever respectively; discuss testing and notification with local services.",
+   "Arrange follow-up imaging selectively for persistent symptoms or signs, or risk of underlying malignancy.",
+   "Check current Australian Immunisation Handbook recommendations and current Therapeutic Guidelines, especially for pregnancy, renal impairment, allergy or immunosuppression."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Viral URTI / Influenza, Asthma",
+   "clue": "Upper respiratory symptoms favour viral infection; recurrent wheeze or variable symptoms suggest asthma.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism",
+   "clue": "Consider pulmonary embolism with sudden breathlessness or pleuritic pain; use a pregnancy-specific diagnostic pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Congestive Heart Failure, Lung Malignancy",
+   "clue": "Check for orthopnoea or fluid overload; arrange follow-up imaging for a non-resolving infiltrate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a high-tuberculosis-incidence country",
+   "ddx": "Tuberculosis",
+   "clue": "Ask about chronic cough, night sweats and weight loss; arrange sputum AFB testing, culture and PCR if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Bird exposure through occupation or activity",
+   "ddx": "Psittacosis",
+   "clue": "Ask about contact with sick birds, cages or bird droppings.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or abattoir work",
+   "ddx": "Q Fever",
+   "clue": "Ask about livestock and birth-product exposure, especially with fever and hepatitis features.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men with advanced untreated HIV",
+   "ddx": "Pneumocystis jirovecii (PJP)",
+   "clue": "Consider PJP with progressive breathlessness, dry cough and hypoxaemia; assess oxygenation and arrange urgent evaluation.",
+   "kind": "age-sex"
+  }
  ]
 }

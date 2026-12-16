@@ -319,6 +319,26 @@
   {
    "group": "Culturally and Linguistically Diverse (CALD) & Migrants",
    "advice": "Perpetrators may exploit visa status, language isolation, or cultural concepts of family hierarchy. Always use independent credentialed telephone or in-person interpreters (TIS National); never family members."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A controlling family member may prevent a caregiver from accessing healthcare or meeting the infant’s needs; assess feeding, growth, injuries and safety. Follow state or territory child protection reporting requirements when indicated."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the young person alone when safe, assess their capacity to consent and explain confidentiality and its limits. Controlling relatives may restrict education, friendships or healthcare; consider child protection obligations and safe contact options."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "A family member may control reproductive decisions or obstruct antenatal care, infant feeding or access to support. Speak privately, assess immediate safety and offer confidential referral to maternity and family violence services."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Isolation, limited transport and overlapping community relationships can make confidential help harder to access. Discuss safe phone or telehealth contact and referral to 1800RESPECT, checking whether devices or calls are monitored."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Family members may threaten to disclose a person’s sexuality or gender identity, restrict affirming care or pressure them to change their identity. Ask about safe language and contact methods, and do not disclose their identity without consent."
   }
  ],
  "patientEducation": [
@@ -678,5 +698,188 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Create privacy",
+    "ask": "Can we speak alone, and would you like an independent interpreter or advocate?"
+   },
+   {
+    "step": "Clarify the request",
+    "ask": "What would you like help with today, and what feels safe to discuss?"
+   },
+   {
+    "step": "Agree on priorities",
+    "ask": "What matters most to you now: safety, independence, practical support or legal advice?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help now, and what would you like me to do?",
+    "why": "Keeps the response directed by the person."
+   },
+   {
+    "area": "People and living arrangements",
+    "q": "Who is involved, how are they related to you, and do you live together?",
+    "why": "Clarifies access and dependence."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the controlling behaviour begin, and has it changed or escalated recently?",
+    "why": "Identifies a pattern and possible escalation."
+   },
+   {
+    "area": "Control",
+    "q": "What decisions or everyday activities does the person restrict or take over?",
+    "why": "Identifies the practical loss of autonomy."
+   },
+   {
+    "area": "Triggers",
+    "q": "What happens when you disagree, ask for privacy or try to make your own decisions?",
+    "why": "Identifies retaliation and safety risks."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe returning home today? Has anyone threatened you, blocked you from leaving or had access to a weapon?",
+    "why": "Identifies urgent danger."
+   },
+   {
+    "area": "Dependants and others",
+    "q": "Are children, other dependants or pets also affected or threatened?",
+    "why": "Guides safety planning and safeguarding obligations."
+   },
+   {
+    "area": "Money and documents",
+    "q": "Can you access your money and documents? Have you been pressured to sign anything or give someone control of your finances?",
+    "why": "Identifies financial control and need for independent advice."
+   },
+   {
+    "area": "Care and daily needs",
+    "q": "Do you depend on this person for food, transport, personal care or access to services, and have they threatened to withdraw that help?",
+    "why": "Identifies dependencies that affect safe options."
+   },
+   {
+    "area": "Decision-making arrangements",
+    "q": "Does anyone have a power of attorney or guardianship role, and do you know what decisions they can make?",
+    "why": "Identifies arrangements to clarify with independent advice."
+   },
+   {
+    "area": "Isolation and surveillance",
+    "q": "Can you see people and communicate privately, or might your phone, messages, accounts or appointments be monitored?",
+    "why": "Helps prevent unsafe contact or disclosure."
+   },
+   {
+    "area": "Other coercion",
+    "q": "Has anyone pressured you about marriage, immigration status, sexuality, gender identity or contact with family?",
+    "why": "Identifies specific threats and support needs without assumptions."
+   },
+   {
+    "area": "Impact and supports",
+    "q": "How has this affected your housing, work, study or relationships, and who outside the situation do you trust?",
+    "why": "Identifies practical impacts and potential support."
+   },
+   {
+    "area": "Preferences and follow-up",
+    "q": "Would you like information, an advocate or legal support, and how and when can we contact you safely?",
+    "why": "Enables consent-based support and safe follow-up."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate danger or retaliation",
+    "need": "A safe, person-led response that does not alert the family member.",
+    "solution": "If danger is immediate, call 000 when safe; otherwise agree on a practical safety plan and offer 1800RESPECT."
+   },
+   {
+    "issue": "Financial and decision-making control",
+    "need": "Independent advice about rights and existing arrangements.",
+    "solution": "Offer referral to a community legal centre, elder abuse service or relevant public guardian; do not assume an appointment authorises every decision."
+   },
+   {
+    "issue": "Dependence on the family member",
+    "need": "Safe alternatives for daily support, housing and transport.",
+    "solution": "With consent, connect with a social worker, independent disability advocate or aged-care advocacy service."
+   },
+   {
+    "issue": "Privacy and digital surveillance",
+    "need": "Safe documentation and communication.",
+    "solution": "Ask about device, portal and record access; document appropriately and agree on a safe contact method. Do not promise absolute confidentiality."
+   },
+   {
+    "issue": "Existing sheet contains unsupported numerical claims",
+    "need": "Avoid misleading certainty about identifying abuse.",
+    "solution": "Remove unverified accuracy figures and avoid treating individual observations as proof of abuse."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support autonomy and informed choice",
+    "detail": "Listen without judgment, explain options and seek consent before involving others, unless a legal exception applies.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice (White Book)"
+   },
+   {
+    "duty": "Explain privacy and its limits",
+    "detail": "Keep an accurate, respectful record and limit disclosure to what is authorised or required; consider access through shared devices and portals.",
+    "source": "Australian Privacy Principles; RACGP White Book"
+   },
+   {
+    "duty": "Consider safeguarding obligations",
+    "detail": "Check current state or territory child protection law when a child may be at risk. Adult reporting duties and available safeguarding pathways vary by jurisdiction and setting; do not assume all adult abuse must be reported.",
+    "source": "Relevant state or territory child protection and safeguarding law"
+   },
+   {
+    "duty": "Use independent communication support",
+    "detail": "Offer a qualified independent interpreter where needed; do not use the alleged controlling family member to interpret.",
+    "source": "RACGP White Book"
+   }
+  ],
+  "sampleWording": [
+   "I’m glad you told me. You deserve to be safe and to have a say in decisions about your life.",
+   "We can discuss options without contacting your family member. I’ll explain any limits to confidentiality before we decide what happens next.",
+   "What would feel like a safe first step for you?"
+  ],
+  "documents": [
+   "Any existing power of attorney or guardianship documents, if safe and the person wishes to share them.",
+   "An agreed safety plan, stored or shared only in a way the person considers safe.",
+   "Contact details for chosen support services, provided only if safe to keep."
+  ],
+  "actions": [
+   {
+    "action": "Call 000 if there is immediate danger, when safe to do so.",
+    "who": "Person or GP, as appropriate",
+    "when": "Immediately"
+   },
+   {
+    "action": "Agree on safe contact, immediate options and whether to involve a trusted person or service; avoid confronting the family member.",
+    "who": "GP and person",
+    "when": "During this consultation"
+   },
+   {
+    "action": "Offer 1800RESPECT on 1800 737 732, or an appropriate elder abuse, disability advocacy or legal service.",
+    "who": "GP, with the person’s agreement",
+    "when": "Today if safe and wanted"
+   },
+   {
+    "action": "Check applicable safeguarding and reporting requirements and explain any required disclosure where safe and practicable.",
+    "who": "GP",
+    "when": "Promptly when indicated"
+   },
+   {
+    "action": "Arrange a follow-up using the agreed safe method.",
+    "who": "GP and person",
+    "when": "At a time agreed according to safety and needs"
+   }
+  ],
+  "switchToClinical": [
+   "Urgent clinical assessment if the person reports recent physical or sexual assault, strangulation, serious neglect or an acute health concern.",
+   "Urgent clinical assessment and emergency help when needed if the person reports suicidal intent or cannot remain safe."
+  ]
  }
 }

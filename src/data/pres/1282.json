@@ -388,6 +388,34 @@
   {
    "group": "Oocyte Donors & Surrogacy Cycles",
    "advice": "Donors undergoing stimulation cycles will not produce endogenous hCG (no embryo transfer), resulting in early OHSS that reliably resolves within 7–10 days post-OPU with supportive care, but acute vigilance for torsion remains critical."
+  },
+  {
+   "group": "Children",
+   "advice": "OHSS is exceptionally rare in children but can occur spontaneously with severe hypothyroidism; ovarian enlargement and abdominal pain warrant urgent assessment for torsion and other causes. Seek paediatric specialist advice and consider thyroid function testing."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "OHSS can follow ovarian stimulation for fertility preservation; involve the treating fertility team promptly if symptoms develop. Assess the young person's capacity to consent and involve parents or carers as appropriate, while respecting confidentiality."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with the patient's agreement, involve an Aboriginal and Torres Strait Islander health worker or liaison officer. Discuss travel, family support and follow-up needs without delaying urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for assessment and explanations of OHSS warning signs, rather than relying on family members. Check understanding of when and how to seek urgent care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Contact the fertility service early to coordinate assessment, monitoring and a plan for access to hospital care. Rapidly worsening abdominal pain, breathlessness or reduced urine output warrants urgent local assessment and consideration of transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and examination adjustments, and offer supported decision-making while seeking consent directly from the patient wherever possible. With permission, involve a support person in recognising symptom changes and arranging timely care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "OHSS can affect anyone with ovaries undergoing ovarian stimulation, including transgender and non-binary people. Use the patient's name and pronouns, avoid assumptions about partners or pregnancy intentions, and offer pregnancy testing when clinically indicated."
   }
  ],
  "patientEducation": [
@@ -679,5 +707,368 @@
    "ask": "Have you ever had a blood clot, do you have a family history of clots, and are you currently taking any blood thinners like enoxaparin or baby aspirin?",
    "why": "Determines the threshold and urgency for initiating or dose-escalating low molecular weight heparin thromboprophylaxis."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Mild to Moderate OHSS, Ectopic or heterotopic pregnancy",
+   "clue": "Pregnancy can prolong OHSS; assess pregnancy location urgently when pain or bleeding raises concern, even if an intrauterine pregnancy is seen.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Ovarian torsion, Critical OHSS with acute respiratory distress syndrome (ARDS)",
+   "clue": "Spontaneous ovarian hyperstimulation is exceptionally rare and may be associated with severe hypothyroidism; urgent paediatric assessment and thyroid testing are appropriate when suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Mild to Moderate OHSS, Ovarian torsion",
+   "clue": "Symptoms can follow stimulation for fertility preservation; contact the treating fertility team promptly and assess sudden unilateral pain urgently.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When were your trigger injection, egg collection and any embryo transfer?",
+    "answers": [
+     {
+      "answer": "Bloating and weight gain developing after stimulation or egg collection",
+      "pointsTo": "Mild to Moderate OHSS",
+      "why": "The timing and progressive fluid accumulation support OHSS."
+     },
+     {
+      "answer": "Worsening symptoms after embryo transfer or a positive pregnancy test",
+      "pointsTo": "Critical OHSS with acute respiratory distress syndrome (ARDS)",
+      "why": "Pregnancy-associated hCG can prolong or worsen OHSS; severity still requires assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain sudden and predominantly on one side, with vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ovarian torsion",
+      "why": "An enlarged ovary can twist; urgent surgical assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Have you had faintness, shoulder-tip pain or rapidly worsening pain since egg collection?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Intra-abdominal haemorrhage / Haemoperitoneum post-OPU",
+      "why": "Intraperitoneal bleeding can cause referred shoulder pain and shock."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, rigors or offensive vaginal discharge?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pelvic infection / Abscess post-OPU",
+      "why": "Infection is possible after transvaginal egg collection."
+     }
+    ]
+   },
+   {
+    "q": "Do you have sudden breathlessness, chest pain, or one-sided limb or neck swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Deep vein thrombosis (DVT) / Pulmonary embolism (PE) secondary to hypercoagulable state of OHSS",
+      "why": "OHSS increases thrombosis risk, including at unusual sites."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "When did symptoms start, and are they improving, steadily worsening or worsening again after initial improvement?",
+    "why": "Establishes trajectory and urgency."
+   },
+   {
+    "area": "Treatment exposure",
+    "q": "When were stimulation, trigger injection, egg collection and any embryo transfer, and was the trigger hCG or a GnRH agonist?",
+    "why": "Relates symptoms to the treatment cycle and OHSS risk."
+   },
+   {
+    "area": "Luteal medicines",
+    "q": "What medicines and injections are you taking now, including any hCG booster, progesterone, anticoagulant or pain medicine?",
+    "why": "Identifies ongoing hCG exposure, bleeding risks and potentially harmful medicines."
+   },
+   {
+    "area": "Stimulation response",
+    "q": "How many follicles or eggs were collected, and have you had PCOS, high ovarian reserve or OHSS before?",
+    "why": "A high ovarian response and prior OHSS increase risk."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and was it sudden, one-sided or associated with shoulder-tip pain?",
+    "why": "Helps identify torsion or internal bleeding."
+   },
+   {
+    "area": "Abdominal change",
+    "q": "How quickly have your weight and abdominal size changed, and are clothes becoming tighter?",
+    "why": "Rapid weight or girth gain suggests accumulating fluid."
+   },
+   {
+    "area": "Intake and gastrointestinal symptoms",
+    "q": "Can you keep fluids down? Have you had nausea, repeated vomiting, diarrhoea or early fullness?",
+    "why": "Assesses dehydration risk and ability to manage at home."
+   },
+   {
+    "area": "Urine",
+    "q": "How often and how much are you urinating compared with usual, and is the urine dark?",
+    "why": "Reduced output can indicate intravascular depletion or kidney injury."
+   },
+   {
+    "area": "Breathing",
+    "q": "Are you breathless at rest, walking or lying flat, or do you have chest pain or cough up blood?",
+    "why": "Screens for significant effusion or pulmonary embolism."
+   },
+   {
+    "area": "Thrombosis and neurology",
+    "q": "Do you have one-sided leg, arm or neck swelling, a new severe headache, visual change, weakness or trouble speaking?",
+    "why": "Screens for limb or unusual-site thrombosis and stroke."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, chills, offensive vaginal discharge, dysuria or flank pain?",
+    "why": "Distinguishes possible pelvic or urinary infection."
+   },
+   {
+    "area": "Pregnancy and bleeding",
+    "q": "Could you be pregnant, have you had a pregnancy test, and have you had vaginal bleeding or fainting?",
+    "why": "Identifies possible ectopic pregnancy and helps interpret OHSS course."
+   },
+   {
+    "area": "Function and access",
+    "q": "Can you manage food, fluids and daily activities, and can you contact your fertility clinic and reach hospital promptly?",
+    "why": "Determines whether outpatient monitoring is safe and practical."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full blood examination, including haematocrit and platelets",
+    "why": "Assess haemoconcentration and establish a baseline; compare haemoglobin if bleeding is suspected.",
+    "positive": "Haematocrit above 0.45 supports severe OHSS; a falling haemoglobin may suggest bleeding.",
+    "changes": "Escalate severe findings or suspected bleeding to hospital; a normal result does not exclude deterioration."
+   },
+   {
+    "test": "Urea, electrolytes and creatinine",
+    "why": "Assess kidney function and electrolyte disturbance from intravascular depletion.",
+    "positive": "Rising creatinine, hyponatraemia or hyperkalaemia.",
+    "changes": "Urgent hospital assessment for kidney injury or significant electrolyte disturbance."
+   },
+   {
+    "test": "Liver function tests and albumin",
+    "why": "Assess systemic involvement and establish a baseline in suspected significant OHSS.",
+    "positive": "Raised transaminases or low albumin.",
+    "changes": "Contributes to specialist assessment and monitoring; not a standalone severity test."
+   },
+   {
+    "test": "Pelvic and abdominal ultrasound",
+    "why": "Assess ovarian enlargement, ascites and alternative pelvic pathology.",
+    "positive": "Bilateral enlarged multicystic ovaries and free fluid support OHSS.",
+    "changes": "Ascites or concerning adnexal findings guide escalation; normal Doppler flow does not exclude torsion."
+   },
+   {
+    "test": "Quantitative serum hCG",
+    "why": "Assess possible pregnancy and guide interpretation and imaging.",
+    "positive": "Detectable hCG may reflect pregnancy or a recent hCG trigger.",
+    "changes": "Interpret with treatment timing and repeat or image as directed by the fertility or gynaecology team; a positive result alone does not establish pregnancy location."
+   },
+   {
+    "test": "Targeted venous duplex ultrasound or CT pulmonary angiography",
+    "why": "Investigate symptoms of limb thrombosis or pulmonary embolism.",
+    "positive": "Venous thrombus on duplex or pulmonary arterial filling defect on CT.",
+    "changes": "Emergency specialist-directed anticoagulation, balancing bleeding and procedural risks."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mild to Moderate OHSS",
+    "features": "Bloating, bilateral pelvic discomfort, nausea and increasing weight after ovarian stimulation.",
+    "discriminator": "Progressive distension and weight gain after stimulation or retrieval.",
+    "tests": "Pelvic ultrasound; FBE and UEC when clinically indicated.",
+    "expected": "Enlarged multicystic ovaries; ultrasound-visible ascites in moderate disease, with preserved renal function.",
+    "management": "Contact the fertility team, drink to thirst, avoid NSAIDs and strenuous activity; paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g/day in adults.",
+    "disposition": "Mild: GP or fertility-team review within 48 hours. Moderate: same-day fertility-team contact and usually daily review; escalate if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Normal post-oocyte retrieval discomfort",
+    "features": "Mild pelvic aching or spotting shortly after collection that gradually settles.",
+    "discriminator": "Improving discomfort without progressive distension, breathlessness or reduced urine output.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms settle rather than progress.",
+    "management": "Rest from strenuous activity; paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g/day in adults.",
+    "disposition": "Contact fertility clinic or GP if not improving within 24–48 hours; urgent assessment if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelvic infection / Abscess post-OPU",
+    "features": "Fever, pelvic pain and possibly offensive discharge after transvaginal egg collection.",
+    "discriminator": "Rigors or fever with localised pelvic tenderness following the procedure.",
+    "tests": "FBE, blood cultures if febrile, and pelvic ultrasound.",
+    "expected": "Raised inflammatory markers or a complex pelvic collection; cultures may identify an organism.",
+    "management": "Hospital-directed intravenous antibiotics and drainage if indicated; choice depends on severity, pregnancy and allergies.",
+    "disposition": "Same-day ED and gynaecology assessment; ambulance for sepsis or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary tract infection / Pyelonephritis",
+    "features": "Dysuria and frequency; fever and flank pain suggest upper urinary tract infection.",
+    "discriminator": "Urinary symptoms or costovertebral angle tenderness.",
+    "tests": "Urine microscopy and culture.",
+    "expected": "Pyuria and significant growth of a urinary pathogen.",
+    "management": "Antibiotic selection guided by pregnancy status, severity, allergies and local Australian guidance; adjust to culture.",
+    "disposition": "Same-day GP review for cystitis; ED for suspected pyelonephritis with systemic illness, pregnancy or inability to tolerate fluids."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute appendicitis",
+    "features": "Progressive abdominal pain that may migrate to the right lower quadrant, with anorexia or vomiting.",
+    "discriminator": "Focal right lower quadrant tenderness with a progressive course.",
+    "tests": "FBE, CRP and abdominal imaging selected by the hospital team.",
+    "expected": "Inflamed, enlarged appendix on ultrasound or other appropriate imaging; inflammatory markers may be raised.",
+    "management": "Keep nil by mouth; hospital surgical assessment, fluids and antibiotics or surgery as indicated.",
+    "disposition": "Immediate ED and general surgical assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Critical OHSS with acute respiratory distress syndrome (ARDS)",
+    "features": "Severe distension, marked breathlessness, oliguria or shock after ovarian stimulation.",
+    "discriminator": "Hypoxaemia or respiratory failure with systemic compromise.",
+    "tests": "FBE, UEC, oxygen assessment and chest imaging.",
+    "expected": "Haemoconcentration or kidney injury; bilateral pulmonary opacities and impaired oxygenation in ARDS.",
+    "management": "Emergency hospital resuscitation, carefully titrated isotonic fluids, respiratory support and specialist-directed drainage or thromboprophylaxis when appropriate.",
+    "disposition": "Call 000; urgent gynaecology and critical care assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pericardial effusion / Cardiac tamponade secondary to severe serositis",
+    "features": "Breathlessness, tachycardia and hypotension in severe systemic illness.",
+    "discriminator": "Raised jugular venous pressure with hypotension suggests impaired cardiac filling.",
+    "tests": "Urgent echocardiography.",
+    "expected": "Pericardial fluid with evidence of chamber compression in tamponade.",
+    "management": "Emergency specialist resuscitation and pericardial drainage when indicated.",
+    "disposition": "Call 000; ED and urgent cardiology or critical care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ovarian torsion",
+    "features": "Sudden severe unilateral pelvic pain, often with nausea or vomiting.",
+    "discriminator": "Abrupt one-sided pain in a patient with an enlarged ovary.",
+    "tests": "Urgent pelvic ultrasound with Doppler and gynaecological assessment.",
+    "expected": "Enlarged ovary, possibly with a twisted pedicle or abnormal flow; normal flow does not exclude torsion.",
+    "management": "Keep nil by mouth; provide analgesia and arrange urgent surgical assessment for possible detorsion.",
+    "disposition": "Immediate ED and gynaecology referral; do not delay surgery for reassuring Doppler flow."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intra-abdominal haemorrhage / Haemoperitoneum post-OPU",
+    "features": "Increasing abdominal pain, pallor, dizziness or syncope after egg collection.",
+    "discriminator": "Shoulder-tip pain or haemodynamic deterioration after the procedure; an ovarian cyst may also rupture and bleed.",
+    "tests": "Serial FBE, blood group and crossmatch, and urgent pelvic ultrasound.",
+    "expected": "Free intraperitoneal fluid and potentially falling haemoglobin; early haemoglobin can be normal.",
+    "management": "Emergency resuscitation, IV access and specialist-directed blood replacement or surgery.",
+    "disposition": "Call 000 for instability; immediate ED and gynaecology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic or heterotopic pregnancy",
+    "features": "Pelvic pain, vaginal bleeding, syncope or shoulder-tip pain after conception.",
+    "discriminator": "An intrauterine pregnancy does not exclude a concurrent ectopic pregnancy after assisted reproduction.",
+    "tests": "Quantitative hCG and urgent pelvic ultrasound.",
+    "expected": "Extrauterine gestational sac or suspicious adnexal mass, sometimes alongside an intrauterine pregnancy.",
+    "management": "Urgent gynaecology management; resuscitation and surgery if unstable. Avoid methotrexate when there is a desired viable intrauterine pregnancy.",
+    "disposition": "Immediate ED and gynaecology assessment; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis (DVT) / Pulmonary embolism (PE) secondary to hypercoagulable state of OHSS",
+    "features": "Unilateral limb swelling or pain, pleuritic chest pain, sudden breathlessness or haemoptysis.",
+    "discriminator": "New focal limb or neck swelling, or acute cardiopulmonary symptoms during or after OHSS.",
+    "tests": "Venous duplex for suspected DVT; CT pulmonary angiography when PE is suspected.",
+    "expected": "Venous thrombus or pulmonary arterial filling defect.",
+    "management": "Emergency assessment and anticoagulation as directed by the hospital team, accounting for bleeding risk and procedures.",
+    "disposition": "Immediate ED; call 000 for chest pain, severe breathlessness or collapse."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gastroenteritis / Viral enteritis",
+    "features": "Acute vomiting and watery diarrhoea, sometimes with sick contacts.",
+    "discriminator": "Prominent diarrhoea with an exposure history and no progressive abdominal enlargement.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Self-limited diarrhoeal illness; consider stool testing for severe or persistent illness.",
+    "management": "Oral rehydration in small frequent amounts; assess for dehydration.",
+    "disposition": "GP review within 24–48 hours if not improving; ED for severe dehydration, severe pain or inability to keep fluids down."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4000 mg in 24 hours for adults",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while symptomatic",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; seek advice in significant liver disease or low body weight.",
+    "monitoring": "Count paracetamol from all products and reassess worsening pain.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, focal neurological symptoms or signs of shock.",
+    "Attend ED immediately for sudden severe pelvic pain, marked reduction in urine, rapidly worsening distension or persistent vomiting."
+   ],
+   "amber": [
+    "Contact the fertility team the same day for increasing pain or bloating, weight gain over 1 kg in 24 hours, reduced urine, fever or difficulty maintaining fluid intake.",
+    "Arrange more frequent review if travel or access to emergency care is difficult."
+   ],
+   "green": [
+    "If assessed as mild and stable, record daily weight, abdominal girth, fluid intake and urine output; drink to thirst.",
+    "Avoid vigorous exercise and intercourse while ovaries are enlarged; keep the fertility team's contact number available."
+   ]
+  },
+  "pearls": [
+   "Notify the treating fertility team promptly; clinical severity and trajectory determine urgency.",
+   "A recent hCG trigger can make a pregnancy test positive; late OHSS can occur with pregnancy, but timing alone does not confirm it.",
+   "Normal ovarian Doppler flow does not rule out torsion.",
+   "Avoid unnecessary deep or bimanual pelvic examination, NSAIDs and routine diuretics in suspected OHSS.",
+   "A raised D-dimer is nonspecific after assisted reproduction or in OHSS; investigate suspected thrombosis based on symptoms and clinical assessment.",
+   "Thromboprophylaxis is individualised with the fertility or hospital team after considering bleeding, renal function and planned procedures."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Mild to Moderate OHSS, Ectopic or heterotopic pregnancy",
+    "clue": "Pregnancy can prolong OHSS; assess pregnancy location urgently when pain or bleeding raises concern, even if an intrauterine pregnancy is seen."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Ovarian torsion, Critical OHSS with acute respiratory distress syndrome (ARDS)",
+    "clue": "Spontaneous ovarian hyperstimulation is exceptionally rare and may be associated with severe hypothyroidism; urgent paediatric assessment and thyroid testing are appropriate when suspected."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Mild to Moderate OHSS, Ovarian torsion",
+    "clue": "Symptoms can follow stimulation for fertility preservation; contact the treating fertility team promptly and assess sudden unilateral pain urgently."
+   }
+  ]
+ }
 }

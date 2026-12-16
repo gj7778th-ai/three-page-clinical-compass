@@ -335,6 +335,38 @@
   {
    "group": "Culturally Diverse",
    "advice": "May have cultural norms around sharing medicines; explain the legal and safety framework in Australia."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess the infant and the carer's reason for requesting the medicine; dosing and safety depend on age and weight, so do not use a friend's supply. Fever of 38°C or higher in an infant under 3 months requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child rather than prescribing solely on a parent's or friend's recommendation, and check age- and weight-specific dosing. Involve the child in the decision in a developmentally appropriate way and obtain appropriate consent."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about pregnancy, plans for pregnancy and breastfeeding when relevant, and check the proposed medicine's safety for the particular stage and infant. Discuss suitable alternatives and the risks of both treatment and leaving the condition untreated."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Explore the person's concerns and treatment preferences without assuming why the medicine was recommended. Offer a culturally safe discussion and, if the patient wishes, involve an Aboriginal Health Worker or Practitioner or an Aboriginal Community Controlled Health Service."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and check the name and ingredients of medicines obtained overseas, as brands and formulations may differ. Explain the assessment and prescribing decision in the patient's preferred language and confirm understanding."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider whether the patient can access assessment, pharmacy supply and follow-up before agreeing on a treatment plan. Use telehealth when appropriate, but arrange in-person assessment when needed and provide a clear plan for deterioration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and allow extra time to understand the request and discuss options. Support the patient to make their own decision wherever possible, involving a support person or substitute decision-maker as appropriate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately and without assumptions what the medicine is for, including any relevant prescribed or non-prescribed hormone use and potential interactions. Discuss confidentiality and assess pregnancy or breastfeeding potential based on the individual rather than gender identity."
   }
  ],
  "patientEducation": [
@@ -571,6 +603,377 @@
    "topic": "Anabolic steroids / Performance enhancing drugs",
    "ask": "‘Are you using any other supplements or injections for fitness? Some of these can affect your natural hormone levels.’",
    "why": "Directly relevant to patients requesting Testosterone or HRT for 'low energy'."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Requested medicine",
+    "q": "What medicine, strength and formulation are you asking about? Can you show me the packet or a reliable photo?",
+    "why": "Confirms the ingredient and formulation rather than relying on a brand name."
+   },
+   {
+    "area": "Goal",
+    "q": "What problem are you hoping it will help, and what change would matter most to you?",
+    "why": "Identifies the underlying need and a measurable treatment goal."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the problem start, and has it been stable, worsening or occurring in episodes?",
+    "why": "Guides assessment and urgency."
+   },
+   {
+    "area": "Character and triggers",
+    "q": "What is the problem like, what brings it on, and what makes it better or worse?",
+    "why": "Helps distinguish possible causes."
+   },
+   {
+    "area": "Impact",
+    "q": "How is it affecting your sleep, work, relationships or daily activities?",
+    "why": "Assesses severity and treatment priorities."
+   },
+   {
+    "area": "Associated features and red flags",
+    "q": "Have you had chest pain, breathlessness, fainting, bleeding, unexplained weight loss or any other concerning symptoms?",
+    "why": "Identifies presentations needing urgent assessment."
+   },
+   {
+    "area": "Source and expectations",
+    "q": "What did your friend say it helped, and have you seen claims about it online?",
+    "why": "Explores the information behind the request without judgment."
+   },
+   {
+    "area": "Previous use",
+    "q": "Have you already taken or obtained any of it? If so, what dose, when, from where, and did anything happen?",
+    "why": "Identifies exposure, toxicity and unreliable supply."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "What have you already tried for this problem, and what helped or caused side effects?",
+    "why": "Avoids repeating ineffective or harmful treatment."
+   },
+   {
+    "area": "Medicines and allergies",
+    "q": "What prescribed medicines, over-the-counter products, supplements or injections do you take, and have you had any medicine allergies?",
+    "why": "Identifies interactions, duplication and adverse reactions."
+   },
+   {
+    "area": "Alcohol and other substances",
+    "q": "How much alcohol do you drink, and do you use cannabis, stimulants or other substances?",
+    "why": "Assesses contributors to symptoms and medicine safety."
+   },
+   {
+    "area": "Medical history",
+    "q": "Do you have heart, kidney or liver disease, sleep apnoea, diabetes, or other conditions relevant to this medicine?",
+    "why": "Identifies medicine-specific contraindications and monitoring needs."
+   },
+   {
+    "area": "Pregnancy and breastfeeding",
+    "q": "Could you be pregnant, are you planning pregnancy, or are you breastfeeding?",
+    "why": "Informs medicine selection when relevant."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "What concerns do you have about cost, side effects or follow-up, and what other options would you consider?",
+    "why": "Supports a feasible shared plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you already taken the medicine?",
+    "answers": [
+     {
+      "answer": "Yes, and I have swelling, breathing difficulty, collapse or severe drowsiness.",
+      "pointsTo": "Acute medicine reaction or overdose",
+      "why": "Immediate emergency assessment is required."
+     },
+     {
+      "answer": "Yes, but I feel well.",
+      "pointsTo": "Exposure assessment",
+      "why": "Identify the product, dose and time; seek poisons advice if needed."
+     },
+     {
+      "answer": "No; I want to know whether it would suit me.",
+      "pointsTo": "Shared prescribing assessment",
+      "why": "Assess the underlying problem, evidence and individual safety before deciding."
+     }
+    ]
+   },
+   {
+    "q": "What are you hoping the medicine will help?",
+    "answers": [
+     {
+      "answer": "Weight or diabetes risk",
+      "pointsTo": "Obesity or diabetes assessment",
+      "why": "Eligibility and treatment depend on the diagnosis and individual risk."
+     },
+     {
+      "answer": "Sleep or anxiety",
+      "pointsTo": "Insomnia and its causes",
+      "why": "Sleep apnoea, depression, alcohol and medicines may contribute."
+     },
+     {
+      "answer": "Indigestion or chest discomfort",
+      "pointsTo": "Dyspepsia or cardiac disease",
+      "why": "Exertional or persistent chest symptoms require cardiac assessment."
+     },
+     {
+      "answer": "Low energy or concentration",
+      "pointsTo": "Fatigue assessment",
+      "why": "Anaemia, thyroid disease, depression and sleep disorders can mimic the requested drug's indication."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Targeted clinical assessment",
+    "why": "The medicine request alone does not justify a routine blood-test panel.",
+    "positive": "Condition-specific history or examination findings support a working diagnosis.",
+    "changes": "Directs appropriate investigations and treatment."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess suspected diabetes or screen when clinically indicated.",
+    "positive": "HbA1c at least 6.5% is in the diabetes range; confirm on a separate occasion if asymptomatic.",
+    "changes": "Supports a diabetes management plan; PBS eligibility requires separate checking."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate fatigue or suspected iron deficiency, particularly with bleeding.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat deficiency and investigate the cause, including gastrointestinal blood loss when indicated."
+   },
+   {
+    "test": "TSH and, if abnormal, free T4",
+    "why": "Investigate symptoms suggesting thyroid dysfunction, not every request for weight-loss medicine.",
+    "positive": "High TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Prompts thyroid treatment and follow-up."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess suspected cardiac ischaemia or an arrhythmia; do not delay emergency transfer.",
+    "positive": "New ischaemic ST-segment or T-wave changes support acute coronary syndrome.",
+    "changes": "Urgent emergency assessment; a normal ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Use when pregnancy is possible and the result would affect investigation or medicine selection.",
+    "positive": "Positive urine or serum hCG indicates pregnancy.",
+    "changes": "Review the proposed medicine and discuss pregnancy-specific options."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Obesity",
+    "features": "Excess adiposity with weight-related complications or functional impact.",
+    "discriminator": "Assess BMI, waist circumference and complications rather than assuming a friend's treatment is suitable.",
+    "tests": "Clinical assessment; HbA1c and lipids when indicated.",
+    "expected": "Elevated BMI or waist circumference; HbA1c or lipids may identify associated metabolic disease.",
+    "management": "Agree on nutrition, activity and behavioural support; consider an approved weight-management medicine only after individual eligibility, risks and costs are assessed.",
+    "disposition": "GP review in 2–4 weeks if starting medicine; consider dietitian or specialist referral for complex needs."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection",
+    "features": "Acute rhinorrhoea, sore throat and cough, usually improving over time.",
+    "discriminator": "Cold symptoms without evidence of a bacterial complication do not justify antibiotics.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A self-limiting upper respiratory illness without focal bacterial findings.",
+    "management": "Rest, fluids and saline nasal spray; adults may use paracetamol 1 g orally up to four times daily as needed, with a maximum of 4 g daily.",
+    "disposition": "GP review if worsening, breathing becomes difficult or symptoms fail to improve as expected; ED for severe respiratory distress."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic insomnia",
+    "features": "Persistent difficulty falling or staying asleep with daytime impairment.",
+    "discriminator": "Sleep difficulty persists despite adequate opportunity for sleep; assess for sleep apnoea, mood disorders and substance use.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Sleep history or diary shows the pattern of insomnia and its daytime effects.",
+    "management": "Offer cognitive behavioural therapy for insomnia and address contributing factors; avoid routinely prescribing benzodiazepines.",
+    "disposition": "GP review in 2–4 weeks; refer for sleep assessment if sleep apnoea is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Dyspepsia",
+    "features": "Upper abdominal discomfort or burning, often related to meals.",
+    "discriminator": "Exertional chest pressure suggests a cardiac cause rather than uncomplicated dyspepsia.",
+    "tests": "Helicobacter pylori stool antigen or urea breath test when indicated.",
+    "expected": "A positive test supports H. pylori infection; a negative result does not establish functional dyspepsia by itself.",
+    "management": "Review triggers and medicines; consider acid suppression or H. pylori eradication when indicated.",
+    "disposition": "GP review in 2–4 weeks; urgent assessment for bleeding, progressive swallowing difficulty or suspected cardiac pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Elevated cardiovascular risk",
+    "features": "Often asymptomatic; risk depends on age, smoking, blood pressure, lipids, diabetes and other factors.",
+    "discriminator": "A friend's statin use does not establish the patient's need for one.",
+    "tests": "Lipid profile and Australian CVD risk assessment when appropriate.",
+    "expected": "Elevated calculated risk or a qualifying high-risk condition supports preventive treatment.",
+    "management": "Discuss smoking cessation, diet and activity; consider a statin after discussing absolute benefit, harms and preferences.",
+    "disposition": "GP review after risk assessment; if a statin is started, arrange lipid and safety monitoring."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Attention-deficit/hyperactivity disorder",
+    "features": "Persistent inattention and/or hyperactivity-impulsivity causing impairment in more than one setting, with childhood onset.",
+    "discriminator": "New isolated brain fog or a desire for productivity does not establish ADHD.",
+    "tests": "Clinical diagnosis – no routine investigations required; use a structured diagnostic assessment and corroborating developmental history.",
+    "expected": "A longstanding symptom pattern with functional impairment and no better explanation.",
+    "management": "Assess sleep, mood and substance use; discuss psychological and practical supports. Stimulant prescribing is subject to jurisdiction-specific requirements.",
+    "disposition": "Arrange specialist ADHD assessment as appropriate; GP review while awaiting assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Medicine-induced anaphylaxis",
+    "features": "Rapid onset of breathing difficulty, persistent dizziness or collapse, sometimes with skin swelling or hives after medicine exposure.",
+    "discriminator": "Airway, breathing or circulatory compromise after exposure suggests anaphylaxis, even without a rash.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Acute airway, breathing or circulatory compromise after exposure.",
+    "management": "Call 000; lay the patient flat unless breathing is difficult. Give adult adrenaline 0.5 mg intramuscularly into the outer mid-thigh using 1 mg/mL solution; repeat after 5 minutes if not improving.",
+    "disposition": "Emergency ambulance and ED assessment; arrange allergy follow-up after stabilisation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Central chest pressure, possibly radiating to the arm or jaw, with sweating, nausea or breathlessness.",
+    "discriminator": "Persistent or exertional chest discomfort can be mistaken for indigestion.",
+    "tests": "Urgent ECG and serial troponins in hospital.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise support the diagnosis; initial tests can be normal.",
+    "management": "Call 000 for current concerning symptoms; do not delay transfer for investigations.",
+    "disposition": "Immediate emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Rectal bleeding, persistent change in bowel habit, unexplained weight loss or iron deficiency anaemia.",
+    "discriminator": "Iron deficiency or bowel symptoms require investigation of the cause, not simply a requested supplement or indigestion treatment.",
+    "tests": "Colonoscopy with biopsy when indicated.",
+    "expected": "A suspicious colorectal lesion with malignancy confirmed on histology.",
+    "management": "Arrange urgent diagnostic assessment; do not rely on a screening stool test to exclude cancer in a symptomatic patient.",
+    "disposition": "Urgent gastroenterology or colorectal referral; ED for major bleeding, obstruction or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation, dry skin and sometimes weight gain.",
+    "discriminator": "Cold intolerance and constipation alongside fatigue suggest thyroid dysfunction rather than a need for stimulants.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4 in overt primary hypothyroidism.",
+    "management": "Confirm the diagnosis and offer thyroid hormone replacement when indicated.",
+    "disposition": "GP review of results and treatment; specialist advice for complex cases."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, reduced exercise tolerance, pallor or restless legs; menstrual or gastrointestinal blood loss may be present.",
+    "discriminator": "Low ferritin and haemoglobin identify deficiency; the source of blood loss still needs assessment.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and ferritin; red cells may be microcytic.",
+    "management": "Replace iron and investigate the cause, including menstrual or gastrointestinal blood loss as appropriate.",
+    "disposition": "GP review of results and response; urgent referral for concerning gastrointestinal features."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Type 2 diabetes",
+    "features": "May be asymptomatic or present with thirst, frequent urination, fatigue and weight loss.",
+    "discriminator": "A diagnosis and individual treatment needs must be established independently of a request for a weight-loss medicine.",
+    "tests": "HbA1c or plasma glucose, with confirmatory testing when required.",
+    "expected": "HbA1c at least 6.5% on confirmatory testing in an asymptomatic person supports diabetes.",
+    "management": "Discuss nutrition, activity and individualised glucose-lowering treatment; check current PBS criteria separately.",
+    "disposition": "GP review promptly to plan care; ED for vomiting, dehydration, confusion or suspected hyperglycaemic emergency."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for an adult",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "short term",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Hypersensitivity; assess liver disease, low body weight and other paracetamol-containing products before use.",
+    "monitoring": "Total daily intake and symptom response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for an adult; repeat after 5 minutes if not improving",
+    "route": "intramuscular, outer mid-thigh",
+    "frequency": "immediately for anaphylaxis",
+    "duration": "Emergency treatment while awaiting ambulance.",
+    "adverse": "Transient palpitations, tremor and anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; arrange emergency transfer.",
+    "source": "Australasian Society of Clinical Immunology and Allergy anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, collapse, severe drowsiness, or suspected anaphylaxis after a medicine.",
+    "Call 000 for persistent chest pressure, especially with sweating, breathlessness or radiation to the arm or jaw.",
+    "Seek emergency assessment for major gastrointestinal bleeding, severe dehydration or confusion."
+   ],
+   "amber": [
+    "If an unprescribed or excessive dose was taken, call the Poisons Information Centre on 13 11 26, even if currently well.",
+    "Arrange prompt review for progressive symptoms, unexplained weight loss, rectal bleeding or a medicine adverse effect.",
+    "Do not take another person's medicine or an unverified imported product."
+   ],
+   "green": [
+    "Book a review of the underlying concern even if the requested medicine is not prescribed.",
+    "Bring medicine packets and a list of prescriptions, supplements and substances to the appointment.",
+    "Agree on the treatment goal, expected benefit, possible harms and review date before starting a medicine."
+   ]
+  },
+  "pearls": [
+   "Validate the request, but prescribe only when an individual assessment supports it; document the shared decision and alternatives.",
+   "Check current TGA indications, product-specific dosing and PBS restrictions separately: an approved indication does not automatically mean PBS eligibility.",
+   "Weight-management formulations of semaglutide have an Australian approved indication; do not assume all weight-loss use is off-label.",
+   "Routine FBC, kidney and liver tests are not necessary for every medicine request; select tests according to the condition and proposed treatment.",
+   "Consider obstructive sleep apnoea, depression and alcohol use when assessing requests for sleep medicines; a PHQ-9 score alone does not mandate a mental health treatment plan.",
+   "For requests involving testosterone or menopausal hormone therapy, assess the relevant symptoms and diagnostic criteria before prescribing. For metformin requested for longevity, explain the absence of an established indication.",
+   "For medicinal cannabis or biologics, establish the diagnosis and evidence-based alternatives, then check current prescribing and specialist requirements.",
+   "Ask specifically about imported medicines, high-dose vitamins and intravenous wellness products; ingredients and quality may be uncertain.",
+   "Check the relevant state or territory real-time prescription monitoring system and prescribing rules for monitored medicines.",
+   "Existing sheet statements about PBS listings, blanket metformin withholding after contrast, universal contraindications and routine testing should be checked against current Australian guidance before use."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Semaglutide/Liraglutide for weight loss (off-label vs. PBS), Statins (recommended for 'clogged arteries' by peers)",
+   "clue": "Ask about pregnancy, pregnancy plans and breastfeeding; avoid weight-loss medicines in pregnancy and review statin use.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "HRT/Testosterone for 'low energy' without clinical deficiency",
+   "clue": "Ask about vasomotor symptoms and unexpected vaginal bleeding; investigate postmenopausal bleeding before considering hormone therapy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "HRT/Testosterone for 'low energy' without clinical deficiency",
+   "clue": "Ask about sexual symptoms and, if deficiency is suspected, measure morning testosterone and confirm a low result with a repeat test.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Melatonin or Benzodiazepines for sleep hygiene issues, Obstructive Sleep Apnoea",
+   "clue": "Ask about snoring, witnessed apnoeas and daytime sleepiness; benzodiazepines also increase falls and cognitive adverse effects.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Stimulants (e.g., lisdexamfetamine) for 'brain fog' or productivity, Semaglutide/Liraglutide for weight loss (off-label vs. PBS)",
+   "clue": "Assess functioning, sleep, growth and developmental history; medication decisions require age-appropriate assessment and specialist input where indicated.",
+   "kind": "age-sex"
   }
  ]
 }

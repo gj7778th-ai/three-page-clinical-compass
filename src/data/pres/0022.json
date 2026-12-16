@@ -395,6 +395,38 @@
   {
    "group": "Culturally/Linguistically Diverse",
    "advice": "Somatisation of psychological distress is common in some cultures; explore physical symptoms with empathy for mental health."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Non-specific changes such as poor feeding, lethargy or reduced urine output can signal serious illness. A temperature of 38°C or higher in an infant under 3 months warrants urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask the child and caregiver about changes from usual behaviour, intake, growth and activity. Assess for serious illness or safeguarding concerns, and give clear safety-net advice if the diagnosis remains uncertain."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time alone and explain confidentiality and its limits; assess whether the young person can consent to the proposed care. Explore mental health, substance use and sexual health sensitively when relevant to the symptoms."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider pregnancy, with consent to testing where relevant, as it can change the differential diagnosis and investigation choices. In a patient who may be pregnant, abdominal pain, bleeding, fainting or shoulder-tip pain warrants urgent assessment for ectopic pregnancy."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family members, especially for sensitive questions. With consent, consider travel, migration history and prior access to care when selecting investigations for unexplained symptoms."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Account for travel time and limited after-hours services when deciding on investigations, review and escalation. Agree on a safety-net plan that specifies when and how to seek urgent help."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and ask about their usual function; involve a support person with the patient's agreement. Avoid attributing new symptoms to an existing disability without assessment, and provide accessible follow-up instructions."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns and ask confidential, relevant questions without assuming partners, anatomy or behaviours. Base assessments and screening on the organs present, exposures and treatments rather than gender identity alone."
   }
  ],
  "patientEducation": [
@@ -492,9 +524,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Anaemia (Hb <90)",
-    "sn": "Sn 42%",
-    "sp": "Sp 95%",
-    "lr": "LR+ 8.4"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 42%",
+     "sp": "Sp 95%",
+     "lr": "LR+ 8.4"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Delayed relaxation of ankle jerks",
@@ -723,5 +760,414 @@
   "What are you worried this might be?",
   "Is there another symptom or concern—including anything private or difficult to mention—that we have not discussed?",
   "What were you hoping we could help with today, and which problem should we address first?"
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Main symptom and onset",
+    "q": "What feels different from your usual health, when did it start, and was onset sudden or gradual?",
+    "why": "Defines the problem and its urgency."
+   },
+   {
+    "area": "Course",
+    "q": "Is it constant or intermittent? Is it improving, recurring or progressively worsening?",
+    "why": "Establishes the trajectory and need for review."
+   },
+   {
+    "area": "Character",
+    "q": "Where do you notice it and what does it feel like? Does weakness mean low energy or loss of strength; does dizziness mean spinning, feeling faint or unsteadiness?",
+    "why": "Separates symptoms with different causes."
+   },
+   {
+    "area": "Triggers",
+    "q": "What brings it on or relieves it, including standing, exertion, meals, rest or medicines?",
+    "why": "Identifies potentially diagnostic triggers."
+   },
+   {
+    "area": "Acute red flags",
+    "q": "Have you had chest pain, severe breathlessness, collapse, new confusion, trouble speaking, one-sided weakness or significant bleeding?",
+    "why": "Identifies possible time-critical illness."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, drenching night sweats, unintended weight loss, appetite change or a new lump?",
+    "why": "Guides assessment for systemic disease."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you noticed cough, pain, palpitations, bowel or urinary changes, rash, joint swelling or headache?",
+    "why": "Directs examination and targeted testing."
+   },
+   {
+    "area": "Bleeding and pregnancy",
+    "q": "Have you noticed blood in your stool or urine, or heavy periods? Could you be pregnant, and when was your last period?",
+    "why": "Identifies possible blood loss and pregnancy-related causes."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you wake refreshed? Does anyone notice snoring or pauses in breathing? Do you fall asleep unintentionally or while driving?",
+    "why": "Identifies sleep apnoea and immediate driving risk."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How have your mood, interest and anxiety been? Have you felt hopeless or had thoughts of harming yourself?",
+    "why": "Assesses distress and safety without assuming a psychological cause."
+   },
+   {
+    "area": "Impact and exertion",
+    "q": "What can you no longer do at home, school or work? Does physical or mental activity cause a delayed worsening that lasts beyond the activity?",
+    "why": "Measures function and identifies possible post-exertional symptom exacerbation."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, non-prescription products, supplements, alcohol or other drugs do you use? Did anything start, stop or change before symptoms began?",
+    "why": "Identifies adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you had a recent infection, sick contacts, travel, animal or occupational exposures, or relevant sexual exposures?",
+    "why": "Guides exposure-specific testing."
+   },
+   {
+    "area": "Background and concerns",
+    "q": "Have you had this before, or is there relevant medical or family history? What worries you most, and what were you hoping we could help with?",
+    "why": "Adds context and establishes shared priorities."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you had heavy periods, other bleeding or a craving for ice?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Iron deficiency",
+      "why": "Check FBC and ferritin and investigate the source of loss."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore, wake gasping or become sleepy while driving?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Assess driving safety and arrange sleep assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost interest in activities or felt persistently low or unsafe?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Depression or immediate mental health risk",
+      "why": "Assess mood, function and suicide risk alongside physical symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Have you had unintended weight loss, drenching sweats or a persistent new lump?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible malignancy, infection or inflammatory disease",
+      "why": "Examine and investigate promptly; urgency depends on stability and findings."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Some systemic red flags absent",
+      "why": "Their absence does not exclude serious disease."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms begin after a medicine or dose change?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible medicine adverse effect",
+      "why": "Review timing and known effects; the association alone does not prove causation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Consider with fatigue, pallor, bleeding or dietary risk.",
+    "positive": "Low ferritin supports iron deficiency; haemoglobin may be low or normal. Ferritin can rise with inflammation.",
+    "changes": "Treat confirmed deficiency and investigate its cause."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Consider with persistent fatigue or features of thyroid dysfunction.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Assess for treatment and monitor thyroid function."
+   },
+   {
+    "test": "Blood glucose or HbA1c",
+    "why": "Consider with thirst, polyuria, weight loss or diabetes risk.",
+    "positive": "Elevated glucose or HbA1c may indicate diabetes.",
+    "changes": "Confirm when required; assess urgently if acutely unwell."
+   },
+   {
+    "test": "UEC and LFT",
+    "why": "Consider when the history, examination, medicines or illness severity suggest renal, electrolyte or liver disease.",
+    "positive": "Abnormal renal function, electrolytes or liver enzymes provide clues but may not establish a diagnosis.",
+    "changes": "Investigate abnormalities according to severity and context."
+   },
+   {
+    "test": "CRP or ESR",
+    "why": "Consider when infection or inflammatory disease is suspected.",
+    "positive": "Elevation supports inflammation but is non-specific.",
+    "changes": "Use clinical findings to direct further investigation; a normal result does not exclude serious disease."
+   },
+   {
+    "test": "Urinalysis and urine culture",
+    "why": "Use when urinary symptoms or other clinical findings suggest urinary disease or infection.",
+    "positive": "Pyuria and growth of a urinary pathogen can support infection in a compatible clinical presentation.",
+    "changes": "Treat clinically supported infection; bacteriuria alone does not establish symptomatic UTI."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Offer with consent when pregnancy is possible and relevant to symptoms or investigation choices.",
+    "positive": "A positive test identifies pregnancy but does not establish its location.",
+    "changes": "Assess urgently for ectopic pregnancy if there is pain, bleeding, syncope or shoulder-tip pain."
+   },
+   {
+    "test": "Coeliac serology",
+    "why": "Consider with unexplained iron deficiency, compatible gastrointestinal symptoms or relevant risk factors.",
+    "positive": "Positive tissue transglutaminase IgA supports coeliac disease; assess total IgA.",
+    "changes": "Arrange specialist confirmation; continue eating gluten until diagnostic testing is complete."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Consider when symptoms suggest obstructive sleep apnoea.",
+    "positive": "Recurrent obstructive breathing events during sleep support the diagnosis.",
+    "changes": "Discuss treatment and driving safety; Epworth score alone does not determine the need for testing."
+   },
+   {
+    "test": "Targeted imaging or tissue investigation",
+    "why": "Select according to focal symptoms and examination findings.",
+    "positive": "A suspicious mass or node warrants further diagnostic assessment.",
+    "changes": "Arrange urgent imaging or specialist referral as indicated; screening does not replace investigation of symptoms."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-viral fatigue",
+    "features": "Fatigue following an infectious illness, often with gradual recovery.",
+    "discriminator": "Clear temporal relationship to infection and an improving trajectory.",
+    "tests": "Clinical diagnosis – no routine investigations required when recovery is typical.",
+    "expected": "Improving symptoms without new focal abnormalities.",
+    "management": "Supportive care and activity within tolerance; avoid pushing through delayed symptom worsening.",
+    "disposition": "GP review in 2–4 weeks, earlier if worsening or new symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency",
+    "features": "Fatigue, reduced exercise tolerance, restless legs or craving ice; anaemia may be absent.",
+    "discriminator": "Pica or a plausible source of blood loss with low ferritin.",
+    "tests": "FBC and ferritin; investigate the cause of deficiency.",
+    "expected": "Low ferritin, with or without low haemoglobin.",
+    "management": "Ferrous sulfate 325 mg orally on alternate days when appropriate; address the cause of deficiency.",
+    "disposition": "GP review in 2–4 weeks; check haemoglobin response if anaemic and ferritin at about 3 months. Refer for suspected significant gastrointestinal blood loss."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, sleep disturbance and impaired function.",
+    "discriminator": "Depressed mood or anhedonia with a sustained change in function.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess suicide risk. PHQ-9 may support assessment.",
+    "expected": "A clinically consistent symptom pattern and functional impairment.",
+    "management": "Offer psychological treatment and shared care; consider sertraline 50 mg orally daily when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks after starting medication; urgent mental health assessment for immediate suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Snoring, witnessed apnoeas, unrefreshing sleep and daytime sleepiness.",
+    "discriminator": "Witnessed breathing interruptions or gasping during sleep.",
+    "tests": "Sleep assessment and sleep study when indicated.",
+    "expected": "Recurrent obstructive breathing events during sleep.",
+    "management": "Discuss positive airway pressure when appropriate; advise against driving while dangerously sleepy.",
+    "disposition": "Refer for sleep assessment; GP review within 2–4 weeks, sooner if driving safety is affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Bloating, altered bowel habit or unexplained iron deficiency; gastrointestinal symptoms may be absent.",
+    "discriminator": "Iron deficiency or chronic gastrointestinal symptoms with positive coeliac serology.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten; specialist-directed biopsy.",
+    "expected": "Positive coeliac serology; compatible small-bowel changes on biopsy when indicated.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation, institute a gluten-free diet with dietitian support.",
+    "disposition": "GP review of results within 2–4 weeks; refer to gastroenterology for confirmation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+    "features": "Persistent disabling fatigue, unrefreshing sleep and cognitive or orthostatic symptoms.",
+    "discriminator": "Delayed, prolonged symptom worsening after physical or mental exertion.",
+    "tests": "Clinical diagnosis after assessment for alternative causes; targeted tests according to findings.",
+    "expected": "Characteristic clinical pattern; no single diagnostic laboratory finding.",
+    "management": "Support symptom management and pacing within the patient's energy limits; do not prescribe fixed graded exercise that provokes symptom worsening.",
+    "disposition": "GP review in 2–4 weeks; consider specialist referral for diagnostic uncertainty or severe impairment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic lupus erythematosus",
+    "features": "Fatigue with inflammatory joint symptoms, photosensitive rash, mouth ulcers or renal findings.",
+    "discriminator": "A compatible multisystem pattern, particularly with proteinuria or haematuria.",
+    "tests": "FBC, renal function, urinalysis and ANA when clinically suspected; further antibodies guided by findings.",
+    "expected": "ANA may be positive; cytopenias or urinary protein may indicate organ involvement.",
+    "management": "Arrange specialist assessment and assess for renal or other organ involvement.",
+    "disposition": "Refer to rheumatology; urgent hospital assessment if significant renal, neurological or other major organ involvement is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal insufficiency",
+    "features": "Fatigue, weight loss, nausea, postural dizziness and sometimes hyperpigmentation.",
+    "discriminator": "Compatible symptoms with hypotension, hyponatraemia or hyperkalaemia.",
+    "tests": "Electrolytes and appropriately timed cortisol; specialist-guided confirmatory testing.",
+    "expected": "Low cortisol for the clinical context; hyponatraemia or hyperkalaemia may be present.",
+    "management": "Suspected adrenal crisis requires emergency treatment; do not delay treatment while waiting for cortisol results.",
+    "disposition": "ED immediately for suspected crisis or significant hypotension; otherwise arrange urgent endocrine assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent lymphadenopathy, unexplained fever, drenching sweats or weight loss.",
+    "discriminator": "Persistent suspicious lymph nodes, especially with constitutional symptoms.",
+    "tests": "FBC and targeted imaging; specialist-directed tissue biopsy.",
+    "expected": "Biopsy demonstrates lymphoma; FBC may be normal or abnormal.",
+    "management": "Arrange timely tissue diagnosis and specialist-directed treatment.",
+    "disposition": "Urgent haematology or appropriate diagnostic referral; ED if acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever and fatigue, sometimes with a new murmur or embolic signs.",
+    "discriminator": "Compatible illness with a prosthetic valve, prior endocarditis or another cardiac risk factor.",
+    "tests": "Multiple blood cultures and echocardiography, guided by hospital assessment.",
+    "expected": "Blood cultures may grow a causative organism; echocardiography may show a vegetation.",
+    "management": "Arrange urgent hospital assessment for cultures, echocardiography and specialist-directed antimicrobial treatment.",
+    "disposition": "Same-day ED or hospital assessment; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation and dry skin.",
+    "discriminator": "Compatible symptoms with raised TSH and low free T4.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in primary overt hypothyroidism.",
+    "management": "Treat confirmed overt hypothyroidism with individually dosed levothyroxine; use a cautious starting dose in older patients or those with cardiac disease.",
+    "disposition": "GP review and TSH monitoring in 6–8 weeks after starting or changing treatment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine adverse effect",
+    "features": "Fatigue, dizziness or other new symptoms following a medicine or dose change.",
+    "discriminator": "A compatible timeline and improvement after a supervised change support causation.",
+    "tests": "Clinical diagnosis – no routine investigations required; review all prescribed and non-prescription medicines and investigate suspected complications selectively.",
+    "expected": "A plausible medicine–symptom relationship on review.",
+    "management": "Consider dose adjustment or substitution with the prescriber; avoid abrupt cessation when unsafe.",
+    "disposition": "GP review within 1–2 weeks after a change; urgent assessment for severe reactions."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg",
+    "route": "oral",
+    "frequency": "alternate days",
+    "duration": "Individualise to correction of deficiency and its cause.",
+    "adverse": "Constipation, nausea, abdominal discomfort and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Haemoglobin response if anaemic; ferritin at about 3 months. Check the preparation's elemental iron content.",
+    "source": "Australian Medicines Handbook, iron supplements."
+   },
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise to response and relapse risk.",
+    "adverse": "Nausea, insomnia, agitation and sexual dysfunction; hyponatraemia can occur.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor or hypersensitivity.",
+    "monitoring": "Mood, adverse effects and suicide risk early in treatment; consider sodium monitoring in patients at risk of hyponatraemia.",
+    "source": "Australian Medicines Handbook, sertraline."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, severe chest pain, collapse, new confusion, or new weakness or trouble speaking.",
+    "Seek emergency assessment for severe illness, significant bleeding, a non-blanching rash with illness, or possible pregnancy with abdominal pain, bleeding, fainting or shoulder-tip pain.",
+    "A baby under 3 months with a temperature of 38°C or higher needs urgent emergency assessment.",
+    "Seek immediate help if there is imminent risk of self-harm or suicide."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for unexplained weight loss, persistent fever or night sweats, a new lump, progressive difficulty swallowing or persistent hoarseness.",
+    "Seek earlier review if symptoms worsen, function declines, new symptoms appear or the agreed recovery is not occurring.",
+    "Agree how and when every test result will be communicated and acted on."
+   ],
+   "green": [
+    "If clinically low risk, agree on watchful waiting and a specific review date, often within 2–4 weeks.",
+    "Keep a brief symptom and function diary; maintain sleep, food and fluid intake as tolerated.",
+    "Balance activity and rest; avoid pushing through delayed worsening after exertion."
+   ]
+  },
+  "pearls": [
+   "A normal initial test does not exclude all serious disease; reassess if the course changes.",
+   "Select investigations from the history and examination rather than applying a fixed panel solely because symptoms have lasted two weeks.",
+   "Physical and psychological conditions can coexist; do not attribute symptoms to stress or a questionnaire score alone.",
+   "Other existing differentials remain relevant when clues support them, including vitamin B12 or D deficiency, diabetes, hyperthyroidism, fibromyalgia, chronic infection, malignancy, neurological disease and toxic exposure.",
+   "The existing sheet's 000 list includes findings that usually need prompt clinical assessment rather than an ambulance solely on their own; urgency depends on stability.",
+   "A positive PHQ-9 supports assessment but does not automatically establish a diagnosis or trigger a mental health treatment plan.",
+   "Investigate symptoms diagnostically rather than relying on an asymptomatic screening test. Check current Australian screening eligibility and Services Australia item requirements."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Chronic occult infection (e.g., UTI in elderly, EBV)",
+   "clue": "Fatigue with fever, sore throat and lymphadenopathy suggests EBV; consider an FBC and EBV testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Iron deficiency (with or without anaemia), Systemic Lupus Erythematosus (SLE) / Vasculitis",
+   "clue": "Ask about heavy menstrual bleeding and check FBC and ferritin; rash, inflammatory joint symptoms or urine abnormalities warrant assessment for SLE.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron deficiency (with or without anaemia), Hypothyroidism or Hyperthyroidism",
+   "clue": "Check FBC and ferritin for fatigue or blood loss; consider TSH for symptoms of thyroid dysfunction, including postpartum thyroiditis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication side effects (polypharmacy), Occult malignancy (Lymphoma, Myeloma, Renal cell)",
+   "clue": "Review medicines and recent changes; assess unexplained weight loss, bleeding or persistent focal symptoms promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Mining or other work with heavy-metal exposure",
+   "ddx": "Heavy metal toxicity",
+   "clue": "Ask about specific workplace exposure; if lead exposure is plausible, check a blood lead level.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Chronic Infection (Endocarditis/HIV)",
+   "clue": "Fever or systemic illness warrants urgent assessment for endocarditis and blood cultures before antibiotics where feasible; offer HIV testing.",
+   "kind": "age-sex"
+  }
  ]
 }

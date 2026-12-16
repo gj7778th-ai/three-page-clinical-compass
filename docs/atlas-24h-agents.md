@@ -1,6 +1,6 @@
 # GP Atlas / Exam Studio round-the-clock agents — safety stage
 
-The requested combined OpenAI API allowance is **US$25 per calendar month** for both agents together. **Paid scheduled generation is NOT enabled.** The legacy main-branch GP Atlas schedule was disabled on 17 November 2026 to prevent its former US$1,000/run estimate cap from allowing unexpected spending. This proposal adds hourly validation of the clinical and Exam Studio feature branches without any API calls or GitHub writes.
+The requested combined OpenAI API allowance is **US$25 per calendar month** for both agents together. **Paid scheduled generation is NOT enabled.** The legacy main-branch GP Atlas schedule was disabled on 17 November 2026 to prevent its former US$1,000/run estimate cap from allowing unexpected spending. The original proposal was hourly validation. Consolidation keeps the checks manual-only, on the selected revision, without model API calls or GitHub writes; the historical $25 proposal is not a verified or newly activated spending cap.
 
 ## Why paid execution is blocked
 
@@ -20,4 +20,4 @@ The requested combined OpenAI API allowance is **US$25 per calendar month** for 
 
 ## Safe mode
 
-The workflow `.github/workflows/atlas-24h-safe.yml` performs hourly structural checks of existing clinical JSON and Exam Studio test suite. It does **not** generate new content or incur model API charges. Workflow activation requires merge to the repository default branch; this PR is draft and must not be merged automatically.
+The workflow `.github/workflows/atlas-24h-safe.yml` performs manually dispatched structural checks of existing clinical JSON and Exam Studio test suite. It does **not** generate new content or incur model API charges. The workflow has no schedule. The current configuration is preserved; paid generation must remain disabled unless separately authorised and validated.

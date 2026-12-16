@@ -563,5 +563,380 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Check promptly for outstanding newborn screening or other time-critical results with the ordering service. Do not wait for results if the baby is unwell, feeding poorly or unusually drowsy."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm who ordered the investigation and arrange follow-up with the child’s parent or carer. Assess any new or worsening symptoms rather than assuming that no news means a normal result."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss how results will be communicated and who can access them, particularly for sexual and reproductive health tests. Consider the young person’s capacity to consent and their confidentiality preferences."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Prioritise locating time-sensitive antenatal results and coordinate follow-up with the maternity care team. Assess new concerning symptoms promptly rather than waiting for results."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Check for barriers to receiving results, such as hearing, vision, memory or digital access difficulties. With the patient’s consent, involve a nominated support person in the follow-up plan."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe follow-up and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker or Aboriginal Community Controlled Health Service. Agree on a preferred contact method and who may receive the result."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter when locating and explaining results, rather than relying on family members. Check understanding and agree on how follow-up will occur."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check where the sample or investigation was sent and who is responsible for receiving the result, especially when care crosses services. Agree on a reliable contact method and a plan for timely local or telehealth follow-up."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide results and follow-up instructions in an accessible format and offer supported decision-making if wanted. Ask before involving a carer or support person in confidential discussions."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns, and check how they want confidential results communicated. Take particular care with privacy for sexual health, HIV or gender-related investigations."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or possible pregnancy",
+   "ddx": "Critical pathology awaiting result",
+   "clue": "Abdominal pain or vaginal bleeding may indicate ectopic pregnancy; arrange urgent assessment without waiting for the original result.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cognitive impairment or language barrier preventing result receipt",
+   "clue": "Check hearing, memory and understanding; with consent, involve a nominated support person.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What test was ordered, when and where was it done, and who requested it?",
+    "answers": [
+     {
+      "answer": "The expected turnaround has passed and the provider cannot see a report.",
+      "pointsTo": "Administrative delay / result not yet back",
+      "why": "The test or report may still be pending or require tracking."
+     },
+     {
+      "answer": "The provider has a report, but the usual GP has not received it.",
+      "pointsTo": "Result not forwarded to the usual GP or patient",
+      "why": "This suggests a transmission or handover failure."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed new or worsening symptoms since the test?",
+    "answers": [
+     {
+      "answer": "Severe breathlessness, chest pain, fainting, confusion, heavy bleeding or severe pain.",
+      "pointsTo": "Critical pathology awaiting result",
+      "why": "An emergency assessment must not wait for the report."
+     },
+     {
+      "answer": "The original symptoms persist but are not rapidly worsening.",
+      "pointsTo": "New or ongoing symptoms from the original condition",
+      "why": "The clinical problem needs reassessment even if the result is normal or unavailable."
+     }
+    ]
+   },
+   {
+    "q": "Was the investigation ordered during a hospital admission or by a specialist?",
+    "answers": [
+     {
+      "answer": "It was pending when I left hospital and nobody explained who would review it.",
+      "pointsTo": "Hospital discharge with outstanding investigation",
+      "why": "A handover gap may leave the result without an accountable reviewer."
+     }
+    ]
+   },
+   {
+    "q": "How is the uncertainty affecting your sleep, daily activities and safety?",
+    "answers": [
+     {
+      "answer": "I am repeatedly checking and cannot sleep or concentrate.",
+      "pointsTo": "Result-related anxiety or health anxiety",
+      "why": "Distress and functional impairment need assessment alongside result tracking."
+     },
+     {
+      "answer": "I have thoughts of harming myself.",
+      "pointsTo": "Immediate mental health risk",
+      "why": "Assess safety and arrange urgent mental health care."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Investigation",
+    "q": "What test or scan was requested, and what was the clinician looking for?",
+    "why": "Identifies the clinical question and potential urgency."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the test collected or performed, and what turnaround time were you given?",
+    "why": "Distinguishes an expected wait from an overdue result."
+   },
+   {
+    "area": "Location",
+    "q": "Where was it done, and do you have the request form, receipt or provider details?",
+    "why": "Helps locate the correct laboratory or imaging service."
+   },
+   {
+    "area": "Responsibility",
+    "q": "Who ordered the test and who agreed to review and communicate the result?",
+    "why": "Identifies gaps in clinical ownership."
+   },
+   {
+    "area": "Urgency",
+    "q": "Were you told the test was urgent, or that a particular result would require prompt action?",
+    "why": "Prioritises retrieval and clinical review."
+   },
+   {
+    "area": "Communication",
+    "q": "How and when were you expecting to hear, and have you missed any calls, messages or appointments?",
+    "why": "Identifies a possible failed recall."
+   },
+   {
+    "area": "Contact details",
+    "q": "Are your phone number and address correct, and is there a safe, private way to contact you?",
+    "why": "Supports confidential, reliable follow-up."
+   },
+   {
+    "area": "Transitions",
+    "q": "Was the test arranged in hospital, after hours or by a specialist, and was it listed as pending on discharge?",
+    "why": "Identifies cross-service handover risks."
+   },
+   {
+    "area": "Symptom course",
+    "q": "Since the test was ordered, are your original symptoms better, unchanged or worse? Have new symptoms appeared?",
+    "why": "Determines whether reassessment is needed independently of the result."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had chest pain, severe breathlessness, fainting, confusion, heavy bleeding, severe pain or rapidly worsening weakness?",
+    "why": "Identifies symptoms requiring emergency escalation."
+   },
+   {
+    "area": "Infection and pregnancy",
+    "q": "Have you had fever or rigors? If pregnancy is possible, do you have abdominal pain or vaginal bleeding?",
+    "why": "Identifies potentially time-critical infection or ectopic pregnancy."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "What worries you most, how is the wait affecting sleep and daily life, and have you had thoughts of harming yourself?",
+    "why": "Assesses distress, functional impact and immediate mental health risk."
+   },
+   {
+    "area": "Access and support",
+    "q": "Would an interpreter, accessible information or a trusted support person help you receive and understand the result?",
+    "why": "Removes communication barriers while respecting privacy."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Retrieve and verify the original report with the ordering service and provider",
+    "why": "Confirms whether the investigation was completed, is pending or has been reported.",
+    "positive": "A correctly identified report is available, or the provider confirms a delay or missing specimen.",
+    "changes": "The responsible clinician interprets and communicates the report, or sets a tracked retrieval or repeat-testing plan."
+   },
+   {
+    "test": "Review discharge summary and pending-test list when applicable",
+    "why": "Identifies results outstanding across a care transition.",
+    "positive": "An outstanding investigation or unassigned follow-up is documented.",
+    "changes": "Contact the hospital team, assign a reviewer and set a retrieval deadline."
+   },
+   {
+    "test": "Repeat the original investigation if clinically needed and unrecoverable",
+    "why": "A lost or unsuitable specimen cannot answer the original clinical question.",
+    "positive": "A valid replacement report answers the original question or identifies an abnormality.",
+    "changes": "Act on the replacement result and document a new tracking and communication plan."
+   },
+   {
+    "test": "Targeted examination and investigations guided by current symptoms",
+    "why": "Deterioration may require action before the missing report is located.",
+    "positive": "For example, a positive pregnancy test with pelvic pain raises concern for ectopic pregnancy; an elevated troponin may indicate myocardial injury.",
+    "changes": "Arrange urgent assessment or ED transfer according to the clinical presentation; do not delay transfer for testing."
+   },
+   {
+    "test": "GAD-7 or PHQ-9 when distress persists or impairs function",
+    "why": "Supports assessment of anxiety or depressive symptoms, but does not replace a clinical or suicide-risk assessment.",
+    "positive": "Responses indicate significant symptoms or functional impairment.",
+    "changes": "Discuss psychological support and follow-up; escalate immediately if safety is at risk."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Administrative delay / result not yet back",
+    "features": "The investigation was performed, but the provider confirms processing or reporting is incomplete.",
+    "discriminator": "The provider can identify the investigation and give its current status.",
+    "tests": "Check provider status and expected turnaround.",
+    "expected": "Specimen or image is registered and the report is pending.",
+    "management": "Assign a named reviewer, record a due date and agree on how the patient will be contacted.",
+    "disposition": "Recheck by the provider's stated completion time; assess earlier if symptoms worsen."
+   },
+   {
+    "tier": "common",
+    "condition": "Result not forwarded to the usual GP or patient",
+    "features": "A completed report exists at the provider or requesting service but is absent from the GP record or has not reached the patient.",
+    "discriminator": "The provider confirms a completed report and a delivery or notification gap.",
+    "tests": "Request the report using verified patient identifiers.",
+    "expected": "The completed report is retrieved from the originating service.",
+    "management": "Arrange clinician interpretation, send the report to the appropriate service and communicate the outcome.",
+    "disposition": "Review according to report urgency; agree on and document a specific communication time."
+   },
+   {
+    "tier": "common",
+    "condition": "Normal or non-urgent result awaiting routine review",
+    "features": "The verified report is normal or contains a finding not requiring immediate action.",
+    "discriminator": "A clinician has reviewed the actual report against the original clinical question.",
+    "tests": "Retrieve and clinically interpret the original report.",
+    "expected": "No urgent abnormality is reported.",
+    "management": "Explain the result and its limitations; discuss whether the original clinical question has been answered.",
+    "disposition": "Communicate by the agreed time; arrange GP review if symptoms persist or further tests are needed."
+   },
+   {
+    "tier": "common",
+    "condition": "New or ongoing symptoms from the original condition",
+    "features": "The symptom or concern that prompted testing persists, changes or recurs.",
+    "discriminator": "Current clinical assessment remains relevant regardless of whether the original result is normal.",
+    "tests": "Examination and condition-directed tests based on the current presentation.",
+    "expected": "Findings depend on the underlying condition; a normal original report may not explain persistent symptoms.",
+    "management": "Reassess the original problem and investigate or treat the identified cause rather than relying on an absent report.",
+    "disposition": "Same-day review for worsening symptoms; ED for emergency features. Agree on a GP review date for stable symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Result-related anxiety or health anxiety",
+    "features": "Worry about the result causes repeated checking, poor sleep or difficulty functioning.",
+    "discriminator": "The distress centres on uncertainty about health or the result, after current symptoms and safety are assessed.",
+    "tests": "Clinical assessment; consider GAD-7 or PHQ-9 if distress persists.",
+    "expected": "Reported anxiety or functional impairment; questionnaire responses may indicate significant symptoms.",
+    "management": "Give a clear retrieval timeframe, offer a planned contact and discuss coping and psychological support.",
+    "disposition": "Arrange GP review within 1–2 weeks if distress persists; urgent mental health assessment for immediate safety concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Abnormal result requiring treatment but no failed contact yet",
+    "features": "A report has an actionable abnormality, but planned review or notification is still pending.",
+    "discriminator": "The actual report establishes the abnormality and its urgency.",
+    "tests": "Retrieve the report and confirm the result and clinical context.",
+    "expected": "An abnormal finding requiring a defined treatment or further investigation.",
+    "management": "The responsible clinician explains the finding, starts condition-specific management and documents direct contact and next steps.",
+    "disposition": "Contact promptly and arrange review according to the result's urgency; use ED for critical results or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Specimen collection or lab processing error",
+    "features": "The laboratory reports that a specimen was not received, was unsuitable or could not be processed.",
+    "discriminator": "The laboratory identifies the specific collection, identification or processing problem.",
+    "tests": "Confirm specimen status with the laboratory; recollect if clinically necessary.",
+    "expected": "No valid result from the original specimen; a replacement specimen yields a valid report.",
+    "management": "Correct the identified problem, repeat the test when needed and track the replacement result.",
+    "disposition": "Repeat promptly according to clinical urgency; document who will review and communicate it."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hospital discharge with outstanding investigation",
+    "features": "A test ordered during admission remains pending after discharge.",
+    "discriminator": "The discharge summary or hospital team identifies an outstanding result and its intended owner.",
+    "tests": "Reconcile the discharge pending-test list with hospital and GP records.",
+    "expected": "An unreported or unreviewed hospital investigation is identified.",
+    "management": "Contact the hospital team, obtain the report and explicitly assign responsibility for review and patient notification.",
+    "disposition": "Follow up by the test's clinical deadline; escalate immediately if urgent or the patient deteriorates."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Communication failure because of wrong contact details or missed phone call",
+    "features": "The service attempted contact using incorrect details or the patient missed a message.",
+    "discriminator": "The documented contact attempt and patient-confirmed details do not match, or the call was missed.",
+    "tests": "Verify contact details and recall records with the patient and practice.",
+    "expected": "An incorrect number, undelivered message or missed call is identified.",
+    "management": "Update details, agree on a confidential contact method and communicate the reviewed result.",
+    "disposition": "Contact according to result urgency; document attempts and escalate a dangerous result if the patient cannot be reached."
+   },
+   {
+    "tier": "rare",
+    "condition": "System-wide outage or record mismatch causing the result to be invisible",
+    "features": "A report cannot be located in the usual system despite the investigation being completed.",
+    "discriminator": "The provider identifies an outage, interface failure or demographic mismatch.",
+    "tests": "Verify identifiers and request the report directly from the originating provider.",
+    "expected": "A matching report is found outside the usual interface or the provider confirms a system failure.",
+    "management": "Use an alternative secure delivery pathway, correct the mismatch and report the safety incident through practice processes.",
+    "disposition": "Track until the report is reviewed and communicated; escalate retrieval according to clinical urgency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical pathology awaiting result",
+    "features": "The original investigation concerns a time-critical condition, or the patient develops severe symptoms or instability.",
+    "discriminator": "A critical report or emergency clinical features demand action without waiting for routine recall.",
+    "tests": "Retrieve the urgent report while arranging emergency assessment; targeted tests depend on the suspected condition.",
+    "expected": "The report may show a critical abnormality, such as a dangerous electrolyte disturbance or pulmonary embolus; a pending report does not exclude an emergency.",
+    "management": "Do not delay emergency care to retrieve the result; hand over the suspected diagnosis and available investigation details.",
+    "disposition": "Call 000 for severe symptoms or instability; urgent ED assessment for a critical result or suspected time-critical illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cognitive impairment or language barrier preventing result receipt",
+    "features": "The result was communicated or contact attempted, but the patient could not understand, remember or access the message.",
+    "discriminator": "Teach-back or review of communication needs reveals difficulty receiving or understanding the information.",
+    "tests": "Clinical assessment of communication and cognition when indicated; review the contact record.",
+    "expected": "A communication or memory difficulty is identified; this does not establish a specific cognitive diagnosis.",
+    "management": "Use a qualified interpreter or accessible format, confirm understanding and involve a nominated support person with consent.",
+    "disposition": "Arrange a specific follow-up contact; assess persistent cognitive concerns at a GP review."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, collapse, new stroke symptoms, major bleeding, reduced consciousness or other severe deterioration.",
+    "Seek emergency assessment for severe abdominal or pelvic pain, particularly with possible pregnancy, or for suspected sepsis.",
+    "Seek immediate help if you may act on thoughts of self-harm."
+   ],
+   "amber": [
+    "Seek same-day clinical advice for new or worsening symptoms, fever, jaundice or increasing weakness, even if the result is still pending.",
+    "Contact the practice or requesting service if the agreed result deadline passes; ask who is responsible for review."
+   ],
+   "green": [
+    "Keep the test details and agreed follow-up date, and confirm a private contact method.",
+    "Do not assume that no news means a normal result."
+   ]
+  },
+  "pearls": [
+   "A clinician must review the actual report against the original clinical question before reassuring the patient.",
+   "Record a named reviewer, retrieval deadline, communication method and confirmed patient notification.",
+   "For a dangerous result, make direct contact attempts, document them and escalate if the patient cannot be reached.",
+   "A normal result does not replace reassessment of persistent or worsening symptoms."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or possible pregnancy",
+    "ddx": "Critical pathology awaiting result",
+    "clue": "Abdominal pain or vaginal bleeding may indicate ectopic pregnancy; arrange urgent assessment without waiting for the original result."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Cognitive impairment or language barrier preventing result receipt",
+    "clue": "Check hearing, memory and understanding; with consent, involve a nominated support person."
+   }
+  ]
  }
 }

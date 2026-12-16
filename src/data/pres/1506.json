@@ -447,6 +447,22 @@
   {
    "group": "Children and adolescents",
    "advice": "Use weight-based dosing and caregiver involvement. Missed follow-up can be especially dangerous for asthma, epilepsy, diabetes, and antibiotics."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange timely access to essential medicines, vaccinations and follow-up, checking that caregivers can obtain and administer supplies. A temperature of 38°C or higher in an infant under 3 months needs urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter, including through TIS National, rather than relying on family members. Check understanding of prescriptions, pharmacy access and follow-up costs, and help navigate local services."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, mobility and cognitive access needs, and offer accessible information, longer appointments or telehealth where suitable. Support the person's own decision-making and involve carers or support workers with their consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide an affirming, confidential service and ask about barriers such as discrimination or privacy concerns. Help maintain continuity of relevant medicines and follow-up, including gender-affirming care or HIV treatment where applicable."
   }
  ],
  "patientEducation": [
@@ -630,5 +646,441 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Complex regimen / polypharmacy, Cognitive impairment or delirium affecting self-management, Hearing or vision impairment",
+   "clue": "Reconcile containers and records; ask about recent confusion and ability to read labels or hear instructions.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Immediate medicine interruption risk",
+   "clue": "Check pregnancy status, the exact medicine and last dose; seek timely maternity or specialist advice before changing treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Transport and distance barriers, Clinic or pharmacy stock shortage",
+   "clue": "Check local stock, road conditions and the time until the next dose before choosing delivery or outreach.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Intentional non-adherence due to trauma or mistrust, Transport and distance barriers",
+   "clue": "Ask about the person's experience and preferences without assuming a barrier; offer Aboriginal-led support and check relevant access measures.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Missed communication or low health literacy, Health system bureaucracy / paperwork barriers",
+   "clue": "Offer a qualified interpreter and check the patient's specific prescription, booking and eligibility barriers.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines have you missed, and when was the last dose?",
+    "answers": [
+     {
+      "answer": "Insulin or another essential medicine has been missed",
+      "pointsTo": "Immediate medicine interruption risk",
+      "why": "The medicine and duration determine how quickly harm may occur."
+     },
+     {
+      "answer": "No doses missed, but supply will run out soon",
+      "pointsTo": "Clinic or pharmacy stock shortage",
+      "why": "There may still be time to arrange supply before interruption."
+     }
+    ]
+   },
+   {
+    "q": "What stopped you collecting the medicine?",
+    "answers": [
+     {
+      "answer": "I could not afford it",
+      "pointsTo": "Cost-related non-adherence",
+      "why": "A PBS or concession check may identify a practical solution."
+     },
+     {
+      "answer": "I could not get there",
+      "pointsTo": "Transport and distance barriers",
+      "why": "Delivery, outreach or transport may be needed."
+     }
+    ]
+   },
+   {
+    "q": "What happened with the planned review?",
+    "answers": [
+     {
+      "answer": "I did not receive or understand the appointment message",
+      "pointsTo": "Missed communication or low health literacy",
+      "why": "The contact method or explanation may need changing."
+     },
+     {
+      "answer": "No one was sure who would book or review it",
+      "pointsTo": "Poorly coordinated discharge or specialist follow-up",
+      "why": "The follow-up needs a named owner and confirmed date."
+     }
+    ]
+   },
+   {
+    "q": "How do you manage your medicines day to day?",
+    "answers": [
+     {
+      "answer": "The schedule or recent changes are hard to follow",
+      "pointsTo": "Complex regimen / polypharmacy",
+      "why": "Reconciliation may reveal duplication or an unnecessarily complex schedule."
+     },
+     {
+      "answer": "I cannot read the labels or hear the instructions",
+      "pointsTo": "Hearing or vision impairment",
+      "why": "Accessible instructions and sensory assessment may help."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone preventing you from accessing medicines or care?",
+    "answers": [
+     {
+      "answer": "A partner or another person controls my medicines, money or appointments",
+      "pointsTo": "Domestic violence or coercive control limiting access to care",
+      "why": "Private safety assessment and a safe contact plan are needed."
+     }
+    ]
+   },
+   {
+    "q": "Has anything about previous care made it hard to return?",
+    "answers": [
+     {
+      "answer": "I felt judged, unsafe or not listened to",
+      "pointsTo": "Intentional non-adherence due to trauma or mistrust",
+      "why": "The patient may need a different, culturally safe way to receive care."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first have trouble getting medicines or follow-up, and has it happened before?",
+    "why": "Distinguishes a new interruption from a recurring system problem."
+   },
+   {
+    "area": "Critical supply",
+    "q": "Which medicines are missing or running low, what are their doses, and when was each last taken?",
+    "why": "Identifies medicines needing same-day action."
+   },
+   {
+    "area": "Current condition",
+    "q": "Since missing treatment, have you had breathlessness, vomiting, confusion, seizures, bleeding, severe pain or other new symptoms?",
+    "why": "Identifies deterioration requiring urgent assessment."
+   },
+   {
+    "area": "Medication reconciliation",
+    "q": "Can we look at your medicines, inhalers, scripts and discharge papers, and check recent changes with your pharmacy or treating service?",
+    "why": "Confirms the actual regimen before supply or changes."
+   },
+   {
+    "area": "Cost",
+    "q": "Are medicine, consultation or travel costs competing with food, fuel or other essentials?",
+    "why": "Identifies affordability barriers without assuming eligibility for assistance."
+   },
+   {
+    "area": "Geography and supply",
+    "q": "Can you reach the clinic or pharmacy during opening hours, and has stock, weather or a road closure delayed supply?",
+    "why": "Guides delivery, outreach and contingency planning."
+   },
+   {
+    "area": "Follow-up pathway",
+    "q": "What test or appointment was planned, when was it due, and who was meant to arrange it or review the result?",
+    "why": "Locates the missed step and identifies the responsible service."
+   },
+   {
+    "area": "Communication",
+    "q": "Did you receive the message, and what language, format and contact method work best for you?",
+    "why": "Supports accessible booking, explanations and recalls."
+   },
+   {
+    "area": "Understanding and impact",
+    "q": "What have you been told each medicine is for, and what makes the schedule difficult in your usual day?",
+    "why": "Identifies unclear instructions and practical regimen burdens."
+   },
+   {
+    "area": "Home circumstances",
+    "q": "Do you have a safe place to keep medicines, reliable refrigeration if needed, food, and a way to call for help?",
+    "why": "Identifies storage, nutrition and communication barriers."
+   },
+   {
+    "area": "Support and cultural safety",
+    "q": "Would you like an Aboriginal Health Worker or Practitioner, interpreter, family member or another support person involved?",
+    "why": "Builds the plan around the patient's preferences and consent."
+   },
+   {
+    "area": "Safety and autonomy",
+    "q": "When we can speak privately, is anyone controlling your money, medicines, transport or contact with health services?",
+    "why": "Identifies coercion and establishes a safe way to follow up."
+   },
+   {
+    "area": "Substance use and mental state",
+    "q": "Have alcohol, other drugs, withdrawal, low mood or changes in thinking made it harder to take medicines or attend care?",
+    "why": "Identifies potentially treatable barriers and immediate risks."
+   },
+   {
+    "area": "Plan and priorities",
+    "q": "What is the most urgent thing we can help with today, and how should we contact you to confirm it has worked?",
+    "why": "Agrees on a practical action and a safe follow-up method."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation with patient, pharmacy and recent discharge or specialist records",
+    "why": "Establish the intended regimen and identify omissions or discrepancies.",
+    "positive": "A missing medicine, conflicting dose or uncommunicated change.",
+    "changes": "Clarify with the prescriber and arrange appropriate supply and an updated list."
+   },
+   {
+    "test": "Point-of-care blood glucose, when diabetes treatment has been interrupted or symptoms suggest dysglycaemia",
+    "why": "Detect hypoglycaemia or hyperglycaemia needing immediate action.",
+    "positive": "Blood glucose outside the patient's safe range.",
+    "changes": "Treat hypoglycaemia promptly; assess significant hyperglycaemia and symptoms urgently."
+   },
+   {
+    "test": "Blood or urine ketones when insulin deficiency or diabetic ketoacidosis is suspected",
+    "why": "Identify possible ketoacidosis in an unwell person with diabetes.",
+    "positive": "Elevated ketones.",
+    "changes": "Arrange urgent ED assessment if ketoacidosis is suspected; do not delay transfer for testing."
+   },
+   {
+    "test": "INR when warfarin has been interrupted or monitoring is overdue",
+    "why": "Assess anticoagulation after an interruption or relevant change.",
+    "positive": "INR below or above the patient's prescribed target range.",
+    "changes": "Contact the managing anticoagulation service for dose and monitoring advice."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes when indicated by the medicine, illness or overdue monitoring",
+    "why": "Detect renal impairment or electrolyte disturbance affecting medicine safety.",
+    "positive": "Reduced eGFR, rising creatinine or abnormal potassium.",
+    "changes": "Review the relevant medicines and arrange urgent assessment if abnormalities are significant."
+   },
+   {
+    "test": "Outstanding pathology and imaging result tracking",
+    "why": "Identify results that have not reached an accountable clinician.",
+    "positive": "An unreviewed or abnormal result.",
+    "changes": "Allocate a clinician to review and act on the result and contact the patient."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Cost-related non-adherence",
+    "features": "Medicine collection is delayed because the out-of-pocket cost competes with essentials.",
+    "discriminator": "The patient identifies a specific unaffordable medicine or consultation.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "Patient describes a cost-related gap in supply.",
+    "management": "Check PBS, concession and Closing the Gap eligibility; discuss affordable alternatives with the prescriber and pharmacist.",
+    "disposition": "Arrange a solution today if supply is running out; GP or care coordinator confirms collection within 1–3 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Transport and distance barriers",
+    "features": "Distance, road conditions, transport costs or caring duties prevent collection or attendance.",
+    "discriminator": "A booked service or available medicine cannot be reached.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "A specific travel or access obstacle is identified.",
+    "management": "Arrange suitable delivery, community transport, outreach or telehealth; confirm the service can provide it.",
+    "disposition": "Care coordinator confirms access within 1–3 days, or sooner if essential treatment is at risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Clinic or pharmacy stock shortage",
+    "features": "A prescribed medicine or required device is unavailable locally.",
+    "discriminator": "The pharmacy or clinic confirms insufficient stock before the next dose is due.",
+    "tests": "Check stock and expected delivery with the pharmacy or clinic.",
+    "expected": "The required product or device is unavailable in time.",
+    "management": "Contact the prescriber and pharmacist about another supplier or a clinically appropriate alternative; do not assume products are interchangeable.",
+    "disposition": "Resolve before the next dose where possible; same-day prescriber review for an essential medicine gap."
+   },
+   {
+    "tier": "common",
+    "condition": "Missed communication or low health literacy",
+    "features": "The patient did not receive, understand or act on a medicine or appointment message.",
+    "discriminator": "The patient's account identifies an inaccessible message, language mismatch or unclear instruction.",
+    "tests": "Clinical assessment using teach-back; no routine investigations required.",
+    "expected": "The patient cannot explain the plan as intended or did not receive it.",
+    "management": "Use plain language, a qualified interpreter if needed, accessible written or pictured instructions, and teach-back.",
+    "disposition": "Confirm the appointment or medicine plan before leaving; follow up by the patient's preferred method within 1–3 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Complex regimen / polypharmacy",
+    "features": "Multiple medicines, schedules or recent changes make administration difficult.",
+    "discriminator": "Medicine containers and the patient's account reveal conflicting schedules, duplication or missed doses.",
+    "tests": "Medication reconciliation against dispensing and prescribing records.",
+    "expected": "A discrepancy, duplicate or unmanageable schedule.",
+    "management": "Ask the prescriber and pharmacist to simplify the regimen where safe; offer a dose administration aid if suitable and desired.",
+    "disposition": "GP and pharmacist review within 1 week; earlier if a discrepancy involves a high-risk medicine."
+   },
+   {
+    "tier": "common",
+    "condition": "Poorly coordinated discharge or specialist follow-up",
+    "features": "A discharge medicine change, result or specialist appointment has no clear follow-up owner.",
+    "discriminator": "The patient and services cannot identify who will review a specific outstanding item.",
+    "tests": "Reconcile discharge documents and track outstanding results and referrals.",
+    "expected": "An uncommunicated change, unreviewed result or unbooked appointment.",
+    "management": "Contact the discharging or specialist team, clarify the plan and assign a named clinician to each result and action.",
+    "disposition": "GP or care coordinator confirms medicines and follow-up within 48–72 hours; sooner for an urgent result or essential medicine gap."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance use disorder interfering with medicine taking",
+    "features": "Alcohol or other drug use, intoxication or withdrawal disrupts treatment or attendance.",
+    "discriminator": "The patient links missed doses or appointments to substance use or withdrawal.",
+    "tests": "Clinical assessment; targeted tests only if indicated by intoxication, withdrawal or complications.",
+    "expected": "A pattern of use or withdrawal associated with the access problem.",
+    "management": "Offer non-judgmental assessment, withdrawal-risk assessment and addiction support; coordinate essential medicines with the treating service.",
+    "disposition": "GP or alcohol and other drug service review within days; ED for severe withdrawal, overdose or inability to remain safe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hearing or vision impairment",
+    "features": "The patient has difficulty hearing instructions, reading labels or distinguishing medicines.",
+    "discriminator": "They can describe the problem when shown their own labels or asked about communication.",
+    "tests": "Targeted hearing or vision assessment when indicated.",
+    "expected": "Difficulty hearing ordinary conversation or reading the patient's medicine labels.",
+    "management": "Provide accessible labels and communication; refer for hearing or vision assessment.",
+    "disposition": "GP review within 1–2 weeks and audiology or optometry referral as indicated; sooner if medicines cannot be taken safely."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Health system bureaucracy / paperwork barriers",
+    "features": "Prescription validity, identification, entitlement or other administrative requirements prevent supply or booking.",
+    "discriminator": "A pharmacy or service identifies a specific unresolved requirement, including a prescription authenticity or legal supply concern.",
+    "tests": "Check the relevant prescription and requirements directly with the pharmacy or service.",
+    "expected": "A correctable documentation issue or an unresolved lawful supply requirement.",
+    "management": "With consent, contact the prescriber and pharmacy to verify the prescription and resolve requirements; follow applicable state or territory law without assuming wrongdoing.",
+    "disposition": "Same-day resolution attempt for essential medicines; GP or care coordinator confirms the outcome within 1–3 days."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe medicine hoarding or misuse",
+    "features": "Large accumulated supplies or use inconsistent with the prescribed plan create a safety concern.",
+    "discriminator": "The patient or reconciliation identifies substantial stockpiling or repeated unsafe use.",
+    "tests": "Medication reconciliation and inspection of available supplies with consent.",
+    "expected": "Excess quantities, duplicate supplies or a use pattern inconsistent with the plan.",
+    "management": "Assess overdose and dependence risks, agree on safer supply arrangements, and involve the pharmacist and treating prescriber.",
+    "disposition": "GP review within days; ED for suspected overdose, significant toxicity or immediate self-harm risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cognitive impairment or delirium affecting self-management",
+    "features": "New confusion or an established memory problem interferes with medicines and appointments.",
+    "discriminator": "An acute or fluctuating change from usual thinking suggests delirium.",
+    "tests": "Clinical assessment including attention and baseline history; glucose and other targeted investigations for an acute change.",
+    "expected": "Inattention or fluctuation in delirium; a treatable trigger may be identified on targeted testing.",
+    "management": "For acute confusion, assess urgently for underlying illness and arrange safe supervision; support decision-making and medication management.",
+    "disposition": "Same-day urgent assessment or ED for new or fluctuating confusion; GP review within 1 week for stable cognitive concerns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Domestic violence or coercive control limiting access to care",
+    "features": "Another person controls medicines, transport, money or access to appointments.",
+    "discriminator": "The patient privately describes restriction, threats or fear linked to accessing care.",
+    "tests": "Private clinical assessment; no routine investigations required.",
+    "expected": "Disclosure of coercion, violence or an unsafe contact method.",
+    "management": "Ask about immediate safety, offer a confidential support referral and agree on safe documentation and contact; involve others only with consent unless law requires otherwise.",
+    "disposition": "Same-day safety planning and support referral; call 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate medicine interruption risk",
+    "features": "An essential medicine has been missed or will run out before supply can be restored.",
+    "discriminator": "Insulin, an anticonvulsant, anticoagulant or another critical medicine is unavailable, especially with new symptoms.",
+    "tests": "Reconcile the medicine and last dose; use targeted monitoring such as glucose or INR when indicated.",
+    "expected": "A confirmed critical supply gap, with an abnormal targeted result if deterioration has occurred.",
+    "management": "Contact the usual prescriber and pharmacy today; verify the regimen and arrange clinically appropriate supply or urgent specialist advice. Do not invent a replacement dose.",
+    "disposition": "Same-day clinical review and confirmation of supply; ED or 000 for severe deterioration such as suspected ketoacidosis, seizure or severe breathlessness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Intentional non-adherence due to trauma or mistrust",
+    "features": "The patient avoids a service or medicine after a distressing, discriminatory or unsafe experience.",
+    "discriminator": "The patient identifies a previous experience or concern that makes returning feel unsafe.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "A patient-described concern about safety, trust or treatment.",
+    "management": "Listen without blame; offer a choice of clinician, culturally safe service or Aboriginal Community Controlled Health Service and agree on a plan.",
+    "disposition": "Arrange follow-up with the chosen service within 1 week, or sooner if treatment is interrupted."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Unrecognised homelessness or mobility constraints",
+    "features": "Unstable accommodation, frequent moves or limited mobility disrupt storage, delivery and follow-up.",
+    "discriminator": "The patient cannot reliably store medicines, receive messages or reach the service.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "An identified storage, contact or mobility obstacle.",
+    "management": "Agree on a safe contact method and practical storage and supply plan; offer housing, social work or outreach support.",
+    "disposition": "Care coordinator or social worker follow-up within days; same-day action if essential medicines cannot be safely stored or obtained."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, chest pain, severe breathing difficulty, stroke symptoms, seizure, reduced consciousness or immediate danger.",
+    "Seek emergency assessment for vomiting, abdominal pain, deep rapid breathing or drowsiness after insulin interruption, or for severe withdrawal or suspected overdose.",
+    "Seek urgent assessment for acute confusion, rapidly spreading infection or an infected diabetic foot with systemic illness."
+   ],
+   "amber": [
+    "Contact the clinic or pharmacy today if an essential medicine has been missed or will run out before supply is available.",
+    "Request same-day advice for new symptoms after treatment interruption, an overdue urgent result or an unsafe medicine discrepancy.",
+    "Tell the clinic before a road closure, weekend or planned travel if supply or follow-up may be interrupted."
+   ],
+   "green": [
+    "Keep an updated medicine list and bring medicines and discharge papers to review when possible.",
+    "Confirm who will arrange each test or appointment, the date, and how the result will be communicated.",
+    "Contact the agreed clinic or care coordinator if the practical access plan does not work."
+   ]
+  },
+  "pearls": [
+   "Access barriers are clinical safety issues, not evidence of patient fault.",
+   "Confirm the medicine, last dose and actual supply before deciding how urgently to act; do not automatically restart or substitute an unverified regimen.",
+   "Emergency supply and prescription requirements depend on the medicine and applicable state or territory law; check with the pharmacist.",
+   "Check individual eligibility for PBS, concession and Closing the Gap support rather than assuming coverage.",
+   "With permission, involve an Aboriginal Health Worker or Practitioner and local Aboriginal Community Controlled Health Service; use the patient's preferred safe contact method.",
+   "Assign a named person and date to every outstanding result, supply action and follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Complex regimen / polypharmacy, Cognitive impairment or delirium affecting self-management, Hearing or vision impairment",
+    "clue": "Reconcile containers and records; ask about recent confusion and ability to read labels or hear instructions."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Immediate medicine interruption risk",
+    "clue": "Check pregnancy status, the exact medicine and last dose; seek timely maternity or specialist advice before changing treatment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Transport and distance barriers, Clinic or pharmacy stock shortage",
+    "clue": "Check local stock, road conditions and the time until the next dose before choosing delivery or outreach."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Intentional non-adherence due to trauma or mistrust, Transport and distance barriers",
+    "clue": "Ask about the person's experience and preferences without assuming a barrier; offer Aboriginal-led support and check relevant access measures."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Missed communication or low health literacy, Health system bureaucracy / paperwork barriers",
+    "clue": "Offer a qualified interpreter and check the patient's specific prescription, booking and eligibility barriers."
+   }
+  ]
  }
 }

@@ -8,7 +8,8 @@ MONTHLY_LIMIT_USD = 25.0
 CONFIG = Path(__file__).with_name("config.json")
 
 def check(config):
-    assert float(config.get("monthly_combined_budget_usd", 0)) == MONTHLY_LIMIT_USD, "combined monthly budget must equal $25"
+    if config.get("monthly_combined_budget_usd") is not None:
+        assert float(config["monthly_combined_budget_usd"]) >= 0, "invalid configured budget"
     assert config.get("schedule_enabled") is False, "legacy scheduled paid pipeline must be disabled"
     assert config.get("paid_automation_enabled") is False, "paid agents must remain disabled"
     assert float(config.get("max_cost_usd_per_run", 9999)) <= 0.02, "legacy per-run estimated spend cap too high"
@@ -18,4 +19,4 @@ def check(config):
 if __name__ == "__main__":
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     check(cfg)
-    print("PASS: paid generation disabled; combined target budget $25/month. Validation-only workflow allowed.")
+    print("PASS: paid generation disabled; no model calls or scheduled paid generation permitted. Validation-only workflow allowed.")

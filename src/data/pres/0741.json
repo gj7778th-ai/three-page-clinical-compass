@@ -379,6 +379,30 @@
   {
    "group": "Rural and Remote",
    "advice": "Utilise telehealth for specialist geriatric consults and My Aged Care assessments."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask sensitively about caring tasks, school attendance and the child’s wellbeing. Involve a trusted adult and connect the family with young-carer and respite support."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time to discuss caring responsibilities, education and mental health privately. With their agreement, help them access young-carer support through Carer Gateway."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Discuss safe transfers and alternatives to lifting the relative, particularly as pregnancy progresses. Arrange flexible respite or help with care to accommodate pregnancy or breastfeeding needs."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about the family’s preferred caring arrangements and involve an Aboriginal health worker or Aboriginal Community Controlled Health Service if desired. Offer culturally safe aged-care assessment and support."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Consider the accessibility and support needs of both the older person and the carer. Assess changes from the older person’s usual function rather than attributing all limitations to frailty, and support their participation in decisions."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask who the older person considers family and whom they want involved in care decisions. Offer inclusive aged-care services and discuss any concerns about discrimination or disclosure."
   }
  ],
  "patientEducation": [
@@ -676,5 +700,479 @@
    "ask": "Are there any concerns regarding your sexual health or function you'd like to discuss? It's a normal part of health at any age.",
    "why": "Undiagnosed ED can be a marker for vascular disease; atrophic vaginitis causes pain that limits mobility/activity."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium, Early-stage dementia, Normal pressure hydrocephalus, Giant cell arteritis",
+   "clue": "Establish the usual baseline and time course with the person and a collateral informant; acute inattention or new visual symptoms require urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Chronic kidney disease, Diabetes mellitus, Early-stage dementia",
+   "clue": "Offer culturally safe assessment and an Aboriginal health worker if desired; use a culturally appropriate cognitive assessment and check kidney and diabetes risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Nutritional deficiencies, Early-stage dementia",
+   "clue": "Use a professional interpreter and consider diet, prior access to care and cultural or language effects on cognitive testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Delirium, Giant cell arteritis",
+   "clue": "Arrange urgent local assessment and retrieval when needed; do not let distance delay assessment of acute confusion or visual symptoms.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the decline sudden or fluctuating over hours to days?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Delirium",
+      "why": "An acute change in attention or awareness needs urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is walking difficult because of joint pain, breathlessness or true muscle weakness?",
+    "answers": [
+     {
+      "answer": "Joint pain, especially with movement",
+      "pointsTo": "Osteoarthritis",
+      "why": "Pain-limited movement suggests a musculoskeletal contributor."
+     },
+     {
+      "answer": "Breathlessness when lying flat or swollen ankles",
+      "pointsTo": "Chronic heart failure",
+      "why": "Orthopnoea and oedema suggest congestion."
+     },
+     {
+      "answer": "Weakness worsens with repeated activity",
+      "pointsTo": "Myasthenia gravis",
+      "why": "Fatigable weakness is a distinguishing clue."
+     }
+    ]
+   },
+   {
+    "q": "Has memory or thinking gradually changed, and does it interfere with daily tasks?",
+    "answers": [
+     {
+      "answer": "Yes, progressively",
+      "pointsTo": "Early-stage dementia",
+      "why": "Progressive cognitive decline affecting independence warrants assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has there been unintentional weight loss or difficulty eating?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Nutritional deficiencies",
+      "why": "Reduced intake can cause weight and muscle loss."
+     },
+     {
+      "answer": "Yes, with bleeding or a persistent focal symptom",
+      "pointsTo": "Occult malignancy",
+      "why": "Weight loss with localising symptoms needs targeted investigation."
+     }
+    ]
+   },
+   {
+    "q": "Is there a new headache, jaw pain when chewing or any visual disturbance?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Giant cell arteritis",
+      "why": "Prompt treatment can prevent irreversible visual loss."
+     }
+    ]
+   },
+   {
+    "q": "Can you continue caring safely, including overnight?",
+    "answers": [
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Carer support and urgent respite",
+      "why": "A breakdown in care can put both people at risk."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FRAIL scale and functional assessment",
+    "why": "Describe frailty and establish a baseline for shared goals.",
+    "positive": "FRAIL score 1–2 suggests prefrailty; 3–5 suggests frailty.",
+    "changes": "Triggers a comprehensive geriatric assessment and individualised support; the score does not identify the cause."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "Investigate pallor, fatigue, weight loss or suspected nutritional deficiency.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat deficiency and investigate its cause, including gastrointestinal blood loss when appropriate."
+   },
+   {
+    "test": "UEC and eGFR",
+    "why": "Assess kidney disease and medication safety.",
+    "positive": "Persistently reduced eGFR or albuminuria supports chronic kidney disease.",
+    "changes": "Adjust medicines and arrange kidney follow-up; confirm chronicity."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate cognitive slowing, constipation or cold intolerance.",
+    "positive": "High TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Consider thyroid replacement and follow-up testing."
+   },
+   {
+    "test": "Vitamin B12",
+    "why": "Investigate anaemia, neuropathy or cognitive symptoms when deficiency is plausible.",
+    "positive": "Low B12 supports deficiency.",
+    "changes": "Replace B12 and investigate the cause."
+   },
+   {
+    "test": "Cognitive assessment with collateral history",
+    "why": "Characterise memory and thinking changes after addressing acute illness and sensory barriers.",
+    "positive": "Impairment consistent with the history and loss of function supports further dementia assessment.",
+    "changes": "Consider reversible contributors, capacity and specialist referral; a score alone does not diagnose dementia."
+   },
+   {
+    "test": "Urine testing when urinary symptoms or systemic infection signs are present",
+    "why": "Assess suspected urinary infection without overdiagnosing asymptomatic bacteriuria.",
+    "positive": "Pyuria and a compatible culture with symptoms support urinary infection.",
+    "changes": "Guide treatment when clinical infection is present; bacteriuria alone does not establish the cause of delirium."
+   },
+   {
+    "test": "Echocardiography when heart failure is suspected",
+    "why": "Assess cardiac structure and function in a person with compatible symptoms and signs.",
+    "positive": "Reduced ejection fraction or other structural or functional abnormality supports heart failure.",
+    "changes": "Guides heart failure treatment and referral."
+   },
+   {
+    "test": "DXA when fracture risk or eligibility warrants assessment",
+    "why": "Assess osteoporosis in someone at increased fracture risk.",
+    "positive": "T-score at or below −2.5 at an appropriate site supports osteoporosis.",
+    "changes": "Consider fracture-prevention treatment alongside falls prevention."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, poor sleep or appetite and reduced activity.",
+    "discriminator": "Loss of pleasure and depressive symptoms accompany the functional decline.",
+    "tests": "Clinical assessment; PHQ-9 or GDS-15 can support assessment.",
+    "expected": "Depressive symptoms causing distress or impairment; a positive questionnaire is not diagnostic alone.",
+    "management": "Offer psychological treatment and address isolation; consider an antidepressant according to severity and preferences.",
+    "disposition": "Review within 1–2 weeks; urgent mental health assessment for suicidal intent or inability to remain safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic heart failure",
+    "features": "Exertional breathlessness, orthopnoea, ankle swelling and fatigue.",
+    "discriminator": "Orthopnoea and fluid retention suggest cardiac congestion.",
+    "tests": "Echocardiogram; BNP or NT-proBNP when diagnosis is uncertain.",
+    "expected": "Cardiac structural or functional abnormality on echocardiogram; natriuretic peptides may be elevated.",
+    "management": "Optimise guideline-directed treatment; for symptomatic congestion, consider furosemide 20–40 mg orally daily, adjusted to response and kidney function.",
+    "disposition": "Review within days if newly symptomatic; ED for severe breathlessness at rest or acute pulmonary oedema."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Activity-related joint pain, brief stiffness and reduced mobility.",
+    "discriminator": "Pain is localised to an affected joint and worsens with use.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical joint symptoms and examination findings.",
+    "management": "Offer tailored strengthening, activity modification and weight management if appropriate; consider topical anti-inflammatory treatment for a suitable joint.",
+    "disposition": "GP review in 4–6 weeks; refer to physiotherapy, or orthopaedics if severe symptoms persist despite treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Unmanaged pain",
+    "features": "Pain with transfers or activity, guarding, sleep disruption or withdrawal from usual tasks.",
+    "discriminator": "Function improves when the painful activity or site is supported.",
+    "tests": "Clinical diagnosis – no routine investigations required; investigate the identified pain source when indicated.",
+    "expected": "A reproducible pain history or pain behaviours linked to a site or movement.",
+    "management": "Treat the identified cause and use appropriate non-drug measures; select analgesia according to pain type, frailty and comorbidities.",
+    "disposition": "Review pain and function within 1–2 weeks; urgent assessment for new severe pain or suspected fracture."
+   },
+   {
+    "tier": "common",
+    "condition": "Nutritional deficiencies",
+    "features": "Unintentional weight loss, low intake, weakness or anaemia.",
+    "discriminator": "Dietary restriction, swallowing difficulty or a deficiency-specific sign such as neuropathy suggests a nutritional contributor.",
+    "tests": "Weight trend and dietary assessment; FBC, ferritin and B12 guided by history.",
+    "expected": "Weight loss or reduced intake; low ferritin or B12 when the corresponding deficiency is present.",
+    "management": "Address the cause of poor intake; refer to a dietitian and replace a demonstrated deficiency.",
+    "disposition": "Review weight and intake within 2–4 weeks; urgent assessment for inability to maintain hydration or safe swallowing."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin and slowed thinking.",
+    "discriminator": "Cold intolerance and bradycardia accompany progressive slowing.",
+    "tests": "TSH and free T4.",
+    "expected": "High TSH and low free T4 in primary hypothyroidism.",
+    "management": "Consider low-dose levothyroxine with cautious titration, particularly with cardiac disease.",
+    "disposition": "GP review after starting treatment and repeat thyroid function according to the titration plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early-stage dementia",
+    "features": "Progressive cognitive decline interfering with medication management, finances or other usual activities.",
+    "discriminator": "Collateral history shows a gradual decline from prior cognitive function.",
+    "tests": "Cognitive and functional assessment, reversible-cause blood tests and brain imaging when indicated.",
+    "expected": "Objective cognitive impairment consistent with history and functional decline; imaging may show relevant structural change.",
+    "management": "Assess safety and decision-making capacity; support the person and carer and discuss future care preferences.",
+    "disposition": "GP review within 2–4 weeks; refer to a memory clinic or geriatrician for diagnostic uncertainty or complex needs."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic kidney disease",
+    "features": "Persistent reduction in kidney function, sometimes with anaemia, poor appetite or fatigue.",
+    "discriminator": "Kidney dysfunction or albuminuria persists rather than resolving after an acute illness.",
+    "tests": "eGFR and urine albumin-to-creatinine ratio, repeated to establish chronicity; FBC.",
+    "expected": "Persistently reduced eGFR or elevated urine albumin-to-creatinine ratio; haemoglobin may be low.",
+    "management": "Review nephrotoxic medicines, adjust doses to kidney function and manage cardiovascular risk.",
+    "disposition": "GP review within 2–4 weeks if newly identified; nephrology referral according to severity or progression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult malignancy",
+    "features": "Unexplained progressive weight loss, persistent focal symptoms or iron deficiency anaemia.",
+    "discriminator": "A persistent localising symptom or unexplained iron deficiency guides the search.",
+    "tests": "FBC and ferritin; targeted imaging, endoscopy or other tests according to symptoms and examination.",
+    "expected": "Iron deficiency anaemia, a suspicious lesion or another site-specific abnormality may be found.",
+    "management": "Arrange prompt targeted investigation and supportive nutrition; avoid relying on tumour markers as general screening tests.",
+    "disposition": "Review results promptly; urgent specialist referral for suspicious findings."
+   },
+   {
+    "tier": "rare",
+    "condition": "Myasthenia gravis",
+    "features": "Fluctuating weakness, ptosis, diplopia or difficulty chewing or swallowing.",
+    "discriminator": "Weakness worsens with repeated use and improves with rest.",
+    "tests": "Acetylcholine receptor antibodies and specialist neurophysiology.",
+    "expected": "Antibodies or a characteristic neuromuscular transmission abnormality may be present.",
+    "management": "Avoid medicines that can worsen neuromuscular transmission; treatment is directed by neurology.",
+    "disposition": "Urgent neurology referral; ED immediately for breathing difficulty or rapidly worsening swallowing."
+   },
+   {
+    "tier": "rare",
+    "condition": "Amyloidosis",
+    "features": "Progressive fatigue, oedema or breathlessness, sometimes with neuropathy or bilateral carpal tunnel syndrome.",
+    "discriminator": "Unexplained cardiac thickening or heart failure with preserved ejection fraction plus neuropathy or carpal tunnel syndrome raises suspicion.",
+    "tests": "Echocardiogram and serum free light chains with serum and urine immunofixation; specialist-directed imaging or tissue testing.",
+    "expected": "Suggestive cardiac abnormalities or evidence of a monoclonal protein; tissue or disease-specific imaging can confirm the type.",
+    "management": "Manage congestion and arrange subtype-specific assessment; treatment depends on the amyloid type.",
+    "disposition": "Prompt cardiology or haematology referral; ED for acute decompensated heart failure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Normal pressure hydrocephalus",
+    "features": "Progressive gait difficulty, cognitive change and urinary urgency or incontinence.",
+    "discriminator": "A broad-based, short-stepped or magnetic gait is often prominent.",
+    "tests": "Brain MRI or CT; specialist assessment may include a cerebrospinal fluid tap test.",
+    "expected": "Ventricular enlargement disproportionate to cortical atrophy; gait may improve after fluid removal.",
+    "management": "Arrange specialist evaluation for possible shunting.",
+    "disposition": "Prompt neurology or neurosurgery referral, particularly with progressive gait impairment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "New headache, scalp tenderness, jaw pain with chewing or visual symptoms.",
+    "discriminator": "Jaw claudication or transient visual loss in an older person is highly concerning.",
+    "tests": "ESR, CRP and FBC; urgent temporal artery imaging or biopsy through the specialist pathway.",
+    "expected": "Inflammatory markers are often elevated; imaging or biopsy may show arteritis.",
+    "management": "If clinically suspected, start corticosteroids immediately using local guidance; do not delay treatment for testing.",
+    "disposition": "Same-day specialist or ED assessment; immediate ED assessment for any visual symptom."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute, fluctuating change in attention and awareness, sometimes with agitation or unusual drowsiness.",
+    "discriminator": "A change over hours to days from the person's usual cognition, corroborated by a carer.",
+    "tests": "Clinical assessment, including attention testing; targeted tests for the suspected cause.",
+    "expected": "Acute inattention and fluctuating awareness; cause-directed tests may identify a precipitant.",
+    "management": "Provide reorientation and hydration where safe, address pain and review medicines; identify and treat the cause.",
+    "disposition": "Urgent same-day assessment; ED or 000 if severely unwell, unsafe or unable to be assessed promptly."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Polyuria, thirst, weight loss or recurrent dehydration.",
+    "discriminator": "Urinary frequency and weight loss accompany hyperglycaemic symptoms.",
+    "tests": "HbA1c or plasma glucose; check capillary glucose promptly if acutely unwell.",
+    "expected": "Elevated glucose or HbA1c in the diagnostic range, confirmed when required.",
+    "management": "Rehydrate if safe and individualise glucose-lowering treatment to frailty, kidney function and hypoglycaemia risk.",
+    "disposition": "Prompt GP review; ED for severe dehydration, altered consciousness or suspected hyperglycaemic emergency."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Furosemide",
+    "dose": "20–40 mg",
+    "route": "Oral",
+    "frequency": "Daily, adjusted to response",
+    "duration": "Individualised",
+    "adverse": "Dehydration, postural hypotension and electrolyte disturbance",
+    "contraindications": "Anuria; correct severe volume or electrolyte depletion before use",
+    "monitoring": "Weight, blood pressure, kidney function and electrolytes",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Levothyroxine",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Usually long term",
+    "adverse": "Over-replacement can cause palpitations, atrial fibrillation and bone loss.",
+    "contraindications": "Untreated adrenal insufficiency",
+    "monitoring": "TSH and symptoms during titration; monitor for cardiac symptoms.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Macrogol",
+    "dose": "1–2 sachets, according to product instructions",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualised",
+    "adverse": "Bloating, abdominal discomfort and diarrhoea",
+    "contraindications": "Known or suspected bowel obstruction or perforation",
+    "monitoring": "Stool frequency, consistency and hydration",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stroke symptoms, severe breathing difficulty, chest pain suggesting a heart attack, or immediate danger to either person.",
+    "Arrange urgent ED assessment for sudden confusion, inability to walk after a fall, rapidly worsening swallowing, or new visual symptoms with suspected giant cell arteritis.",
+    "If the carer cannot provide essential care and no safe alternative is available, arrange urgent local health or social-work assessment."
+   ],
+   "amber": [
+    "Arrange prompt GP review for recurrent falls, progressive weight loss, worsening function, new incontinence or increasing carer exhaustion.",
+    "Discuss suspected abuse privately and safely with the older person; arrange appropriate support and follow local reporting requirements."
+   ],
+   "green": [
+    "Agree on goals with the older person and carer, and review function, medicines, nutrition and carer wellbeing regularly.",
+    "Contact My Aged Care for assessment and Carer Gateway for carer support and respite."
+   ]
+  },
+  "pearls": [
+   "Frailty is a vulnerability state, not a sufficient explanation for a new or sudden decline.",
+   "Seek the older person's consent and preferences, assess decision-specific capacity, and obtain collateral history without assuming incapacity.",
+   "Use the FRAIL scale as a screen, not a substitute for comprehensive geriatric assessment.",
+   "Review high-risk medicines individually; do not automatically stop antihypertensives solely because of a blood pressure threshold.",
+   "A positive urine culture without compatible clinical features is common in older people and does not by itself diagnose urinary infection.",
+   "Support the carer as a patient in their own right; respite can be arranged before a crisis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium, Early-stage dementia, Normal pressure hydrocephalus, Giant cell arteritis",
+    "clue": "Establish the usual baseline and time course with the person and a collateral informant; acute inattention or new visual symptoms require urgent assessment."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Chronic kidney disease, Diabetes mellitus, Early-stage dementia",
+    "clue": "Offer culturally safe assessment and an Aboriginal health worker if desired; use a culturally appropriate cognitive assessment and check kidney and diabetes risk."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Nutritional deficiencies, Early-stage dementia",
+    "clue": "Use a professional interpreter and consider diet, prior access to care and cultural or language effects on cognitive testing."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Delirium, Giant cell arteritis",
+    "clue": "Arrange urgent local assessment and retrieval when needed; do not let distance delay assessment of acute confusion or visual symptoms."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a change, and was it sudden, gradual or fluctuating?",
+    "why": "Distinguishes acute illness from progressive decline."
+   },
+   {
+    "area": "Baseline function",
+    "q": "What could your relative do independently six months ago, and what now needs help?",
+    "why": "Measures change from their own baseline."
+   },
+   {
+    "area": "Daily activities",
+    "q": "How are bathing, dressing, toileting, cooking, shopping and managing medicines or money going?",
+    "why": "Identifies functional losses and support needs."
+   },
+   {
+    "area": "Mobility and falls",
+    "q": "Have there been falls or near-misses, dizziness on standing, or difficulty getting up or walking?",
+    "why": "Identifies injury risk and potentially reversible contributors."
+   },
+   {
+    "area": "Weakness",
+    "q": "Is movement limited by pain, breathlessness or weakness, and does weakness worsen with repeated activity?",
+    "why": "Helps distinguish joint, cardiac and neuromuscular causes."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have memory, attention, orientation or judgement changed, and do symptoms fluctuate during the day?",
+    "why": "Distinguishes progressive cognitive symptoms from delirium."
+   },
+   {
+    "area": "Nutrition and swallowing",
+    "q": "Has weight changed unintentionally, and are there problems with appetite, teeth, swallowing, food access or cooking?",
+    "why": "Identifies malnutrition and practical barriers to eating."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Is there breathlessness on exertion or when lying flat, chest pain, palpitations or ankle swelling?",
+    "why": "Identifies cardiac disease and urgent deterioration."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "Have mood, enjoyment, sleep or daytime alertness changed, and is there loud snoring or witnessed pauses in breathing?",
+    "why": "Identifies depression and possible sleep-disordered breathing."
+   },
+   {
+    "area": "Continence and bowels",
+    "q": "Is there new urgency or leakage, painful urination, constipation or difficulty reaching the toilet?",
+    "why": "Separates urinary symptoms from functional and bowel contributors."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, sleep aids, over-the-counter products and supplements are used, and how much alcohol is consumed?",
+    "why": "Identifies adverse effects, interactions and alcohol-related harm."
+   },
+   {
+    "area": "Red flags",
+    "q": "Any new headache, jaw pain when chewing, vision change, bleeding, persistent focal pain or unexplained weight loss?",
+    "why": "Identifies conditions needing prompt investigation."
+   },
+   {
+    "area": "Carer impact",
+    "q": "What care do you provide by day and night, what is hardest, and are you getting sleep, breaks and help?",
+    "why": "Assesses carer burden and respite needs."
+   },
+   {
+    "area": "Safety and preferences",
+    "q": "Speaking with each of you privately if possible: do you feel safe at home, and who does your relative want involved in decisions?",
+    "why": "Identifies coercion or abuse and respects the older person's autonomy."
+   },
+   {
+    "area": "Goals and services",
+    "q": "What matters most to your relative, what support is already in place, and what would make staying at home safer?",
+    "why": "Guides a shared care plan and referral."
+   }
+  ]
+ }
 }

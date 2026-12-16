@@ -334,6 +334,22 @@
   {
    "group": "Mental health or disability",
    "advice": "Allow extra time, involve supports with consent, and confirm continuity of community mental health, NDIS, guardian, or carer arrangements."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Transfer birth, newborn screening, immunisation and growth records, and link the family with local child and family health services. Confirm any outstanding neonatal or specialist follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain confidentiality, appointment arrangements and costs. With consent, obtain available overseas or previous Australian health records and check continuity of treatment and immunisations."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Help establish a local GP or primary care service and confirm how to access medicines, pathology, specialists and urgent care. Discuss telehealth and travel options where services are distant."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the person's name and pronouns and document them appropriately while protecting confidentiality. With consent, arrange continuity of any gender-affirming care, medicines or specialist follow-up."
   }
  ],
  "patientEducation": [
@@ -671,5 +687,456 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Patient with stable chronic disease needing a new usual GP, Hospital-to-home transition requiring interim prescriptions and follow-up",
+   "clue": "Confirm gestation or recent birth, transfer antenatal or postnatal records promptly, and check medicine safety and scheduled follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Complex multimorbidity with incomplete records",
+   "clue": "Prioritise reconciliation of all packs, recent discharge changes and support needed to manage medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Hospital-to-home transition requiring interim prescriptions and follow-up",
+   "clue": "Transfer birth, newborn screening and immunisation records, and identify outstanding neonatal follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Access barriers disrupting care after relocation",
+   "clue": "Offer a professional interpreter and, with consent, obtain available overseas treatment and immunisation records.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Access barriers disrupting care after relocation",
+   "clue": "Confirm how the patient will obtain medicines, pathology and urgent care where services are distant.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you need from the new practice today?",
+    "answers": [
+     {
+      "answer": "Registration only, with no current clinical concern",
+      "pointsTo": "Routine GP registration after moving",
+      "why": "The priority is establishing care and arranging record transfer."
+     },
+     {
+      "answer": "Follow-up after a recent hospital discharge",
+      "pointsTo": "Hospital-to-home transition requiring interim prescriptions and follow-up",
+      "why": "Discharge changes and pending results need reconciliation."
+     }
+    ]
+   },
+   {
+    "q": "Which medicines will run out first, and have you missed any doses?",
+    "answers": [
+     {
+      "answer": "Insulin has been missed or will run out",
+      "pointsTo": "Insulin omission or severe hyperglycaemia",
+      "why": "Interruption can cause rapid deterioration, especially in type 1 diabetes."
+     },
+     {
+      "answer": "An anticoagulant has been missed or may have been duplicated",
+      "pointsTo": "Anticoagulant interruption or duplication",
+      "why": "Both thrombosis and bleeding are possible."
+     },
+     {
+      "answer": "Long-term corticosteroids have been stopped",
+      "pointsTo": "Adrenal insufficiency",
+      "why": "Abrupt interruption can precipitate adrenal crisis."
+     }
+    ]
+   },
+   {
+    "q": "Is there an immediate health concern behind the registration request?",
+    "answers": [
+     {
+      "answer": "Chest pain, severe breathlessness, stroke symptoms or collapse",
+      "pointsTo": "Administrative issue that is actually acute illness",
+      "why": "Emergency clinical assessment takes priority over registration."
+     }
+    ]
+   },
+   {
+    "q": "Are there any safety or privacy concerns about contacting your previous practice?",
+    "answers": [
+     {
+      "answer": "The previous practice holds sensitive information or contact could put me at risk",
+      "pointsTo": "Medical trauma, coercion, or safety concerns making prior records sensitive",
+      "why": "A selective, patient-directed transfer and safe contact plan may be needed."
+     }
+    ]
+   },
+   {
+    "q": "What has made getting care difficult since the move?",
+    "answers": [
+     {
+      "answer": "Cost, transport, language or unfamiliarity with the health system",
+      "pointsTo": "Access barriers disrupting care after relocation",
+      "why": "Practical support can prevent missed medicines and appointments."
+     },
+     {
+      "answer": "I am worried I will not be believed or cannot obtain a controlled medicine",
+      "pointsTo": "Difficult consultation with mistrust or controlled medicine request",
+      "why": "Explore the concern without assumptions and assess prescribing and withdrawal risks."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and timing",
+    "q": "What do you need today, and is there a deadline for a script, referral, certificate or appointment?",
+    "why": "Sets priorities and identifies time-sensitive needs."
+   },
+   {
+    "area": "Recent change",
+    "q": "When did you move, and what care or appointments have been interrupted since then?",
+    "why": "Identifies gaps in continuity."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can you show me your medicines or photos of their labels, including injections, patches, inhalers, as-needed medicines and supplements?",
+    "why": "Finds treatments missing from a verbal list."
+   },
+   {
+    "area": "Medicine supply",
+    "q": "For each essential medicine, what dose do you take, when was the last dose, and when will the supply run out?",
+    "why": "Identifies imminent interruption and dose uncertainty."
+   },
+   {
+    "area": "Hospital care",
+    "q": "Have you recently left hospital, rehabilitation or maternity care, and were any medicines started, stopped or changed?",
+    "why": "Targets discharge reconciliation."
+   },
+   {
+    "area": "Pending results",
+    "q": "Are any blood tests, scans, biopsies or other results still outstanding, and who agreed to check them?",
+    "why": "Prevents results being lost during transfer."
+   },
+   {
+    "area": "Specialist care",
+    "q": "Which specialists or community services are involved, and when are your next appointments or referrals due?",
+    "why": "Protects shared-care continuity."
+   },
+   {
+    "area": "Records and consent",
+    "q": "Who was your previous GP, what records do you have, and which information are you comfortable with us requesting?",
+    "why": "Enables a consented, prioritised handover."
+   },
+   {
+    "area": "Safety and privacy",
+    "q": "Could contacting the previous practice or using your current contact details create a privacy or safety problem?",
+    "why": "Identifies coercion, violence or unsafe communication."
+   },
+   {
+    "area": "Clinical urgency",
+    "q": "Is there a new or worsening health problem you need assessed today, rather than just help with registration?",
+    "why": "Separates acute clinical needs from an administrative request."
+   },
+   {
+    "area": "Controlled medicines and substances",
+    "q": "Do you use prescribed opioids, sleeping tablets or other controlled medicines, alcohol or other drugs, and have any recently been reduced or missed?",
+    "why": "Identifies interaction, dependence and withdrawal risks without assuming misuse."
+   },
+   {
+    "area": "Mental health",
+    "q": "How has the move affected your mental health and supports, and have you had thoughts of harming yourself?",
+    "why": "Identifies disrupted care and immediate safety needs."
+   },
+   {
+    "area": "Access",
+    "q": "What would help you attend and obtain medicines: an interpreter, longer visit, affordable care, transport or disability support?",
+    "why": "Makes the care plan practical."
+   },
+   {
+    "area": "Preferences",
+    "q": "What worked well or badly with previous care, and what is most important for your new GP to understand?",
+    "why": "Supports trust and patient-led priorities."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "No routine diagnostic tests for registration alone",
+    "why": "Moving practice is not itself a disease.",
+    "positive": "Not applicable; a history or record gap may instead identify a need for assessment.",
+    "changes": "Order tests only for an identified clinical or preventive indication."
+   },
+   {
+    "test": "Medicines reconciliation using packs, patient report, pharmacy history and available clinical records",
+    "why": "Lists may differ after relocation or discharge.",
+    "positive": "An omitted, duplicated or conflicting medicine, dose or last-dispensed date.",
+    "changes": "Verify the regimen and arrange an appropriate supply and review; do not assume dispensing confirms ingestion."
+   },
+   {
+    "test": "Capillary glucose and blood ketones when insulin interruption or symptomatic hyperglycaemia is suspected",
+    "why": "Identifies possible acute metabolic deterioration.",
+    "positive": "Raised glucose with elevated ketones supports possible diabetic ketoacidosis.",
+    "changes": "Urgent ED assessment if unwell or ketoacidosis is suspected."
+   },
+   {
+    "test": "INR for a patient taking warfarin when monitoring or dosing is uncertain",
+    "why": "Warfarin effect requires individualised monitoring.",
+    "positive": "INR outside the person's documented target range.",
+    "changes": "Arrange dose advice and repeat testing according to the result and bleeding or thrombosis risk; urgent assessment for serious bleeding."
+   },
+   {
+    "test": "Renal function when clinically indicated for an existing medicine",
+    "why": "Renal impairment may affect medicine safety and dosing.",
+    "positive": "Reduced eGFR or a significant deterioration from baseline.",
+    "changes": "Review the relevant medicine and dose, and arrange follow-up according to severity."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Healthy adult moving between practices and needing registration only",
+    "features": "No active clinical concern or time-critical treatment.",
+    "discriminator": "The request is to establish a usual GP and transfer records.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "No urgent care need identified.",
+    "management": "Register, document allergies and key history, and request records with consent.",
+    "disposition": "Routine GP appointment; review transferred records within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient with stable chronic disease needing a new usual GP",
+    "features": "Established condition and ongoing treatment without current deterioration.",
+    "discriminator": "Needs continuity of medicines, monitoring and recalls rather than acute treatment.",
+    "tests": "Condition-specific monitoring only when due or clinically indicated.",
+    "expected": "Results consistent with the known condition and its treatment; check against prior results.",
+    "management": "Reconcile medicines and allergies; continue the verified current regimen when clinically appropriate.",
+    "disposition": "GP review within 1 week if essential medicines or records are uncertain; otherwise arrange routine disease review."
+   },
+   {
+    "tier": "common",
+    "condition": "Hospital-to-home transition requiring interim prescriptions and follow-up",
+    "features": "Recent discharge with changed medicines, planned investigations or specialist follow-up.",
+    "discriminator": "Discharge summary differs from the pre-admission medicine list or results remain pending.",
+    "tests": "Compare discharge summary, medicine packs and pharmacy history; order discharge-requested tests.",
+    "expected": "A documented discrepancy, treatment change or outstanding result may be found.",
+    "management": "Clarify discrepancies with the hospital or pharmacy; continue verified discharge treatment where appropriate and assign responsibility for results.",
+    "disposition": "GP review within 7 days if high risk; contact the treating team urgently for unresolved safety-critical discrepancies."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Complex multimorbidity with incomplete records",
+    "features": "Multiple conditions, medicines and treating teams with uncertain doses or monitoring.",
+    "discriminator": "Several interacting care plans or an unreliable medicine list make a short visit insufficient.",
+    "tests": "Medicines reconciliation and targeted monitoring, such as renal function when relevant.",
+    "expected": "Conflicting medicine information or monitoring gaps may be identified.",
+    "management": "Prioritise essential therapies, verify doses with prior prescribers or pharmacy, and consider pharmacist medicines review.",
+    "disposition": "Extended GP review within 1 week; coordinate specialist follow-up according to clinical urgency."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Access barriers disrupting care after relocation",
+    "features": "Cost, transport, language, housing or unfamiliarity with the local system prevents appointments or medicine collection.",
+    "discriminator": "Care is interrupted by a practical barrier, including after interstate or overseas relocation, relationship breakdown, work or study changes.",
+    "tests": "Clinical assessment – no routine investigations required for the access barrier.",
+    "expected": "A specific obstacle to obtaining care or treatment is identified.",
+    "management": "Offer a professional interpreter and help with affordable appointments, local pharmacy, transport and record retrieval as needed.",
+    "disposition": "Arrange GP follow-up within 1–2 weeks, sooner if an essential treatment is at risk; refer to social work or local support services as needed."
+   },
+   {
+    "tier": "rare",
+    "condition": "Medical trauma, coercion, or safety concerns making prior records sensitive",
+    "features": "Patient reports prior healthcare trauma, violence or a risk from sharing information.",
+    "discriminator": "Contacting the old practice or sending correspondence may compromise safety or privacy.",
+    "tests": "Clinical assessment – no routine investigations required for record sensitivity.",
+    "expected": "A specific safety concern or limit on information sharing is identified.",
+    "management": "Agree on safe contact details and what may be requested; offer trauma-informed care and safety support.",
+    "disposition": "GP follow-up within 1–2 weeks; urgent family violence or emergency support if immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Identity mismatch or fragmented records after name or address change",
+    "features": "Records, prescriptions or results appear under different identifiers after a move or name change.",
+    "discriminator": "A mismatch prevents reliable attribution of a result or medicine history.",
+    "tests": "Check identifiers with the patient and source practice or service.",
+    "expected": "An identifier discrepancy or incorrectly linked document is found.",
+    "management": "Correct identifiers through the relevant service; do not rely on an unverified record for prescribing.",
+    "disposition": "Contact the source service promptly; GP review within 1 week if treatment or results are affected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Insulin omission or severe hyperglycaemia",
+    "features": "Missed insulin with thirst, frequent urination, vomiting, abdominal pain or drowsiness.",
+    "discriminator": "Insulin interruption plus illness or elevated ketones raises concern for diabetic ketoacidosis.",
+    "tests": "Capillary glucose and blood ketones.",
+    "expected": "Raised glucose and elevated ketones may support suspected ketoacidosis.",
+    "management": "Do not leave an insulin-dependent patient without a plan; verify the insulin preparation and regimen and arrange urgent assessment.",
+    "disposition": "ED immediately if ketoacidosis is suspected or the patient is unwell; call 000 for severe illness. Otherwise arrange same-day GP or diabetes-team review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anticoagulant interruption or duplication",
+    "features": "Missed, duplicated or uncertain anticoagulant doses; possible bleeding or thromboembolic symptoms.",
+    "discriminator": "Confirm the exact agent, indication, last dose and whether the patient has taken more than one anticoagulant.",
+    "tests": "INR for warfarin; renal function when relevant to the anticoagulant.",
+    "expected": "Warfarin INR may be outside the individual's target; renal impairment may affect anticoagulant safety.",
+    "management": "Verify the current agent and regimen with the patient, pharmacy or prescriber; obtain urgent dose advice when uncertain.",
+    "disposition": "Same-day clinical review for a significant interruption or duplication; ED for major bleeding or suspected acute thrombosis, calling 000 for severe symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal insufficiency",
+    "features": "Long-term corticosteroid interruption with marked weakness, vomiting, abdominal pain or dizziness.",
+    "discriminator": "Recent steroid cessation or inability to retain replacement therapy raises concern for adrenal crisis.",
+    "tests": "Clinical assessment and observations; do not delay emergency treatment for testing.",
+    "expected": "Hypotension or other signs of acute illness may be present.",
+    "management": "Arrange emergency assessment if crisis is suspected; otherwise urgently verify and restore the prescribed corticosteroid plan with clinician advice.",
+    "disposition": "Call 000 or send to ED immediately for suspected adrenal crisis; same-day GP or treating-team review for an impending steroid interruption."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidality or severe mental health deterioration",
+    "features": "Severe distress, loss of supports, self-harm thoughts or interruption of mental health care.",
+    "discriminator": "Suicidal intent, a plan, access to means or inability to stay safe indicates immediate risk.",
+    "tests": "Direct clinical assessment of thoughts, intent, plan, means and supports – no routine investigation establishes risk.",
+    "expected": "Current intent or inability to maintain safety may be disclosed.",
+    "management": "Stay with the patient, reduce access to means where safe, and involve emergency mental health support.",
+    "disposition": "Call 000 or arrange immediate ED assessment for imminent risk; otherwise arrange a safety plan and prompt GP or mental health follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication list seems simple but hides high-risk therapy",
+    "features": "The initial list omits injections, patches, as-needed medicines or treatment managed by another service.",
+    "discriminator": "Inspection of packs or dispensing history reveals an essential medicine not initially reported.",
+    "tests": "Reconcile all medicine packs, pharmacy history and available records.",
+    "expected": "A previously unreported high-risk medicine or dosing discrepancy.",
+    "management": "Verify indication, formulation, dose and last supply; arrange a safe continuation plan without guessing the dose.",
+    "disposition": "Same-day review if interruption is imminent or harmful; otherwise GP reconciliation within 1 week."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Administrative issue that is actually acute illness",
+    "features": "A registration request conceals new chest pain, breathlessness, collapse, bleeding or severe illness.",
+    "discriminator": "The immediate need is assessment of an acute problem, not record transfer.",
+    "tests": "Targeted observations and investigations according to the acute presentation.",
+    "expected": "Abnormal observations or presentation-specific findings may identify the acute problem.",
+    "management": "Triage and manage the acute presentation first; defer administrative steps.",
+    "disposition": "Call 000 for chest pain, stroke symptoms, severe breathlessness or collapse; otherwise arrange urgency according to clinical assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Difficult consultation with mistrust or controlled medicine request",
+    "features": "Fear of being unheard, conflict about records or a request for an opioid, benzodiazepine or other controlled medicine.",
+    "discriminator": "The request may reflect prior trauma, treatment interruption or withdrawal risk; it does not by itself establish misuse.",
+    "tests": "Review available records, pharmacy history and relevant real-time prescription monitoring; assess withdrawal clinically.",
+    "expected": "A verified prior regimen, discrepancy or signs of withdrawal may be identified.",
+    "management": "Explain prescribing boundaries, assess withdrawal risk and verify treatment; consider a documented short bridge only when clinically justified and lawful.",
+    "disposition": "Same-day review if withdrawal or treatment interruption is imminent; ED for severe withdrawal or overdose symptoms. Arrange one prescriber and pharmacy where practical."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Relocation-related mental health deterioration",
+    "features": "New sleep disturbance, panic, low mood or isolation after moving, with disrupted supports.",
+    "discriminator": "Symptoms or loss of established mental health care are identified behind the registration request.",
+    "tests": "Clinical mental health and suicide-risk assessment; a symptom questionnaire may support assessment.",
+    "expected": "Distress, functional impairment or disrupted treatment is identified.",
+    "management": "Reconnect existing psychological and community supports; verify and continue established treatment when safe.",
+    "disposition": "GP review within 1 week, sooner if worsening; immediate emergency assessment for imminent self-harm risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "insulin",
+    "dose": "Continue the verified individual preparation and regimen; do not guess the dose.",
+    "route": "Subcutaneous",
+    "frequency": "According to the verified regimen",
+    "duration": "Ongoing when indicated",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Do not administer during hypoglycaemia; omission in insulin-dependent diabetes can be dangerous.",
+    "monitoring": "Glucose, access to supply and sick-day plan; ketones when indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication and INR target; verify the current regimen.",
+    "route": "Oral",
+    "frequency": "According to the verified regimen",
+    "duration": "According to indication",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding; pregnancy generally requires specialist management.",
+    "monitoring": "INR, bleeding, interactions and follow-up arrangements.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "prednisolone",
+    "dose": "Continue the verified individual regimen when indicated; do not abruptly stop long-term therapy without a plan.",
+    "route": "Oral",
+    "frequency": "According to the verified regimen",
+    "duration": "According to indication and taper plan",
+    "adverse": "Hyperglycaemia, infection risk and adrenal suppression with prolonged use.",
+    "contraindications": "Assess infection and other risks in the context of the indication.",
+    "monitoring": "Indication, duration, taper plan, glucose and blood pressure as appropriate.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, stroke symptoms, severe breathlessness, collapse or imminent self-harm risk.",
+    "Seek emergency assessment for suspected diabetic ketoacidosis, adrenal crisis, major bleeding, severe withdrawal or overdose."
+   ],
+   "amber": [
+    "Contact the practice the same day if an essential medicine is missed or about to run out, or if a high-risk dose cannot be verified.",
+    "Seek prompt review for worsening mental health, unresolved discharge medicine discrepancies or an overdue important result."
+   ],
+   "green": [
+    "Bring medicine packs, discharge letters and specialist details to the first appointment.",
+    "Agree on who will request records, check outstanding results and arrange the next review."
+   ]
+  },
+  "pearls": [
+   "Registration does not replace clinical triage: assess any acute complaint first.",
+   "A dispensing record helps verification but does not prove the patient is taking the medicine.",
+   "Request records with the patient's consent and agree on any sensitive information or safe-contact restrictions.",
+   "Do not guess a high-risk medicine dose; seek timely advice rather than allowing an unsafe interruption.",
+   "Check current state or territory controlled-medicine requirements and prescription-monitoring rules.",
+   "Use current Australian screening and Medicare guidance rather than assuming older item numbers remain applicable."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Patient with stable chronic disease needing a new usual GP, Hospital-to-home transition requiring interim prescriptions and follow-up",
+    "clue": "Confirm gestation or recent birth, transfer antenatal or postnatal records promptly, and check medicine safety and scheduled follow-up."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Complex multimorbidity with incomplete records",
+    "clue": "Prioritise reconciliation of all packs, recent discharge changes and support needed to manage medicines."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Hospital-to-home transition requiring interim prescriptions and follow-up",
+    "clue": "Transfer birth, newborn screening and immunisation records, and identify outstanding neonatal follow-up."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Access barriers disrupting care after relocation",
+    "clue": "Offer a professional interpreter and, with consent, obtain available overseas treatment and immunisation records."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Access barriers disrupting care after relocation",
+    "clue": "Confirm how the patient will obtain medicines, pathology and urgent care where services are distant."
+   }
+  ]
  }
 }

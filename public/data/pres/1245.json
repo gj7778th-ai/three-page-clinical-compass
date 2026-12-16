@@ -840,5 +840,422 @@
   "pipeline": "atlas-batch",
   "reviewed": false
  },
- "presentation": "I need help transitioning from hospital to home."
+ "presentation": "I need help transitioning from hospital to home.",
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Review the discharge plan with caregivers, including feeding, weight follow-up, safe sleep and any prescribed medicines. Give clear instructions on when and where to seek urgent help if the infant becomes unwell."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm the child’s current weight, medicine doses and follow-up appointments with the family, and check that school or childcare has the information needed to support recovery."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private discussion and involve the adolescent in the discharge plan according to their capacity and preferences. Clarify consent, confidentiality and who will arrange medicines and follow-up."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Check medicine safety in pregnancy or breastfeeding and coordinate follow-up with maternity services where relevant. After birth, ensure the parent knows the warning signs requiring urgent maternal or infant assessment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Reconcile hospital and pre-admission medicines, and assess cognition, mobility, falls risk and the need for help at home. Arrange timely follow-up and community supports before gaps in care arise."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask whether the patient would like an Aboriginal health worker, liaison officer, family or community-controlled health service involved in discharge planning. Respect their preferences about family involvement, communication and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to discuss the discharge plan and confirm understanding; do not rely on children to interpret. Offer translated information where available and check access to medicines and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check travel, transport, pharmacy supply and local service availability before finalising follow-up. Consider telehealth and provide a clear plan for accessing urgent care if the patient deteriorates."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide the discharge plan in an accessible format and involve the patient’s chosen supporters with their consent. Confirm that equipment, personal care and community supports are in place and know how to respond to changes in health."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask who the patient wants involved in planning and avoid assumptions about partners, family or support people. Protect privacy when sharing discharge information and arrange affirming follow-up where needed."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium or cognitive impairment, Deconditioning / frailty, Medication error or adverse drug effect",
+   "clue": "Obtain collateral history about acute attention change, baseline function and medicines actually taken.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Venous thromboembolism",
+   "clue": "Recent birth or caesarean section with unilateral leg swelling or sudden breathlessness requires urgent assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can you show me your discharge summary and every medicine you are actually taking?",
+    "answers": [
+     {
+      "answer": "A stopped medicine is still being taken or a new medicine has been omitted.",
+      "pointsTo": "Medication error or adverse drug effect",
+      "why": "Hospital changes may not have reached the patient or community pharmacy."
+     }
+    ]
+   },
+   {
+    "q": "Can you safely transfer, toilet, prepare food and take your medicines at home today?",
+    "answers": [
+     {
+      "answer": "No, and no reliable help is available.",
+      "pointsTo": "Carer breakdown / unsafe home",
+      "why": "Essential needs may not be met without urgent support."
+     }
+    ]
+   },
+   {
+    "q": "Has your attention or alertness changed suddenly since discharge?",
+    "answers": [
+     {
+      "answer": "Yes; attention fluctuates or the patient is unusually sleepy.",
+      "pointsTo": "Delirium or cognitive impairment",
+      "why": "An acute change in attention suggests delirium."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed one swollen leg, sudden breathlessness or pain on breathing?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Venous thromboembolism",
+      "why": "Recent surgery or immobility increases thromboembolic risk."
+     }
+    ]
+   },
+   {
+    "q": "Was a regular steroid stopped or reduced, and have you developed vomiting, severe weakness or dizziness?",
+    "answers": [
+     {
+      "answer": "Yes, especially with collapse or low blood pressure.",
+      "pointsTo": "Adrenal insufficiency after steroid cessation",
+      "why": "Recent glucocorticoid withdrawal can precipitate adrenal crisis."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Admission",
+    "q": "Why were you admitted, what procedures or treatments did you receive, and when were you discharged?",
+    "why": "Establishes the expected recovery and procedure-specific risks."
+   },
+   {
+    "area": "Course",
+    "q": "What has improved or worsened since coming home, and when did the change start?",
+    "why": "Distinguishes expected recovery from a new complication."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can you show me all prescription, over-the-counter and complementary medicines, including doses and what you actually took today?",
+    "why": "Reveals discrepancies and dosing errors."
+   },
+   {
+    "area": "Medicine changes",
+    "q": "Which medicines were started, stopped, withheld or changed, and do you know their indications and stop dates?",
+    "why": "Identifies duplication, omissions and unintended continuation."
+   },
+   {
+    "area": "High-risk medicines",
+    "q": "How are you taking insulin, anticoagulants, opioids, diuretics or steroids, if prescribed? Have you noticed bleeding, low glucose, sedation or dizziness?",
+    "why": "Targets common causes of serious post-discharge harm."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Any new breathlessness, chest pain, palpitations, fainting, one-sided leg swelling, orthopnoea or rapid weight gain?",
+    "why": "Screens for thromboembolism, cardiac deterioration and bleeding."
+   },
+   {
+    "area": "Infection and procedures",
+    "q": "Any fever, rigors, increasing surgical pain, wound discharge or separation, or redness around a line or device?",
+    "why": "Identifies infection and postoperative complications."
+   },
+   {
+    "area": "Cognition",
+    "q": "Has your attention, sleepiness, memory or behaviour changed suddenly or fluctuated? What has your carer noticed?",
+    "why": "A collateral history can reveal delirium."
+   },
+   {
+    "area": "Intake and elimination",
+    "q": "What have you eaten and drunk, when did you last pass urine and stool, and have you had vomiting or abdominal distension?",
+    "why": "Assesses dehydration, retention and bowel complications."
+   },
+   {
+    "area": "Function and falls",
+    "q": "Compared with before admission, can you walk, transfer, manage stairs, shower and toilet? Have you fallen or nearly fallen?",
+    "why": "Defines functional decline and immediate safety needs."
+   },
+   {
+    "area": "Devices",
+    "q": "What wound, catheter, drain, stoma, feeding tube, oxygen or vascular line do you have, and who will care for or remove it?",
+    "why": "Identifies device problems and unclear responsibility."
+   },
+   {
+    "area": "Support and access",
+    "q": "Who can help today and overnight, and can you obtain food, medicines, equipment, transport and community care?",
+    "why": "Tests whether the discharge plan is workable."
+   },
+   {
+    "area": "Outstanding tasks",
+    "q": "Which results, blood tests, appointments or referrals are outstanding, and who has agreed to follow each one?",
+    "why": "Prevents results and follow-up being lost."
+   },
+   {
+    "area": "Mood and understanding",
+    "q": "What worries you most, how is your mood and sleep, and can you tell me in your own words what you will do if you deteriorate?",
+    "why": "Identifies distress and checks understanding of the safety plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using discharge summary, pre-admission list and medicines in hand",
+    "why": "Identify unintended changes and high-risk discrepancies.",
+    "positive": "Omission, duplication, incorrect dose or continued ceased medicine.",
+    "changes": "Clarify with the hospital or pharmacist, correct the plan and communicate it to the patient and pharmacy."
+   },
+   {
+    "test": "FBE when bleeding, infection or heparin-associated thrombocytopenia is suspected",
+    "why": "Assess haemoglobin, white cells and platelets against prior results.",
+    "positive": "New anaemia, leukocytosis or a substantial platelet fall.",
+    "changes": "Directs urgent assessment for bleeding, infection or heparin-induced thrombocytopenia."
+   },
+   {
+    "test": "UEC, creatinine and eGFR when intake is poor, AKI is suspected or renal-active medicines change",
+    "why": "Detect renal and electrolyte complications.",
+    "positive": "Creatinine rise from baseline, hyperkalaemia or other electrolyte disturbance.",
+    "changes": "Review volume status and medicines; escalate severe abnormalities."
+   },
+   {
+    "test": "Capillary glucose in a symptomatic patient or person using glucose-lowering medicines",
+    "why": "Detect hypoglycaemia or marked hyperglycaemia.",
+    "positive": "Low or markedly elevated glucose.",
+    "changes": "Treat the abnormality promptly and review the diabetes plan."
+   },
+   {
+    "test": "INR for a patient taking warfarin",
+    "why": "Check anticoagulant effect after discharge or interacting medicine changes.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Adjust management according to the INR, bleeding status and indication."
+   },
+   {
+    "test": "Compression ultrasound for suspected leg DVT",
+    "why": "Investigate a symptomatic swollen leg.",
+    "positive": "Non-compressible vein or demonstrable thrombus.",
+    "changes": "Arrange anticoagulation if appropriate and assess for pulmonary embolism symptoms."
+   },
+   {
+    "test": "CT pulmonary angiography when pulmonary embolism is suspected and imaging is appropriate",
+    "why": "Confirm pulmonary arterial thromboembolism.",
+    "positive": "Pulmonary arterial filling defect.",
+    "changes": "Hospital-directed anticoagulation and risk-based disposition."
+   },
+   {
+    "test": "CT abdomen and pelvis with contrast as directed by the surgical team",
+    "why": "Investigate suspected postoperative intra-abdominal leak or collection.",
+    "positive": "Extraluminal contrast, fluid collection or other evidence of a leak.",
+    "changes": "Urgent surgical management and possible drainage or re-operation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medication error or adverse drug effect",
+    "features": "New symptoms or an unexpected medicine change after discharge.",
+    "discriminator": "Medicines actually taken differ from the intended discharge regimen.",
+    "tests": "Reconcile hospital and community lists against medicines in hand.",
+    "expected": "Duplicate, omitted, incorrectly dosed or unintentionally continued medicine.",
+    "management": "Clarify discrepancies with the hospital and pharmacist; correct and document the individual regimen.",
+    "disposition": "Same-day review for a potentially harmful discrepancy; ED for serious toxicity. Otherwise review within 48–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Deconditioning / frailty",
+    "features": "Reduced walking distance, transfer ability or independence after a prolonged admission.",
+    "discriminator": "Function has declined from the pre-admission baseline.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess gait and transfers.",
+    "expected": "Needs more assistance with transfers or mobility than before admission.",
+    "management": "Arrange physiotherapy, occupational therapy, equipment and a graduated rehabilitation plan.",
+    "disposition": "GP review within 48–72 hours if function is significantly reduced; urgent assessment if essential transfers are unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Delirium or cognitive impairment",
+    "features": "Acute fluctuating attention and altered arousal after admission.",
+    "discriminator": "Collateral history establishes an acute change from usual cognition.",
+    "tests": "Clinical delirium assessment including attention testing.",
+    "expected": "New inattention with a fluctuating course.",
+    "management": "Provide reorientation and a calm environment; urgently assess and treat the precipitating cause.",
+    "disposition": "Same-day assessment for new delirium; ED for severe confusion, reduced consciousness or inability to remain safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Carer breakdown / unsafe home",
+    "features": "Essential care, meals, medicines or transfers cannot be reliably provided.",
+    "discriminator": "Patient and carer cannot identify a workable plan for tonight.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess activities of daily living and available support.",
+    "expected": "An unmet essential need without a reliable helper or service.",
+    "management": "Arrange urgent social work, community services, equipment or respite with the patient's consent.",
+    "disposition": "Same-day care coordination; arrange hospital assessment if safety cannot be secured."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "AKI or electrolyte disturbance after diuretics, ACE inhibitor, ARB, SGLT2 inhibitor, or poor intake",
+    "features": "Reduced intake or urine output, postural dizziness or weakness after illness or medicine changes.",
+    "discriminator": "Creatinine or electrolytes have deteriorated from the patient's baseline.",
+    "tests": "UEC, creatinine and eGFR; compare with hospital results.",
+    "expected": "Creatinine rise or electrolyte abnormality.",
+    "management": "Assess hydration and review renal-active medicines; temporarily withhold relevant medicines when clinically indicated and arrange a restart plan.",
+    "disposition": "Same-day review for suspected AKI; ED for anuria, severe hyperkalaemia, serious symptoms or inability to maintain intake."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Constipation",
+    "features": "Infrequent hard stools and straining after immobility or opioid use.",
+    "discriminator": "Hard stool and reduced bowel frequency without signs of obstruction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Hard, difficult-to-pass stool.",
+    "management": "Review the opioid and bowel plan; macrogol 1–2 sachets orally daily may be used if obstruction is not suspected.",
+    "disposition": "GP review within several days if not improving; same-day assessment for vomiting, severe pain or distension."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heart failure / fluid overload",
+    "features": "Increasing orthopnoea, peripheral oedema and weight after discharge.",
+    "discriminator": "Raised JVP and pulmonary crackles with new congestion.",
+    "tests": "Chest X-ray and UEC/creatinine when clinically indicated.",
+    "expected": "Pulmonary oedema on chest X-ray; renal function may have changed.",
+    "management": "Review adherence and fluid status; adjust the prescribed diuretic according to the individual plan and renal function.",
+    "disposition": "Same-day assessment for worsening congestion; ED for severe breathlessness or hypoxia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heparin-induced thrombocytopenia",
+    "features": "New thrombosis or platelet fall after recent heparin exposure.",
+    "discriminator": "A substantial platelet fall temporally associated with heparin, with or without thrombosis.",
+    "tests": "FBE compared with baseline; heparin-dependent antibody testing and confirmatory testing as directed by haematology.",
+    "expected": "Platelet fall and positive heparin-dependent antibody or functional assay.",
+    "management": "Stop all heparin immediately if suspected; seek haematology advice about non-heparin anticoagulation.",
+    "disposition": "Immediate ED or hospital assessment and urgent haematology consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "Unilateral leg swelling or pain, or sudden breathlessness and pleuritic chest pain.",
+    "discriminator": "Recent surgery or immobility with a new unilateral swollen leg or unexplained acute respiratory symptoms.",
+    "tests": "Compression ultrasound for suspected DVT; CT pulmonary angiography when appropriate for suspected PE.",
+    "expected": "Non-compressible vein or pulmonary arterial filling defect.",
+    "management": "Arrange urgent imaging and anticoagulation if indicated, accounting for bleeding risk and recent surgery.",
+    "disposition": "Same-day urgent assessment for suspected DVT; ED for suspected PE, with 000 for severe breathlessness, collapse or chest pain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infection / sepsis",
+    "features": "Fever or hypothermia with rigors and systemic deterioration after discharge.",
+    "discriminator": "Acute infection accompanied by confusion, hypotension or other signs of organ dysfunction.",
+    "tests": "Blood cultures before antibiotics if feasible without delaying treatment; lactate and source-directed tests in hospital.",
+    "expected": "A pathogen may grow in blood or source cultures; lactate may be elevated.",
+    "management": "Arrange immediate hospital treatment, including prompt antibiotics and fluids guided by the clinical team.",
+    "disposition": "Call 000 for suspected sepsis with systemic deterioration; do not delay transfer for tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Post-operative leak, deep collection, or occult bleeding",
+    "features": "Increasing abdominal pain, distension, tachycardia or deterioration after abdominal surgery.",
+    "discriminator": "Progressive pain or systemic deterioration beyond the expected postoperative course.",
+    "tests": "FBE and surgical-team-directed CT abdomen and pelvis.",
+    "expected": "Falling haemoglobin with bleeding, or a collection or leak on CT.",
+    "management": "Urgent surgical assessment for resuscitation and source control or bleeding management.",
+    "disposition": "Immediate ED assessment; call 000 if unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Adrenal insufficiency after steroid cessation",
+    "features": "Weakness, nausea, vomiting or postural dizziness after glucocorticoid cessation or reduction.",
+    "discriminator": "Recent steroid exposure and withdrawal with hypotension or unexplained deterioration.",
+    "tests": "Cortisol and electrolytes where feasible; do not delay emergency treatment for testing.",
+    "expected": "Low cortisol with possible hyponatraemia or hypoglycaemia.",
+    "management": "If adrenal crisis is suspected, give hydrocortisone 100 mg intramuscularly or intravenously in an adult and arrange emergency fluids and transfer.",
+    "disposition": "Call 000 for suspected adrenal crisis; urgent hospital and endocrine assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "macrogol",
+    "dose": "1–2 sachets",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Review within several days",
+    "adverse": "Bloating, cramps and diarrhoea",
+    "contraindications": "Suspected bowel obstruction or severe undiagnosed abdominal pain",
+    "monitoring": "Stool frequency, abdominal symptoms and hydration",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg in an adult with suspected adrenal crisis",
+    "route": "intramuscular or intravenous",
+    "frequency": "once immediately",
+    "duration": "Emergency dose; subsequent treatment is hospital-directed",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response during emergency care",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, stroke symptoms, major bleeding, inability to wake, or suspected sepsis with deterioration.",
+    "Call 000 for suspected adrenal crisis with collapse or severe illness.",
+    "Attend ED urgently for suspected pulmonary embolism, severe new confusion, major postoperative deterioration or inability to pass urine with severe pain."
+   ],
+   "amber": [
+    "Seek same-day assessment for new unilateral leg swelling, fever with worsening wound symptoms, reduced urine output, persistent vomiting or a potentially dangerous medicine discrepancy.",
+    "Arrange same-day help if essential care cannot be provided safely at home."
+   ],
+   "green": [
+    "Keep an updated medicine list, discharge summary, appointment details and contact numbers together.",
+    "Review within 48–72 hours after high-risk discharge or major medicine changes; otherwise arrange review within 1–2 weeks.",
+    "Confirm who will check outstanding results, arrange monitoring and coordinate community services."
+   ]
+  },
+  "pearls": [
+   "Reconcile medicines against what the patient actually takes, not just the discharge list.",
+   "Document the indication, dose, duration, monitoring and restart plan for each changed or temporarily withheld medicine.",
+   "Assign a named clinician to each outstanding result and confirm that the patient can access follow-up.",
+   "Avoid relying on a normal inflammatory marker or a negative culture alone to exclude a serious postoperative complication."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium or cognitive impairment, Deconditioning / frailty, Medication error or adverse drug effect",
+    "clue": "Obtain collateral history about acute attention change, baseline function and medicines actually taken."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Venous thromboembolism",
+    "clue": "Recent birth or caesarean section with unilateral leg swelling or sudden breathlessness requires urgent assessment."
+   }
+  ]
+ }
 }

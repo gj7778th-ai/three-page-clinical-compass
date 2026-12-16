@@ -466,6 +466,22 @@
   {
    "group": "Mental health and cognitive impairment",
    "advice": "Assess decision-making capacity for consent to release information. If capacity is impaired, involve substitute decision-makers according to local law and document carefully."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to discuss the report, check the patient's account and explain what information will be disclosed to the insurer. Avoid relying on family members to interpret sensitive information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local service availability when arranging assessment or follow-up for the report. Document any limits on assessment and avoid assuming that specialist services or workplace modifications are readily accessible."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication and involve a support person if the patient wishes. Describe function and support needs accurately, distinguishing the patient's account from findings observed or verified during assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns, and discuss whether any information about sexual orientation, gender identity or variations in sex characteristics is relevant before including it. Explain who will receive the report and obtain appropriate consent for disclosure."
   }
  ],
  "patientEducation": [
@@ -687,5 +703,173 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Who requested the report, what decision will it inform, and has it already been sent?"
+   },
+   {
+    "step": "Identify the concern",
+    "ask": "Which statements or omissions concern you, and what outcome are you seeking?"
+   },
+   {
+    "step": "Agree on scope",
+    "ask": "What information may be shared, with whom, and are there any limits or deadlines?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Who requested the report, who will receive it, and what claim or decision is it for?",
+    "why": "Identifies the audience and purpose."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the report requested, what period must it cover, and is there a deadline?",
+    "why": "Establishes the relevant timeframe and urgency."
+   },
+   {
+    "area": "Report status",
+    "q": "Has a report been drafted or sent, and do you have a copy?",
+    "why": "Determines whether prevention or correction is needed."
+   },
+   {
+    "area": "Specific concern",
+    "q": "Which wording do you think is inaccurate, incomplete or potentially misleading?",
+    "why": "Makes the concern actionable."
+   },
+   {
+    "area": "Missing context",
+    "q": "What context do you think the reader needs to understand your circumstances fairly?",
+    "why": "Identifies potentially important omissions."
+   },
+   {
+    "area": "Function",
+    "q": "Which work or daily activities, restrictions or variations over time do you want represented accurately?",
+    "why": "Clarifies the functional information relevant to the request."
+   },
+   {
+    "area": "Supporting records",
+    "q": "Are there dated documents or correspondence that support your account or conflict with the draft?",
+    "why": "Identifies sources for checking discrepancies."
+   },
+   {
+    "area": "Consent",
+    "q": "What have you agreed can be released, to whom and for what purpose? May we see the authority you signed?",
+    "why": "Clarifies the scope and basis of disclosure."
+   },
+   {
+    "area": "Disclosure concerns",
+    "q": "Is there information you are concerned about sharing, and do you understand how limiting disclosure might affect the request?",
+    "why": "Supports an informed decision without promising confidentiality exceptions."
+   },
+   {
+    "area": "Pressure or influence",
+    "q": "Has anyone pressured you or the GP about what the report should say or when it must be sent?",
+    "why": "Identifies coercion and threats to report independence."
+   },
+   {
+    "area": "Practical consequences",
+    "q": "What effect could an inaccurate report or a delay have on your claim, income or work arrangements?",
+    "why": "Helps prioritise practical support and timing."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Would an interpreter, accessible format or support person help you understand and review the report?",
+    "why": "Supports meaningful participation and consent."
+   },
+   {
+    "area": "Desired outcome",
+    "q": "Are you seeking a correction, an addendum, an opportunity to review a draft, or help understanding an independent opinion?",
+    "why": "Guides the next step and manages expectations."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear authority or recipient",
+    "need": "Confirm the request and lawful basis for disclosure.",
+    "solution": "Check the signed authority and its scope; clarify any statutory or other legal requirement before releasing information."
+   },
+   {
+    "issue": "Disputed or incomplete content",
+    "need": "Produce an accurate, fair report.",
+    "solution": "Check relevant records, attribute information to its source and acknowledge uncertainty or missing information."
+   },
+   {
+    "issue": "Disagreement with an opinion",
+    "need": "Distinguish factual errors from differing professional opinions.",
+    "solution": "Consider the patient's account and supporting material; explain any unchanged opinion and its limitations."
+   },
+   {
+    "issue": "Pressure to change or omit material facts",
+    "need": "Protect report integrity and the therapeutic relationship.",
+    "solution": "Decline unsupported wording, explain why relevant facts cannot be misleadingly omitted, and seek medico-legal advice if needed."
+   },
+   {
+    "issue": "Report outside the GP's expertise",
+    "need": "Avoid unsupported conclusions.",
+    "solution": "State the limits of knowledge and consider an appropriately qualified independent assessor."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Prepare an accurate report",
+    "detail": "Take reasonable steps to verify content; do not make statements that are false or misleading, including by omission.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Confirm the basis and scope for disclosure; consent is not the only possible legal basis, and applicable exceptions must be checked.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles, APP 6"
+   },
+   {
+    "duty": "Consider access and correction requests",
+    "detail": "Facilitate access and consider correction of inaccurate, incomplete or misleading personal information, subject to applicable exceptions and procedures.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles, APP 12 and APP 13"
+   }
+  ],
+  "sampleWording": [
+   "This report was prepared for the stated purpose using the records available to me. The patient's account is identified separately from information recorded in those records.",
+   "The patient has raised a concern about the statement dated [date]. After reviewing [source], I am providing this clarification: [correction].",
+   "I cannot give a reliable opinion on [question] from the information available to me. An assessment by an appropriately qualified practitioner may be needed."
+  ],
+  "documents": [
+   "Insurer request, questions, deadline and any signed authority",
+   "Draft or submitted report and relevant correspondence",
+   "Relevant dated records or documents identified by the patient",
+   "Copy of any correction or addendum and record of its recipients"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the purpose, recipient, deadline and authority; document the discussion.",
+    "who": "GP and patient",
+    "when": "Before preparing or releasing the report"
+   },
+   {
+    "action": "Review disputed statements against available sources and agree on any factual correction or clarification.",
+    "who": "Report author, with patient input",
+    "when": "Before submission where possible"
+   },
+   {
+    "action": "If already sent, consider a dated correction or addendum and how to notify the recipient, consistent with privacy obligations.",
+    "who": "Report author",
+    "when": "Promptly after identifying an error"
+   },
+   {
+    "action": "Seek advice from a medical defence organisation or appropriate legal adviser if authority, coercion or legal obligations are unclear.",
+    "who": "GP",
+    "when": "Before disclosure or responding to a disputed demand"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a separate clinical consultation if the patient requests care for a health concern arising during the discussion."
+  ]
  }
 }

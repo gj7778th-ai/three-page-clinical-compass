@@ -350,6 +350,30 @@
   {
    "group": "LGBTIQA+ Individuals",
    "advice": "Experience unique abuse patterns (threats of 'outing', denial of identity, reproductive control). Referral to specialized services like WithYou/Say It Out Loud or QLife is essential; avoid heteronormative assumptions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask the non-abusive caregiver privately about the infant’s safety and include the infant in referral and safety planning. Assess for injury or neglect and follow child protection reporting obligations, which vary by jurisdiction."
+  },
+  {
+   "group": "Children",
+   "advice": "Children may be directly harmed or exposed to family violence; refer to services that support both children and the non-abusive parent or caregiver. Explain confidentiality and any child protection reporting obligations before seeking details."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private conversation and a youth-friendly family violence referral, including for violence from a partner or family member. Explain the limits of confidentiality and involve the adolescent in decisions according to their capacity and safety."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Family violence may involve financial abuse, neglect or coercion by an adult child or carer. Speak with the person privately, assess their wishes and decision-making capacity, and offer an elder abuse or specialist family violence referral."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services, transport and privacy may make it harder to seek help. Offer telephone or online specialist support where safe, and ask about safe contact methods and travel options."
+  },
+  {
+   "group": "People with disability",
+   "advice": "The person causing harm may also provide essential care or control communication, equipment or finances. Ask about access and communication needs privately, use an independent interpreter or support person if wanted, and seek an accessible specialist service and safe replacement care."
   }
  ],
  "patientEducation": [
@@ -632,7 +656,7 @@
   {
    "topic": "Reproductive Coercion & Contraception Sabotage",
    "ask": "\"Has your partner ever hidden your pill, poked holes in condoms, or forced you to get pregnant or have an abortion against your wishes?\"",
-   "whyItChangesManagement": "Identifies reproductive coercion; prompts offering concealed long-acting reversible contraception (e.g., Nexplanon with string trimmed short or Depo-Provera injection)."
+   "whyItChangesManagement": "Identifies reproductive coercion; prompts offering concealed long-acting reversible contraception (e.g., etonogestrel implant with string trimmed short or depot medroxyprogesterone acetate injection)."
   },
   {
    "topic": "Coerced Sex & Sexual Violence",
@@ -736,5 +760,179 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish privacy",
+    "ask": "Is it safe to talk here, and would you like anyone else present?"
+   },
+   {
+    "step": "Agree priorities",
+    "ask": "What support would be most useful today, and what feels urgent?"
+   },
+   {
+    "step": "Offer choices",
+    "ask": "Would you like information, help contacting a service, or time to decide?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek specialist support now, and what would you like help with first?",
+    "why": "Identifies the person's priorities and urgency."
+   },
+   {
+    "area": "Current safety",
+    "q": "Do you feel safe here and for the rest of today? Is anyone waiting for or following you?",
+    "why": "Identifies immediate safety needs."
+   },
+   {
+    "area": "Course",
+    "q": "How long have you been dealing with this situation, and has anything recently changed or escalated?",
+    "why": "Helps plan the timing and level of support."
+   },
+   {
+    "area": "Pattern of control",
+    "q": "What behaviours are affecting your freedom or safety, such as threats, financial control, monitoring or isolation?",
+    "why": "Recognises violence and coercion without requiring physical assault."
+   },
+   {
+    "area": "High-risk concerns",
+    "q": "Has anyone threatened to kill you or others, had access to weapons, or put pressure on your neck?",
+    "why": "Identifies concerns needing urgent safety planning or clinical care."
+   },
+   {
+    "area": "Separation",
+    "q": "Have you recently separated or are you considering leaving, and does the other person know?",
+    "why": "Supports safe, individualised planning around change."
+   },
+   {
+    "area": "Children and dependants",
+    "q": "Are children or other people who depend on you affected or needing a safe place or support?",
+    "why": "Includes their needs in the plan."
+   },
+   {
+    "area": "Practical needs",
+    "q": "What do you need for tonight and the next few days, such as accommodation, transport, money, food or care for dependants or pets?",
+    "why": "Identifies immediate barriers to safety."
+   },
+   {
+    "area": "Existing services",
+    "q": "Have you contacted any services before, and what helped or made it difficult?",
+    "why": "Avoids repeating unhelpful referrals."
+   },
+   {
+    "area": "Preferred support",
+    "q": "Would you like help with specialist family violence support, legal advice, housing, counselling or another service?",
+    "why": "Matches the referral to the person's choice."
+   },
+   {
+    "area": "Access and culture",
+    "q": "Would an independent interpreter, accessible communication, disability support or a culturally specific service make accessing help easier?",
+    "why": "Reduces access barriers and supports choice."
+   },
+   {
+    "area": "Contact and digital safety",
+    "q": "Can anyone access your phone, accounts or messages? Is there a safe way and time to contact you, or should we avoid contacting you?",
+    "why": "Reduces the risk of disclosure through follow-up."
+   },
+   {
+    "area": "Information sharing",
+    "q": "What information are you comfortable sharing with a service, and would you like me to contact them with you?",
+    "why": "Supports informed consent and a warm referral."
+   },
+   {
+    "area": "Legal and migration concerns",
+    "q": "Are there protection orders, family law matters or visa concerns you would like independent legal advice about?",
+    "why": "Identifies a need for specialist legal support without assuming eligibility."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate danger",
+    "need": "A safe response if harm is imminent.",
+    "solution": "Move to a safer place if possible and call 000; involve the patient in decisions where feasible."
+   },
+   {
+    "issue": "Uncertain confidentiality",
+    "need": "Understand who can see information and the limits of privacy.",
+    "solution": "Explain relevant reporting and information-sharing obligations; agree on safe documentation and contact."
+   },
+   {
+    "issue": "Digital surveillance",
+    "need": "Avoid alerting the person causing harm.",
+    "solution": "Discuss safe devices and accounts with a specialist; do not routinely clear history or change settings, as this may be noticed."
+   },
+   {
+    "issue": "Difficulty accessing support",
+    "need": "A service that fits the person's location, preferences and access needs.",
+    "solution": "Offer a consent-based warm referral to 1800RESPECT or an appropriate local specialist service."
+   },
+   {
+    "issue": "Overstated assurances in the existing sheet",
+    "need": "Accurate advice about privacy and migration.",
+    "solution": "Do not promise records are hidden or permanent residency is assured; check record settings and offer independent migration advice."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Privacy and informed consent",
+    "detail": "Explain intended information sharing and seek consent where required; disclose only what is appropriate and lawful.",
+    "source": "RACGP White Book; Office of the Australian Information Commissioner"
+   },
+   {
+    "duty": "Child safety",
+    "detail": "Explain confidentiality limits and check mandatory reporting and child protection duties for the relevant state or territory and professional role.",
+    "source": "Relevant state or territory child protection law; RACGP White Book"
+   },
+   {
+    "duty": "Safety and autonomy",
+    "detail": "Respond to immediate danger while supporting the person's choices; do not contact the person causing harm.",
+    "source": "RACGP White Book"
+   }
+  ],
+  "sampleWording": [
+   "Thank you for telling me. You do not have to make any decisions today.",
+   "Would you like us to call a specialist service together from a phone you feel is safe?",
+   "There are some limits to confidentiality, including certain child protection obligations. I can explain those before we go further."
+  ],
+  "documents": [
+   "Consent to share information with the chosen service, where required.",
+   "A brief, factual record of agreed support, safety concerns and the safe contact plan.",
+   "A patient-held safety plan only if the person wants one and can keep it safely."
+  ],
+  "actions": [
+   {
+    "action": "Call 000 for immediate danger.",
+    "who": "Patient or staff",
+    "when": "Immediately"
+   },
+   {
+    "action": "Offer a warm referral to 1800RESPECT on 1800 737 732, or a suitable local specialist service, using a safe phone.",
+    "who": "GP and patient",
+    "when": "Today, if the patient agrees"
+   },
+   {
+    "action": "Agree a practical safety plan and safe follow-up method, including whether any message may be left.",
+    "who": "Patient, GP and specialist service if involved",
+    "when": "Before the consultation ends"
+   },
+   {
+    "action": "Check applicable reporting duties and arrange legal, housing or accessible support as needed.",
+    "who": "GP",
+    "when": "Promptly"
+   }
+  ],
+  "switchToClinical": [
+   "Recent pressure to the neck: arrange urgent clinical assessment, even if the person feels well.",
+   "Recent physical or sexual assault, injury, or another immediate health concern: offer prompt clinical care and specialist sexual assault support where relevant.",
+   "Immediate suicidal intent or severe distress affecting safety: arrange urgent crisis support; call 000 if danger is immediate."
+  ]
  }
 }

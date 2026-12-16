@@ -280,6 +280,30 @@
    "variant": "Elderly long-term prisoner (>65 years) with accelerated ageing and early dementia",
    "presentation": "Incarcerated >15 years, cognitive deficits, no digital literacy, and no living family.",
    "keyDifferentiator": "Requires NDIS or My Aged Care pre-release assessment, guardianship evaluation, and supported accommodation."
+  },
+  {
+   "variant": "Pregnancy and postpartum",
+   "ddx": "High risk of fatal opioid overdose post-release due to loss of tolerance, Severe mental illness destabilisation: schizophrenia, bipolar disorder or major depression",
+   "clue": "Confirm pregnancy or postpartum status and arrange direct maternity, mental health and opioid treatment handover; do not interrupt established treatment without specialist advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Decompensated chronic physical disease: diabetes, hypertension or epilepsy, Traumatic brain injury with executive dysfunction",
+   "clue": "Assess cognition, falls, polypharmacy and ability to manage medicines and daily activities.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "High risk of fatal opioid overdose post-release due to loss of tolerance, Chronic blood-borne virus infection: hepatitis C or hepatitis B, Infective endocarditis with septic embolisation, Spinal epidural abscess or vertebral osteomyelitis",
+   "clue": "Ask about overdose and equipment sharing; fever or focal back pain warrants urgent targeted assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Active or latent tuberculosis, Post-traumatic stress disorder and severe institutionalisation difficulties",
+   "clue": "Ask about TB exposure and migration-related trauma without assumptions; use a qualified interpreter when needed.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -546,6 +570,34 @@
   {
    "group": "Elderly & Medically Frail Incarcerated Persons",
    "advice": "Accelerated physiological ageing (typically 10-15 years ahead of chronological age). Require comprehensive cognitive screening, NDIS or My Aged Care pre-release funding approvals, mobility aids, and supported residential care placement."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "If an infant is in custody with a parent or will be reunited on release, arrange a prompt child health review and transfer feeding, growth, immunisation and medication information to the community provider. Confirm the infant's caregiver and consent arrangements, and plan safe accommodation and access to feeding supplies."
+  },
+  {
+   "group": "Children",
+   "advice": "For children leaving youth detention, assess mental health, developmental needs, medications and safeguarding, and arrange a timely handover to a GP and relevant services. Involve a parent or guardian where appropriate, while respecting the young person's capacity to consent and confidentiality."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Confirm gestation, antenatal risks and current medicines, and arrange a direct handover to maternity care before release. Support breastfeeding where relevant and ensure uninterrupted access to prescribed treatment, including opioid dependence treatment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than family members for assessment, consent and discharge planning; consider migration-related trauma and concerns about confidentiality. Check Medicare eligibility and link the person with accessible community services if they are ineligible."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Before release, confirm a receiving GP and pharmacy, transport or telehealth access, and a sufficient medication supply to bridge the journey and wait for review. With consent, send the clinical handover directly to the receiving service."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess communication, cognitive, mobility and daily living needs, using accessible information and supported decision-making when needed. Arrange continuity of equipment, personal supports and eligible disability services before release, with consent for information sharing."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about the person's name, pronouns and care needs, and do not disclose sexual orientation or gender identity without consent. Plan uninterrupted access to relevant treatment, including gender-affirming hormones or HIV treatment, and offer culturally safe community referrals."
   }
  ],
  "patientEducation": [
@@ -856,5 +908,452 @@
    "ask": "Have you shared tattoo guns, needles, syringes, or ink pots while inside or prior to this sentence?",
    "why": "Unsterile tattooing and equipment sharing drive high prison transmission rates of Hepatitis C and B, requiring screening and curative DAA intervention."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When and where will you be released, and where will you sleep that night?",
+    "answers": [
+     {
+      "answer": "Release is imminent or accommodation is uncertain",
+      "pointsTo": "Urgent transition and housing support",
+      "why": "Medication collection and follow-up can fail if release is sudden or transport and shelter are uncertain."
+     }
+    ]
+   },
+   {
+    "q": "What medicines are you taking, when was each last dose, and who will supply the next dose?",
+    "answers": [
+     {
+      "answer": "Opioid agonist treatment is due without a confirmed community provider",
+      "pointsTo": "Opioid agonist treatment interruption",
+      "why": "A verified prescriber and dosing arrangement are needed before release."
+     },
+     {
+      "answer": "Clozapine or its blood monitoring may be interrupted",
+      "pointsTo": "Clozapine discontinuation and monitoring failure",
+      "why": "Treatment interruption requires prompt specialist advice and may require retitration."
+     }
+    ]
+   },
+   {
+    "q": "When did you last use opioids, alcohol or benzodiazepines, and have you experienced overdose or withdrawal seizures?",
+    "answers": [
+     {
+      "answer": "Previous opioid overdose or reduced tolerance",
+      "pointsTo": "Post-release opioid overdose",
+      "why": "A previously tolerated dose can cause fatal respiratory depression."
+     },
+     {
+      "answer": "Recent regular alcohol or benzodiazepine use with previous severe withdrawal",
+      "pointsTo": "Alcohol or benzodiazepine withdrawal",
+      "why": "Seizures and delirium can follow abrupt cessation."
+     }
+    ]
+   },
+   {
+    "q": "Have you felt hopeless or thought about ending your life, and do you have a plan or immediate intent?",
+    "answers": [
+     {
+      "answer": "Current intent or inability to stay safe",
+      "pointsTo": "Acute suicide risk",
+      "why": "Requires immediate safety measures and emergency mental health assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a cough, fevers, night sweats, weight loss or contact with someone with tuberculosis?",
+    "answers": [
+     {
+      "answer": "Persistent cough with constitutional symptoms or a TB contact",
+      "pointsTo": "Pulmonary tuberculosis",
+      "why": "Requires airborne precautions and urgent assessment for active disease."
+     }
+    ]
+   },
+   {
+    "q": "Have you shared injecting or tattooing equipment, and what were your last hepatitis and HIV results?",
+    "answers": [
+     {
+      "answer": "Exposure or incomplete treatment",
+      "pointsTo": "Blood-borne virus infection",
+      "why": "Consent-based testing and treatment continuity can prevent complications and transmission."
+     }
+    ]
+   },
+   {
+    "q": "Have head injuries affected your memory, planning or ability to attend appointments?",
+    "answers": [
+     {
+      "answer": "Persistent problems after head injury",
+      "pointsTo": "Traumatic brain injury with executive dysfunction",
+      "why": "Cognitive impairment may make an otherwise sound discharge plan unworkable."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Release and accommodation",
+    "q": "What is your expected release or court date, where will you go that day, and is your first-night accommodation confirmed?",
+    "why": "Sets the deadline and identifies immediate practical risks."
+   },
+   {
+    "area": "Medication reconciliation",
+    "q": "Which prescribed and non-prescribed medicines do you take, at what doses, when was each last given, and do you have allergies or adverse reactions?",
+    "why": "Identifies interruption, interactions and unsafe assumptions about current doses."
+   },
+   {
+    "area": "Community supply",
+    "q": "Which GP, specialist and pharmacy will continue your medicines, and what supply, prescriptions and transport will you have on release?",
+    "why": "Tests whether the handover and medication bridge are workable."
+   },
+   {
+    "area": "Opioids and overdose",
+    "q": "Which opioids have you used, when did you last use them, have you overdosed before, and do you have naloxone and someone who can use it?",
+    "why": "Identifies reduced tolerance and immediate overdose-prevention needs."
+   },
+   {
+    "area": "Alcohol and sedatives",
+    "q": "How much alcohol, benzodiazepine or other sedative have you used recently, when was the last use, and have you had shakes, hallucinations or withdrawal seizures?",
+    "why": "Determines withdrawal timing and need for supervised care."
+   },
+   {
+    "area": "Mental health and suicide",
+    "q": "How are your mood, sleep and thoughts; have voices, paranoia, self-harm or suicidal thoughts returned, and is there a current plan or intent?",
+    "why": "Identifies relapse and immediate safety needs."
+   },
+   {
+    "area": "Clozapine",
+    "q": "If you take clozapine, when was your last dose and blood count, who monitors it, and have you had fever, severe constipation or a smoking change?",
+    "why": "Identifies interruption, neutropenia, bowel toxicity and altered medicine exposure."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Have you shared injecting or tattoo equipment, had sexual exposures, or previously tested positive for hepatitis B, hepatitis C or HIV; what treatment was completed?",
+    "why": "Guides voluntary testing, interpretation and continuity of treatment."
+   },
+   {
+    "area": "Tuberculosis",
+    "q": "Have you had a persistent cough, coughing up blood, fever, night sweats, weight loss, or close contact with someone with TB?",
+    "why": "Identifies possible active TB and the need for infection precautions."
+   },
+   {
+    "area": "Fever and injection complications",
+    "q": "Have you had fevers, a painful injection site, new breathlessness, persistent back pain, weakness or bladder changes?",
+    "why": "Identifies possible endocarditis or spinal infection."
+   },
+   {
+    "area": "Chronic disease",
+    "q": "Have you had recent seizures, high or low glucose, missed insulin or other essential medicines, or difficulty storing or using them?",
+    "why": "Identifies time-critical treatment and equipment needs."
+   },
+   {
+    "area": "Head injury and function",
+    "q": "Have assaults, falls or other head injuries been followed by memory, concentration, behaviour or daily-living difficulties?",
+    "why": "Identifies cognitive barriers and rehabilitation needs."
+   },
+   {
+    "area": "Dental symptoms",
+    "q": "Do you have tooth pain, facial swelling, fever, difficulty opening your mouth, swallowing or breathing?",
+    "why": "Distinguishes dental disease from potentially dangerous spreading infection."
+   },
+   {
+    "area": "Relationships and safety",
+    "q": "Is there anyone you fear or do not want contacted, and would you like confidential support for violence, trauma or family concerns?",
+    "why": "Supports a safe, trauma-informed transition."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "Do you have identification, Medicare access, a phone and transport, and would you like an interpreter, Aboriginal health worker, ACCHO or support person involved?",
+    "why": "Enables an accessible, culturally safe and consent-based handover."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "HCV antibody with HCV RNA if antibody positive; HCV RNA directly if previously antibody positive",
+    "why": "Offer with consent after exposure or when status is unknown.",
+    "positive": "Detectable HCV RNA indicates current infection, not necessarily chronic infection.",
+    "changes": "Assess duration, liver fibrosis, HBV status and interactions; link to HCV treatment and check RNA 12 weeks after completion."
+   },
+   {
+    "test": "HBsAg, anti-HBs and anti-HBc",
+    "why": "Determine HBV infection and immunity before vaccination or HCV treatment.",
+    "positive": "HBsAg positivity indicates current HBV infection; isolated anti-HBs generally indicates vaccine-related immunity.",
+    "changes": "Arrange HBV assessment and monitoring or vaccination as appropriate; consider reactivation risk during HCV treatment."
+   },
+   {
+    "test": "HIV antigen/antibody test with confirmatory testing",
+    "why": "Offer after risk assessment and informed consent.",
+    "positive": "A reactive screening result requires confirmatory testing.",
+    "changes": "Arrange confidential HIV specialist linkage and antiretroviral treatment if confirmed."
+   },
+   {
+    "test": "Chest X-ray and sputum TB PCR, smear and culture",
+    "why": "Investigate symptoms or findings concerning for pulmonary TB.",
+    "positive": "Compatible chest imaging and detection of Mycobacterium tuberculosis in sputum support active TB.",
+    "changes": "Use airborne precautions and urgently involve the state or territory TB service; a negative initial test does not exclude TB."
+   },
+   {
+    "test": "Full blood count including neutrophils",
+    "why": "Required for clozapine monitoring; also indicated for fever or other clinical concerns.",
+    "positive": "A falling or low neutrophil count may indicate clozapine-associated neutropenia.",
+    "changes": "Urgently contact the clozapine service and follow its current monitoring protocol."
+   },
+   {
+    "test": "Blood cultures and echocardiography when endocarditis is suspected",
+    "why": "Investigate persistent fever, bacteraemia or embolic features.",
+    "positive": "Repeated positive blood cultures and a valvular vegetation support endocarditis.",
+    "changes": "Urgent hospital assessment, specialist-directed antibiotics and possible surgery."
+   },
+   {
+    "test": "Glucose, ketones and electrolytes when diabetes is acutely symptomatic",
+    "why": "Assess vomiting, dehydration, altered consciousness or marked hyperglycaemia.",
+    "positive": "Hyperglycaemia with elevated ketones and acidosis supports diabetic ketoacidosis.",
+    "changes": "Immediate ED transfer for acute management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "High risk of fatal opioid overdose post-release due to loss of tolerance",
+    "features": "Prior opioid use or overdose, reduced tolerance during custody, and possible concurrent sedative use.",
+    "discriminator": "Unresponsiveness with slow or absent breathing after opioid exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reduced consciousness and respiratory depression in an acute overdose.",
+    "management": "Offer take-home naloxone and training. For suspected overdose give naloxone 1.8 mg intranasally, call 000 and repeat after 2–3 minutes if no response; support breathing. Offer individualised opioid agonist treatment and confirm continuity.",
+    "disposition": "000 for suspected overdose; confirm community dosing before release and review with GP or AOD service within 1–3 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Severe mental illness destabilisation: schizophrenia, bipolar disorder or major depression",
+    "features": "Return of delusions, hallucinations, mania or pervasive depressive symptoms, particularly after interrupted treatment.",
+    "discriminator": "A change from the person's established mental state or new suicidal intent.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted tests if a medical cause or medicine toxicity is suspected.",
+    "expected": "Mental state assessment may show psychosis, mania or depressive symptoms.",
+    "management": "Verify and continue the established regimen at the documented dose where safe; create a collaborative safety plan and arrange mental health handover.",
+    "disposition": "Immediate emergency assessment for imminent self-harm or serious danger; otherwise arrange community mental health and GP review within 1–3 days if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic blood-borne virus infection: hepatitis C or hepatitis B",
+    "features": "Often asymptomatic; prior positive result or injecting or tattooing exposure.",
+    "discriminator": "HCV RNA indicates current HCV; HBsAg indicates current HBV.",
+    "tests": "HCV antibody and RNA, HBV serology, liver function and fibrosis assessment.",
+    "expected": "Detectable HCV RNA or positive HBsAg, respectively.",
+    "management": "For eligible chronic HCV, sofosbuvir 400 mg/velpatasvir 100 mg orally daily for 12 weeks after interaction and liver assessment. HBV requires separate assessment; do not assume HCV treatment cures HBV.",
+    "disposition": "Link to GP or hepatitis service before release; review results and treatment plan within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Substance use disorder with imminent polysubstance relapse: methamphetamine or alcohol",
+    "features": "Cravings, recurrent stimulant or alcohol use despite harm, and anticipated exposure after release.",
+    "discriminator": "Methamphetamine may cause insomnia and stimulant-associated paranoia; alcohol dependence may produce withdrawal after cessation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "History demonstrates the substance-specific pattern and harms.",
+    "management": "Offer non-judgemental AOD support, relapse-prevention planning and peer linkage; assess withdrawal risk before any planned alcohol cessation.",
+    "disposition": "Warm handover to AOD service and GP within 1–3 days; ED for severe intoxication or withdrawal."
+   },
+   {
+    "tier": "common",
+    "condition": "Decompensated chronic physical disease: diabetes, hypertension or epilepsy",
+    "features": "Missed insulin or antiseizure medicines, recurrent seizures, or symptomatic hyperglycaemia.",
+    "discriminator": "Match symptoms and interrupted treatment to the person's established diagnosis; severe hypertension may be asymptomatic.",
+    "tests": "Capillary glucose and ketones for symptomatic diabetes; blood pressure for hypertension; targeted assessment after seizures.",
+    "expected": "High glucose with ketones may indicate ketoacidosis; repeatedly elevated blood pressure supports hypertension.",
+    "management": "Reconcile and supply the person's verified insulin, antihypertensive or antiseizure regimen at its established dose; provide glucose equipment and an insulin storage plan if needed.",
+    "disposition": "ED for prolonged or repeated seizure, suspected ketoacidosis or acute neurological deficit; otherwise GP review within 1–3 days if treatment continuity is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder and severe institutionalisation difficulties",
+    "features": "Trauma-related intrusive memories, nightmares, avoidance and hyperarousal, or distress adjusting to release.",
+    "discriminator": "Symptoms are linked to traumatic experiences or the transition and impair daily functioning.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Trauma-informed history identifies characteristic symptoms and functional impact.",
+    "management": "Offer choice, privacy, practical transition support and referral for trauma-focused psychological care; continue verified treatment where appropriate.",
+    "disposition": "GP or mental health review within 1–2 weeks; immediate crisis assessment for imminent self-harm."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Alcohol or benzodiazepine withdrawal syndrome",
+    "features": "Recent reduction after sustained use, tremor, sweating, tachycardia, agitation or hallucinations.",
+    "discriminator": "Previous withdrawal seizures or delirium and current autonomic instability indicate high risk.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess glucose, electrolytes and other tests according to severity.",
+    "expected": "Withdrawal signs occur after reduction or cessation; electrolytes may be abnormal.",
+    "management": "Arrange supervised withdrawal treatment and thiamine when indicated; use diazepam only under an appropriate monitored withdrawal protocol. Do not abruptly stop established benzodiazepines without a plan.",
+    "disposition": "000 or ED for seizure, confusion, hallucinations or severe autonomic instability; same-day AOD assessment for significant withdrawal risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Traumatic brain injury with executive dysfunction",
+    "features": "Persistent memory, attention, impulse-control or planning difficulties after head injury.",
+    "discriminator": "Missed appointments or apparent non-engagement began or worsened after head injury.",
+    "tests": "Clinical assessment and cognitive screening when indicated; brain imaging if acute injury or focal signs warrant it.",
+    "expected": "Cognitive screening may show impaired attention or recall; imaging may be normal in remote injury.",
+    "management": "Use written reminders, simplified instructions and supported decision-making; arrange cognitive rehabilitation assessment.",
+    "disposition": "GP review within 1–2 weeks and rehabilitation or neuropsychology referral; ED for new focal deficit or deteriorating consciousness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe maxillofacial or dental sepsis",
+    "features": "Toothache with localised swelling, dental abscess or spreading facial swelling.",
+    "discriminator": "Trismus, floor-of-mouth swelling, dysphagia or voice change suggests deep-space spread.",
+    "tests": "Clinical examination; dental imaging or CT if clinically indicated.",
+    "expected": "Dental examination may reveal a diseased tooth and drainable abscess; CT may show a deep-space collection.",
+    "management": "Arrange urgent dental source control. Paracetamol 1 g orally up to four times daily for an appropriate adult, maximum 4 g/day; antibiotics when spreading infection or systemic features are present, following local guidance.",
+    "disposition": "Same-day dental assessment for abscess or spreading infection; ED immediately for trismus, swallowing difficulty, systemic illness or airway concern."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active or latent tuberculosis",
+    "features": "Active pulmonary TB may cause persistent cough, fever, night sweats and weight loss; latent infection is usually asymptomatic.",
+    "discriminator": "IGRA can support TB infection but cannot distinguish latent from active disease.",
+    "tests": "Chest X-ray and sputum TB PCR, smear and culture if active pulmonary TB is suspected; IGRA for selected latent TB assessment.",
+    "expected": "Active disease may show compatible imaging and positive sputum testing; latent TB has evidence of infection without active disease.",
+    "management": "Use airborne precautions for suspected infectious TB and contact the TB service; active and latent disease require different specialist-directed regimens.",
+    "disposition": "Urgent same-day TB service assessment for suspected active disease; ED with advance notification if unwell or significant haemoptysis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Clozapine discontinuation syndrome and monitoring interruption",
+    "features": "Missed doses may precede rebound psychosis, nausea, sweating or insomnia; fever or severe constipation may signal serious toxicity.",
+    "discriminator": "Confirm last dose, neutrophil result, dispensing registration and smoking status.",
+    "tests": "Full blood count with neutrophils; further tests guided by symptoms.",
+    "expected": "A low or falling neutrophil count may indicate neutropenia; counts can be normal with discontinuation symptoms.",
+    "management": "Confirm supply and monitoring with the clozapine service. If interrupted for 48 hours or more, do not restart the former full dose; obtain urgent specialist retitration advice.",
+    "disposition": "Same-day clozapine service contact for interruption, fever or monitoring failure; ED for severe constipation with pain or vomiting, collapse or serious illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis with septic embolisation",
+    "features": "Persistent fever, sweats, malaise or embolic symptoms, especially with injecting exposure.",
+    "discriminator": "Persistent bacteraemia or a new regurgitant murmur supports endocarditis; a murmur may be absent.",
+    "tests": "Multiple blood cultures and echocardiography in hospital.",
+    "expected": "Repeated cultures may grow a causative organism; echocardiography may show a vegetation.",
+    "management": "Urgent hospital treatment with organism-directed intravenous antibiotics and assessment for surgery; obtain cultures before antibiotics when feasible without delaying urgent treatment.",
+    "disposition": "Same-day ED transfer; 000 if septic, unstable or with stroke symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Methamphetamine-induced cardiomyopathy or heart failure",
+    "features": "Progressive exertional breathlessness, orthopnoea, fatigue and ankle swelling in a person with substantial methamphetamine exposure.",
+    "discriminator": "Evidence of ventricular dysfunction with a compatible exposure history after assessment for other causes.",
+    "tests": "ECG, chest X-ray, natriuretic peptide and echocardiography.",
+    "expected": "Echocardiography may show dilated ventricles and reduced ejection fraction.",
+    "management": "Support cessation of methamphetamine and arrange heart failure treatment according to clinical status and specialist advice.",
+    "disposition": "ED for acute breathlessness, chest pain or hypoxia; otherwise prompt GP and cardiology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Untreated HIV with advanced immunosuppression or opportunistic infection",
+    "features": "Weight loss, persistent fever, oral thrush, diarrhoea or progressive breathlessness in a person with untreated HIV.",
+    "discriminator": "Confirmed HIV with low CD4 count and a compatible opportunistic illness.",
+    "tests": "HIV antigen/antibody and confirmatory testing, CD4 count and viral load; pathogen-specific tests according to symptoms.",
+    "expected": "Confirmed HIV infection with detectable viral load and potentially low CD4 count.",
+    "management": "Urgently link to an HIV specialist for antiretroviral treatment and assessment for opportunistic infection and prophylaxis.",
+    "disposition": "Same-day ED assessment if acutely unwell or hypoxic; otherwise urgent HIV service referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spinal epidural abscess or vertebral osteomyelitis",
+    "features": "Persistent focal back pain, fever or progressive neurological symptoms, particularly with injecting exposure or bacteraemia.",
+    "discriminator": "Back pain with weakness, altered sensation or bladder or bowel dysfunction suggests spinal cord compression.",
+    "tests": "Urgent MRI and blood cultures.",
+    "expected": "MRI may show vertebral infection or an epidural collection; blood cultures may identify the organism.",
+    "management": "Urgent hospital-directed antibiotics and spinal surgical assessment; obtain cultures where feasible without delaying treatment.",
+    "disposition": "Immediate ED transfer; call 000 for neurological deficit, sepsis or inability to mobilise."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg, one spray",
+    "route": "Intranasal",
+    "frequency": "Repeat after 2–3 minutes if no response, using a new device",
+    "duration": "Emergency use until ambulance arrives",
+    "adverse": "May precipitate acute opioid withdrawal.",
+    "contraindications": "Do not withhold for suspected life-threatening opioid overdose.",
+    "monitoring": "Call 000, support breathing and observe continuously; sedation can recur after reversal.",
+    "source": "Australian Government Take Home Naloxone program; Australian product information"
+   },
+   {
+    "drug": "Sofosbuvir with velpatasvir",
+    "dose": "400 mg/100 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "12 weeks for eligible adults with chronic HCV",
+    "adverse": "Headache, fatigue and nausea.",
+    "contraindications": "Check important interactions, including potent enzyme or transporter inducers; assess amiodarone use and liver disease before prescribing.",
+    "monitoring": "Assess HBV status, liver disease and interactions before treatment; check HCV RNA 12 weeks after completion.",
+    "source": "Australian recommendations for the management of hepatitis C virus infection: a consensus statement"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for an appropriate adult",
+    "route": "Oral",
+    "frequency": "Up to four times daily",
+    "duration": "Short term while awaiting dental treatment",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; adjust dosing when clinically indicated, including low body weight or liver disease.",
+    "monitoring": "Check all combination products to avoid duplicate paracetamol.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, slow breathing or suspected overdose; give naloxone, support breathing and repeat naloxone if needed.",
+    "Call 000 or arrange immediate emergency assessment for imminent suicidal intent, severe agitation with immediate danger, withdrawal seizure or delirium.",
+    "Attend ED urgently for severe breathlessness, chest pain, major haemoptysis, new limb weakness or bladder dysfunction with back pain, or dental swelling affecting swallowing or breathing.",
+    "Fever or severe abdominal pain, distension or vomiting while taking clozapine requires urgent assessment."
+   ],
+   "amber": [
+    "Contact the clozapine service the same day for a missed supply, overdue blood count or a treatment interruption; do not restart the previous full dose after an interruption of 48 hours or more without specialist advice.",
+    "Contact the GP, pharmacy or AOD service immediately if an opioid agonist treatment dose or another essential medicine will be missed.",
+    "Seek same-day advice for worsening withdrawal symptoms, persistent fever, spreading dental swelling or new symptoms concerning for TB."
+   ],
+   "green": [
+    "Leave with a written medication list, last and next doses, a safe supply and confirmed community appointments.",
+    "Carry naloxone if opioid overdose is a risk; train a trusted person and avoid using alone or mixing opioids with sedatives.",
+    "Review with the receiving GP or ACCHO within 1–3 days where possible; bring discharge information and contact details."
+   ]
+  },
+  "pearls": [
+   "A depot preparation is an option, not a requirement or a guarantee against overdose; choose treatment with the patient and ensure follow-up.",
+   "Verify each medicine and its last administration against custody records and the receiving provider. For opioid agonist treatment, confirm local prescribing and pharmacy arrangements.",
+   "A urine drug screen is not a substitute for a confidential clinical assessment and should not be assumed to identify all substances.",
+   "Offer blood-borne virus testing with informed consent. Detectable HCV RNA means current infection; determine whether it is chronic before applying a chronic-treatment pathway.",
+   "Active TB cannot be excluded by IGRA or by a normal initial test alone. Arrange appropriate precautions and specialist assessment when clinically suspected.",
+   "Smoking tobacco can lower clozapine concentrations; a change in smoking status warrants prompt prescriber review. Nicotine replacement itself does not have the same effect.",
+   "Share discharge information directly and securely with the receiving team, with appropriate consent and confidentiality; do not rely on a digital record as the sole handover.",
+   "Confirm housing, transport, phone access and culturally safe care preferences rather than assigning an unvalidated numerical risk score."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy and postpartum",
+    "ddx": "High risk of fatal opioid overdose post-release due to loss of tolerance, Severe mental illness destabilisation: schizophrenia, bipolar disorder or major depression",
+    "clue": "Confirm pregnancy or postpartum status and arrange direct maternity, mental health and opioid treatment handover; do not interrupt established treatment without specialist advice."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Decompensated chronic physical disease: diabetes, hypertension or epilepsy, Traumatic brain injury with executive dysfunction",
+    "clue": "Assess cognition, falls, polypharmacy and ability to manage medicines and daily activities."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "High risk of fatal opioid overdose post-release due to loss of tolerance, Chronic blood-borne virus infection: hepatitis C or hepatitis B, Infective endocarditis with septic embolisation, Spinal epidural abscess or vertebral osteomyelitis",
+    "clue": "Ask about overdose and equipment sharing; fever or focal back pain warrants urgent targeted assessment."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Active or latent tuberculosis, Post-traumatic stress disorder and severe institutionalisation difficulties",
+    "clue": "Ask about TB exposure and migration-related trauma without assumptions; use a qualified interpreter when needed."
+   }
+  ]
+ }
 }

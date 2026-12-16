@@ -336,6 +336,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Prioritise culturally safe communication, ask who the patient wants involved, and recognise the importance of kinship while preserving confidentiality."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or other person with parental responsibility may request disclosure on the infant's behalf; check their authority and any relevant court orders. Keep the infant's information separate from confidential maternal information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss privacy risks in small communities and confirm a secure way to send the information to the nominated recipient. Check whether limited local access makes a particular disclosure necessary."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Presume decision-making capacity and provide accessible communication and decision-making support. If the patient cannot consent, check the authority and scope of any legally appointed decision-maker before disclosing information."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Check exactly what the patient agrees to share, including information about sexuality, gender identity, HIV status or gender-affirming care. Discuss the risk of unintended disclosure to family, employers or other recipients."
   }
  ],
  "patientEducation": [
@@ -753,5 +769,194 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Who should receive the information, for what purpose, and by when?"
+   },
+   {
+    "step": "Agree on scope",
+    "ask": "What information may be shared, and what must remain private?"
+   },
+   {
+    "step": "Confirm consent",
+    "ask": "Is the request voluntary and understood, and does the patient want a one-off or ongoing disclosure?"
+   },
+   {
+    "step": "Check authority",
+    "ask": "Is there another claimed legal basis or an authorised decision-maker? Verify its scope before release."
+   },
+   {
+    "step": "Arrange disclosure",
+    "ask": "How can the recipient and delivery details be verified, and what is the safest communication method?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like me to share, and what prompted the request now?",
+    "why": "Clarifies the patient's purpose and timing."
+   },
+   {
+    "area": "Recipient",
+    "q": "Who exactly should receive it, and what is their role and organisation?",
+    "why": "Identifies the intended recipient."
+   },
+   {
+    "area": "Purpose",
+    "q": "What will they use the information for, and what have they actually asked for?",
+    "why": "Helps match the disclosure to its purpose."
+   },
+   {
+    "area": "Scope",
+    "q": "Would a short letter or specific information meet your needs, rather than the whole record?",
+    "why": "Allows a narrower disclosure."
+   },
+   {
+    "area": "Exclusions",
+    "q": "Is there anything you do not want shared, even if it appears in the same record?",
+    "why": "Identifies boundaries and sensitive information."
+   },
+   {
+    "area": "Duration",
+    "q": "Is this permission for one disclosure, or do you want information shared over a specified period?",
+    "why": "Defines whether consent extends beyond this request."
+   },
+   {
+    "area": "Understanding",
+    "q": "What is your understanding of what will be sent, who will see it, and what may happen once it is shared?",
+    "why": "Checks that consent is informed."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "Would you like to discuss this privately? Is anyone pressuring you to agree?",
+    "why": "Helps identify coercion and support a free choice."
+   },
+   {
+    "area": "Decision support",
+    "q": "Would an independent interpreter, accessible format, or trusted support person help you decide?",
+    "why": "Supports understanding and communication."
+   },
+   {
+    "area": "Existing permissions",
+    "q": "Have you previously signed an authority or set any limits on sharing with this person?",
+    "why": "Identifies existing instructions to review."
+   },
+   {
+    "area": "Third-party authority",
+    "q": "Has anyone claimed authority to decide or receive information on your behalf, and are there relevant documents?",
+    "why": "Prompts verification of authority and its scope."
+   },
+   {
+    "area": "Legal request",
+    "q": "Have you received a subpoena, court order, or other formal request, and is there a response date?",
+    "why": "Identifies documents requiring timely review."
+   },
+   {
+    "area": "Safe communication",
+    "q": "What contact method is safe for you, and is there anyone we should not contact?",
+    "why": "Reduces unintended disclosure."
+   },
+   {
+    "area": "Review and change",
+    "q": "Would you like to see what is proposed before it is sent, and how would you prefer to change your permission later?",
+    "why": "Supports informed control and follow-up."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Broad or unclear request",
+    "need": "Specific recipient, purpose and scope",
+    "solution": "Agree on the information to share and any exclusions; consider a focused letter instead of the full record."
+   },
+   {
+    "issue": "Pressure or uncertain understanding",
+    "need": "Voluntary, informed consent",
+    "solution": "Offer a private discussion and communication support; defer a non-urgent release if consent cannot be established."
+   },
+   {
+    "issue": "Family member or representative seeks information",
+    "need": "Verified authority",
+    "solution": "Do not assume relationship alone gives access; check relevant documents, jurisdiction and scope of authority."
+   },
+   {
+    "issue": "Formal legal or statutory request",
+    "need": "Correct legal response",
+    "solution": "Verify the request and deadline; obtain medico-legal advice about obligations, objections and the proper recipient."
+   },
+   {
+    "issue": "Disclosure could create a safety or privacy risk",
+    "need": "Safe communication and lawful basis",
+    "solution": "Discuss safe contact arrangements; seek urgent advice where a serious threat or safeguarding obligation may apply."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Use or disclose health information with consent or another applicable legal basis; explain relevant limits to confidentiality.",
+    "source": "OAIC, Australian Privacy Principles guidelines, APP 6; Medical Board of Australia, Good medical practice"
+   },
+   {
+    "duty": "Support informed consent",
+    "detail": "Explain the recipient, purpose, scope and foreseeable consequences, and record the patient's decision and any limits.",
+    "source": "Medical Board of Australia, Good medical practice"
+   },
+   {
+    "duty": "Respond to legal obligations",
+    "detail": "Check applicable state or territory law and the terms of any notice, subpoena or order; production to a court is not automatically permission to send records to the requesting party.",
+    "source": "OAIC, Australian Privacy Principles guidelines, APP 6"
+   },
+   {
+    "duty": "Handle serious threats appropriately",
+    "detail": "A serious threat may permit disclosure in specified circumstances; the applicable conditions depend on the law. Do not assume the threat must always be imminent.",
+    "source": "OAIC, Australian Privacy Principles guidelines, APP 6 and permitted general situations"
+   },
+   {
+    "duty": "Secure and document disclosure",
+    "detail": "Verify the recipient, use a secure channel, and record the basis, scope, recipient, date and information released.",
+    "source": "OAIC, Australian Privacy Principles guidelines, APP 11; Medical Board of Australia, Good medical practice"
+   }
+  ],
+  "sampleWording": [
+   "I can share the information you choose with the person you nominate. What would you like included or kept private?",
+   "You can change your permission before we send it. We cannot necessarily retrieve information already disclosed.",
+   "A request from a relative, employer or police does not by itself mean we can release your records. We will check consent and any legal obligations."
+  ],
+  "documents": [
+   "Specific patient authorisation or record of consent",
+   "Third-party request and proposed letter or information for release",
+   "Relevant guardianship, appointment or court documents, if applicable",
+   "Record of disclosure and any medico-legal advice"
+  ],
+  "actions": [
+   {
+    "action": "Discuss the request privately, agree on its scope and record the decision.",
+    "who": "GP and patient",
+    "when": "Before disclosure"
+   },
+   {
+    "action": "Verify the recipient and any claimed authority; seek medico-legal advice if the legal basis is uncertain.",
+    "who": "GP or practice privacy lead",
+    "when": "Before disclosure or promptly on receiving a formal request"
+   },
+   {
+    "action": "Send the agreed or legally required information securely and document what was released.",
+    "who": "GP or authorised practice staff",
+    "when": "Once the disclosure basis is confirmed"
+   },
+   {
+    "action": "Offer a copy or summary where appropriate and record any updated preferences.",
+    "who": "GP or authorised practice staff",
+    "when": "After disclosure"
+   }
+  ],
+  "switchToClinical": []
  }
 }

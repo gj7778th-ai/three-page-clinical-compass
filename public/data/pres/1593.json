@@ -510,6 +510,26 @@
   {
    "group": "Eating disorder history",
    "advice": "Avoid weight-centric targets, calorie counting if triggering, and unsupervised fasting. Use trauma-informed language and a staged approach with psychology and dietetics."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess growth over time using age-appropriate growth charts and review feeding rather than recommending weight-loss diets or restricting feeds. If growth is faltering, assess promptly and consider paediatric referral."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and discuss culturally familiar, affordable foods without assumptions about diet or body size. Consider food insecurity, settlement stress and past trauma when agreeing on practical goals."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Tailor advice to local food availability, cost and access to safe activity spaces. Offer telehealth dietetic or other support where available, and plan follow-up around travel and connectivity constraints."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt nutrition and activity advice to the person's abilities, communication needs and available support, and review medicines that may affect weight. Offer accessible equipment and involve supporters with the person's consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide affirming, non-judgemental care using the person's chosen name and pronouns. Ask about experiences of stigma and disordered eating without making assumptions about their body or identity."
   }
  ],
  "patientEducation": [
@@ -705,5 +725,419 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Binge eating disorder, Polycystic ovary syndrome",
+   "clue": "Assess growth, bullying and restrictive behaviours; interpret menstrual irregularity in the context of time since menarche and consider adolescent expertise.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy, Hypothyroidism",
+   "clue": "Test for pregnancy when possible; review medicines and avoid weight-loss dieting during pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Polycystic ovary syndrome, Perimenopause / menopause-related body composition change",
+   "clue": "Ask about cycle changes, androgen symptoms and vasomotor symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heart failure, Medication-related weight gain, Hypothyroidism",
+   "clue": "Check for rapid fluid accumulation and review medicines; prioritise strength and function.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would you like to improve, and would you be comfortable discussing weight or measurements?",
+    "answers": [
+     {
+      "answer": "Energy, strength or metabolic health without a weight target",
+      "pointsTo": "Healthy weight concern with no disordered eating",
+      "why": "Allows a patient-defined, weight-inclusive plan."
+     }
+    ]
+   },
+   {
+    "q": "Do you experience loss of control around food, or use vomiting, laxatives or fasting to compensate?",
+    "answers": [
+     {
+      "answer": "Recurrent loss of control with distress",
+      "pointsTo": "Binge eating disorder",
+      "why": "Calls for eating-disorder assessment before a restrictive plan."
+     }
+    ]
+   },
+   {
+    "q": "Did the change begin after a medicine was started or its dose increased?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication-related weight gain",
+      "why": "Timing guides review with the prescriber."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore, stop breathing during sleep or unintentionally fall asleep during the day?",
+    "answers": [
+     {
+      "answer": "Witnessed apnoeas and daytime sleepiness",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Supports a sleep-study referral."
+     }
+    ]
+   },
+   {
+    "q": "Has weight increased rapidly with swelling or breathlessness when lying flat?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Heart failure",
+      "why": "A rapid change may reflect fluid rather than body fat."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, or have your periods changed?",
+    "answers": [
+     {
+      "answer": "Pregnancy is possible",
+      "pointsTo": "Pregnancy",
+      "why": "Testing changes nutrition advice and medicine choices."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals and consent",
+    "q": "What does health mean to you, what would you like to change, and would you like weight or waist measurements discussed?",
+    "why": "Establishes patient-led goals and consent."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a change in weight or health, and was it gradual, sudden or associated with a life event?",
+    "why": "Distinguishes gradual change from rapid fluid accumulation or a new exposure."
+   },
+   {
+    "area": "Eating pattern",
+    "q": "What do meals, snacks and drinks usually look like on workdays and days off, and are meals regularly skipped?",
+    "why": "Identifies practical opportunities without assuming overeating."
+   },
+   {
+    "area": "Dieting and eating-disorder harm",
+    "q": "Have diets, fasting or food rules led to loss of control, secret eating, guilt, vomiting, laxative use or compulsive exercise?",
+    "why": "Identifies disordered eating and unsafe compensatory behaviours."
+   },
+   {
+    "area": "Activity and function",
+    "q": "What movement do you enjoy or manage, and do pain, breathlessness, disability, time or safety limit it?",
+    "why": "Makes activity advice accessible and identifies functional symptoms."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you snore loudly, have witnessed breathing pauses, wake unrefreshed or become sleepy while driving?",
+    "why": "Identifies possible sleep apnoea and immediate driving risk."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, steroids, contraception, supplements or weight-loss products do you use, and when were they started or changed?",
+    "why": "Identifies medicine-associated gain and potentially harmful products."
+   },
+   {
+    "area": "Fluid retention",
+    "q": "Have you developed rapid weight gain over days, ankle swelling, abdominal swelling, reduced urine or breathlessness lying flat?",
+    "why": "Identifies possible fluid overload requiring prompt assessment."
+   },
+   {
+    "area": "Endocrine symptoms",
+    "q": "Have you noticed cold intolerance, constipation, dry skin, easy bruising, broad purple stretch marks or difficulty rising from a chair?",
+    "why": "Looks for discriminating thyroid or cortisol-related features."
+   },
+   {
+    "area": "Reproductive life stage",
+    "q": "If relevant, could you be pregnant, have your periods changed, or have you noticed hot flushes, acne or new facial hair?",
+    "why": "Guides pregnancy testing and assessment for menopause or PCOS."
+   },
+   {
+    "area": "Cardiometabolic history",
+    "q": "Have you had high blood pressure, high glucose, gestational diabetes or abnormal lipids, or does your family have early heart disease or diabetes?",
+    "why": "Guides targeted metabolic testing and prevention."
+   },
+   {
+    "area": "Mood, safety and circumstances",
+    "q": "How have mood, stress, past experiences of weight stigma, food costs, housing or caring responsibilities affected your health? Have you felt unsafe or had thoughts of self-harm?",
+    "why": "Identifies support needs and urgent mental health risk."
+   },
+   {
+    "area": "Smoking and alcohol",
+    "q": "Have you recently stopped smoking or changed alcohol use, and what support would help you maintain any change?",
+    "why": "Identifies relevant changes without undermining smoking cessation."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "HbA1c or fasting plasma glucose",
+    "why": "Assess diabetes risk when indicated by history or risk assessment.",
+    "positive": "HbA1c at least 6.5% or fasting plasma glucose at least 7.0 mmol/L is in the diabetes range.",
+    "changes": "Confirm on a separate day if asymptomatic, then assess and manage diabetes."
+   },
+   {
+    "test": "Lipid profile and blood pressure",
+    "why": "Assess cardiovascular risk independently of weight.",
+    "positive": "Elevated blood pressure or an adverse lipid profile.",
+    "changes": "Use the Australian cardiovascular disease risk calculator where eligible and discuss prevention."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate symptoms suggestive of hypothyroidism.",
+    "positive": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "changes": "Offer thyroid replacement and biochemical monitoring."
+   },
+   {
+    "test": "Urine or serum hCG",
+    "why": "Test when pregnancy is possible or amenorrhoea is unexplained.",
+    "positive": "Positive hCG.",
+    "changes": "Arrange pregnancy care and review potentially unsuitable medicines."
+   },
+   {
+    "test": "Total testosterone and free androgen index",
+    "why": "Assess suspected biochemical hyperandrogenism in PCOS.",
+    "positive": "Elevated testosterone or free androgen index.",
+    "changes": "Consider PCOS in the appropriate clinical context and exclude other causes; marked elevation warrants specialist assessment."
+   },
+   {
+    "test": "Polysomnography",
+    "why": "Investigate snoring, witnessed apnoeas or significant daytime sleepiness.",
+    "positive": "Recurrent obstructive respiratory events during sleep.",
+    "changes": "Sleep specialist can discuss treatment and driving safety."
+   },
+   {
+    "test": "Overnight 1 mg dexamethasone suppression test",
+    "why": "Screen for endogenous Cushing syndrome only when suggestive features are present and after reviewing glucocorticoid exposure.",
+    "positive": "Cortisol fails to suppress appropriately.",
+    "changes": "Discuss abnormal results and confounders with an endocrinologist; further testing is required."
+   },
+   {
+    "test": "ECG, chest X-ray, renal function and natriuretic peptide when available",
+    "why": "Investigate suspected heart failure with oedema or orthopnoea.",
+    "positive": "Pulmonary congestion on chest X-ray or elevated natriuretic peptide supports heart failure.",
+    "changes": "Assess severity and arrange echocardiography and urgent care as indicated."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Healthy weight concern with no disordered eating",
+    "features": "Patient seeks better energy, function or prevention without distressing loss of control or compensatory behaviours.",
+    "discriminator": "Goals are defined by the patient rather than weight alone.",
+    "tests": "Clinical assessment; no routine investigation is required solely for the concern.",
+    "expected": "No diagnostic abnormality is required.",
+    "management": "Agree on one or two sustainable nutrition, movement or sleep goals; offer dietitian support without restrictive rules.",
+    "disposition": "GP review in 4–6 weeks to assess goals, barriers and wellbeing."
+   },
+   {
+    "tier": "common",
+    "condition": "Insulin resistance / type 2 diabetes risk",
+    "features": "Prior gestational diabetes, family history or acanthosis nigricans may indicate increased risk.",
+    "discriminator": "Glycaemic testing determines whether diabetes is present; body size alone does not.",
+    "tests": "HbA1c or fasting plasma glucose when indicated.",
+    "expected": "HbA1c at least 6.5% or fasting glucose at least 7.0 mmol/L is in the diabetes range; confirm if asymptomatic.",
+    "management": "Offer sustainable nutrition and activity support; if type 2 diabetes is confirmed, consider metformin 500 mg orally daily with food, titrating as tolerated.",
+    "disposition": "GP review of results within 1–2 weeks; earlier assessment for marked hyperglycaemic symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Perimenopause / menopause-related body composition change",
+    "features": "Changing menstrual pattern, hot flushes and sleep disruption alongside altered fat distribution.",
+    "discriminator": "A typical symptom pattern in someone aged 45 or older generally supports a clinical diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible menstrual and vasomotor symptom pattern.",
+    "management": "Discuss sleep, strength activity and symptom treatment; consider menopausal hormone therapy for troublesome symptoms after individual risk assessment, not as a weight-loss treatment.",
+    "disposition": "GP review in 4–6 weeks or sooner for heavy or otherwise concerning bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin and slowed reflexes.",
+    "discriminator": "Elevated TSH with low free T4 supports primary overt hypothyroidism.",
+    "tests": "TSH and free T4.",
+    "expected": "High TSH and low free T4.",
+    "management": "Treat confirmed overt disease with levothyroxine; for an older patient or one with cardiac disease, consider 25–50 micrograms orally daily with individual titration.",
+    "disposition": "GP review results within 1–2 weeks; repeat TSH 6–8 weeks after starting or changing the dose."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Polycystic ovary syndrome",
+    "features": "Irregular cycles with hirsutism or acne, sometimes with fertility concerns.",
+    "discriminator": "Ovulatory dysfunction and hyperandrogenism support PCOS after exclusion of other causes.",
+    "tests": "Pregnancy test if relevant; total testosterone and free androgen index, with other exclusion tests as indicated.",
+    "expected": "Elevated testosterone or free androgen index may support biochemical hyperandrogenism; pregnancy test negative when PCOS is assessed as the cause of amenorrhoea.",
+    "management": "Discuss cycle protection, fertility goals and metabolic health; consider metformin 500 mg orally daily with food, titrating as tolerated when indicated.",
+    "disposition": "GP review in 2–4 weeks; refer to endocrinology or gynaecology for diagnostic uncertainty, marked androgen excess or fertility needs."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed breathing pauses and unrefreshing sleep.",
+    "discriminator": "Recurrent obstructive events on a sleep study establish the diagnosis.",
+    "tests": "Sleep study following clinical assessment.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas during sleep.",
+    "management": "Discuss sleep-position measures and specialist-guided continuous positive airway pressure where indicated; advise against driving while sleepy.",
+    "disposition": "Refer to a sleep service; expedite assessment if sleepiness affects driving or work safety."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Binge eating disorder",
+    "features": "Recurrent episodes of eating with loss of control and marked distress, often in secret.",
+    "discriminator": "Assess frequency, distress and compensatory behaviours to determine the eating-disorder diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required; check electrolytes and ECG if purging or medical instability is suspected.",
+    "expected": "History of recurrent distressing binge episodes; purging may be associated with low potassium.",
+    "management": "Avoid restrictive dieting and defer weight-loss medicines pending assessment; offer eating-disorder-informed psychological and dietetic care.",
+    "disposition": "GP review within 1–2 weeks and refer to eating-disorder services; same-day assessment for significant purging, inability to maintain intake or suicidality."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cushing syndrome",
+    "features": "Easy bruising, broad violaceous striae, proximal muscle weakness and new hypertension.",
+    "discriminator": "Review all glucocorticoid exposure before investigating endogenous cortisol excess.",
+    "tests": "If clinically indicated, overnight 1 mg dexamethasone suppression test according to the local pathway.",
+    "expected": "Failure of cortisol to suppress appropriately.",
+    "management": "Discuss abnormal results with endocrinology; do not abruptly stop prescribed glucocorticoids.",
+    "disposition": "Refer to endocrinology; expedite for progressive weakness, severe hypertension or uncontrolled diabetes."
+   },
+   {
+    "tier": "rare",
+    "condition": "Insulinoma with compensatory eating",
+    "features": "Recurrent sweating, tremor, confusion or faintness during fasting, relieved by carbohydrate.",
+    "discriminator": "Documented low plasma glucose during symptoms with symptom relief after glucose supports true hypoglycaemia.",
+    "tests": "During a supervised symptomatic episode, plasma glucose with insulin, C-peptide and sulfonylurea screen.",
+    "expected": "Low plasma glucose with inappropriately non-suppressed insulin and C-peptide and a negative sulfonylurea screen.",
+    "management": "Treat immediate hypoglycaemia with glucose and arrange specialist-supervised investigation; do not provoke fasting at home.",
+    "disposition": "Urgent endocrinology assessment; ED for confusion, collapse or inability to take oral glucose."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heart failure",
+    "features": "Rapid weight increase with pitting oedema, orthopnoea or paroxysmal nocturnal dyspnoea.",
+    "discriminator": "Fluid accumulation and breathlessness are not explained by gradual body-composition change.",
+    "tests": "ECG, chest X-ray, renal function and natriuretic peptide when available; echocardiography to assess cardiac function.",
+    "expected": "Pulmonary congestion or elevated natriuretic peptide supports heart failure; echocardiography may show cardiac dysfunction.",
+    "management": "Assess oxygenation and fluid status; arrange acute treatment rather than a weight-management diet.",
+    "disposition": "ED for breathlessness at rest, hypoxia, chest pain or severe fluid overload; otherwise same-day assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-related weight gain",
+    "features": "Weight or appetite change after starting or increasing a medicine such as a glucocorticoid, insulin or an antipsychotic.",
+    "discriminator": "A plausible temporal relationship and known medicine effect.",
+    "tests": "Clinical diagnosis – no routine investigations required to establish the temporal association.",
+    "expected": "Change follows medicine initiation or dose escalation; causation may remain uncertain.",
+    "management": "Review indication, dose and alternatives with the prescriber; do not abruptly stop essential medicines or glucocorticoids.",
+    "disposition": "GP or prescribing-clinician review within 2–4 weeks; sooner for troublesome adverse effects."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pregnancy",
+    "features": "Missed or changed periods, nausea or breast changes when pregnancy is possible.",
+    "discriminator": "A positive pregnancy test changes the approach to weight and medicines.",
+    "tests": "Urine or serum hCG.",
+    "expected": "Positive hCG.",
+    "management": "Offer antenatal care and adequate nutrition rather than weight-loss dieting; review and stop unsuitable weight-loss medicines with the prescriber.",
+    "disposition": "Arrange timely GP or antenatal review; ED for severe abdominal pain, heavy bleeding, collapse or suspected ectopic pregnancy."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "metformin",
+    "dose": "500 mg initially; increase gradually as tolerated, up to 1 g twice daily when appropriate",
+    "route": "oral",
+    "frequency": "daily initially, then twice daily as titrated",
+    "duration": "Ongoing for confirmed type 2 diabetes if effective and tolerated; review regularly",
+    "adverse": "Nausea, diarrhoea, abdominal discomfort; vitamin B12 deficiency with long-term use; rare lactic acidosis.",
+    "contraindications": "eGFR below 30 mL/min/1.73 m² or metabolic acidosis; withhold during significant dehydration or acute severe illness.",
+    "monitoring": "Renal function, glycaemia, gastrointestinal tolerance and vitamin B12 with long-term use.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "levothyroxine",
+    "dose": "25–50 micrograms initially in older adults or people with cardiac disease; titrate individually",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Usually long term for permanent hypothyroidism",
+    "adverse": "Excess replacement can cause palpitations, tremor, insomnia and bone loss.",
+    "contraindications": "Untreated adrenal insufficiency; use caution with cardiac disease.",
+    "monitoring": "TSH 6–8 weeks after starting or changing dose, then periodically once stable.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "semaglutide",
+    "dose": "For an eligible adult using the weight-management formulation: 0.25 mg weekly for 4 weeks, then 0.5 mg, 1 mg and 1.7 mg weekly for 4 weeks each, then 2.4 mg weekly if tolerated",
+    "route": "subcutaneous",
+    "frequency": "once weekly",
+    "duration": "Long-term treatment if effective, tolerated and desired; review response and adverse effects",
+    "adverse": "Nausea, vomiting, constipation, gallbladder disease and rare pancreatitis.",
+    "contraindications": "Pregnancy and breastfeeding; review the current Australian product information and individual risks before prescribing.",
+    "monitoring": "Eating behaviours, gastrointestinal symptoms, hydration, agreed health outcomes and glycaemia if relevant; review severe abdominal pain promptly.",
+    "source": "Australian product information; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness at rest, collapse or an immediate risk of self-harm.",
+    "Attend ED for confusion or collapse with suspected hypoglycaemia, severe fluid overload, or severe abdominal pain after a weight-management medicine.",
+    "Seek emergency assessment for heavy bleeding, severe abdominal pain or collapse if pregnant or pregnancy is possible."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new oedema with breathlessness, significant purging, inability to maintain intake or concerning suicidal thoughts.",
+    "Seek prompt review for persistent vomiting, palpitations, rapidly unexplained weight change or progressive muscle weakness.",
+    "Do not drive while excessively sleepy; arrange an expedited sleep assessment."
+   ],
+   "green": [
+    "Book a planned review to check patient-defined goals, sleep, eating patterns and any treatment effects.",
+    "Pause and discuss a plan that causes guilt, obsessive food thoughts or binge–restrict cycles."
+   ]
+  },
+  "pearls": [
+   "Ask permission before discussing or measuring weight; health goals need not centre on weight loss.",
+   "Screen for eating-disorder behaviours before recommending restriction or weight-loss medicines.",
+   "Rapid weight gain with oedema may represent fluid retention rather than fat gain.",
+   "Do not routinely screen for Cushing syndrome without suggestive clinical features; review steroid exposure first.",
+   "Existing sheet differentials remain relevant; this matrix highlights selected conditions rather than replacing the full list."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Binge eating disorder, Polycystic ovary syndrome",
+    "clue": "Assess growth, bullying and restrictive behaviours; interpret menstrual irregularity in the context of time since menarche and consider adolescent expertise."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy, Hypothyroidism",
+    "clue": "Test for pregnancy when possible; review medicines and avoid weight-loss dieting during pregnancy."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Polycystic ovary syndrome, Perimenopause / menopause-related body composition change",
+    "clue": "Ask about cycle changes, androgen symptoms and vasomotor symptoms."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Heart failure, Medication-related weight gain, Hypothyroidism",
+    "clue": "Check for rapid fluid accumulation and review medicines; prioritise strength and function."
+   }
+  ]
  }
 }

@@ -351,6 +351,36 @@
     "Congestive Cardiac Failure (Chagas or Rheumatic Heart Disease)",
     "Guillain-Barre Syndrome"
    ]
+  },
+  {
+   "variant": "Infants and children",
+   "ddx": "Protein-energy undernutrition, Vitamin D deficiency and osteomalacia/rickets, Vitamin A deficiency, Lead poisoning",
+   "clue": "Plot growth, assess feeding and exposure, and urgently assess bilateral oedema, lethargy or eye changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy and postpartum",
+   "ddx": "Iron deficiency anaemia, Folate deficiency, Vitamin B12 deficiency, Lead poisoning",
+   "clue": "Ask about intake, bleeding and exposure; check FBE and ferritin and tailor replacement and referrals to pregnancy or breastfeeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee with tropical endemic exposure",
+   "ddx": "Strongyloidiasis, Hookworm infection",
+   "clue": "Ask about prior residence and deworming; arrange Strongyloides serology particularly before immunosuppression.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Vitamin B12 deficiency, Protein-energy undernutrition",
+   "clue": "Assess weight change, swallowing, dental health and medicines; investigate unintentional weight loss.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with relevant family ancestry or family history of haemoglobinopathy",
+   "ddx": "Thalassaemia trait",
+   "clue": "Check iron stores and haemoglobin analysis for unexplained microcytosis; normal analysis does not exclude alpha-thalassaemia.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -532,6 +562,30 @@
   {
    "group": "Veiled Women & Dark-Skinned Migrants",
    "advice": "Profound deficiency of vitamin D (25-OHD often < 15 nmol/L) across southern Australian latitudes. High risk of osteomalacia and maternal/neonatal hypocalcaemia. Prophylactic colecalciferol 1000-2000 IU daily is indicated long-term."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess dietary intake, growth, food insecurity and eating disorders; rapid growth and menstruation can increase iron requirements. Offer confidential assessment and use a qualified interpreter where needed, while assessing the young person's capacity to consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Ask about reduced intake, dental problems, swallowing difficulty and social isolation; consider vitamin B12 deficiency from malabsorption or medicines such as metformin. Assess weight change and function, and investigate unintentional weight loss rather than attributing it to ageing."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Provide culturally safe, person-centred care without assuming refugee or migrant status, and offer involvement of an Aboriginal and Torres Strait Islander health worker if the patient wishes. Discuss food access and locally available, culturally meaningful foods when planning assessment and treatment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider food cost, transport, availability of fresh food and access to pathology, interpreters and dietitians. Arrange follow-up and results communication around local services or telehealth, with prompt escalation for severe malnutrition or concerning symptoms."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess feeding and swallowing difficulties, restrictive diets, dependence on others for meals and access to suitable foods. Make communication and physical access adjustments, involve support people with the patient's consent, and assess decision-making capacity for the specific decision."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about food insecurity, dietary restriction and barriers to care without assuming risk based on identity. Use the person's affirmed name and pronouns, protect confidentiality, and tailor investigations to their anatomy, symptoms and nutritional history."
   }
  ],
  "patientEducation": [
@@ -633,9 +687,14 @@
    {
     "sign": "Severe conjunctival and palmar crease pallor",
     "suggests": "Severe anaemia (Hb < 80 g/L)",
-    "sn": "Sn 65-72%",
-    "sp": "Sp 88-92%",
-    "lr": "LR+ 6.1"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 65-72%",
+     "sp": "Sp 88-92%",
+     "lr": "LR+ 6.1"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Perifollicular petechiae with corkscrew hairs",
@@ -868,5 +927,476 @@
    "ask": "How many days does your period last, and do you change pads or tampons more than every 1-2 hours or pass large clots? Are you using any form of family planning?",
    "why": "Heavy menstrual bleeding is a major contributor to persistent, recurrent iron deficiency anaemia; progesterone IUDs (levonorgestrel IUD) or oral contraceptives provide dual benefits."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you had cravings for ice or soil, or noticed heavy bleeding?",
+    "answers": [
+     {
+      "answer": "Ice craving or heavy menstrual bleeding",
+      "pointsTo": "Iron deficiency anaemia",
+      "why": "Pica and ongoing blood loss are useful clues to iron deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Do you have bone pain or difficulty rising from a chair?",
+    "answers": [
+     {
+      "answer": "Bone pain with proximal weakness",
+      "pointsTo": "Vitamin D deficiency and osteomalacia/rickets",
+      "why": "This pattern suggests impaired bone mineralisation."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed numbness or difficulty walking in the dark?",
+    "answers": [
+     {
+      "answer": "Distal numbness and sensory imbalance",
+      "pointsTo": "Vitamin B12 deficiency",
+      "why": "Loss of vibration and position sense can indicate spinal cord involvement."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bleeding gums or a long period without fruit or vegetables?",
+    "answers": [
+     {
+      "answer": "Bleeding gums with perifollicular spots",
+      "pointsTo": "Ascorbic acid deficiency",
+      "why": "This is a characteristic pattern of scurvy."
+     }
+    ]
+   },
+   {
+    "q": "Have you lived in a tropical area, and are steroids or other immune-suppressing medicines planned?",
+    "answers": [
+     {
+      "answer": "Endemic exposure with planned immunosuppression",
+      "pointsTo": "Strongyloidiasis",
+      "why": "Untreated infection can cause life-threatening hyperinfection."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed poor vision in dim light?",
+    "answers": [
+     {
+      "answer": "Night blindness or a dry, painful eye",
+      "pointsTo": "Vitamin A deficiency",
+      "why": "Xerophthalmia can progress to corneal damage."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBE, ferritin, transferrin saturation and CRP",
+    "why": "Assess anaemia and iron stores while considering inflammation.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency; ferritin may be misleadingly normal or elevated with inflammation.",
+    "changes": "Replace iron and investigate the cause; persistent microcytosis with adequate iron warrants haemoglobinopathy assessment."
+   },
+   {
+    "test": "Vitamin B12 and folate",
+    "why": "Assess macrocytosis, restricted intake, glossitis or neurological symptoms.",
+    "positive": "Low B12 or folate supports the corresponding deficiency; borderline B12 may require methylmalonic acid.",
+    "changes": "Start B12 replacement promptly when neurological deficiency is suspected; do not give folate alone if B12 deficiency is possible."
+   },
+   {
+    "test": "25-hydroxyvitamin D, corrected calcium, phosphate and ALP",
+    "why": "Assess suspected rickets or osteomalacia in a person with relevant symptoms or risk.",
+    "positive": "Low 25-hydroxyvitamin D with raised ALP and low or low-normal calcium or phosphate supports impaired mineralisation.",
+    "changes": "Replace vitamin D and assess calcium intake; refer urgently for symptomatic hypocalcaemia."
+   },
+   {
+    "test": "Strongyloides IgG",
+    "why": "Assess exposure in people from endemic areas, particularly before immunosuppression.",
+    "positive": "Positive serology supports current or previous infection; a negative result does not reliably exclude infection in an immunosuppressed patient.",
+    "changes": "Arrange treatment and specialist advice when indicated; do not delay emergency immunosuppression while awaiting results."
+   },
+   {
+    "test": "Stool microscopy and parasite PCR, guided by exposure and symptoms",
+    "why": "Investigate persistent diarrhoea, eosinophilia or parasite-associated blood loss.",
+    "positive": "Hookworm ova on microscopy or Giardia detected by PCR supports the respective infection.",
+    "changes": "Treat the identified organism; a negative stool test does not exclude strongyloidiasis."
+   },
+   {
+    "test": "Tissue transglutaminase IgA and total IgA",
+    "why": "Investigate unexplained deficiency or malabsorption while the patient is eating gluten.",
+    "positive": "Raised tissue transglutaminase IgA supports coeliac disease; IgA deficiency requires an IgG-based approach.",
+    "changes": "Refer for diagnostic confirmation before starting a gluten-free diet."
+   },
+   {
+    "test": "Haemoglobin analysis",
+    "why": "Assess unexplained microcytosis, especially when iron stores are adequate.",
+    "positive": "Raised HbA2 supports beta-thalassaemia trait; normal analysis does not exclude alpha-thalassaemia trait.",
+    "changes": "Consider haematology advice and genetic assessment; replace iron only when deficiency is present."
+   },
+   {
+    "test": "Venous blood lead level",
+    "why": "Assess relevant exposure to contaminated cosmetics, remedies, cookware or soil.",
+    "positive": "An elevated venous lead level indicates exposure; no safe level has been established in children.",
+    "changes": "Remove exposure, contact the local public health unit and seek toxicology advice according to the level and symptoms."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, exertional breathlessness, pallor or pica; heavy bleeding or restricted iron intake may be present.",
+    "discriminator": "Low iron stores with anaemia; investigate blood loss rather than assuming diet is the only cause.",
+    "tests": "FBE, ferritin, transferrin saturation and CRP.",
+    "expected": "Low haemoglobin and ferritin, often with microcytosis; ferritin may rise with inflammation.",
+    "management": "For a stable adult, ferrous sulfate 325 mg orally on alternate days, containing approximately 105 mg elemental iron; investigate and address the cause.",
+    "disposition": "GP review and FBE in 2–4 weeks; ED for haemodynamic instability, chest pain or severe breathlessness."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin D deficiency and osteomalacia/rickets",
+    "features": "Diffuse bone pain and proximal weakness; children may have impaired growth or wrist widening.",
+    "discriminator": "Bone tenderness and proximal myopathy with biochemical evidence of impaired mineralisation.",
+    "tests": "25-hydroxyvitamin D, corrected calcium, phosphate and ALP; consider PTH and targeted radiographs.",
+    "expected": "Low vitamin D; osteomalacia or rickets may show raised ALP and low phosphate.",
+    "management": "For an adult with deficiency, colecalciferol 50,000 units orally weekly for 6–8 weeks, then 1,000–2,000 units daily; ensure adequate calcium intake.",
+    "disposition": "GP review with calcium and vitamin D testing in 8–12 weeks; urgent paediatric review for suspected rickets and ED for tetany or seizures."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin B12 deficiency",
+    "features": "Distal paraesthesia, impaired balance or vibration sense, glossitis and sometimes macrocytic anaemia.",
+    "discriminator": "Neurological disease can occur without anaemia or macrocytosis.",
+    "tests": "FBE, serum B12 and folate; consider methylmalonic acid if B12 is borderline.",
+    "expected": "Low B12, sometimes with macrocytosis or hypersegmented neutrophils.",
+    "management": "For an adult without neurological involvement, hydroxocobalamin 1,000 micrograms IM three times weekly for 2 weeks, then maintenance according to cause; start urgent IM replacement for neurological disease.",
+    "disposition": "GP review within 1–2 weeks; urgent specialist assessment for progressive weakness, gait disturbance or cord signs."
+   },
+   {
+    "tier": "common",
+    "condition": "Folate deficiency",
+    "features": "Restricted fresh-food intake, glossitis and megaloblastic anaemia.",
+    "discriminator": "Low folate with a compatible dietary or increased-requirement history.",
+    "tests": "FBE, folate and B12.",
+    "expected": "Low folate, often with macrocytosis; concurrent B12 deficiency is possible.",
+    "management": "Folic acid 5 mg orally daily for 1–4 months; check B12 and treat any suspected B12 deficiency before or alongside folate.",
+    "disposition": "GP review and FBE within 1–2 weeks; reassess the cause and replacement duration."
+   },
+   {
+    "tier": "common",
+    "condition": "Protein-energy undernutrition",
+    "features": "Unintentional weight loss, muscle wasting or poor child growth; severe disease may cause bilateral pitting oedema.",
+    "discriminator": "Documented loss of weight or growth faltering with inadequate intake or increased nutritional needs.",
+    "tests": "Weight, height, growth centiles where relevant, electrolytes, phosphate and magnesium.",
+    "expected": "Weight loss or growth faltering; electrolytes can be normal before refeeding despite depleted stores.",
+    "management": "Arrange culturally acceptable food access and dietitian support; if refeeding risk is significant, start nutrition and thiamine under a monitored protocol.",
+    "disposition": "GP and dietitian review within 1 week if stable; same-day paediatric or hospital assessment for severe malnutrition or significant refeeding risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hookworm infection",
+    "features": "Exposure to contaminated soil, sometimes with abdominal symptoms or persistent iron deficiency.",
+    "discriminator": "Chronic intestinal blood loss can cause iron deficiency after endemic exposure.",
+    "tests": "Stool microscopy for ova, FBE and iron studies.",
+    "expected": "Hookworm ova in stool; eosinophilia or iron deficiency may be present.",
+    "management": "For a non-pregnant adult, albendazole 400 mg orally as a single dose; replace iron if deficient and check local guidance for pregnancy or children.",
+    "disposition": "GP review in 2–4 weeks to assess symptoms, iron response and need for further stool testing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ascorbic acid deficiency",
+    "features": "Bleeding gums, perifollicular haemorrhages and corkscrew hairs after prolonged lack of vitamin C-containing foods.",
+    "discriminator": "Perifollicular bleeding with corkscrew hairs is particularly suggestive.",
+    "tests": "Clinical diagnosis; plasma ascorbic acid if confirmation is needed.",
+    "expected": "Low plasma ascorbic acid when tested.",
+    "management": "Ascorbic acid 250–500 mg orally twice daily for 1 month and restore access to vitamin C-containing foods.",
+    "disposition": "GP review in 1–2 weeks for clinical response and food access."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Zinc deficiency",
+    "features": "Periorificial or acral dermatitis, alopecia and diarrhoea in a person with restricted intake or malabsorption.",
+    "discriminator": "Characteristic dermatitis with alopecia and diarrhoea.",
+    "tests": "Serum zinc when indicated, interpreted with clinical findings and inflammation.",
+    "expected": "Low serum zinc supports deficiency but is affected by inflammation.",
+    "management": "For an adult, zinc sulfate providing 50 mg elemental zinc orally daily with food; correct the dietary or malabsorptive cause.",
+    "disposition": "GP review in 2–4 weeks; reassess need for treatment and avoid prolonged high-dose zinc because of copper deficiency risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vitamin A deficiency",
+    "features": "Night blindness, conjunctival dryness or Bitot spots; advanced disease can cause corneal injury.",
+    "discriminator": "Night blindness with xerophthalmia in a person with prolonged inadequate intake or malabsorption.",
+    "tests": "Eye examination and serum retinol when available.",
+    "expected": "Conjunctival xerosis or Bitot spots; low retinol supports deficiency but is affected by inflammation.",
+    "management": "Start vitamin A replacement under specialist guidance; avoid empiric high-dose vitamin A in pregnancy without specialist advice.",
+    "disposition": "Same-day ophthalmology or ED assessment for a painful eye, corneal opacity or visual loss; otherwise arrange prompt specialist review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Copper deficiency",
+    "features": "Sensory ataxia or myelopathy with anaemia or neutropenia, particularly after gastrointestinal surgery or excess zinc.",
+    "discriminator": "B12-like dorsal column dysfunction with low copper or a history of excess zinc.",
+    "tests": "Serum copper, ceruloplasmin, zinc and FBE.",
+    "expected": "Low copper and ceruloplasmin, sometimes with anaemia or neutropenia.",
+    "management": "Stop excess zinc and arrange copper replacement with specialist guidance.",
+    "disposition": "Urgent neurology or physician review for progressive gait disturbance; GP review within 1–2 weeks for stable findings."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Strongyloidiasis",
+    "features": "Often asymptomatic after endemic exposure; intermittent abdominal symptoms, larva currens or eosinophilia may occur.",
+    "discriminator": "Persistent infection can cause hyperinfection after corticosteroids or other immunosuppression.",
+    "tests": "Strongyloides IgG; stool testing when symptomatic or hyperinfection is suspected.",
+    "expected": "Positive serology supports infection; larvae in stool or respiratory specimens support active hyperinfection.",
+    "management": "For uncomplicated infection in an eligible adult, ivermectin 200 micrograms/kg orally once, repeated after 14 days; seek specialist advice if pregnancy, possible Loa loa exposure or immunosuppression.",
+    "disposition": "Prompt GP or infectious diseases review; ED immediately for suspected hyperinfection, sepsis or respiratory deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thiamine deficiency and Wernicke encephalopathy",
+    "features": "Malnutrition with confusion, ataxia or abnormal eye movements; the complete triad is often absent.",
+    "discriminator": "Acute neurological change in a person at risk warrants treatment without waiting for testing.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Clinical signs may be incomplete; normal test results do not safely exclude Wernicke encephalopathy.",
+    "management": "Give parenteral thiamine urgently according to the hospital protocol and arrange monitored care; do not delay treatment of hypoglycaemia while obtaining thiamine.",
+    "disposition": "Call 000 or transfer immediately to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lead poisoning",
+    "features": "Exposure to contaminated eye powders, remedies, cookware or soil; abdominal pain or neurobehavioural change may occur.",
+    "discriminator": "A relevant exposure with elevated venous blood lead supports poisoning.",
+    "tests": "Venous blood lead level and FBE.",
+    "expected": "Elevated blood lead; anaemia may occur but a normal FBE does not exclude exposure.",
+    "management": "Stop the exposure, assess household members and contact the public health unit and toxicology service for level-specific management.",
+    "disposition": "ED immediately for encephalopathy, seizures or severe symptoms; otherwise arrange prompt GP and public health follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thalassaemia trait",
+    "features": "Marked microcytosis with mild or absent anaemia, often with a relatively preserved red-cell count.",
+    "discriminator": "Microcytosis persists despite adequate iron stores; iron deficiency may coexist.",
+    "tests": "FBE, ferritin and haemoglobin analysis; consider genetic testing if indicated.",
+    "expected": "Raised HbA2 supports beta-thalassaemia trait; haemoglobin analysis may be normal in alpha-thalassaemia trait.",
+    "management": "Explain carrier status, offer reproductive counselling when relevant and give iron only for demonstrated deficiency.",
+    "disposition": "GP review when results return; refer to haematology or genetics if diagnosis or reproductive risk is unclear."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coeliac disease",
+    "features": "Persistent iron or folate deficiency, bloating, diarrhoea or weight loss; gastrointestinal symptoms may be absent.",
+    "discriminator": "Unexplained or recurrent deficiency with positive coeliac serology while eating gluten.",
+    "tests": "Tissue transglutaminase IgA and total IgA; gastroenterology-directed biopsy where appropriate.",
+    "expected": "Positive serology and compatible small-bowel biopsy support the diagnosis.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation, start a strict gluten-free diet with dietitian support and replace documented deficiencies.",
+    "disposition": "Refer routinely to gastroenterology for confirmation; expedite for substantial weight loss or severe malabsorption."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg, approximately 105 mg elemental iron",
+    "route": "oral",
+    "frequency": "alternate days",
+    "duration": "Continue for approximately 3 months after haemoglobin normalises, then reassess stores",
+    "adverse": "Nausea, constipation and dark stools; overdose is dangerous to children.",
+    "contraindications": "Iron overload or hypersensitivity; do not use for anaemia without evidence of iron deficiency.",
+    "monitoring": "FBE in 2–4 weeks; ferritin after repletion.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Colecalciferol",
+    "dose": "50,000 units",
+    "route": "oral",
+    "frequency": "weekly",
+    "duration": "6–8 weeks, followed by an individualised maintenance dose",
+    "adverse": "Excess dosing can cause hypercalcaemia.",
+    "contraindications": "Hypercalcaemia or vitamin D toxicity; seek advice in granulomatous disease.",
+    "monitoring": "Corrected calcium and 25-hydroxyvitamin D at approximately 8–12 weeks.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Hydroxocobalamin",
+    "dose": "1,000 micrograms",
+    "route": "intramuscular",
+    "frequency": "three times weekly",
+    "duration": "2 weeks initially for adults without neurological involvement; maintenance depends on cause",
+    "adverse": "Injection-site pain, rash; severe hypersensitivity is rare.",
+    "contraindications": "Known hypersensitivity to hydroxocobalamin or cobalt.",
+    "monitoring": "FBE and clinical response; assess neurological recovery where relevant.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Folic acid",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "1–4 months, according to cause and response",
+    "adverse": "Occasional gastrointestinal upset.",
+    "contraindications": "Do not use alone for possible untreated B12 deficiency.",
+    "monitoring": "Check B12 and FBE; assess haematological response.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Ivermectin",
+    "dose": "200 micrograms/kg",
+    "route": "oral",
+    "frequency": "once, then repeat after 14 days",
+    "duration": "Two doses for uncomplicated strongyloidiasis",
+    "adverse": "Nausea, dizziness, rash or itching.",
+    "contraindications": "Seek specialist advice for pregnancy, children under 15 kg or possible Loa loa coinfection.",
+    "monitoring": "Clinical response and follow-up serology according to local specialist guidance.",
+    "source": "Australasian Society for Infectious Diseases refugee health recommendations; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Albendazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "Single dose for uncomplicated hookworm in an eligible adult",
+    "adverse": "Abdominal discomfort, nausea or headache.",
+    "contraindications": "Hypersensitivity; seek specialist advice in pregnancy.",
+    "monitoring": "Symptoms, haemoglobin and iron response; repeat stool testing if indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Ascorbic acid",
+    "dose": "250–500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "1 month",
+    "adverse": "Diarrhoea; high doses may increase kidney stone risk in susceptible patients.",
+    "contraindications": "Hypersensitivity; use caution with recurrent oxalate stones.",
+    "monitoring": "Resolution of bleeding and skin lesions and sustained dietary access.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, new inability to walk, seizures, collapse, chest pain or severe breathlessness.",
+    "Go to ED immediately for a painful eye with visual loss, severe dehydration, or a malnourished child who is lethargic or has bilateral pitting oedema.",
+    "Seek emergency care for suspected lead encephalopathy or suspected Strongyloides hyperinfection."
+   ],
+   "amber": [
+    "Contact the GP promptly for worsening weakness, new numbness, ongoing weight loss, persistent diarrhoea or inability to obtain food.",
+    "Discuss planned steroids or immunosuppression urgently if there has been possible Strongyloides exposure."
+   ],
+   "green": [
+    "Arrange an agreed results appointment and a culturally acceptable food and treatment plan using a credentialed interpreter if preferred.",
+    "Keep iron medicines out of children’s reach and bring supplements or traditional products to review."
+   ]
+  },
+  "pearls": [
+   "Offer a credentialed interpreter, ask permission before sensitive questions and do not assume dietary practices from ethnicity or migration status.",
+   "Target investigations to exposure, symptoms and risk; multiple deficiencies and non-nutritional causes can coexist.",
+   "Do not delay emergency glucose for hypoglycaemia while arranging thiamine.",
+   "Lead notification thresholds and actions vary by jurisdiction; consult the local public health unit.",
+   "The 15-row limit prevents separate rows for existing differentials pellagra, iodine deficiency and Helicobacter pylori gastritis; retain these for assessment when their specific clues are present."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infants and children",
+    "ddx": "Protein-energy undernutrition, Vitamin D deficiency and osteomalacia/rickets, Vitamin A deficiency, Lead poisoning",
+    "clue": "Plot growth, assess feeding and exposure, and urgently assess bilateral oedema, lethargy or eye changes."
+   },
+   {
+    "variant": "Pregnancy and postpartum",
+    "ddx": "Iron deficiency anaemia, Folate deficiency, Vitamin B12 deficiency, Lead poisoning",
+    "clue": "Ask about intake, bleeding and exposure; check FBE and ferritin and tailor replacement and referrals to pregnancy or breastfeeding."
+   },
+   {
+    "variant": "Migrant or refugee with tropical endemic exposure",
+    "ddx": "Strongyloidiasis, Hookworm infection",
+    "clue": "Ask about prior residence and deworming; arrange Strongyloides serology particularly before immunosuppression."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Vitamin B12 deficiency, Protein-energy undernutrition",
+    "clue": "Assess weight change, swallowing, dental health and medicines; investigate unintentional weight loss."
+   },
+   {
+    "variant": "People with relevant family ancestry or family history of haemoglobinopathy",
+    "ddx": "Thalassaemia trait",
+    "clue": "Check iron stores and haemoglobin analysis for unexplained microcytosis; normal analysis does not exclude alpha-thalassaemia."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a change in weight, energy, eating or strength, and has it been getting worse?",
+    "why": "Establishes urgency and progression."
+   },
+   {
+    "area": "Intake",
+    "q": "What did you eat and drink yesterday, including snacks, and how does this compare with your usual food?",
+    "why": "Identifies restrictive intake and recent dietary change."
+   },
+   {
+    "area": "Food access",
+    "q": "Have cost, transport, housing, refrigeration or cooking facilities made it difficult to get or prepare enough food?",
+    "why": "Identifies practical causes and opportunities for support."
+   },
+   {
+    "area": "Migration and transit",
+    "q": "Where have you lived or travelled, for how long, and were there periods when food or clean water was limited?",
+    "why": "Guides assessment of deprivation and endemic infections."
+   },
+   {
+    "area": "Preferences and fasting",
+    "q": "Are there foods you avoid, fasting periods or cultural or religious practices you would like us to consider in your plan?",
+    "why": "Supports an acceptable and nutritionally adequate plan."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had persistent diarrhoea, greasy stools, bloating, abdominal pain, vomiting or blood in your stool?",
+    "why": "Suggests malabsorption, infection or gastrointestinal blood loss."
+   },
+   {
+    "area": "Bleeding",
+    "q": "If you menstruate, how long and heavy are your periods, and do you pass clots or need frequent pad changes?",
+    "why": "Assesses ongoing iron loss."
+   },
+   {
+    "area": "Anaemia symptoms",
+    "q": "Do you become breathless or dizzy with activity, have palpitations, or crave ice, soil or clay?",
+    "why": "Identifies anaemia symptoms and pica."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had tingling, numbness, falls, difficulty walking in the dark, confusion or changes in your eyesight?",
+    "why": "Identifies potentially urgent B12, thiamine or vitamin A complications."
+   },
+   {
+    "area": "Bone and muscle",
+    "q": "Do your bones ache, or is it difficult to climb stairs or rise from a chair without using your arms?",
+    "why": "Screens for osteomalacia and proximal weakness."
+   },
+   {
+    "area": "Skin and mouth",
+    "q": "Have you noticed bleeding gums, unusual bruising, a sore tongue, hair loss or a rash around your mouth or hands?",
+    "why": "Identifies characteristic micronutrient deficiency patterns."
+   },
+   {
+    "area": "Exposure and medicines",
+    "q": "Do you use supplements, traditional remedies, imported eye powders or clay, and have you taken or been offered steroids?",
+    "why": "Identifies lead exposure, excess zinc and Strongyloides hyperinfection risk."
+   },
+   {
+    "area": "Life stage and growth",
+    "q": "Are you pregnant or breastfeeding; for a child, has feeding, growth or development changed?",
+    "why": "Changes nutritional requirements and urgency."
+   },
+   {
+    "area": "Function and support",
+    "q": "How are these symptoms affecting work, school, walking or caring for yourself, and what support would be useful?",
+    "why": "Assesses impact and helps tailor follow-up."
+   }
+  ]
+ }
 }

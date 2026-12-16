@@ -473,6 +473,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Use a strengths-based, culturally safe approach. Document functional impacts clearly and include supports from ACCHO or other services where relevant."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Check the fund’s age and insurance eligibility requirements, and describe how the condition affects work or training capacity. Assess the young person’s capacity to consent and involve a parent or guardian where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Distinguish pregnancy-related or postpartum limitations from the underlying disability, and document their duration and effect on work. Do not assume pregnancy or breastfeeding alone establishes disability under the policy."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Document how travel, limited local services and telehealth affect access to assessment and treatment. Avoid interpreting gaps in specialist care as evidence that the condition is mild."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns, and discuss what personal information is relevant to the claim before including it. Document functional effects of the condition without assuming that gender identity or sexual orientation is a disability."
   }
  ],
  "patientEducation": [
@@ -640,5 +656,185 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "Can we look at the fund’s form or letter together? Is this an insurance claim or an application for early release of superannuation?"
+   },
+   {
+    "step": "Define the scope",
+    "ask": "Who needs the report, what questions must it answer, and what is the deadline?"
+   },
+   {
+    "step": "Agree on the process",
+    "ask": "Can we discuss consent, relevant records, the likely fee and when the report can be completed?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Different claim pathways",
+    "need": "Identify the exact fund or insurer requirements.",
+    "solution": "Use the current form and policy wording; ask the fund to clarify unclear requirements."
+   },
+   {
+    "issue": "Work capacity and permanence",
+    "need": "Provide a supported opinion without deciding entitlement.",
+    "solution": "Describe relevant function, variability and uncertainty; the fund or insurer makes the claim decision."
+   },
+   {
+    "issue": "Incomplete information",
+    "need": "Avoid unsupported dates or conclusions.",
+    "solution": "Review relevant existing records with consent and identify gaps or limits in the report."
+   },
+   {
+    "issue": "Privacy and consent",
+    "need": "Ensure the patient understands the recipient and scope of disclosure.",
+    "solution": "Check the authority, discuss relevant information and record the patient’s consent."
+   },
+   {
+    "issue": "Complexity or short deadline",
+    "need": "A realistic plan for completion.",
+    "solution": "Arrange a longer appointment, clarify fees and seek an extension or additional professional input if needed."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be accurate and honest",
+    "detail": "Distinguish the patient’s account, information in existing records and the GP’s opinion; acknowledge uncertainty.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Work within scope",
+    "detail": "State the limits of your knowledge and avoid certifying matters that cannot be supported.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect personal information",
+    "detail": "Verify the recipient and authority, and disclose relevant information in accordance with applicable privacy obligations.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Keep records",
+    "detail": "Record the request, consent, information relied upon and a copy of the report.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "This report addresses the questions in the fund’s request dated [date], using the records available to me.",
+   "The patient reports difficulty sustaining [task]. This varies with [circumstances], and the effect on reliability is [description].",
+   "My opinion is limited by [missing information or uncertainty]. The decision about eligibility rests with the fund or insurer."
+  ],
+  "documents": [
+   "Current fund or insurer form, request letter and relevant policy wording",
+   "Authority to obtain and disclose information",
+   "Relevant existing specialist correspondence and prior capacity statements",
+   "Job description, hours, essential duties and modified-work records, if available",
+   "Relevant previous claim correspondence and stated deadline"
+  ],
+  "actions": [
+   {
+    "action": "Obtain the exact questions, claim pathway and deadline from the fund or insurer.",
+    "who": "Patient, with practice assistance if needed",
+    "when": "Before report preparation"
+   },
+   {
+    "action": "Discuss consent, scope, fees and expected completion date; arrange interpreter or support if requested.",
+    "who": "GP and patient",
+    "when": "At the report-planning appointment"
+   },
+   {
+    "action": "Review relevant available records and prepare a factual report, noting limitations and any additional evidence needed.",
+    "who": "GP",
+    "when": "After the request and authority are confirmed"
+   },
+   {
+    "action": "Send the report securely to the authorised recipient and retain a copy.",
+    "who": "GP or authorised practice staff",
+    "when": "After completion"
+   }
+  ],
+  "switchToClinical": [
+   "Pause the report process if an urgent health or immediate safety concern emerges and arrange appropriate clinical assessment.",
+   "If the patient cannot meaningfully participate in the consent discussion, pause disclosure and address capacity and the applicable consent pathway."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Claim purpose",
+    "q": "Is this for disability insurance through superannuation, early release of superannuation, or another purpose?",
+    "why": "Different pathways have different requirements."
+   },
+   {
+    "area": "Recipient",
+    "q": "Which fund, insurer or representative requested the report, and where should it be sent?",
+    "why": "Confirms the recipient and secure delivery route."
+   },
+   {
+    "area": "Requested opinion",
+    "q": "What exact questions or declarations does the form ask the GP to answer?",
+    "why": "Defines the scope and avoids unsupported conclusions."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the request made, what is the deadline, and has an extension been discussed?",
+    "why": "Allows a realistic completion plan."
+   },
+   {
+    "area": "Claim history",
+    "q": "Have you submitted a claim or report before, and did the fund ask for clarification or additional evidence?",
+    "why": "Identifies outstanding questions and prior correspondence."
+   },
+   {
+    "area": "Consent",
+    "q": "What have you authorised the fund and this practice to share, with whom, and for what purpose?",
+    "why": "Clarifies the authority and disclosure boundaries."
+   },
+   {
+    "area": "Privacy concerns",
+    "q": "Is there sensitive information you are concerned about sharing, or anything in the requested scope you would like explained?",
+    "why": "Supports informed discussion before disclosure."
+   },
+   {
+    "area": "Work timeline",
+    "q": "What was your job, when did you last work, and have your hours or duties changed over time?",
+    "why": "Establishes the employment context and chronology."
+   },
+   {
+    "area": "Job demands",
+    "q": "Which duties, hours, travel or workplace requirements does the fund need the report to address?",
+    "why": "Links the report to the actual role."
+   },
+   {
+    "area": "Functional impact",
+    "q": "Which work or daily activities would you like described, including what you can still do and what you need help with?",
+    "why": "Supports a balanced, task-specific account."
+   },
+   {
+    "area": "Variability and sustainability",
+    "q": "Does your ability to complete those activities change across days or with repeated attempts, and how does that affect reliability?",
+    "why": "Captures whether activities can be sustained."
+   },
+   {
+    "area": "Work adjustments",
+    "q": "Have you tried modified duties or returning to work, and what happened?",
+    "why": "Provides context for the requested capacity statement."
+   },
+   {
+    "area": "Existing evidence",
+    "q": "Which other professionals hold relevant records or reports, and are you comfortable with us requesting them?",
+    "why": "Identifies supporting information and consent needs."
+   },
+   {
+    "area": "Practical support",
+    "q": "Would an interpreter, support person, longer appointment or help understanding fees and paperwork make this process easier?",
+    "why": "Makes the process accessible and manageable."
+   }
+  ]
  }
 }

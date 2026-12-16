@@ -16,3 +16,14 @@ describe("GP Atlas templates", () => {
     expect(w.steps).toHaveLength(7);
   });
 });
+
+describe("Two-tier GP domains", () => {
+  it("splits 18 domains into 8 essential and 10 preferable", async () => {
+    const { tieredDomainRows } = await import("./gpAtlas");
+    const t = tieredDomainRows(1);
+    expect(t.essential).toHaveLength(8);
+    expect(t.preferable).toHaveLength(10);
+    expect(t.essential.map((r) => r.domain)).toContain("Safety-netting");
+    expect(t.preferable.map((r) => r.domain)).toContain("Safeguarding");
+  });
+});

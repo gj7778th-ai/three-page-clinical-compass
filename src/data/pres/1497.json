@@ -402,6 +402,26 @@
   {
    "group": "Rural and remote",
    "advice": "Scope limits may reflect local resource constraints rather than unwillingness. Use telehealth, retrieval, and shared-care pathways early."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange a timely handover to a clinician experienced in infant care and give parents clear advice about where to seek help while waiting. An infant under 3 months with a temperature of 38°C or higher needs urgent emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Explain the scope limit to the child and parent or guardian in age-appropriate language, and arrange a paediatric or other suitable referral. Include the child in decisions according to their maturity and provide a plan for care while awaiting review."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time with the young person and explain consent and any limits to confidentiality. Support a direct handover to an appropriate service, taking account of their preferences and maturity."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Check for cognitive, sensory and mobility needs and offer supported decision-making without assuming incapacity. Reconcile medicines and arrange continuity of essential care while the new clinician takes over."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's chosen name and pronouns, protect confidentiality, and explain any scope limit without judgement. Offer a direct referral to an LGBTIQ+-affirming clinician and a plan for continuing care while waiting."
   }
  ],
  "patientEducation": [
@@ -565,5 +585,342 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Safeguarding issue including family violence or abuse, Communication mismatch or misunderstanding",
+   "clue": "Offer confidential time, assess coercion and explain the limits of confidentiality.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Language or cognitive barrier causing incomplete assessment, Systemic failure in transition of care causing harm",
+   "clue": "Check hearing and understanding, offer decision-making support and reconcile medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Access barrier to a legitimate service",
+   "clue": "Check travel, local service availability and the clinical deadline before relying on a distant referral.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What service did you request, and what reason did the GP give for not providing it?",
+    "answers": [
+     {
+      "answer": "The GP lacked the training, equipment or authority and offered an alternative.",
+      "pointsTo": "Appropriate scope-of-practice boundary",
+      "why": "The stated limitation and alternative help identify the appropriate service."
+     },
+     {
+      "answer": "I did not understand the explanation or felt unable to explain my request.",
+      "pointsTo": "Communication mismatch or misunderstanding",
+      "why": "A clearer, longer discussion may resolve the mismatch."
+     },
+     {
+      "answer": "The GP declined because of a personal objection.",
+      "pointsTo": "Conscientious objection requiring timely alternative care",
+      "why": "The requested service may be time-sensitive and relevant obligations vary by jurisdiction."
+     }
+    ]
+   },
+   {
+    "q": "What has happened to your health or treatment while you wait?",
+    "answers": [
+     {
+      "answer": "I am deteriorating or have severe new symptoms.",
+      "pointsTo": "Serious deterioration masked by the access complaint",
+      "why": "The underlying clinical problem may need emergency assessment."
+     },
+     {
+      "answer": "My medicines or results have not been followed up.",
+      "pointsTo": "Systemic failure in transition of care causing harm",
+      "why": "An incomplete handover can interrupt treatment or delay action on results."
+     }
+    ]
+   },
+   {
+    "q": "Can you access the proposed alternative, and is anyone preventing you from seeking care?",
+    "answers": [
+     {
+      "answer": "Cost, distance or waiting time makes it inaccessible.",
+      "pointsTo": "Access barrier to a legitimate service",
+      "why": "An alternative is not useful if it is inaccessible in the required timeframe."
+     },
+     {
+      "answer": "Someone controls my appointments or I am afraid to speak freely.",
+      "pointsTo": "Safeguarding issue including family violence or abuse",
+      "why": "Coercion requires a private safety assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation with the patient and available records",
+    "why": "Identify treatment interruption or discrepancies during transfer.",
+    "positive": "A medicine is running out, omitted or differs between records.",
+    "changes": "Arrange urgent prescribing review and a safe supply plan where appropriate."
+   },
+   {
+    "test": "Review outstanding results and correspondence",
+    "why": "Identify actions that have not been assigned during handover.",
+    "positive": "An abnormal result or recommended action has no responsible clinician.",
+    "changes": "Allocate a clinician to act on the result and contact the patient."
+   },
+   {
+    "test": "Targeted clinical assessment and observations",
+    "why": "Assess reported deterioration rather than investigate the access complaint itself.",
+    "positive": "Abnormal observations or examination findings relevant to the presenting symptoms.",
+    "changes": "Direct the patient to same-day or emergency care according to severity."
+   },
+   {
+    "test": "Private safety and suicide risk assessment when indicated",
+    "why": "Identify immediate self-harm risk, coercion or abuse.",
+    "positive": "Current suicidal intent, immediate danger, or disclosure of coercion or abuse.",
+    "changes": "Arrange an immediate safety response or urgent specialist assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Appropriate scope-of-practice boundary",
+    "features": "The requested service requires skills, equipment or authority the GP does not have.",
+    "discriminator": "The GP identifies the specific limitation and an appropriate alternative.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A clear account of the requested service and the specific limitation.",
+    "management": "Explain the boundary; agree on interim care and send a handover to a suitable provider with consent.",
+    "disposition": "Arrange a receiving clinician and GP review within the timeframe required by the underlying need."
+   },
+   {
+    "tier": "common",
+    "condition": "Need for longer or better-structured consultation",
+    "features": "Several requests or a complex history could not be addressed in the available appointment.",
+    "discriminator": "The service may be within the GP's scope once time is available to assess it.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Unresolved questions or information needs identified during review.",
+    "management": "Prioritise urgent needs and book a longer consultation with a written agenda.",
+    "disposition": "Review at the next available suitable appointment; sooner if the underlying need is time-sensitive."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication mismatch or misunderstanding",
+    "features": "The patient and GP describe different requests or understandings of the discussion.",
+    "discriminator": "Clarification or teach-back reveals a different understanding of what was offered.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A discrepancy between the patient's understanding and the documented plan.",
+    "management": "Listen without blame, clarify the request and provide an agreed written plan.",
+    "disposition": "Offer a longer GP review or second opinion; review sooner if care is delayed."
+   },
+   {
+    "tier": "common",
+    "condition": "Access barrier to a legitimate service",
+    "features": "The proposed provider is unavailable, unaffordable or too distant for the patient's needs.",
+    "discriminator": "A referral exists but the patient cannot attend within the required timeframe.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A specific cost, transport, availability or waiting-time barrier.",
+    "management": "Help identify accessible public, community or telehealth options and provide interim care within scope.",
+    "disposition": "Arrange care coordination and GP review before the clinical deadline or medicine supply gap."
+   },
+   {
+    "tier": "common",
+    "condition": "Administrative/form completion beyond the GP's role or available information",
+    "features": "A workplace, insurance or forensic form requests an opinion unsupported by available records or expertise.",
+    "discriminator": "The requested certification requires information, examination or expertise the GP does not possess.",
+    "tests": "Review the form and relevant records",
+    "expected": "Specific information or expertise required by the form is absent.",
+    "management": "Explain what can be documented accurately; help identify an appropriate assessor.",
+    "disposition": "Refer to a suitably qualified clinician or medicolegal service within the form's deadline."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Conscientious objection requiring timely alternative care",
+    "features": "The clinician identifies a personal objection to the requested service.",
+    "discriminator": "The service is declined because of the clinician's objection rather than a documented clinical contraindication.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A clear account of the objection and any alternative offered.",
+    "management": "Assess urgency, provide a non-judgemental explanation and facilitate alternative care in accordance with applicable state or territory law.",
+    "disposition": "Arrange timely alternative care; escalate urgently if delay could cause harm."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Complex mental health or behavioural presentation needing specialist input",
+    "features": "Persistent severe symptoms, functional impairment or treatment complexity exceed the available clinician's expertise.",
+    "discriminator": "A mental state and risk assessment identifies needs that cannot safely be managed by the current service alone.",
+    "tests": "Mental state and suicide risk assessment",
+    "expected": "Specific symptoms, functional impairment or risks requiring a higher level of care.",
+    "management": "Develop a collaborative interim safety and support plan and arrange specialist input.",
+    "disposition": "Urgent mental health assessment for significant risk; call 000 for immediate danger; otherwise arrange GP follow-up while awaiting specialist care."
+   },
+   {
+    "tier": "rare",
+    "condition": "Discrimination or unlawful refusal of care",
+    "features": "The patient reports a refusal or differential treatment linked to a protected personal characteristic.",
+    "discriminator": "The account suggests a potentially discriminatory reason rather than an explained service limitation; facts require review.",
+    "tests": "Review the patient's account and available documentation",
+    "expected": "A specific reported statement or action suggesting differential treatment.",
+    "management": "Listen, document objectively, ensure alternative care and explain complaint options without prejudging legality.",
+    "disposition": "Arrange prompt care with a suitable clinician; offer practice, health complaints or legal support pathways."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic failure in transition of care causing harm",
+    "features": "A referral, result, prescription or follow-up responsibility is lost between services.",
+    "discriminator": "Records show an unassigned action or a treatment supply gap during handover.",
+    "tests": "Medication reconciliation and review of referral and results",
+    "expected": "A discrepancy, outstanding result or uncompleted handover.",
+    "management": "Assign a responsible clinician, address the specific gap and confirm receipt of the handover.",
+    "disposition": "Same-day review for a time-critical gap; otherwise GP review promptly and before any essential medicine runs out."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious deterioration masked by the access complaint",
+    "features": "The patient reports rapidly worsening symptoms, collapse, severe breathlessness, chest pain or heavy bleeding.",
+    "discriminator": "The immediate clinical problem takes priority over resolving the referral dispute.",
+    "tests": "Immediate targeted assessment and vital signs if this does not delay emergency care",
+    "expected": "Clinical instability or a time-critical symptom requiring emergency assessment.",
+    "management": "Initiate emergency response and provide first aid within competence.",
+    "disposition": "Call 000 for immediate danger or instability; ED assessment for other suspected time-critical deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Safeguarding issue including family violence or abuse",
+    "features": "A person controls access to appointments, prevents private discussion or causes fear or injury.",
+    "discriminator": "Private questioning reveals coercion, abuse or immediate safety concerns.",
+    "tests": "Private, trauma-informed safety assessment",
+    "expected": "Disclosure or specific evidence of coercion, abuse or immediate danger.",
+    "management": "Assess immediate safety, agree on safe communication and offer specialist support; follow applicable mandatory reporting law.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt safeguarding or family violence service support and follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Language or cognitive barrier causing incomplete assessment",
+    "features": "The patient has difficulty understanding or communicating the request, explanation or plan.",
+    "discriminator": "Understanding improves with a professional interpreter, accessible communication or decision-making support.",
+    "tests": "Interpreter-supported discussion and teach-back; decision-specific capacity assessment if indicated",
+    "expected": "A communication need or difficulty understanding and using information relevant to the decision.",
+    "management": "Use an accredited interpreter or accessible aids and support decision-making; do not assume incapacity.",
+    "disposition": "Arrange a supported GP review promptly, with urgency determined by the underlying need."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, stroke symptoms, heavy bleeding, overdose or immediate danger.",
+    "Call 000 for immediate suicidal intent or immediate danger from violence."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening symptoms, a time-critical referral delay or an essential medicine about to run out.",
+    "Contact the GP promptly if the receiving service has not accepted the referral or an abnormal result has not been addressed."
+   ],
+   "green": [
+    "Keep the agreed review appointment and ask for a copy of the referral, medicine list and interim plan.",
+    "Ask who is responsible for results and care while the transfer is being arranged."
+   ]
+  },
+  "pearls": [
+   "A scope boundary does not by itself establish abandonment or discrimination; assess the explanation, urgency and continuity plan.",
+   "Confirm that the receiving service has accepted the handover and that responsibility for outstanding results is clear.",
+   "Prescribe interim medicines only after confirming the indication, safety, competence and legal authority.",
+   "Conscientious objection and reporting obligations vary by state and territory."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Safeguarding issue including family violence or abuse, Communication mismatch or misunderstanding",
+    "clue": "Offer confidential time, assess coercion and explain the limits of confidentiality."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Language or cognitive barrier causing incomplete assessment, Systemic failure in transition of care causing harm",
+    "clue": "Check hearing and understanding, offer decision-making support and reconcile medicines."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Access barrier to a legitimate service",
+    "clue": "Check travel, local service availability and the clinical deadline before relying on a distant referral."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Service sought",
+    "q": "What exactly did you ask the GP to do, and what outcome were you hoping for?",
+    "why": "Defines the request rather than assuming the reason for the visit."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you make the request, and is there a medical, pregnancy-related, work or legal deadline?",
+    "why": "Identifies time-sensitive needs."
+   },
+   {
+    "area": "Explanation",
+    "q": "What did the GP say was outside their scope, and what reason did they give?",
+    "why": "Distinguishes a specific limitation from an unexplained refusal."
+   },
+   {
+    "area": "Alternatives",
+    "q": "Were you offered another clinician, service, referral or appointment, and have you contacted them?",
+    "why": "Establishes whether an alternative pathway is functioning."
+   },
+   {
+    "area": "Current health need",
+    "q": "What health problem remains unresolved, and has it changed or worsened since that discussion?",
+    "why": "Separates the underlying clinical need from the access problem."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Do you have chest pain, severe breathing difficulty, fainting, confusion, heavy bleeding or another rapidly worsening symptom?",
+    "why": "Identifies a need for emergency assessment."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines do you take, how much supply remains, and have any doses or prescriptions been missed?",
+    "why": "Detects potentially harmful treatment interruption."
+   },
+   {
+    "area": "Results and handover",
+    "q": "Are any tests, results, hospital discharge actions or specialist recommendations still waiting for follow-up?",
+    "why": "Identifies unassigned tasks during transfer."
+   },
+   {
+    "area": "Access",
+    "q": "Can you reach and afford the suggested service within the required time, including transport, time off work and appointment costs?",
+    "why": "Tests whether the proposed alternative is practical."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an accredited interpreter, accessible information or a support person help you understand and decide on the next step?",
+    "why": "Identifies support needed for informed participation."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Can we speak privately, and is anyone controlling your access to healthcare or making you feel unsafe?",
+    "why": "Provides an opportunity to disclose coercion or abuse."
+   },
+   {
+    "area": "Emotional impact",
+    "q": "How has this affected your mood and ability to cope? Have you felt unsafe or thought about harming yourself?",
+    "why": "Identifies distress and potential immediate risk."
+   },
+   {
+    "area": "Previous communication",
+    "q": "What were you told in writing or by reception, and was that consistent with your understanding of the GP's advice?",
+    "why": "Identifies conflicting messages and available records."
+   },
+   {
+    "area": "Preferences",
+    "q": "What would you like documented or shared with the next clinician, and what follow-up arrangement would work for you?",
+    "why": "Supports a consent-based handover and workable plan."
+   }
+  ]
  }
 }

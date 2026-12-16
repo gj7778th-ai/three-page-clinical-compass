@@ -359,6 +359,18 @@
   {
    "group": "Patients with disability or cognitive impairment",
    "advice": "Use carers, interpreters, accessible formats and simplified instructions; avoid abrupt medicine changes without a handover."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Provide confidential contact and alternative care options, including for sexual and mental health care. Assess the young person’s capacity to consent and discuss any limits to confidentiality before involving family."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange telehealth where feasible, with local examination and urgent transfer pathways when needed. Plan for transport delays and medicine delivery interruptions with local pharmacies and health services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Offer inclusive, confidential communication and identify alternative services that can continue gender-affirming care, HIV prevention or treatment, and other ongoing care where relevant. Check the patient’s preferred contact method and obtain consent before sharing sensitive information."
   }
  ],
  "patientEducation": [
@@ -695,5 +707,389 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy complications",
+   "clue": "Maintain a direct maternity pathway; bleeding, significant pain or reduced fetal movements requires immediate assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Temporary clinic closure, Extended regional disaster with multiple-system failure",
+   "clue": "Check road, communications and retrieval availability early; an alternate site may also be inaccessible.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the site unsafe or inaccessible?",
+    "answers": [
+     {
+      "answer": "Yes: fire, flood, damaged building or unsafe access",
+      "pointsTo": "Temporary clinic closure",
+      "why": "In-person care may need to move immediately."
+     },
+     {
+      "answer": "No, but essential roles are uncovered",
+      "pointsTo": "Staff shortage",
+      "why": "The safe service model depends on available competencies."
+     }
+    ]
+   },
+   {
+    "q": "Which essential supplies are unavailable, and when will they run out?",
+    "answers": [
+     {
+      "answer": "One item is temporarily unavailable",
+      "pointsTo": "Short-term medicine or consumable shortage",
+      "why": "An alternative supplier or patient-specific substitute may be sufficient."
+     },
+     {
+      "answer": "Multiple deliveries are delayed for an unknown period",
+      "pointsTo": "Prolonged supply chain disruption",
+      "why": "Regional coordination and prioritisation may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Are records, prescribing and communications available?",
+    "answers": [
+     {
+      "answer": "Internet or telephone service is down",
+      "pointsTo": "Internet or telephony outage",
+      "why": "Paper records and alternative communication may be needed."
+     },
+     {
+      "answer": "There is suspected unauthorised access or ransomware",
+      "pointsTo": "Cybersecurity incident",
+      "why": "Containment and privacy assessment are needed as well as downtime procedures."
+     }
+    ]
+   },
+   {
+    "q": "Has vaccine storage been affected?",
+    "answers": [
+     {
+      "answer": "A temperature excursion or unknown temperature occurred",
+      "pointsTo": "Cold-chain failure",
+      "why": "Affected vaccines must be quarantined pending advice."
+     }
+    ]
+   },
+   {
+    "q": "Who cannot safely wait for normal service?",
+    "answers": [
+     {
+      "answer": "A person with type 1 diabetes cannot access insulin or is unwell",
+      "pointsTo": "Insulin interruption or diabetic ketoacidosis",
+      "why": "Insulin interruption can cause rapid deterioration."
+     },
+     {
+      "answer": "A patient has bleeding or reduced fetal movements",
+      "pointsTo": "Pregnancy complications",
+      "why": "Immediate maternity assessment may be required."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Operational and staffing audit",
+    "why": "Identify which essential services can safely continue.",
+    "positive": "A critical role is uncovered or a service lacks required equipment.",
+    "changes": "Restrict that service, arrange competent cover or transfer care."
+   },
+   {
+    "test": "Critical stock and supplier audit",
+    "why": "Identify impending interruptions before stock is exhausted.",
+    "positive": "Stock is below its local minimum or replenishment is uncertain.",
+    "changes": "Contact pharmacy and suppliers, prioritise patients and arrange an authorised alternative."
+   },
+   {
+    "test": "Vaccine temperature log and data logger review",
+    "why": "Detect cold-chain excursions after power or equipment failure.",
+    "positive": "Temperature outside the recommended range or an unexplained monitoring gap.",
+    "changes": "Quarantine and label affected stock; seek state or territory immunisation advice before use or disposal."
+   },
+   {
+    "test": "Communications and downtime workflow test",
+    "why": "Check whether urgent messages, prescribing and handovers can continue.",
+    "positive": "A critical communication channel or record system cannot be used.",
+    "changes": "Activate alternative contacts and paper workflows; reconcile records after recovery."
+   },
+   {
+    "test": "Risk register and high-risk patient recall review",
+    "why": "Assign ownership and identify patients needing proactive contact.",
+    "positive": "An essential service, patient or escalation pathway has no reliable owner or alternative.",
+    "changes": "Assign an owner, arrange an alternative pathway and set a review time."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Temporary clinic closure",
+    "features": "Fire, flood, road washout, building damage or power failure makes the site unsafe or inaccessible.",
+    "discriminator": "Patients or staff cannot safely enter or reach the clinic.",
+    "tests": "Site and access safety assessment",
+    "expected": "Unsafe premises or access route identified.",
+    "management": "Evacuate if needed; activate closure and alternate-site plans; redirect urgent and routine patients separately.",
+    "disposition": "Notify local hospital and partners immediately; review access and patient communications at least daily during closure."
+   },
+   {
+    "tier": "common",
+    "condition": "Staff shortage",
+    "features": "Illness, leave, burnout or recruitment delay removes essential staff or skills.",
+    "discriminator": "A required triage, prescribing or nursing role is uncovered.",
+    "tests": "Roster and competency audit",
+    "expected": "Insufficient credentialled staff for planned services.",
+    "management": "Limit activity to services that can be delivered safely; arrange locum or mutual-aid cover and supervise delegated work.",
+    "disposition": "Practice lead reviews capacity each shift; escalate to regional workforce partners if cover cannot be secured."
+   },
+   {
+    "tier": "common",
+    "condition": "Short-term medicine or consumable shortage",
+    "features": "A specific medicine, dressing or other consumable is unavailable despite otherwise functioning deliveries.",
+    "discriminator": "The shortage is confined to an identifiable item and has a plausible replenishment pathway.",
+    "tests": "Stock count and pharmacy or supplier check",
+    "expected": "Item below local minimum or unavailable to reorder.",
+    "management": "Source through an alternative supplier; a prescriber and pharmacist should check any patient-specific substitution, interactions and monitoring.",
+    "disposition": "Contact affected patients before supply runs out; review daily until continuity is assured."
+   },
+   {
+    "tier": "common",
+    "condition": "Internet or telephony outage",
+    "features": "Loss of access to calls, records, electronic prescriptions, pathology results or telehealth.",
+    "discriminator": "One or more communication systems are unavailable without evidence of a security incident.",
+    "tests": "Test local devices, phone lines and alternate connections",
+    "expected": "An essential channel or system fails.",
+    "management": "Use approved paper downtime forms, alternative phones and manual recall logs; reconcile records after restoration.",
+    "disposition": "Notify staff and referral partners immediately; test and review the workaround each shift."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Prolonged supply chain disruption",
+    "features": "Repeated delays affect insulin, vaccines, oxygen, dressings or other essential items.",
+    "discriminator": "Multiple deliveries or suppliers cannot provide a reliable replenishment date.",
+    "tests": "Stock-on-hand, consumption and supplier lead-time review",
+    "expected": "Essential stock will run out before a confirmed delivery.",
+    "management": "Coordinate allocation and alternative supply with pharmacy, hospital and regional partners; prioritise patients whose treatment cannot be interrupted.",
+    "disposition": "Escalate to regional partners promptly; review stock and patient access daily."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Workplace exposure incident",
+    "features": "A hazardous exposure or infection-control incident affects a room, equipment or staff.",
+    "discriminator": "A defined exposure requires isolation, decontamination or assessment of affected people.",
+    "tests": "Exposure assessment and incident review",
+    "expected": "A contaminated area or exposed staff or patients are identified.",
+    "management": "Remove people from danger, contain the affected area and follow the relevant occupational health and infection-control protocol.",
+    "disposition": "Seek urgent clinical assessment for affected people as indicated; notify the relevant authority when required and reopen only when safe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cybersecurity incident",
+    "features": "Ransomware, suspicious access or compromised records disrupt clinical systems.",
+    "discriminator": "Evidence of unauthorised activity rather than an isolated connectivity failure.",
+    "tests": "IT security assessment and access-log review",
+    "expected": "Compromised account, device or system identified or strongly suspected.",
+    "management": "Isolate affected systems as directed by IT; use secure downtime records and preserve evidence.",
+    "disposition": "Escalate immediately to IT and practice leadership; assess privacy notification obligations and seek cyber incident support."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Community outbreak increasing demand",
+    "features": "A cluster of infectious illness increases consultations and staff absences.",
+    "discriminator": "Linked cases and a sudden increase in demand exceed usual capacity.",
+    "tests": "Case and exposure review; pathogen testing according to public health advice",
+    "expected": "Epidemiologically linked cases or a positive pathogen result.",
+    "management": "Apply infection-control measures, separate infectious patient flow and coordinate surge capacity with public health and local services.",
+    "disposition": "Notify public health when required; review capacity and outbreak advice daily."
+   },
+   {
+    "tier": "rare",
+    "condition": "Extended regional disaster with multiple-system failure",
+    "features": "A prolonged disaster disrupts several of power, water, communications, transport and clinical premises.",
+    "discriminator": "Local backup arrangements and nearby services are simultaneously affected.",
+    "tests": "Regional capability and transport assessment",
+    "expected": "Multiple essential dependencies or referral routes unavailable.",
+    "management": "Activate regional emergency coordination, relocate services if safe and arrange retrieval or outreach with emergency partners.",
+    "disposition": "Escalate immediately to emergency management, hospital and retrieval services; review the service model daily."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or other time-critical illness during closure",
+    "features": "A patient is acutely unwell, deteriorating or has signs of shock, stroke or other time-critical disease.",
+    "discriminator": "Clinical instability or a time-critical presentation cannot wait for clinic reopening.",
+    "tests": "Immediate clinical assessment and observations if safely available",
+    "expected": "Abnormal observations or focal findings consistent with acute serious illness.",
+    "management": "Call 000 for an unstable patient; provide immediate support within local capability and hand over suspected diagnosis and observations.",
+    "disposition": "Emergency department or retrieval immediately; do not delay transfer for routine tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Insulin interruption or diabetic ketoacidosis",
+    "features": "Insulin supply interruption or illness with thirst, vomiting, abdominal pain, rapid breathing or drowsiness.",
+    "discriminator": "Positive ketones or concerning illness in a person with diabetes, especially type 1 diabetes.",
+    "tests": "Blood glucose and blood ketones if available",
+    "expected": "Elevated glucose and ketones in typical diabetic ketoacidosis; glucose may be lower in some cases.",
+    "management": "Arrange urgent insulin supply; continue prescribed basal insulin unless directed otherwise by the treating team. Do not delay emergency care for testing.",
+    "disposition": "Suspected ketoacidosis or marked deterioration: ED immediately, 000 if unstable. Contact the diabetes team urgently for an interruption without acute illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cold-chain failure",
+    "features": "Vaccine fridge temperature excursion, power failure or unreliable temperature record.",
+    "discriminator": "Affected vaccine storage cannot be confirmed within the recommended range.",
+    "tests": "Review temperature log, data logger and excursion duration",
+    "expected": "Out-of-range temperature or a period of uncertain storage.",
+    "management": "Quarantine and label affected vaccines; maintain appropriate storage and seek state or territory immunisation advice before use or disposal.",
+    "disposition": "Contact the immunisation authority promptly; arrange an alternative vaccination site and recall affected patients as advised."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid or alcohol withdrawal",
+    "features": "Interrupted opioid dependence treatment or reduced alcohol access with emerging withdrawal symptoms.",
+    "discriminator": "Missed supervised opioid doses or recent reduction in heavy alcohol use, particularly with previous severe withdrawal.",
+    "tests": "Clinical assessment of last use, withdrawal severity, observations and sedation",
+    "expected": "Withdrawal signs such as autonomic symptoms; alcohol withdrawal may progress to confusion or seizures.",
+    "management": "Confirm the opioid treatment regimen and missed doses with the authorised service and pharmacy; do not automatically restart or substitute. Assess alcohol withdrawal risk and arrange an appropriate supervised pathway.",
+    "disposition": "Seizures, delirium, severe illness or unsafe community management: ED immediately, 000 if unstable. Otherwise contact the addiction service urgently."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pregnancy complications",
+    "features": "Bleeding, significant abdominal pain, reduced fetal movements or symptoms suggestive of severe hypertension.",
+    "discriminator": "A current pregnancy with a new obstetric warning symptom.",
+    "tests": "Urgent clinical and maternity assessment; blood pressure if available without delaying transfer",
+    "expected": "Bleeding, reduced fetal movements, hypertension or other concerning assessment findings.",
+    "management": "Contact the maternity or emergency service and arrange immediate assessment; call 000 for severe bleeding, collapse or other instability.",
+    "disposition": "Maternity unit or ED immediately; use retrieval where local transport is unsafe or inadequate."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Single-person dependency disguised as routine staff sickness",
+    "features": "One absent employee holds the only practical knowledge of a critical task or contact.",
+    "discriminator": "The remaining team cannot perform a required process despite apparently adequate headcount.",
+    "tests": "Role coverage and cross-training check",
+    "expected": "No trained backup for an essential task.",
+    "management": "Assign a competent interim owner, obtain external support and document the process and backup contacts.",
+    "disposition": "Practice lead reviews the gap immediately and confirms a durable backup before returning to routine operations."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger on site or an unstable or rapidly deteriorating patient.",
+    "Do not wait for reopening when sepsis, stroke, severe asthma, serious pregnancy complications, diabetic ketoacidosis or severe withdrawal is suspected."
+   ],
+   "amber": [
+    "Escalate promptly when essential medicines, oxygen, transport or monitoring may be interrupted.",
+    "Quarantine vaccines after a suspected cold-chain breach and obtain immunisation authority advice.",
+    "Review patients affected by missed appointments, prescriptions or results according to clinical urgency; assign each a named follow-up owner."
+   ],
+   "green": [
+    "Tell patients what remains available, the alternate urgent-care pathway and when the next update will occur.",
+    "Reconcile downtime records and review recalls, stock and incidents when services resume."
+   ]
+  },
+  "pearls": [
+   "Name an incident lead and an owner for each essential service, recall list and escalation pathway.",
+   "A substitute medicine is not automatically equivalent: check indication, formulation, dose, interactions and monitoring with the prescriber and pharmacist.",
+   "Telehealth supports continuity but does not replace examination or transfer when these are needed.",
+   "Plan communications and outreach with the local Aboriginal community-controlled health service and other community partners.",
+   "Use the Australian Immunisation Handbook and local immunisation authority advice for vaccine storage and excursions."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy complications",
+    "clue": "Maintain a direct maternity pathway; bleeding, significant pain or reduced fetal movements requires immediate assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Temporary clinic closure, Extended regional disaster with multiple-system failure",
+    "clue": "Check road, communications and retrieval availability early; an alternate site may also be inaccessible."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Trigger",
+    "q": "What has happened or is expected to happen: closure, staff loss, supply interruption or a combination?",
+    "why": "Defines the incident and initial response."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the disruption start, how quickly is it changing and how long might it last?",
+    "why": "Separates immediate containment from longer-term recovery."
+   },
+   {
+    "area": "Site safety",
+    "q": "Are the premises, roads, water, power and equipment safe for patients and staff today?",
+    "why": "Determines whether on-site care can continue."
+   },
+   {
+    "area": "Capacity",
+    "q": "Which staff are available each shift, and who can safely triage, prescribe, administer medicines and coordinate transfers?",
+    "why": "Identifies uncovered roles and scope limitations."
+   },
+   {
+    "area": "Demand",
+    "q": "Which booked or expected services are urgent, essential or safely deferrable over the next 24–72 hours?",
+    "why": "Sets a minimum safe service model."
+   },
+   {
+    "area": "Patient risk",
+    "q": "Which patients depend on insulin, anticoagulation, oxygen, dialysis, opioid treatment, palliative care or urgent monitoring, and who will contact them?",
+    "why": "Targets outreach before treatment is interrupted."
+   },
+   {
+    "area": "Pregnancy and infants",
+    "q": "Are any pregnant patients, newborns or infants due for time-sensitive assessment or treatment, and where can they be seen?",
+    "why": "Protects time-sensitive maternity and child care."
+   },
+   {
+    "area": "Stock",
+    "q": "What essential medicines, vaccines, oxygen, dressings, PPE and testing supplies are on hand, and when will each run out?",
+    "why": "Identifies critical shortages and reorder priorities."
+   },
+   {
+    "area": "Cold chain",
+    "q": "Has fridge power or temperature monitoring been interrupted, and are temperature records available?",
+    "why": "Identifies vaccine stock requiring quarantine and advice."
+   },
+   {
+    "area": "Suppliers",
+    "q": "Which deliveries have been confirmed, what are their lead times and which alternative suppliers or pharmacies can help?",
+    "why": "Tests whether replenishment is realistic."
+   },
+   {
+    "area": "Records and communications",
+    "q": "Can staff access records, prescriptions, results, phones and referral contacts, or is there a suspected cyber incident?",
+    "why": "Determines downtime and security requirements."
+   },
+   {
+    "area": "Access and equity",
+    "q": "Which patients cannot travel, use a phone or internet, afford transport, or receive information in their preferred language or format?",
+    "why": "Identifies who needs an accessible outreach pathway."
+   },
+   {
+    "area": "Partners",
+    "q": "What capacity have the local hospital, retrieval service, pharmacy, PHN and Aboriginal health service confirmed?",
+    "why": "Avoids relying on unverified referral or supply arrangements."
+   },
+   {
+    "area": "Ownership and recovery",
+    "q": "Who is leading the response, who will update patients and staff, and when will recalls, records and the plan be reviewed?",
+    "why": "Makes communication, follow-up and recovery accountable."
+   }
+  ]
  }
 }

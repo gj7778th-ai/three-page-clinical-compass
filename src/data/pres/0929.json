@@ -344,6 +344,34 @@
   {
    "group": "Liver Disease",
    "detail": "Avoid long-acting benzodiazepines (Diazepam) due to reduced metabolism; use Oxazepam."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Do not assume a seizure is due to alcohol withdrawal; urgently assess for causes such as hypoglycaemia, infection or other substance exposure. Arrange emergency paediatric assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Alcohol withdrawal seizures are uncommon; urgently assess for other causes, including poisoning, infection and epilepsy. Consider safeguarding concerns if alcohol exposure is suspected."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially and without judgement about alcohol use, other substances and the timing of the last drink; arrange urgent assessment after a seizure. Assess capacity to consent and involve a parent or carer when appropriate, while explaining confidentiality and safety limits."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter rather than family members to obtain an accurate alcohol and seizure history and explain emergency care. Ask about alcohol use without assumptions or judgement and address confidentiality concerns."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange ambulance or retrieval support early after a suspected withdrawal seizure, as observation and escalation may be limited locally. Use local emergency protocols and telehealth support while arranging transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and, with consent, involve a supporter who can describe their usual function and any seizure history. Assess for other seizure causes and ensure monitoring and follow-up are accessible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide an affirming, confidential assessment and ask who the patient wants involved in their care. Offer non-judgemental alcohol and other drug support, recognising that stigma may affect access."
   }
  ],
  "patientEducation": [
@@ -597,5 +625,444 @@
    "ask": "\"When you are drinking, do you find yourself in situations where you feel unsafe or have sex you wouldn't otherwise?\"",
    "reason": "Assess for vulnerability, sexual health risk, and trauma."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Hypoglycaemia, Idiopathic epilepsy",
+   "clue": "Do not assume alcohol withdrawal; urgently assess glucose and alternative seizure causes, including poisoning and infection.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Alcohol withdrawal seizure",
+   "clue": "Arrange urgent ED and obstetric assessment; consider pregnancy-specific seizure causes such as eclampsia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Intracranial haemorrhage, Electrolyte disturbance",
+   "clue": "Ask about falls, anticoagulants and medicines; assess glucose and electrolytes and have a low threshold for brain imaging after head injury.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was your last drink or substantial reduction in drinking?",
+    "answers": [
+     {
+      "answer": "Within the past 6–48 hours",
+      "pointsTo": "Alcohol withdrawal seizure",
+      "why": "This is the usual seizure-risk window, although other causes still require assessment."
+     },
+     {
+      "answer": "Several days or weeks after stopping a long-acting benzodiazepine",
+      "pointsTo": "Benzodiazepine withdrawal",
+      "why": "Withdrawal can be delayed by a long half-life."
+     }
+    ]
+   },
+   {
+    "q": "What happened during the seizure, and how quickly did you recover?",
+    "answers": [
+     {
+      "answer": "Focal onset, repeated seizures or prolonged confusion",
+      "pointsTo": "Intracranial haemorrhage or epilepsy",
+      "why": "These features warrant investigation rather than attribution to alcohol alone."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a fall or head strike?",
+    "answers": [
+     {
+      "answer": "Yes, especially with a persistent headache or weakness",
+      "pointsTo": "Intracranial haemorrhage",
+      "why": "Traumatic bleeding can present with seizures or delayed deterioration."
+     }
+    ]
+   },
+   {
+    "q": "Are you confused, unsteady or experiencing double vision?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Wernicke encephalopathy",
+      "why": "Any of these features in a malnourished person warrants urgent treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have you been sweating or confused after not eating or taking diabetes medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Check capillary glucose immediately; treat a low result without delay."
+     }
+    ]
+   },
+   {
+    "q": "Do tremor and palpitations persist regardless of drinking or withdrawal?",
+    "answers": [
+     {
+      "answer": "Yes, with weight loss or heat intolerance",
+      "pointsTo": "Thyrotoxicosis",
+      "why": "A persistent pattern and thyroid-specific symptoms suggest another cause."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary blood glucose",
+    "why": "Rapidly identifies a treatable cause of seizure or confusion.",
+    "positive": "Low glucose during symptoms.",
+    "changes": "Treat hypoglycaemia immediately and recheck; do not delay glucose for thiamine."
+   },
+   {
+    "test": "Local alcohol withdrawal scale and observations",
+    "why": "Tracks current withdrawal severity and response to treatment.",
+    "positive": "Increasing tremor, sweating, agitation or autonomic abnormalities.",
+    "changes": "Escalate monitoring and treatment; a low score does not exclude seizure risk."
+   },
+   {
+    "test": "UEC, magnesium and phosphate",
+    "why": "Detects metabolic contributors to seizures and guides replacement.",
+    "positive": "Low sodium, magnesium or phosphate, or impaired renal function.",
+    "changes": "Correct abnormalities with appropriate monitoring and assess renal dosing."
+   },
+   {
+    "test": "FBC and liver function tests",
+    "why": "Assess complications and comorbidity, not confirm withdrawal.",
+    "positive": "Macrocytosis, thrombocytopenia or abnormal liver tests.",
+    "changes": "Investigate abnormalities and adjust treatment to clinical liver function."
+   },
+   {
+    "test": "Blood alcohol concentration",
+    "why": "Helps interpret intoxication and sedation risk alongside the history.",
+    "positive": "Detectable alcohol concentration.",
+    "changes": "Increases caution with sedatives; a detectable level does not exclude withdrawal."
+   },
+   {
+    "test": "CT brain",
+    "why": "Assess first seizure, head injury, focal deficit or persistent altered consciousness.",
+    "positive": "Subdural blood or another acute structural lesion.",
+    "changes": "Urgent emergency and neurosurgical assessment when indicated."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess arrhythmia risk with severe withdrawal or electrolyte disturbance.",
+    "positive": "Prolonged QTc or arrhythmia.",
+    "changes": "Correct contributing abnormalities and arrange cardiac monitoring."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alcohol withdrawal seizure",
+    "features": "Usually a generalised tonic-clonic seizure 6–48 hours after cessation or substantial reduction in sustained heavy drinking.",
+    "discriminator": "Prior withdrawal seizures markedly increase future risk; focal onset or prolonged impaired consciousness warrants another explanation.",
+    "tests": "Capillary glucose, electrolytes, magnesium; CT brain when first seizure, trauma, focal deficit or persistent altered consciousness.",
+    "expected": "No specific diagnostic test; metabolic abnormalities may coexist and CT may be normal.",
+    "management": "Protect airway, treat an active seizure with a benzodiazepine under emergency protocol, and provide monitored withdrawal treatment and thiamine.",
+    "disposition": "Current or recent seizure: call 000 and transfer to ED. Previous withdrawal seizure: arrange inpatient withdrawal assessment before cessation."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple alcohol withdrawal",
+    "features": "Tremor, sweating, nausea and anxiety after reduction or cessation, without seizure or delirium.",
+    "discriminator": "Symptoms follow a reduction in sustained alcohol use and evolve over the withdrawal period.",
+    "tests": "Clinical diagnosis – no routine investigations required to establish the diagnosis.",
+    "expected": "Compatible timing and withdrawal symptoms; testing may still be needed for comorbidity.",
+    "management": "For selected low-risk patients, use a locally guided benzodiazepine regimen, thiamine, fluids and nutrition; monitor sedation.",
+    "disposition": "Daily GP review for 3–5 days only if suitable for supported outpatient care; prior withdrawal seizure generally requires inpatient assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Essential tremor",
+    "features": "Longstanding bilateral action or postural tremor, sometimes with head tremor and family history.",
+    "discriminator": "Persists outside withdrawal and is most evident during tasks such as writing or drinking.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bilateral action tremor on examination.",
+    "management": "Address functional triggers; consider propranolol if symptoms impair function and there are no contraindications.",
+    "disposition": "GP review within 2–4 weeks; refer to neurology if atypical or diagnosis uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Electrolyte disturbance",
+    "features": "Seizure, weakness, cramps or tetany with poor intake, vomiting or diarrhoea.",
+    "discriminator": "Low sodium or magnesium provides an alternative or additional seizure mechanism.",
+    "tests": "Serum electrolytes, magnesium, phosphate and renal function.",
+    "expected": "Clinically significant hyponatraemia, hypomagnesaemia or another relevant abnormality.",
+    "management": "Replace the specific deficit using an appropriate monitored protocol; avoid rapid unmonitored sodium correction.",
+    "disposition": "Seizure or severe abnormality: ED immediately; GP recheck after correction as directed by the treating team."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Idiopathic epilepsy",
+    "features": "Recurrent unprovoked seizures, sometimes with focal onset or a characteristic aura.",
+    "discriminator": "Events occur independently of alcohol reduction or the usual withdrawal window.",
+    "tests": "EEG and brain MRI after specialist assessment.",
+    "expected": "Epileptiform EEG activity may support epilepsy; normal EEG does not exclude it.",
+    "management": "Provide seizure first aid and arrange specialist selection of antiseizure treatment.",
+    "disposition": "Current or recent seizure: ED; refer to a first-seizure service or neurologist urgently."
+   },
+   {
+    "tier": "rare",
+    "condition": "Delirium tremens",
+    "features": "Fluctuating disorientation, agitation and hallucinations with prominent autonomic instability after alcohol reduction.",
+    "discriminator": "Delirium, rather than isolated perceptual disturbance with preserved orientation, is central.",
+    "tests": "Clinical diagnosis; glucose, electrolytes, infection assessment and other investigations to identify concurrent causes.",
+    "expected": "Disorientation and fluctuating attention with severe withdrawal signs; no single confirmatory blood test.",
+    "management": "Urgent monitored benzodiazepine treatment, parenteral thiamine, fluids and correction of abnormalities under hospital protocol.",
+    "disposition": "Call 000 for ED transfer; hospital admission, potentially to intensive care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait ataxia or eye movement abnormality in a person at risk of thiamine deficiency.",
+    "discriminator": "The full triad is often absent; one compatible feature can justify treatment.",
+    "tests": "Clinical diagnosis; do not wait for imaging or thiamine levels.",
+    "expected": "Compatible neurological signs and nutritional risk; normal imaging does not exclude it.",
+    "management": "Give urgent parenteral thiamine using the local suspected-Wernicke protocol and correct associated deficiencies.",
+    "disposition": "Call 000 for ED transfer and hospital admission."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracranial haemorrhage",
+    "features": "Headache, reduced consciousness, focal weakness or seizure after a fall or head strike.",
+    "discriminator": "Subdural bleeding can present after initially minor or unrecognised trauma.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Intracranial blood, such as a crescent-shaped subdural collection.",
+    "management": "Protect airway, manage seizure and seek urgent neurosurgical advice; reverse anticoagulation when indicated under hospital protocol.",
+    "disposition": "Call 000 for ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or pneumonia",
+    "features": "Fever, cough, hypoxia, focal chest signs or altered consciousness, including after aspiration.",
+    "discriminator": "A respiratory source or hypoxia suggests infection rather than withdrawal alone.",
+    "tests": "Chest X-ray, blood cultures and lactate when clinically indicated.",
+    "expected": "New pulmonary infiltrate or evidence of infection; tests can initially be normal.",
+    "management": "Apply the local sepsis pathway, including timely antibiotics and fluids when indicated.",
+    "disposition": "Suspected sepsis or hypoxia: call 000 for ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety disorder",
+    "features": "Episodes of fear, palpitations and sweating, often with anticipatory worry or avoidance.",
+    "discriminator": "Symptoms recur independently of alcohol reduction and lack a consistent withdrawal time course.",
+    "tests": "Clinical diagnosis – no routine investigations required to establish the diagnosis.",
+    "expected": "A consistent anxiety history after assessment for relevant medical causes.",
+    "management": "Offer psychological treatment such as cognitive behavioural therapy and address alcohol use without assuming it is the sole cause.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for immediate safety concerns."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, confusion or seizure after fasting, heavy alcohol use or glucose-lowering medication.",
+    "discriminator": "Low glucose measured during symptoms and improvement after correction.",
+    "tests": "Immediate capillary blood glucose.",
+    "expected": "Low glucose during the episode.",
+    "management": "If awake and able to swallow, give 15 g fast-acting oral carbohydrate and recheck in 15 minutes; if unable to swallow, give emergency parenteral glucose under protocol.",
+    "disposition": "Seizure, impaired consciousness or persistent hypoglycaemia: call 000 and transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Benzodiazepine withdrawal",
+    "features": "Anxiety, insomnia, tremor or seizure after abrupt cessation or reduction of regular benzodiazepines.",
+    "discriminator": "Onset can be delayed for days after stopping a long-acting benzodiazepine.",
+    "tests": "Clinical diagnosis based on medication and substance-use history.",
+    "expected": "Recent dose reduction or cessation after sustained use; urine testing, if used, may not detect every benzodiazepine.",
+    "management": "Avoid abrupt cessation; arrange an individualised supervised benzodiazepine taper with specialist advice.",
+    "disposition": "Seizure or severe withdrawal: ED immediately; otherwise urgent AOD or addiction medicine assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hepatic encephalopathy",
+    "features": "Altered sleep, confusion, disorientation or asterixis in a person with significant liver disease.",
+    "discriminator": "Evidence of liver failure and a precipitant such as infection, gastrointestinal bleeding or constipation.",
+    "tests": "Liver function, INR, electrolytes and assessment for precipitants.",
+    "expected": "Evidence of liver dysfunction or a precipitant; ammonia alone does not establish or exclude the diagnosis.",
+    "management": "Treat precipitants and give lactulose under clinical supervision, titrated to 2–3 soft stools daily.",
+    "disposition": "New confusion: urgent ED assessment; hospital and hepatology review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyrotoxicosis",
+    "features": "Persistent fine tremor, palpitations, heat intolerance and weight loss.",
+    "discriminator": "Symptoms persist independently of drinking; goitre or eye signs may be present.",
+    "tests": "TSH and free T4, with free T3 when indicated.",
+    "expected": "Suppressed TSH with elevated thyroid hormones in overt thyrotoxicosis.",
+    "management": "Consider propranolol for symptomatic control if appropriate and arrange cause-specific treatment.",
+    "disposition": "GP review within days of abnormal results and refer to endocrinology; severe systemic illness or suspected thyroid storm requires ED."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "diazepam",
+    "dose": "5–10 mg",
+    "route": "oral",
+    "frequency": "Every 2–4 hours as directed by a withdrawal protocol",
+    "duration": "Short course during withdrawal, with monitored reduction",
+    "adverse": "Sedation, falls and respiratory depression, especially with alcohol or opioids.",
+    "contraindications": "Severe respiratory impairment, myasthenia gravis or significant sedation; use caution in liver disease.",
+    "monitoring": "Withdrawal score, respiratory rate, consciousness and sedation; outpatient use only in selected low-risk patients.",
+    "source": "Australian Alcohol Treatment Guidelines: alcohol withdrawal management"
+   },
+   {
+    "drug": "thiamine",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "Daily",
+    "duration": "During initial withdrawal; continuation depends on nutritional risk and local guidance.",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Nutritional intake and neurological symptoms; suspected Wernicke encephalopathy requires parenteral treatment.",
+    "source": "Australian Alcohol Treatment Guidelines: thiamine and Wernicke encephalopathy"
+   },
+   {
+    "drug": "acamprosate",
+    "dose": "666 mg",
+    "route": "oral",
+    "frequency": "Three times daily",
+    "duration": "Review response and ongoing need at 4 weeks.",
+    "adverse": "Diarrhoea, nausea and abdominal discomfort.",
+    "contraindications": "Severe renal impairment; check renal function and product guidance before prescribing.",
+    "monitoring": "Renal function, adherence and drinking goals.",
+    "source": "Australian Medicines Handbook: acamprosate"
+   },
+   {
+    "drug": "naltrexone",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "Daily",
+    "duration": "Review response and ongoing need at 4 weeks.",
+    "adverse": "Nausea, headache and dizziness.",
+    "contraindications": "Current opioid use or opioid dependence; acute hepatitis or severe liver impairment.",
+    "monitoring": "Opioid exposure, liver function, adherence and drinking goals.",
+    "source": "Australian Medicines Handbook: naltrexone"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a current or recent seizure, persistent unresponsiveness, severe confusion, breathing difficulty, serious head injury or suspected delirium tremens.",
+    "For a seizure, protect from injury, time it, do not restrain or put anything in the mouth, and place on the side when safe.",
+    "Treat documented hypoglycaemia immediately; do not delay glucose while arranging thiamine."
+   ],
+   "amber": [
+    "Previous withdrawal seizures warrant inpatient withdrawal assessment; do not plan unsupported cessation at home.",
+    "Escalate urgently for worsening tremor, vomiting, hallucinations, inability to drink, increasing drowsiness or loss of reliable support.",
+    "Avoid alcohol, opioids and other sedatives with prescribed benzodiazepines unless specifically directed by the treating team."
+   ],
+   "green": [
+    "For an approved low-risk outpatient plan, arrange a sober support person, daily review and clear medication instructions.",
+    "Maintain food and fluids if safe to swallow and take prescribed thiamine.",
+    "Arrange ongoing AOD support and review relapse-prevention options after acute withdrawal."
+   ]
+  },
+  "pearls": [
+   "A withdrawal score measures current symptoms; it does not by itself predict or exclude seizures. Use a complete validated risk assessment alongside clinical judgement.",
+   "Withdrawal can occur despite a detectable blood alcohol concentration.",
+   "Do not attribute a first, focal or atypical seizure to alcohol without investigating other causes.",
+   "Give parenteral thiamine promptly for suspected Wernicke encephalopathy; the complete triad is not required.",
+   "After a seizure, do not drive until assessed against current Austroads and state or territory requirements; a blanket 24-hour restriction is not sufficient advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Hypoglycaemia, Idiopathic epilepsy",
+    "clue": "Do not assume alcohol withdrawal; urgently assess glucose and alternative seizure causes, including poisoning and infection."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Alcohol withdrawal seizure",
+    "clue": "Arrange urgent ED and obstetric assessment; consider pregnancy-specific seizure causes such as eclampsia."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Intracranial haemorrhage, Electrolyte disturbance",
+    "clue": "Ask about falls, anticoagulants and medicines; assess glucose and electrolytes and have a low threshold for brain imaging after head injury."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Last alcohol use",
+    "q": "Exactly when was your last drink, and when did you last cut down substantially?",
+    "why": "Establishes the withdrawal timeline."
+   },
+   {
+    "area": "Usual intake",
+    "q": "What do you drink, how many Australian standard drinks on a typical day, and for how long have you drunk at this level?",
+    "why": "Assesses dependence and nutritional risk."
+   },
+   {
+    "area": "Current withdrawal",
+    "q": "Have you developed shaking, sweating, nausea, vomiting, anxiety or a racing heart, and are these getting worse?",
+    "why": "Tracks current symptoms and escalation."
+   },
+   {
+    "area": "Seizure description",
+    "q": "Did anyone see the event, and was there a warning, focal jerking, a fall, tongue injury, incontinence or prolonged confusion afterwards?",
+    "why": "Distinguishes seizure patterns and identifies atypical features."
+   },
+   {
+    "area": "Previous complicated withdrawal",
+    "q": "How many withdrawal seizures or episodes of delirium have you had, when did they occur and did you need intensive care?",
+    "why": "Previous complications predict high risk in future withdrawal."
+   },
+   {
+    "area": "Delirium",
+    "q": "Have you been confused about where you are or seen, heard or felt things others cannot?",
+    "why": "Identifies possible delirium or withdrawal hallucinations."
+   },
+   {
+    "area": "Wernicke symptoms",
+    "q": "Have you had new difficulty walking, double vision or confusion, and have you been eating adequately?",
+    "why": "Identifies possible thiamine deficiency and Wernicke encephalopathy."
+   },
+   {
+    "area": "Head injury",
+    "q": "Have you fallen or hit your head recently, or developed a persistent headache or weakness?",
+    "why": "Identifies possible intracranial bleeding."
+   },
+   {
+    "area": "Other sedatives",
+    "q": "Do you use prescribed or non-prescribed benzodiazepines, sleeping medicines, opioids or other drugs, and have you recently stopped any?",
+    "why": "Identifies co-withdrawal and sedative interaction risks."
+   },
+   {
+    "area": "Glucose risk",
+    "q": "Have you missed meals or vomited, and do you have diabetes or take glucose-lowering medicines?",
+    "why": "Identifies hypoglycaemia risk."
+   },
+   {
+    "area": "Medical complications",
+    "q": "Do you have liver disease, kidney disease, prior epilepsy, fever, cough, breathlessness or recent infection?",
+    "why": "Identifies alternative causes and factors affecting treatment."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and supplements do you take, including anticoagulants and any treatment for alcohol use?",
+    "why": "Identifies bleeding risk, interactions and treatment constraints."
+   },
+   {
+    "area": "Support and function",
+    "q": "Who can stay with you, can you safely attend daily reviews, and do you have stable housing and transport?",
+    "why": "Determines whether outpatient monitoring is feasible."
+   },
+   {
+    "area": "Goals and safety",
+    "q": "What are your goals for drinking, what has helped or triggered relapse before, and do you feel safe at home and in yourself?",
+    "why": "Supports a collaborative plan and identifies immediate psychosocial risks."
+   }
+  ]
+ }
 }

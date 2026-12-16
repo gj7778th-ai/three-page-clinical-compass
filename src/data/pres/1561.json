@@ -412,6 +412,30 @@
   {
    "group": "Cognitive impairment or disability",
    "advice": "Use carers/guardians appropriately, accessible formats, and explicit written instructions. Confirm consent, escalation contacts, and who is responsible for follow-up."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Clarify whether missed follow-up includes newborn screening, weight checks or an abnormal result, and arrange time-sensitive review. Confirm the caregiver’s contact details and responsibility for attending."
+  },
+  {
+   "group": "Children",
+   "advice": "Identify any missed results, immunisations or specialist reviews and agree on a recall plan with the parent or guardian. Consider safeguarding concerns if repeated missed care places the child at risk, while exploring practical barriers without blame."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss barriers and agree on a confidential way to make contact and arrange appointments. Assess the young person’s capacity to consent and involve parents or carers with their agreement where appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated or accessible instructions rather than relying on family members. Check understanding of the follow-up plan and address costs, transport and unfamiliarity with the health system."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss travel, accommodation, connectivity and local service availability when arranging review. Use telehealth or local care where appropriate, with a clear plan for tests, urgent escalation and communication of results."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask how the person wishes to be contacted, as recall messages or shared records may disclose sensitive information. Ask about previous discrimination or other barriers that may have affected follow-up."
   }
  ],
  "patientEducation": [
@@ -581,5 +605,404 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Missed abnormal pathology result: hyperkalaemia",
+   "clue": "Urgently identify any missed newborn screening or abnormal result and contact the responsible paediatric service; do not assume the result was normal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Missed contraception / sexual health follow-up, Missed hypertension review",
+   "clue": "Confirm pregnancy or postpartum status and promptly coordinate overdue blood pressure or pregnancy-related results with maternity care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Complex multimorbidity / polypharmacy and missed post-discharge medication reconciliation",
+   "clue": "Compare actual medicines with the discharge plan and assess cognition, functional support and medication access.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which result or review was missed, and when was it due?",
+    "answers": [
+     {
+      "answer": "An abnormal pathology result",
+      "pointsTo": "Missed abnormal pathology result: hyperkalaemia",
+      "why": "The original result determines the urgency; do not assume it was normal."
+     },
+     {
+      "answer": "A positive bowel screening result",
+      "pointsTo": "Positive bowel cancer screening result",
+      "why": "A positive screening test needs diagnostic follow-up."
+     }
+    ]
+   },
+   {
+    "q": "What made it hard to attend?",
+    "answers": [
+     {
+      "answer": "I never received a reminder",
+      "pointsTo": "Administrative recall failure",
+      "why": "Contact details or the recall process may have failed."
+     },
+     {
+      "answer": "I could not afford or reach the appointment",
+      "pointsTo": "Access and cost barriers",
+      "why": "A practical support plan may prevent another missed review."
+     },
+     {
+      "answer": "I was afraid of the result",
+      "pointsTo": "Psychological avoidance",
+      "why": "Fear or previous trauma may make follow-up difficult."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bleeding or a head injury while taking warfarin?",
+    "answers": [
+     {
+      "answer": "Major bleeding or a head injury",
+      "pointsTo": "Missed anticoagulation monitoring",
+      "why": "This requires emergency assessment regardless of the last INR."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Missed item",
+    "q": "Which tests, results, appointments or medicine checks were missed, and when was each due?",
+    "why": "Builds a prioritised list of overdue care."
+   },
+   {
+    "area": "Original reason",
+    "q": "What was each follow-up meant to check, and were you told that any result was abnormal?",
+    "why": "Identifies potentially time-critical recalls."
+   },
+   {
+    "area": "Course",
+    "q": "What has changed since the appointment or test was missed, and are any symptoms getting worse?",
+    "why": "Detects deterioration during the delay."
+   },
+   {
+    "area": "Immediate risks",
+    "q": "Have you had chest pain, severe breathlessness, fainting, confusion, severe bleeding or thoughts of ending your life?",
+    "why": "Identifies emergencies needing immediate escalation."
+   },
+   {
+    "area": "Cancer-related symptoms",
+    "q": "Have you noticed unexplained weight loss, blood in the stool, a persistent change in bowel habit, a new lump or unusual bleeding?",
+    "why": "Changes the urgency of diagnostic assessment."
+   },
+   {
+    "area": "Diabetes",
+    "q": "If you have diabetes, have glucose readings changed, or have you had vomiting, thirst, dehydration or ketones?",
+    "why": "Identifies possible hyperglycaemic emergency."
+   },
+   {
+    "area": "Anticoagulation",
+    "q": "If you take warfarin or another anticoagulant, when was your last check, and have you missed doses, bled or injured your head?",
+    "why": "Identifies bleeding risk and gaps in monitoring."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines and doses are you actually taking, and have any run out, been stopped or changed?",
+    "why": "Finds omissions, duplication and unsafe changes."
+   },
+   {
+    "area": "Transitions",
+    "q": "Have you recently left hospital, changed GP or moved, and who was meant to arrange the next test or appointment?",
+    "why": "Locates handover and ownership gaps."
+   },
+   {
+    "area": "Communication",
+    "q": "Were you contacted by phone, message or letter, and are your contact details and preferred private contact method current?",
+    "why": "Checks for failed or unsafe communication."
+   },
+   {
+    "area": "Understanding",
+    "q": "Can you tell me in your own words what you understood about the result and what was supposed to happen next?",
+    "why": "Identifies misunderstandings without blame."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Did cost, transport, work, caring duties, disability, language, technology or appointment availability prevent attendance?",
+    "why": "Guides tailored access support."
+   },
+   {
+    "area": "Fear and safety",
+    "q": "Were fear of bad news, a previous experience, stigma or an unsafe relationship involved, and what would make follow-up safer?",
+    "why": "Identifies sensitive barriers and support needs."
+   },
+   {
+    "area": "Sexual and reproductive health",
+    "q": "If relevant, was contraception, a pregnancy concern or an STI result missed, and when was the last unprotected sex?",
+    "why": "Determines time-sensitive pregnancy prevention or testing."
+   },
+   {
+    "area": "Impact and support",
+    "q": "Are the missed reviews affecting daily functioning, and would you like a support person, interpreter or care coordinator involved?",
+    "why": "Assesses capacity to carry out the plan and preferred support."
+   },
+   {
+    "area": "Next steps",
+    "q": "Which appointment or test can you attend, how should we contact you, and what should happen if you cannot attend?",
+    "why": "Creates an achievable, closed-loop plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Retrieve original result, referral or discharge plan",
+    "why": "Identify the exact outstanding action and whether it was acknowledged.",
+    "positive": "An abnormal result or uncompleted time-sensitive action.",
+    "changes": "The finding and current symptoms determine review urgency and the responsible clinician."
+   },
+   {
+    "test": "INR if warfarin monitoring is overdue",
+    "why": "Assess current anticoagulation, together with bleeding and missed-dose history.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Arrange dose advice and repeat testing according to the result and local protocol; bleeding or head injury requires emergency assessment."
+   },
+   {
+    "test": "Blood glucose and blood ketones when symptomatic or clinically indicated",
+    "why": "Assess for acute diabetes deterioration.",
+    "positive": "Raised ketones with compatible illness, with or without marked hyperglycaemia.",
+    "changes": "Suspected ketoacidosis requires emergency assessment."
+   },
+   {
+    "test": "HbA1c, eGFR and urine albumin-to-creatinine ratio for an overdue diabetes review",
+    "why": "Assess glycaemia and kidney complications.",
+    "positive": "HbA1c above the individual target, reduced eGFR or elevated urine albumin-to-creatinine ratio.",
+    "changes": "Guides individualised treatment and complication follow-up."
+   },
+   {
+    "test": "Pregnancy test when pregnancy is possible",
+    "why": "Assess an overdue contraception or pregnancy concern.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Arrange pregnancy-specific care; a negative test soon after sex does not exclude pregnancy."
+   },
+   {
+    "test": "Review recall and contact records",
+    "why": "Determine whether communication or appointment booking failed.",
+    "positive": "An outdated contact detail, failed message or unassigned follow-up.",
+    "changes": "Correct the system and assign an owner and deadline."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Administrative recall failure",
+    "features": "The patient was unaware of the required review or a message went to an outdated contact.",
+    "discriminator": "The record shows a failed contact or no assigned action.",
+    "tests": "Review the result, recall log and contact details.",
+    "expected": "An unacknowledged result, failed reminder or missing responsibility.",
+    "management": "Correct details and recall settings; assign a clinician and deadline; document contact attempts and confirmation.",
+    "disposition": "GP review urgency depends on the outstanding result; keep the recall open until a safe endpoint is documented."
+   },
+   {
+    "tier": "common",
+    "condition": "Access and cost barriers",
+    "features": "Appointments were missed because of transport, cost, work, caring duties or inaccessible services.",
+    "discriminator": "The patient understands the need but cannot practically attend.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A specific, patient-identified obstacle to attendance.",
+    "management": "Offer an interpreter, accessible appointment, telehealth when appropriate, transport or social-work support.",
+    "disposition": "Book an achievable appointment within the timeframe required by the overdue clinical issue."
+   },
+   {
+    "tier": "common",
+    "condition": "Health literacy / misunderstanding",
+    "features": "The patient cannot explain the purpose or urgency of the planned review.",
+    "discriminator": "Teach-back reveals a mismatch between the intended and understood plan.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The patient describes an incomplete or incorrect understanding.",
+    "management": "Use plain language, an interpreter if needed, teach-back and a written plan with a date and contact number.",
+    "disposition": "Confirm the next step before leaving; review according to the urgency of the original issue."
+   },
+   {
+    "tier": "common",
+    "condition": "Missed diabetes review",
+    "features": "Overdue HbA1c or complication screening, with possible medication supply gaps.",
+    "discriminator": "Diabetes monitoring or treatment has lapsed without features of acute ketoacidosis.",
+    "tests": "HbA1c, eGFR and urine albumin-to-creatinine ratio; foot and eye review as due.",
+    "expected": "HbA1c above individual target or evidence of kidney, foot or eye complications.",
+    "management": "Reconcile medicines and arrange complication screening. If appropriate for type 2 diabetes, metformin 500 mg orally daily with food may be started and titrated to tolerance and renal function.",
+    "disposition": "GP review within 1–2 weeks if stable; sooner for marked hyperglycaemia or illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Missed hypertension review",
+    "features": "Blood pressure monitoring or antihypertensive prescriptions are overdue.",
+    "discriminator": "Persistently elevated blood pressure on properly performed repeat measurements.",
+    "tests": "Repeat clinic or home blood pressure and renal function/electrolytes as indicated.",
+    "expected": "Blood pressure above the patient's agreed target.",
+    "management": "Reconcile treatment and adherence; if treatment is indicated, amlodipine 5 mg orally daily is one option, individualised to the patient.",
+    "disposition": "GP review within 1–2 weeks if stable; same-day assessment for severe elevation or concerning symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Psychological avoidance",
+    "features": "Fear of bad news, needles, shame or a prior traumatic experience prevents attendance.",
+    "discriminator": "The patient identifies fear or distress as the main reason for avoiding the review.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Avoidance linked to a specific fear or distressing experience.",
+    "management": "Use a trauma-informed discussion, agree on manageable steps and offer psychological support if wanted.",
+    "disposition": "Arrange the clinical review to match its urgency; offer GP mental health review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Missed contraception / sexual health follow-up",
+    "features": "A contraceptive appointment, STI result or treatment check was missed.",
+    "discriminator": "Recent unprotected sex or an uncommunicated positive STI result makes the timing important.",
+    "tests": "Pregnancy test when indicated and site-specific STI testing guided by exposure.",
+    "expected": "Positive hCG or an STI-specific positive result when present; an early negative pregnancy test may be inconclusive.",
+    "management": "After unprotected sex, offer emergency contraception promptly: levonorgestrel 1.5 mg orally once within 72 hours, or discuss other appropriate options including a copper intrauterine device.",
+    "disposition": "Same-day review if emergency contraception may be needed; arrange pregnancy testing and STI-result follow-up at an appropriate interval."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diabetic ketoacidosis after missed diabetes follow-up",
+    "features": "Vomiting, abdominal pain, thirst, dehydration or deep breathing in a person with diabetes.",
+    "discriminator": "Raised ketones with systemic illness; glucose can be less markedly elevated with an SGLT2 inhibitor.",
+    "tests": "Capillary glucose and blood ketones if immediately available; do not delay transfer.",
+    "expected": "Raised blood ketones and, on hospital testing, metabolic acidosis.",
+    "management": "Arrange emergency transfer; hospital treatment includes intravenous fluids, insulin and electrolyte management.",
+    "disposition": "ED immediately; call 000 if severely unwell, confused or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Missed anticoagulation monitoring",
+    "features": "Warfarin monitoring is overdue, particularly with bleeding, interacting medicines or missed doses.",
+    "discriminator": "An INR outside the individual target, or any significant bleeding or head injury while anticoagulated.",
+    "tests": "Urgent INR for warfarin; full blood count if bleeding is suspected.",
+    "expected": "INR outside target or a fall in haemoglobin with significant bleeding.",
+    "management": "Seek clinician-guided warfarin dose advice based on INR, indication and bleeding; do not switch anticoagulants solely because monitoring was missed.",
+    "disposition": "Same-day INR and clinical advice if substantially overdue or concern exists; ED for significant bleeding or head injury, and call 000 for major bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Missed abnormal pathology result: hyperkalaemia",
+    "features": "An unacknowledged high potassium result, potentially associated with kidney impairment or potassium-raising medicines.",
+    "discriminator": "The original laboratory report shows elevated potassium; symptoms may be absent.",
+    "tests": "Retrieve the potassium result; repeat potassium and obtain ECG urgently as clinically appropriate.",
+    "expected": "Confirmed raised potassium; ECG may show peaked T waves or conduction changes, but can be normal.",
+    "management": "Check for sample haemolysis and relevant medicines; arrange urgent assessment and treatment according to the level, clinical state and local protocol.",
+    "disposition": "Same-day clinician assessment; ED immediately for a critical result, ECG changes or concerning symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Positive bowel cancer screening result",
+    "features": "A positive screening test has not been followed by diagnostic assessment.",
+    "discriminator": "A positive faecal occult blood test requires investigation even without symptoms.",
+    "tests": "Retrieve the screening result and arrange diagnostic colonoscopy.",
+    "expected": "Positive screening test; colonoscopy may identify a polyp or malignancy.",
+    "management": "Explain that the screen is not diagnostic; arrange colonoscopy rather than repeating the screening test.",
+    "disposition": "Prompt GP review and referral for colonoscopy; urgent assessment for significant bleeding, obstruction or progressive symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Complex multimorbidity / polypharmacy and missed post-discharge medication reconciliation",
+    "features": "Multiple prescribers or a recent hospital discharge with uncertain medicine changes.",
+    "discriminator": "The medicines actually taken differ from the discharge plan or current prescriptions.",
+    "tests": "Compare the discharge summary, patient-held medicines and pharmacy dispensing record.",
+    "expected": "An omission, duplication or unexplained dose discrepancy.",
+    "management": "Clarify discrepancies with the hospital team or prescriber; provide an updated list and communicate changes to the pharmacy. Do not automatically restart pre-admission medicines.",
+    "disposition": "GP medication reconciliation promptly after discharge, ideally within 1 week; same-day review for a potentially dangerous discrepancy."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "metformin",
+    "dose": "500 mg initially",
+    "route": "oral",
+    "frequency": "daily with food; titrate as tolerated",
+    "duration": "ongoing if appropriate",
+    "adverse": "Gastrointestinal upset; vitamin B12 deficiency with long-term use; rare lactic acidosis.",
+    "contraindications": "eGFR below 30 mL/min/1.73 m2; review or temporarily withhold during severe illness, dehydration or hypoxia.",
+    "monitoring": "Renal function, HbA1c, tolerability and vitamin B12 when indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "amlodipine",
+    "dose": "5 mg initially",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "ongoing if appropriate",
+    "adverse": "Ankle oedema, flushing, headache and dizziness.",
+    "contraindications": "Use caution with hypotension or troublesome oedema.",
+    "monitoring": "Blood pressure, symptoms and ankle oedema.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "levonorgestrel",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "once, as soon as possible within 72 hours of unprotected sex",
+    "duration": "single dose",
+    "adverse": "Nausea and menstrual bleeding changes.",
+    "contraindications": "Check interacting medicines and individual suitability; it does not interrupt an established pregnancy.",
+    "monitoring": "Arrange pregnancy testing if the next period is late or pregnancy is suspected; discuss ongoing contraception.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication and INR target",
+    "route": "oral",
+    "frequency": "as directed by the managing clinician",
+    "duration": "according to indication",
+    "adverse": "Bleeding; rare skin necrosis.",
+    "contraindications": "Active major bleeding; pregnancy requires specialist anticoagulation advice.",
+    "monitoring": "INR, bleeding, adherence and medicine interactions.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for major bleeding, severe chest pain or breathlessness, collapse, severe confusion, or immediate risk of suicide.",
+    "Go to ED immediately after a head injury while anticoagulated, or for suspected ketoacidosis, severe bleeding or a critical result with concerning symptoms."
+   ],
+   "amber": [
+    "Contact the practice the same day for a critical result, worsening symptoms, a significant medicine discrepancy, or time-sensitive contraception or anticoagulation concerns.",
+    "If you cannot attend a booked urgent review, call the practice to agree on another safe plan."
+   ],
+   "green": [
+    "Keep the written list of outstanding actions, dates and responsible clinicians.",
+    "Ask who will contact you with each result and what to do if you have not heard by the agreed date."
+   ]
+  },
+  "pearls": [
+   "Retrieve the original result before deciding whether a repeat test is needed; repeating a test must not delay action on a critical result.",
+   "Prioritise by the actual result, symptoms and potential harm, not simply by how long an appointment is overdue.",
+   "Document the agreed action, responsible person, deadline, contact attempts and outcome; close the loop when the action is completed or a safe endpoint is documented.",
+   "Explore barriers without blame, and use the patient's preferred private contact method and a professional interpreter when needed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Missed abnormal pathology result: hyperkalaemia",
+    "clue": "Urgently identify any missed newborn screening or abnormal result and contact the responsible paediatric service; do not assume the result was normal."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Missed contraception / sexual health follow-up, Missed hypertension review",
+    "clue": "Confirm pregnancy or postpartum status and promptly coordinate overdue blood pressure or pregnancy-related results with maternity care."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Complex multimorbidity / polypharmacy and missed post-discharge medication reconciliation",
+    "clue": "Compare actual medicines with the discharge plan and assess cognition, functional support and medication access."
+   }
+  ]
  }
 }

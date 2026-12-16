@@ -1,0 +1,14 @@
+CREATE TABLE public.guide_pictures (slot_id text PRIMARY KEY, guide_slug text NOT NULL, heading text NOT NULL, object_path text NOT NULL UNIQUE, caption text NOT NULL, attribution text NOT NULL, uploaded_by uuid NOT NULL DEFAULT auth.uid(), updated_at timestamptz NOT NULL DEFAULT now(), CHECK (length(slot_id) BETWEEN 3 AND 200), CHECK (length(caption) BETWEEN 3 AND 1000), CHECK (length(attribution) BETWEEN 3 AND 1000), CHECK (object_path LIKE 'teaching/%'));
+GRANT SELECT ON public.guide_pictures TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.guide_pictures TO authenticated;
+GRANT ALL ON public.guide_pictures TO service_role;
+ALTER TABLE public.guide_pictures ENABLE ROW LEVEL SECURITY;
+CREATE INDEX guide_pictures_slug_idx ON public.guide_pictures(guide_slug);
+CREATE INDEX guide_pictures_uploader_idx ON public.guide_pictures(uploaded_by);
+CREATE POLICY "Readers see guide teaching pictures" ON public.guide_pictures FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "Editors attach guide pictures" ON public.guide_pictures FOR INSERT TO authenticated WITH CHECK (public.is_editor(auth.uid()) AND uploaded_by=auth.uid());
+CREATE POLICY "Editors update guide pictures" ON public.guide_pictures FOR UPDATE TO authenticated USING (public.is_editor(auth.uid())) WITH CHECK (public.is_editor(auth.uid()) AND uploaded_by=auth.uid());
+CREATE POLICY "Editors remove guide pictures" ON public.guide_pictures FOR DELETE TO authenticated USING (public.is_editor(auth.uid()));
+CREATE POLICY "Readers view guide teaching files" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id='guide-pictures');
+CREATE POLICY "Editors upload guide teaching files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='guide-pictures' AND public.is_editor(auth.uid()) AND (storage.foldername(name))[1]='teaching');
+CREATE POLICY "Editors remove guide teaching files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id='guide-pictures' AND public.is_editor(auth.uid()));

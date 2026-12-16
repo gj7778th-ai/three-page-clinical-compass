@@ -447,6 +447,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Use culturally safe care, check for access barriers, and support coordination with family, ACCHOs, and rehabilitation services."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "If an infant was involved in the crash, assess promptly for injury even if symptoms are subtle, and document the restraint used and examination findings. Obtain a history and consent from a parent or guardian, and use a low threshold for paediatric assessment when injury is suspected."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain the history, report and consent for release to the insurer. Check the patient's understanding of the claim process and document any difficulties obtaining overseas records."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to imaging, specialist assessment and rehabilitation early, including travel and telehealth options. Note limitations of remote assessment in the report and arrange in-person examination when needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and ask about support needs and consent preferences; do not assume impaired decision-making capacity. Document pre-crash function and supports separately from accident-related changes, and consider accessible rehabilitation."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns, and ask who they want involved in discussions. Include sensitive personal information in the claim report only when clinically relevant, and explain who may receive it."
   }
  ],
  "patientEducation": [
@@ -866,5 +886,193 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Confirm the report’s purpose, recipient, required form and deadline."
+   },
+   {
+    "step": "Agree",
+    "ask": "Discuss scope, consent, fees and what the GP can reasonably provide."
+   },
+   {
+    "step": "Prepare",
+    "ask": "Use available records and distinguish documented facts from opinions and limitations."
+   },
+   {
+    "step": "Release",
+    "ask": "Send the report securely to the authorised recipient and record the disclosure."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What decision or claim is the report intended to support?",
+    "why": "Defines the report’s purpose."
+   },
+   {
+    "area": "Requester",
+    "q": "Who requested it, and are they an insurer, solicitor or another organisation?",
+    "why": "Identifies the requesting party."
+   },
+   {
+    "area": "Recipient",
+    "q": "Who should receive it, and how should it be sent?",
+    "why": "Prevents misdirected disclosure."
+   },
+   {
+    "area": "Jurisdiction",
+    "q": "In which state or territory is the claim being made, and under which scheme?",
+    "why": "Requirements vary by scheme."
+   },
+   {
+    "area": "Claim details",
+    "q": "What are the claim number and accident date, and do you have the request in writing?",
+    "why": "Links the report to the correct claim."
+   },
+   {
+    "area": "Document type",
+    "q": "Do you need a detailed report, a scheme form or a capacity certificate?",
+    "why": "Identifies the appropriate document."
+   },
+   {
+    "area": "Scope",
+    "q": "What questions has the requester asked the GP to answer?",
+    "why": "Sets the scope and identifies requests outside the GP’s expertise."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the report due, and is there an earlier appointment or submission deadline?",
+    "why": "Supports realistic planning."
+   },
+   {
+    "area": "Records",
+    "q": "Which records or previous reports are available, and where are any missing records held?",
+    "why": "Identifies the evidence available."
+   },
+   {
+    "area": "Disclosure",
+    "q": "What information do you understand will be shared, and do you have concerns about sensitive information?",
+    "why": "Supports informed consent and limited disclosure."
+   },
+   {
+    "area": "Authority",
+    "q": "Have you signed an authority for release, and does it name the recipient and purpose?",
+    "why": "Clarifies the authority and its scope."
+   },
+   {
+    "area": "Functional context",
+    "q": "If capacity is relevant to the request, what work or daily activities should the report address?",
+    "why": "Makes the report relevant to the decision."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Do you need an interpreter, accessible information or help with the claim paperwork?",
+    "why": "Supports understanding and participation."
+   },
+   {
+    "area": "Cost",
+    "q": "Has anyone told you who will pay for the report, and have you been given a fee estimate?",
+    "why": "Avoids unexpected costs."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear or overly broad request",
+    "need": "An identified purpose and specific questions.",
+    "solution": "Obtain the written request and clarify the scope with the requester."
+   },
+   {
+    "issue": "Incomplete records",
+    "need": "A reliable basis for the report.",
+    "solution": "Seek relevant records with appropriate authority and state what was unavailable."
+   },
+   {
+    "issue": "Disagreement or uncertainty",
+    "need": "A fair, independent report.",
+    "solution": "Attribute accounts to their sources, distinguish opinion from fact and acknowledge uncertainty."
+   },
+   {
+    "issue": "Causation or impairment opinion beyond expertise",
+    "need": "An opinion within the GP’s competence.",
+    "solution": "Explain the limitation and suggest an appropriately qualified assessor if needed."
+   },
+   {
+    "issue": "Privacy concerns",
+    "need": "Appropriate authority and relevant disclosure.",
+    "solution": "Discuss the recipient and scope; check applicable legal requirements before release."
+   },
+   {
+    "issue": "Fees and deadlines",
+    "need": "A workable agreement before preparation.",
+    "solution": "Confirm the fee, payer, expected turnaround and any scheme-specific requirements."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Consent and confidentiality",
+    "detail": "Explain the purpose, recipient and information to be disclosed; document consent or identify another applicable legal basis.",
+    "source": "OAIC, Australian Privacy Principles; applicable state or territory law"
+   },
+   {
+    "duty": "Honesty and independence",
+    "detail": "Provide an accurate, impartial report within professional expertise, distinguishing facts from opinions.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Records and secure disclosure",
+    "detail": "Retain the request, authority, report and disclosure details; use a secure delivery method.",
+    "source": "OAIC, Australian Privacy Principles"
+   },
+   {
+    "duty": "Legal demands",
+    "detail": "Check the scope and validity of a subpoena or other legal demand; seek medico-legal advice if uncertain rather than assuming ordinary consent rules apply.",
+    "source": "Applicable court rules and state or territory law"
+   }
+  ],
+  "sampleWording": [
+   "This report was prepared at the request of [requester] for [purpose], using the records available to me.",
+   "The following account is reported by the patient; the following information is documented in the available records.",
+   "My opinion is limited by the information available and is within my professional expertise.",
+   "I cannot provide an opinion on [question] without further information or assessment by an appropriately qualified professional."
+  ],
+  "documents": [
+   "Written request, questions and claim reference",
+   "Signed authority for release, where applicable",
+   "Relevant existing records and previous reports",
+   "Scheme-specific form or certificate, if requested"
+  ],
+  "actions": [
+   {
+    "action": "Confirm the recipient, scope, authority, fee and deadline.",
+    "who": "GP and patient",
+    "when": "Before accepting the request"
+   },
+   {
+    "action": "Obtain relevant available records and identify gaps.",
+    "who": "GP and practice staff",
+    "when": "Before drafting"
+   },
+   {
+    "action": "Prepare, sign and date the report; state sources, opinions and limitations.",
+    "who": "GP",
+    "when": "Within the agreed timeframe"
+   },
+   {
+    "action": "Send securely to the authorised recipient and record the disclosure.",
+    "who": "GP or authorised practice staff",
+    "when": "After the report is completed"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a separate clinical consultation if the patient raises a health concern needing assessment; address any urgent concern promptly."
+  ]
  }
 }

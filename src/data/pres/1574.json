@@ -287,6 +287,30 @@
   {
    "group": "Paediatrics",
    "advice": "Higher risk from weight-based dosing errors and age-specific red flags. Human review is essential."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "AI may miss rapidly evolving illness or suggest an incorrect dose for age or weight. A fever in an infant under 3 months requires urgent clinical assessment, regardless of AI reassurance."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality and its limits, and assess the young person’s capacity to consent. Warn that information entered into an AI tool may not remain private, particularly for sexual or mental health concerns."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "AI translations can misrepresent symptoms, consent or treatment instructions. Offer a qualified healthcare interpreter and avoid entering identifiable information into unapproved AI tools."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "AI advice may assume local access to services, medicines or transport that is not available. Agree on a locally feasible plan and explain how to access urgent care; do not let AI reassurance delay escalation."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication and supported decision-making without assuming impaired capacity. Check AI-generated advice for assumptions about disability and confirm that recommendations are practical for the person."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "AI may make incorrect assumptions about anatomy, relationships or gender-affirming care. Ask relevant questions respectfully, verify clinical recommendations and protect sensitive information entered into AI tools."
   }
  ],
  "patientEducation": [
@@ -540,5 +564,402 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "False reassurance from AI, Mis-handling of complex patient factors",
+   "clue": "An infant under 3 months with fever needs urgent clinical assessment regardless of AI reassurance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Mis-handling of complex patient factors",
+   "clue": "Verify age, current weight and any weight-based medicine recommendation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Mis-handling of complex patient factors",
+   "clue": "Check pregnancy or breastfeeding status and verify any proposed treatment or investigation for that context.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Mis-handling of complex patient factors",
+   "clue": "Reconcile medicines, allergies and relevant renal function before accepting a medicine change.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Systemic bias causing inequitable recommendations",
+   "clue": "Check for assumptions and translation errors; offer a qualified healthcare interpreter when needed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Variable quality and poor context",
+   "clue": "Check whether the suggested services, transport and escalation pathway are locally available.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What did the AI say, and what decision might it change?",
+    "answers": [
+     {
+      "answer": "It suggested a diagnosis or reassured me about symptoms",
+      "pointsTo": "False reassurance from AI",
+      "why": "The patient needs assessment independently of the generated answer."
+     },
+     {
+      "answer": "It suggested starting, stopping or changing a medicine",
+      "pointsTo": "Unsafe prescribing or triage",
+      "why": "The recommendation may omit patient-specific contraindications or interactions."
+     },
+     {
+      "answer": "It helped draft educational material or a clinical document",
+      "pointsTo": "AI used for patient education only or AI used for drafting clinical documents",
+      "why": "The material still needs review before it is shared or filed."
+     }
+    ]
+   },
+   {
+    "q": "Was identifiable patient information entered?",
+    "answers": [
+     {
+      "answer": "Yes, or I am unsure",
+      "pointsTo": "Privacy breach",
+      "why": "The tool and disclosure need assessment against practice policy and privacy requirements."
+     },
+     {
+      "answer": "No identifiable information was entered",
+      "pointsTo": "Privacy risk assessment",
+      "why": "Check whether the remaining details could still identify the person."
+     }
+    ]
+   },
+   {
+    "q": "Can the important claims and references be independently checked?",
+    "answers": [
+     {
+      "answer": "A cited source cannot be found or does not support the claim",
+      "pointsTo": "Fabricated information or citation",
+      "why": "Plausible citations can be invented or misrepresented."
+     },
+     {
+      "answer": "The advice is overseas or conflicts with current Australian guidance",
+      "pointsTo": "Variable quality and poor context",
+      "why": "Local medicines, pathways and patient circumstances may differ."
+     }
+    ]
+   },
+   {
+    "q": "Who reviewed the output before it was acted on?",
+    "answers": [
+     {
+      "answer": "Nobody; the tool made or prompted the decision",
+      "pointsTo": "Unsafe prescribing or triage",
+      "why": "Pause the decision and arrange appropriate clinician review."
+     },
+     {
+      "answer": "A clinician checked the patient record and an authoritative source",
+      "pointsTo": "Human verification",
+      "why": "Document the final decision and the source used."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone acutely unwell or deteriorating now?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "False reassurance from AI",
+      "why": "Urgent clinical assessment takes priority over reviewing the AI output."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Risk and governance review",
+      "why": "Review the output, any action taken and the appropriate next step."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What were you trying to find out or decide when you used AI?",
+    "why": "Distinguishes education or drafting from high-risk clinical decisions."
+   },
+   {
+    "area": "Output",
+    "q": "Can you show me the original question and the complete answer, including any references?",
+    "why": "Preserves context and allows claims to be checked."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the answer generated, and has it already been acted on or shared?",
+    "why": "Identifies potentially affected care and the urgency of correction."
+   },
+   {
+    "area": "Tool",
+    "q": "Which tool and version were used, and was that use approved by the practice?",
+    "why": "Establishes the workflow and applicable governance."
+   },
+   {
+    "area": "Clinical context",
+    "q": "What patient details were supplied, and what important history, examination findings or results were left out?",
+    "why": "Missing context can change the recommendation."
+   },
+   {
+    "area": "Current safety",
+    "q": "Is the patient unwell or worsening now, or has AI advice delayed assessment?",
+    "why": "Identifies the need for immediate clinical assessment."
+   },
+   {
+    "area": "Medicines",
+    "q": "Did the output recommend a medicine or dose, and has any treatment already been started, stopped or changed?",
+    "why": "Identifies prescribing harm requiring prompt reconciliation."
+   },
+   {
+    "area": "Patient-specific risks",
+    "q": "Were allergies, other medicines, pregnancy, age, weight and relevant kidney or liver function considered where applicable?",
+    "why": "These factors can materially change clinical recommendations."
+   },
+   {
+    "area": "Verification",
+    "q": "Which claims or citations were checked, by whom, and against which current Australian source?",
+    "why": "A citation or confident answer is not proof of accuracy."
+   },
+   {
+    "area": "Disagreement",
+    "q": "Does the answer conflict with the patient record, a clinician's assessment or local guidance?",
+    "why": "A discrepancy needs independent clinical review."
+   },
+   {
+    "area": "Privacy",
+    "q": "What identifiable or potentially re-identifiable information was entered, by whom, and where might it be stored or sent?",
+    "why": "Establishes the scope of a possible privacy incident."
+   },
+   {
+    "area": "Communication and equity",
+    "q": "Did the output make assumptions about the person's background, disability, anatomy or access to care, or translate important information?",
+    "why": "Identifies potentially biased or inaccurate communication."
+   },
+   {
+    "area": "Impact and needs",
+    "q": "What concerns or confusion has the answer caused, and what would help you understand the next step?",
+    "why": "Supports a shared, understandable plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Source verification",
+    "why": "Checks high-impact claims against authoritative Australian guidance.",
+    "positive": "A claim, dose or cited recommendation is absent from or conflicts with the original source.",
+    "changes": "Do not rely on the claim; correct advice using the verified source."
+   },
+   {
+    "test": "Clinical record and patient review",
+    "why": "Checks whether generated content matches the actual patient and documented findings.",
+    "positive": "An AI statement is unsupported, omitted or inconsistent with the record or assessment.",
+    "changes": "Correct the record and reassess any affected clinical decision."
+   },
+   {
+    "test": "Medication reconciliation",
+    "why": "Identifies discrepancies and patient-specific prescribing risks.",
+    "positive": "A proposed medicine, dose or instruction conflicts with the verified list, allergies or relevant clinical factors.",
+    "changes": "Hold the proposed change and seek clinician or pharmacist review."
+   },
+   {
+    "test": "Governance and privacy audit",
+    "why": "Establishes tool approval, data handling, access and incident scope.",
+    "positive": "Identifiable information was disclosed outside the approved workflow or an unauthorised access is identified.",
+    "changes": "Contain and escalate under practice policy; assess notification obligations."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "AI used for patient education only",
+    "features": "General explanations or question preparation without a patient-specific decision.",
+    "discriminator": "The output is informational, not a substitute for individual assessment.",
+    "tests": "Review key claims against an authoritative Australian patient or clinical source.",
+    "expected": "Claims either match the source or specific inaccuracies are identified.",
+    "management": "Correct inaccurate content and use accessible, verified information.",
+    "disposition": "Review understanding before the consultation ends; arrange GP review for the underlying concern as clinically indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "AI used for drafting clinical documents",
+    "features": "Generated notes, letters or summaries may omit details or add unsupported statements.",
+    "discriminator": "Errors appear in a draft compared with the encounter or source record.",
+    "tests": "Compare the complete draft and medication list with the source record.",
+    "expected": "Unsupported, omitted or incorrect entries are identified.",
+    "management": "Correct the draft and have the responsible clinician review it before signing or sending.",
+    "disposition": "Review before release; promptly correct and notify recipients if an inaccurate document has already been sent."
+   },
+   {
+    "tier": "common",
+    "condition": "Variable quality and poor context",
+    "features": "Recommendations change with incomplete prompts, model version or non-Australian assumptions.",
+    "discriminator": "The output overlooks supplied or omitted patient factors or uses an inapplicable local pathway.",
+    "tests": "Compare the prompt and output with the patient record and current Australian guidance.",
+    "expected": "A material context omission or mismatch with local guidance is found.",
+    "management": "Reassess using verified patient information and applicable guidance.",
+    "disposition": "Clinician review before acting; timing depends on the clinical issue."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inconsistent AI outputs",
+    "features": "Similar questions produce materially different recommendations.",
+    "discriminator": "The same clinical facts yield conflicting advice across responses.",
+    "tests": "Compare the prompts and outputs, then check the disputed claim against an authoritative source.",
+    "expected": "A clinically important discrepancy is identified.",
+    "management": "Do not select an answer by confidence or repetition; resolve the issue through clinical and source review.",
+    "disposition": "Review before any affected decision; escalate unresolved high-risk questions to a senior clinician."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mis-handling of complex patient factors",
+    "features": "Advice overlooks pregnancy, child-specific dosing, renal function or polypharmacy.",
+    "discriminator": "A patient-specific factor would change the proposed recommendation.",
+    "tests": "Reconcile the patient's relevant factors and check the recommendation in Therapeutic Guidelines or the Australian Medicines Handbook.",
+    "expected": "The recommendation requires modification or is unsuitable for the patient.",
+    "management": "Withhold the unverified recommendation and make an individualised plan.",
+    "disposition": "Same-day clinician or pharmacist review if a medicine change has occurred or harm is possible; otherwise review before action."
+   },
+   {
+    "tier": "rare",
+    "condition": "Fabricated information or citation",
+    "features": "Specific recommendations or references appear plausible but cannot be substantiated.",
+    "discriminator": "The cited paper, guideline or claimed passage does not exist or does not support the claim.",
+    "tests": "Locate and read the original cited source.",
+    "expected": "The citation is nonexistent, mismatched or does not support the statement.",
+    "management": "Discard the unsupported claim and replace it with verified information.",
+    "disposition": "Correct any affected advice promptly; report recurrent errors through local governance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic bias causing inequitable recommendations",
+    "features": "A workflow repeatedly produces less appropriate recommendations for a particular population.",
+    "discriminator": "A pattern persists across comparable cases rather than a single wording error.",
+    "tests": "Governance review of representative outputs and affected decisions.",
+    "expected": "A reproducible difference in recommendation quality is identified.",
+    "management": "Stop or modify the affected workflow and involve appropriate community and equity expertise.",
+    "disposition": "Prompt clinical governance escalation; review affected patients according to potential harm."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "False reassurance from AI",
+    "features": "An AI answer dismisses symptoms despite clinical deterioration or concerning findings.",
+    "discriminator": "The patient's current condition conflicts with reassurance or a suggested delay.",
+    "tests": "Direct clinical assessment, observations and presentation-specific investigations.",
+    "expected": "Abnormal observations or clinical findings may identify urgent illness; normal findings do not validate the AI answer.",
+    "management": "Assess and stabilise the patient without waiting for AI verification.",
+    "disposition": "Call 000 for a medical emergency or arrange immediate ED assessment as clinically indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unsafe prescribing or triage",
+    "features": "AI advice is used alone to change treatment, determine urgency or discharge a patient.",
+    "discriminator": "A consequential decision lacks patient-specific clinician review.",
+    "tests": "Review the decision, medication list and relevant Australian guidance against the patient assessment.",
+    "expected": "An inappropriate medicine instruction or urgency decision is identified.",
+    "management": "Stop or correct the unsafe plan and assess for harm; obtain senior or pharmacist input as needed.",
+    "disposition": "Immediate clinical review; ED or 000 if the patient is unstable or has a medical emergency."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Privacy breach",
+    "features": "Identifiable health information may have been disclosed to an unapproved tool or recipient.",
+    "discriminator": "Patient data were entered or accessed outside the authorised workflow.",
+    "tests": "Review the information entered, tool settings, recipients and available access logs.",
+    "expected": "An unauthorised disclosure, access or loss is confirmed or cannot yet be excluded.",
+    "management": "Stop further disclosure, preserve evidence and follow the practice incident response; assess applicable notification obligations.",
+    "disposition": "Notify the privacy officer or practice manager promptly; a privacy incident alone is not a reason to call 000."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Reliable medical advice",
+    "features": "Polished, confident language creates an impression of authority.",
+    "discriminator": "Confidence is not matched by a verifiable source or patient-specific reasoning.",
+    "tests": "Independently check consequential claims and citations.",
+    "expected": "One or more claims are unsupported, incomplete or inconsistent with the source.",
+    "management": "Explain uncertainty and replace unsupported advice with verified, individualised guidance.",
+    "disposition": "Review before the information changes care; expedite if the decision is time-critical."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Clinical decision support",
+    "features": "Generated text is presented as though it were an approved clinical recommendation.",
+    "discriminator": "The tool's intended purpose, approval status or human review is unclear.",
+    "tests": "Check the tool's intended use, local approval and review process.",
+    "expected": "The proposed use is outside the approved scope or no accountable reviewer is identified.",
+    "management": "Do not delegate the decision to the tool; assign a clinician to assess the patient and verify the plan.",
+    "disposition": "Escalate out-of-scope use to the clinical governance lead; review the affected decision before action."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "For severe illness or deterioration, seek immediate clinical assessment; call 000 for a medical emergency.",
+    "Do not let an AI answer delay urgent care or be the sole basis for withholding it."
+   ],
+   "amber": [
+    "Before acting on AI-generated diagnosis, medicine, referral or triage advice, arrange clinician review and check an authoritative source.",
+    "Report suspected privacy breaches or unsafe outputs promptly through the practice incident process.",
+    "If a medicine was changed because of AI advice, seek prompt clinician or pharmacist review."
+   ],
+   "green": [
+    "Bring the original AI question and answer to the consultation.",
+    "Use AI as a starting point for questions, not as a final clinical decision.",
+    "Agree on and document the next review or action."
+   ]
+  },
+  "pearls": [
+   "A confident answer or plausible citation is not evidence that a claim is correct.",
+   "Check the original source and its applicability to Australian practice and the individual patient.",
+   "Human review includes checking the patient and the final document, not merely approving the AI output.",
+   "Use approved tools and follow local privacy, consent and incident policies."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "False reassurance from AI, Mis-handling of complex patient factors",
+    "clue": "An infant under 3 months with fever needs urgent clinical assessment regardless of AI reassurance."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Mis-handling of complex patient factors",
+    "clue": "Verify age, current weight and any weight-based medicine recommendation."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Mis-handling of complex patient factors",
+    "clue": "Check pregnancy or breastfeeding status and verify any proposed treatment or investigation for that context."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Mis-handling of complex patient factors",
+    "clue": "Reconcile medicines, allergies and relevant renal function before accepting a medicine change."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Systemic bias causing inequitable recommendations",
+    "clue": "Check for assumptions and translation errors; offer a qualified healthcare interpreter when needed."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Variable quality and poor context",
+    "clue": "Check whether the suggested services, transport and escalation pathway are locally available."
+   }
+  ]
  }
 }

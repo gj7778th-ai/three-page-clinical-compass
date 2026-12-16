@@ -327,6 +327,26 @@
   {
    "group": "LGBTIQA+ Individuals",
    "advice": "Stalking may involve threats of forced 'outing' to family, employers, or community. Connect with specialized queer family violence services (e.g., Say It Out Loud, With Respect)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A perpetrator may use an infant, contact arrangements or changeovers to track or approach a parent. Assess the infant’s safety and exposure to violence, and follow relevant state or territory child protection requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about dating violence, unwanted contact, location sharing and threats to distribute intimate images. Explain confidentiality and its limits, including any applicable mandatory reporting obligations, before discussing referral and safety options."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider whether a current or former partner is also a carer, controls finances or transport, or restricts access to care. Speak with the patient alone where possible and offer support that does not depend on the partner."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services, transport and shared community networks can make separation and confidentiality harder. Ask how it is safe to contact the patient and consider remote specialist support using a device the perpetrator cannot monitor."
+  },
+  {
+   "group": "People with disability",
+   "advice": "A partner may use dependence on personal care, communication devices or mobility aids to facilitate stalking or control. Communicate directly with the patient, offer accessible and independent support, and seek their consent before involving carers or support workers."
   }
  ],
  "patientEducation": [
@@ -696,5 +716,392 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Cyber-harassment / digital stalking, including identity theft or financial abuse",
+   "clue": "Ask privately about dating violence, location sharing and threats to distribute intimate images; explain confidentiality limits.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Child abuse or abduction threat associated with partner violence",
+   "clue": "Ask about pregnancy-related coercion and infant safety; connect with perinatal and family violence support.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Cyber-harassment / digital stalking, including identity theft or financial abuse",
+   "clue": "Ask privately whether a partner controls care, transport, accounts or access to medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking",
+   "clue": "Ask about passport confiscation or visa threats; offer an independent accredited interpreter and specialist legal support.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking",
+   "clue": "Ask about safe transport, shared community networks and confidential access to remote specialist support.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you safe here now, and do you think the person followed you?",
+    "answers": [
+     {
+      "answer": "They are nearby or have made an immediate threat",
+      "pointsTo": "Imminent intimate partner violence",
+      "why": "Immediate danger requires a safe space and emergency response."
+     },
+     {
+      "answer": "I am unsure",
+      "pointsTo": "Intimate partner stalking / domestic abuse",
+      "why": "Explore the patient's concerns without assuming that uncertainty means safety."
+     }
+    ]
+   },
+   {
+    "q": "Have they put pressure on your neck or stopped you breathing?",
+    "answers": [
+     {
+      "answer": "Yes, recently",
+      "pointsTo": "Non-fatal strangulation",
+      "why": "Serious internal injury can occur without visible marks."
+     }
+    ]
+   },
+   {
+    "q": "Do they seem to know where you are or have access to your accounts?",
+    "answers": [
+     {
+      "answer": "Yes, or I suspect tracking",
+      "pointsTo": "Cyber-harassment / digital stalking",
+      "why": "Shared accounts, devices or location settings may enable surveillance."
+     }
+    ]
+   },
+   {
+    "q": "Have you felt so trapped that you have thought about ending your life?",
+    "answers": [
+     {
+      "answer": "Yes, with intent or a plan",
+      "pointsTo": "Acute suicidality",
+      "why": "Immediate assessment and a safe crisis response are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Consented injury examination and body map or photographs",
+    "why": "Record reported injuries objectively; document the patient's words verbatim where useful.",
+    "positive": "Measured bruising, abrasions or other injuries at documented sites.",
+    "changes": "Guides injury care and may support legal proceedings; absence of marks does not exclude assault."
+   },
+   {
+    "test": "Emergency assessment after recent strangulation; CT angiography of neck if indicated",
+    "why": "Assess airway, neurological and vascular injury; imaging is selected by the emergency team.",
+    "positive": "Carotid or vertebral artery dissection, such as an intimal flap.",
+    "changes": "Urgent specialist stroke and vascular management; normal imaging does not exclude all strangulation injury."
+   },
+   {
+    "test": "Pregnancy test after sexual assault when pregnancy is possible",
+    "why": "Assess for an existing pregnancy and guide care.",
+    "positive": "Urine or serum hCG detected.",
+    "changes": "Arrange pregnancy care and discuss options; a negative early test does not exclude pregnancy from a recent assault."
+   },
+   {
+    "test": "Site-specific gonorrhoea and chlamydia NAAT and baseline HIV, syphilis and hepatitis testing",
+    "why": "Offer after sexual assault according to exposure, consent and specialist advice.",
+    "positive": "Organism detected by NAAT or relevant positive serology.",
+    "changes": "Treat or refer as indicated; baseline negative results do not exclude a very recent infection, so arrange repeat testing."
+   },
+   {
+    "test": "Toxicology testing when drug-facilitated assault is suspected",
+    "why": "Discuss promptly with a sexual assault or forensic service; detection depends on timing and specimen handling.",
+    "positive": "A drug or metabolite detected in an appropriately collected specimen.",
+    "changes": "May inform clinical and forensic care; a negative result does not exclude drugging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking",
+    "features": "Repeated unwanted contact, surveillance, intimidation or appearances at home or work by a current or former partner.",
+    "discriminator": "The person knows routines or uses the workplace to maintain contact or control.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "A pattern of unwanted behaviour and its impact described by the patient.",
+    "management": "Validate the disclosure; develop a collaborative safety plan and offer a warm referral to a specialist domestic and family violence service.",
+    "disposition": "Assess immediate safety today; arrange safe GP review within 24–72 hours or sooner if risk escalates."
+   },
+   {
+    "tier": "common",
+    "condition": "Cyber-harassment / digital stalking, including identity theft or financial abuse",
+    "features": "Unwanted digital contact, account access, location tracking or unauthorised financial activity.",
+    "discriminator": "The perpetrator knows private communications or locations, or transactions or accounts have been altered without permission.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Patient-reported messages, account changes or other suspicious activity; device findings are not required.",
+    "management": "Offer eSafety and financial or legal support; plan device and account changes from a safe device only when safe, as changes may alert the perpetrator.",
+    "disposition": "Specialist domestic and family violence support today if unsafe; arrange a safe GP review within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Stalking by an acquaintance, coworker, stranger or third-party proxy",
+    "features": "Repeated unwanted approaches or contact by someone other than the partner, potentially acting for the partner.",
+    "discriminator": "The contact comes directly from another person or is relayed through them.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "The patient describes the person, contact pattern and any known link to the partner.",
+    "management": "Document the account and offer tailored safety planning and legal or police options without requiring the patient to confront the person.",
+    "disposition": "Immediate police response via 000 for imminent danger; otherwise specialist support and GP review within 24–72 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Trauma-related hypervigilance / post-traumatic stress disorder",
+    "features": "Intrusive trauma memories, avoidance, heightened startle and persistent threat vigilance after trauma.",
+    "discriminator": "Symptoms are linked to traumatic reminders and persist beyond the immediate event; genuine current stalking can coexist.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Trauma-related symptom pattern and functional impairment on clinical assessment.",
+    "management": "Continue safety support; offer trauma-focused psychological treatment when appropriate and assess for depression and suicidality.",
+    "disposition": "GP review within 1–2 weeks; refer to a trauma-informed mental health clinician, urgently if safety deteriorates."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Generalised anxiety disorder",
+    "features": "Excessive, difficult-to-control worry across multiple areas, with tension or impaired concentration.",
+    "discriminator": "Worry extends beyond the stalking situation and persists across contexts; abuse may coexist.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A sustained pattern of pervasive worry and associated impairment.",
+    "management": "Offer psychological treatment and address ongoing safety; consider medication only after individual assessment.",
+    "disposition": "GP review within 1–2 weeks; refer for psychological care according to need."
+   },
+   {
+    "tier": "rare",
+    "condition": "Primary psychosis, including persecutory delusional disorder, schizophrenia or shared psychotic disorder",
+    "features": "Persistent fixed beliefs accompanied in some cases by hallucinations, disorganisation or marked functional decline.",
+    "discriminator": "A broader psychotic syndrome or a fixed belief shared in a close relationship warrants assessment; unusual tracking claims alone do not establish psychosis.",
+    "tests": "Clinical assessment; investigations directed by medical and substance-use assessment.",
+    "expected": "Persistent psychotic symptoms and impairment on mental state assessment.",
+    "management": "Assess respectfully without dismissing or attempting to disprove reported abuse; seek psychiatric assessment and address immediate safety.",
+    "disposition": "Urgent mental health assessment for marked impairment or risk; ED or 000 if immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Substance-induced psychosis or paranoia",
+    "features": "Paranoia, agitation or hallucinations arising during or soon after substance use or withdrawal.",
+    "discriminator": "A temporal relationship to substance exposure, such as stimulant use, supports the diagnosis but does not exclude genuine stalking.",
+    "tests": "Clinical assessment; toxicology only when it will inform care and with appropriate consent.",
+    "expected": "Psychotic symptoms temporally associated with exposure; a positive toxicology result identifies exposure, not its cause.",
+    "management": "Provide a low-stimulation setting, assess intoxication and medical complications, and seek emergency assessment if severely agitated or unwell.",
+    "disposition": "ED urgently for severe intoxication, psychosis or inability to remain safe; otherwise prompt GP and mental health review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Imminent intimate partner violence",
+    "features": "Immediate threats, a perpetrator nearby, access to a weapon or escalating pursuit.",
+    "discriminator": "A credible immediate threat with access or opportunity to act.",
+    "tests": "Clinical risk assessment – no routine investigations required.",
+    "expected": "Current threat, weapon access or unsafe proposed departure identified in the patient's account.",
+    "management": "Move to a private safer space, involve the patient in decisions and call 000 for immediate danger; coordinate safe departure with emergency or specialist services.",
+    "disposition": "Emergency response now; do not insist on return to an unsafe location."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation with possible vascular or airway injury",
+    "features": "Neck compression followed by voice change, swallowing difficulty, neck pain, loss of consciousness or neurological symptoms.",
+    "discriminator": "A history of neck compression is important even when the neck looks normal.",
+    "tests": "Emergency airway and neurological assessment; CT angiography of neck when clinically indicated.",
+    "expected": "Possible airway injury or carotid or vertebral artery dissection; examination and imaging may also be normal.",
+    "management": "Arrange emergency assessment after recent strangulation; call 000 for airway compromise, neurological symptoms or collapse.",
+    "disposition": "ED immediately; emergency clinicians determine imaging, observation and specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute suicidality",
+    "features": "Thoughts of death or self-harm in the context of entrapment, hopelessness or overwhelming distress.",
+    "discriminator": "Current intent, a plan, access to means or inability to maintain safety.",
+    "tests": "Clinical suicide risk assessment – no routine investigations required.",
+    "expected": "Patient reports suicidal thoughts, intent, plan or access to means.",
+    "management": "Stay with the patient, collaboratively reduce access to means where safe and arrange urgent mental health assessment.",
+    "disposition": "Call 000 or arrange ED transfer for immediate risk; urgent same-day crisis assessment for concerning suicidal thoughts."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Child abuse or abduction threat associated with partner violence",
+    "features": "Threats to harm or take a child, direct injury or children being used to locate or control the patient.",
+    "discriminator": "A specific threat, unsafe access or disclosure of harm to a child.",
+    "tests": "Clinical and safeguarding assessment – no routine investigations required unless injury is suspected.",
+    "expected": "A disclosed threat, exposure or injury requiring a child-specific safety response.",
+    "management": "Assess immediate child safety; consult child protection or specialist services and follow applicable state or territory reporting law, explaining confidentiality limits where safe.",
+    "disposition": "Call 000 for immediate danger; urgent child protection and specialist consultation when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Insomnia driven by fear of partner intrusion",
+    "features": "Difficulty initiating or maintaining sleep because the patient is listening or watching for the partner.",
+    "discriminator": "Sleep disruption is linked to a specific fear of being approached or harmed.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The patient identifies fear or surveillance as the reason for remaining awake.",
+    "management": "Address physical safety and sleep support first; avoid routine sedatives that could impair alertness or escape.",
+    "disposition": "Safe GP review within 24–72 hours if safety is uncertain; earlier if risk escalates."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ulipristal acetate",
+    "dose": "30 mg",
+    "route": "oral",
+    "frequency": "once, as soon as possible within 120 hours of intercourse",
+    "duration": "single dose",
+    "adverse": "Nausea, headache and altered menstrual timing.",
+    "contraindications": "Known pregnancy; severe asthma treated with oral glucocorticoids.",
+    "monitoring": "Arrange a pregnancy test 3 weeks after the exposure. Discuss interactions, including enzyme inducers, and timing of hormonal contraception with a pharmacist or sexual health service.",
+    "source": "Family Planning Alliance Australia: emergency contraception guidance"
+   },
+   {
+    "drug": "levonorgestrel",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "once, as soon as possible, preferably within 72 hours of intercourse",
+    "duration": "single dose",
+    "adverse": "Nausea, breast tenderness and altered menstrual timing.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Arrange a pregnancy test 3 weeks after the exposure; discuss reduced effectiveness with enzyme-inducing medicines and alternative emergency contraception.",
+    "source": "Family Planning Alliance Australia: emergency contraception guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, an active threat, a weapon, or a perpetrator approaching with intent to harm.",
+    "Call 000 for breathing difficulty, collapse or neurological symptoms after strangulation; recent strangulation warrants emergency assessment even without visible injury.",
+    "Call 000 or attend ED for immediate suicidal intent or inability to remain safe."
+   ],
+   "amber": [
+    "Seek urgent same-day help if contact or threats escalate, a child is threatened, or a protection order is breached; use 000 if danger is immediate.",
+    "After sexual assault, contact an ED or sexual assault service promptly: HIV post-exposure prophylaxis is time-critical and emergency contraception and forensic options may be available.",
+    "If tracking is suspected, seek eSafety or specialist domestic and family violence advice before changing device settings, if doing so might alert the perpetrator."
+   ],
+   "green": [
+    "Agree on a safe way and time for the practice to contact you and review the plan within 24–72 hours when safe.",
+    "1800RESPECT: 1800 737 732, available 24 hours for domestic, family and sexual violence support.",
+    "Preserve messages or other evidence only if safe, in a place the perpetrator cannot access."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone, validate their account and ask what support they want; stalking and mental illness can coexist.",
+   "Normal examination findings do not exclude strangulation or other assault.",
+   "Do not automatically switch off a phone, disable tracking or send written safety plans: discuss whether each action is safe first.",
+   "Document objectively with consent, including relevant verbatim disclosures; check record, portal, billing and contact privacy rather than assuming they are hidden.",
+   "Reporting and confidentiality duties vary by state and territory; explain limits and seek advice when needed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Cyber-harassment / digital stalking, including identity theft or financial abuse",
+    "clue": "Ask privately about dating violence, location sharing and threats to distribute intimate images; explain confidentiality limits."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Child abuse or abduction threat associated with partner violence",
+    "clue": "Ask about pregnancy-related coercion and infant safety; connect with perinatal and family violence support."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking, Cyber-harassment / digital stalking, including identity theft or financial abuse",
+    "clue": "Ask privately whether a partner controls care, transport, accounts or access to medicines."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking",
+    "clue": "Ask about passport confiscation or visa threats; offer an independent accredited interpreter and specialist legal support."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Intimate partner stalking / domestic abuse, including workplace-targeted stalking",
+    "clue": "Ask about safe transport, shared community networks and confidential access to remote specialist support."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Are you safe here now, and could the person be nearby or waiting for you?",
+    "why": "Identifies immediate danger and safe departure needs."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the unwanted contact begin, and has it changed since a separation or attempted separation?",
+    "why": "Establishes timing and escalation."
+   },
+   {
+    "area": "Pattern and triggers",
+    "q": "What do they do, how often, and does contact increase after particular events or when you do not respond?",
+    "why": "Identifies the pattern and situations associated with escalation."
+   },
+   {
+    "area": "Physical pursuit",
+    "q": "Have they followed you, appeared at home or work, blocked your way or contacted people around you?",
+    "why": "Identifies access, workplace targeting and proxy contact."
+   },
+   {
+    "area": "Threats and weapons",
+    "q": "Have they threatened to kill or harm you, themselves, children or pets, and can they access weapons?",
+    "why": "Identifies serious violence risks."
+   },
+   {
+    "area": "Strangulation",
+    "q": "Have they ever put pressure on your neck or stopped you breathing? When, and did you lose consciousness or have voice, swallowing or neurological changes?",
+    "why": "Identifies potentially occult airway and vascular injury."
+   },
+   {
+    "area": "Other assault",
+    "q": "Have they hit, restrained, injured or forced you to take anything, including a drink or tablets?",
+    "why": "Identifies injury and possible drug-facilitated assault."
+   },
+   {
+    "area": "Sexual and reproductive coercion",
+    "q": "Have they forced sexual contact or interfered with contraception? If so, when was the most recent contact?",
+    "why": "Identifies time-sensitive contraception, infection and forensic options."
+   },
+   {
+    "area": "Technology",
+    "q": "Do they have access to your phone, accounts, location sharing or vehicle, or know things you have not told them?",
+    "why": "Identifies possible surveillance without assuming its mechanism."
+   },
+   {
+    "area": "Children and dependants",
+    "q": "Are children or other dependants exposed, threatened or being used to contact or locate you?",
+    "why": "Identifies their safety and safeguarding needs."
+   },
+   {
+    "area": "Legal and financial control",
+    "q": "Are there current orders, recent breaches, unauthorised transactions or concerns about access to documents or money?",
+    "why": "Guides legal, financial and safety support."
+   },
+   {
+    "area": "Distress and impact",
+    "q": "How is this affecting your sleep, work, daily activities and sense of safety?",
+    "why": "Assesses functional impact and support needs."
+   },
+   {
+    "area": "Suicide risk",
+    "q": "Have you felt so trapped or hopeless that you have thought about ending your life? Have you made a plan or have access to means?",
+    "why": "Identifies urgent mental health risk."
+   },
+   {
+    "area": "Safe communication and preferences",
+    "q": "What support would you like today, and is there a safe number, device and time for us to contact you?",
+    "why": "Supports patient-led care without inadvertently exposing the consultation."
+   }
+  ]
  }
 }

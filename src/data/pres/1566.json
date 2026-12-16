@@ -441,6 +441,22 @@
   {
    "group": "Culturally and linguistically diverse patients",
    "advice": "Use an accredited interpreter, not family members for complex consent or medicine reconciliation when possible. Translate key safety instructions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Transfer birth and discharge summaries, growth records, immunisations and any feeding or specialist care plans promptly. Arrange timely follow-up for unresolved issues such as jaundice, poor feeding or poor weight gain."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange record transfer and an initial appointment before the patient runs out of medicines, allowing for travel, pharmacy access and telehealth availability. Agree on who will follow up outstanding results and how to access urgent care locally."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, appointment and physical access needs, and transfer relevant care and equipment plans with consent. Support the patient to make decisions and check whether a legally authorised decision-maker is involved rather than assuming a carer can consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Confirm the patient's name, pronouns and privacy preferences, including what information may be shared during the transfer. With consent, ensure continuity of relevant medicines and specialist care, and plan screening according to anatomy and individual risk."
   }
  ],
  "patientEducation": [
@@ -621,5 +637,405 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "High-risk medicine interruption, Care plan fragmentation",
+   "clue": "Confirm pregnancy or postpartum status, current medicines and maternity follow-up; urgently review potentially teratogenic treatment with the prescribing and maternity teams.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Incomplete medicine reconciliation, Lithium toxicity",
+   "clue": "Check actual medicine use, renal function, cognition and falls; new tremor or confusion on lithium needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Immunisation and recall gaps, Care plan fragmentation",
+   "clue": "Obtain birth and discharge summaries, growth records and immunisation history; identify who is following feeding, jaundice or weight concerns.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Unable to access records or portal, High-risk medicine interruption",
+   "clue": "Check local pharmacy supply, travel time and a reliable urgent-care pathway before medicines run out.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines could run out before your records arrive?",
+    "answers": [
+     {
+      "answer": "Insulin, an anticoagulant, an antiseizure medicine or long-term corticosteroid",
+      "pointsTo": "High-risk medicine interruption",
+      "why": "The next dose and a verified interim plan may be time-critical."
+     },
+     {
+      "answer": "A benzodiazepine or opioid taken regularly",
+      "pointsTo": "Benzodiazepine withdrawal or dependence-risk medicine interruption",
+      "why": "Abrupt interruption can cause withdrawal; confirm the regimen and arrange prompt review."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone waiting to tell you about a test or biopsy result?",
+    "answers": [
+     {
+      "answer": "Yes, or I am not sure who is following it",
+      "pointsTo": "Missing pathology or imaging follow-up",
+      "why": "An abnormal result can be missed unless a named clinician accepts responsibility."
+     }
+    ]
+   },
+   {
+    "q": "Have medicines changed since a hospital admission or specialist visit?",
+    "answers": [
+     {
+      "answer": "Yes, and the lists do not match",
+      "pointsTo": "Incomplete medicine reconciliation",
+      "why": "Discharge changes may otherwise be omitted or duplicated."
+     }
+    ]
+   },
+   {
+    "q": "Are you unwell now, or have you noticed bleeding, vomiting, confusion or severe thirst?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Major bleeding, diabetic ketoacidosis, adrenal crisis or lithium toxicity",
+      "why": "Assess urgently rather than waiting for transferred records."
+     }
+    ]
+   },
+   {
+    "q": "Who is organising your next specialist review, monitoring test or care plan?",
+    "answers": [
+     {
+      "answer": "Nobody is clearly responsible",
+      "pointsTo": "Care plan fragmentation",
+      "why": "Shared-care tasks need explicit acceptance and tracking."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Previous GP, hospital and specialist records",
+    "why": "Reconstruct diagnoses, treatment changes and outstanding tasks with consent.",
+    "positive": "A discharge change, abnormal result or uncompleted referral not reflected in the current plan.",
+    "changes": "Reconcile discrepancies and assign a named clinician and deadline for each open task."
+   },
+   {
+    "test": "Patient-held medicines, pharmacy dispensing history and My Health Record",
+    "why": "Compare actual use with independently available prescribing and dispensing information.",
+    "positive": "Different strengths, duplicate therapy, an omitted medicine or an uncertain last supply.",
+    "changes": "Verify with the prescriber or pharmacist before an individualised interim prescription; note that My Health Record may be incomplete."
+   },
+   {
+    "test": "Australian Immunisation Register and previous vaccination records",
+    "why": "Reconstruct immunisations and identify missing documentation.",
+    "positive": "A due vaccine or a history that remains uncertain.",
+    "changes": "Offer age- and risk-appropriate vaccination or catch-up using the Australian Immunisation Handbook."
+   },
+   {
+    "test": "INR when taking warfarin",
+    "why": "Check anticoagulation control when monitoring is due, uncertain or clinically indicated.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Arrange dose advice and repeat testing according to the result, indication and bleeding risk."
+   },
+   {
+    "test": "Capillary glucose and blood ketones when symptomatic or insulin interruption is suspected",
+    "why": "Identify possible diabetic ketoacidosis without waiting for records.",
+    "positive": "Hyperglycaemia with elevated ketones; glucose can be less markedly elevated with an SGLT2 inhibitor.",
+    "changes": "Arrange emergency assessment for suspected ketoacidosis."
+   },
+   {
+    "test": "Lithium level, electrolytes and renal function when toxicity is suspected",
+    "why": "Assess accumulation and renal impairment in a patient taking lithium.",
+    "positive": "Raised lithium concentration or worsening renal function, although toxicity can occur at a reported therapeutic level.",
+    "changes": "Withhold lithium and arrange emergency assessment; do not delay transfer for results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Incomplete medicine reconciliation",
+    "features": "Recent discharge changes, multiple prescribers, duplicate packs or uncertain allergies.",
+    "discriminator": "The patient’s actual use differs from a prescription, pack or discharge list.",
+    "tests": "Compare medicine packs, patient report, pharmacy history and available records; no routine laboratory test is required solely for reconciliation.",
+    "expected": "A dose, medicine, allergy reaction or intended cessation differs between sources.",
+    "management": "Resolve each discrepancy with the patient and relevant prescriber or pharmacist; document generic name, dose, indication and reaction details. Continue only verified regimens where safe.",
+    "disposition": "Review discrepancies promptly; book a dedicated GP review within 1 week or sooner if a high-risk medicine is affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Missing pathology or imaging follow-up",
+    "features": "Recent biopsy, scan or blood test with no communicated result.",
+    "discriminator": "The patient cannot identify who will review and act on a specific result.",
+    "tests": "Request the report from the ordering clinician or provider and check the recall system.",
+    "expected": "An unreviewed or abnormal result, or confirmation that the result is still pending.",
+    "management": "Allocate a named clinician to obtain, interpret, communicate and track the result; repeat testing only if clinically justified.",
+    "disposition": "Contact the ordering service promptly; arrange same-day GP review for a known critical result, otherwise set a result-specific deadline and review."
+   },
+   {
+    "tier": "common",
+    "condition": "Care plan fragmentation",
+    "features": "Several treating services with unclear responsibility for prescriptions, monitoring or referrals.",
+    "discriminator": "A specialist and GP each assume the other will arrange the next task.",
+    "tests": "Review current care plans, specialist letters and booked appointments; no routine investigation is required solely to identify fragmentation.",
+    "expected": "A monitoring, prescribing or referral task has no agreed owner.",
+    "management": "Agree on a named coordinator and task owners with the patient and treating services; document dates and share the plan with consent.",
+    "disposition": "Arrange a longer GP review within 2–4 weeks, sooner if a time-critical task is identified."
+   },
+   {
+    "tier": "common",
+    "condition": "Immunisation and recall gaps",
+    "features": "Uncertain vaccination dates or overdue screening and recall invitations.",
+    "discriminator": "The Australian Immunisation Register or prior record does not confirm a required vaccine.",
+    "tests": "Check the Australian Immunisation Register, previous records and relevant screening history.",
+    "expected": "A due dose, missing documentation or an overdue recall.",
+    "management": "Arrange catch-up vaccination and screening according to age, risk and documented history; record the next due date.",
+    "disposition": "Book a GP or practice-nurse appointment within 2–4 weeks; expedite a time-sensitive vaccine or recall."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unable to access records or portal",
+    "features": "Previous practice cannot be contacted, portal access is lost, or contact details are outdated.",
+    "discriminator": "The patient cannot obtain the specific records needed for the handover.",
+    "tests": "Confirm identity, consent and secure contact details; directly request records from relevant providers.",
+    "expected": "A failed request, missing document or outdated contact pathway.",
+    "management": "Use secure direct requests and alternate sources with consent; establish a safe interim plan and track outstanding records.",
+    "disposition": "Follow up the request within 1 week; arrange same-day clinical review if an essential treatment or result cannot safely wait."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "High-risk medicine interruption",
+    "features": "Insulin, anticoagulant, antiseizure medicine or long-term corticosteroid supply is running out.",
+    "discriminator": "The next dose is due before a verified prescription and monitoring plan are available.",
+    "tests": "Check packs, dispensing history, recent prescriptions and prescriber advice; obtain medicine-specific monitoring when indicated.",
+    "expected": "A confirmed imminent supply gap, unresolved dose or overdue safety test.",
+    "management": "Verify the exact regimen and indication urgently; arrange an individualised interim supply and monitoring plan when safe. Do not guess an insulin or warfarin dose.",
+    "disposition": "Same-day GP, pharmacy and treating-team coordination; ED if critical treatment cannot be secured safely or the patient is deteriorating."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mental health medicine interruption",
+    "features": "An established antidepressant has run out or been stopped during the move.",
+    "discriminator": "Symptoms such as dizziness, sleep disturbance or anxiety began after missed doses.",
+    "tests": "Clinical assessment of dosing, withdrawal symptoms, mood and suicide risk; no routine investigation is required solely to diagnose antidepressant discontinuation.",
+    "expected": "A temporal relationship between missed doses and characteristic symptoms.",
+    "management": "Verify the established medicine and dose; discuss a safe continuation or supervised taper and psychological supports.",
+    "disposition": "GP review within 1 week or sooner for significant symptoms; urgent emergency mental health assessment for immediate suicide risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Benzodiazepine withdrawal",
+    "features": "Regular benzodiazepine use followed by missed doses, anxiety, tremor, insomnia or seizures.",
+    "discriminator": "Symptoms follow interruption of an established benzodiazepine regimen.",
+    "tests": "Clinical diagnosis; confirm the medicine, dose and last supply with the patient, prescriber and dispensing history.",
+    "expected": "A recent interruption after regular use, with compatible withdrawal symptoms.",
+    "management": "Avoid abrupt cessation; urgently verify the regimen and arrange a clinician-supervised continuation or taper. Check applicable real-time prescription monitoring and state requirements.",
+    "disposition": "Same-day assessment for significant withdrawal; call 000 for a seizure, severe confusion or reduced consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and rapid breathing after insulin interruption or during illness.",
+    "discriminator": "Elevated ketones with compatible illness, including possible ketoacidosis without marked hyperglycaemia during SGLT2 inhibitor use.",
+    "tests": "Capillary glucose and blood ketones if immediately available; hospital blood gas and electrolytes.",
+    "expected": "Elevated ketones and metabolic acidosis, usually with hyperglycaemia.",
+    "management": "Arrange emergency transfer; hospital treatment includes intravenous fluids and insulin under protocol. Do not delay transfer for record retrieval.",
+    "disposition": "Call 000 for a severely unwell patient; urgent ED assessment for suspected ketoacidosis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major anticoagulant-associated bleeding",
+    "features": "Heavy or persistent bleeding, black stools, haematemesis, collapse or a significant head injury while anticoagulated.",
+    "discriminator": "Bleeding or head injury in a patient taking an anticoagulant.",
+    "tests": "Urgent clinical assessment; hospital FBC, coagulation studies and imaging as indicated.",
+    "expected": "Active bleeding, falling haemoglobin or imaging evidence of haemorrhage; a normal INR does not exclude direct oral anticoagulant effect.",
+    "management": "Call an ambulance for major bleeding; apply direct pressure to accessible bleeding and communicate the medicine and last dose if known. Hospital reversal is agent-specific.",
+    "disposition": "ED immediately; call 000 for major bleeding, collapse or suspected intracranial bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis",
+    "features": "Vomiting, marked weakness, hypotension or confusion in a patient with adrenal insufficiency or prolonged glucocorticoid exposure.",
+    "discriminator": "Acute illness or steroid interruption in a patient at risk of adrenal insufficiency.",
+    "tests": "Clinical diagnosis requiring immediate treatment; hospital electrolytes and cortisol where feasible without delaying treatment.",
+    "expected": "Hypotension and possible hyponatraemia, hyperkalaemia or hypoglycaemia.",
+    "management": "For an adult, give hydrocortisone 100 mg intramuscularly or intravenously immediately if available, and arrange emergency transfer and intravenous fluids.",
+    "disposition": "Call 000 and transfer to ED immediately; do not wait for test results."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lithium toxicity",
+    "features": "New coarse tremor, diarrhoea, vomiting, unsteady gait or confusion in a person taking lithium.",
+    "discriminator": "Neurological or gastrointestinal symptoms after dehydration, renal deterioration or an interacting medicine.",
+    "tests": "Lithium concentration, electrolytes and renal function.",
+    "expected": "An elevated lithium concentration or impaired renal function; toxicity can occur despite a reported therapeutic concentration.",
+    "management": "Withhold lithium and arrange urgent assessment; avoid further interacting medicines and provide the recent dose and timing to the receiving team.",
+    "disposition": "ED urgently for suspected toxicity; call 000 for severe confusion, seizure or reduced consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg in an adult with suspected adrenal crisis",
+    "route": "intramuscular or intravenous",
+    "frequency": "once immediately",
+    "duration": "Emergency dose; further treatment in hospital",
+    "adverse": "Hyperglycaemia; emergency treatment should not be delayed.",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis while awaiting confirmation.",
+    "monitoring": "Blood pressure, glucose and clinical response; hospital electrolytes.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication, INR target and verified current regimen",
+    "route": "oral",
+    "frequency": "As prescribed, usually daily",
+    "duration": "According to indication",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding; pregnancy unless specialist-directed.",
+    "monitoring": "INR, bleeding, interacting medicines and documented target.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "insulin",
+    "dose": "Verify insulin type and individual regimen; do not guess the dose.",
+    "route": "subcutaneous",
+    "frequency": "According to verified regimen",
+    "duration": "According to indication",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia requires immediate treatment and individualised insulin advice.",
+    "monitoring": "Glucose, hypoglycaemia and ketones when indicated.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for major bleeding, collapse, seizure, severe confusion, reduced consciousness or severe breathing difficulty.",
+    "Seek emergency assessment for suspected ketoacidosis, adrenal crisis or lithium toxicity; do not wait for records."
+   ],
+   "amber": [
+    "Contact the practice the same day if an essential medicine will run out, its dose is uncertain, or withdrawal symptoms begin.",
+    "Contact the practice promptly about conflicting medicine lists, an unexpected result or a missed specialist test.",
+    "Do not abruptly stop insulin, long-term corticosteroids, anticoagulants, antiseizure medicines or dependence-forming medicines without urgent clinical advice."
+   ],
+   "green": [
+    "Bring medicine packs, scripts, discharge summaries and specialist details to a dedicated transfer appointment.",
+    "Agree on who will follow each outstanding result and when; keep a current medicine and allergy list."
+   ]
+  },
+  "pearls": [
+   "My Health Record and the Australian Immunisation Register are useful but may not contain the complete clinical history.",
+   "Consent to transfer records does not itself transfer responsibility for an outstanding result: a clinician must accept and track it.",
+   "A verified short interim supply can preserve continuity, but controlled medicines require applicable state or territory checks and prescribing rules.",
+   "Do not delay emergency treatment while waiting for records or laboratory confirmation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "High-risk medicine interruption, Care plan fragmentation",
+    "clue": "Confirm pregnancy or postpartum status, current medicines and maternity follow-up; urgently review potentially teratogenic treatment with the prescribing and maternity teams."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Incomplete medicine reconciliation, Lithium toxicity",
+    "clue": "Check actual medicine use, renal function, cognition and falls; new tremor or confusion on lithium needs urgent assessment."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Immunisation and recall gaps, Care plan fragmentation",
+    "clue": "Obtain birth and discharge summaries, growth records and immunisation history; identify who is following feeding, jaundice or weight concerns."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Unable to access records or portal, High-risk medicine interruption",
+    "clue": "Check local pharmacy supply, travel time and a reliable urgent-care pathway before medicines run out."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Transfer context",
+    "q": "When are you leaving the previous practice, and is there still a clinician there who can help with urgent issues?",
+    "why": "Establishes the handover window and available support."
+   },
+   {
+    "area": "Patient priorities",
+    "q": "What do you most need from this visit, and is there anything that cannot wait for your records?",
+    "why": "Sets a safe, patient-centred agenda."
+   },
+   {
+    "area": "Medicines and supply",
+    "q": "What medicines, inhalers, injections, patches and supplements do you actually use, and when will each run out?",
+    "why": "Identifies omissions and imminent supply gaps."
+   },
+   {
+    "area": "Recent changes",
+    "q": "Have any doses been started, stopped or changed after a hospital admission or specialist review?",
+    "why": "Detects discrepancies between old and current regimens."
+   },
+   {
+    "area": "High-risk medicines",
+    "q": "Do you use insulin, anticoagulants, antiseizure medicines, lithium, methotrexate or long-term steroids, and when were they last monitored?",
+    "why": "Identifies medicines requiring urgent verification or safety testing."
+   },
+   {
+    "area": "Dependence and withdrawal",
+    "q": "Do you regularly take opioids, benzodiazepines or gabapentinoids, and have you missed any doses or developed symptoms?",
+    "why": "Identifies withdrawal risk and the need for a supervised plan."
+   },
+   {
+    "area": "Allergies",
+    "q": "What medicine or vaccine reactions have you had, what happened, and did you need urgent treatment?",
+    "why": "Distinguishes serious allergy from intolerance or an uncertain label."
+   },
+   {
+    "area": "Outstanding results",
+    "q": "Are any blood tests, scans, biopsies or referrals still awaiting a result or action, and who ordered them?",
+    "why": "Allows a named clinician to retrieve and track each item."
+   },
+   {
+    "area": "Shared care",
+    "q": "Which specialists and community services are involved, and who currently provides scripts, tests and appointments?",
+    "why": "Clarifies responsibility for shared-care tasks."
+   },
+   {
+    "area": "Current illness",
+    "q": "Have you had bleeding, severe thirst, vomiting, fever, breathlessness, new confusion or worsening symptoms during the move?",
+    "why": "Identifies deterioration that must not wait for paperwork."
+   },
+   {
+    "area": "Records and consent",
+    "q": "Which summaries or results can you provide, and may we request records directly from your previous practice, pharmacy and specialists?",
+    "why": "Establishes available sources and consent for secure transfer."
+   },
+   {
+    "area": "Self-management",
+    "q": "How do you manage medicines, monitoring and appointments, and do vision, memory, cost, transport or housing make this difficult?",
+    "why": "Identifies practical risks and support needs."
+   },
+   {
+    "area": "Communication",
+    "q": "What is the safest way to contact you about results, and would an accredited interpreter, accessible information or support person help?",
+    "why": "Reduces missed results and supports informed decisions."
+   },
+   {
+    "area": "Prevention and recalls",
+    "q": "Are any vaccines, screening tests or regular disease reviews due, and did your previous practice send reminders?",
+    "why": "Rebuilds the preventive care and recall schedule."
+   }
+  ]
  }
 }

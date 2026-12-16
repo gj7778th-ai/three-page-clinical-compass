@@ -379,6 +379,34 @@
   {
    "group": "Mental health conditions",
    "advice": "Document symptom stability, treatment adherence, recent admissions, self-harm history, and supports. Avoid vague statements like 'doing well' without evidence."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "If a report is requested for an infant, confirm the requesting parent or guardian’s authority to consent and the insurer’s requirements. Report relevant birth, perinatal and developmental information from verified records."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm parental or guardian authority for disclosure and involve the child in an age-appropriate way. Document relevant diagnoses, development and function factually rather than predicting insurability."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and explain what information will be shared, including any sensitive history. Consider applicable privacy requirements and involve parents only as appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to explain the report, consent and potential disclosure; do not rely on family members to interpret sensitive information. Note gaps in overseas records rather than assuming conditions or treatments."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check whether the insurer accepts a telehealth assessment or requires an in-person examination or tests. Allow for travel, delayed investigations and difficulty obtaining records when discussing timeframes."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication supports, and use supported decision-making where needed. Do not assume impaired capacity; obtain valid consent and describe relevant function and support needs without stereotyping."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns and discuss what sensitive information the insurer has requested. Disclose relevant information only with valid consent, without assuming that sexual orientation or gender identity is a medical condition."
   }
  ],
  "patientEducation": [
@@ -806,5 +834,139 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "C",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Who requested the report, and can we review the exact questions and any instructions?",
+    "why": "Defines the recipient and scope."
+   },
+   {
+    "area": "Purpose",
+    "q": "Is this for a new application, a policy review or a claim, and what cover is involved?",
+    "why": "Clarifies the purpose and the information requested."
+   },
+   {
+    "area": "Timing",
+    "q": "What is the deadline, and has the insurer specified how the report must be submitted?",
+    "why": "Allows time for records and secure delivery."
+   },
+   {
+    "area": "Consent",
+    "q": "Have you seen the consent form, and do you understand who will receive the information and what is being requested?",
+    "why": "Supports informed consent before disclosure."
+   },
+   {
+    "area": "Disclosure concerns",
+    "q": "Are there parts of the request you are concerned about or do not want shared?",
+    "why": "Identifies limits to consent and whether the report can be completed."
+   },
+   {
+    "area": "Expectations",
+    "q": "What are you hoping the report will say, and has anyone asked you to include or leave out particular information?",
+    "why": "Clarifies expectations while preserving report accuracy."
+   },
+   {
+    "area": "Records",
+    "q": "Which other practices, hospitals or specialists hold information needed to answer the form?",
+    "why": "Identifies records to obtain with appropriate consent."
+   },
+   {
+    "area": "Record accuracy",
+    "q": "Is anything in your medical record that you believe is incorrect, incomplete or needs context?",
+    "why": "Allows discrepancies to be investigated and documented."
+   },
+   {
+    "area": "Recent information",
+    "q": "Are there recent appointments, admissions, investigations or treatment changes that may not yet be in our record?",
+    "why": "Reduces reliance on incomplete information."
+   },
+   {
+    "area": "Assessment requirements",
+    "q": "Does the insurer require an examination, specific tests or a report from a particular clinician?",
+    "why": "Clarifies what can be provided and any additional arrangements."
+   },
+   {
+    "area": "Function",
+    "q": "If the form asks about function or work, what activities and duties does it ask us to address?",
+    "why": "Keeps any functional opinion tied to the request and evidence."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Would an interpreter, accessible format or support person help you understand the request and consent?",
+    "why": "Supports accessible, informed decision-making."
+   },
+   {
+    "area": "Costs",
+    "q": "Has the insurer explained who will pay for the report, examination or requested tests?",
+    "why": "Helps clarify fees before work begins."
+   }
+  ],
+  "issues": [
+   "Identify the insurer, purpose, exact questions, deadline and requested format.",
+   "Confirm valid consent and its scope before releasing information; discuss any requested restriction.",
+   "Distinguish an insurer-requested report or examination from routine clinical care.",
+   "Recognise missing records, conflicting accounts and questions outside the clinician's competence.",
+   "Manage any urgent health or safety concern separately from the paperwork."
+  ],
+  "duties": [
+   "Provide an accurate, objective report within the agreed scope; distinguish documented facts, patient reports and professional opinions.",
+   "Do not omit relevant information to create a misleading report or speculate about prognosis or insurability.",
+   "State uncertainty and information gaps, and seek clarification or advice when needed.",
+   "Protect confidentiality, use secure transmission and retain a copy and disclosure record.",
+   "If consent is withheld or restricted, discuss the implications; do not disclose beyond the authorised scope."
+  ],
+  "documents": [
+   "Insurer's request, questionnaire and submission instructions.",
+   "Patient's consent and any documented limits on disclosure.",
+   "Relevant practice records, medication list, investigation results, hospital summaries and specialist letters.",
+   "Completed report, supporting information sent, and record of recipient and transmission."
+  ],
+  "actions": [
+   "Arrange adequate consultation and report-writing time; explain likely fees and who is responsible for payment.",
+   "Review the questions and records with the patient, and reconcile discrepancies without altering historical facts.",
+   "Examine or arrange tests only when clinically indicated or explicitly required and agreed; clarify costs and consent.",
+   "Obtain missing records or specialist input where needed, with appropriate consent.",
+   "Complete and securely send the report within scope, or explain why it cannot yet be completed.",
+   "Arrange separate clinical follow-up for any health concerns identified."
+  ],
+  "examination": [
+   {
+    "area": "Report requirements",
+    "detail": "Undertake a focused examination if required and agreed, or if clinically indicated; record actual findings and dates."
+   }
+  ],
+  "investigations": [
+   {
+    "test": "Existing records",
+    "detail": "Use relevant verified results and correspondence; identify unavailable or outdated information."
+   },
+   {
+    "test": "New tests",
+    "detail": "Clarify insurer requirements, consent and payment; do not order a blanket screening panel solely because a report is requested."
+   }
+  ],
+  "patientEducation": [
+   "The report is a factual medical document; the insurer makes the underwriting decision.",
+   "You can discuss the requested disclosure, any concerns about your record, and the consequences of limiting consent.",
+   "Ask the practice about fees and expected completion time before the report is prepared."
+  ],
+  "followUp": [
+   "Advise the patient if records or clarification will delay completion.",
+   "Arrange clinical follow-up for abnormal findings separately from the insurance report."
+  ],
+  "safetyNet": [
+   "If an acute health or safety concern arises during the appointment, assess and manage it according to urgency rather than prioritising the report."
+  ],
+  "references": [
+   "Office of the Australian Information Commissioner: Australian Privacy Principles guidelines",
+   "RACGP: Guidelines for preventive activities in general practice"
+  ]
  }
 }

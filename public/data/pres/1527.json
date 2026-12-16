@@ -521,6 +521,22 @@
   {
    "group": "Remote patients",
    "advice": "Plan for long travel times, weather delays, supply shortages, and follow-up barriers; nominate one clinician to own results and recalls."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the adolescent’s capacity to consent and involve parents or carers as appropriate, while offering private discussion. Agree what sensitive information can be shared with the GP and retrieval team."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Arrange a qualified interpreter, including by phone if needed, for assessment, consent and transfer discussions rather than relying on family. Document the preferred language and interpreter needs for each service involved."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, mobility and decision-support needs, and make reasonable adjustments during assessment and transfer. With consent, include the person’s chosen support people and ensure essential equipment accompanies them."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns and ask about relevant anatomy or treatments without assumptions. Agree what information can be shared across services to protect privacy and continuity of care."
   }
  ],
  "patientEducation": [
@@ -964,5 +980,372 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "pregnancy/postpartum",
+   "ddx": "Ectopic pregnancy, Interhospital transfer because of dialysis, oncology, maternity, paediatrics, mental health, or ICU needs",
+   "clue": "Ask about pregnancy, gestation or recent birth; pregnancy with pain or bleeding needs urgent assessment and gynaecology consultation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "older adult 65+",
+   "ddx": "Intracranial haemorrhage or stroke, Medication reconciliation after discharge from a rural ward or ED",
+   "clue": "Establish last known well for a new deficit and check anticoagulants and other high-risk medication changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "rural/remote",
+   "ddx": "Retrieval delay requiring temporary management in the rural hospital, Needs specialist diagnosis or procedure unavailable locally",
+   "clue": "Check local capability, weather and transport availability early; agree an interim care and escalation plan.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are observations worsening or is treatment failing while retrieval is pending?",
+    "answers": [
+     {
+      "answer": "Rising oxygen need, hypotension, reduced consciousness or new bleeding",
+      "pointsTo": "Immediate deterioration",
+      "why": "Requires ABCDE reassessment and urgent escalation, not just a transport update."
+     }
+    ]
+   },
+   {
+    "q": "What care is needed that cannot be provided locally?",
+    "answers": [
+     {
+      "answer": "A time-critical specialist investigation or intervention",
+      "pointsTo": "Needs specialist diagnosis or procedure unavailable locally",
+      "why": "Determines the receiving service and transfer urgency."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever or suspected infection with deteriorating observations?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Sepsis with delayed antibiotics/source control",
+      "why": "Treatment and retrieval consultation must not wait for culture results."
+     }
+    ]
+   },
+   {
+    "q": "Is there a new focal neurological deficit, and when was the patient last known well?",
+    "answers": [
+     {
+      "answer": "Sudden weakness, speech or visual disturbance",
+      "pointsTo": "Intracranial haemorrhage or stroke",
+      "why": "Imaging and stroke consultation are time-critical."
+     }
+    ]
+   },
+   {
+    "q": "Could the patient be pregnant, and is there abdominal pain, bleeding or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "A ruptured ectopic pregnancy can cause rapid haemorrhagic shock."
+     }
+    ]
+   },
+   {
+    "q": "Who has accepted responsibility for outstanding results and medication changes?",
+    "answers": [
+     {
+      "answer": "No named clinician or service",
+      "pointsTo": "Discharge without ownership",
+      "why": "Unassigned tasks can be missed after transfer or discharge."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for coordination",
+    "q": "What has happened, what care is needed now, and what has the patient been told about transfer or discharge?",
+    "why": "Clarifies the request, urgency and patient understanding."
+   },
+   {
+    "area": "Time course",
+    "q": "When did the problem begin, and how have symptoms and observations changed since assessment or treatment?",
+    "why": "A worsening trajectory changes urgency and transport needs."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Is there new breathlessness, chest pain, severe pain, bleeding, weakness, confusion or fainting?",
+    "why": "Identifies deterioration needing immediate reassessment."
+   },
+   {
+    "area": "Care already given",
+    "q": "What treatments, procedures and fluids have been given, when were the last doses, and what was the response?",
+    "why": "Prevents duplication and informs ongoing care."
+   },
+   {
+    "area": "Receiving capability",
+    "q": "Which investigation or service is unavailable locally, and has a receiving clinician accepted the patient?",
+    "why": "Establishes the purpose and destination of transfer."
+   },
+   {
+    "area": "Retrieval logistics",
+    "q": "What is the estimated retrieval time, and could weather, roads, aircraft, staffing or bed availability delay it?",
+    "why": "Determines the interim observation and contingency plan."
+   },
+   {
+    "area": "Transport care",
+    "q": "Will oxygen, infusions, monitoring, analgesia, airway support or a skilled escort be needed en route?",
+    "why": "Matches transport resources to anticipated clinical needs."
+   },
+   {
+    "area": "Medicines and allergies",
+    "q": "What medicines, devices and supplements are normally used, what has changed, and what allergies or reactions are documented?",
+    "why": "Supports reconciliation and prevents omissions or adverse reactions."
+   },
+   {
+    "area": "Results and records",
+    "q": "Which tests and images are complete or pending, where are they accessible, and who will act on each outstanding result?",
+    "why": "Prevents lost information and unowned results."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or have you recently given birth, and are there any pregnancy-related concerns?",
+    "why": "May change urgency, destination and investigation choices."
+   },
+   {
+    "area": "Consent and goals",
+    "q": "What matters most to you about transfer, and are there documented treatment limits or a substitute decision-maker if needed?",
+    "why": "Aligns decisions with the patient's wishes and capacity."
+   },
+   {
+    "area": "Communication",
+    "q": "What language, interpreter, communication aid or cultural support would you like, and whom may we update?",
+    "why": "Enables informed decisions and a safe handover."
+   },
+   {
+    "area": "Discharge feasibility",
+    "q": "Can you obtain medicines, travel to review, use a phone or telehealth, and manage daily needs at home?",
+    "why": "Identifies practical barriers to a safe return home."
+   },
+   {
+    "area": "Follow-up ownership",
+    "q": "Which GP or service will review you, when is the appointment, and what should happen if you cannot attend or worsen?",
+    "why": "Creates an actionable follow-up and escalation plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial observations and clinical assessment",
+    "why": "Detect deterioration while awaiting retrieval.",
+    "positive": "New hypotension, rising respiratory rate or oxygen requirement, or falling consciousness.",
+    "changes": "Escalate immediately, repeat ABCDE and update retrieval and the receiving team."
+   },
+   {
+    "test": "Blood cultures and lactate when sepsis is suspected",
+    "why": "Support infection assessment and identify possible hypoperfusion.",
+    "positive": "A pathogen grows in cultures or lactate is elevated.",
+    "changes": "Communicate results promptly; adjust antimicrobials with the treating team. Do not delay antibiotics for tests."
+   },
+   {
+    "test": "Urgent non-contrast CT head for suspected acute stroke",
+    "why": "Distinguishes intracranial haemorrhage from other stroke presentations.",
+    "positive": "Intracranial blood indicates haemorrhage; early ischaemic change may be visible, but an early scan can be normal.",
+    "changes": "Discuss imaging and treatment urgently with the stroke service; do not delay retrieval consultation if CT is unavailable."
+   },
+   {
+    "test": "Pregnancy test for possible ectopic pregnancy",
+    "why": "Establishes whether pregnancy is present in a patient with compatible symptoms.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Arrange urgent assessment and obstetric/gynaecology consultation; a positive test does not locate the pregnancy."
+   },
+   {
+    "test": "Best possible medication history compared with discharge orders",
+    "why": "Identifies transition-related medication discrepancies.",
+    "positive": "An unexplained omission, duplication or dose discrepancy.",
+    "changes": "Clarify with the prescriber, correct the list and communicate changes to the patient, GP and pharmacy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Needs specialist diagnosis or procedure unavailable locally",
+    "features": "A defined investigation or intervention cannot be delivered at the rural facility.",
+    "discriminator": "The decision to transfer is driven by a specific capability gap.",
+    "tests": "Clinical assessment of the required service and local capability.",
+    "expected": "Required service is unavailable within the clinically necessary timeframe.",
+    "management": "Discuss the required intervention and interim treatment with the receiving specialist; send available results and images.",
+    "disposition": "Arrange accepted transfer with urgency based on the clinical problem; if safe to remain locally, document the specialist and review timeframe."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-operative or post-procedure follow-up across sites",
+    "features": "Recent procedure with a specified wound, device or recovery review due.",
+    "discriminator": "Procedure date and operating team's instructions define the required review.",
+    "tests": "Clinical wound and device examination.",
+    "expected": "Healing wound and intact device without new discharge or expanding redness.",
+    "management": "Follow the procedure-specific plan; for suitable adults with mild pain, paracetamol 1 g orally every 6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP or surgical review at the interval specified by the treating team; contact the surgical team urgently for suspected complications."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication reconciliation after discharge from a rural ward or ED",
+    "features": "Recent discharge with medicines started, stopped or dose-adjusted.",
+    "discriminator": "The discharge list differs from the medicines the patient was taking before admission.",
+    "tests": "Compare the best possible medication history, inpatient chart and discharge list.",
+    "expected": "Any unintended omission, duplication or unexplained dose change is identified.",
+    "management": "Clarify discrepancies with the prescriber and provide an updated list to the patient, GP and pharmacy.",
+    "disposition": "GP or pharmacist review within 24–72 hours for high-risk medicines or significant changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic disease review after an admission in another centre",
+    "features": "An established condition requires reassessment after admission or treatment change.",
+    "discriminator": "The discharge plan specifies a chronic disease target, changed treatment or monitoring task.",
+    "tests": "Condition-specific clinical review and discharge-requested monitoring.",
+    "expected": "A result outside the individualised target or a change from the pre-admission baseline identifies a need to reassess treatment.",
+    "management": "Reconcile treatment and implement the documented disease-specific plan with the usual clinician.",
+    "disposition": "Book GP review at the discharge-specified interval; earlier review if symptoms worsen."
+   },
+   {
+    "tier": "common",
+    "condition": "Community follow-up for wound care, pathology review, or rehabilitation",
+    "features": "A documented community task remains after discharge.",
+    "discriminator": "The discharge plan specifies a wound-care, result-review or rehabilitation action.",
+    "tests": "Examination or investigation directed by the outstanding task.",
+    "expected": "A wound concern, actionable result or functional limitation is identified when present.",
+    "management": "Assign the task and due date to a named GP, nurse or allied health clinician; confirm the patient can access the service.",
+    "disposition": "Review at the discharge-specified timeframe; escalate an unexpected critical result immediately."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Interhospital transfer because of dialysis, oncology, maternity, paediatrics, mental health, or ICU needs",
+    "features": "The patient requires a named specialist service or support not available at the sending hospital.",
+    "discriminator": "The receiving specialty and required level of care determine destination and escort.",
+    "tests": "Clinical assessment and investigations directed by the underlying specialist need.",
+    "expected": "Findings demonstrate the specific support or intervention required.",
+    "management": "Discuss service-specific treatment, equipment and monitoring with the receiving and retrieval teams.",
+    "disposition": "Transfer after receiving-service acceptance, with urgency determined by the treating and retrieval clinicians."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Retrieval delay requiring temporary management in the rural hospital",
+    "features": "An accepted transfer is delayed by transport, weather, bed or escort availability.",
+    "discriminator": "The patient remains under local clinical care while retrieval is pending.",
+    "tests": "Serial observations and reassessment.",
+    "expected": "Stable trends support continued observation; worsening observations identify deterioration.",
+    "management": "Document observation frequency, interim treatment and a contingency plan with retrieval; update both services if the patient changes.",
+    "disposition": "Remain in the rural hospital with an identified clinician responsible until handover; escalate immediately for deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Major incident or mass casualty coordination across services",
+    "features": "Multiple casualties exceed or threaten local treatment or transport capacity.",
+    "discriminator": "Concurrent demand requires incident-level coordination rather than an individual transfer alone.",
+    "tests": "Clinical triage and repeated assessment of each casualty.",
+    "expected": "Patients are assigned urgency categories according to injury and clinical status.",
+    "management": "Activate the local major incident plan, allocate receiving destinations and communicate with retrieval coordination.",
+    "disposition": "Transfer according to incident triage, destination capacity and retrieval coordination; reassess patients awaiting transport."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis with delayed antibiotics/source control",
+    "features": "Suspected infection with acute deterioration, such as hypotension, confusion or increasing oxygen requirement.",
+    "discriminator": "A suspected infectious source accompanies organ dysfunction or a rapidly worsening trajectory.",
+    "tests": "Lactate and blood cultures if feasible before antibiotics without delaying treatment.",
+    "expected": "Elevated lactate may indicate hypoperfusion; cultures may identify a pathogen but can be negative.",
+    "management": "Start time-critical sepsis management and empiric IV antibiotics selected for the suspected source, allergies and local guidance; consult retrieval and arrange source control.",
+    "disposition": "Immediate senior and retrieval escalation; transfer urgently to a facility able to provide the required care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracranial haemorrhage or stroke",
+    "features": "Sudden focal weakness, speech disturbance or visual loss; haemorrhage may present with severe headache or reduced consciousness.",
+    "discriminator": "Document the last known well time and new focal neurological findings.",
+    "tests": "Urgent non-contrast CT head.",
+    "expected": "Intracranial blood indicates haemorrhage; early ischaemic stroke may have no visible CT abnormality.",
+    "management": "Assess ABCDE and glucose, establish last known well and urgently discuss imaging and reperfusion eligibility with the stroke service.",
+    "disposition": "Immediate stroke-service and retrieval consultation; urgent transfer to the appropriate stroke-capable centre."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with pelvic pain or vaginal bleeding; rupture may cause collapse or shock.",
+    "discriminator": "A positive pregnancy test with pain or bleeding requires pregnancy location to be established.",
+    "tests": "Urine or serum hCG and pelvic ultrasound when available.",
+    "expected": "Positive hCG; ultrasound may show an extrauterine pregnancy or free fluid, but may initially be inconclusive.",
+    "management": "Assess and support ABCDE, obtain IV access and urgently consult gynaecology; do not delay escalation for ultrasound if unstable.",
+    "disposition": "Immediate ED or gynaecology assessment and urgent retrieval if transfer is needed."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Discharge without ownership",
+    "features": "A patient appears ready for discharge but results, referrals or medication actions remain unassigned.",
+    "discriminator": "No named clinician has agreed to receive and act on an outstanding task.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Review of the discharge plan identifies a task without an accountable clinician or due date.",
+    "management": "Obtain explicit acceptance of each task, document the responsible person and timeframe, and communicate the plan to the patient and GP.",
+    "disposition": "Resolve ownership before discharge; arrange GP review and a recall mechanism for outstanding results."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "Adult 1 g; maximum 4 g in 24 hours from all sources",
+    "route": "oral",
+    "frequency": "every 6 hours as needed",
+    "duration": "short term while needed",
+    "adverse": "Hepatotoxicity in overdose; rash.",
+    "contraindications": "Severe hepatic impairment; seek dose advice for low body weight or liver disease.",
+    "monitoring": "Total daily dose, including combination products; pain response.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Before transfer, immediately escalate new airway compromise, severe breathlessness, shock, uncontrolled bleeding, seizure, reduced consciousness or new focal neurological deficit; repeat ABCDE and call retrieval.",
+    "After discharge, call 000 for collapse, severe breathing difficulty, suspected stroke or uncontrolled bleeding."
+   ],
+   "amber": [
+    "Contact the treating hospital or GP urgently for fever, worsening pain, increasing wound redness or discharge, a dislodged device, inability to take medicines, or new confusion.",
+    "Escalate a retrieval delay, missing receiving acceptance or worsening observations to the responsible senior clinician and retrieval service."
+   ],
+   "green": [
+    "Use the written plan to confirm medicines, appointments, pending results and the clinician responsible for each task.",
+    "If transport or medicine access becomes difficult, contact the nominated coordinator or GP before the next planned review."
+   ]
+  },
+  "pearls": [
+   "Use ISBAR and closed-loop communication; record the receiving clinician, acceptance, destination and time.",
+   "Send observation trends, medication administration times, allergies, images, pending results and the escalation plan with the patient.",
+   "A stable patient awaiting retrieval still needs a named local clinician, scheduled reassessment and a deterioration plan.",
+   "For safeguarding or forensic concerns, discuss safe communication, confidentiality and documentation with the appropriate service.",
+   "For end-of-life decisions, consider whether transfer matches the patient's goals and document the agreed plan.",
+   "Use a qualified interpreter and offer Aboriginal health liaison and family involvement when desired."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "pregnancy/postpartum",
+    "ddx": "Ectopic pregnancy, Interhospital transfer because of dialysis, oncology, maternity, paediatrics, mental health, or ICU needs",
+    "clue": "Ask about pregnancy, gestation or recent birth; pregnancy with pain or bleeding needs urgent assessment and gynaecology consultation."
+   },
+   {
+    "variant": "older adult 65+",
+    "ddx": "Intracranial haemorrhage or stroke, Medication reconciliation after discharge from a rural ward or ED",
+    "clue": "Establish last known well for a new deficit and check anticoagulants and other high-risk medication changes."
+   },
+   {
+    "variant": "rural/remote",
+    "ddx": "Retrieval delay requiring temporary management in the rural hospital, Needs specialist diagnosis or procedure unavailable locally",
+    "clue": "Check local capability, weather and transport availability early; agree an interim care and escalation plan."
+   }
+  ]
  }
 }
