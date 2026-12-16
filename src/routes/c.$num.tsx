@@ -28,6 +28,36 @@ function SignPics({ texts }: { texts: string[] }) {
   );
 }
 
+/** Optional attributed image gallery for individual condition monographs. */
+function ConditionClinicalImages({ sheet }: { sheet: ConditionSheet }) {
+  const images = sheet.clinicalImages ?? [];
+  const links = sheet.clinicalImageLinks ?? [];
+  if (!images.length && !links.length) return null;
+  return (
+    <section className="sec teal mb-3">
+      <div className="sec-h">Clinical images and severity illustrations</div>
+      <div className="p-3 text-sm">
+        <p className="mb-3 text-muted-foreground">Teaching examples only. Assess injury depth using clinical findings and serial examination rather than appearance alone.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {images.map((image) => (
+            <figure key={image.source} className="overflow-hidden rounded-lg border-2 border-emerald-700 p-2">
+              <div className="mb-2 flex justify-between text-[10px] font-bold uppercase tracking-wider"><span>{image.kind}</span><span>GP ATLAS</span></div>
+              <a href={image.source} target="_blank" rel="noopener noreferrer">
+                <img src={image.src} alt={image.title} loading="lazy" referrerPolicy="no-referrer" className="max-h-72 w-full rounded bg-white object-contain" />
+              </a>
+              <figcaption className="mt-2 space-y-1">
+                <p className="font-semibold">{image.title}</p><p>{image.caption}</p>
+                <p className="text-xs text-muted-foreground">{image.author} · <a href={image.source} target="_blank" rel="noopener noreferrer" className="underline">Source / original image</a> · <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{image.license}</a> · Image unmodified; display frame only.</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        {links.length > 0 && <div className="mt-3 space-y-2">{links.map((link) => <p key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{link.title}</a><span className="block text-xs text-muted-foreground">{link.credit}</span></p>)}</div>}
+      </div>
+    </section>
+  );
+}
+
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
 export const Route = createFileRoute("/c/$num")({
@@ -156,6 +186,8 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
             </div>
           </section>
         )}
+
+        <ConditionClinicalImages sheet={c} />
 
         <div className="grid gap-3 md:grid-cols-2">
           <Box title="Key features" color="blue"><L items={s.keyFeatures} /></Box>
