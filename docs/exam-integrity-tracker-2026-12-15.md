@@ -207,3 +207,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Cover hyperkalaemia, dehydration, respiratory failure, withdrawal, torsion, septic arthritis, family violence, postpartum psychosis, paediatric DKA and limb ischaemia.
 - [x] Extend structural checks. Independent physician review remains pending.
 - [ ] Confirm inventory, audit, tests and build for this batch.
+
+## Batch 19 continuation
+
+- [x] Add specific marking and references for STAMPS-025 through 029 covering heat stroke, asthma, paediatric sepsis, hyperkalaemia and snake envenomation.
+- [x] Extend structural checks through STAMPS-029.
+- [ ] Confirm inventory, audit, tests and build for batches 18 and 19.
+- [ ] Continue remaining cases and obtain independent physician review.
