@@ -21,6 +21,11 @@ jobs:
         with:
           name: kfp-review-queue
           path: ${{ runner.temp }}/kfp-review-queue.json
+      - run: node scripts/export-cbd-pesci-review-queue.mjs > "$RUNNER_TEMP/cbd-pesci-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbd-pesci-review-queue
+          path: ${{ runner.temp }}/cbd-pesci-review-queue.json
       - run: node scripts/audit-exam-integrity.mjs
       - run: bun run test
       - run: bun run build
