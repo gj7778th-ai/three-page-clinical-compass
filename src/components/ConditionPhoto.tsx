@@ -13,6 +13,42 @@ const original = "https://upload.wikimedia.org/wikipedia/commons/";
 const preview = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 
 const photos: Partial<Record<number, Photo>> = {
+  4836: {
+    clue: "Map the discolouration against the proximal fold. At follow-up, look for clear new nail behind the stain.",
+    image: original + "8/80/Subungal_hematoma_of_the_finger.jpg",
+    source: commons + "Subungal_hematoma_of_the_finger.jpg",
+    credit: "Callaleo · Wikimedia Commons · CC BY-SA 4.0",
+    licence: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  4837: {
+    clue: "Compare the width of each band at its base and tip. Look for irregular lines, fold pigmentation and damage to the plate.",
+    source: "https://dermnetnz.org/topics/melanoma-of-the-nail-unit",
+    credit: "DermNet · Nail unit melanoma photographs",
+  },
+  4838: {
+    clue: "Trace the depression in the nail back to the cyst on the left index finger. Pressure on the matrix can change the shape of the growing nail.",
+    image: original + "0/05/Myxoid-cyst-left-index.jpg",
+    source: commons + "Myxoid-cyst-left-index.jpg",
+    credit: "Huge Bananas · Wikimedia Commons · CC BY-SA 3.0",
+    licence: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  4839: {
+    clue: "Look for focal elevation of the nail. A firm fixed mass underneath warrants radiographs to assess the distal phalanx.",
+    image: original + "a/a7/Subungual_exostosis_02.JPG",
+    source: commons + "Subungual_exostosis_02.JPG",
+    credit: "Jmarchn · Wikimedia Commons · CC BY-SA 3.0",
+    licence: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  4840: {
+    clue: "Look for a subtle focal colour change. Ask whether the most painful point corresponds to it and whether cold triggers the pain.",
+    source: "https://dermnetnz.org/topics/glomus-tumour",
+    credit: "DermNet · Glomus tumour photographs",
+  },
+  4841: {
+    clue: "Follow the transverse ridges towards the damaged cuticle. Compare their direction with the branching pattern of median canaliform dystrophy.",
+    source: "https://dermnetnz.org/topics/habit-tic-deformity",
+    credit: "DermNet · Habit-tic nail photographs",
+  },
   4828: {
     clue: "Trace the net-like pigmentation on the right leg. Ask where the heat source sat in relation to the skin.",
     image: original + "e/e3/Erythema_ab_igne%2C_right_leg.jpg",
