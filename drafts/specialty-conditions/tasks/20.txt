@@ -1,0 +1,538 @@
+Write 6 condition records for the specialty chapter "Clinical Toxicology" of an Australian general practice reference.
+The file must begin with the single line '# DOMAIN: Clinical Toxicology', then a blank line, then the records in the order given. Nothing else (no commentary, no code fences).
+
+=== RECORD FORMAT AND RULES ===
+# Record format for Part 5 specialty monographs (scripts/specialty-conditions/*.txt)
+
+One record per condition. First line is the header exactly as given (`## new | Title | Subcategory` or `## <existing number>`).
+Then one line per field, `KEY: value`. List fields separate entries with ` ; ` (space semicolon space). Never use a semicolon
+inside an entry. No blank lines inside a record; one blank line between records. Plain text only, no markdown.
+
+Fields (all required unless marked optional):
+SYN: every other name, eponym and common abbreviation of the condition (optional only when none exist)
+DEF: definition, one or two full sentences (at least 80 characters)
+EPI: epidemiology in Australia where known: who, how common, age and sex pattern, setting. Do not invent figures; say "uncommon", "common in ..." when no figure is certain.
+RISK: at least 4 risk factors
+CAUSE: at least 2 causes or mechanisms of injury or exposure (not a copy of RISK)
+CLASS: optional, repeatable. `Name of classification: item ; item ; item` (grades, types or stages)
+PATH: pathophysiology or relevant anatomy, one to three sentences
+FEAT: at least 5 cardinal clinical features
+RED: at least 2 red flags with what each means
+OPEN: repeatable, at least 3. `What the patient says => what to ask next => what a yes points to` (adaptive opening questions)
+HX: at least 6 discriminating history questions, each naming what it helps separate or which risk it uncovers
+EX: at least 4. `Examination technique: positive finding and what it means` (always a colon)
+IX: at least 3. `Named test => likely result and how it changes the plan`. Each test separately. Say when no test is needed.
+DDX: at least 6 differentials covering common, uncommon, rare, masquerade and not-to-miss causes. `Diagnosis — distinguishing clue`
+GP: at least 4 steps of immediate and first-line management in Australian general practice, in order
+HOSP: hospital or specialist treatment
+NONDRUG: non-drug measures
+HOME: home care and self-care
+DRUG: repeatable; list EVERY medicine class used for the condition (generic names only, no brand names except vaccines).
+  `Medicine and indication | V | adverse effects | contraindications and cautions (include pregnancy, children, kidney or liver disease when relevant) | interactions | monitoring`
+  The dose cell is always the single letter V (doses are added only after checking against Therapeutic Guidelines or the Australian Medicines Handbook).
+  Omit DRUG lines entirely only when no medicine has a role.
+PREV: prevention
+SCREEN: screening, case finding or opportunistic checks relevant to the condition (who, with what)
+CARE: chronic disease or team care planning, recall, work or sport return planning, fitness-to-drive or fitness-for-duty where relevant
+IMM: immunisation relevant to the condition (optional; omit when none)
+POP: population health: notifiable status, reporting duties, registries, at-risk groups including Aboriginal and Torres Strait Islander peoples, rural and remote, occupational or environmental exposure control
+COMP: at least 2 complications
+REF: at least 2 referral thresholds stating urgency (emergency, same day, routine) and to whom
+FU: at least 2 follow-up points with intervals where a sensible interval exists
+SAFE: safety-net advice: what should bring the patient back or to emergency
+EDU: at least 3 patient education points
+CLOSE: optional closing questions to end the consultation (ideas, concerns, expectations, check understanding)
+SCRIPT: a short plain-language explanation spoken to the patient (at least 40 characters), specific to this condition
+SRC: at least 2 source keys from the source list supplied, chosen because they really cover this topic. Never a URL, never a source not on the list.
+X: optional cross-links: `C<number>` for a related monograph or `EMG-<number>` for an emergency sheet, only from the lists supplied
+Q: repeatable, exactly 2 per record. `Stem | correct answer | wrong | wrong | wrong | wrong | explanation`
+  Stem: 45 to 90 words, an original clinical case with a named patient (first name), age, setting, findings, ending in one question.
+  Rotate the task: diagnosis, next investigation, immediate management, long-term management or advice. The title must not appear in the stem.
+  Five options of similar length and type, all plausible; the explanation says why the answer is right and why the nearest distractor is wrong.
+
+Rules
+- Australian practice and spelling. Write for a general practitioner. Full words rather than abbreviations (write the full term, abbreviation in SYN only).
+- No numbers followed by mg, mcg, micrograms, g/kg, mL, units or IU anywhere (the checker rejects them). Describe treatment by medicine name and route only.
+- Every statement must be standard, well-established clinical knowledge. When unsure, leave it out. Do not cite guidelines by name in the text; sources go only in SRC.
+- Nothing generic: every entry must be specific to this condition. Do not repeat the same sentence in two fields.
+- Emergencies: GP starts with calling 000 or urgent transfer when appropriate. Administrative, behavioural and non-injury topics do not get ABCDE.
+- For occupational topics include work-relatedness history (latency, co-workers affected, improvement away from work), monitoring and the hierarchy of controls.
+
+=== EXAMPLE OF THE LINE LAYOUT (an older, shorter record; yours must meet the fuller minimums above, include OPEN, CAUSE, SCREEN, CARE, POP lines, use V for every dose, and have two questions of 45-90 words with five options) ===
+## new | Acute mountain sickness | Altitude illness
+SYN: AMS ; altitude sickness
+DEF: Acute mountain sickness is a syndrome of headache with nausea, fatigue, dizziness or poor sleep that develops within about 2 to 12 hours of ascent to altitude, usually above 2,500 metres, in a person who has not acclimatised.
+EPI: Affects roughly a quarter of people sleeping above 2,500 metres and more with faster or higher ascent; fitness is not protective and children are affected at similar rates to adults.
+RISK: Rapid ascent, including flying to a high destination ; High sleeping altitude ; Previous altitude illness ; Residence at low altitude ; Exertion on arrival ; Alcohol and sedatives
+PATH: Hypobaric hypoxia causes cerebral vasodilation and mild vasogenic oedema; inadequate ventilatory acclimatisation and fluid retention contribute.
+FEAT: Headache ; Nausea, vomiting or loss of appetite ; Fatigue and weakness ; Dizziness ; Poor sleep ; Onset on the first or second day at a new altitude
+RED: Ataxia on heel-toe walking ; Confusion, drowsiness or behaviour change ; Breathlessness at rest or cough ; Symptoms worsening despite rest at the same altitude
+HX: Ascent profile and sleeping altitudes ; Timing of symptoms ; Previous altitude illness ; Medicines and alcohol ; Fluid intake and other illness
+EX: Heel-toe walking and mental state ; Respiratory rate, saturation and chest ; Temperature and hydration ; Lake Louise score
+IX: Clinical diagnosis with the Lake Louise score => Headache plus other symptoms after recent ascent ; Pulse oximetry => Low for altitude adds concern but does not make the diagnosis
+DDX: Dehydration ; Exhaustion ; Hangover ; Migraine ; Carbon monoxide exposure from stoves ; Viral illness ; Hypothermia ; High-altitude cerebral oedema
+GP: Stop ascent and rest at the same altitude until symptoms resolve ; Give simple analgesia and an antiemetic if needed ; Consider acetazolamide for treatment of moderate symptoms ; Descend if symptoms do not improve in a day or worsen ; Never ascend with symptoms and never leave an affected person alone
+HOSP: Rarely needed; oxygen where available relieves symptoms; evacuation if progression to cerebral or pulmonary oedema
+NONDRUG: Rest, fluids to thirst, avoid alcohol and sedatives
+HOME: At altitude: rest day, light food, fluids and reassessment by a companion
+DRUG: Acetazolamide for treatment | 250 mg twice a day in adults @yb-altitude | Paraesthesia, altered taste, frequent urination | Sulfonamide allergy needs individual assessment; avoid in pregnancy unless advised, severe kidney or liver disease | Other diuretics, high-dose aspirin | Symptoms
+DRUG: Acetazolamide for prevention | 125 mg twice a day in adults, started the day before ascent @yb-altitude | As above | As above | As above | Trial before travel is sometimes advised
+DRUG: Paracetamol or ibuprofen for headache | V | Gastrointestinal upset with ibuprofen | Usual cautions | Usual interactions | Not routine
+PREV: Gradual ascent: above 3,000 metres raise sleeping altitude by no more than about 500 metres a night with a rest day every 1,000 metres ; Spend two to three nights at intermediate altitude first ; Preventive medicine for moderate or high-risk itineraries
+COMP: High-altitude cerebral oedema ; High-altitude pulmonary oedema ; Trip failure and risky descents
+REF: Travel medicine or altitude-experienced doctor before high-risk trips or after previous severe illness ; Emergency evacuation for any red flag
+FU: Review after the trip to plan future ascents ; Review tolerance of preventive medicine
+SAFE: Loss of balance, confusion or breathlessness at rest means descend now
+EDU: A headache at altitude is altitude illness until proven otherwise ; Going higher with symptoms is the main cause of deaths ; Fitness does not protect
+SCRIPT: Your symptoms mean your body has not yet adjusted to the height. Stay where you are until you feel well. If you become unsteady, confused or breathless at rest, you must go down straight away, day or night.
+SRC: yb-altitude ; yb-pretravel ; smartraveller
+Q: A 31-year-old trekker flies to a town at 3,500 metres and the next morning has a throbbing headache, nausea and poor sleep. She walks heel to toe normally and is not breathless at rest. Her group plans to climb 600 metres higher today. What is the most appropriate advice? | Rest at the current altitude until symptoms resolve and do not ascend | Continue the ascent slowly with extra water | Take a sleeping tablet and continue | Descend immediately by helicopter | Ascend but turn back if a cough develops | Mild acute mountain sickness is managed by halting ascent and symptomatic treatment; ascending with symptoms risks cerebral oedema, and sedatives depress breathing.
+
+=== SOURCE KEYS YOU MAY USE IN SRC (key = publisher: title) ===
+yb = CDC: CDC Yellow Book: Health Information for International Travel (table of contents)
+yb-pretravel = CDC: CDC Yellow Book: The pre-travel consultation
+yb-altitude = CDC: CDC Yellow Book: High-altitude travel and altitude illness
+yb-malaria = CDC: CDC Yellow Book: Malaria
+casa67 = Civil Aviation Safety Authority: Part 67 of the Civil Aviation Safety Regulations: Medical
+casa-dame = Civil Aviation Safety Authority: Aviation medicals and medical certificates
+casa-fatigue = Civil Aviation Safety Authority: Fatigue management
+spums = South Pacific Underwater Medicine Society: SPUMS full diving medical
+anzcor-marine = ANZCOR: Guideline 9.4.5: First aid management of marine envenomation
+anzcor-snake = ANZCOR: Guideline 9.4.1: First aid management of Australian snake bite
+anzcor-spider = ANZCOR: Guideline 9.4.2: First aid management of spider bite
+anzcor-tick = ANZCOR: Guideline 9.4.3: Envenomation from tick bites and bee, wasp and ant stings
+anzcor-pit = ANZCOR: Guideline 9.4.8: Envenomation, pressure immobilisation technique
+anzcor-anaph = ANZCOR: Guideline 9.2.7: First aid management of anaphylaxis
+anzcor-heat = ANZCOR: Guideline 9.3.4: Heat induced illness (hyperthermia)
+anzcor-cold = ANZCOR: Guideline 9.3.3: First aid management of hypothermia and cold-related injuries
+anzcor-drown = ANZCOR: Guideline 9.3.2: Resuscitation in drowning
+anzcor-dive = ANZCOR: Guideline 9.3.5: First aid and resuscitation for divers who have breathed compressed gas
+anzcor-poison = ANZCOR: Guideline 9.5.1: First aid management of poisoning
+anzcor-opioid = ANZCOR: Guideline 9.5.2: First aid management of suspected opioid overdose
+anzcor-head = ANZCOR: Guideline 9.1.4: Head injury
+silver = Aged Care Quality and Safety Commission: RACGP aged care clinical guide (Silver Book), Part A: Common clinical conditions in aged care
+racgp-silver = RACGP: RACGP aged care clinical guide (Silver Book)
+ascia-anaph = ASCIA: Anaphylaxis resources for health professionals, including the acute management guideline
+ascia-tick = ASCIA: Tick allergy
+ascia-insect = ASCIA: Insect allergy: bites and stings
+aih = Australian Government Department of Health: Australian Immunisation Handbook
+aih-rabies = Australian Immunisation Handbook: Rabies and other lyssaviruses
+aih-tetanus = Australian Immunisation Handbook: Tetanus
+aih-flu = Australian Immunisation Handbook: Influenza (flu)
+aih-pertussis = Australian Immunisation Handbook: Pertussis (whooping cough)
+aih-measles = Australian Immunisation Handbook: Measles
+aih-varicella = Australian Immunisation Handbook: Varicella (chickenpox)
+aih-hepa = Australian Immunisation Handbook: Hepatitis A
+aih-hepb = Australian Immunisation Handbook: Hepatitis B
+aih-mening = Australian Immunisation Handbook: Meningococcal disease
+aih-qfever = Australian Immunisation Handbook: Q fever
+aih-covid = Australian Immunisation Handbook: COVID-19
+aih-tb = Australian Immunisation Handbook: Tuberculosis
+aih-travel = Australian Immunisation Handbook: Vaccination for international travellers
+aih-occ = Australian Immunisation Handbook: Vaccination for people at occupational risk
+songs = Communicable Diseases Network Australia: Series of National Guidelines (SoNGs) for public health units
+notifiable = Australian Government Department of Health: List of nationally notifiable diseases
+rch-snake = Royal Children's Hospital Melbourne: Clinical practice guideline: Snakebite
+rch-funnel = Royal Children's Hospital Melbourne: Clinical practice guideline: Spider bite, big black spider
+rch-paracetamol = Royal Children's Hospital Melbourne: Clinical practice guideline: Paracetamol poisoning
+rch-iron = Royal Children's Hospital Melbourne: Clinical practice guideline: Iron poisoning
+rch-poison = Royal Children's Hospital Melbourne: Clinical practice guideline: Poisoning, acute guidelines for initial management
+rch-corrosive = Royal Children's Hospital Melbourne: Clinical practice guideline: Corrosives, caustic poisoning
+rch-ethanol = Royal Children's Hospital Melbourne: Clinical practice guideline: Ethanol poisoning
+rch-drowning = Royal Children's Hospital Melbourne: Clinical practice guideline: Drowning
+rch-sepsis = Royal Children's Hospital Melbourne: Clinical practice guideline: Sepsis, assessment and management
+rch-headinj = Royal Children's Hospital Melbourne: Clinical practice guideline: Head injury
+rch-cellulitis = Royal Children's Hospital Melbourne: Clinical practice guideline: Cellulitis and other bacterial skin infections
+rch-gastro = Royal Children's Hospital Melbourne: Clinical practice guideline: Gastroenteritis
+rch-anaph = Royal Children's Hospital Melbourne: Clinical practice guideline: Anaphylaxis
+rch-returned = Royal Children's Hospital Melbourne: Clinical practice guideline: Fever in the recently returned traveller
+rch-bites = Royal Children's Hospital Melbourne: Clinical practice guideline: Animal and human bites
+rch-needle = Royal Children's Hospital Melbourne: Clinical practice guideline: Community acquired needle stick injury
+rch-malaria = Royal Children's Hospital Melbourne: Clinical practice guideline: Malaria
+rch-benzo = Royal Children's Hospital Melbourne: Clinical practice guideline: Benzodiazepine poisoning
+rch-toxidromes = Royal Children's Hospital Melbourne: Clinical practice guideline: Toxidromes
+nswpic = NSW Poisons Information Centre: Poisons Information Centre, 13 11 26 (all Australian states and territories)
+austin-tox = Austin Health: Clinical toxicology guidelines
+tg = Therapeutic Guidelines Limited: Therapeutic Guidelines (subscription; not opened, use to verify every medicine and dose)
+amh = Australian Medicines Handbook: Australian Medicines Handbook (subscription; not opened, use to verify every medicine and dose)
+redbook = RACGP: Guidelines for preventive activities in general practice (Red Book)
+racgp-smoking = RACGP: Supporting smoking cessation: a guide for health professionals
+racgp-dod = RACGP: Prescribing drugs of dependence in general practice
+palliaged = palliAGED: Palliative care aged care evidence
+caresearch = CareSearch: Palliative care knowledge network
+acsqhc-delirium = Australian Commission on Safety and Quality in Health Care: Delirium Clinical Care Standard
+acsqhc-sepsis = Australian Commission on Safety and Quality in Health Care: Sepsis Clinical Care Standard
+acsqhc-falls = Australian Commission on Safety and Quality in Health Care: Falls prevention
+acsqhc-opioid = Australian Commission on Safety and Quality in Health Care: Opioid Analgesic Stewardship in Acute Pain Clinical Care Standard
+swa-silica = Safe Work Australia: Crystalline silica and silicosis
+swa-noise = Safe Work Australia: Noise
+swa-psych = Safe Work Australia: Mental health and psychosocial hazards at work
+swa-fatigue = Safe Work Australia: Fatigue
+swa-manual = Safe Work Australia: Lifting, pushing and pulling (manual handling)
+swa-derm = Safe Work Australia: Hazardous chemicals
+asthma = National Asthma Council Australia: Australian Asthma Handbook
+ashm-pep = ASHM: Australian post-exposure prophylaxis guidelines
+ashm-hiv = ASHM: HIV resources for clinicians
+hepb = ASHM: Hepatitis B for primary care
+concussion = Australian Sports Commission: Concussion in sport Australia
+ais-reds = Australian Institute of Sport: Position statements (including relative energy deficiency in sport)
+sma-heat = Sports Medicine Australia: Hot weather guidelines
+nsw-qfever = NSW Health: Q fever fact sheet
+nsw-lepto = NSW Health: Leptospirosis fact sheet
+nsw-psitt = NSW Health: Psittacosis (ornithosis) fact sheet
+nsw-bruc = NSW Health: Brucellosis fact sheet
+nsw-ablv = NSW Health: Rabies and Australian bat lyssavirus infection fact sheet
+nsw-mould = NSW Health: Mould fact sheet
+nsw-smoke = NSW Health: Bushfire smoke and health
+nsw-heat = NSW Health: Hot weather and heatwaves
+nsw-lead = NSW Health: Lead exposure in children and adults
+nsw-giardia = NSW Health: Giardiasis fact sheet
+nsw-crypto = NSW Health: Cryptosporidiosis fact sheet
+nsw-fireant = National Fire Ant Eradication Program: Fire ants: identification, reporting and first aid
+nhmrc-lead = NHMRC: Managing individual exposure to lead in Australia: a guide for health practitioners
+nhmrc-alcohol = NHMRC: Australian guidelines to reduce health risks from drinking alcohol
+alcohol-tx = University of Sydney / Australian Government: Guidelines for the treatment of alcohol problems
+naloxone = Australian Government Department of Health: Take Home Naloxone program
+arpansa-uv = ARPANSA: Ultraviolet radiation index
+cancer-sun = Cancer Council Australia: Sun safety
+smartraveller = Australian Government Smartraveller: Travel health
+continence = Continence Health Australia: Continence resources for health professionals
+dementia = Dementia Australia: Dementia information and support
+apvma = Australian Pesticides and Veterinary Medicines Authority: Agricultural and veterinary chemical regulator
+healthdirect-jet = Healthdirect Australia: Jet lag
+healthdirect-motion = Healthdirect Australia: Motion sickness
+healthdirect-sunburn = Healthdirect Australia: Sunburn
+gambling = Gambling Help Online: Gambling Help Online, 1800 858 858
+quit = Quit: Quit: stopping smoking and vaping
+tb = Australian Government Department of Health: Tuberculosis (TB)
+dengue = Australian Government Department of Health: Dengue virus infection
+malaria-au = Australian Government Department of Health: Malaria
+strongy = Australian Government Department of Health: Strongyloidiasis
+ranzcog-travel = RANZCOG: Travelling during pregnancy
+stiguide = ASHM: Australian STI management guidelines for use in primary care
+bts-air = British Thoracic Society (United Kingdom): Clinical statement on air travel for passengers with respiratory disease
+
+=== EXISTING MONOGRAPHS YOU MAY CROSS-LINK WITH X: C<number> ===
+C1533 Leptospirosis
+C1561 Meningococcal Disease
+C1565 Pertussis
+C1619 Japanese encephalitis
+C1664 Cryptosporidiosis
+C1666 Hepatitis A
+C1677 Typhoid fever (enteric fever)
+C1690 Pulmonary tuberculosis
+C1697 Amoebiasis
+C1699 Ascariasis
+C1705 Enterobiasis
+C1708 Hookworm Infection
+C1712 Malaria
+C1718 Schistosomiasis
+C1719 Strongyloidiasis
+C1721 Taenia solium (taeniasis and cysticercosis)
+C1735 Giardiasis
+C1740 Toxoplasmosis
+C1756 Influenza
+C1793 Bartonella (cat scratch disease)
+C1794 Brucellosis
+C1799 Dengue fever
+C1820 Psittacosis
+C1821 Q Fever
+C1825 Scrub typhus (Orientia tsutsugamushi)
+C1841 Hepatitis B
+C1853 Measles
+C249 Acetaminophen Toxicity
+C254 Carbon Monoxide Poisoning
+C273 Opioid Overdose
+C275 Organophosphate Poisoning
+C2878 Acute Compartment Syndrome
+C2881 Chronic Exertional Compartment Syndrome
+C2885 Crush injury
+C2903 Scaphoid Fracture
+C2907 Tibial stress fracture
+C2933 Ankle Sprain (Lateral Ligament Injury)
+C2936 Plantar Fasciitis
+C2943 Carpal Tunnel Syndrome (CTS)
+C2960 Anterior Cruciate Ligament (ACL) Tear
+C2963 Meniscal Tear
+C2967 Posterior Cruciate Ligament (PCL) Tear
+C3005 Osgood-Schlatter Disease
+C3024 Rotator Cuff Tear
+C3091 Noise-Induced Hearing Loss (NIHL)
+C3117 Barotrauma (Otitic Barotrauma)
+C3437 Sever's disease
+C3666 Asbestosis
+C3670 Coal Workers' Pneumoconiosis (CWP)
+C3671 Hypersensitivity pneumonitis (HP)
+C3672 Pneumoconiosis (Silicosis)
+C3896 Achilles tendinopathy
+C3908 Iliotibial band syndrome
+C4558 Acute HIV infection
+C4566 Hydatid disease and echinococcosis
+C4569 Exertional rhabdomyolysis
+C4571 Exercise-induced bronchoconstriction
+C4572 Anabolic-androgenic steroid use
+C4574 Patellar tendinopathy
+C4577 Heat exhaustion
+C4579 Overtraining syndrome
+C4592 Concussion
+C4613 Cancer Pain Management
+C4631 Cannabis hyperemesis syndrome
+C4634 Nicotine vaping dependence
+C4636 Alcohol use disorder
+C4637 Alcohol withdrawal syndrome
+C4646 Methamphetamine use disorder
+C4647 Stimulant-induced psychosis
+C4649 Benzodiazepine dependence
+C4650 GHB toxicity and withdrawal
+C4652 Cannabis use disorder
+C4653 Synthetic cannabinoid toxicity
+C4654 Gambling disorder
+C4655 Gaming disorder
+C574 Cellulitis
+C618 Scabies
+C645 Pressure ulcer (decubitus ulcer)
+C666 Contact dermatitis
+C829 Rabies exposure (post-exposure prophylaxis indication)
+C905 Salicylate toxicity
+
+=== EMERGENCY SHEETS YOU MAY CROSS-LINK WITH X: EMG-<number> ===
+EMG-001 Sudden collapse in the practice waiting room
+EMG-002 Adult cardiac arrest (VF/pulseless VT) in the surgery
+EMG-003 Child found unresponsive and not breathing
+EMG-004 Newborn not breathing after unexpected birth in the practice
+EMG-005 Anaphylaxis after a vaccination
+EMG-006 Refractory anaphylaxis not responding to adrenaline
+EMG-007 Choking adult
+EMG-008 Choking infant or child
+EMG-009 Severe acute asthma in an adult
+EMG-010 Severe acute asthma in a child
+EMG-011 Croup with stridor at rest
+EMG-012 Tension pneumothorax
+EMG-013 Acute chest pain – suspected acute coronary syndrome
+EMG-014 Symptomatic bradycardia or heart block
+EMG-015 Unstable tachyarrhythmia
+EMG-016 Acute pulmonary oedema
+EMG-017 Suspected pulmonary embolism
+EMG-018 Shock – hypotensive, cold and clammy patient
+EMG-019 Major haemorrhage from a wound
+EMG-020 Upper gastrointestinal bleeding
+EMG-021 Sepsis in an adult
+EMG-022 Febrile child with a non-blanching rash (suspected meningococcal disease)
+EMG-023 Acute stroke or TIA
+EMG-024 Sudden severe headache (suspected subarachnoid haemorrhage)
+EMG-025 Convulsive status epilepticus in an adult
+EMG-026 Seizure in a child (including febrile convulsion)
+EMG-027 Severe hypoglycaemia
+EMG-028 Diabetic ketoacidosis
+EMG-029 Hyperosmolar hyperglycaemic state
+EMG-030 Acute adrenal crisis
+EMG-031 Acute severe abdominal pain in an adult
+EMG-032 Suspected ruptured abdominal aortic aneurysm
+EMG-033 Suspected ectopic pregnancy
+EMG-034 Postpartum haemorrhage
+EMG-035 Eclampsia and severe pre-eclampsia
+EMG-036 Seriously unwell infant (floppy, poor feeding, mottled)
+EMG-037 Opioid overdose
+EMG-038 Snake bite
+EMG-039 Acute suicidal crisis in the consulting room
+EMG-040 Acute behavioural disturbance and aggression
+EMG-041 Sudden painful red eye or sudden loss of vision
+EMG-042 Chemical injury to the eye
+EMG-043 Severe epistaxis
+EMG-044 Testicular torsion
+EMG-045 Acute urinary retention
+EMG-046 Head injury
+EMG-047 Burns
+EMG-048 Heat stroke
+EMG-049 Hypothermia
+EMG-050 Telephone call reporting an emergency to reception
+EMG-051 Collapse at the gym or sports field
+EMG-052 Pregnant woman in cardiac arrest
+EMG-053 Arrest after drowning or near-drowning
+EMG-054 Post-resuscitation care awaiting ambulance
+EMG-055 Suspected opioid-related arrest
+EMG-056 Angioedema on an ACE inhibitor
+EMG-057 Child with food anaphylaxis at a party
+EMG-058 Insect sting anaphylaxis
+EMG-059 Biphasic anaphylaxis returning hours later
+EMG-060 Choking infant
+EMG-061 Inhaled foreign body in a toddler
+EMG-062 Tracheostomy blockage or dislodgement
+EMG-063 Acute epiglottitis or supraglottitis
+EMG-064 Post-tonsillectomy bleed
+EMG-065 Life-threatening asthma in a child
+EMG-066 Acute exacerbation of COPD with drowsiness
+EMG-067 Spontaneous pneumothorax
+EMG-068 Suspected tension pneumothorax
+EMG-069 Massive pulmonary embolism
+EMG-070 Panic with hyperventilation versus organic breathlessness
+EMG-071 STEMI in a rural practice
+EMG-072 Suspected aortic dissection
+EMG-073 Symptomatic bradycardia and heart block
+EMG-074 Fast atrial fibrillation with instability
+EMG-075 Supraventricular tachycardia
+EMG-076 Broad-complex tachycardia
+EMG-077 Acute pericarditis with tamponade signs
+EMG-078 Chest pain after cocaine or stimulants
+EMG-079 Ruptured abdominal aortic aneurysm
+EMG-080 Major bleeding on anticoagulants
+EMG-081 Upper GI bleed with shock
+EMG-082 Massive haemorrhage from a wound
+EMG-083 Heavy menstrual bleeding with collapse
+EMG-084 Neutropenic fever after chemotherapy
+EMG-085 Febrile infant under three months
+EMG-086 Necrotising fasciitis
+EMG-087 Toxic shock syndrome
+EMG-088 Splenectomised patient with fever
+EMG-089 Febrile returned traveller (malaria)
+EMG-090 Transient ischaemic attack in the surgery
+EMG-091 Thunderclap headache (subarachnoid haemorrhage)
+EMG-092 Acute spinal cord compression
+EMG-093 Cauda equina syndrome
+EMG-094 Guillain-Barré syndrome with rising weakness
+EMG-095 Myasthenic crisis
+EMG-096 Acute delirium in an older person
+EMG-097 First seizure in an adult
+EMG-098 Febrile convulsion in a toddler
+EMG-099 Seizure in pregnancy
+EMG-100 Alcohol withdrawal seizure
+EMG-101 Euglycaemic ketoacidosis on an SGLT2 inhibitor
+EMG-102 Adrenal crisis
+EMG-103 Severe hyperkalaemia on a blood result
+EMG-104 Severe hyponatraemia
+EMG-105 Hypercalcaemia with confusion
+EMG-106 Thyroid storm
+EMG-107 Myxoedema coma
+EMG-108 Suspected bowel obstruction
+EMG-109 Acute pancreatitis
+EMG-110 Acute mesenteric ischaemia
+EMG-111 Biliary sepsis (ascending cholangitis)
+EMG-112 Incarcerated hernia
+EMG-113 Intussusception in an infant
+EMG-114 Pyloric stenosis with vomiting baby
+EMG-115 Antepartum haemorrhage
+EMG-116 Pre-eclampsia with severe features
+EMG-117 Shoulder dystocia during unexpected birth
+EMG-118 Cord prolapse
+EMG-119 Hyperemesis gravidarum with dehydration
+EMG-120 Reduced fetal movements
+EMG-121 Severe croup
+EMG-122 Bronchiolitis with apnoea
+EMG-123 Dehydrated child with gastroenteritis
+EMG-124 Non-blanching rash in a child
+EMG-125 Neonatal jaundice in the first day
+EMG-126 Kawasaki disease
+EMG-127 Brief resolved unexplained event (BRUE)
+EMG-128 Major trauma on a rural road
+EMG-129 Head injury on an anticoagulant
+EMG-130 Suspected cervical spine injury
+EMG-131 Chest trauma with rib fractures
+EMG-132 Open fracture
+EMG-133 Compartment syndrome
+EMG-134 Major burns
+EMG-135 Electrical burn
+EMG-136 Dog bite to the face of a child
+EMG-137 Amputated finger
+EMG-138 Penetrating eye or globe injury
+EMG-139 Paracetamol overdose
+EMG-140 Tricyclic antidepressant overdose
+EMG-141 Serotonin syndrome
+EMG-142 Neuroleptic malignant syndrome
+EMG-143 Lithium toxicity
+EMG-144 Organophosphate poisoning
+EMG-145 Funnel-web spider bite
+EMG-146 Red-back spider bite
+EMG-147 Box jellyfish sting
+EMG-148 Button battery ingestion in a child
+EMG-149 Carbon monoxide poisoning
+EMG-150 Heat stroke in an outdoor worker
+EMG-151 Accidental hypothermia
+EMG-152 Lightning strike
+EMG-153 Diving decompression illness
+EMG-154 Acute angle-closure glaucoma
+EMG-155 Central retinal artery occlusion
+EMG-156 Chemical eye burn
+EMG-157 Retinal detachment
+EMG-158 Orbital cellulitis
+EMG-159 Posterior epistaxis
+EMG-160 Peritonsillar abscess (quinsy)
+EMG-161 Avulsed permanent tooth
+EMG-162 Sudden sensorineural hearing loss
+EMG-163 Ludwig angina
+EMG-164 Priapism
+EMG-165 Paraphimosis
+EMG-166 Fournier gangrene
+EMG-167 Obstructed infected kidney
+EMG-168 Acute suicidal crisis
+EMG-169 Acute psychosis with agitation
+EMG-170 Severe alcohol withdrawal
+EMG-171 Acute stimulant intoxication
+EMG-172 Patient threatening violence in the practice
+EMG-173 Child with suspected non-accidental injury
+EMG-174 Disclosure of intimate partner violence with immediate danger
+EMG-175 Sexual assault presentation
+EMG-176 Older person with suspected abuse
+EMG-177 Telephone call reporting chest pain
+EMG-178 Needlestick injury to staff
+EMG-179 Fire or power failure during a procedure
+EMG-180 Vasovagal collapse after a procedure
+EMG-181 Local anaesthetic systemic toxicity
+EMG-182 Deteriorating patient awaiting ambulance
+EMG-183 Crush injury and suspected crush syndrome
+EMG-184 High-risk human or cat bite, including clenched-fist injury
+EMG-185 Tick bite with suspected allergy or paralysis
+EMG-186 Bluebottle, stonefish or stingray envenomation
+EMG-187 Blue-ringed octopus or cone shell envenomation
+EMG-188 Undifferentiated poisoning or unknown overdose
+EMG-189 Multiple magnet ingestion in a child
+EMG-190 Postpartum psychosis with immediate safety concerns
+EMG-191 Suspected unstable pelvic fracture with haemorrhage
+EMG-192 Acute traumatic shoulder dislocation with neurovascular risk
+EMG-193 Australian bat lyssavirus or overseas rabies exposure
+EMG-194 Irukandji syndrome following jellyfish exposure
+EMG-195 Caustic or corrosive substance exposure
+EMG-196 Hydrocarbon aspiration or essential oil poisoning
+EMG-197 Suspected iron tablet poisoning
+EMG-198 Suspected salicylate toxicity
+EMG-199 Sulfonylurea-associated recurrent hypoglycaemia
+EMG-200 Non-fatal strangulation with possible occult neck injury
+EMG-201 Medically unstable eating disorder
+EMG-202 Acute mania with impaired judgement or immediate risk
+EMG-203 Atraumatic anterior temporomandibular joint dislocation
+EMG-204 Native or prosthetic hip dislocation
+EMG-205 Tibiofemoral knee dislocation including spontaneous reduction
+EMG-206 Acute lateral patellar dislocation
+EMG-207 Ankle fracture-dislocation with threatened skin or neurovascular compromise
+EMG-208 Subtalar dislocation
+EMG-209 Acute elbow dislocation
+EMG-210 Finger or toe dislocation
+EMG-211 Acute traumatic wound or laceration
+EMG-212 Corneal foreign body or abrasion
+EMG-213 Motor vehicle collision: major trauma and stable minor collision
+
+=== THE 6 CONDITIONS ===
+For each: use the header line exactly as shown (for "## new | Title | <subcategory>" replace <subcategory> with a short subchapter name; use the same 2 to 5 subchapter names consistently across this chapter). The seed is a brief earlier draft: keep what is correct, correct what is wrong, and expand it to the full standard. When the header is a number, the catalogue title is given for information; write about that condition.
+
+HEADER: ## new | Iron poisoning | <subcategory>
+CATALOGUE TITLE: Iron poisoning
+SEED: {"definition": "Potential systemic toxicity following significant iron ingestion.", "pathophysiology": "Iron causes GI corrosive injury and systemic mitochondrial dysfunction, leading to acidosis and organ failure.", "riskFactors": ["Children accessing supplements, uncertain exposure or deliberate ingestion."], "features": ["Vomiting, abdominal pain, diarrhoea or GI bleeding; transient apparent improvement can occur."], "redFlags": ["Any potentially significant or uncertain ingestion, shock, acidosis or altered consciousness."], "history": ["Product/formulation, timing, amount if known, co-ingestion and self-harm risk; bring packaging."], "examination": ["ABCDE, perfusion, hydration, mental state and abdominal findings."], "investigations": [{"test": "Timed serum iron with toxicology advice", "finding": "risk"}, {"test": "blood gas/lactate and liver/renal tests", "finding": "systemic toxicity"}, {"test": "imaging only if indicated.", "finding": "Interpret in clinical context and according to indication."}], "differentials": ["Other corrosive/toxic ingestion: exposure", "gastroenteritis: no ingestion", "sepsis: alternative cause."], "management": {"immediate": ["Immediate poison centre 13 11 26 or ED assessment, supportive resuscitation and specialist-directed decontamination/chelation if indicated; no reassurance based solely on transient improvement."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Shock, acidosis, hepatic failure and delayed GI injury."], "referral": ["Urgent suspected significant or uncertain ingestion."], "followUp": ["Hospital-directed monitoring and safe medication storage/mental health support as relevant."]}
+
+HEADER: ## new | Caustic ingestion | <subcategory>
+CATALOGUE TITLE: Caustic ingestion
+SEED: {"definition": "Chemical injury to upper gastrointestinal tract or airway after corrosive ingestion.", "pathophysiology": "Acids and alkalis cause tissue necrosis; injury depth may not match visible oral lesions.", "riskFactors": ["Accidental household exposure, industrial chemicals or intentional ingestion."], "features": ["Oral pain, drooling, dysphagia, vomiting or initially minimal symptoms."], "redFlags": ["Stridor, respiratory distress, inability to swallow, severe pain, shock or significant suspected exposure."], "history": ["Product label, time, route, circumstances and co-exposures; contact poisons centre."], "examination": ["ABCDE, airway, oral injury, breathing and abdominal signs; normal mouth does not exclude deeper damage."], "investigations": [{"test": "Hospital specialist endoscopic assessment when indicated", "finding": "oesophageal injury"}, {"test": "imaging and labs", "finding": "complications."}], "differentials": ["Noncorrosive ingestion: product assessment", "foreign body: obstruction", "aspiration: respiratory symptoms."], "management": {"immediate": ["Immediate PIC 13 11 26 and emergency assessment for significant or symptomatic exposure; protect airway; do not induce vomiting, attempt neutralisation or use charcoal for caustic ingestion."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Perforation, airway oedema, stricture and aspiration."], "referral": ["Urgent significant exposure; emergency airway or systemic symptoms."], "followUp": ["Specialist follow-up for dysphagia/stricture and mental health support if intentional."]}
+
+HEADER: ## new | Sedative poisoning | <subcategory>
+CATALOGUE TITLE: Sedative poisoning
+SEED: {"definition": "Acute CNS depression after sedating medication or substance exposure, often with co-ingestion.", "pathophysiology": "Drug-specific inhibition of CNS activity can impair airway reflexes and ventilation.", "riskFactors": ["Benzodiazepines, hypnotics, alcohol, opioids and other depressants."], "features": ["Drowsiness, ataxia, slurred speech or reduced consciousness."], "redFlags": ["Abnormal breathing, coma, aspiration, hypotension or unknown mixed ingestion."], "history": ["Witness history, medicines, timing, co-ingestants and self-harm risk after stabilization."], "examination": ["ABCDE, ventilation, glucose, pupils, trauma and consciousness."], "investigations": [{"test": "Glucose", "finding": "reversible mimic"}, {"test": "ECG", "finding": "co-ingestion effects"}, {"test": "blood gas if indicated", "finding": "hypoventilation."}], "differentials": ["Opioid overdose: respiratory depression", "hypoglycaemia: low glucose", "head injury/stroke: trauma or focal findings."], "management": {"immediate": ["Emergency airway and ventilation support; PIC/ED advice; consider naloxone for suspected opioid component under protocol; avoid routine flumazenil in unknown/mixed or dependent patients."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Aspiration, hypoxia, trauma and death."], "referral": ["Emergency altered consciousness or significant uncertain ingestion."], "followUp": ["Hospital-directed observation, medication review and psychosocial assessment."]}
+
+HEADER: ## new | Stimulant toxicity | <subcategory>
+CATALOGUE TITLE: Stimulant toxicity
+SEED: {"definition": "Acute sympathomimetic or related toxicity from stimulant exposure.", "pathophysiology": "Excess monoaminergic signalling may cause autonomic activation, hyperthermia and organ injury.", "riskFactors": ["Uncertain products, co-ingestion, exertion and cardiovascular disease."], "features": ["Agitation, tachycardia, hypertension, sweating or hyperthermia."], "redFlags": ["Chest pain, seizure, confusion, severe hyperthermia or arrhythmia."], "history": ["Exposure timing, other drugs, heat/exertion, medicines and symptoms."], "examination": ["ABCDE, temperature, mental state, ECG monitoring and perfusion."], "investigations": [{"test": "ECG", "finding": "arrhythmia/ischaemia"}, {"test": "hospital CK, electrolytes and renal tests", "finding": "organ injury."}], "differentials": ["Serotonin toxicity: clonus/hyperreflexia", "heatstroke: heat exposure", "sepsis: infective features."], "management": {"immediate": ["Emergency assessment for systemic toxicity, low-stimulation approach when safe, cooling if hyperthermic and specialist-directed supportive treatment."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Stroke, ACS, rhabdomyolysis and renal injury."], "referral": ["Emergency severe agitation or systemic symptoms."], "followUp": ["Review physical and psychiatric recovery, offer addiction support."]}
+
+HEADER: ## new | Toxic alcohol poisoning | <subcategory>
+CATALOGUE TITLE: Toxic alcohol poisoning
+SEED: {"definition": "Systemic toxicity from exposure to methanol, ethylene glycol or other toxic alcohols.", "pathophysiology": "Some toxic alcohol metabolites cause metabolic acidosis and organ-specific toxicity; early findings can be nonspecific.", "riskFactors": ["Accidental exposure to industrial or household products and uncertain ingestion."], "features": ["GI symptoms, altered mental state, visual symptoms or unexplained acidosis."], "redFlags": ["Any credible significant exposure, visual disturbance, acidosis, coma or renal dysfunction."], "history": ["Product, timing, route and co-ingestants; bring label safely."], "examination": ["ABCDE, cognition, vision symptoms, perfusion and respiratory pattern."], "investigations": [{"test": "Hospital blood gas, electrolytes and specialist-directed assays", "finding": "acidosis/exposure"}, {"test": "renal tests", "finding": "organ injury."}], "differentials": ["Ketoacidosis: metabolic context", "sepsis: infection", "other ingestion: product history."], "management": {"immediate": ["Urgent PIC and emergency hospital assessment; specialist-directed antidote and extracorporeal treatment decisions. Do not attempt home treatment."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Visual injury, AKI, severe acidosis and death."], "referral": ["Emergency any suspected significant exposure."], "followUp": ["Toxicology-directed follow-up of renal, visual and neurological recovery."]}
+
+HEADER: ## new | Acute nicotine poisoning | <subcategory>
+CATALOGUE TITLE: Acute nicotine poisoning
+SEED: {"definition": "Toxicity after excessive nicotine exposure through ingestion, inhalation or skin contact.", "pathophysiology": "Nicotinic receptor stimulation followed by desensitisation can cause autonomic effects and neuromuscular impairment.", "riskFactors": ["Nicotine liquids, accidental childhood exposure and concentrated products."], "features": ["Nausea, vomiting, sweating, dizziness, tachycardia; severe cases may progress to weakness."], "redFlags": ["Seizure, respiratory compromise, collapse, severe vomiting or credible significant exposure."], "history": ["Product and route, time, amount if known, symptoms and age."], "examination": ["ABCDE, heart rate, BP, mental state and respiration."], "investigations": [{"test": "Clinical exposure assessment", "finding": "symptoms"}, {"test": "ECG", "finding": "rhythm"}, {"test": "hospital labs as indicated.", "finding": "Assess according to indication and clinical context."}], "differentials": ["Other cholinergic poisoning: prominent secretions", "gastroenteritis: infectious context", "stimulant toxicity: exposure."], "management": {"immediate": ["Remove exposure safely, wash contaminated skin as advised, contact PIC urgently; emergency transfer for symptomatic or significant exposure; supportive management."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Arrhythmia, seizure, respiratory failure and death."], "referral": ["Urgent any uncertain child ingestion or significant exposure; emergency severe symptoms."], "followUp": ["Review recovery, safe storage and cessation support where relevant."]}

@@ -1,0 +1,9 @@
+HOW TO DO THIS JOB
+1. Your pack number NN is given in the task message. Read the whole of /tmp/p5/tasks/NN.txt (format, rules, source keys, cross-link lists and the seeds at the end).
+2. Write every record it asks for and save them to the scratch file /tmp/p5/out/NN.txt (first line '# DOMAIN: ...' exactly as the task file says). /tmp is a scratch area outside the project; never touch anything under /dev-server.
+3. Work in steps so nothing is lost: save the file after every two or three records (append), rather than writing everything at the end.
+4. Keep each record about 5,500 to 7,500 characters: complete, specific, no padding.
+5. Run this read-only check and fix your scratch file until it reports no problems:
+   cd /dev-server && python3 scripts/check-incoming.py /tmp/p5/out/NN.txt
+   Common failures: a number followed by mg, mL, units or IU anywhere; question stems outside 40-100 words; fewer or more than five options; an EX entry without a colon; a DDX entry without ' — '; a semicolon inside an entry; a source key not on the list; a cross-link not on the lists.
+6. Reply with ONE short line only: "SAVED /tmp/p5/out/NN.txt <number of records> check passed" or "check failed: <short reason>". Never paste the records into your reply.

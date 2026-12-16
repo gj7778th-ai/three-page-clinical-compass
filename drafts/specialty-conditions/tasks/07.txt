@@ -1,0 +1,554 @@
+Write 10 condition records for the specialty chapter "Sports Medicine" of an Australian general practice reference.
+The file must begin with the single line '# DOMAIN: Sports Medicine', then a blank line, then the records in the order given. Nothing else (no commentary, no code fences).
+
+=== RECORD FORMAT AND RULES ===
+# Record format for Part 5 specialty monographs (scripts/specialty-conditions/*.txt)
+
+One record per condition. First line is the header exactly as given (`## new | Title | Subcategory` or `## <existing number>`).
+Then one line per field, `KEY: value`. List fields separate entries with ` ; ` (space semicolon space). Never use a semicolon
+inside an entry. No blank lines inside a record; one blank line between records. Plain text only, no markdown.
+
+Fields (all required unless marked optional):
+SYN: every other name, eponym and common abbreviation of the condition (optional only when none exist)
+DEF: definition, one or two full sentences (at least 80 characters)
+EPI: epidemiology in Australia where known: who, how common, age and sex pattern, setting. Do not invent figures; say "uncommon", "common in ..." when no figure is certain.
+RISK: at least 4 risk factors
+CAUSE: at least 2 causes or mechanisms of injury or exposure (not a copy of RISK)
+CLASS: optional, repeatable. `Name of classification: item ; item ; item` (grades, types or stages)
+PATH: pathophysiology or relevant anatomy, one to three sentences
+FEAT: at least 5 cardinal clinical features
+RED: at least 2 red flags with what each means
+OPEN: repeatable, at least 3. `What the patient says => what to ask next => what a yes points to` (adaptive opening questions)
+HX: at least 6 discriminating history questions, each naming what it helps separate or which risk it uncovers
+EX: at least 4. `Examination technique: positive finding and what it means` (always a colon)
+IX: at least 3. `Named test => likely result and how it changes the plan`. Each test separately. Say when no test is needed.
+DDX: at least 6 differentials covering common, uncommon, rare, masquerade and not-to-miss causes. `Diagnosis — distinguishing clue`
+GP: at least 4 steps of immediate and first-line management in Australian general practice, in order
+HOSP: hospital or specialist treatment
+NONDRUG: non-drug measures
+HOME: home care and self-care
+DRUG: repeatable; list EVERY medicine class used for the condition (generic names only, no brand names except vaccines).
+  `Medicine and indication | V | adverse effects | contraindications and cautions (include pregnancy, children, kidney or liver disease when relevant) | interactions | monitoring`
+  The dose cell is always the single letter V (doses are added only after checking against Therapeutic Guidelines or the Australian Medicines Handbook).
+  Omit DRUG lines entirely only when no medicine has a role.
+PREV: prevention
+SCREEN: screening, case finding or opportunistic checks relevant to the condition (who, with what)
+CARE: chronic disease or team care planning, recall, work or sport return planning, fitness-to-drive or fitness-for-duty where relevant
+IMM: immunisation relevant to the condition (optional; omit when none)
+POP: population health: notifiable status, reporting duties, registries, at-risk groups including Aboriginal and Torres Strait Islander peoples, rural and remote, occupational or environmental exposure control
+COMP: at least 2 complications
+REF: at least 2 referral thresholds stating urgency (emergency, same day, routine) and to whom
+FU: at least 2 follow-up points with intervals where a sensible interval exists
+SAFE: safety-net advice: what should bring the patient back or to emergency
+EDU: at least 3 patient education points
+CLOSE: optional closing questions to end the consultation (ideas, concerns, expectations, check understanding)
+SCRIPT: a short plain-language explanation spoken to the patient (at least 40 characters), specific to this condition
+SRC: at least 2 source keys from the source list supplied, chosen because they really cover this topic. Never a URL, never a source not on the list.
+X: optional cross-links: `C<number>` for a related monograph or `EMG-<number>` for an emergency sheet, only from the lists supplied
+Q: repeatable, exactly 2 per record. `Stem | correct answer | wrong | wrong | wrong | wrong | explanation`
+  Stem: 45 to 90 words, an original clinical case with a named patient (first name), age, setting, findings, ending in one question.
+  Rotate the task: diagnosis, next investigation, immediate management, long-term management or advice. The title must not appear in the stem.
+  Five options of similar length and type, all plausible; the explanation says why the answer is right and why the nearest distractor is wrong.
+
+Rules
+- Australian practice and spelling. Write for a general practitioner. Full words rather than abbreviations (write the full term, abbreviation in SYN only).
+- No numbers followed by mg, mcg, micrograms, g/kg, mL, units or IU anywhere (the checker rejects them). Describe treatment by medicine name and route only.
+- Every statement must be standard, well-established clinical knowledge. When unsure, leave it out. Do not cite guidelines by name in the text; sources go only in SRC.
+- Nothing generic: every entry must be specific to this condition. Do not repeat the same sentence in two fields.
+- Emergencies: GP starts with calling 000 or urgent transfer when appropriate. Administrative, behavioural and non-injury topics do not get ABCDE.
+- For occupational topics include work-relatedness history (latency, co-workers affected, improvement away from work), monitoring and the hierarchy of controls.
+
+=== EXAMPLE OF THE LINE LAYOUT (an older, shorter record; yours must meet the fuller minimums above, include OPEN, CAUSE, SCREEN, CARE, POP lines, use V for every dose, and have two questions of 45-90 words with five options) ===
+## new | Acute mountain sickness | Altitude illness
+SYN: AMS ; altitude sickness
+DEF: Acute mountain sickness is a syndrome of headache with nausea, fatigue, dizziness or poor sleep that develops within about 2 to 12 hours of ascent to altitude, usually above 2,500 metres, in a person who has not acclimatised.
+EPI: Affects roughly a quarter of people sleeping above 2,500 metres and more with faster or higher ascent; fitness is not protective and children are affected at similar rates to adults.
+RISK: Rapid ascent, including flying to a high destination ; High sleeping altitude ; Previous altitude illness ; Residence at low altitude ; Exertion on arrival ; Alcohol and sedatives
+PATH: Hypobaric hypoxia causes cerebral vasodilation and mild vasogenic oedema; inadequate ventilatory acclimatisation and fluid retention contribute.
+FEAT: Headache ; Nausea, vomiting or loss of appetite ; Fatigue and weakness ; Dizziness ; Poor sleep ; Onset on the first or second day at a new altitude
+RED: Ataxia on heel-toe walking ; Confusion, drowsiness or behaviour change ; Breathlessness at rest or cough ; Symptoms worsening despite rest at the same altitude
+HX: Ascent profile and sleeping altitudes ; Timing of symptoms ; Previous altitude illness ; Medicines and alcohol ; Fluid intake and other illness
+EX: Heel-toe walking and mental state ; Respiratory rate, saturation and chest ; Temperature and hydration ; Lake Louise score
+IX: Clinical diagnosis with the Lake Louise score => Headache plus other symptoms after recent ascent ; Pulse oximetry => Low for altitude adds concern but does not make the diagnosis
+DDX: Dehydration ; Exhaustion ; Hangover ; Migraine ; Carbon monoxide exposure from stoves ; Viral illness ; Hypothermia ; High-altitude cerebral oedema
+GP: Stop ascent and rest at the same altitude until symptoms resolve ; Give simple analgesia and an antiemetic if needed ; Consider acetazolamide for treatment of moderate symptoms ; Descend if symptoms do not improve in a day or worsen ; Never ascend with symptoms and never leave an affected person alone
+HOSP: Rarely needed; oxygen where available relieves symptoms; evacuation if progression to cerebral or pulmonary oedema
+NONDRUG: Rest, fluids to thirst, avoid alcohol and sedatives
+HOME: At altitude: rest day, light food, fluids and reassessment by a companion
+DRUG: Acetazolamide for treatment | 250 mg twice a day in adults @yb-altitude | Paraesthesia, altered taste, frequent urination | Sulfonamide allergy needs individual assessment; avoid in pregnancy unless advised, severe kidney or liver disease | Other diuretics, high-dose aspirin | Symptoms
+DRUG: Acetazolamide for prevention | 125 mg twice a day in adults, started the day before ascent @yb-altitude | As above | As above | As above | Trial before travel is sometimes advised
+DRUG: Paracetamol or ibuprofen for headache | V | Gastrointestinal upset with ibuprofen | Usual cautions | Usual interactions | Not routine
+PREV: Gradual ascent: above 3,000 metres raise sleeping altitude by no more than about 500 metres a night with a rest day every 1,000 metres ; Spend two to three nights at intermediate altitude first ; Preventive medicine for moderate or high-risk itineraries
+COMP: High-altitude cerebral oedema ; High-altitude pulmonary oedema ; Trip failure and risky descents
+REF: Travel medicine or altitude-experienced doctor before high-risk trips or after previous severe illness ; Emergency evacuation for any red flag
+FU: Review after the trip to plan future ascents ; Review tolerance of preventive medicine
+SAFE: Loss of balance, confusion or breathlessness at rest means descend now
+EDU: A headache at altitude is altitude illness until proven otherwise ; Going higher with symptoms is the main cause of deaths ; Fitness does not protect
+SCRIPT: Your symptoms mean your body has not yet adjusted to the height. Stay where you are until you feel well. If you become unsteady, confused or breathless at rest, you must go down straight away, day or night.
+SRC: yb-altitude ; yb-pretravel ; smartraveller
+Q: A 31-year-old trekker flies to a town at 3,500 metres and the next morning has a throbbing headache, nausea and poor sleep. She walks heel to toe normally and is not breathless at rest. Her group plans to climb 600 metres higher today. What is the most appropriate advice? | Rest at the current altitude until symptoms resolve and do not ascend | Continue the ascent slowly with extra water | Take a sleeping tablet and continue | Descend immediately by helicopter | Ascend but turn back if a cough develops | Mild acute mountain sickness is managed by halting ascent and symptomatic treatment; ascending with symptoms risks cerebral oedema, and sedatives depress breathing.
+
+=== SOURCE KEYS YOU MAY USE IN SRC (key = publisher: title) ===
+yb = CDC: CDC Yellow Book: Health Information for International Travel (table of contents)
+yb-pretravel = CDC: CDC Yellow Book: The pre-travel consultation
+yb-altitude = CDC: CDC Yellow Book: High-altitude travel and altitude illness
+yb-malaria = CDC: CDC Yellow Book: Malaria
+casa67 = Civil Aviation Safety Authority: Part 67 of the Civil Aviation Safety Regulations: Medical
+casa-dame = Civil Aviation Safety Authority: Aviation medicals and medical certificates
+casa-fatigue = Civil Aviation Safety Authority: Fatigue management
+spums = South Pacific Underwater Medicine Society: SPUMS full diving medical
+anzcor-marine = ANZCOR: Guideline 9.4.5: First aid management of marine envenomation
+anzcor-snake = ANZCOR: Guideline 9.4.1: First aid management of Australian snake bite
+anzcor-spider = ANZCOR: Guideline 9.4.2: First aid management of spider bite
+anzcor-tick = ANZCOR: Guideline 9.4.3: Envenomation from tick bites and bee, wasp and ant stings
+anzcor-pit = ANZCOR: Guideline 9.4.8: Envenomation, pressure immobilisation technique
+anzcor-anaph = ANZCOR: Guideline 9.2.7: First aid management of anaphylaxis
+anzcor-heat = ANZCOR: Guideline 9.3.4: Heat induced illness (hyperthermia)
+anzcor-cold = ANZCOR: Guideline 9.3.3: First aid management of hypothermia and cold-related injuries
+anzcor-drown = ANZCOR: Guideline 9.3.2: Resuscitation in drowning
+anzcor-dive = ANZCOR: Guideline 9.3.5: First aid and resuscitation for divers who have breathed compressed gas
+anzcor-poison = ANZCOR: Guideline 9.5.1: First aid management of poisoning
+anzcor-opioid = ANZCOR: Guideline 9.5.2: First aid management of suspected opioid overdose
+anzcor-head = ANZCOR: Guideline 9.1.4: Head injury
+silver = Aged Care Quality and Safety Commission: RACGP aged care clinical guide (Silver Book), Part A: Common clinical conditions in aged care
+racgp-silver = RACGP: RACGP aged care clinical guide (Silver Book)
+ascia-anaph = ASCIA: Anaphylaxis resources for health professionals, including the acute management guideline
+ascia-tick = ASCIA: Tick allergy
+ascia-insect = ASCIA: Insect allergy: bites and stings
+aih = Australian Government Department of Health: Australian Immunisation Handbook
+aih-rabies = Australian Immunisation Handbook: Rabies and other lyssaviruses
+aih-tetanus = Australian Immunisation Handbook: Tetanus
+aih-flu = Australian Immunisation Handbook: Influenza (flu)
+aih-pertussis = Australian Immunisation Handbook: Pertussis (whooping cough)
+aih-measles = Australian Immunisation Handbook: Measles
+aih-varicella = Australian Immunisation Handbook: Varicella (chickenpox)
+aih-hepa = Australian Immunisation Handbook: Hepatitis A
+aih-hepb = Australian Immunisation Handbook: Hepatitis B
+aih-mening = Australian Immunisation Handbook: Meningococcal disease
+aih-qfever = Australian Immunisation Handbook: Q fever
+aih-covid = Australian Immunisation Handbook: COVID-19
+aih-tb = Australian Immunisation Handbook: Tuberculosis
+aih-travel = Australian Immunisation Handbook: Vaccination for international travellers
+aih-occ = Australian Immunisation Handbook: Vaccination for people at occupational risk
+songs = Communicable Diseases Network Australia: Series of National Guidelines (SoNGs) for public health units
+notifiable = Australian Government Department of Health: List of nationally notifiable diseases
+rch-snake = Royal Children's Hospital Melbourne: Clinical practice guideline: Snakebite
+rch-funnel = Royal Children's Hospital Melbourne: Clinical practice guideline: Spider bite, big black spider
+rch-paracetamol = Royal Children's Hospital Melbourne: Clinical practice guideline: Paracetamol poisoning
+rch-iron = Royal Children's Hospital Melbourne: Clinical practice guideline: Iron poisoning
+rch-poison = Royal Children's Hospital Melbourne: Clinical practice guideline: Poisoning, acute guidelines for initial management
+rch-corrosive = Royal Children's Hospital Melbourne: Clinical practice guideline: Corrosives, caustic poisoning
+rch-ethanol = Royal Children's Hospital Melbourne: Clinical practice guideline: Ethanol poisoning
+rch-drowning = Royal Children's Hospital Melbourne: Clinical practice guideline: Drowning
+rch-sepsis = Royal Children's Hospital Melbourne: Clinical practice guideline: Sepsis, assessment and management
+rch-headinj = Royal Children's Hospital Melbourne: Clinical practice guideline: Head injury
+rch-cellulitis = Royal Children's Hospital Melbourne: Clinical practice guideline: Cellulitis and other bacterial skin infections
+rch-gastro = Royal Children's Hospital Melbourne: Clinical practice guideline: Gastroenteritis
+rch-anaph = Royal Children's Hospital Melbourne: Clinical practice guideline: Anaphylaxis
+rch-returned = Royal Children's Hospital Melbourne: Clinical practice guideline: Fever in the recently returned traveller
+rch-bites = Royal Children's Hospital Melbourne: Clinical practice guideline: Animal and human bites
+rch-needle = Royal Children's Hospital Melbourne: Clinical practice guideline: Community acquired needle stick injury
+rch-malaria = Royal Children's Hospital Melbourne: Clinical practice guideline: Malaria
+rch-benzo = Royal Children's Hospital Melbourne: Clinical practice guideline: Benzodiazepine poisoning
+rch-toxidromes = Royal Children's Hospital Melbourne: Clinical practice guideline: Toxidromes
+nswpic = NSW Poisons Information Centre: Poisons Information Centre, 13 11 26 (all Australian states and territories)
+austin-tox = Austin Health: Clinical toxicology guidelines
+tg = Therapeutic Guidelines Limited: Therapeutic Guidelines (subscription; not opened, use to verify every medicine and dose)
+amh = Australian Medicines Handbook: Australian Medicines Handbook (subscription; not opened, use to verify every medicine and dose)
+redbook = RACGP: Guidelines for preventive activities in general practice (Red Book)
+racgp-smoking = RACGP: Supporting smoking cessation: a guide for health professionals
+racgp-dod = RACGP: Prescribing drugs of dependence in general practice
+palliaged = palliAGED: Palliative care aged care evidence
+caresearch = CareSearch: Palliative care knowledge network
+acsqhc-delirium = Australian Commission on Safety and Quality in Health Care: Delirium Clinical Care Standard
+acsqhc-sepsis = Australian Commission on Safety and Quality in Health Care: Sepsis Clinical Care Standard
+acsqhc-falls = Australian Commission on Safety and Quality in Health Care: Falls prevention
+acsqhc-opioid = Australian Commission on Safety and Quality in Health Care: Opioid Analgesic Stewardship in Acute Pain Clinical Care Standard
+swa-silica = Safe Work Australia: Crystalline silica and silicosis
+swa-noise = Safe Work Australia: Noise
+swa-psych = Safe Work Australia: Mental health and psychosocial hazards at work
+swa-fatigue = Safe Work Australia: Fatigue
+swa-manual = Safe Work Australia: Lifting, pushing and pulling (manual handling)
+swa-derm = Safe Work Australia: Hazardous chemicals
+asthma = National Asthma Council Australia: Australian Asthma Handbook
+ashm-pep = ASHM: Australian post-exposure prophylaxis guidelines
+ashm-hiv = ASHM: HIV resources for clinicians
+hepb = ASHM: Hepatitis B for primary care
+concussion = Australian Sports Commission: Concussion in sport Australia
+ais-reds = Australian Institute of Sport: Position statements (including relative energy deficiency in sport)
+sma-heat = Sports Medicine Australia: Hot weather guidelines
+nsw-qfever = NSW Health: Q fever fact sheet
+nsw-lepto = NSW Health: Leptospirosis fact sheet
+nsw-psitt = NSW Health: Psittacosis (ornithosis) fact sheet
+nsw-bruc = NSW Health: Brucellosis fact sheet
+nsw-ablv = NSW Health: Rabies and Australian bat lyssavirus infection fact sheet
+nsw-mould = NSW Health: Mould fact sheet
+nsw-smoke = NSW Health: Bushfire smoke and health
+nsw-heat = NSW Health: Hot weather and heatwaves
+nsw-lead = NSW Health: Lead exposure in children and adults
+nsw-giardia = NSW Health: Giardiasis fact sheet
+nsw-crypto = NSW Health: Cryptosporidiosis fact sheet
+nsw-fireant = National Fire Ant Eradication Program: Fire ants: identification, reporting and first aid
+nhmrc-lead = NHMRC: Managing individual exposure to lead in Australia: a guide for health practitioners
+nhmrc-alcohol = NHMRC: Australian guidelines to reduce health risks from drinking alcohol
+alcohol-tx = University of Sydney / Australian Government: Guidelines for the treatment of alcohol problems
+naloxone = Australian Government Department of Health: Take Home Naloxone program
+arpansa-uv = ARPANSA: Ultraviolet radiation index
+cancer-sun = Cancer Council Australia: Sun safety
+smartraveller = Australian Government Smartraveller: Travel health
+continence = Continence Health Australia: Continence resources for health professionals
+dementia = Dementia Australia: Dementia information and support
+apvma = Australian Pesticides and Veterinary Medicines Authority: Agricultural and veterinary chemical regulator
+healthdirect-jet = Healthdirect Australia: Jet lag
+healthdirect-motion = Healthdirect Australia: Motion sickness
+healthdirect-sunburn = Healthdirect Australia: Sunburn
+gambling = Gambling Help Online: Gambling Help Online, 1800 858 858
+quit = Quit: Quit: stopping smoking and vaping
+tb = Australian Government Department of Health: Tuberculosis (TB)
+dengue = Australian Government Department of Health: Dengue virus infection
+malaria-au = Australian Government Department of Health: Malaria
+strongy = Australian Government Department of Health: Strongyloidiasis
+ranzcog-travel = RANZCOG: Travelling during pregnancy
+stiguide = ASHM: Australian STI management guidelines for use in primary care
+bts-air = British Thoracic Society (United Kingdom): Clinical statement on air travel for passengers with respiratory disease
+
+=== EXISTING MONOGRAPHS YOU MAY CROSS-LINK WITH X: C<number> ===
+C1533 Leptospirosis
+C1561 Meningococcal Disease
+C1565 Pertussis
+C1619 Japanese encephalitis
+C1664 Cryptosporidiosis
+C1666 Hepatitis A
+C1677 Typhoid fever (enteric fever)
+C1690 Pulmonary tuberculosis
+C1697 Amoebiasis
+C1699 Ascariasis
+C1705 Enterobiasis
+C1708 Hookworm Infection
+C1712 Malaria
+C1718 Schistosomiasis
+C1719 Strongyloidiasis
+C1721 Taenia solium (taeniasis and cysticercosis)
+C1735 Giardiasis
+C1740 Toxoplasmosis
+C1756 Influenza
+C1793 Bartonella (cat scratch disease)
+C1794 Brucellosis
+C1799 Dengue fever
+C1820 Psittacosis
+C1821 Q Fever
+C1825 Scrub typhus (Orientia tsutsugamushi)
+C1841 Hepatitis B
+C1853 Measles
+C249 Acetaminophen Toxicity
+C254 Carbon Monoxide Poisoning
+C273 Opioid Overdose
+C275 Organophosphate Poisoning
+C2878 Acute Compartment Syndrome
+C2881 Chronic Exertional Compartment Syndrome
+C2885 Crush injury
+C2903 Scaphoid Fracture
+C2907 Tibial stress fracture
+C2933 Ankle Sprain (Lateral Ligament Injury)
+C2936 Plantar Fasciitis
+C2943 Carpal Tunnel Syndrome (CTS)
+C2960 Anterior Cruciate Ligament (ACL) Tear
+C2963 Meniscal Tear
+C2967 Posterior Cruciate Ligament (PCL) Tear
+C3005 Osgood-Schlatter Disease
+C3024 Rotator Cuff Tear
+C3091 Noise-Induced Hearing Loss (NIHL)
+C3117 Barotrauma (Otitic Barotrauma)
+C3437 Sever's disease
+C3666 Asbestosis
+C3670 Coal Workers' Pneumoconiosis (CWP)
+C3671 Hypersensitivity pneumonitis (HP)
+C3672 Pneumoconiosis (Silicosis)
+C3896 Achilles tendinopathy
+C3908 Iliotibial band syndrome
+C4558 Acute HIV infection
+C4566 Hydatid disease and echinococcosis
+C4569 Exertional rhabdomyolysis
+C4571 Exercise-induced bronchoconstriction
+C4572 Anabolic-androgenic steroid use
+C4574 Patellar tendinopathy
+C4577 Heat exhaustion
+C4579 Overtraining syndrome
+C4592 Concussion
+C4613 Cancer Pain Management
+C4631 Cannabis hyperemesis syndrome
+C4634 Nicotine vaping dependence
+C4636 Alcohol use disorder
+C4637 Alcohol withdrawal syndrome
+C4646 Methamphetamine use disorder
+C4647 Stimulant-induced psychosis
+C4649 Benzodiazepine dependence
+C4650 GHB toxicity and withdrawal
+C4652 Cannabis use disorder
+C4653 Synthetic cannabinoid toxicity
+C4654 Gambling disorder
+C4655 Gaming disorder
+C574 Cellulitis
+C618 Scabies
+C645 Pressure ulcer (decubitus ulcer)
+C666 Contact dermatitis
+C829 Rabies exposure (post-exposure prophylaxis indication)
+C905 Salicylate toxicity
+
+=== EMERGENCY SHEETS YOU MAY CROSS-LINK WITH X: EMG-<number> ===
+EMG-001 Sudden collapse in the practice waiting room
+EMG-002 Adult cardiac arrest (VF/pulseless VT) in the surgery
+EMG-003 Child found unresponsive and not breathing
+EMG-004 Newborn not breathing after unexpected birth in the practice
+EMG-005 Anaphylaxis after a vaccination
+EMG-006 Refractory anaphylaxis not responding to adrenaline
+EMG-007 Choking adult
+EMG-008 Choking infant or child
+EMG-009 Severe acute asthma in an adult
+EMG-010 Severe acute asthma in a child
+EMG-011 Croup with stridor at rest
+EMG-012 Tension pneumothorax
+EMG-013 Acute chest pain – suspected acute coronary syndrome
+EMG-014 Symptomatic bradycardia or heart block
+EMG-015 Unstable tachyarrhythmia
+EMG-016 Acute pulmonary oedema
+EMG-017 Suspected pulmonary embolism
+EMG-018 Shock – hypotensive, cold and clammy patient
+EMG-019 Major haemorrhage from a wound
+EMG-020 Upper gastrointestinal bleeding
+EMG-021 Sepsis in an adult
+EMG-022 Febrile child with a non-blanching rash (suspected meningococcal disease)
+EMG-023 Acute stroke or TIA
+EMG-024 Sudden severe headache (suspected subarachnoid haemorrhage)
+EMG-025 Convulsive status epilepticus in an adult
+EMG-026 Seizure in a child (including febrile convulsion)
+EMG-027 Severe hypoglycaemia
+EMG-028 Diabetic ketoacidosis
+EMG-029 Hyperosmolar hyperglycaemic state
+EMG-030 Acute adrenal crisis
+EMG-031 Acute severe abdominal pain in an adult
+EMG-032 Suspected ruptured abdominal aortic aneurysm
+EMG-033 Suspected ectopic pregnancy
+EMG-034 Postpartum haemorrhage
+EMG-035 Eclampsia and severe pre-eclampsia
+EMG-036 Seriously unwell infant (floppy, poor feeding, mottled)
+EMG-037 Opioid overdose
+EMG-038 Snake bite
+EMG-039 Acute suicidal crisis in the consulting room
+EMG-040 Acute behavioural disturbance and aggression
+EMG-041 Sudden painful red eye or sudden loss of vision
+EMG-042 Chemical injury to the eye
+EMG-043 Severe epistaxis
+EMG-044 Testicular torsion
+EMG-045 Acute urinary retention
+EMG-046 Head injury
+EMG-047 Burns
+EMG-048 Heat stroke
+EMG-049 Hypothermia
+EMG-050 Telephone call reporting an emergency to reception
+EMG-051 Collapse at the gym or sports field
+EMG-052 Pregnant woman in cardiac arrest
+EMG-053 Arrest after drowning or near-drowning
+EMG-054 Post-resuscitation care awaiting ambulance
+EMG-055 Suspected opioid-related arrest
+EMG-056 Angioedema on an ACE inhibitor
+EMG-057 Child with food anaphylaxis at a party
+EMG-058 Insect sting anaphylaxis
+EMG-059 Biphasic anaphylaxis returning hours later
+EMG-060 Choking infant
+EMG-061 Inhaled foreign body in a toddler
+EMG-062 Tracheostomy blockage or dislodgement
+EMG-063 Acute epiglottitis or supraglottitis
+EMG-064 Post-tonsillectomy bleed
+EMG-065 Life-threatening asthma in a child
+EMG-066 Acute exacerbation of COPD with drowsiness
+EMG-067 Spontaneous pneumothorax
+EMG-068 Suspected tension pneumothorax
+EMG-069 Massive pulmonary embolism
+EMG-070 Panic with hyperventilation versus organic breathlessness
+EMG-071 STEMI in a rural practice
+EMG-072 Suspected aortic dissection
+EMG-073 Symptomatic bradycardia and heart block
+EMG-074 Fast atrial fibrillation with instability
+EMG-075 Supraventricular tachycardia
+EMG-076 Broad-complex tachycardia
+EMG-077 Acute pericarditis with tamponade signs
+EMG-078 Chest pain after cocaine or stimulants
+EMG-079 Ruptured abdominal aortic aneurysm
+EMG-080 Major bleeding on anticoagulants
+EMG-081 Upper GI bleed with shock
+EMG-082 Massive haemorrhage from a wound
+EMG-083 Heavy menstrual bleeding with collapse
+EMG-084 Neutropenic fever after chemotherapy
+EMG-085 Febrile infant under three months
+EMG-086 Necrotising fasciitis
+EMG-087 Toxic shock syndrome
+EMG-088 Splenectomised patient with fever
+EMG-089 Febrile returned traveller (malaria)
+EMG-090 Transient ischaemic attack in the surgery
+EMG-091 Thunderclap headache (subarachnoid haemorrhage)
+EMG-092 Acute spinal cord compression
+EMG-093 Cauda equina syndrome
+EMG-094 Guillain-Barré syndrome with rising weakness
+EMG-095 Myasthenic crisis
+EMG-096 Acute delirium in an older person
+EMG-097 First seizure in an adult
+EMG-098 Febrile convulsion in a toddler
+EMG-099 Seizure in pregnancy
+EMG-100 Alcohol withdrawal seizure
+EMG-101 Euglycaemic ketoacidosis on an SGLT2 inhibitor
+EMG-102 Adrenal crisis
+EMG-103 Severe hyperkalaemia on a blood result
+EMG-104 Severe hyponatraemia
+EMG-105 Hypercalcaemia with confusion
+EMG-106 Thyroid storm
+EMG-107 Myxoedema coma
+EMG-108 Suspected bowel obstruction
+EMG-109 Acute pancreatitis
+EMG-110 Acute mesenteric ischaemia
+EMG-111 Biliary sepsis (ascending cholangitis)
+EMG-112 Incarcerated hernia
+EMG-113 Intussusception in an infant
+EMG-114 Pyloric stenosis with vomiting baby
+EMG-115 Antepartum haemorrhage
+EMG-116 Pre-eclampsia with severe features
+EMG-117 Shoulder dystocia during unexpected birth
+EMG-118 Cord prolapse
+EMG-119 Hyperemesis gravidarum with dehydration
+EMG-120 Reduced fetal movements
+EMG-121 Severe croup
+EMG-122 Bronchiolitis with apnoea
+EMG-123 Dehydrated child with gastroenteritis
+EMG-124 Non-blanching rash in a child
+EMG-125 Neonatal jaundice in the first day
+EMG-126 Kawasaki disease
+EMG-127 Brief resolved unexplained event (BRUE)
+EMG-128 Major trauma on a rural road
+EMG-129 Head injury on an anticoagulant
+EMG-130 Suspected cervical spine injury
+EMG-131 Chest trauma with rib fractures
+EMG-132 Open fracture
+EMG-133 Compartment syndrome
+EMG-134 Major burns
+EMG-135 Electrical burn
+EMG-136 Dog bite to the face of a child
+EMG-137 Amputated finger
+EMG-138 Penetrating eye or globe injury
+EMG-139 Paracetamol overdose
+EMG-140 Tricyclic antidepressant overdose
+EMG-141 Serotonin syndrome
+EMG-142 Neuroleptic malignant syndrome
+EMG-143 Lithium toxicity
+EMG-144 Organophosphate poisoning
+EMG-145 Funnel-web spider bite
+EMG-146 Red-back spider bite
+EMG-147 Box jellyfish sting
+EMG-148 Button battery ingestion in a child
+EMG-149 Carbon monoxide poisoning
+EMG-150 Heat stroke in an outdoor worker
+EMG-151 Accidental hypothermia
+EMG-152 Lightning strike
+EMG-153 Diving decompression illness
+EMG-154 Acute angle-closure glaucoma
+EMG-155 Central retinal artery occlusion
+EMG-156 Chemical eye burn
+EMG-157 Retinal detachment
+EMG-158 Orbital cellulitis
+EMG-159 Posterior epistaxis
+EMG-160 Peritonsillar abscess (quinsy)
+EMG-161 Avulsed permanent tooth
+EMG-162 Sudden sensorineural hearing loss
+EMG-163 Ludwig angina
+EMG-164 Priapism
+EMG-165 Paraphimosis
+EMG-166 Fournier gangrene
+EMG-167 Obstructed infected kidney
+EMG-168 Acute suicidal crisis
+EMG-169 Acute psychosis with agitation
+EMG-170 Severe alcohol withdrawal
+EMG-171 Acute stimulant intoxication
+EMG-172 Patient threatening violence in the practice
+EMG-173 Child with suspected non-accidental injury
+EMG-174 Disclosure of intimate partner violence with immediate danger
+EMG-175 Sexual assault presentation
+EMG-176 Older person with suspected abuse
+EMG-177 Telephone call reporting chest pain
+EMG-178 Needlestick injury to staff
+EMG-179 Fire or power failure during a procedure
+EMG-180 Vasovagal collapse after a procedure
+EMG-181 Local anaesthetic systemic toxicity
+EMG-182 Deteriorating patient awaiting ambulance
+EMG-183 Crush injury and suspected crush syndrome
+EMG-184 High-risk human or cat bite, including clenched-fist injury
+EMG-185 Tick bite with suspected allergy or paralysis
+EMG-186 Bluebottle, stonefish or stingray envenomation
+EMG-187 Blue-ringed octopus or cone shell envenomation
+EMG-188 Undifferentiated poisoning or unknown overdose
+EMG-189 Multiple magnet ingestion in a child
+EMG-190 Postpartum psychosis with immediate safety concerns
+EMG-191 Suspected unstable pelvic fracture with haemorrhage
+EMG-192 Acute traumatic shoulder dislocation with neurovascular risk
+EMG-193 Australian bat lyssavirus or overseas rabies exposure
+EMG-194 Irukandji syndrome following jellyfish exposure
+EMG-195 Caustic or corrosive substance exposure
+EMG-196 Hydrocarbon aspiration or essential oil poisoning
+EMG-197 Suspected iron tablet poisoning
+EMG-198 Suspected salicylate toxicity
+EMG-199 Sulfonylurea-associated recurrent hypoglycaemia
+EMG-200 Non-fatal strangulation with possible occult neck injury
+EMG-201 Medically unstable eating disorder
+EMG-202 Acute mania with impaired judgement or immediate risk
+EMG-203 Atraumatic anterior temporomandibular joint dislocation
+EMG-204 Native or prosthetic hip dislocation
+EMG-205 Tibiofemoral knee dislocation including spontaneous reduction
+EMG-206 Acute lateral patellar dislocation
+EMG-207 Ankle fracture-dislocation with threatened skin or neurovascular compromise
+EMG-208 Subtalar dislocation
+EMG-209 Acute elbow dislocation
+EMG-210 Finger or toe dislocation
+EMG-211 Acute traumatic wound or laceration
+EMG-212 Corneal foreign body or abrasion
+EMG-213 Motor vehicle collision: major trauma and stable minor collision
+
+=== THE 10 CONDITIONS ===
+For each: use the header line exactly as shown (for "## new | Title | <subcategory>" replace <subcategory> with a short subchapter name; use the same 2 to 5 subchapter names consistently across this chapter). The seed is a brief earlier draft: keep what is correct, correct what is wrong, and expand it to the full standard. When the header is a number, the catalogue title is given for information; write about that condition.
+
+HEADER: ## new | Achilles tendon rupture | <subcategory>
+CATALOGUE TITLE: Achilles tendon rupture
+SEED: {"definition": "Partial or complete disruption of the Achilles tendon, commonly following sudden forceful loading.", "pathophysiology": "Tendon fibres fail under tensile load, impairing plantarflexion and push-off; residual plantarflexion from other muscles can obscure diagnosis.", "riskFactors": ["Previous tendinopathy, age-related tendon change, fluoroquinolones or corticosteroids, sudden high load"], "features": ["Sudden posterior ankle pain or pop, sensation of being struck, weak push-off, difficulty single-leg heel raise."], "redFlags": ["Open injury, neurovascular deficit, suspected associated fracture or acute significant rupture needing prompt pathway."], "history": ["Ask mechanism, pop, ability to continue, prior tendon symptoms, medication exposure, sport demands and mobility."], "examination": ["Inspect bruising and tendon contour, palpate for gap, perform calf squeeze test and compare resting ankle posture; assess neurovascular status. Preserved active plantarflexion does not exclude rupture."], "investigations": [{"test": "Clinical examination", "finding": "Abnormal calf squeeze supports complete rupture"}, {"test": "ultrasound", "finding": "Useful when diagnosis or extent uncertain"}, {"test": "radiographs", "finding": "If avulsion/fracture suspected."}], "differentials": ["Calf strain — Muscle tenderness with intact tendon response", "ankle sprain — Ligament-localized pain", "DVT — Swelling without typical sudden mechanical rupture", "calcaneal avulsion — Bony tenderness or radiographic injury."], "management": {"immediate": ["Protect tendon in plantarflexion with appropriate splint/boot and arrange urgent orthopaedic/fracture clinic pathway. Weight bearing and thromboprophylaxis according to specialist protocol and individual risk."], "nonDrug": ["Discuss operative versus functional nonoperative management with treating team; progressive rehabilitation and calf strengthening under protocol."], "homeCare": ["Avoid stretching into dorsiflexion or unprotected walking until advised; seek care for worsening pain, swelling or breathlessness."], "procedures": []}, "drugs": [], "complications": ["Rerupture, weakness, tendon elongation, stiffness, VTE or surgical complications."], "referral": ["Prompt fracture clinic/orthopaedic referral; ED if acute pathway unavailable or red flags."], "followUp": ["Monitor rehabilitation milestones, calf strength and function; return to sport based on clinical recovery and specialist clearance."]}
+
+HEADER: ## new | Jersey finger | <subcategory>
+CATALOGUE TITLE: Jersey finger
+SEED: {"definition": "Avulsion of flexor digitorum profundus at or near the distal phalanx, with loss of active DIP flexion.", "pathophysiology": "FDP disruption causes proximal tendon retraction, sometimes with bony avulsion; delayed repair may be more difficult.", "riskFactors": ["Gripping a jersey or equipment during sudden traction"], "features": ["Volar distal finger pain, swelling and absent active DIP flexion."], "redFlags": ["Any suspected acute tendon avulsion requires prompt hand surgery consultation; open or neurovascular injury is an emergency."], "history": ["Mechanism, exact timing, grip function, prior hand injuries and dominant hand."], "examination": ["Isolate DIP flexion with PIP stabilised; assess FDS function, skin, passive movement, sensation and perfusion. Avoid forceful testing."], "investigations": [{"test": "Finger radiographs", "finding": "Identify bony avulsion and associated fracture."}, {"test": "Ultrasound or MRI", "finding": "Selective specialist assessment of tendon continuity and retraction."}], "differentials": ["Mallet finger — absent active extension.", "Phalangeal fracture — radiographic injury.", "FDS injury — impaired isolated PIP flexion."], "management": {"immediate": ["Protect in an appropriate splint, provide analgesia and promptly contact hand surgery; do not delay for routine physiotherapy."], "nonDrug": ["Specialist-directed repair and hand therapy as appropriate."], "homeCare": ["Avoid gripping and sport until assessed."], "procedures": []}, "drugs": [], "complications": ["Tendon retraction, adhesions, stiffness and permanent loss of flexion."], "referral": ["Urgent hand surgery pathway; ED if open or vascularly compromised."], "followUp": ["Follow tendon rehabilitation protocol; functional clearance before return to sport."]}
+
+HEADER: ## new | Mallet finger | <subcategory>
+CATALOGUE TITLE: Mallet finger
+SEED: {"definition": "Terminal extensor tendon disruption at the DIP joint, with or without bony avulsion.", "pathophysiology": "Terminal extensor failure permits unopposed flexion, causing extensor lag; articular fracture may destabilise the joint.", "riskFactors": ["Forced DIP flexion", "fingertip impact", "open dorsal injury"], "features": ["Drooping DIP, loss of active extension and dorsal tenderness."], "redFlags": ["Open injury, volar subluxation, displaced articular fracture or inability to achieve passive extension."], "history": ["Mechanism, timing, previous deformity, skin injury, hand use."], "examination": ["Assess active and gentle passive DIP extension, PIP function, skin and neurovascular status."], "investigations": [{"test": "Finger radiographs", "finding": "Assess dorsal avulsion, articular involvement and joint alignment."}], "differentials": ["Jersey finger — loss of active flexion.", "DIP dislocation — joint incongruity.", "Extensor laceration — open dorsal wound."], "management": {"immediate": ["Stable closed injury: continuous DIP extension splint with PIP free, skin protection and hand therapy follow-up. Seek specialist advice for instability/open injury."], "nonDrug": ["Splinting typically lasts six to eight weeks depending on injury and protocol; gradual weaning under supervision."], "homeCare": ["Keep DIP extended even during hygiene; report skin breakdown or numbness."], "procedures": []}, "drugs": [], "complications": ["Persistent extensor lag, stiffness, pressure injury and swan-neck deformity."], "referral": ["Hand specialist for subluxation, open injury or unstable fracture; hand therapy for fitting and monitoring."], "followUp": ["Early fit/skin review; reassess active extension before weaning."]}
+
+HEADER: ## 3915
+CATALOGUE TITLE: Rotator cuff tendinopathy
+SEED: {"definition": "Load-related rotator cuff tendon pain without necessarily a full-thickness tear.", "pathophysiology": "Excessive tendon load and reduced capacity contribute to pain and inhibition.", "riskFactors": ["Overhead activity, age-related changes and abrupt load increase."], "features": ["Lateral shoulder pain on overhead reach or resisted elevation."], "redFlags": ["Acute traumatic weakness, fever, dislocation or neurovascular deficit."], "history": ["Load change, trauma, night pain, function and neck symptoms."], "examination": ["Active/passive ROM, resisted abduction/external rotation and cervical screen."], "investigations": [{"test": "Clinical assessment", "finding": "load pattern"}, {"test": "ultrasound/MRI if indicated", "finding": "tendon pathology"}, {"test": "X-ray", "finding": "alternate bone disease."}], "differentials": ["Traumatic tear: sudden weakness", "frozen shoulder: passive restriction", "radiculopathy: neurological signs."], "management": {"immediate": ["Modify load, graded cuff/scapular strengthening and individualized analgesia."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Persistent pain and impaired function."], "referral": ["Early specialist for traumatic weakness; physiotherapy if persistent."], "followUp": ["Track strength and overhead tolerance."]}
+
+HEADER: ## 3023
+CATALOGUE TITLE: Recurrent shoulder instability (Bankart/SLAP-related)
+SEED: {"definition": "Symptomatic excessive anterior glenohumeral translation or recurrent dislocation.", "pathophysiology": "Capsulolabral injury and possible bone loss impair static stability.", "riskFactors": ["Contact athletes and previous dislocation."], "features": ["Apprehension in abduction/external rotation, giving way."], "redFlags": ["Unreduced dislocation, fracture or neurovascular deficit."], "history": ["Mechanism, previous dislocations, reductions, sport and provoking position."], "examination": ["Alignment, neurovascular exam, cautious instability testing after acute assessment."], "investigations": [{"test": "X-rays", "finding": "alignment/fracture"}, {"test": "specialist MRI/CT", "finding": "labrum or bone loss."}], "differentials": ["Cuff tear: weakness", "AC injury: superior tenderness", "multidirectional instability: multiple directions."], "management": {"immediate": ["Urgent trained reduction pathway for dislocation; recurrent instability requires rehabilitation and specialist review."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Recurrence, bone loss and nerve injury."], "referral": ["ED unreduced injury; orthopaedics for recurrent/high-risk cases."], "followUp": ["Functional stability and clearance before contact sport."]}
+
+HEADER: ## new | Acromioclavicular joint injury | <subcategory>
+CATALOGUE TITLE: Acromioclavicular joint injury
+SEED: {"definition": "Traumatic disruption of AC and possibly coracoclavicular ligaments.", "pathophysiology": "Scapula displacement relative to clavicle stresses ligaments.", "riskFactors": ["Direct lateral shoulder falls in sports/cycling."], "features": ["Superior shoulder pain, tenderness and possible step deformity."], "redFlags": ["Skin tenting, major displacement or neurovascular deficit."], "history": ["Direct impact, deformity, arm function and demands."], "examination": ["Inspect AC/clavicle, palpate, cross-body adduction if tolerated and neurovascular exam."], "investigations": [{"test": "Radiographs if indicated", "finding": "alignment and fracture."}], "differentials": ["Clavicle fracture: shaft tenderness", "dislocation: altered contour", "cuff tear: weakness."], "management": {"immediate": ["Relative rest, brief sling for comfort, pain relief and graded motion; specialist for unstable injury."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Persistent pain, instability and cosmetic prominence."], "referral": ["Urgent threatened skin or major injury."], "followUp": ["Return with strength and sport function restored."]}
+
+HEADER: ## 4575
+CATALOGUE TITLE: Lateral elbow tendinopathy
+SEED: {"definition": "Load-related pain of common wrist extensor origin.", "pathophysiology": "Tendon maladaptation reduces tensile load tolerance.", "riskFactors": ["Repetitive gripping, racket sport and work loading."], "features": ["Lateral epicondylar pain with resisted wrist extension/grip."], "redFlags": ["Major trauma, neurological deficit or marked swelling."], "history": ["Grip tasks, technique, load, neck symptoms and duration."], "examination": ["Tenderness, resisted extension, ROM, nerve/cervical screen."], "investigations": [{"test": "Clinical diagnosis", "finding": "typical pattern"}, {"test": "imaging if atypical or persistent.", "finding": "Interpret according to indication and clinical context."}], "differentials": ["Radial tunnel: more distal pain", "radiculopathy: neurological signs", "arthritis: ROM restriction."], "management": {"immediate": ["Load adjustment, graded extensor strengthening and ergonomic changes; avoid routine repeated injections."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Persistent pain and grip impairment."], "referral": ["Physiotherapy or specialist if refractory/atypical."], "followUp": ["Track grip and task tolerance."]}
+
+HEADER: ## new | Medial elbow tendinopathy | <subcategory>
+CATALOGUE TITLE: Medial elbow tendinopathy
+SEED: {"definition": "Load-related flexor-pronator tendon pain at medial epicondyle.", "pathophysiology": "Repeated tensile stress exceeds tendon capacity.", "riskFactors": ["Golf, throwing and repetitive flexion/pronation."], "features": ["Medial pain on resisted wrist flexion/pronation."], "redFlags": ["Ulnar weakness, instability, trauma or severe swelling."], "history": ["Throwing, grip, onset, ulnar symptoms and prior injury."], "examination": ["Medial tenderness, resisted flexion/pronation, ulnar nerve and stability assessment."], "investigations": [{"test": "Clinical pattern", "finding": "local load pain"}, {"test": "imaging if ligament injury suspected.", "finding": "Interpret according to indication and clinical context."}], "differentials": ["UCL injury: valgus instability", "cubital tunnel: ulnar paraesthesia", "fracture: bony tenderness."], "management": {"immediate": ["Reduce provocative load and progressively strengthen flexor-pronator group; modify technique."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Persistent pain and impaired grip/throwing."], "referral": ["Specialist instability or deficit; physio persistent symptoms."], "followUp": ["Progress sport-specific loads."]}
+
+HEADER: ## 4586
+CATALOGUE TITLE: Femoroacetabular impingement syndrome
+SEED: {"definition": "Motion-related hip disorder requiring symptoms, clinical signs and compatible morphology.", "pathophysiology": "Femoral/acetabular contact overloads labrum and cartilage.", "riskFactors": ["Active adults; morphology alone may be incidental."], "features": ["Groin pain during flexion, rotation, squat or sitting."], "redFlags": ["Inability to bear weight, fever or suspected femoral neck stress fracture."], "history": ["Activity, symptoms, mechanical features, trauma and bone health."], "examination": ["Hip ROM, gait, FADIR as provocation not standalone diagnosis; lumbar screen."], "investigations": [{"test": "Radiographs", "finding": "morphology/OA"}, {"test": "MRI selectively", "finding": "labrum or stress injury."}], "differentials": ["Hip OA: stiffness", "adductor pain: resisted adduction", "stress fracture: loading pain."], "management": {"immediate": ["Activity adjustment, hip/trunk rehabilitation and specialist review if disabling persistence."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Labral/cartilage damage and persistent pain."], "referral": ["Urgent fracture concern; sports/orthopaedics if refractory."], "followUp": ["Track function; imaging alone does not mandate surgery."]}
+
+HEADER: ## new | Athletic adductor-related groin pain | <subcategory>
+CATALOGUE TITLE: Athletic adductor-related groin pain
+SEED: {"definition": "Activity-related groin pain with adductor tenderness and pain on resisted adduction.", "pathophysiology": "Acute or repetitive load exceeds adductor muscle-tendon capacity.", "riskFactors": ["Kicking, sprinting and cutting sports."], "features": ["Medial groin pain with kicking, running or direction changes."], "redFlags": ["Testicular pain, irreducible hernia, inability to bear weight or stress fracture."], "history": ["Training change, onset, pain site, hip/abdominal/testicular symptoms."], "examination": ["Adductor palpation and resisted adduction; hip ROM and inguinal examination when indicated."], "investigations": [{"test": "Clinical provocation", "finding": "familiar pain"}, {"test": "MRI if atypical/persistent or bone concern.", "finding": "Interpret according to indication and clinical context."}], "differentials": ["Hip joint disease: rotation pain", "iliopsoas: resisted flexion", "hernia: inguinal findings."], "management": {"immediate": ["Progressive adductor and hip/trunk strengthening, relative load reduction and graded sport return."], "nonDrug": [], "homeCare": [], "procedures": []}, "drugs": [], "complications": ["Recurrence and chronic pain."], "referral": ["Urgent nonmusculoskeletal red flags; sports physio."], "followUp": ["Return after functional strength and sport tolerance."]}

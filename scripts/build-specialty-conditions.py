@@ -23,9 +23,13 @@ CHECKED = "16 Dec 2026"
 VERIFY = "Dose not stated here: verification required against current Therapeutic Guidelines or the Australian Medicines Handbook before use"
 DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|microgram|micrograms|g/kg|mg/kg|mL|ml|units?|IU)\b")
 READ_FOR_DOSES = {"yb-altitude", "ascia-anaph"}  # sources whose dose tables were read for this batch
-LISTS = ["RISK", "FEAT", "RED", "HX", "EX", "IX", "DDX", "GP", "HOSP", "NONDRUG", "HOME", "PREV", "COMP", "REF", "FU", "SAFE", "EDU", "IMM", "SRC", "X", "SYN"]
+LISTS = ["RISK", "FEAT", "RED", "HX", "EX", "IX", "DDX", "GP", "HOSP", "NONDRUG", "HOME", "PREV", "COMP", "REF", "FU", "SAFE", "EDU", "IMM", "SRC", "X", "SYN", "SCREEN", "CARE", "POP", "CLOSE", "CAUSE"]
 TEXT = ["DEF", "EPI", "PATH", "SCRIPT"]
-MULTI = ["DRUG", "Q"]
+MULTI = ["DRUG", "Q", "OPEN", "CLASS"]
+LEGACY = {"01-aviation.txt", "02-diving.txt", "03-altitude.txt"}  # first batch, written before the fuller record standard
+STRICT = {"RISK": 4, "FEAT": 5, "HX": 6, "EX": 4, "IX": 3, "DDX": 6, "EDU": 3, "SCREEN": 1, "CARE": 1, "POP": 1, "OPEN": 3, "Q": 2, "CAUSE": 2}
+ALIAS = {"In-flight hypoxaemia and fitness to fly with lung disease": 4724, "Motion sickness": 4725, "Inner ear and sinus barotrauma in divers": 4675, "Sleep disturbance and periodic breathing at altitude": 4730}
+RETIRED = {4753}  # PR 43 number whose concept is written under an older catalogue entry; never reused
 MIN = {"RISK": 3, "FEAT": 4, "RED": 2, "HX": 4, "EX": 3, "IX": 2, "DDX": 4, "GP": 3, "HOSP": 1, "HOME": 1, "PREV": 1, "COMP": 2, "REF": 2, "FU": 2, "SAFE": 1, "EDU": 2, "SRC": 2}
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower().replace("’", "'")).strip()
 
@@ -55,18 +59,20 @@ def parse():
     return recs
 
 def main():
-    check_only, refresh = "--check" in sys.argv, "--refresh" in sys.argv
+    check_only, refresh, skip_bad = "--check" in sys.argv, "--refresh" in sys.argv, "--skip-bad" in sys.argv
+    pr43 = json.load(open(os.path.join(SRC, "pr43-numbers.json")))
     sources = json.load(open(os.path.join(SRC, "sources.json")))
     cat = json.load(open(CAT)); by_n = {c["n"]: c for c in cat}
     numbers_path = os.path.join(SRC, "numbers.json")
     numbers = json.load(open(numbers_path)) if os.path.exists(numbers_path) else {}
+    reserved = set(pr43.values()) | set(ALIAS.values()) | RETIRED
     emg = {e["id"] for e in json.load(open(os.path.join(ROOT, "public/emergency/index.json")))} if os.path.exists(os.path.join(ROOT, "public/emergency/index.json")) else set()
     own_new = set(numbers.values())
     existing_names = {}
     for c in cat:
         if c["n"] not in own_new: existing_names.setdefault(norm(c["t"]), c["n"])
     errors, sheets, seen, also = [], [], {}, {}
-    next_n = max([c["n"] for c in cat] + list(numbers.values())) + 1
+    next_n = max([c["n"] for c in cat] + list(numbers.values()) + list(reserved)) + 1
     recs = parse()
     for r in recs:
         if "domainLinks" in r:
@@ -75,13 +81,18 @@ def main():
                 else: also.setdefault(n, []).append(r["domain"])
             continue
         where = f"{r['file']} [{r['id']} {r['title'] or ''}]"
-        err = lambda m: errors.append(f"{where}: {m}")
+        bad = []
+        err = lambda m, bad=bad, where=where: (errors.append(f"{where}: {m}"), bad.append(m))
+        strict = r["file"] not in LEGACY
         if not r["domain"]: err("file has no # DOMAIN line")
         if r["id"] == "new":
             if not r["title"]: err("new record needs a title"); continue
             for name in [r["title"]] + r["SYN"]:
                 if norm(name) in existing_names: err(f"duplicates existing catalogue title C{existing_names[norm(name)]} ({name}); fill or link that entry instead")
-            if r["title"] not in numbers: numbers[r["title"]] = next_n; next_n += 1
+            if r["title"] not in numbers:
+                if r["title"] in ALIAS: numbers[r["title"]] = ALIAS[r["title"]]
+                elif r["title"] in pr43 and pr43[r["title"]] not in RETIRED: numbers[r["title"]] = pr43[r["title"]]
+                else: numbers[r["title"]] = next_n; next_n += 1
             n, title, system, sub = numbers[r["title"]], r["title"], r["domain"], r["sub"]
         else:
             n = int(r["id"])
@@ -92,6 +103,13 @@ def main():
         seen[norm(title)] = where
         for k, v in MIN.items():
             if len(r[k]) < v: err(f"{k} needs at least {v} entries, has {len(r[k])}")
+        if strict:
+            for k, v in STRICT.items():
+                if len(r[k]) < v: err(f"{k} needs at least {v} entries, has {len(r[k])}")
+            for x in r["EX"]:
+                if ":" not in x or len(x) < 40: err(f"EX entry needs 'technique: what the finding means': {x[:50]}")
+            for x in r["DDX"]:
+                if " — " not in x and " - " not in x: err(f"DDX entry needs 'diagnosis — distinguishing clue': {x[:50]}")
         for k in TEXT:
             if len(r[k]) < (40 if k != "DEF" else 80): err(f"{k} is too short")
         if not r["Q"]: err("needs at least one question")
@@ -124,6 +142,8 @@ def main():
             if len(p) < 6: err(f"Q needs stem, answer, three or more distractors and an explanation: {q[:50]}"); continue
             stem, answer, wrong, expl = p[0], p[1], p[2:-1], p[-1]
             if len(stem.split()) < 25: err(f"question stem under 25 words: {stem[:50]}")
+            if strict and not 40 <= len(stem.split()) <= 100: err(f"question stem must be 40 to 100 words, has {len(stem.split())}: {stem[:40]}")
+            if strict and len(wrong) != 4: err(f"question needs exactly five options: {stem[:40]}")
             if len(set(map(norm, [answer] + wrong))) != len(wrong) + 1: err("question has repeated options")
             if DOSE.search(q): err("dose-like text in a question")
             opts = [answer] + wrong
@@ -139,6 +159,15 @@ def main():
                 links.append({"to": f"/emergency/{x}", "label": f"Emergency sheet {x}"})
             elif x.startswith("T:"): links.append({"title": x[2:].strip()})
             else: err(f"crosslink not understood: {x}")
+        opening = []
+        for o in r["OPEN"]:
+            p = [x.strip() for x in o.split("=>")]
+            if len(p) != 3 or not all(p): err(f"OPEN needs 'patient says => ask => points to': {o[:50]}"); continue
+            opening.append({"patientSays": p[0], "ask": p[1], "pointsTo": p[2]})
+        classes = []
+        for c in r["CLASS"]:
+            if ":" not in c: err(f"CLASS needs 'name: item ; item': {c[:50]}"); continue
+            a, b = c.split(":", 1); classes.append({"name": a.strip(), "items": [x.strip() for x in re.split(r"\s;\s", b) if x.strip()]})
         refs = []
         for k in r["SRC"] + (["tg", "amh"] if r["DRUG"] else []):
             s = sources.get(k)
@@ -153,7 +182,7 @@ def main():
             "synonyms": r["SYN"], "crosslinks": links,
             "short": {"summary": r["DEF"], "keyFeatures": r["FEAT"][:6], "redFlags": r["RED"],
                       "diagnosis": [f"{x['test']}: {x['finding']}" for x in ix[:4]], "firstLine": r["GP"][:5], "refer": r["REF"]},
-            "long": {"definition": definition, "epidemiology": r["EPI"], "causes": r["RISK"], "pathophysiology": r["PATH"],
+            "long": {"definition": definition, "epidemiology": r["EPI"], "causes": r["CAUSE"] or r["RISK"], "pathophysiology": r["PATH"],
                      "history": r["HX"], "examination": r["EX"], "investigations": ix, "differentials": r["DDX"],
                      "management": {"immediate": [f"General practice or prehospital: {x}" for x in r["GP"]],
                                     "nonDrug": r["NONDRUG"] + [f"Prevention: {x}" for x in r["PREV"]],
@@ -161,13 +190,18 @@ def main():
                                     "procedures": [f"Hospital or specialist care: {x}" for x in r["HOSP"]]},
                      "drugs": drugs, "complications": r["COMP"], "referral": r["REF"],
                      "followUp": r["FU"] + [f"Safety net: {x}" for x in r["SAFE"]],
-                     "gpDomains": {"screening": r["PREV"], "carePlan": r["FU"][:2], "immunisation": r["IMM"] or ["No condition-specific vaccine"]},
+                     "gpDomains": {"screening": r["SCREEN"] or r["PREV"], "carePlan": r["CARE"] or r["FU"][:2], "immunisation": r["IMM"] or ["No condition-specific vaccine"],
+                                   **({"populationHealth": r["POP"]} if r["POP"] else {})},
                      "patientEducation": r["EDU"], "consultScript": r["SCRIPT"], "references": refs},
-            "mc": {"definition": definition, "riskFactors": r["RISK"]},
+            "mc": {"definition": definition, "riskFactors": r["RISK"], **({"classification": classes} if classes else {})},
+            **({"openingQuestions": opening} if opening else {}), **({"closingQuestions": r["CLOSE"]} if r["CLOSE"] else {}),
             "questions": questions,
         }
+        if bad and skip_bad: continue
         sheets.append((sheet, r, system, sub if r["id"] == "new" else None))
-    if errors:
+    if errors and skip_bad:
+        print("\n".join(errors)); print(f"{len(errors)} problems; the records concerned are left out of this batch")
+    elif errors:
         print("\n".join(errors)); print(f"{len(errors)} problems; nothing written"); sys.exit(1)
     by_domain = {}
     for s, r, *_ in sheets: by_domain.setdefault(r["domain"], [0, 0]); by_domain[r["domain"]][0 if r["id"] == "new" else 1] += 1
@@ -182,8 +216,11 @@ def main():
             entry = {"n": n, "t": s["title"], "sys": system, "sub": sub}; cat.append(entry); by_n[n] = entry
         name = f"{n:04d}.json"
         target = os.path.join(COND, name)
-        if refresh and os.path.exists(target) and json.load(open(target)).get("specialtyBatch"): os.remove(target)
+        if refresh and os.path.exists(target) and (n >= 4659 or json.load(open(target)).get("specialtyBatch")): os.remove(target)
         json.dump(s, open(os.path.join(BATCH, name), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    if refresh:
+        for n in RETIRED:
+            if os.path.exists(os.path.join(COND, f"{n}.json")): os.remove(os.path.join(COND, f"{n}.json"))
     for c in cat:
         c.pop("also", None) if c["n"] not in also and "also" in c else None
         if c["n"] in also: c["also"] = sorted(set(also[c["n"]]))

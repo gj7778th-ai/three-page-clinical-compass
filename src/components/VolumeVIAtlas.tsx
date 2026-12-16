@@ -46,7 +46,7 @@ export function VolumeVIAtlas() {
       el.querySelectorAll<HTMLElement>(".chapter").forEach((section) => {
         let visible = 0;
         section.querySelectorAll<HTMLElement>(".card").forEach((card) => {
-          const show = (!chapter.value || section.dataset.chapter === chapter.value)
+          const show = (!chapter.value || section.dataset["chapter"] === chapter.value)
             && terms.every((term) => (card.textContent ?? "").toLowerCase().includes(term));
           card.hidden = !show;
           if (show) { visible++; total++; }
