@@ -6,7 +6,7 @@
 export type Archetype =
   | "request" | "pain" | "foreignBody" | "eye" | "rash" | "lump" | "bleeding" | "discharge"
   | "fever" | "dizziness" | "collapse" | "neuro" | "cardioResp" | "mental" | "sexual"
-  | "child" | "chronicReview" | "toxin" | "genetic" | "general" | "trauma" | "allergy";
+  | "child" | "chronicReview" | "toxin" | "genetic" | "general" | "bite" | "trauma" | "allergy";
 
 export const OPENING = "What brings you in to see us today?";
 /** Owner template (13 Dec 2026) 2.1: open, patient-centred adaptive questions asked before any framework. */
@@ -21,19 +21,19 @@ export const ADAPTIVE: [string, string][] = [
 const REQUEST = /\b(request|wants?|asking for|would like)\b.*\b(test|blood|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|script|repeat)\b|\b(certificate|cert|centrelink|workcover|insurance|form|report|letter|referral|clearance|medicolegal|court|ndis|disability support|fitness to|licen[cs]e|pre-employment|assessment for (?!delayed))\b/i;
 const RULES: [Archetype, RegExp][] = [
   ["foreignBody", /foreign body|something (stuck|in my)|swallowed|inhaled|splinter/i],
-  ["toxin", /overdos|poison|ingest|took too many|\bbite|\bstings?\b|stung|\btoxic/i],
+  ["toxin", /overdos|poison|\bingest|took too many|\bbite|\bstings?\b|stung|\btoxic/i],
   ["eye", /\beye|vision|sight|blurr|double vision|floaters/i],
   ["bleeding", /bleed|blood in|haematuria|haemopt|bruis|nosebleed|vomiting blood|heavy period/i],
   ["discharge", /discharge|leak|weep|ear (is )?running/i],
-  ["rash", /rash|itch|spots|(?<!fore)skin|blister|hives|erythem|lichen|keratos|eczema|psoria/i],
-  ["pain", /pain|\baches?\b|aching|\bsore\b|hurt|headache|cramp|tender/i],
+  ["rash", /\brash|\bitch|spots|(?<!fore)skin|blister|hives|erythem|lichen|keratos|eczema|psoria/i],
+  ["pain", /pain|\baches?\b|\baching|\bsore\b|hurt|headache|cramp|tender/i],
   ["lump", /lump|swelling|bump|mass|node|gland/i],
   ["collapse", /collaps|faint|blackout|syncop|passed out|seizure|\bfits?\b/i],
   ["dizziness", /dizz|vertigo|light-?headed|spinning|off balance/i],
   ["neuro", /weak|numb|tingl|tremor|speech|memory|confus|paralys|droop/i],
   ["cardioResp", /palpit|breath|cough|wheez|chest tight/i],
   ["fever", /fever|temperature|hot and cold|sweats/i],
-  ["sexual", /sexual|sti\b|std|penile|vaginal|erect|libido|contracep/i],
+  ["sexual", /sexual|\bstis?\b|\bstds?\b|penile|vaginal|\berect|libido|contracep/i],
   ["mental", /anxi|depress|low mood|stress|sleep|panic|voices|suicid|self-?harm|\beating\b|grief|alcohol|drug use|gambl/i],
   ["genetic", /genetic|family history of|inherit|carrier/i],
   ["chronicReview", /review|diabetes|blood pressure|asthma|copd|cholesterol|thyroid|check-?up|management of|ongoing/i],
@@ -42,7 +42,7 @@ const CHILD = /\b(child|baby|infant|toddler|son|daughter|teen|teenager|kid)\b/i;
 const CHRONIC = /chronic|ongoing|for (months|years)|long-?term|recurrent|keeps|always|review|persistent|diabetes|blood pressure|weight|tired|fatigue|memory|tremor|eczema|psoria/i;
 
 const CHAPTER_ARCH: [RegExp, Archetype][] = [
-  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|\bmental|addiction/i, "mental"], [/^eyes/i, "eye"], [/sti|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
+  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|\bmental|addiction/i, "mental"], [/^eyes/i, "eye"], [/\bstis?\b|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
 ];
 export function archetypeFor(title: string, request = false, chapter = ""): Archetype {
   if (/skin cancer|melanoma/i.test(title)) return "chronicReview";
@@ -55,8 +55,16 @@ export function archetypeFor(title: string, request = false, chapter = ""): Arch
   if (/\bbite\b/i.test(title) && /wound/i.test(title)) return "general";
   if (/allerg|anaphyla|reaction to|swollen (lips|tongue|face)/i.test(title)) return "allergy";
   if (/(?<!non-)\b(injur|fell\b|a fall|trauma|accident|fractur|sprain|dislocat|knocked)/i.test(title)) return "trauma";
-  if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
+  if (/pain|\baches?\b|\baching|\bsore\b|hurt|headache/i.test(title)) return "pain";
   const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];
+  if (/^Bites & Stings$/i.test(chapter)) {
+    if (/autoinjector/i.test(title)) return "allergy";
+    return "bite";
+  }
+  if (/^Digestive System$/i.test(chapter)) {
+    if (/black stools|stools are black/i.test(title)) return "bleeding";
+    if (/yellow|eating/i.test(title)) return "general";
+  }
   if (byChapter) return byChapter;
   if (CHILD.test(title) && !/pain|rash|lump|bleed|fever/i.test(title)) return "child";
   return RULES.find(([, re]) => re.test(title))?.[0] ?? (CHILD.test(title) ? "child" : "general");
@@ -107,6 +115,7 @@ const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
   sexual: { name: "Five Ps", q: [["Partners", "Partners in the last 3–12 months – regular or casual?"], ["Practices", "Types of sex – vaginal, anal, oral?"], ["Protection", "Condoms or PrEP?"], ["Past STIs", "Any previous infections or tests?"], ["Pregnancy", "Pregnancy plans or contraception?"]] },
   child: { name: "Child-focused (HEEADSSS for teenagers)", q: [["Concern", "What has the parent noticed and since when?"], ["Feeding / fluids", "Eating, drinking, wet nappies or passing urine?"], ["Activity", "Playing normally, sleepy, irritable?"], ["Growth & development", "Growing and meeting milestones? Immunisations up to date?"], ["Home / school", "Daycare or school contacts, home situation?"]] },
   chronicReview: { name: "CONTROL", q: [["Control", "How has it been since the last review – readings, symptoms?"], ["Obstacles", "Problems taking medicines, side effects, cost?"], ["New problems", "Any complications or new symptoms?"], ["Targets", "What are your goals for this condition?"], ["Lifestyle", "Diet, exercise, smoking, alcohol, weight?"]] },
+  bite: { name: "Bite or sting", q: [["Immediate danger", "Any trouble breathing, tongue swelling, faintness, weakness or rapid deterioration? Stop for emergency care if present."], ["Exposure", "What animal or insect was involved, where and when?"], ["Site", "Where were you bitten, scratched or stung? How many times, and was the skin broken?"], ["Progress", "What has changed since then, and what first aid or medicines have you used?"], ["Background", "Any previous severe reactions, relevant vaccinations or immune problems?"]] },
   toxin: { name: "TOXINS", q: [["Type", "What exactly – tablets, chemical, plant, bite?"], ["Amount & time", "How much and when?"], ["Intent", "Accidental or on purpose?"], ["Symptoms", "Drowsy, vomiting, breathing trouble, pain at site?"], ["Others", "Anything else taken – alcohol, other drugs?"]] },
   genetic: { name: "FAMILY", q: [["Family tree", "Who in the family is affected and at what age?"], ["Already tested", "Has anyone had genetic testing – result?"], ["Main worry", "What worries you most about this?"], ["Implications", "Children, pregnancy plans, insurance concerns?"]] },
   general: { name: "DETAILS", q: [["Description", "Tell me more about it in your own words."], ["Effects", "How does it affect your day-to-day life?"], ["Triggers", "Anything that brings it on or eases it?"], ["Associated", "Any other symptoms with it?"], ["Investigations so far", "Any tests or treatments already?"]] },
@@ -114,5 +123,5 @@ const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
 
 export function openingQuestions(title: string, request = false, chapter = ""): { archetype: Archetype; name: string; chronology: string; clarifiers: [string, string][] } {
   const a = archetypeFor(title, request, chapter);
-  return { archetype: a, name: SETS[a].name, chronology: a === "request" ? "When was this condition diagnosed and last reviewed?" : chronologyQuestion(title), clarifiers: SETS[a].q };
+  return { archetype: a, name: SETS[a].name, chronology: a === "request" ? "What prompted this request now, and is there a deadline?" : chronologyQuestion(title), clarifiers: SETS[a].q };
 }
