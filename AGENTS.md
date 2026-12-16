@@ -68,3 +68,4 @@
 
 - Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
 - Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.
+- Part 5 specialty monographs: hand-authored records in scripts/specialty-conditions/*.txt (format FORMAT.md, topic decisions reconcile.json, numbers.json never reused) → build-specialty-conditions.py --refresh → import-conditions.mjs → upload-hidden-sheets.py + upload conditions.json to the private bucket; doses stay 'verification required' unless a read source is named — why: no thin or duplicate sheets, no unverified doses.
