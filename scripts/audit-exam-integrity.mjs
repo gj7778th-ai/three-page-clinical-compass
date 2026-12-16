@@ -79,5 +79,10 @@ for (const id of postgraduateBatch) {
   }
 }
 report.osce = { postgraduateExpansionsChecked: postgraduateBatch.length };
+const kfpPatches = JSON.parse(readFileSync(join(root, "kfp-original-rewrite.json"), "utf8"));
+const kfpOriginalIds = new Set(JSON.parse(readFileSync("public/studio-original/kfp.json", "utf8")).map(row => row.id));
+for (const [id, patch] of Object.entries(kfpPatches)) {
+  if (!kfpOriginalIds.has(id) || !patch.scenario?.trim()) failures.push(`${id}: invalid KFP scenario overlay`);
+}
 console.log(JSON.stringify({ report, failures, note: "Structural checks do not establish clinical accuracy." }, null, 2));
 if (failures.length) process.exitCode = 1;
