@@ -9,7 +9,7 @@ import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
-  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td className="history-question">{q}</td><td>{a ? <>If yes → {a}</> : null}</td></tr>
+  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td colSpan={a ? 1 : 2} className="history-question">{q}</td>{a && <td>If yes → {a}</td>}</tr>
 );
 type HistoryLayout = "label" | "question" | "discriminator" | "detailed";
 const WIDTHS: Record<HistoryLayout, number[]> = { label: [20, 55, 25], question: [65, 35], discriminator: [55, 20, 25], detailed: [15, 55, 30] };
@@ -25,7 +25,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const req = isRequestPresentation(p.number, p.presentation);
   const oq = openingQuestions(p.presentation, req, chapterOfNumber(p.number));
   // Sheet's own questions replace the general set, unless they are a pain mnemonic on a non-pain topic.
-  const own = !req && (p.history?.items?.length ?? 0) > 0 && !(oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? ""));
+  const topicRows = (p.history?.items ?? []).filter(h => (h.question || (h as { detail?: string }).detail)?.trim());
+  const own = !req && topicRows.length > 0 && !(oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? ""));
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (<>
@@ -38,14 +39,14 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           <tr><td className="lbl">Chronology</td><td colSpan={2} className="history-question">{oq.chronology}</td></tr>
           {ADAPTIVE.map(([l, q], i) => <tr key={`a${i}`}><td className="lbl">{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
-        <Group t={`2. Framework for this presentation – ${oq.name}`}>
+        {!(own && oq.archetype === "general") && <Group t={`2. Framework for this presentation – ${oq.name}`}>
           {oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
-        </Group>
+        </Group>}
         {own && p.history?.items?.length ? <Group t={`Topic-specific questions – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
-          {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+          {topicRows.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question || (h as { detail?: string }).detail}</td></tr>)}
         </Group> : null}
         {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation" layout="detailed">
-          {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
+          {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td colSpan={h.why ? 1 : 2} className="history-question">{h.q}</td>{h.why && <td className="text-[0.9em]">{h.why}</td>}</tr>)}
         </Group> : null}
         {!nc && !req ? (() => {
           const rows = mergeDiscriminatingQuestions(p);
