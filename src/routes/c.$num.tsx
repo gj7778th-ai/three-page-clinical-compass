@@ -6,6 +6,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { loadCondition, builtConditions, type ConditionSheet } from "@/lib/conditionSheets";
 import { findSignImagesFor } from "@/lib/signs";
+import { CONDITION_SIGN_TERMS, conditionAtlasPlates } from "@/lib/conditionIllustrations";
 import { findAllDrugs } from "@/lib/standardTx";
 import { useConditionCatalog } from "@/lib/conditionCatalog";
 import { useShowConditions } from "@/lib/devPreview";
@@ -19,9 +20,11 @@ function SignPics({ texts }: { texts: string[] }) {
   return (
     <div className="mt-2 flex flex-wrap gap-2">
       {pics.map((s) => (
-        <figure key={s.src} className="w-44">
-          <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-24 w-full rounded border object-cover" />
-          <figcaption className="text-[10px] leading-tight text-muted-foreground">{s.caption}</figcaption>
+        <figure key={s.src} className="w-full max-w-xs">
+          <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.sign} teaching illustration full size`}>
+            <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto max-h-72 w-full rounded border object-contain" />
+          </a>
+          <figcaption className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.caption} <span className="block">AI-generated teaching illustration — not a patient photograph.</span></figcaption>
         </figure>
       ))}
     </div>
@@ -65,6 +68,34 @@ function Box({ title, color, children }: { title: string; color: string; childre
 /** MEDCOMPEND-style labelled bullet: "Incidence: …" */
 function B({ label, text }: { label: string; text: string }) {
   return <p className="mb-1"><span className="font-semibold">{label}:</span> {text}</p>;
+}
+
+/** Show only explicitly mapped signs and atlas comparison plates; do not infer disease identity from arbitrary text. */
+function ConditionIllustrations({ n, title }: { n: number; title: string }) {
+  const terms = CONDITION_SIGN_TERMS[n] ?? [];
+  const plates = conditionAtlasPlates(n);
+  if (!terms.length && !plates.length) return null;
+  return (
+    <section className="sec teal mb-3">
+      <div className="sec-h">Clinical illustrations</div>
+      <div className="space-y-3 p-3 text-sm">
+        <p className="text-muted-foreground">Teaching material for {title}; compare with clinical findings and confirm the diagnosis independently. Select an image to view full size.</p>
+        {terms.length > 0 && <SignPics texts={terms} />}
+        {plates.map((plate) => (
+          <figure key={plate.caption} className="rounded border p-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {plate.srcs.map((src, i) => (
+                <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open atlas comparison image ${i + 1}`}>
+                  <img src={src} alt={`${plate.caption} Image ${i + 1}`} loading="lazy" className="max-h-80 w-full rounded object-contain" />
+                </a>
+              ))}
+            </div>
+            <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">{plate.caption} Source: existing GP Atlas clinical picture atlas. Teaching image group; individual image identity and provenance require visual review.</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 const TABS = ["Short Notes", "Detailed Notes", "Questions"] as const;
@@ -124,6 +155,8 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
           <div className="sec-h">Definition</div>
           <div className="p-3 text-sm font-medium">{definition}</div>
         </section>
+
+        <ConditionIllustrations n={c.n} title={c.title} />
 
         {(mc?.incidence || mc?.prevalence || mc?.age || mc?.sex || riskFactors.length) ? (
           <section className="sec green mb-3">

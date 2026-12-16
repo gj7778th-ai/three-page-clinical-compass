@@ -1,0 +1,36 @@
+name: Condition MCQ inventory
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - conditions/batch-001-2026-12-15
+    paths:
+      - scripts/audit-condition-mcqs.mjs
+      - .github/workflows/condition-mcq-inventory.yml
+      - src/data/cond/**
+      - drafts/condition-batches/**
+permissions:
+  contents: read
+concurrency:
+  group: condition-mcq-inventory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit initial 587
+        run: |
+          node scripts/audit-condition-mcqs.mjs --max=587 --target=3
+          cp reports/condition-mcq-audit.json reports/condition-mcq-audit-initial-587.json
+      - name: Audit complete catalogue
+        run: node scripts/audit-condition-mcqs.mjs --max=4658 --target=3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: condition-mcq-inventory
+          path: reports/condition-mcq-audit*.json
+          retention-days: 14
