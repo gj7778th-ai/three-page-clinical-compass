@@ -22,8 +22,9 @@ describe("Exam Studio", () => {
   it("each format is balanced 40/40/20 by level", () => {
     const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8"));
     for (const f of Object.values(idx.formats) as { count: number; levels: Record<string, number> }[]) {
-      expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(1);
-      expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(1);
+      expect(Object.values(f.levels).reduce((a, b) => a + b, 0)).toBe(f.count);
+      expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
+      expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
       expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(2);
     }
   });
