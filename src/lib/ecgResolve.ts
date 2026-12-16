@@ -2,7 +2,7 @@
 const RULES: [RegExp, string][] = [
   [/de\s*winter/i, "dewinter"], [/wellens/i, "wellens"], [/brugada/i, "brugada"], [/torsades/i, "torsades"],
   [/pericardit/i, "pericarditis"], [/\bpe\b|pulmonary embol|s1q3t3/i, "pe"],
-  [/\bnstemi\b|st[- ]?depression/i, "stdep"], [/\bstemi\b|st[- ]?elevation/i, "stemi"],
+  [/\bnstemi\b|st(?:[- ]segment)?[- ]?depression/i, "stdep"], [/\bstemi\b|st(?:[- ]segment)?[- ]?elevation/i, "stemi"],
   [/ventricular fibrillation|\bvf\b/i, "vf"], [/ventricular tachy|\bvt\b/i, "vt"],
   [/atrial flutter|flutter/i, "flutter"], [/atrial fibrillation|\baf\b/i, "af"],
   [/wpw|wolff|pre-?excitation|delta wave/i, "wpw"], [/\bsvt\b|supraventricular|avnrt/i, "svt"],
@@ -10,7 +10,7 @@ const RULES: [RegExp, string][] = [
   [/wenckebach|mobitz i\b|mobitz 1/i, "mobitz1"], [/first[- ]degree|1st[- ]degree/i, "firstdeg"],
   [/\blbbb\b|left bundle/i, "lbbb"], [/\brbbb\b|right bundle/i, "rbbb"],
   [/hyperkal/i, "hyperk"], [/hypokal/i, "hypok"], [/hypocalc/i, "hypoca"], [/digoxin/i, "digoxin"],
-  [/osborn|hypotherm/i, "osborn"], [/long qt|qt prolong/i, "longqt"], [/\blvh\b|left ventricular hypertroph/i, "lvh"],
+  [/osborn|hypotherm/i, "osborn"], [/long qt|prolonged qtc?\b|qtc? prolong/i, "longqt"], [/\blvh\b|left ventricular hypertroph/i, "lvh"],
   [/\brvh\b|right ventricular hypertroph|rv strain/i, "rvh"], [/paced|pacemaker/i, "paced"], [/asystole/i, "asystole"],
   [/ectopic|premature ventricular|\bpvc|\bvpb/i, "ectopic"], [/junctional/i, "junctional"],
   [/st[- ]?depression|nstemi|ischaem|t[- ]wave inversion/i, "stdep"],
