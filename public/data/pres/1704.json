@@ -709,5 +709,402 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or possibility of pregnancy",
+   "ddx": "Ectopic pregnancy",
+   "clue": "Ask about pregnancy possibility and test promptly when pelvic pain or bleeding is present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult over 50",
+   "ddx": "Giant cell arteritis, Multiple myeloma",
+   "clue": "Ask about new headache, jaw claudication and visual change, or progressive bone pain and fatigue.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome, Pneumonia",
+   "clue": "New breathlessness, confusion or functional decline may be prominent without typical chest pain or fever.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed since the original diagnosis and treatment?",
+    "answers": [
+     {
+      "answer": "Worsening, new features or no improvement in the expected timeframe",
+      "pointsTo": "Diagnostic reconsideration",
+      "why": "The previous explanation or plan may no longer fit."
+     },
+     {
+      "answer": "Improving as expected, with no new concerning features",
+      "pointsTo": "Expected recovery",
+      "why": "Supports the working diagnosis in context, but does not prove it."
+     }
+    ]
+   },
+   {
+    "q": "With back pain, is there new difficulty passing urine, altered saddle sensation or progressive leg weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cauda equina syndrome",
+      "why": "Requires immediate emergency assessment and MRI."
+     }
+    ]
+   },
+   {
+    "q": "With a new headache, is there jaw pain on chewing or a visual disturbance?",
+    "answers": [
+     {
+      "answer": "Yes, particularly after age 50",
+      "pointsTo": "Giant cell arteritis",
+      "why": "There is a risk of irreversible visual loss."
+     }
+    ]
+   },
+   {
+    "q": "Is there chest or upper abdominal discomfort with exertion, sweating, nausea or breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Cardiac ischaemia can be mistaken for reflux or anxiety."
+     }
+    ]
+   },
+   {
+    "q": "Have there been progressive abdominal symptoms, unexplained weight loss or jaundice?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pancreatic cancer",
+      "why": "These features warrant investigation rather than continued treatment as dyspepsia alone."
+     }
+    ]
+   },
+   {
+    "q": "Have all requested results and referrals been received and explained?",
+    "answers": [
+     {
+      "answer": "No or unsure",
+      "pointsTo": "Results and referral follow-up",
+      "why": "Missing information or a delayed referral can prolong diagnostic delay."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urgent MRI of the relevant spine",
+    "why": "Suspected cauda equina syndrome requires imaging through emergency care.",
+    "positive": "Compression of the cauda equina.",
+    "changes": "Triggers urgent spinal specialist management; do not delay transfer for outpatient imaging."
+   },
+   {
+    "test": "12-lead ECG and hospital serial troponins",
+    "why": "Assess suspected acute coronary syndrome.",
+    "positive": "New ischaemic ECG changes or a dynamic troponin rise or fall consistent with acute myocardial injury.",
+    "changes": "Guides emergency cardiac management; a normal initial ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "ESR, CRP, FBC and platelets",
+    "why": "Support assessment of suspected giant cell arteritis.",
+    "positive": "Raised inflammatory markers or platelets, sometimes with anaemia.",
+    "changes": "Supports urgent specialist assessment; normal markers do not reliably exclude disease and testing must not delay treatment."
+   },
+   {
+    "test": "FBC, calcium, creatinine, serum protein electrophoresis, immunofixation and serum free light chains",
+    "why": "Assess a compatible presentation for multiple myeloma.",
+    "positive": "Monoclonal protein or abnormal free light-chain pattern, sometimes with anaemia, hypercalcaemia or renal impairment.",
+    "changes": "Promptly seek haematology advice and arrange specialist-directed imaging and confirmation."
+   },
+   {
+    "test": "Pancreatic-protocol CT",
+    "why": "Investigate concerning symptoms suggestive of pancreatic malignancy through an appropriate urgent pathway.",
+    "positive": "Pancreatic mass or ductal obstruction.",
+    "changes": "Expedites specialist staging and tissue diagnosis; tumour markers alone cannot exclude cancer."
+   },
+   {
+    "test": "Pregnancy test and transvaginal ultrasound",
+    "why": "Assess possible ectopic pregnancy in a patient with pregnancy potential and compatible pain or bleeding.",
+    "positive": "Positive pregnancy test with an extrauterine gestational sac or other suspicious adnexal findings.",
+    "changes": "Requires urgent gynaecological assessment; an indeterminate ultrasound does not exclude ectopic pregnancy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mechanical musculoskeletal back pain",
+    "features": "Localised back pain related to movement or loading, with preserved general health.",
+    "discriminator": "Pain is typically reproducible with movement and improves over the expected course.",
+    "tests": "Clinical diagnosis – no routine investigations required when the assessment supports uncomplicated mechanical pain.",
+    "expected": "No concerning neurological or systemic findings.",
+    "management": "Encourage activity as tolerated and consider physiotherapy; avoid prolonged bed rest.",
+    "disposition": "Agree a GP review if not improving as expected, or sooner for new neurological or systemic features."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Retrosternal burning or regurgitation, often after meals or when lying down.",
+    "discriminator": "Typical recurrent heartburn and acid regurgitation without alarm features support the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Typical symptom pattern without dysphagia, bleeding or unexplained weight loss.",
+    "management": "Address individual triggers and consider a proton-pump inhibitor trial if appropriate.",
+    "disposition": "GP review of response; investigate persistent symptoms or alarm features rather than continuing empirical treatment alone."
+   },
+   {
+    "tier": "common",
+    "condition": "Self-limiting viral upper respiratory tract infection",
+    "features": "Acute coryza, sore throat and cough with gradual improvement.",
+    "discriminator": "Upper respiratory symptoms predominate and the course is consistent with spontaneous recovery.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated illness.",
+    "expected": "Findings consistent with an uncomplicated upper respiratory infection.",
+    "management": "Fluids and symptom relief; antibiotics are not routinely indicated.",
+    "disposition": "GP reassessment if worsening, breathing difficulty develops or recovery does not follow the expected course."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia",
+    "features": "Cough, fever, breathlessness or pleuritic pain, sometimes with focal chest signs.",
+    "discriminator": "Focal crackles or consolidation and systemic illness raise concern for pneumonia.",
+    "tests": "Chest X-ray when indicated.",
+    "expected": "New focal pulmonary infiltrate or consolidation.",
+    "management": "Start guideline-directed antibiotics when clinically diagnosed; choose agent and dose according to severity, allergy and local guidance.",
+    "disposition": "Same-day assessment of severity; ED for hypoxia, severe respiratory distress or instability. Arrange GP review within 48 hours if managed at home."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with pelvic pain, vaginal bleeding, dizziness or shoulder-tip pain.",
+    "discriminator": "Pregnancy with pain or bleeding, especially with syncope or shoulder-tip pain, requires urgent exclusion of ectopic pregnancy.",
+    "tests": "Pregnancy test, quantitative serum hCG and transvaginal ultrasound.",
+    "expected": "Positive pregnancy test with an extrauterine pregnancy or suspicious adnexal findings; ultrasound may initially be indeterminate.",
+    "management": "Arrange urgent gynaecological assessment; management may be surgical or medical under specialist care.",
+    "disposition": "ED immediately; call 000 for collapse, shock or severe pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Multiple myeloma",
+    "features": "Persistent or progressive bone or back pain, fatigue or recurrent infections.",
+    "discriminator": "Back pain with unexplained anaemia, renal impairment, hypercalcaemia or a monoclonal protein is suggestive.",
+    "tests": "FBC, calcium, creatinine, serum protein electrophoresis, immunofixation and serum free light chains; specialist-directed imaging.",
+    "expected": "Monoclonal protein or abnormal free light chains, sometimes with anaemia, renal impairment, hypercalcaemia or bone lesions.",
+    "management": "Seek haematology advice for confirmation and disease-directed treatment; manage complications urgently.",
+    "disposition": "Urgent haematology referral; ED for suspected cord compression, severe hypercalcaemia or acute kidney injury."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spinal epidural abscess",
+    "features": "Progressive focal back pain, sometimes with fever or neurological symptoms.",
+    "discriminator": "Spinal pain with infection risk or a new neurological deficit is concerning; fever may be absent.",
+    "tests": "Urgent MRI spine and blood cultures, arranged through hospital.",
+    "expected": "MRI showing an epidural collection; blood cultures may identify an organism.",
+    "management": "Urgent spinal and infectious diseases assessment, blood cultures and hospital intravenous antibiotics; drainage may be required.",
+    "disposition": "Immediate ED assessment; call 000 if unstable or transport is unsafe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "Back or leg pain with new bladder or bowel dysfunction, altered saddle sensation or progressive leg weakness.",
+    "discriminator": "New urinary sensation or voiding changes and saddle sensory symptoms are concerning even without complete retention.",
+    "tests": "Urgent MRI of the relevant spine through emergency care.",
+    "expected": "Compression of the cauda equina.",
+    "management": "Arrange immediate emergency transfer and spinal specialist assessment; analgesia must not delay transfer.",
+    "disposition": "Immediate ED assessment; call 000 if the patient cannot travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest or upper abdominal discomfort, breathlessness, sweating or nausea; symptoms may be atypical.",
+    "discriminator": "Acute pressure-like discomfort, particularly with exertion or radiation to the arm, jaw or back.",
+    "tests": "Prompt 12-lead ECG without delaying transfer; serial ECGs and troponins in hospital.",
+    "expected": "New ischaemic ECG changes or a dynamic troponin change; the initial ECG may be normal.",
+    "management": "Call 000; give aspirin 300 mg orally, chewed once, if appropriate and not contraindicated.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "New headache after age 50, scalp tenderness, jaw pain on chewing or visual symptoms.",
+    "discriminator": "Jaw claudication or transient visual loss with a compatible new headache is particularly concerning.",
+    "tests": "ESR, CRP, FBC and platelets; specialist-directed temporal artery ultrasound or biopsy.",
+    "expected": "Inflammatory markers or platelets often raised; ultrasound or biopsy may show arteritis.",
+    "management": "Start prednisolone 40–60 mg orally once daily promptly when clinically suspected, with urgent specialist advice; do not wait for tests. Visual symptoms may require hospital intravenous treatment.",
+    "disposition": "Same-day specialist assessment; immediate hospital assessment for visual symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pancreatic cancer",
+    "features": "Progressive upper abdominal or back pain, unexplained weight loss, jaundice or appetite loss.",
+    "discriminator": "Progression, weight loss or jaundice is inconsistent with a reassuring dyspepsia label alone.",
+    "tests": "Liver tests and urgent pancreatic-protocol CT or specialist-directed imaging.",
+    "expected": "Cholestatic liver test abnormalities if obstructed; imaging may show a pancreatic mass or biliary obstruction.",
+    "management": "Arrange urgent imaging and specialist assessment for confirmation and treatment; manage biliary obstruction through the appropriate specialist service.",
+    "disposition": "Urgent gastroenterology or pancreatic specialist referral; same-day assessment for new jaundice and ED if acutely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Metastatic spinal cord compression",
+    "features": "Progressive back pain, often at rest or at night, with possible weakness, sensory change or bladder dysfunction.",
+    "discriminator": "Progressive spinal pain in a person with known cancer, especially with new neurological symptoms.",
+    "tests": "Urgent MRI spine through hospital.",
+    "expected": "Spinal metastasis compressing the cord or cauda equina.",
+    "management": "Arrange immediate emergency and spinal or oncology assessment; corticosteroids and definitive decompression or radiotherapy are specialist-directed.",
+    "disposition": "Immediate ED assessment; use ambulance transfer if mobility is impaired or travel is unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once for suspected acute coronary syndrome while awaiting emergency care",
+    "duration": "Single initial dose",
+    "adverse": "Bleeding, dyspepsia, bronchospasm or hypersensitivity.",
+    "contraindications": "Serious aspirin hypersensitivity or active major bleeding.",
+    "monitoring": "Clinical state, bleeding and hypersensitivity while awaiting transfer.",
+    "source": "Existing sheet; follow local ambulance and emergency protocols."
+   },
+   {
+    "drug": "Prednisolone",
+    "dose": "40–60 mg",
+    "route": "Oral",
+    "frequency": "Once daily initially for suspected giant cell arteritis",
+    "duration": "Specialist-directed taper after urgent assessment",
+    "adverse": "Hyperglycaemia, insomnia, mood change, hypertension and infection.",
+    "contraindications": "Consider infection and other corticosteroid risks, but do not delay urgent treatment for suspected giant cell arteritis.",
+    "monitoring": "Vision, symptoms, glucose, blood pressure and inflammatory markers.",
+    "source": "Existing sheet; confirm dose and pathway with local specialist guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathlessness, persistent chest discomfort, sudden stroke symptoms or rapid deterioration.",
+    "Go to ED immediately for new urinary retention or altered urinary sensation with back pain, saddle numbness, progressive leg weakness or new bowel dysfunction.",
+    "Seek immediate hospital assessment for sudden visual loss, suspected ectopic pregnancy, severe bleeding or severe unexplained illness."
+   ],
+   "amber": [
+    "Arrange same-day reassessment for progressive symptoms, unexpected treatment failure, new jaundice or a new headache with jaw pain.",
+    "Contact the practice within 24 hours for worsening symptoms, new concerning features or inability to tolerate the agreed treatment.",
+    "Contact the practice if a result or referral appointment has not arrived as agreed; do not assume it is normal."
+   ],
+   "green": [
+    "If stable, follow the agreed review date; significant diagnostic uncertainty commonly warrants review within 48–72 hours.",
+    "Keep a symptom and treatment timeline and use teach-back to confirm the investigation and follow-up plan."
+   ]
+  },
+  "pearls": [
+   "Treat the previous diagnosis as a hypothesis: take a fresh history, examine again and ask what does not fit.",
+   "Failure to improve prompts reconsideration; it does not by itself prove a serious diagnosis.",
+   "Normal initial tests or temporary symptom relief may not exclude evolving disease.",
+   "Name the clinician responsible for each result and track referral acceptance.",
+   "Discuss uncertainty openly; if harm may have occurred, initiate open disclosure and follow local procedures.",
+   "The matrix illustrates selected differentials from the existing sheet, not an exhaustive differential for every presenting symptom."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or possibility of pregnancy",
+    "ddx": "Ectopic pregnancy",
+    "clue": "Ask about pregnancy possibility and test promptly when pelvic pain or bleeding is present."
+   },
+   {
+    "variant": "Older adult over 50",
+    "ddx": "Giant cell arteritis, Multiple myeloma",
+    "clue": "Ask about new headache, jaw claudication and visual change, or progressive bone pain and fatigue."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome, Pneumonia",
+    "clue": "New breathlessness, confusion or functional decline may be prominent without typical chest pain or fever."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timeline",
+    "q": "When did the problem start, and what has changed since the first assessment?",
+    "why": "Establishes progression and new diagnostic information."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Was onset sudden or gradual, and are symptoms constant, episodic or progressively worsening?",
+    "why": "Distinguishes abrupt emergencies from evolving disease."
+   },
+   {
+    "area": "Character and location",
+    "q": "Where is the main symptom, what does it feel like, and has it moved or spread?",
+    "why": "Reframes the symptom independently of its previous label."
+   },
+   {
+    "area": "Triggers",
+    "q": "What brings it on or relieves it, including exertion, meals, movement or rest?",
+    "why": "Helps distinguish cardiac, gastrointestinal and mechanical patterns."
+   },
+   {
+    "area": "Treatment response",
+    "q": "What treatments have you tried, how long were you told recovery should take, and what actually happened?",
+    "why": "Identifies unexpected non-response or a changing course."
+   },
+   {
+    "area": "Impact",
+    "q": "What can you no longer do, and has sleep, walking, eating or work been affected?",
+    "why": "Assesses severity and functional decline."
+   },
+   {
+    "area": "Cardiorespiratory",
+    "q": "Have you had chest or upper abdominal discomfort, breathlessness, sweating, nausea, palpitations or fainting?",
+    "why": "Identifies possible acute cardiac or respiratory illness."
+   },
+   {
+    "area": "Neurological and bladder",
+    "q": "With back or leg symptoms, have you noticed new weakness, saddle numbness, altered urinary sensation, difficulty passing urine or bowel changes?",
+    "why": "Screens for possible cauda equina syndrome or cord compression."
+   },
+   {
+    "area": "Headache and vision",
+    "q": "Is there a new headache, scalp tenderness, jaw pain when chewing or any transient or persistent visual change?",
+    "why": "Identifies possible giant cell arteritis and threatened vision."
+   },
+   {
+    "area": "Constitutional",
+    "q": "Have you had fever, night sweats, unexplained weight loss, reduced appetite or unusual fatigue?",
+    "why": "Identifies systemic infection, inflammation or malignancy."
+   },
+   {
+    "area": "Abdominal and bleeding",
+    "q": "Have you noticed jaundice, persistent vomiting, blood in stool or vomit, or a sustained change in bowel habit?",
+    "why": "Identifies gastrointestinal bleeding or possible abdominal malignancy."
+   },
+   {
+    "area": "Reproductive history",
+    "q": "Could you be pregnant, and have you had pelvic pain, vaginal bleeding, dizziness or shoulder-tip pain?",
+    "why": "Identifies possible ectopic pregnancy when relevant."
+   },
+   {
+    "area": "Risk and exposures",
+    "q": "Have you had cancer, recent infection, spinal procedures, immunosuppression or injecting drug use?",
+    "why": "Changes concern for spinal malignancy or infection."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, over-the-counter products, supplements or substances have you used, and has anything recently changed?",
+    "why": "Identifies adverse effects or interactions without assuming they explain all symptoms."
+   },
+   {
+    "area": "Results and referrals",
+    "q": "Which tests and referrals were arranged, what results were explained, and is anything still outstanding?",
+    "why": "Identifies missing results and delayed handovers."
+   },
+   {
+    "area": "Concerns and access",
+    "q": "What worries you most, and is there anything that could stop you attending tests, referral or review?",
+    "why": "Surfaces overlooked concerns and makes the follow-up plan feasible."
+   }
+  ]
+ }
 }

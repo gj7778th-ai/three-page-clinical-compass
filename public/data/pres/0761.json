@@ -622,9 +622,431 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Common viral illness; uncomplicated bacterial infection; polypharmacy; frailty-related causes · Less common: Tuberculosis; infectious mononucleosis; travel-acquired infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Sepsis; malaria; meningococcaemia; invasive fungal infection; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Clinical rabies / Australian bat lyssavirus infection, Animal bite cellulitis (Pasteurella, Capnocytophaga)",
+   "clue": "Ask caregivers about unwitnessed contact and examine carefully for small or head and neck wounds.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Clinical rabies / Australian bat lyssavirus infection, Encephalitis (viral: HSV, Japanese encephalitis)",
+   "clue": "Establish countries, dates, species and exposure type; contact PHU urgently for a qualifying mammal scratch.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Wildlife or bat handler",
+   "ddx": "Clinical rabies / Australian bat lyssavirus infection",
+   "clue": "Even vaccinated handlers need urgent assessment after a bat bite or scratch; document prior vaccine dates.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Clinical rabies / Australian bat lyssavirus infection",
+   "clue": "Contact PHU immediately to arrange timely vaccine and immunoglobulin access and transport if needed.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which animal caused the scratch, and where?",
+    "answers": [
+     {
+      "answer": "Australian bat",
+      "pointsTo": "Australian bat lyssavirus exposure",
+      "why": "A bite, scratch or saliva on broken skin or a mucous membrane needs urgent public health assessment."
+     },
+     {
+      "answer": "Mammal in a rabies-risk country",
+      "pointsTo": "Rabies exposure",
+      "why": "Species, location and contact determine post-exposure prophylaxis."
+     }
+    ]
+   },
+   {
+    "q": "Did the scratch break the skin or was saliva involved?",
+    "answers": [
+     {
+      "answer": "Transdermal scratch or saliva on broken skin or mucosa",
+      "pointsTo": "Category III exposure",
+      "why": "In an eligible exposure, vaccine and human rabies immunoglobulin are indicated if not previously immunised."
+     },
+     {
+      "answer": "Minor scratch without bleeding",
+      "pointsTo": "Category II exposure",
+      "why": "Vaccine is indicated for a qualifying overseas rabies exposure; discuss Australian bat exposures with public health."
+     },
+     {
+      "answer": "Contact with intact skin only",
+      "pointsTo": "Category I exposure",
+      "why": "PEP is generally unnecessary if the history is reliable; seek advice when contact is uncertain."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed trouble swallowing, agitation or weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Clinical lyssavirus infection or another neurological emergency",
+      "why": "Call 000 for urgent assessment; do not wait for outpatient testing."
+     }
+    ]
+   },
+   {
+    "q": "Is there spreading redness, pus or fever?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Animal bite cellulitis or sepsis",
+      "why": "Infection needs prompt assessment independently of rabies PEP."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Public health exposure assessment",
+    "why": "PEP is based on exposure risk, not a patient screening test.",
+    "positive": "A qualifying bite, scratch or saliva exposure from a risk animal",
+    "changes": "PHU advises vaccine, immunoglobulin and animal assessment; do not delay indicated PEP for testing."
+   },
+   {
+    "test": "Animal lyssavirus testing through public health or veterinary authorities",
+    "why": "May clarify risk when the animal is available for appropriate testing.",
+    "positive": "Lyssavirus nucleic acid detected in animal tissue",
+    "changes": "Supports completing PEP; do not handle the animal or delay initial PEP while awaiting results."
+   },
+   {
+    "test": "Wound swab for microscopy and culture",
+    "why": "For a clinically infected wound with discharge, not for diagnosing rabies.",
+    "positive": "Growth of a bite-associated pathogen such as Pasteurella",
+    "changes": "May guide antibiotic adjustment; do not delay treatment."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "For suspected systemic infection after an animal bite.",
+    "positive": "Growth of an organism such as Capnocytophaga canimorsus",
+    "changes": "Guides hospital antimicrobial treatment; do not delay antibiotics in sepsis."
+   },
+   {
+    "test": "Rabies virus neutralising antibody after PEP",
+    "why": "Assess response in immunocompromised patients in consultation with public health.",
+    "positive": "An adequate neutralising antibody response as interpreted by the laboratory and specialist",
+    "changes": "An inadequate response may require further vaccination and testing."
+   },
+   {
+    "test": "Lyssavirus PCR and serology for suspected clinical infection",
+    "why": "Specialist-directed testing of saliva, skin biopsy, serum and CSF.",
+    "positive": "Lyssavirus RNA or specific antibody detected in an appropriate specimen",
+    "changes": "Supports diagnosis and public health contact assessment; an early negative result does not exclude infection."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Simple scratch / minor trauma",
+    "features": "Superficial linear skin injury with local tenderness and no spreading inflammation.",
+    "discriminator": "Symptoms remain local to the injury.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A superficial wound without purulence or progressive erythema.",
+    "management": "Wash with soap and running water for 15 minutes, then apply povidone-iodine if available; assess tetanus and lyssavirus exposure independently.",
+    "disposition": "GP review in 24–48 hours if worsening or wound review is needed; urgent PHU contact for a potential lyssavirus exposure."
+   },
+   {
+    "tier": "common",
+    "condition": "Animal bite cellulitis (Pasteurella, Capnocytophaga)",
+    "features": "Increasing wound pain, warmth, spreading erythema or purulent discharge.",
+    "discriminator": "Rapid inflammation after a cat or dog bite or scratch suggests Pasteurella.",
+    "tests": "Wound culture if discharge is present",
+    "expected": "Bite-associated organism may be isolated, including Pasteurella species.",
+    "management": "For uncomplicated adult infection, amoxicillin plus clavulanate 875/125 mg orally twice daily; determine duration and alternatives using local antimicrobial guidance.",
+    "disposition": "Review within 24–48 hours; ED sooner for rapid spread, deep infection or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cat scratch disease (Bartonella henselae)",
+    "features": "Papule at a cat scratch followed by tender regional lymphadenopathy.",
+    "discriminator": "Regional nodes develop days to weeks after cat contact, often without progressive wound cellulitis.",
+    "tests": "Bartonella serology or PCR when confirmation is needed",
+    "expected": "Positive Bartonella henselae serology or PCR supports the diagnosis.",
+    "management": "Supportive analgesia; discuss antibiotics or node aspiration with a specialist for severe or complicated disease.",
+    "disposition": "GP review within 1–2 weeks; refer urgently for ocular, neurological or systemic complications."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tetanus",
+    "features": "Trismus, painful generalised rigidity and stimulus-triggered spasms after a wound.",
+    "discriminator": "Jaw stiffness and spasms with preserved consciousness are characteristic.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Trismus and characteristic spasms; a wound culture is not required for diagnosis.",
+    "management": "Protect airway and arrange emergency transport; hospital treatment includes tetanus immunoglobulin, wound care, antibiotics and spasm control. Vaccination is still required.",
+    "disposition": "Call 000; immediate ED and intensive care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Capnocytophaga canimorsus sepsis",
+    "features": "Fever, rapidly progressive systemic illness, hypotension or purpura after a dog or cat bite.",
+    "discriminator": "Particularly concerning after an animal bite in an asplenic or immunocompromised person.",
+    "tests": "Blood cultures and sepsis blood tests",
+    "expected": "Blood cultures may grow Capnocytophaga; thrombocytopenia or coagulopathy may be present.",
+    "management": "Immediate sepsis resuscitation and urgent parenteral antibiotics according to hospital guidance; do not wait for cultures.",
+    "disposition": "Call 000 for suspected sepsis; immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Encephalitis (viral: HSV, Japanese encephalitis)",
+    "features": "Fever, altered behaviour or consciousness, seizures or focal neurological signs.",
+    "discriminator": "Temporal-lobe features suggest HSV; relevant mosquito exposure in an endemic area supports Japanese encephalitis consideration.",
+    "tests": "Urgent CSF analysis and HSV PCR; Japanese encephalitis serology or PCR as advised by the specialist",
+    "expected": "CSF pleocytosis with HSV DNA detected, or Japanese encephalitis-specific laboratory evidence.",
+    "management": "Urgent hospital assessment; start empirical intravenous aciclovir for suspected HSV encephalitis under hospital guidance, adjusted for renal function.",
+    "disposition": "Immediate ED transfer; call 000 for altered consciousness or seizures."
+   },
+   {
+    "tier": "rare",
+    "condition": "Clinical rabies / Australian bat lyssavirus infection",
+    "features": "Progressive encephalitis or paralysis, sometimes preceded by pain or paraesthesia at the exposure site.",
+    "discriminator": "Hydrophobia or aerophobia after a compatible exposure is highly concerning; Australian bat exposure suggests ABLV.",
+    "tests": "Specialist-directed lyssavirus PCR and antibody testing",
+    "expected": "Lyssavirus RNA or specific antibody detected in suitable clinical specimens.",
+    "management": "Urgent supportive hospital care and immediate PHU and infectious diseases consultation; PEP is preventive and is not treatment for established clinical disease.",
+    "disposition": "Call 000 for suspected clinical disease; urgent hospital isolation and specialist assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Guillain-Barré syndrome",
+    "features": "Progressive bilateral weakness, often ascending, with reduced or absent reflexes.",
+    "discriminator": "Symmetric weakness and areflexia, sometimes with facial or respiratory weakness.",
+    "tests": "Nerve conduction studies and CSF examination",
+    "expected": "Nerve conduction abnormalities and elevated CSF protein with few cells; early tests can be normal.",
+    "management": "Monitor breathing and swallowing; hospital neurologist-directed intravenous immunoglobulin or plasma exchange.",
+    "disposition": "Immediate ED referral for progressive weakness; call 000 if breathing or swallowing is affected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety / lyssavirophobia",
+    "features": "Acute fear, hyperventilation, palpitations or tingling after the incident.",
+    "discriminator": "Symptoms begin with panic and fluctuate with anxiety, without progressive objective neurological deficits.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Panic symptoms with no objective progressive neurological deficit.",
+    "management": "Validate distress, provide a clear exposure assessment and PEP plan, and offer psychological support.",
+    "disposition": "GP review within 1 week or sooner if distress is severe; anxiety must not replace PHU exposure assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol withdrawal",
+    "features": "Tremor, sweating, tachycardia, agitation or hallucinations after reducing heavy alcohol use.",
+    "discriminator": "Symptoms follow a reduction or cessation of sustained heavy drinking.",
+    "tests": "Clinical assessment including withdrawal severity; electrolytes when clinically indicated",
+    "expected": "Withdrawal signs such as tremor and autonomic overactivity; electrolyte abnormalities may coexist.",
+    "management": "Arrange monitored withdrawal treatment, thiamine and clinician-directed benzodiazepines when indicated.",
+    "disposition": "ED for confusion, hallucinations, seizures or severe withdrawal; otherwise arrange prompt supervised assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with sleep, energy or concentration changes.",
+    "discriminator": "Symptoms persist over time without the acute progressive neurological signs of encephalitis.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A clinical pattern of depressive symptoms with functional impairment.",
+    "management": "Assess suicide risk, offer psychological treatment and consider antidepressant treatment according to severity and preference.",
+    "disposition": "GP review within 1–2 weeks; same-day emergency mental health assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic neuropathy",
+    "features": "Chronic numbness, burning or tingling, usually in a symmetric stocking distribution.",
+    "discriminator": "Longstanding bilateral distal symptoms rather than new progressive sensory change confined to a scratch.",
+    "tests": "Clinical sensory and foot examination; HbA1c for diabetes assessment",
+    "expected": "Reduced distal sensation and, where diabetes is present, HbA1c reflecting glycaemic control.",
+    "management": "Optimise diabetes care and foot protection; treat troublesome neuropathic pain according to guidance.",
+    "disposition": "Routine GP review within 2–4 weeks; urgent assessment for a new foot ulcer or rapidly progressive neurological symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Rabies vaccine",
+    "dose": "Full intramuscular dose according to the product",
+    "route": "Intramuscular, at a site distant from immunoglobulin",
+    "frequency": "Previously unvaccinated: days 0, 3, 7 and 14; add day 28 if immunocompromised. Previously adequately vaccinated: days 0 and 3, as advised by PHU.",
+    "duration": "Complete the PHU-directed PEP course",
+    "adverse": "Injection-site pain, headache, malaise; anaphylaxis is rare.",
+    "contraindications": "No absolute contraindication to PEP when exposure warrants it; seek specialist advice after a serious prior reaction.",
+    "monitoring": "Observe after vaccination; arrange post-PEP serology for immunocompromised patients as directed.",
+    "source": "Australian Immunisation Handbook: Rabies and other lyssaviruses"
+   },
+   {
+    "drug": "Human rabies immunoglobulin",
+    "dose": "20 international units/kg once",
+    "route": "Infiltrate into and around all wounds as anatomically feasible; follow product and PHU instructions.",
+    "frequency": "Once, preferably with the first vaccine dose; may be given up to day 7 after starting vaccine.",
+    "duration": "Single administration",
+    "adverse": "Local pain, hypersensitivity.",
+    "contraindications": "Not routinely given to previously adequately vaccinated people; discuss uncertain history or immunocompromise with PHU.",
+    "monitoring": "Observe for hypersensitivity; do not exceed the recommended dose or inject at the vaccine site.",
+    "source": "Australian Immunisation Handbook: Rabies and other lyssaviruses"
+   },
+   {
+    "drug": "Amoxicillin plus clavulanate",
+    "dose": "875 mg/125 mg",
+    "route": "Oral",
+    "frequency": "Twice daily in adults",
+    "duration": "Prophylaxis for selected high-risk animal bites: 3–5 days; infection treatment duration depends on severity and guidance.",
+    "adverse": "Diarrhoea, nausea, rash.",
+    "contraindications": "Immediate penicillin hypersensitivity or previous amoxicillin-clavulanate-associated hepatic dysfunction.",
+    "monitoring": "Review wound within 24–48 hours; adjust for renal impairment where required.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Diphtheria-tetanus vaccine",
+    "dose": "0.5 mL",
+    "route": "Intramuscular",
+    "frequency": "Once when indicated by wound type and vaccination history",
+    "duration": "Single dose; complete a primary course if required.",
+    "adverse": "Local soreness, fever.",
+    "contraindications": "Anaphylaxis to a previous dose or vaccine component.",
+    "monitoring": "Observe after vaccination; assess separately whether tetanus immunoglobulin is required.",
+    "source": "Australian Immunisation Handbook: Tetanus"
+   },
+   {
+    "drug": "Povidone-iodine",
+    "dose": "Apply to the wound after washing",
+    "route": "Topical",
+    "frequency": "Initially after irrigation",
+    "duration": "Single initial application",
+    "adverse": "Local irritation or hypersensitivity.",
+    "contraindications": "Known hypersensitivity to povidone-iodine.",
+    "monitoring": "Inspect the wound for irritation or infection.",
+    "source": "Australian Immunisation Handbook: Rabies and other lyssaviruses"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for hydrophobia, difficulty swallowing or breathing, confusion, seizures, rapidly progressive weakness or collapse.",
+    "Call 000 for suspected sepsis: rapidly worsening illness, hypotension, confusion or purpura.",
+    "Trismus or painful generalised spasms require immediate emergency assessment."
+   ],
+   "amber": [
+    "Contact the PHU immediately for a possible rabies or ABLV exposure, even if the wound looks minor or the exposure was not recent.",
+    "Seek same-day care for spreading redness, increasing pain, pus, fever or a wound involving the face, hand, joint or deep structures.",
+    "Contact the treating service promptly if a PEP dose is missed; do not abandon the course."
+   ],
+   "green": [
+    "Wash the wound with soap and running water for 15 minutes and apply povidone-iodine if available.",
+    "Keep a written vaccine schedule and attend every appointment.",
+    "Return for planned wound review and report any new symptoms."
+   ]
+  },
+  "pearls": [
+   "An Australian bat bite or scratch, or bat saliva on broken skin or mucosa, needs urgent PHU assessment. Touching a bat with intact skin is not automatically an exposure; uncertain contact requires individual assessment.",
+   "Do not wait for animal testing or observation before starting indicated PEP. PHU directs any later change.",
+   "Prior vaccination changes PEP; immunocompromise and uncertain prior courses require individual specialist advice.",
+   "Check tetanus protection separately: booster and immunoglobulin decisions depend on wound type and vaccination history.",
+   "Pregnancy is not a reason to withhold indicated rabies PEP.",
+   "Clinical lyssavirus disease is almost invariably fatal, but prompt, correctly administered PEP is highly effective.",
+   "Do not rely on the numerical sensitivity or specificity estimates in the existing sheet for clinical signs."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Clinical rabies / Australian bat lyssavirus infection, Animal bite cellulitis (Pasteurella, Capnocytophaga)",
+    "clue": "Ask caregivers about unwitnessed contact and examine carefully for small or head and neck wounds."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Clinical rabies / Australian bat lyssavirus infection, Encephalitis (viral: HSV, Japanese encephalitis)",
+    "clue": "Establish countries, dates, species and exposure type; contact PHU urgently for a qualifying mammal scratch."
+   },
+   {
+    "variant": "Wildlife or bat handler",
+    "ddx": "Clinical rabies / Australian bat lyssavirus infection",
+    "clue": "Even vaccinated handlers need urgent assessment after a bat bite or scratch; document prior vaccine dates."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Clinical rabies / Australian bat lyssavirus infection",
+    "clue": "Contact PHU immediately to arrange timely vaccine and immunoglobulin access and transport if needed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Animal",
+    "q": "What species scratched you, and was it a bat, dog, cat, monkey or another mammal?",
+    "why": "Species determines lyssavirus and bacterial risk."
+   },
+   {
+    "area": "Geography",
+    "q": "In which country and specific location did contact occur?",
+    "why": "Rabies risk varies by location; Australian bat contact raises ABLV concern."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the contact occur, and has the wound or your health changed since then?",
+    "why": "Establishes urgency, wound course and PEP timing."
+   },
+   {
+    "area": "Contact",
+    "q": "Was there a bite, scratch, nibble or saliva contact, and was skin or a mucous membrane involved?",
+    "why": "Determines whether a qualifying exposure occurred."
+   },
+   {
+    "area": "Wound",
+    "q": "Did the scratch break the skin or bleed, and where and how many wounds are there?",
+    "why": "Depth and site affect PEP and wound management."
+   },
+   {
+    "area": "Circumstances",
+    "q": "Was contact witnessed, through clothing, provoked or unprovoked, and could any contact have gone unnoticed?",
+    "why": "Clarifies exposure reliability and risk."
+   },
+   {
+    "area": "Animal status",
+    "q": "Was the animal behaving unusually, and is it available for assessment by authorities?",
+    "why": "Helps PHU assess animal risk and testing options without delaying PEP."
+   },
+   {
+    "area": "First aid",
+    "q": "Did you wash the site with soap and running water, for how long, and was antiseptic applied?",
+    "why": "Identifies immediate wound-care needs."
+   },
+   {
+    "area": "Previous PEP or vaccination",
+    "q": "Have you had rabies vaccination, immunoglobulin or treatment for this exposure or an earlier one? Can you show the dates or records?",
+    "why": "Prior adequate vaccination changes the PEP regimen."
+   },
+   {
+    "area": "Tetanus",
+    "q": "Have you completed your tetanus vaccine course, and when was your last dose?",
+    "why": "Determines need for tetanus vaccine and possibly immunoglobulin."
+   },
+   {
+    "area": "Infection",
+    "q": "Is there increasing pain, swelling, redness, pus, fever or tender glands?",
+    "why": "Identifies wound infection, systemic illness or cat scratch disease."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed new tingling at the site, trouble swallowing, fear of water or air, confusion, weakness or spasms?",
+    "why": "Identifies possible clinical lyssavirus disease, tetanus or another neurological emergency."
+   },
+   {
+    "area": "Host factors",
+    "q": "Do you have an absent spleen, immune suppression or relevant medicines, and are you pregnant?",
+    "why": "Changes bacterial risk and PEP planning; pregnancy does not preclude PEP."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How is the incident affecting you, and can you attend urgent treatment and all scheduled vaccine visits?",
+    "why": "Identifies distress and practical barriers to completing PEP."
+   }
+  ]
+ }
 }

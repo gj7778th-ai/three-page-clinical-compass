@@ -909,6 +909,429 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Sepsis, hypoglycaemia",
+   "clue": "Poor feeding, temperature instability or reduced responsiveness can be early signs; check glucose, prevent hypothermia and seek urgent paediatric advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Severe asthma, anaphylaxis, status epilepticus",
+   "clue": "Use a measured weight or validated length-based estimate for equipment and medicine doses; escalate early for exhaustion or altered consciousness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Postpartum haemorrhage",
+   "clue": "Ask about recent birth and quantify bleeding while resuscitating; contact maternity and retrieval immediately.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis, hypoglycaemia, stroke",
+   "clue": "New confusion or functional decline may be the presenting clue; check glucose and compare with baseline.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Opioid toxicity, sepsis",
+   "clue": "Look for slow breathing or evidence of injection-related infection; support ventilation and give naloxone when opioid toxicity is suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient responsive and breathing normally?",
+    "answers": [
+     {
+      "answer": "Unresponsive and not breathing normally",
+      "pointsTo": "Cardiac arrest",
+      "why": "Start CPR, call 000 and obtain a defibrillator."
+     },
+     {
+      "answer": "Slow breathing with pinpoint pupils",
+      "pointsTo": "Opioid toxicity",
+      "why": "Support ventilation and consider naloxone."
+     }
+    ]
+   },
+   {
+    "q": "What happened immediately before deterioration?",
+    "answers": [
+     {
+      "answer": "Food, medicine or sting followed by wheeze or collapse",
+      "pointsTo": "Anaphylaxis",
+      "why": "Give intramuscular adrenaline immediately."
+     },
+     {
+      "answer": "Trauma with heavy bleeding",
+      "pointsTo": "Major traumatic haemorrhage",
+      "why": "Control bleeding and activate retrieval."
+     }
+    ]
+   },
+   {
+    "q": "Is there new weakness or speech difficulty, or ongoing convulsion?",
+    "answers": [
+     {
+      "answer": "Sudden focal deficit",
+      "pointsTo": "Stroke",
+      "why": "Record last known well, check glucose and activate the stroke pathway."
+     },
+     {
+      "answer": "Convulsion lasting at least 5 minutes or recurrent without recovery",
+      "pointsTo": "Status epilepticus",
+      "why": "Protect the airway, check glucose and treat promptly."
+     }
+    ]
+   },
+   {
+    "q": "What staff, equipment and transport are available now?",
+    "answers": [
+     {
+      "answer": "The patient exceeds local capability",
+      "pointsTo": "Early retrieval",
+      "why": "Assign a caller while ABCDE assessment and treatment continue."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Rapidly identifies a reversible cause of collapse, seizure or focal deficit.",
+    "positive": "Glucose below 4 mmol/L.",
+    "changes": "Give glucose and recheck; do not delay treatment if testing is unavailable and hypoglycaemia is strongly suspected."
+   },
+   {
+    "test": "Pulse oximetry",
+    "why": "Assesses oxygenation and response to treatment when available.",
+    "positive": "Low oxygen saturation or a falling trend.",
+    "changes": "Support breathing and titrate oxygen; do not delay intervention for a reading."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Can identify an acute coronary event or arrhythmia.",
+    "positive": "ST elevation or a haemodynamically significant rhythm abnormality.",
+    "changes": "Share with retrieval and activate the relevant pathway without delaying transfer."
+   },
+   {
+    "test": "Blood cultures and lactate, if available",
+    "why": "Support assessment of suspected sepsis.",
+    "positive": "Pathogen growth in blood cultures or elevated lactate.",
+    "changes": "Guide antimicrobial review and perfusion assessment; do not delay antibiotics or transfer."
+   },
+   {
+    "test": "Focused bedside ultrasound by a trained clinician",
+    "why": "May help identify pneumothorax or internal bleeding.",
+    "positive": "Absent lung sliding or free intraperitoneal fluid, respectively.",
+    "changes": "Inform urgent management and retrieval; neither finding alone establishes the cause."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Severe asthma",
+    "features": "Breathlessness, wheeze and increased work of breathing.",
+    "discriminator": "Inability to complete sentences, exhaustion or a silent chest indicates life-threatening severity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Low oxygen saturation or reduced peak flow may support severity assessment if measurable.",
+    "management": "Adult: salbutamol 4–12 puffs via spacer, repeat every 20 minutes initially; add ipratropium 500 micrograms nebulised and prednisolone 50 mg orally. Give oxygen if hypoxaemic.",
+    "disposition": "Urgent ED transfer for severe features; call retrieval early if deteriorating."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion, seizure or reduced consciousness, particularly with insulin or sulfonylurea use.",
+    "discriminator": "Low glucose with improvement after replacement.",
+    "tests": "Point-of-care blood glucose.",
+    "expected": "Glucose below 4 mmol/L.",
+    "management": "Adult able to swallow: glucose 15–20 g orally. If unable to swallow, glucose 10% 100–200 mL IV, titrated to response; recheck glucose in 10–15 minutes.",
+    "disposition": "ED for persistent or recurrent hypoglycaemia, sulfonylurea exposure or inability to eat; GP review within 24–48 hours after an uncomplicated resolved episode."
+   },
+   {
+    "tier": "common",
+    "condition": "Sepsis",
+    "features": "Suspected infection with new confusion, tachypnoea, hypotension or reduced urine output.",
+    "discriminator": "Acute organ dysfunction in the setting of infection; fever may be absent.",
+    "tests": "Blood cultures and lactate if available without delaying treatment.",
+    "expected": "Cultures may grow a pathogen; lactate may be elevated.",
+    "management": "Give prompt empiric antibiotics according to suspected source and local sepsis protocol; adult isotonic crystalloid 500 mL IV bolus with reassessment of perfusion and fluid overload.",
+    "disposition": "Urgent ED transfer; contact retrieval immediately for shock or organ dysfunction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "COPD exacerbation",
+    "features": "Increased breathlessness, cough or sputum in a patient with COPD.",
+    "discriminator": "A change from baseline, particularly increased sputum purulence or volume.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Pulse oximetry may show hypoxaemia; blood gas may show hypercapnia if available.",
+    "management": "Adult: salbutamol 4–12 puffs via spacer, ipratropium 500 micrograms nebulised and prednisolone 50 mg orally daily for 5 days. Titrate oxygen, usually to SpO2 88–92% if at risk of hypercapnic respiratory failure.",
+    "disposition": "ED for severe distress, confusion or inadequate response; otherwise GP review within 48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Status epilepticus",
+    "features": "Convulsion lasting at least 5 minutes or repeated seizures without recovery.",
+    "discriminator": "Persistent seizure activity or failure to regain consciousness between seizures.",
+    "tests": "Point-of-care glucose.",
+    "expected": "Low glucose identifies a treatable precipitant; a normal result does not exclude status epilepticus.",
+    "management": "Protect from injury, support airway and breathing, treat hypoglycaemia if present; adult midazolam 10 mg IM or buccal according to local protocol.",
+    "disposition": "Call 000 and retrieval immediately; transfer to ED with ongoing airway monitoring."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tension pneumothorax",
+    "features": "Severe breathlessness with unilateral reduced chest movement and breath sounds, especially after chest trauma.",
+    "discriminator": "Respiratory distress plus circulatory compromise; tracheal deviation is a late and unreliable sign.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Absent lung sliding on trained bedside ultrasound may support pneumothorax but does not alone establish tension.",
+    "management": "Immediate chest decompression by a trained clinician within local protocol; do not wait for imaging.",
+    "disposition": "Call 000 and retrieval immediately; urgent ED transfer for definitive chest drainage."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardiac arrest",
+    "features": "Unresponsiveness and absent or abnormal breathing.",
+    "discriminator": "No signs of life; do not confuse agonal gasps with normal breathing.",
+    "tests": "Defibrillator rhythm assessment when available.",
+    "expected": "Shockable or non-shockable arrest rhythm.",
+    "management": "Call 000, start CPR and use an AED or defibrillator immediately. Adult adrenaline 1 mg IV/IO every 3–5 minutes during advanced life support.",
+    "disposition": "Immediate retrieval and ED transfer if return of spontaneous circulation; continue resuscitation according to local and ANZCOR guidance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, wheeze or collapse, often after food, medicine or sting.",
+    "discriminator": "Airway, breathing or circulatory compromise can occur without a rash.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Rapid clinical deterioration after a plausible exposure supports the diagnosis.",
+    "management": "Lay flat unless breathing is difficult or pregnant; do not allow standing. Adult adrenaline 0.5 mg IM into the outer mid-thigh; repeat after 5 minutes if needed.",
+    "disposition": "Call 000; transfer to ED for observation and specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major traumatic haemorrhage",
+    "features": "Trauma with heavy external bleeding or suspected internal bleeding and poor perfusion.",
+    "discriminator": "Uncontrolled limb bleeding or shock after injury requires haemorrhage control even if initial haemoglobin is normal.",
+    "tests": "Focused ultrasound if trained and available without delaying transfer.",
+    "expected": "Free intraperitoneal fluid may indicate internal bleeding.",
+    "management": "Apply direct pressure and a tourniquet for uncontrolled life-threatening limb bleeding; keep warm. Adult tranexamic acid 1 g IV over 10 minutes as early as possible within 3 hours of injury, followed by 1 g over 8 hours per protocol.",
+    "disposition": "Call 000 and trauma retrieval immediately; transfer to a trauma-capable ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden facial weakness, arm weakness, speech disturbance or visual loss.",
+    "discriminator": "A new focal neurological deficit with a known last-well time.",
+    "tests": "Point-of-care glucose; urgent brain imaging at receiving hospital.",
+    "expected": "Glucose may identify a mimic; brain imaging distinguishes haemorrhage from ischaemia.",
+    "management": "Record last known well, maintain airway and keep nil by mouth until swallow assessment. Do not give aspirin before brain imaging excludes haemorrhage.",
+    "disposition": "Call 000 and activate the stroke pathway immediately, including retrieval if remote."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postpartum haemorrhage",
+    "features": "Heavy bleeding after birth, with a boggy uterus if uterine atony is the cause.",
+    "discriminator": "Ongoing blood loss and a poorly contracted uterus after delivery suggest atony.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible ongoing blood loss and reduced uterine tone support atony; concealed bleeding is also possible.",
+    "management": "Call maternity help, massage a boggy uterus and establish IV access. For atony, oxytocin 10 IU IM; give tranexamic acid 1 g IV over 10 minutes as early as possible within 3 hours of birth, per local protocol.",
+    "disposition": "Immediate maternity and retrieval escalation; transfer to an obstetric-capable hospital."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Opioid toxicity",
+    "features": "Reduced consciousness and slow or shallow breathing, sometimes with pinpoint pupils.",
+    "discriminator": "Respiratory depression after possible opioid exposure; mixed ingestion can obscure the pupil signs.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Improved ventilation after naloxone supports opioid toxicity but does not exclude mixed poisoning.",
+    "management": "Support airway and ventilation. Adult naloxone 0.04 mg IV, titrated to adequate breathing; if no IV, 0.4–2 mg IM per local protocol. Repeat if needed.",
+    "disposition": "ED observation for recurrent respiratory depression; contact the Poisons Information Centre on 13 11 26 for exposure-specific advice."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for adult anaphylaxis",
+    "route": "IM, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Until response or escalation",
+    "adverse": "Transient tremor, anxiety and palpitations.",
+    "contraindications": "No absolute contraindication in life-threatening anaphylaxis.",
+    "monitoring": "Airway, breathing, pulse and blood pressure.",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "4–12 puffs for severe adult asthma",
+    "route": "Inhaled via spacer",
+    "frequency": "Every 20 minutes initially",
+    "duration": "Reassess after each treatment",
+    "adverse": "Tremor, tachycardia and hypokalaemia.",
+    "contraindications": "Use caution with significant tachyarrhythmia.",
+    "monitoring": "Work of breathing, pulse, oxygen saturation and potassium if repeated high doses.",
+    "source": "Australian Asthma Handbook"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15–20 g orally if able to swallow; alternatively glucose 10% 100–200 mL IV in an adult",
+    "route": "Oral or IV",
+    "frequency": "Recheck glucose in 10–15 minutes and repeat treatment if needed",
+    "duration": "Until glucose and consciousness recover",
+    "adverse": "Hyperglycaemia; IV extravasation can injure tissue.",
+    "contraindications": "Do not give orally to a patient unable to swallow safely.",
+    "monitoring": "Repeat glucose, consciousness and recurrence.",
+    "source": "Therapeutic Guidelines: Emergency Medicine"
+   },
+   {
+    "drug": "midazolam",
+    "dose": "10 mg for adult ongoing convulsive status epilepticus",
+    "route": "IM or buccal",
+    "frequency": "According to local seizure protocol",
+    "duration": "Acute seizure treatment",
+    "adverse": "Sedation and respiratory depression.",
+    "contraindications": "Use with airway support available; caution with other respiratory depressants.",
+    "monitoring": "Airway, respiratory rate, oxygen saturation and seizure activity.",
+    "source": "Therapeutic Guidelines: Emergency Medicine"
+   },
+   {
+    "drug": "naloxone",
+    "dose": "Adult 0.04 mg IV titrated to adequate ventilation; 0.4–2 mg IM if no IV access",
+    "route": "IV or IM",
+    "frequency": "Repeat as needed according to response and local protocol",
+    "duration": "Acute reversal; recurrent toxicity can occur",
+    "adverse": "Withdrawal, agitation and vomiting.",
+    "contraindications": "No absolute contraindication in life-threatening opioid toxicity.",
+    "monitoring": "Ventilation, consciousness and recurrent sedation.",
+    "source": "Therapeutic Guidelines: Emergency Medicine"
+   },
+   {
+    "drug": "tranexamic acid",
+    "dose": "Adult trauma: 1 g IV over 10 minutes, followed by 1 g over 8 hours; postpartum haemorrhage: 1 g IV over 10 minutes",
+    "route": "IV",
+    "frequency": "Give as early as possible within 3 hours of injury or birth, respectively",
+    "duration": "According to indication and local protocol",
+    "adverse": "Hypotension if infused too rapidly; nausea.",
+    "contraindications": "Use according to the relevant bleeding protocol.",
+    "monitoring": "Bleeding, blood pressure and clinical response.",
+    "source": "Therapeutic Guidelines: Emergency Medicine; local obstetric haemorrhage protocol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 and retrieval immediately for abnormal breathing, threatened airway, shock, uncontrolled bleeding, ongoing seizure, new focal deficit or rapidly worsening illness.",
+    "Reassess ABCDE after every intervention; escalate again if the patient deteriorates or fails to respond."
+   ],
+   "amber": [
+    "Recurrent hypoglycaemia, sedation after naloxone, renewed wheeze after anaphylaxis or increasing bleeding requires urgent reassessment and usually ED observation.",
+    "If transport is delayed, agree a monitoring and treatment plan with retrieval and document changes and treatment times."
+   ],
+   "green": [
+    "After an uncomplicated episode assessed as safe for discharge, provide a written plan, a responsible support person where needed, and a defined GP review interval."
+   ]
+  },
+  "pearls": [
+   "Call for help early and allocate roles while treating life threats; do not wait for investigations before lifesaving treatment or transfer.",
+   "Use treatments and procedures within training, credentialling and local protocols; request retrieval advice when local capability is exceeded.",
+   "Check glucose early in altered consciousness or seizure. If thiamine is indicated, do not delay urgent glucose to give it.",
+   "Record observations, last known well, medicines and response, and hand these over to the retrieval team."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Sepsis, hypoglycaemia",
+    "clue": "Poor feeding, temperature instability or reduced responsiveness can be early signs; check glucose, prevent hypothermia and seek urgent paediatric advice."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Severe asthma, anaphylaxis, status epilepticus",
+    "clue": "Use a measured weight or validated length-based estimate for equipment and medicine doses; escalate early for exhaustion or altered consciousness."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Postpartum haemorrhage",
+    "clue": "Ask about recent birth and quantify bleeding while resuscitating; contact maternity and retrieval immediately."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis, hypoglycaemia, stroke",
+    "clue": "New confusion or functional decline may be the presenting clue; check glucose and compare with baseline."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Opioid toxicity, sepsis",
+    "clue": "Look for slow breathing or evidence of injection-related infection; support ventilation and give naloxone when opioid toxicity is suspected."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the patient become unwell, and was onset sudden or gradual?",
+    "why": "Distinguishes abrupt vascular or exposure-related events from evolving illness."
+   },
+   {
+    "area": "Last known well",
+    "q": "When was the patient last definitely at their usual neurological baseline?",
+    "why": "Directs time-critical stroke assessment."
+   },
+   {
+    "area": "Airway and breathing",
+    "q": "Has there been choking, voice change, swelling, wheeze or increasing difficulty breathing?",
+    "why": "Identifies obstruction, anaphylaxis or severe obstructive airways disease."
+   },
+   {
+    "area": "Circulation and bleeding",
+    "q": "Is there visible bleeding, recent trauma, black or bloody stool, or heavy bleeding after birth?",
+    "why": "Identifies haemorrhage requiring immediate control or transfer."
+   },
+   {
+    "area": "Pain",
+    "q": "Is there chest, back, abdominal or head pain; how did it start and where does it spread?",
+    "why": "Raises concern for acute coronary, vascular, abdominal or neurological emergencies."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Was there facial droop, weakness, speech difficulty, seizure or confusion; has the patient returned to baseline?",
+    "why": "Discriminates stroke, ongoing seizure and persistent altered consciousness."
+   },
+   {
+    "area": "Infection",
+    "q": "Has there been fever, rigors, cough, urinary symptoms, a wound or recent infection?",
+    "why": "Helps locate a possible source of sepsis."
+   },
+   {
+    "area": "Exposures",
+    "q": "Were there new foods, medicines, stings, chemicals, alcohol or drugs before deterioration?",
+    "why": "Identifies anaphylaxis, poisoning and opioid toxicity."
+   },
+   {
+    "area": "Diabetes and intake",
+    "q": "Does the patient use insulin or a sulfonylurea, and have they eaten normally or had vomiting?",
+    "why": "Identifies hypoglycaemia risk and recurrence."
+   },
+   {
+    "area": "Pregnancy and birth",
+    "q": "Could the patient be pregnant, or have they recently given birth; is there bleeding, headache or seizure?",
+    "why": "Identifies obstetric emergencies requiring maternity escalation."
+   },
+   {
+    "area": "Baseline and medicines",
+    "q": "What are the patient's usual function, major illnesses, allergies and current medicines, including anticoagulants?",
+    "why": "Clarifies new deterioration and treatment risks."
+   },
+   {
+    "area": "Treatment response and resources",
+    "q": "What treatments have already been given and when, what changed afterwards, and what staff, equipment and transport are available?",
+    "why": "Prevents duplicated treatment and guides immediate escalation and transfer."
+   }
+  ]
+ }
 }

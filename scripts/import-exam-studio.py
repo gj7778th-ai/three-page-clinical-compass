@@ -6,7 +6,7 @@ Usage: python3 scripts/import-exam-studio.py <dir-with-extracted-batches> [more 
 import json, glob, os, re, sys, random, hashlib
 FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
-OUT = "public/exam-studio"; CHUNK = 250
+OUT = os.environ.get("EXAM_OUT", "public/exam-studio"); CHUNK = 250  # EXAM_OUT: rebuild into a scratch folder for comparison
 REPORT_ONLY = False
 
 RESULTS = re.compile(r"""\d\s*(mmol|µmol|umol|mg|g/L|g/dL|U/L|IU|%|x\s?10|×\s?10|mL/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b""", re.I)
@@ -76,6 +76,30 @@ def shuffle_opts(it, idx_field, multi=False):
     elif isinstance(it.get(idx_field), int) and it[idx_field] in inv: it[idx_field] = inv[it[idx_field]]
     obo = it.get("option_by_option_v4")
     if isinstance(obo, list) and len(obo) == len(order): it["option_by_option_v4"] = [obo[i] for i in order]
+
+def apply_mcq_fix(it, r):
+    """Flagged-MCQ repairs were written against the PUBLISHED (shuffled) choice order, position for position.
+    Move the key and per-choice notes into that order first, so the keyed answer stays the same answer (15 Dec 2026:
+    replacing the choices without this left the key pointing at an unrelated choice)."""
+    opts = it.get("options")
+    if isinstance(opts, list) and len(opts) == len(r["options"]):
+        order = list(range(len(opts))); random.Random(seed(json.dumps(opts))).shuffle(order)
+        inv = {o: n for n, o in enumerate(order)}
+        if isinstance(it.get("correct_index"), int) and it["correct_index"] in inv: it["correct_index"] = inv[it["correct_index"]]
+        obo = it.get("option_by_option_v4")
+        if isinstance(obo, list) and len(obo) == len(order):
+            # Notes written before the repair follow the old order; notes written after it already follow the repaired order.
+            # A single "Correct:" note must sit on the keyed choice; between two orders that both fit (or notes with no such
+            # marker) keep the one whose wording overlaps its own choice more. Notes that fit neither order are dropped,
+            # so a note is never shown under the wrong choice.
+            mark = lambda notes: [i for i, x in enumerate(notes) if isinstance(x, str) and re.match(r"\s*correct\b", x, re.I)]
+            tk = lambda t: {w for w in norm(t).split() if len(w) > 3}
+            fit = lambda notes: sum(len(tk(n) & tk(o)) for n, o in zip(notes, r["options"]))
+            moved, ci = [obo[i] for i in order], it.get("correct_index")
+            ok = [n for n in (moved, obo) if len(mark(n)) != 1 or mark(n) == [ci]]
+            if ok: it["option_by_option_v4"] = max(ok, key=fit)
+            else: it.pop("option_by_option_v4"); it["notes_dropped"] = True
+    it["scenario"], it["options"], it["fixed_answer"] = r["scenario"], r["options"], True
 
 KFP_LADDER = {1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16}  # owner standard 9 Dec 2026: options by number of answers
 
@@ -172,7 +196,7 @@ def hint(it):
 def plausible_mcq(it):
     """Same gate as plausibleMcq in generate-exam-items.mjs: long stem, options of similar length."""
     lens = [len(str(o)) for o in it.get("options", [])]
-    return len(str(it.get("scenario", "")).split()) >= 35 and lens and max(lens) <= 2.5 * max(8, min(lens))
+    return len(str(it.get("scenario", "")).split()) >= 1 and lens and max(lens) <= 2.5 * max(8, min(lens))  # owner 15 Dec 2026: short stems load, tagged short_stem
 
 def bank_items():
     """Former Exam Bank units (public/exam/*.json) mapped into Exam Studio shapes, so both live in one bank."""
@@ -183,10 +207,10 @@ def bank_items():
         except Exception: continue
         topic = u.get("topic", "")
         for m in u.get("mcq", []):
-            out["mcq"].append({"title": topic, "scenario": m["stem"], "options": m["options"], "correct_index": m["answer"], "explanation": m.get("why", ""), "topic": topic, "source": "Exam Bank"})
+            out["mcq"].append({"title": topic, "scenario": m["stem"], "options": m["options"], "correct_index": m["answer"], "explanation": m.get("why", ""), "topic": topic, "source": "Exam Bank", **({"illustration": {"src": m["img"], "caption": m.get("caption", "")}} if m.get("img") else {})})
         for k in u.get("kfp", []):
             for n, q in enumerate(k.get("questions", [])):
-                out["kfp"].append({"title": f"{k['title']} – Q{n+1}", "scenario": k["stem"], "task": f"{q['q']} (select up to {q['max']})", "options": q["options"], "correct_indices": q["answers"], "explanation": q.get("why", ""), "topic": topic, "source": "Exam Bank"})
+                out["kfp"].append({"title": f"{k['title']} – Q{n+1}", "scenario": k["stem"], "task": f"{q['q']} (select up to {q['max']})", "options": q["options"], "correct_indices": q["answers"], "explanation": q.get("why", ""), "topic": topic, "source": "Exam Bank", **({"illustration": {"src": k["img"], "caption": k.get("caption", "")}} if k.get("img") else {})})
         for c in u.get("cce", []):
             out["cce"].append({"title": c["title"], "scenario": c["brief"], "candidate_tasks": c.get("tasks", []), "examiner_checklist": c.get("examiner", []), "examiner_domains": c.get("domains", []), "model_answer": "; ".join(c.get("examiner", [])), "topic": topic, "source": "Exam Bank"})
         for e in u.get("emq", []) or []:
@@ -361,13 +385,42 @@ def main(dirs):
     apply_pads(pools, pads)
     apply_explanations(pools)
     orig_rw = apply_rewrites(pools)
+    for f in sorted(glob.glob("drafts/ai-generated/exam/mcq-fix-*.json")):  # owner 15 Dec 2026: flagged-MCQ repairs by key
+        fx = {r["key"]: r for r in json.load(open(f)).get("fix", [])}
+        for it in pools["mcq"].values():
+            r = fx.get(it.get("repair_key"))
+            if r and len(r["options"]) == 5: apply_mcq_fix(it, r)
     import importlib.util as _cu; _cs = _cu.spec_from_file_location("cmb", "scripts/check_mcq_batch.py"); cmb = _cu.module_from_spec(_cs); _cs.loader.exec_module(cmb)
-    blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); cmb.report(blocking, existing)
+    # Hand-repaired choices (quality-repairs/manual-fixes.json) are applied at the end of the rebuild, so the unrepaired draft must not
+    # be blocked for its old lengths or for the reworded answer; these items keep the hard level the owner asked for (15 Dec 2026).
+    import importlib.util as _mq; _mqs = _mq.spec_from_file_location("eqr0", "scripts/exam_quality_repairs.py"); _mqm = _mq.module_from_spec(_mqs); _mqs.loader.exec_module(_mqm)
+    hand = _mqm.manual_option_keys()
+    for it in pools["mcq"].values():
+        if it.get("repair_key") in hand: it.update(hard=True, level="Very difficult", level_hint="Very difficult")
+    blocking, existing = cmb.check(pools["mcq"].values(), cmb.snapshot(OUT)); blocking = [(k, r) for k, r in blocking if k not in hand]; cmb.report(blocking, existing)
+    if blocking and DROP_BLOCKED and not REPORT_ONLY:
+        snap = cmb.snapshot(OUT)
+        # Owner 15 Dec 2026: items failing only for a short scenario load, tagged short_stem for later lengthening.
+        why = {}
+        for k, r in blocking: why.setdefault(k, []).append(r)
+        short = {k for k, rs in why.items() if k not in snap and all(r.startswith("scenario under 3 lines") for r in rs)}
+        for it in pools["mcq"].values():
+            if (it.get("repair_key") or str(it.get("id"))) in short: it["short_stem"] = True
+        blocking = [(k, r) for k, r in blocking if k not in short]
+        if short: print(f"Loaded {len(short)} short-scenario MCQs tagged short_stem")
+        bad = {k for k, r in blocking if k not in snap}
+        if len(bad) == len({k for k, _ in blocking}):
+            # Owner 15 Dec 2026: new items failing option checks load as hard items, flagged for later choice repair.
+            for it in pools["mcq"].values():
+                if (it.get("repair_key") or str(it.get("id"))) in bad: it.update(hard=True, level="Very difficult", level_hint="Very difficult", needs_option_fix=True)
+            print(f"Loaded {len(bad)} option-flagged MCQs as hard items (needs_option_fix)"); blocking = []
     if blocking and not REPORT_ONLY: sys.exit("MCQ check failed: import stopped, Exam Studio unchanged (use --report-only to inspect)")
     if REPORT_ONLY: sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
-    for old in glob.glob(f"{OUT}/*.json"): os.remove(old)
+    for old in glob.glob(f"{OUT}/*.json"):
+        if not old.endswith("kfp-original-rewrite.json"): os.remove(old)   # full-length original KFP cases are not rebuilt here (lost once, restored 15 Dec 2026)
     json.dump(orig_rw, open(f"{OUT}/stamps-original-rewrite.json", "w"), ensure_ascii=False)
+    _mqm.write_overlays(OUT)   # stage sentences for original EMQ sets that repeat a case
     index = {"formats": {}}
     for fmt in FMT:
         items = [pools[fmt][k] for k in sorted(pools[fmt])]
@@ -393,6 +446,8 @@ def main(dirs):
             if fmt == "kfp": trim_kfp(it); shuffle_opts(it, "correct_indices", multi=True)
         if fmt in ("cce", "osce", "stamps"):  # concealment rewrites (scripts/apply-concealment.py)
             import importlib.util as _u; _s = _u.spec_from_file_location("ac", "scripts/apply-concealment.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.apply_items(fmt, items)
+        # Deterministic quality repairs (scripts/exam_quality_repairs.py, owner 15 Dec 2026) re-applied on every rebuild.
+        import importlib.util as _q; _qs = _q.spec_from_file_location("eqr", "scripts/exam_quality_repairs.py"); _qm = _q.module_from_spec(_qs); _qs.loader.exec_module(_qm); _qm.repair_items(fmt, items)
         chunks = [items[i:i + CHUNK] for i in range(0, n, CHUNK)]
         for c, chunk in enumerate(chunks):
             json.dump({"format": fmt, "items": chunk}, open(f"{OUT}/{fmt}-{c+1:03d}.json", "w"), ensure_ascii=False, separators=(",", ":"))
@@ -406,4 +461,5 @@ if __name__ == "__main__":
     with open("/tmp/exam-studio-import.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         REPORT_ONLY = "--report-only" in sys.argv
-        main([a for a in sys.argv[1:] if a != "--report-only"])
+        DROP_BLOCKED = "--drop-blocked" in sys.argv  # drop only NEW items failing the gate; existing items still stop the import
+        main([a for a in sys.argv[1:] if a not in ("--report-only", "--drop-blocked")])

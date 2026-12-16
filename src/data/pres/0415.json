@@ -657,6 +657,368 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicine, strength, formulation and dose are you requesting, and what do you take it for?",
+    "why": "Confirm the intended medicine and indication."
+   },
+   {
+    "area": "Supply",
+    "q": "How many doses remain, when was it last dispensed, and have you checked for repeats?",
+    "why": "Determine urgency and avoid duplicate supply."
+   },
+   {
+    "area": "Prescriber",
+    "q": "Who usually prescribes it, when were you last reviewed, and can we access those records?",
+    "why": "Verify the treatment and continuity plan."
+   },
+   {
+    "area": "Reason for request",
+    "q": "What makes a consultation or examination difficult today?",
+    "why": "Identify access, cost, privacy or communication barriers."
+   },
+   {
+    "area": "Current condition",
+    "q": "Has the condition changed since your last review, or are you requesting a medicine for a new problem?",
+    "why": "A new or worsening problem may require prompt assessment."
+   },
+   {
+    "area": "Administration",
+    "q": "How are you actually taking it, and have you missed, increased or stopped any doses?",
+    "why": "Identify dosing discrepancies and interruption risks."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have you had any new symptoms or side effects since starting or changing the medicine?",
+    "why": "Detect possible toxicity or a reason to change treatment."
+   },
+   {
+    "area": "Monitoring",
+    "q": "When were your last relevant blood tests, blood pressure check or specialist review, and were any results abnormal?",
+    "why": "Determine whether required monitoring is current."
+   },
+   {
+    "area": "Other medicines",
+    "q": "What other prescribed, pharmacy, herbal or recreational substances do you use, including alcohol?",
+    "why": "Identify interactions and additive sedation."
+   },
+   {
+    "area": "Dependence and withdrawal",
+    "q": "For opioids or benzodiazepines, have you needed more than prescribed or felt unwell when a dose was delayed?",
+    "why": "Assess tolerance, dependence and withdrawal risk without assuming misuse."
+   },
+   {
+    "area": "Other sources",
+    "q": "Have you received this medicine from another prescriber, hospital or pharmacy recently?",
+    "why": "Reconcile treatment and prevent unintended duplication."
+   },
+   {
+    "area": "Reproductive health",
+    "q": "Could you be pregnant, planning pregnancy or breastfeeding, if relevant to this medicine?",
+    "why": "Review medicine-specific reproductive risks."
+   },
+   {
+    "area": "Consent and safety",
+    "q": "Is this request your own choice, and is there a safe, private way for us to speak directly with you?",
+    "why": "Assess consent, confidentiality and possible coercion."
+   },
+   {
+    "area": "Immediate risk",
+    "q": "Are you experiencing severe breathlessness, confusion, seizures, severe pain, bleeding or thoughts of harming yourself?",
+    "why": "Identify emergencies that should not wait for a routine script review."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is this an established treatment that can be verified?",
+    "answers": [
+     {
+      "answer": "Yes, with a recent review and no new concerns",
+      "pointsTo": "Verified maintenance request",
+      "why": "A documented individual assessment may support a limited renewal without a new physical examination."
+     },
+     {
+      "answer": "No, or the dose and indication are uncertain",
+      "pointsTo": "Consultation and medication reconciliation",
+      "why": "Blind prescribing risks an incorrect medicine or dose."
+     }
+    ]
+   },
+   {
+    "q": "Why is a consultation difficult?",
+    "answers": [
+     {
+      "answer": "Cost, work, travel or misunderstanding of the process",
+      "pointsTo": "Access barrier",
+      "why": "Offer available affordable, accessible or telehealth options."
+     },
+     {
+      "answer": "Fear, low motivation or concerns about privacy",
+      "pointsTo": "Anxiety, depression or coercion",
+      "why": "Explore privately and supportively rather than assuming deliberate avoidance."
+     }
+    ]
+   },
+   {
+    "q": "Is the medicine an opioid, benzodiazepine or another monitored medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Dependence and prescribing-risk assessment",
+      "why": "Verify supply, assess overdose and withdrawal risk, and check the applicable real-time monitoring system and state or territory requirements."
+     },
+     {
+      "answer": "No, but it requires close monitoring",
+      "pointsTo": "Monitoring review",
+      "why": "Medicines such as lithium, warfarin and methotrexate also need an individual safety assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there new symptoms or is a new treatment being requested?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Clinical deterioration or adverse effect",
+      "why": "Assess urgency and arrange a suitable consultation; examination depends on the presentation."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Maintenance treatment review",
+      "why": "Check the record, current dose and monitoring before deciding on supply."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical record, dispensing history and, where applicable, real-time prescription monitoring",
+    "why": "Reconcile the requested medicine, dose, prescribers and recent supply.",
+    "positive": "A verified current regimen supports continuity; overlapping prescriptions or an unexplained discrepancy require clarification.",
+    "changes": "Contact the usual prescriber or pharmacy with appropriate consent; comply with jurisdiction-specific checking and prescribing requirements."
+   },
+   {
+    "test": "Blood pressure and renal function for perindopril",
+    "why": "Check blood pressure control and renal and potassium safety.",
+    "positive": "Elevated blood pressure suggests inadequate control; raised creatinine or potassium suggests a safety concern.",
+    "changes": "Arrange assessment and adjust treatment only after interpreting results and clinical context."
+   },
+   {
+    "test": "HbA1c and eGFR for type 2 diabetes treated with metformin",
+    "why": "Assess glycaemic control and renal suitability.",
+    "positive": "HbA1c above the individual target or reduced eGFR indicates a need for review.",
+    "changes": "Review adherence and treatment; adjust metformin according to renal function and current guidance."
+   },
+   {
+    "test": "INR for warfarin",
+    "why": "Determine whether anticoagulation is within the patient's prescribed target.",
+    "positive": "INR above or below the individual target indicates altered bleeding or clotting risk.",
+    "changes": "Arrange timely dose advice and repeat testing; major bleeding requires emergency care."
+   },
+   {
+    "test": "Lithium level, renal function and thyroid function when due",
+    "why": "Detect toxicity and effects on kidney and thyroid function.",
+    "positive": "An elevated appropriately timed lithium level, declining eGFR or abnormal thyroid function requires review.",
+    "changes": "Seek urgent assessment for suspected toxicity and coordinate treatment with the usual prescriber."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Genuine oversight or exhausted repeats",
+    "features": "A usual medicine has run out unexpectedly, with a consistent account of previous use.",
+    "discriminator": "The established regimen and recent dispensing can be verified.",
+    "tests": "Clinical record and pharmacy dispensing history",
+    "expected": "Matching medicine, strength and dosing history.",
+    "management": "After an individual safety assessment, consider a limited supply of the verified existing regimen if appropriate; do not assume a bridge is automatically safe.",
+    "disposition": "Arrange the overdue GP review before further repeats; timing depends on medicine and remaining supply."
+   },
+   {
+    "tier": "common",
+    "condition": "Financial or practical access barrier",
+    "features": "The patient cites consultation cost, work, travel or difficulty arranging an appointment.",
+    "discriminator": "The patient can describe a specific obstacle to review.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A practical barrier is identified through discussion.",
+    "management": "Offer available lower-cost or accessible appointments, telehealth when clinically appropriate, and help coordinating with the usual pharmacy.",
+    "disposition": "Book a suitable GP review before supply runs out where possible."
+   },
+   {
+    "tier": "common",
+    "condition": "Stable hypertension requiring maintenance treatment",
+    "features": "Established hypertension treated with a consistent regimen, without reported new symptoms.",
+    "discriminator": "Recent blood pressure and treatment records support ongoing control.",
+    "tests": "Blood pressure and, for perindopril, creatinine, eGFR and potassium",
+    "expected": "Blood pressure near the individual target and acceptable renal function and potassium.",
+    "management": "If verified and safe, consider continuing the established dose; for example, perindopril 5 mg orally daily if that is the patient's current regimen.",
+    "disposition": "Arrange GP review and monitoring according to results and when they are due."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opioid or benzodiazepine dependence",
+    "features": "Escalating use, difficulty reducing use or withdrawal symptoms when doses are delayed.",
+    "discriminator": "A pattern of impaired control or withdrawal emerges on a non-judgemental assessment; an early request alone is not diagnostic.",
+    "tests": "Clinical assessment and applicable real-time prescription monitoring",
+    "expected": "History supports dependence; monitoring may identify recent prescriptions but cannot diagnose dependence alone.",
+    "management": "Verify the regimen and assess intoxication and withdrawal. Avoid abrupt benzodiazepine cessation; develop a supervised plan with the usual prescriber.",
+    "disposition": "Same-day review if withdrawal is developing; ED for seizures, delirium or significant intoxication. Offer alcohol and drug service referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Third-party request without established consent",
+    "features": "A caregiver requests a prescription but the patient's wishes and clinical status are not known.",
+    "discriminator": "Consent or lawful authority to act cannot yet be established.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Direct discussion or records clarify consent, capacity or substitute decision-making authority.",
+    "management": "Contact the patient privately where possible; verify authority and involve the patient in decisions with appropriate supports.",
+    "disposition": "Arrange a patient-centred review promptly, especially if essential treatment is about to run out."
+   },
+   {
+    "tier": "rare",
+    "condition": "Identity fraud",
+    "features": "Identity details conflict with verified records or cannot be confirmed.",
+    "discriminator": "A material identity discrepancy remains after reasonable verification.",
+    "tests": "Identity and record verification",
+    "expected": "Details do not match reliable records.",
+    "management": "Do not prescribe under an unverified identity; follow practice procedures while avoiding accusations.",
+    "disposition": "Arrange review once identity is clarified; escalate through practice governance if warranted."
+   },
+   {
+    "tier": "rare",
+    "condition": "Medicine diversion",
+    "features": "Reliable information suggests medication is being supplied to someone other than the intended patient.",
+    "discriminator": "Corroborated evidence of transfer is more specific than an early or lost-script request.",
+    "tests": "Clinical assessment and prescribing or dispensing records",
+    "expected": "Records or collateral information corroborate an unexplained supply discrepancy.",
+    "management": "Do not issue an unsafe prescription; discuss concerns respectfully and assess the patient's treatment and withdrawal needs.",
+    "disposition": "Arrange prompt review with the usual prescriber; offer alcohol and drug service support when relevant."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Domestic coercion or abuse",
+    "features": "A partner controls communication, medicines or access to care, or answers for the patient.",
+    "discriminator": "Private discussion reveals the request is not voluntary or that the patient feels unsafe.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "The patient discloses coercion or identifies an immediate safety concern.",
+    "management": "Speak privately, validate concerns and develop a safety plan with the patient; do not disclose sensitive information to the accompanying person without permission.",
+    "disposition": "Immediate danger: call 000. Otherwise offer domestic violence support and a safe follow-up arrangement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute deterioration of an underlying condition",
+    "features": "The request accompanies severe breathlessness, chest pain, neurological deficit or another new severe symptom.",
+    "discriminator": "Symptoms indicate current instability rather than a routine renewal.",
+    "tests": "Urgent clinical assessment; investigations directed by the presenting symptoms",
+    "expected": "Findings of acute instability or a condition-specific abnormality.",
+    "management": "Arrange emergency assessment rather than relying on a repeat prescription; provide immediate first aid within competence.",
+    "disposition": "Call 000 for severe breathlessness, acute chest pain, stroke symptoms or other immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Low mood, loss of interest or reduced motivation is contributing to missed reviews.",
+    "discriminator": "Persistent depressive symptoms and functional impairment emerge on assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical assessment identifies depressive symptoms and their impact; assess suicide risk directly.",
+    "management": "Offer a supportive mental health assessment and shared treatment plan rather than attributing avoidance to non-compliance.",
+    "disposition": "Arrange GP mental health review; urgent crisis assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety about treatment interruption or consultations",
+    "features": "The patient fears running out of medicine or feels unable to attend a clinic.",
+    "discriminator": "The patient identifies a specific fear and its effect on attendance or functioning.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Assessment identifies anxiety and its triggers.",
+    "management": "Explain the review process, address the supply concern and offer an accessible consultation; do not start a benzodiazepine solely to facilitate a script request.",
+    "disposition": "Arrange a GP review at a mutually agreed time; earlier if distress or functioning is deteriorating."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine adverse effect",
+    "features": "A new symptom began after starting or changing a medicine, such as persistent cough after perindopril.",
+    "discriminator": "Timing and symptom pattern are compatible with the medicine and not better explained by another cause.",
+    "tests": "Clinical assessment; targeted tests if indicated",
+    "expected": "A plausible temporal relationship; examination or tests may identify complications or an alternative cause.",
+    "management": "Review the suspected medicine and alternatives; do not automatically repeat it without assessing the reaction.",
+    "disposition": "Prompt GP review; ED for suspected anaphylaxis, angioedema or other severe reaction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "perindopril",
+    "dose": "5 mg if this is the verified existing dose",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualised; limited supply may be considered pending review",
+    "adverse": "Cough, hypotension, hyperkalaemia and renal impairment",
+    "contraindications": "Pregnancy and previous ACE-inhibitor-associated angioedema",
+    "monitoring": "Blood pressure, creatinine, eGFR and potassium",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg if this is the verified existing dose",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Individualised; review renal function and glycaemic control",
+    "adverse": "Gastrointestinal upset and vitamin B12 deficiency",
+    "contraindications": "Severe renal impairment, including eGFR below 30 mL/min/1.73 m²",
+    "monitoring": "HbA1c, renal function and vitamin B12 when indicated",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per actuation; 2 inhalations when needed if consistent with the patient's action plan",
+    "route": "inhaled",
+    "frequency": "as needed",
+    "duration": "Individualised",
+    "adverse": "Tremor and palpitations",
+    "monitoring": "Reliever use, asthma control and inhaler technique; review the need for inhaled corticosteroid-containing treatment",
+    "source": "Australian Asthma Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, acute chest pain, stroke symptoms, seizure, delirium, suspected overdose or immediate danger.",
+    "Suspected serious medicine toxicity, major bleeding or anaphylaxis requires emergency assessment."
+   ],
+   "amber": [
+    "Arrange same-day assessment for developing withdrawal, rapidly worsening symptoms or an imminent interruption of treatment where cessation may be dangerous.",
+    "If the medicine, dose or monitoring cannot be verified, contact the usual prescriber or pharmacy and agree on a safe interim plan."
+   ],
+   "green": [
+    "For a stable, verified regimen, arrange the appropriate review and request future repeats before the supply runs out.",
+    "Seek earlier review for new symptoms, side effects or difficulty taking the medicine as prescribed."
+   ]
+  },
+  "pearls": [
+   "Prescribing is a clinical decision. A physical examination is not always required, but the prescriber must have enough current information to prescribe safely and document the reasoning.",
+   "A brief telehealth assessment may be appropriate; do not assume every S8 or high-risk S4 prescription legally requires an in-person examination. Check current state or territory rules and any relevant authority requirements.",
+   "Real-time monitoring obligations and monitored medicines vary by jurisdiction. A monitoring record, multiple prescribers or an early request alone does not establish diversion or dependence.",
+   "A bridge prescription is not automatic and has no universal duration: verify the regimen, weigh interruption against prescribing risks, and arrange follow-up.",
+   "Cervical screening should be offered when due, but it is not a prerequisite for contraceptive prescribing.",
+   "Document the assessment, information sources, decision, quantity if prescribed, advice and follow-up; provide a safe alternative plan if declining."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Forced request (elder abuse or domestic coercion), Caregiver requesting on behalf of patient without consent",
+   "clue": "Speak with the patient privately where possible; assess consent, decision-making capacity and any authorised representative.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Inconvenience / Time poor (work/travel), Financial hardship (avoiding consult fee)",
+   "clue": "Ask about travel and cost barriers; consider a telehealth consultation and review available clinical records.",
+   "kind": "age-sex"
+  }
  ]
 }

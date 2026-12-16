@@ -635,6 +635,379 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Itinerary",
+    "q": "When do you leave and arrive, where are the stopovers, and what are the local dates and time zones?",
+    "why": "Calculates actual elapsed time between doses, including date-line crossings."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter and complementary medicines do you take, including strength, formulation and usual clock times?",
+    "why": "Identifies time-critical medicines and formulation-specific instructions."
+   },
+   {
+    "area": "Recent doses",
+    "q": "When was each critical medicine last taken, and have any doses recently been missed, delayed or doubled?",
+    "why": "Establishes a safe starting point for the schedule."
+   },
+   {
+    "area": "Treatment stability",
+    "q": "How well controlled are the conditions being treated, and have you had recent seizures, bleeding, hypoglycaemia or hospital admissions?",
+    "why": "Identifies patients needing specialist input before travel."
+   },
+   {
+    "area": "Diabetes regimen",
+    "q": "If you use insulin, what types, doses and delivery devices do you use, and what are your recent glucose and ketone readings?",
+    "why": "Enables an individual basal, meal-dose and sick-day plan."
+   },
+   {
+    "area": "Meals and activity",
+    "q": "When will you eat, sleep and be active during the journey, and are meals likely to be delayed?",
+    "why": "Helps prevent insulin-related hypoglycaemia."
+   },
+   {
+    "area": "Contraception",
+    "q": "Which contraceptive product do you use, when was the last pill taken, and have pills been missed or vomiting or diarrhoea occurred?",
+    "why": "Missed-pill instructions depend on the product and circumstances."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you developed fatigue, thirst, dizziness, nausea, diarrhoea or sleep disturbance; when did it start and what makes it better or worse?",
+    "why": "Distinguishes a planning request from a current illness or adverse effect."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you had chest pain, breathlessness, one-sided leg swelling, severe weakness, confusion, seizures or a painful red eye?",
+    "why": "Identifies symptoms requiring urgent assessment rather than routine travel advice."
+   },
+   {
+    "area": "Adrenal insufficiency",
+    "q": "Do you take steroid replacement, have a sick-day plan and emergency injection, or have you recently had vomiting, fever or missed doses?",
+    "why": "Identifies risk of adrenal crisis and need for an emergency plan."
+   },
+   {
+    "area": "Anticoagulation",
+    "q": "Which anticoagulant do you take, for what reason, and have there been recent bleeding, clotting or out-of-range INR results?",
+    "why": "Guides an individual schedule and monitoring plan."
+   },
+   {
+    "area": "Travel exposures",
+    "q": "How long will you be immobile, and have you had previous clots, recent surgery, pregnancy or other clotting risks?",
+    "why": "Informs individual travel-related VTE prevention."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Can you use alarms and read a dual-time-zone plan, and will a support person or interpreter help?",
+    "why": "Makes the plan usable and reduces dosing errors."
+   },
+   {
+    "area": "Supply and storage",
+    "q": "How much medicine and monitoring equipment will you carry, where will it be stored, and can you obtain help or replacements at your destination?",
+    "why": "Prevents interruptions, loss and temperature damage."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you already missed or doubled a time-critical medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Same-day medicine-specific advice",
+      "why": "The next dose depends on the drug, dose and elapsed time; do not apply a universal catch-up rule."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Written travel schedule",
+      "why": "Map each dose to both home and local time using actual elapsed intervals."
+     }
+    ]
+   },
+   {
+    "q": "Do you use insulin?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Individual diabetes travel plan",
+      "why": "Basal insulin, meals, activity and travel duration determine the adjustment."
+     }
+    ]
+   },
+   {
+    "q": "Do you take an oral contraceptive?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Product-specific missed-pill advice",
+      "why": "Permitted lateness and backup requirements vary by formulation."
+     }
+    ]
+   },
+   {
+    "q": "Do you take glucocorticoid replacement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Adrenal insufficiency emergency plan",
+      "why": "Replacement must continue and vomiting or illness may require emergency treatment."
+     }
+    ]
+   },
+   {
+    "q": "Are there current chest symptoms, severe confusion or a painful red eye?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urgent assessment",
+      "why": "These symptoms should not be attributed to jet lag without assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Assess suspected hypoglycaemia during symptoms.",
+    "positive": "Glucose below 4 mmol/L.",
+    "changes": "Treat promptly and reassess; severe impairment requires emergency help."
+   },
+   {
+    "test": "Glucose and blood ketones",
+    "why": "Assess an insulin-treated person with illness, vomiting or hyperglycaemia.",
+    "positive": "Elevated glucose with elevated blood ketones suggests insulin deficiency.",
+    "changes": "Follow the individual sick-day plan; suspected ketoacidosis requires ED assessment."
+   },
+   {
+    "test": "INR",
+    "why": "Assess anticoagulation in a person taking warfarin when clinically indicated.",
+    "positive": "INR outside the individual's prescribed target range.",
+    "changes": "Arrange warfarin review and monitoring; a normal target varies by indication."
+   },
+   {
+    "test": "Renal function and electrolytes",
+    "why": "Assess dehydration, suspected lithium toxicity or possible adrenal crisis.",
+    "positive": "Acute kidney injury, hyponatraemia or hyperkalaemia, depending on the cause.",
+    "changes": "Guides urgent treatment and medicine review; do not delay emergency treatment for results."
+   },
+   {
+    "test": "Serum lithium concentration",
+    "why": "Assess a person taking lithium with possible toxicity or a dosing error.",
+    "positive": "Elevated concentration supports toxicity; a non-elevated result does not exclude toxicity.",
+    "changes": "Urgently assess symptoms and withhold further lithium pending clinical advice; interpret the sample in relation to the last dose."
+   },
+   {
+    "test": "Compression venous ultrasound",
+    "why": "Investigate suspected lower-limb DVT using an appropriate diagnostic pathway.",
+    "positive": "A non-compressible vein containing thrombus.",
+    "changes": "Requires prompt anticoagulation assessment unless contraindicated."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate persistent fatigue when iron deficiency is suspected.",
+    "positive": "Anaemia with low ferritin supports iron deficiency.",
+    "changes": "Treat iron deficiency and investigate its cause."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Jet lag",
+    "features": "Sleepiness and insomnia beginning after rapid travel across time zones.",
+    "discriminator": "Sleep timing is out of phase with the destination and gradually improves.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical timing after travel without concerning alternative features.",
+    "management": "Use a destination-time sleep schedule and appropriately timed daylight; avoid unnecessary sedatives.",
+    "disposition": "GP review if symptoms persist, worsen or impair functioning."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication non-adherence",
+    "features": "Doses omitted or duplicated during disrupted routines.",
+    "discriminator": "Dose history or pill count does not match the prescribed schedule.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A confirmed discrepancy between prescribed and actual doses.",
+    "management": "Reconcile each medicine and create an individual written schedule with alarms; seek drug-specific advice after a missed dose.",
+    "disposition": "GP or pharmacist review before departure; same-day advice for an error involving a critical medicine."
+   },
+   {
+    "tier": "common",
+    "condition": "Travel-related dehydration",
+    "features": "Thirst, reduced urine output and postural light-headedness after inadequate fluid intake.",
+    "discriminator": "Symptoms follow a fluid deficit and improve with appropriate rehydration.",
+    "tests": "Clinical diagnosis – no routine investigations required for mild cases.",
+    "expected": "History and examination consistent with fluid depletion.",
+    "management": "Replace fluids orally if tolerated and review contributing medicines.",
+    "disposition": "GP review if not improving; ED for severe weakness, confusion or inability to drink."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastroenteritis",
+    "features": "Acute diarrhoea and possibly vomiting, cramps or fever.",
+    "discriminator": "New gastrointestinal symptoms with potential inability to retain oral medicines.",
+    "tests": "Clinical diagnosis – no routine investigations required in uncomplicated illness.",
+    "expected": "Acute compatible symptoms without concerning features.",
+    "management": "Use oral rehydration and obtain medicine-specific advice if doses are vomited or absorption may be impaired.",
+    "disposition": "Same-day GP review if unable to retain essential medicines; ED for severe dehydration or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lithium toxicity",
+    "features": "Vomiting, worsening coarse tremor, ataxia or confusion in a person taking lithium.",
+    "discriminator": "Recent extra doses, dehydration or interacting medicines increase suspicion.",
+    "tests": "Serum lithium, renal function and electrolytes.",
+    "expected": "Lithium may be elevated and renal function impaired; the level alone does not exclude toxicity.",
+    "management": "Withhold further lithium and arrange urgent assessment; document the last dose and time.",
+    "disposition": "ED urgently for neurological symptoms or suspected significant toxicity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Breakthrough seizure",
+    "features": "A seizure in a person with previously controlled epilepsy.",
+    "discriminator": "A missed or substantially delayed antiseizure dose may precede the event.",
+    "tests": "Clinical diagnosis; check capillary glucose.",
+    "expected": "A witnessed event consistent with the person's seizure pattern; glucose may be normal.",
+    "management": "Protect from injury, time the seizure and follow the individual seizure action plan; obtain medicine-specific advice about missed doses.",
+    "disposition": "Call 000 for a seizure lasting 5 minutes or longer, repeated seizures without recovery, injury or breathing difficulty; otherwise arrange prompt clinical review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serotonin syndrome",
+    "features": "Agitation, sweating, tremor and diarrhoea after serotonergic medicine exposure.",
+    "discriminator": "Inducible or spontaneous clonus and hyperreflexia, particularly after a dose increase, overdose or interacting medicine.",
+    "tests": "Clinical diagnosis – no routine investigation confirms it.",
+    "expected": "A compatible serotonergic exposure and characteristic neuromuscular findings.",
+    "management": "Stop suspected serotonergic medicines and arrange urgent supportive assessment.",
+    "disposition": "ED urgently; call 000 for hyperthermia, severe agitation or altered consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "Unilateral painful leg swelling or unexplained breathlessness and pleuritic chest pain.",
+    "discriminator": "New unilateral leg symptoms suggest DVT; chest symptoms can indicate pulmonary embolism.",
+    "tests": "Clinical probability assessment followed by D-dimer or imaging as appropriate; compression ultrasound for suspected DVT.",
+    "expected": "A non-compressible vein on ultrasound supports DVT; pulmonary imaging may demonstrate embolism.",
+    "management": "Arrange urgent diagnostic assessment and anticoagulation when indicated.",
+    "disposition": "Same-day ED assessment for suspected DVT; call 000 for chest pain, significant breathlessness, collapse or suspected pulmonary embolism."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis",
+    "features": "Severe weakness, vomiting, abdominal pain, hypotension or confusion in adrenal insufficiency.",
+    "discriminator": "Missed glucocorticoid replacement or illness with inability to retain it.",
+    "tests": "Electrolytes, glucose and renal function, without delaying treatment.",
+    "expected": "Hyponatraemia, hyperkalaemia or hypoglycaemia may be present, but normal results do not exclude crisis.",
+    "management": "Give the patient's emergency hydrocortisone injection immediately if available and trained; urgent parenteral hydrocortisone and fluids are required.",
+    "disposition": "Call 000 and transfer to ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger or confusion in a person using insulin or another glucose-lowering medicine.",
+    "discriminator": "Symptoms coincide with glucose below 4 mmol/L.",
+    "tests": "Capillary glucose.",
+    "expected": "Glucose below 4 mmol/L; treat suspected hypoglycaemia if testing is unavailable.",
+    "management": "If awake and able to swallow, give 15 g fast-acting carbohydrate and recheck in 15 minutes; repeat if still below 4 mmol/L. If unconscious, give no oral intake and use prescribed emergency glucagon if available and trained.",
+    "disposition": "Call 000 for unconsciousness, seizure, inability to swallow or failure to recover; arrange prompt diabetes review after an episode."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Persistent thirst, polyuria and weight loss attributed to travel dehydration.",
+    "discriminator": "Thirst and frequent urination persist despite adequate fluid intake.",
+    "tests": "Blood glucose and, when appropriate, HbA1c; ketones if acutely unwell.",
+    "expected": "Elevated glucose or diagnostic HbA1c; raised ketones may indicate insulin deficiency.",
+    "management": "Arrange diagnostic confirmation and individual treatment; assess urgently if ketosis is suspected.",
+    "disposition": "Prompt GP review; ED for vomiting, drowsiness, rapid breathing or suspected ketoacidosis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Persistent fatigue, reduced exercise tolerance or breathlessness not resolving as expected after travel.",
+    "discriminator": "Pallor or a history of blood loss suggests an alternative to jet lag.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and low ferritin.",
+    "management": "Treat iron deficiency and investigate the cause, including possible blood loss.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for severe symptoms or active bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g fast-acting carbohydrate",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes; repeat if below 4 mmol/L",
+    "duration": "Until glucose is at least 4 mmol/L and the person is recovering",
+    "adverse": "Overtreatment may cause hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely",
+    "monitoring": "Capillary glucose and clinical recovery",
+    "source": "National Diabetes Services Scheme: hypoglycaemia guidance"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg for a suspected adrenal crisis in an adult",
+    "route": "Intramuscular or intravenous",
+    "frequency": "Immediately as an emergency dose",
+    "duration": "Further treatment in ED",
+    "adverse": "Hyperglycaemia",
+    "monitoring": "Blood pressure, glucose and electrolytes; do not delay administration while awaiting results",
+    "source": "Australian Commission on Safety and Quality in Health Care: adrenal crisis resources"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, a prolonged seizure, unconsciousness, suspected adrenal crisis or severe hypoglycaemia.",
+    "A painful red eye with blurred vision or headache requires immediate ED assessment for possible acute angle-closure glaucoma.",
+    "Vomiting with abdominal pain, drowsiness or rapid breathing in an insulin-treated person requires urgent assessment for ketoacidosis."
+   ],
+   "amber": [
+    "Seek same-day advice after a missed or doubled critical medicine, a seizure, new unilateral leg swelling, or vomiting that prevents essential oral medicines being retained.",
+    "For missed contraceptive pills or vomiting and diarrhoea, seek product-specific advice promptly, including whether backup contraception or emergency contraception is needed.",
+    "Seek review for persistent fatigue, urinary symptoms, confusion or symptoms not fitting the expected course of jet lag."
+   ],
+   "green": [
+    "Carry labelled medicines, prescriptions, adequate spare supplies and a written plan in accessible hand luggage; check product-specific storage instructions.",
+    "Record actual dose times and glucose readings during transit. Arrange follow-up with the usual clinician or a destination provider if the plan is difficult to follow."
+   ]
+  },
+  "pearls": [
+   "The existing sheet's other conditions remain relevant; these rows do not replace the original differentials, masquerades or not-to-be-missed list.",
+   "Do not use a blanket percentage insulin adjustment, extra dose, half-dose or skipped dose based only on travel direction or time-zone shift. Develop an individual plan with the diabetes team, especially for pumps or unstable diabetes.",
+   "Calculate actual elapsed time across flights, stopovers and the date line. A change in local clock time alone does not establish that a dose is due.",
+   "Contraceptive late-pill windows vary by product. Do not apply one 3-hour or 12-hour rule to every progestogen-only or combined pill.",
+   "Routine long-haul travel alone is not an automatic reason to increase glucocorticoid replacement; follow the individual's sick-day and emergency plan for illness or other indicated stress.",
+   "Wells scores support assessment of suspected VTE; they are not a routine screening tool for clot risk in an asymptomatic traveller.",
+   "The sheet's quoted examination sensitivity, specificity and likelihood-ratio figures should not be relied upon without validated sources."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Venous Thromboembolism (VTE)",
+   "clue": "Pregnancy and the postpartum period increase VTE risk. Urgently assess unilateral leg swelling, chest pain or breathlessness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Venous Thromboembolism (VTE), Drug toxicity (doses too close together during eastward travel)",
+   "clue": "Review renal function and the full medication list when planning dose intervals; assess promptly for VTE symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Gastroenteritis affecting drug absorption, Travel-related dehydration (mimics medication side effects)",
+   "clue": "Ask about diarrhoea, vomiting and food or water exposures; assess hydration and whether essential medicines were retained.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport",
+   "ddx": "Hypoglycaemia due to increased activity/altered meals",
+   "clue": "For travellers using insulin or sulfonylureas, increased exertion and delayed meals raise risk; check finger-prick BGL if symptomatic.",
+   "kind": "age-sex"
+  }
  ]
 }

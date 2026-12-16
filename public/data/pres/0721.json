@@ -682,9 +682,473 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Contact Dermatitis (Irritant or Allergic), Metabolic Acidosis (Methanol, Ethylene Glycol or Salicylates)",
+   "clue": "Ask about accidental ingestion as well as skin contact; decontaminate promptly while preventing hypothermia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Hydrocarbon Pneumonitis, Metabolic Acidosis (Methanol, Ethylene Glycol or Salicylates)",
+   "clue": "Explore access to decanted or unlabelled products, choking and possible ingestion; contact the Poisons Information Centre.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Carbon Monoxide Poisoning",
+   "clue": "Suspected carbon monoxide exposure warrants urgent maternal ED assessment and toxicology advice, including fetal assessment where appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming",
+   "ddx": "Organophosphate Poisoning, Paraquat Toxicity",
+   "clue": "Identify the pesticide from the label or safety data sheet; contaminated work clothing can continue exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Industrial or laboratory work",
+   "ddx": "Hydrofluoric Acid Toxicity, Cyanide Poisoning, Methaemoglobinaemia",
+   "clue": "Check the specific agent and concentration immediately; arrange monitored ED transfer for suspected hydrofluoric acid or cyanide exposure.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What chemical was involved, and can you provide its label or safety data sheet?",
+    "answers": [
+     {
+      "answer": "Hydrofluoric acid or a fluoride-containing product",
+      "pointsTo": "Hydrofluoric Acid Toxicity",
+      "why": "Even small exposures can cause systemic hypocalcaemia."
+     },
+     {
+      "answer": "Organophosphate pesticide",
+      "pointsTo": "Organophosphate Poisoning",
+      "why": "Cholinergic toxicity can progress to respiratory failure."
+     },
+     {
+      "answer": "Paraquat herbicide",
+      "pointsTo": "Paraquat Toxicity",
+      "why": "Early symptoms can underestimate later organ injury."
+     }
+    ]
+   },
+   {
+    "q": "Are you drooling, sweating, wheezing or having diarrhoea?",
+    "answers": [
+     {
+      "answer": "Yes, especially with muscle twitching or weakness",
+      "pointsTo": "Organophosphate Poisoning",
+      "why": "Muscarinic and neuromuscular effects support a cholinergic toxidrome."
+     }
+    ]
+   },
+   {
+    "q": "Did you cough or choke while swallowing or inhaling a petroleum product?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hydrocarbon Pneumonitis",
+      "why": "Coughing or choking suggests aspiration."
+     }
+    ]
+   },
+   {
+    "q": "Was there combustion, an engine or a heater operating in an enclosed space?",
+    "answers": [
+     {
+      "answer": "Yes, with headache, nausea or confusion",
+      "pointsTo": "Carbon Monoxide Poisoning",
+      "why": "Pulse oximetry can appear normal despite poisoning."
+     }
+    ]
+   },
+   {
+    "q": "Did the material enter an eye, and is vision blurred?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ocular chemical injury",
+      "why": "Begin irrigation immediately and arrange urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was there a hot reaction, flame or steam as well as chemical contact?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Thermal Burns",
+      "why": "A thermal injury can coexist with chemical contamination."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Eye pH and visual acuity",
+    "why": "Assess ocular chemical exposure after starting irrigation.",
+    "positive": "Abnormal ocular pH, reduced acuity or corneal clouding.",
+    "changes": "Continue irrigation until pH is neutral and remains stable on recheck; arrange urgent ophthalmology assessment."
+   },
+   {
+    "test": "ECG and ionised calcium, magnesium and potassium",
+    "why": "Assess systemic effects of hydrofluoric acid exposure.",
+    "positive": "QT prolongation, hypocalcaemia, hypomagnesaemia or hyperkalaemia.",
+    "changes": "Urgent monitored ED treatment and toxicologist-guided calcium replacement; a normal initial result does not exclude toxicity."
+   },
+   {
+    "test": "Blood gas, lactate and glucose",
+    "why": "Assess significant systemic poisoning, collapse or suspected toxic alcohol ingestion.",
+    "positive": "Metabolic acidosis or raised lactate; marked lactate elevation may support cyanide toxicity in the right context.",
+    "changes": "Urgent ED resuscitation and exposure-specific treatment; do not delay treatment awaiting results."
+   },
+   {
+    "test": "Urea, electrolytes, creatinine and liver function",
+    "why": "Assess organ injury after significant systemic exposure.",
+    "positive": "Rising creatinine, electrolyte disturbance or elevated liver enzymes.",
+    "changes": "Hospital monitoring and toxicology-directed treatment."
+   },
+   {
+    "test": "Plasma and red-cell cholinesterase",
+    "why": "Support assessment of suspected organophosphate poisoning.",
+    "positive": "Depressed cholinesterase activity relative to the laboratory range or a known baseline.",
+    "changes": "Supports exposure assessment but must not delay decontamination or antidote treatment."
+   },
+   {
+    "test": "Blood co-oximetry: methaemoglobin and carboxyhaemoglobin",
+    "why": "Assess suspected methaemoglobinaemia or carbon monoxide poisoning.",
+    "positive": "Elevated methaemoglobin or carboxyhaemoglobin, respectively.",
+    "changes": "Guide antidote or oxygen treatment and toxicology consultation; prior oxygen can lower carboxyhaemoglobin."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess respiratory symptoms after inhalation or hydrocarbon aspiration.",
+    "positive": "Patchy infiltrates or pulmonary oedema.",
+    "changes": "Supports ED observation or admission; an early normal film does not exclude evolving injury."
+   },
+   {
+    "test": "Spirometry with bronchodilator response",
+    "why": "Assess persistent respiratory symptoms after recovery from acute irritant exposure.",
+    "positive": "Obstructive airflow limitation with a bronchodilator response.",
+    "changes": "Supports asthma management and respiratory follow-up; do not delay acute treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Contact Dermatitis (Irritant or Allergic)",
+    "features": "Burning, erythema or eczematous rash at exposed skin.",
+    "discriminator": "Irritant symptoms often begin soon after contact; allergic dermatitis may be delayed and recur with re-exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A distribution corresponding to the exposed or sensitised skin.",
+    "management": "Remove contaminated clothing and irrigate; use an emollient and avoid further exposure.",
+    "disposition": "GP review in 24–48 hours if persistent or worsening; dermatology referral for recurrent or uncertain allergic dermatitis."
+   },
+   {
+    "tier": "common",
+    "condition": "Thermal Burns",
+    "features": "Pain, erythema or blistering after heat, flame, steam or an exothermic reaction.",
+    "discriminator": "A heat source or hot reaction is identified at the time of injury.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A burn pattern corresponding to the heated area.",
+    "management": "Remove from the heat source, cool with running water and cover with a clean non-adherent dressing; assess tetanus protection.",
+    "disposition": "ED or burns service for major, deep or high-risk-site burns; GP wound review in 24–48 hours for a minor burn."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute Asthma Exacerbation (Reactive Airways Dysfunction Syndrome)",
+    "features": "Wheeze, chest tightness and breathlessness after an irritant inhalation.",
+    "discriminator": "New persistent asthma-like symptoms begin after a single high-level irritant exposure.",
+    "tests": "Pulse oximetry acutely; spirometry after stabilisation if symptoms persist.",
+    "expected": "Hypoxaemia in severe exacerbation; spirometry may show reversible obstruction.",
+    "management": "Move to fresh air; for an adult give salbutamol 100 micrograms per puff, 4 puffs via spacer, repeated every 4 minutes while awaiting emergency help if severe.",
+    "disposition": "Call 000 for severe breathlessness, hypoxaemia or poor response; GP review within 1–2 days after a mild resolved episode and respiratory referral for persistent symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hydrocarbon Pneumonitis",
+    "features": "Cough, tachypnoea and hypoxaemia after hydrocarbon exposure.",
+    "discriminator": "Coughing or choking during ingestion or subsequent vomiting suggests aspiration.",
+    "tests": "Pulse oximetry and chest X-ray in a symptomatic patient.",
+    "expected": "Reduced oxygen saturation or evolving patchy pulmonary opacities; early imaging may be normal.",
+    "management": "Do not induce vomiting; provide supportive respiratory care and oxygen if hypoxaemic.",
+    "disposition": "ED assessment for cough, breathing symptoms or suspected aspiration; observation duration is determined with the Poisons Information Centre."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Metabolic Acidosis (Methanol, Ethylene Glycol or Salicylates)",
+    "features": "Tachypnoea, nausea, altered consciousness or delayed deterioration after ingestion.",
+    "discriminator": "Visual disturbance suggests methanol; renal injury and hypocalcaemia suggest ethylene glycol; tinnitus suggests salicylates.",
+    "tests": "Blood gas, electrolytes, glucose, renal function and substance-specific concentrations when available.",
+    "expected": "High-anion-gap metabolic acidosis; substance concentration or renal abnormalities may support the cause.",
+    "management": "Do not induce vomiting; urgent toxicologist-directed antidote and extracorporeal treatment when indicated.",
+    "disposition": "Call 000 for suspected significant ingestion; immediate ED and toxicology consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Methaemoglobinaemia",
+    "features": "Cyanosis, headache and breathlessness after exposure to an oxidising agent such as aniline or nitrites.",
+    "discriminator": "Cyanosis and low pulse oximetry may persist despite supplemental oxygen.",
+    "tests": "Blood gas co-oximetry for methaemoglobin.",
+    "expected": "Elevated methaemoglobin fraction.",
+    "management": "Remove from exposure, give oxygen and seek toxicology advice about methylene blue and contraindications.",
+    "disposition": "Symptomatic patients require urgent ED assessment and monitoring."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paraquat Toxicity",
+    "features": "Mouth and throat burns, vomiting or initially mild symptoms after paraquat ingestion.",
+    "discriminator": "A history of paraquat ingestion is critical because pulmonary and renal injury may be delayed.",
+    "tests": "Renal function, electrolytes and blood gas; paraquat testing where available and advised by toxicology.",
+    "expected": "Rising creatinine or metabolic acidosis may develop; a positive paraquat assay confirms exposure.",
+    "management": "Do not induce vomiting; obtain immediate poison specialist advice. Give oxygen if clinically necessary for hypoxaemia, titrated under specialist guidance.",
+    "disposition": "Call 000 for suspected ingestion; urgent ED and toxicology management even if initially well."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hydrofluoric Acid Toxicity",
+    "features": "Deep, severe pain that may be delayed or disproportionate to visible skin injury.",
+    "discriminator": "Hydrofluoric acid or fluoride-containing product exposure can cause fatal electrolyte disturbance after a small burn.",
+    "tests": "ECG and ionised calcium, magnesium and potassium.",
+    "expected": "QT prolongation, low ionised calcium or other electrolyte abnormalities; initial results may be normal.",
+    "management": "Immediately remove contamination and irrigate; apply calcium gluconate 2.5% gel to affected skin if available while arranging transfer.",
+    "disposition": "Call 000 and the Poisons Information Centre immediately; ED monitoring and burns/toxicology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cyanide Poisoning",
+    "features": "Rapid headache, confusion, seizures or collapse after a compatible exposure.",
+    "discriminator": "Rapid deterioration with marked lactic acidosis can occur despite normal pulse oximetry.",
+    "tests": "Blood gas and lactate.",
+    "expected": "Markedly raised lactate and metabolic acidosis in severe poisoning.",
+    "management": "Remove from exposure without endangering rescuers; give oxygen and arrange immediate specialist-directed hydroxocobalamin when indicated.",
+    "disposition": "Call 000; immediate ED resuscitation and toxicology consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Organophosphate Poisoning",
+    "features": "Salivation, sweating, diarrhoea, bronchorrhoea, miosis and muscle fasciculations.",
+    "discriminator": "Bronchial secretions with neuromuscular weakness after pesticide exposure suggest cholinergic poisoning.",
+    "tests": "Plasma and red-cell cholinesterase.",
+    "expected": "Depressed activity supports exposure; results can be delayed.",
+    "management": "Protect staff, remove contaminated clothing and irrigate; urgent atropine and consideration of pralidoxime under toxicology guidance.",
+    "disposition": "Call 000; immediate ED transfer with advance warning about contamination."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carbon Monoxide Poisoning",
+    "features": "Headache, nausea, dizziness or confusion after combustion in an enclosed space.",
+    "discriminator": "Multiple people affected in the same space; standard pulse oximetry may be misleadingly normal.",
+    "tests": "Venous or arterial blood gas with co-oximetry for carboxyhaemoglobin.",
+    "expected": "Elevated carboxyhaemoglobin; the level may fall after oxygen or time away from exposure.",
+    "management": "Remove from the source safely and give high-concentration oxygen; seek toxicology advice.",
+    "disposition": "Call 000 for neurological symptoms, collapse or significant exposure; ED assessment and consideration of hyperbaric consultation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Simple Anxiety/Hyperventilation Post-Accident",
+    "features": "Rapid breathing, tingling, palpitations and distress after a frightening event.",
+    "discriminator": "Symptoms may precede or occur independently of contact, but anxiety does not exclude concurrent toxic injury.",
+    "tests": "Clinical diagnosis – no routine investigations required once exposure-specific risks have been assessed.",
+    "expected": "No exposure-specific abnormality on the assessment appropriate to the incident.",
+    "management": "Provide reassurance, a calm environment and supported slow breathing; do not use a paper bag.",
+    "disposition": "GP review within 1–2 days if symptoms persist; ED if hypoxia, chest pain, confusion or progressive respiratory symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100 micrograms per puff; 4 puffs for an adult",
+    "route": "Inhaled via spacer",
+    "frequency": "Repeat every 4 minutes while awaiting emergency help if severe",
+    "duration": "Until emergency care takes over",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "Known hypersensitivity; do not withhold emergency treatment for relative cautions.",
+    "monitoring": "Work of breathing, pulse, oxygen saturation and response",
+    "source": "National Asthma Council Australia, asthma first aid"
+   },
+   {
+    "drug": "Calcium gluconate",
+    "dose": "2.5% gel; apply to hydrofluoric acid-exposed skin after irrigation",
+    "route": "Topical",
+    "frequency": "As advised by the Poisons Information Centre",
+    "duration": "During urgent transfer and specialist assessment",
+    "adverse": "Local irritation",
+    "contraindications": "Known hypersensitivity; do not delay irrigation or transfer.",
+    "monitoring": "Pain, ECG and electrolytes in ED",
+    "source": "Australian Poisons Information Centre; Therapeutic Guidelines: Toxicology and Toxinology"
+   },
+   {
+    "drug": "Oxybuprocaine",
+    "dose": "0.4% eye drops; 1–2 drops",
+    "route": "Ocular",
+    "frequency": "For clinician-supervised irrigation or examination",
+    "duration": "Single use for the procedure",
+    "adverse": "Transient stinging; corneal toxicity with repeated use",
+    "contraindications": "Known hypersensitivity; do not supply for home use.",
+    "monitoring": "Eye pain, visual acuity and corneal assessment",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Atropine",
+    "route": "Intravenous",
+    "frequency": "Titrate under emergency toxicology guidance",
+    "duration": "According to clinical response and toxicology advice",
+    "adverse": "Tachycardia, urinary retention and delirium",
+    "contraindications": "No absolute contraindication in life-threatening organophosphate poisoning",
+    "monitoring": "Airway secretions, breathing, heart rate and blood pressure",
+    "source": "Australian Poisons Information Centre; Therapeutic Guidelines: Toxicology and Toxinology"
+   },
+   {
+    "drug": "Oxygen",
+    "dose": "15 L/min for initial emergency treatment of suspected carbon monoxide poisoning",
+    "route": "Non-rebreather mask",
+    "frequency": "Continuous",
+    "duration": "Until reviewed by emergency clinicians",
+    "adverse": "Drying of mucous membranes; excess oxygen may cause harm in selected exposures.",
+    "contraindications": "No absolute contraindication for life-threatening hypoxaemia; paraquat exposure requires specialist-guided titration.",
+    "monitoring": "Respiratory status and oxygenation; standard pulse oximetry is unreliable for carbon monoxide poisoning.",
+    "source": "Australian Poisons Information Centre; Therapeutic Guidelines: Toxicology and Toxinology"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, collapse, seizure, confusion or worsening weakness.",
+    "Call 000 for suspected significant hydrofluoric acid, cyanide, organophosphate or paraquat exposure, even if early findings appear mild.",
+    "Urgent ED assessment for corrosive ingestion, significant burns or eye exposure with pain or visual change."
+   ],
+   "amber": [
+    "Contact the Poisons Information Centre on 13 11 26 immediately for exposure-specific assessment, including delayed effects and observation time.",
+    "Seek urgent reassessment for persistent cough, wheeze, eye pain, increasing skin pain or spreading blistering.",
+    "Arrange wound review within 24–48 hours and respiratory or ophthalmology follow-up as indicated."
+   ],
+   "green": [
+    "For a minor exposure, follow poison specialist advice and avoid re-exposure.",
+    "Bring the label or safety data sheet without transporting leaking or contaminated material.",
+    "Document the incident and arrange workplace health review when relevant."
+   ]
+  },
+  "pearls": [
+   "Protect rescuers and prevent secondary contamination; remove contaminated clothing and jewellery.",
+   "For most skin or eye splashes, start copious water irrigation immediately for at least 20 minutes. Do not neutralise with another chemical.",
+   "Brush off dry powder before irrigation where safe. For water-reactive substances, seek immediate specialist and hazardous-materials advice on safe decontamination.",
+   "Begin eye irrigation before testing vision or pH; check that pH remains neutral after stopping irrigation.",
+   "Do not rely on odour, a normal early chest X-ray or normal pulse oximetry to exclude serious poisoning.",
+   "Observation time depends on the agent and exposure; do not apply a universal 4–6-hour rule.",
+   "Call 13 11 26 early and alert the receiving ambulance and ED to contamination risks."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Contact Dermatitis (Irritant or Allergic), Metabolic Acidosis (Methanol, Ethylene Glycol or Salicylates)",
+    "clue": "Ask about accidental ingestion as well as skin contact; decontaminate promptly while preventing hypothermia."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Hydrocarbon Pneumonitis, Metabolic Acidosis (Methanol, Ethylene Glycol or Salicylates)",
+    "clue": "Explore access to decanted or unlabelled products, choking and possible ingestion; contact the Poisons Information Centre."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Carbon Monoxide Poisoning",
+    "clue": "Suspected carbon monoxide exposure warrants urgent maternal ED assessment and toxicology advice, including fetal assessment where appropriate."
+   },
+   {
+    "variant": "Farming",
+    "ddx": "Organophosphate Poisoning, Paraquat Toxicity",
+    "clue": "Identify the pesticide from the label or safety data sheet; contaminated work clothing can continue exposure."
+   },
+   {
+    "variant": "Industrial or laboratory work",
+    "ddx": "Hydrofluoric Acid Toxicity, Cyanide Poisoning, Methaemoglobinaemia",
+    "clue": "Check the specific agent and concentration immediately; arrange monitored ED transfer for suspected hydrofluoric acid or cyanide exposure."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Chemical identity",
+    "q": "What was the exact product name, concentration and ingredient list, and is the label or safety data sheet available?",
+    "why": "Identifies the hazard and specific treatment."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Was the substance inhaled, splashed on skin or eyes, injected under pressure, or swallowed?",
+    "why": "Determines the organs at risk and decontamination needed."
+   },
+   {
+    "area": "Timing",
+    "q": "When did exposure begin and end, and have symptoms changed since then?",
+    "why": "Establishes acute and potentially delayed toxicity."
+   },
+   {
+    "area": "Dose and setting",
+    "q": "How much was released, how long were you exposed, and was the area enclosed or ventilated?",
+    "why": "Helps estimate exposure intensity."
+   },
+   {
+    "area": "First aid",
+    "q": "What clothing was removed, what was used to wash the area, and for how long?",
+    "why": "Identifies ongoing contamination and incomplete irrigation."
+   },
+   {
+    "area": "Airway",
+    "q": "Have you developed hoarseness, difficulty swallowing, noisy breathing or throat swelling?",
+    "why": "Detects potentially progressive airway injury."
+   },
+   {
+    "area": "Breathing",
+    "q": "Did you cough or choke at the time, and do you now have wheeze, chest tightness or breathlessness?",
+    "why": "Identifies aspiration, bronchospasm or inhalation injury."
+   },
+   {
+    "area": "Eyes",
+    "q": "Did any substance enter either eye, and is there pain, light sensitivity or blurred vision?",
+    "why": "Identifies chemical eye injury requiring immediate irrigation."
+   },
+   {
+    "area": "Skin",
+    "q": "Where did it contact your skin, and is there severe pain, numbness, blistering or colour change?",
+    "why": "Assesses burn extent and pain disproportionate to visible injury."
+   },
+   {
+    "area": "Cholinergic symptoms",
+    "q": "Have you had unusual sweating, drooling, diarrhoea, pinpoint pupils, twitching or weakness?",
+    "why": "Screens for organophosphate toxicity."
+   },
+   {
+    "area": "Neurological and cardiac symptoms",
+    "q": "Have you had headache, dizziness, confusion, fainting, seizures or palpitations?",
+    "why": "Detects systemic toxicity and possible arrhythmia."
+   },
+   {
+    "area": "Ingestion",
+    "q": "Could any have been swallowed, even accidentally; was there vomiting, mouth pain, visual disturbance or tinnitus?",
+    "why": "Identifies corrosive, hydrocarbon, toxic alcohol or salicylate exposure."
+   },
+   {
+    "area": "Other people and combustion",
+    "q": "Were others affected, or were an engine, heater, fire or chemical reaction present?",
+    "why": "Raises concern for shared inhalation exposure or carbon monoxide."
+   },
+   {
+    "area": "Vulnerability",
+    "q": "Do you have asthma, lung or kidney disease, are you pregnant, or do you take regular medicines?",
+    "why": "Changes risk assessment and monitoring."
+   },
+   {
+    "area": "Exposure context and intent",
+    "q": "Was this at work or home, and was the exposure accidental or could it have been deliberate?",
+    "why": "Guides incident response, safeguarding and psychosocial assessment."
+   }
+  ]
+ }
 }

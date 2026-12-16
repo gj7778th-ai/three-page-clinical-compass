@@ -257,7 +257,7 @@
    "drug": "Salbutamol (salbutamol/salbutamol)",
    "class": "SABA (Short-acting beta2-agonist)",
    "indication": "Relief of acute bronchospasm",
-   "dose": "100-200mcg (1-2 puffs) PRN. Max 12 puffs in acute flare before ED.",
+   "dose": "For adults/adolescents with acute asthma, use severity-based salbutamol via pMDI and spacer (4–12 actuations of 100 micrograms initially; 12 for severe asthma). Call 000 immediately for severe or life-threatening asthma while starting treatment; do not wait to complete a dose or reach a puff limit. Reassess and repeat according to the acute asthma protocol. Children require age-specific guidance.",
    "sideEffects": "Tachycardia, tremor, hypokalaemia (high dose).",
    "contraindications": "Hypersensitivity.",
    "interactions": "Beta-blockers antagonise effect.",
@@ -416,7 +416,8 @@
   "GINA: Global Strategy for Asthma Management and Prevention, 2023",
   "RACGP Red Book: Preventive activities in general practice, 9th Ed",
   "Therapeutic Guidelines: Respiratory - Asthma, 2023",
-  "Australian Medicines Handbook (AMH), 2024"
+  "Australian Medicines Handbook (AMH), 2024",
+  "Australian Asthma Handbook, Managing acute asthma in adults and adolescents in primary care. https://www.asthmahandbook.org.au/acute-asthma/adults-and-adolescents/managing-acute-asthma-in-adults-and-adolescents-in-primary-care (accessed 2026-12-15)."
  ],
  "presentation": "Doctor, my asthma inhaler is not working.",
  "discriminators": [
@@ -659,6 +660,455 @@
   "Do you have a written asthma action plan, and do you know what to do—and how to get urgent help—if your reliever is not helping?"
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Immediate severity",
+    "q": "Are you breathless at rest, unable to finish a sentence, exhausted or getting little relief from your inhaler?",
+    "why": "Identifies an emergency requiring immediate treatment."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the inhaler stop seeming to work: suddenly, after an illness, or gradually over weeks?",
+    "why": "Distinguishes acute deterioration from persistent poor control."
+   },
+   {
+    "area": "Symptom character",
+    "q": "Is this your usual wheeze, cough and chest tightness, or is there throat tightness or noisy breathing in?",
+    "why": "Identifies a different symptom pattern or laryngeal obstruction."
+   },
+   {
+    "area": "Control and impact",
+    "q": "Over the past four weeks, how often have symptoms occurred, disrupted sleep or limited exercise, work or school?",
+    "why": "Assesses control and functional impact."
+   },
+   {
+    "area": "Reliever response",
+    "q": "Which inhaler do you use for relief, how often do you need it, and how much and how long does it help?",
+    "why": "Assesses response and rising reliever requirement."
+   },
+   {
+    "area": "Prescribed regimen",
+    "q": "Can you show me all your inhalers and explain which you take regularly, for relief, or for both?",
+    "why": "Identifies regimen confusion."
+   },
+   {
+    "area": "Technique and device",
+    "q": "Can you demonstrate each inhaler? Is the device empty, expired, blocked or difficult to operate?",
+    "why": "Detects delivery and device problems."
+   },
+   {
+    "area": "Adherence and access",
+    "q": "How many days a week do you take your prescribed preventer, and do cost, supply, side effects or concerns make it difficult?",
+    "why": "Identifies modifiable barriers without blame."
+   },
+   {
+    "area": "Previous exacerbations",
+    "q": "Have you needed oral steroids, an emergency visit, admission, intensive care or ventilation for asthma?",
+    "why": "Previous severe attacks increase future risk."
+   },
+   {
+    "area": "Diagnosis",
+    "q": "When was asthma diagnosed, and have breathing tests shown variable airflow obstruction?",
+    "why": "An unconfirmed diagnosis warrants reassessment."
+   },
+   {
+    "area": "Triggers and exposures",
+    "q": "Do symptoms follow exercise, cold air, pollen, pets, smoke, vaping or workplace exposures, and do they improve away from work?",
+    "why": "Identifies triggers and possible occupational asthma."
+   },
+   {
+    "area": "Infection and comorbidities",
+    "q": "Have you had fever or a recent cold, nasal blockage or hay fever, reflux, snoring or breathlessness when lying flat?",
+    "why": "Identifies conditions that can worsen or mimic asthma."
+   },
+   {
+    "area": "Medication triggers",
+    "q": "Do aspirin, anti-inflammatory pain medicines or beta-blockers, including eye drops, precede symptoms?",
+    "why": "These can trigger bronchospasm in susceptible people."
+   },
+   {
+    "area": "Alternative emergencies",
+    "q": "Have you had sudden chest pain, coughing blood, one swollen leg, fainting, hives or lip or tongue swelling?",
+    "why": "Screens for embolism, pneumothorax and anaphylaxis."
+   },
+   {
+    "area": "Action plan",
+    "q": "Do you have a written asthma action plan, and can you access your medicines and urgent help if you deteriorate?",
+    "why": "Identifies gaps in self-management and emergency access."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you struggling to speak, exhausted or getting little relief from your inhaler?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible severe or life-threatening asthma exacerbation",
+      "why": "Stop routine assessment, treat immediately and arrange emergency transfer."
+     },
+     {
+      "answer": "No, symptoms are stable",
+      "pointsTo": "Suboptimal asthma control or another cause",
+      "why": "Assess control, treatment use and alternative diagnoses."
+     }
+    ]
+   },
+   {
+    "q": "Can you show me how you use each inhaler and spacer?",
+    "answers": [
+     {
+      "answer": "The device is empty, technique is incorrect or the device is difficult to use",
+      "pointsTo": "Inadequate medicine delivery",
+      "why": "Correct technique and device problems before escalating long-term treatment."
+     }
+    ]
+   },
+   {
+    "q": "How do you actually use your preventer and reliever in a typical week?",
+    "answers": [
+     {
+      "answer": "Regular preventer doses are often missed",
+      "pointsTo": "Insufficient anti-inflammatory treatment",
+      "why": "Explore beliefs, cost and access without blame."
+     },
+     {
+      "answer": "Extra reliever is needed frequently",
+      "pointsTo": "Possible poor control or worsening asthma",
+      "why": "Interpret use in the context of the prescribed regimen and symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Is the tightness in your throat, especially when breathing in?",
+    "answers": [
+     {
+      "answer": "Yes, with noisy inspiration or voice change",
+      "pointsTo": "Inducible laryngeal obstruction",
+      "why": "It can coexist with asthma and may not respond to bronchodilators."
+     }
+    ]
+   },
+   {
+    "q": "Did breathlessness start suddenly, with chest pain, coughing blood or one swollen leg?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism or pneumothorax",
+      "why": "Requires urgent assessment rather than routine asthma escalation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry and clinical assessment",
+    "why": "Assess oxygenation and severity during deterioration.",
+    "positive": "Low oxygen saturation or increasing work of breathing, exhaustion or altered mental state.",
+    "changes": "Escalate acute treatment and arrange emergency transfer; normal saturation does not exclude severe asthma."
+   },
+   {
+    "test": "Spirometry with bronchodilator responsiveness",
+    "why": "When stable, assess airflow obstruction and support or reconsider the asthma diagnosis.",
+    "positive": "Obstruction with an increase in adult FEV1 of more than 12% and 200 mL after bronchodilator supports variable airflow limitation.",
+    "changes": "Supports asthma; normal results do not exclude it. Repeat when symptomatic or arrange further testing if needed."
+   },
+   {
+    "test": "Peak expiratory flow",
+    "why": "Compare with personal best during an attack or assess variability over time.",
+    "positive": "Reduced flow compared with personal best or variable serial readings.",
+    "changes": "Helps assess deterioration or supports variable airflow limitation; do not delay emergency treatment to obtain it."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Assess eosinophils and investigate possible iron-deficiency anaemia when indicated.",
+    "positive": "Eosinophilia, or low haemoglobin with low ferritin.",
+    "changes": "Guides phenotype assessment or investigation of another contributor to breathlessness."
+   },
+   {
+    "test": "Allergen-specific IgE or skin-prick testing",
+    "why": "Assess sensitisation when history suggests a clinically relevant allergic trigger.",
+    "positive": "Sensitisation matching the exposure history.",
+    "changes": "Supports targeted exposure advice or referral; sensitisation alone does not prove causation."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Consider for fever, focal findings, chest pain, atypical symptoms or poor response.",
+    "positive": "Consolidation, pneumothorax, pulmonary congestion or a suspicious lesion.",
+    "changes": "Directs investigation and management; a normal film does not exclude pulmonary embolism or all lung cancers."
+   },
+   {
+    "test": "Fractional exhaled nitric oxide",
+    "why": "Where available, assess type 2 airway inflammation when diagnosis or treatment response is uncertain.",
+    "positive": "An elevated result in an appropriate clinical context.",
+    "changes": "May support an inflammatory phenotype; interpret alongside treatment use and allergic rhinitis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Asthma with poor control or exacerbation",
+    "features": "Variable wheeze, cough, chest tightness or breathlessness, often with night waking.",
+    "discriminator": "Symptoms fluctuate with triggers and may improve after bronchodilator; check inhaler delivery and adherence.",
+    "tests": "When stable, spirometry with bronchodilator response; peak flow compared with personal best during an attack.",
+    "expected": "Variable expiratory airflow limitation or significant bronchodilator response; peak flow may fall during symptoms.",
+    "management": "Correct technique and adherence; optimise ICS-containing treatment and provide a written action plan. For an adult exacerbation, clinician-administered salbutamol 100 micrograms per puff, 4–12 puffs via spacer every 20 minutes for the first hour, and prednisolone 37.5–50 mg orally daily for 5 days when indicated.",
+    "disposition": "Call 000 for severe or worsening symptoms; review after an acute flare in 48–72 hours and after a treatment change in about 4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Allergic rhinitis",
+    "features": "Sneezing, itchy eyes, watery rhinorrhoea and nasal obstruction.",
+    "discriminator": "Seasonal or exposure-related nasal and eye symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted allergy testing if it would guide management.",
+    "expected": "If tested, allergen sensitisation matches the exposure history.",
+    "management": "Reduce relevant exposures; adults may use mometasone nasal spray 50 micrograms per spray, 2 sprays in each nostril once daily.",
+    "disposition": "GP review in 2–4 weeks if symptoms persist; refer for persistent troublesome or diagnostically uncertain symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic obstructive pulmonary disease",
+    "features": "Persistent exertional breathlessness, chronic cough or sputum, often with smoking exposure.",
+    "discriminator": "Persistent airflow obstruction in a compatible exposure history.",
+    "tests": "Post-bronchodilator spirometry when stable.",
+    "expected": "Persistent airflow obstruction after bronchodilator.",
+    "management": "Support smoking cessation, offer pulmonary rehabilitation and select inhaled maintenance treatment according to symptoms, exacerbations and coexisting asthma.",
+    "disposition": "GP review within 4 weeks after treatment changes; respiratory referral if diagnosis is uncertain or disease is severe."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral bronchitis",
+    "features": "Acute cough following an upper respiratory illness, sometimes with transient wheeze.",
+    "discriminator": "Short acute course following coryza; no focal consolidation or persistent unexplained deterioration.",
+    "tests": "Clinical diagnosis – no routine investigations required in an uncomplicated presentation.",
+    "expected": "A self-limiting acute respiratory illness without evidence of pneumonia.",
+    "management": "Supportive care and fluids; antibiotics are not routinely indicated for uncomplicated viral bronchitis.",
+    "disposition": "GP review if worsening, fever persists or cough fails to resolve; urgent assessment for significant breathlessness."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Heartburn or sour regurgitation, sometimes with nocturnal cough or hoarseness.",
+    "discriminator": "Symptoms related to meals or lying down, with typical reflux symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Typical heartburn or acid regurgitation without alarm features.",
+    "management": "Address meal timing and relevant triggers; for symptomatic reflux, consider omeprazole 20 mg orally once daily for 4 weeks.",
+    "disposition": "GP review in 4 weeks; urgent assessment for dysphagia, gastrointestinal bleeding or unexplained weight loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bronchiectasis",
+    "features": "Chronic productive cough with recurrent chest infections and sometimes haemoptysis.",
+    "discriminator": "Persistent daily sputum production and recurrent infections.",
+    "tests": "High-resolution chest CT and sputum culture.",
+    "expected": "Dilated, thick-walled bronchi on CT; sputum may grow a respiratory pathogen.",
+    "management": "Arrange airway-clearance physiotherapy; treat exacerbations using sputum results and local guidance.",
+    "disposition": "Respiratory referral; same-day assessment for significant deterioration or haemoptysis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heart failure",
+    "features": "Exertional breathlessness, orthopnoea, ankle swelling and possible crackles or wheeze.",
+    "discriminator": "Positional breathlessness and signs of fluid overload.",
+    "tests": "ECG, chest X-ray, natriuretic peptide and echocardiography as appropriate.",
+    "expected": "Pulmonary congestion or cardiomegaly, elevated natriuretic peptide, or cardiac dysfunction on echocardiography.",
+    "management": "Treat congestion and underlying cause; acute pulmonary oedema requires urgent hospital treatment.",
+    "disposition": "ED for acute decompensation or breathlessness at rest; prompt GP and cardiac assessment for stable suspected heart failure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Allergic bronchopulmonary aspergillosis",
+    "features": "Asthma with recurrent exacerbations, mucus plugging or fleeting pulmonary infiltrates.",
+    "discriminator": "Aspergillus sensitisation with compatible immunological and imaging findings.",
+    "tests": "Aspergillus-specific IgE, total IgE and chest imaging.",
+    "expected": "Aspergillus sensitisation and elevated total IgE; imaging may show bronchiectasis or mucus plugging.",
+    "management": "Arrange respiratory specialist assessment; treatment may include systemic corticosteroids or antifungal therapy under specialist guidance.",
+    "disposition": "Prompt respiratory referral; ED for severe respiratory deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Eosinophilic granulomatosis with polyangiitis",
+    "features": "Asthma and sinus disease with eosinophilia, neuropathy, rash or systemic illness.",
+    "discriminator": "Extrapulmonary vasculitic features in a patient with eosinophilic disease.",
+    "tests": "Full blood count, renal function, urinalysis and ANCA as indicated.",
+    "expected": "Eosinophilia; haematuria or proteinuria may indicate renal involvement, and ANCA may be positive.",
+    "management": "Arrange specialist evaluation and immunosuppressive treatment according to organ involvement.",
+    "disposition": "Urgent rheumatology or respiratory assessment; ED for suspected acute organ-threatening disease."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tracheobronchomalacia",
+    "features": "Barking cough, recurrent infections or expiratory wheeze poorly responsive to inhalers.",
+    "discriminator": "Dynamic central airway collapse during expiration.",
+    "tests": "Dynamic expiratory CT or bronchoscopy arranged by a specialist.",
+    "expected": "Excessive expiratory collapse of the trachea or main bronchi.",
+    "management": "Treat associated conditions and arrange specialist assessment of airway support options.",
+    "disposition": "Respiratory referral; urgent assessment for severe airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden dyspnoea, pleuritic chest pain, haemoptysis or unilateral leg swelling.",
+    "discriminator": "Acute symptoms with thromboembolic risk factors.",
+    "tests": "Clinical probability assessment followed by D-dimer or CT pulmonary angiography as appropriate.",
+    "expected": "Positive D-dimer in an appropriate pathway or pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Urgent hospital assessment; anticoagulation when indicated after clinical assessment.",
+    "disposition": "Send to ED urgently; call 000 for severe breathlessness, collapse or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Foreign body aspiration",
+    "features": "Sudden cough or choking followed by persistent localised wheeze or recurrent focal infection.",
+    "discriminator": "Witnessed choking or a unilateral wheeze after abrupt onset.",
+    "tests": "Chest X-ray and specialist bronchoscopy when suspected.",
+    "expected": "Air trapping or a visible foreign body may appear on imaging; bronchoscopy may identify the object. A normal X-ray does not exclude aspiration.",
+    "management": "Arrange urgent airway assessment and bronchoscopic removal; follow choking first aid for complete obstruction.",
+    "disposition": "ED urgently; call 000 for choking, severe distress or airway obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung malignancy",
+    "features": "Persistent or changing cough, haemoptysis, weight loss or focal wheeze, particularly with smoking exposure.",
+    "discriminator": "Persistent focal symptoms or systemic features not explained by asthma.",
+    "tests": "Chest X-ray followed by chest CT and tissue assessment when indicated.",
+    "expected": "A suspicious mass, nodule or obstructing lesion; imaging can initially be normal.",
+    "management": "Arrange urgent diagnostic imaging and specialist investigation; treatment depends on pathology and stage.",
+    "disposition": "Urgent respiratory referral for suspected cancer; ED for major haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inducible laryngeal obstruction",
+    "features": "Episodic throat tightness, inspiratory noise and sometimes voice change.",
+    "discriminator": "Predominantly inspiratory symptoms with limited bronchodilator response.",
+    "tests": "Specialist laryngoscopy during symptoms when feasible.",
+    "expected": "Inappropriate laryngeal narrowing during a symptomatic episode.",
+    "management": "Speech pathology breathing techniques and management of relevant triggers.",
+    "disposition": "Refer to ENT or respiratory specialist and speech pathology; urgent assessment for severe stridor or airway distress."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron-deficiency anaemia",
+    "features": "Exertional breathlessness, fatigue and pallor, sometimes with heavy menstrual or gastrointestinal blood loss.",
+    "discriminator": "Low haemoglobin and ferritin rather than variable airflow obstruction as the explanation for symptoms.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and low ferritin, often with microcytosis.",
+    "management": "Replace iron and investigate the cause of deficiency, including blood loss.",
+    "disposition": "GP review within 2–4 weeks; urgent assessment for severe symptoms, active bleeding or concerning gastrointestinal features."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "Adult acute exacerbation: 100 micrograms per puff, 4–12 puffs via spacer under clinical supervision",
+    "route": "Inhaled",
+    "frequency": "Every 20 minutes for the first hour, with reassessment",
+    "duration": "Initial acute treatment; subsequent dosing guided by response and emergency care",
+    "adverse": "Tremor, palpitations and tachycardia; hypokalaemia with high doses.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Response, respiratory status and reliever use; potassium when high doses are given.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Prednisolone",
+    "dose": "37.5–50 mg for an adult acute exacerbation when indicated",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Usually 5 days",
+    "adverse": "Mood change, sleep disturbance, dyspepsia and hyperglycaemia.",
+    "monitoring": "Clinical response and glucose when relevant; review cumulative oral corticosteroid exposure.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Budesonide/formoterol",
+    "route": "Inhaled",
+    "adverse": "Oral candidiasis, dysphonia, tremor and palpitations.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Control, technique, adherence and total reliever use; only use an appropriate prescribed formulation and regimen for relief.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Fluticasone propionate",
+    "route": "Inhaled",
+    "adverse": "Oral candidiasis and dysphonia; systemic effects are possible, especially at higher doses.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Control, technique and adherence; rinse mouth after use.",
+    "source": "Australian Medicines Handbook; National Asthma Council Australia, Australian Asthma Handbook."
+   },
+   {
+    "drug": "Mometasone",
+    "dose": "50 micrograms per spray; 2 sprays in each nostril for adults",
+    "route": "Intranasal",
+    "frequency": "Once daily",
+    "duration": "Review response after 2–4 weeks",
+    "adverse": "Nasal irritation and epistaxis.",
+    "monitoring": "Nasal symptoms and bleeding; check spray technique.",
+    "source": "Australian Medicines Handbook."
+   },
+   {
+    "drug": "Omeprazole",
+    "dose": "20 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "4 weeks initially for symptomatic reflux",
+    "adverse": "Headache, abdominal pain and diarrhoea.",
+    "monitoring": "Reflux symptom response and need for ongoing treatment.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Gastrointestinal."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, difficulty speaking, exhaustion, confusion, collapse or a rapidly worsening attack. Start asthma first aid immediately.",
+    "While awaiting the ambulance, follow the written emergency plan. With a salbutamol puffer and spacer, give 4 separate puffs, taking 4 breaths after each puff; repeat every 4 minutes until help arrives.",
+    "Call 000 for suspected anaphylaxis, sudden severe chest pain or severe breathlessness unlike usual asthma."
+   ],
+   "amber": [
+    "Arrange same-day urgent assessment if symptoms are worsening, relief is brief or extra reliever is repeatedly needed, even if the patient can still speak.",
+    "After an acute flare, arrange review within 48–72 hours; escalate sooner if recovery is incomplete."
+   ],
+   "green": [
+    "For stable symptoms, agree on an ICS-containing regimen, check technique and access, and provide a written action plan.",
+    "Review approximately 4 weeks after a treatment change, including symptoms, reliever use and technique."
+   ]
+  },
+  "pearls": [
+   "Correct device technique and adherence barriers before stepping up long-term therapy, unless acute severity demands immediate treatment.",
+   "A spacer is for compatible pressurised metered-dose inhalers, not dry-powder inhalers.",
+   "Interpret reliever frequency according to the prescribed regimen; ICS/formoterol used as needed delivers anti-inflammatory treatment as well as bronchodilation.",
+   "An ACT score of 20–24 generally indicates well-controlled asthma; assess exacerbation risk separately.",
+   "Anxiety may cause episodic hyperventilation and sighing; obesity can contribute to exertional breathlessness; sinusitis can cause nasal symptoms and post-nasal drainage. These can coexist with asthma and require individual assessment rather than automatic inhaler escalation.",
+   "A normal chest X-ray does not rule out pulmonary embolism or all lung cancers.",
+   "A written asthma action plan is recommended; do not assume it is a blanket legal requirement.",
+   "Refer for specialist assessment if diagnosis remains uncertain or control remains poor despite confirmed appropriate treatment, technique and adherence."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Foreign Body Aspiration",
+   "clue": "Sudden wheeze after choking, especially if unilateral; urgent assessment is needed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism",
+   "clue": "Sudden breathlessness or pleuritic pain warrants urgent assessment for pulmonary embolism.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "COPD, Heart Failure, Lung Malignancy, Foreign Body Aspiration",
+   "clue": "Check smoking history, orthopnoea, focal chest signs and choking history; consider chest X-ray and spirometry.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Exercise or endurance sport",
+   "ddx": "Vocal Cord Dysfunction",
+   "clue": "Exercise-induced throat tightness or inspiratory noise with poor inhaler response; consider laryngoscopy during symptoms.",
+   "kind": "age-sex"
+  }
  ]
 }

@@ -1,3 +1,4 @@
+import { rememberChapter } from "@/lib/lastChapter";
 import { CLINICAL_PLATE_GROUPS, groupsByHome } from "@/lib/clinicalPlateGroups";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
@@ -102,8 +103,9 @@ function Index() {
     const h = decodeURIComponent(window.location.hash.slice(1));
     if (!h.startsWith("chapter-")) return;
     const c = presentationChapters.find((x) => chapterSlug(x.name) === h.slice(8));
-    if (!c) return;
-    setOpen("p:" + c.name);
+    const s = skills.find((x) => chapterSlug(x.name) === h.slice(8));
+    if (!c && !s) return;
+    setOpen(c ? "p:" + c.name : "s:" + s!.name);
     requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
   }, []);
   const showCond = useShowConditions();
@@ -144,7 +146,7 @@ function Index() {
             {isOpen && /Sports Medicine/.test(c.name) && <ContentListItem kind="guide" id={String("anti-doping-drug-testing")}><Link to="/guide/$slug" params={{ slug: "anti-doping-drug-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🏅 Anti-doping, drug testing &amp; therapeutic use exemptions guide</Link></ContentListItem>}
             {isOpen && /Forensic|^Miscellaneous$/.test(c.name) && <ContentListItem kind="guide" id={String("police-blood-alcohol-testing")}><Link to="/guide/$slug" params={{ slug: "police-blood-alcohol-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚔 Police and patient-requested blood alcohol testing guide</Link></ContentListItem>}
             {isOpen && c.name === "Cannabis Medicine" && <ContentListItem kind="guide" id={String("cannabis-medicine")}><Link to="/guide/$slug" params={{ slug: "cannabis-medicine" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🌿 Cannabis Medicine guide – plants, products and prescribing</Link></ContentListItem>}
-            {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : "Radiology Album"}</Link>)}</div>}
+            {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "imaging-pathways", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : slug === "imaging-pathways" ? "Imaging pathways – which test first" : "Radiology Album"}</Link>)}</div>}
             {isOpen && c.name === IMAGING && <ContentListItem kind="guide" id="radiology-interpretation"><Link to="/guide/$slug" params={{ slug: "radiology-interpretation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">How to Interpret Radiology – complete illustrated chapter</Link></ContentListItem>}
             {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <ContentListItem kind="guide" id={String("imaging-test-selection")}><Link to="/guide/$slug" params={{ slug: "imaging-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩻 Imaging Test Selection &amp; Interpretation Guide</Link></ContentListItem>}
@@ -163,7 +165,7 @@ function Index() {
   };
   let no = 0; // chapter numbers follow what is shown, with no gaps
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-5xl px-4 py-8" onClickCapture={(e) => { const sec = (e.target as HTMLElement).closest?.("section[id^='chapter-']"); if (sec && (e.target as HTMLElement).closest("a")) rememberChapter(sec.id); }}>
       <header className="sheet-header mb-6">
         <img src={emblem.url} alt="Vita Clinical Education" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" draggable={false} />
         <div>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BackToChapter } from "./BackToChapter";
 
 type SheetRoute = "/guide/$slug" | "/pathways/$slug" | "/care-plan/$slug" | "/gp-aids/$slug" | "/exam/$slug" | "/ref/$slug";
 type Item = { slug: string; title: string };
@@ -12,6 +13,7 @@ export function SheetNav({ items, slug, route, back, backLabel }: { items: Item[
   return (
     <nav aria-label="Sheet navigation" className="no-print my-3 flex flex-wrap items-center gap-2">
       <Link to={back as never} className={btn}>← {backLabel}</Link>
+      <BackToChapter className={btn} />
       <Link to="/book" className={btn}>📚 Book</Link>
       <span className="ml-auto flex flex-wrap gap-2">
         {prev && <Link to={route} params={{ slug: prev.slug }} className={btn} title={prev.title}>‹ Previous</Link>}

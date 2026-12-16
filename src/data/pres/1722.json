@@ -553,5 +553,329 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Current time-critical illness",
+   "clue": "Fever, poor feeding, lethargy or breathing difficulty warrants urgent assessment; serious illness may be subtle.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Current time-critical illness, A second concurrent condition or atypical presentation of a common disease",
+   "clue": "Ask about pregnancy or recent birth when relevant and assess new symptoms for pregnancy-related emergencies.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "A second concurrent condition or atypical presentation of a common disease, Adverse medicine effect, interaction or withdrawal",
+   "clue": "Illness may be atypical; reassess function, cognition and the complete medicine list.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you believe was missed, and what prompted your concern?",
+    "answers": [
+     {
+      "answer": "Symptoms have changed or treatment has not worked as expected",
+      "pointsTo": "Evolving illness or incorrect initial diagnosis",
+      "why": "The clinical picture may now support a different assessment."
+     },
+     {
+      "answer": "A result or referral was not communicated",
+      "pointsTo": "Unreviewed critical result or failed urgent referral",
+      "why": "The diagnostic loop may not have been closed."
+     },
+     {
+      "answer": "The explanation or plan was unclear",
+      "pointsTo": "Different expectations or misunderstanding",
+      "why": "Clarification may help, but does not exclude clinical error."
+     }
+    ]
+   },
+   {
+    "q": "Are you severely unwell, deteriorating rapidly or unable to stay safe now?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Current time-critical illness or immediate self-harm risk",
+      "why": "Immediate care takes priority over reviewing the complaint."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Structured reassessment",
+      "why": "Reassess symptoms and records; stability does not exclude serious disease."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient account",
+    "q": "What do you think was missed, what led you to that concern, and what would you like to happen today?",
+    "why": "Establishes the patient's reasoning and priorities."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the problem begin, and how has it changed since the earlier consultation?",
+    "why": "Identifies evolution and deterioration."
+   },
+   {
+    "area": "Character",
+    "q": "What is the main symptom or change, where is it, and what does it feel or look like?",
+    "why": "Defines the current problem independently of its previous label."
+   },
+   {
+    "area": "Timing",
+    "q": "Is it constant or intermittent, and how often or for how long does it occur?",
+    "why": "Helps direct the assessment and timing of investigations."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What brings it on or makes it better or worse?",
+    "why": "Identifies symptom-specific discriminators."
+   },
+   {
+    "area": "Associated features",
+    "q": "What else have you noticed, including changes you think may be unrelated?",
+    "why": "May reveal a second condition or a new diagnostic pattern."
+   },
+   {
+    "area": "Red flags",
+    "q": "Have you had severe chest pain, breathlessness, collapse, new weakness or speech trouble, severe bleeding, or another sudden serious change?",
+    "why": "Identifies symptoms requiring emergency assessment."
+   },
+   {
+    "area": "Function",
+    "q": "What can you no longer do, and are you eating, drinking and managing safely at home?",
+    "why": "Assesses severity and support needs."
+   },
+   {
+    "area": "Earlier assessment",
+    "q": "What were you told was the likely diagnosis, what uncertainty was explained, and what follow-up did you understand was planned?",
+    "why": "Reconstructs the original reasoning and expectations."
+   },
+   {
+    "area": "Tests and referrals",
+    "q": "Which tests were ordered and completed, where were they done, what results were explained, and did any referral appointment occur?",
+    "why": "Locates reports and possible gaps in follow-up."
+   },
+   {
+    "area": "Treatment response",
+    "q": "What treatments have you tried, for how long, and what changed or failed to change?",
+    "why": "Unexpected response may prompt reconsideration."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have any medicines, supplements, alcohol or other drug use changed around the time symptoms began?",
+    "why": "Identifies possible adverse effects, interactions or withdrawal."
+   },
+   {
+    "area": "Relevant risks",
+    "q": "Depending on the symptom, are pregnancy, travel, occupation, infections, family history or immune suppression relevant?",
+    "why": "Selects risk-specific diagnoses and tests without assumptions."
+   },
+   {
+    "area": "Distress and safety",
+    "q": "How has this affected your mood and sleep? If you have felt unsafe, have you had thoughts of harming yourself?",
+    "why": "Identifies distress and potential immediate risk without attributing physical symptoms to it."
+   },
+   {
+    "area": "Access and support",
+    "q": "What might make tests, referrals or follow-up difficult, and would an interpreter or support person help?",
+    "why": "Makes the agreed plan accessible and achievable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original reports and result-tracking record",
+    "why": "Verify what was ordered, completed, interpreted and communicated.",
+    "positive": "An abnormal or critical result is present but has not been acted on or communicated.",
+    "changes": "Assign an owner, contact the patient and arrange action at the urgency indicated by the result."
+   },
+   {
+    "test": "Referral status check",
+    "why": "Confirm that a referral was received, triaged and completed.",
+    "positive": "An urgent referral was not received, booked or attended.",
+    "changes": "Contact the receiving service and arrange timely assessment or escalation."
+   },
+   {
+    "test": "Symptom-directed examination, observations and tests",
+    "why": "Reassess the current presentation rather than relying on the previous diagnosis.",
+    "positive": "A new focal finding or a test result relevant to the current symptoms.",
+    "changes": "Adjust the differential, treatment and urgency; a normal result may not exclude early disease."
+   },
+   {
+    "test": "Specimen identification and laboratory review when indicated",
+    "why": "Investigate a result inconsistent with the patient or clinical picture.",
+    "positive": "The laboratory identifies a specimen identification or processing error.",
+    "changes": "Repeat the specimen as advised, act on verified results and follow local incident procedures."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Evolving illness or incorrect initial diagnosis",
+    "features": "Persistent, progressive or recurrent symptoms, or an unexpected treatment response.",
+    "discriminator": "New findings or a course inconsistent with the original working diagnosis.",
+    "tests": "Symptom-directed examination and investigations.",
+    "expected": "A new objective finding or result supporting an alternative diagnosis; tests may initially remain normal.",
+    "management": "Reassess independently and treat the identified condition; do not repeat an unchanged plan without review.",
+    "disposition": "ED for emergency features; otherwise arrange review within 1–2 weeks or sooner according to concern."
+   },
+   {
+    "tier": "common",
+    "condition": "Different expectations or misunderstanding",
+    "features": "Patient and clinician understood the proposed diagnosis, uncertainty or next step differently.",
+    "discriminator": "The patient's account of the plan differs from the documented explanation.",
+    "tests": "Review the consultation record and clarify the patient's understanding; no routine investigation for the misunderstanding itself.",
+    "expected": "A specific discrepancy in understanding or communication.",
+    "management": "Acknowledge the concern, explain uncertainty and agree on a written plan using teach-back.",
+    "disposition": "GP review at the agreed date, generally within 1–2 weeks if clinically stable; offer a second opinion."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety, depression or distress coexisting with physical symptoms",
+    "features": "Distress, sleep disruption or impaired function associated with the experience.",
+    "discriminator": "Persistent mood or anxiety symptoms and functional impact on assessment; physical symptoms still require assessment.",
+    "tests": "Clinical mental health assessment; no routine investigations required for distress itself.",
+    "expected": "The patient describes relevant mood symptoms, worry or impaired function.",
+    "management": "Offer supportive discussion and condition-specific mental health care if indicated.",
+    "disposition": "Arrange GP review according to severity, generally within 1–2 weeks if stable; escalate immediately if safety cannot be maintained."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "A second concurrent condition or atypical presentation of a common disease",
+    "features": "A new symptom pattern or finding not explained by the established diagnosis.",
+    "discriminator": "A distinct focal finding, exposure or course points to another condition.",
+    "tests": "Focused examination and tests selected for the new finding.",
+    "expected": "A condition-specific abnormal finding or positive test supporting the second diagnosis.",
+    "management": "Treat each confirmed condition according to its own current guidance.",
+    "disposition": "ED if time-critical features are present; otherwise arrange timely GP or relevant specialist review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "False-negative test, early disease or sampling error",
+    "features": "Persistent or evolving symptoms despite an earlier negative test.",
+    "discriminator": "The test was performed early, had relevant sensitivity limitations or used an inadequate sample.",
+    "tests": "Review the original test and timing; repeat or use an alternative symptom-directed test when indicated.",
+    "expected": "A subsequent appropriate test or clinical finding supports disease despite the earlier negative result.",
+    "management": "Reassess probability and explain the limitations of both the earlier and proposed tests.",
+    "disposition": "Arrange review when the new result is due; urgent assessment if the current presentation is concerning."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare disease, uncommon infection, inherited disorder or unusual malignancy",
+    "features": "An unexplained pattern, unusual exposure or family history, or progressive objective abnormality.",
+    "discriminator": "A specific pattern remains unexplained after an appropriately targeted assessment.",
+    "tests": "Investigations directed by the phenotype, exposure and specialist advice.",
+    "expected": "A condition-specific abnormal result or diagnostic finding; no single generic test confirms this group.",
+    "management": "Investigate the specific suspected condition rather than ordering an indiscriminate panel.",
+    "disposition": "Refer to the relevant specialty with urgency based on the suspected condition and clinical course."
+   },
+   {
+    "tier": "rare",
+    "condition": "Specimen misidentification or laboratory error",
+    "features": "A result is markedly inconsistent with the clinical picture or other verified results.",
+    "discriminator": "Laboratory review identifies an identification or processing discrepancy.",
+    "tests": "Contact the laboratory and check specimen identification; repeat sampling if advised.",
+    "expected": "A documented specimen discrepancy or corrected result.",
+    "management": "Use verified results for clinical decisions and follow local incident and open disclosure procedures when indicated.",
+    "disposition": "Contact the patient promptly; arrange repeat testing and review at an urgency appropriate to the result."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Current time-critical illness",
+    "features": "Severe chest pain, severe breathlessness, collapse, new stroke symptoms, severe bleeding or another acute serious change.",
+    "discriminator": "Current emergency symptoms or findings, regardless of prior assessment.",
+    "tests": "Immediate symptom-directed assessment and emergency investigations.",
+    "expected": "A finding specific to the suspected emergency; normal initial observations do not exclude serious illness.",
+    "management": "Arrange emergency care immediately; do not delay while reviewing the complaint.",
+    "disposition": "Call 000 for an immediate medical emergency or arrange ED assessment according to severity."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unreviewed critical result or failed urgent referral",
+    "features": "A critical result was not actioned or an urgent referral did not reach assessment.",
+    "discriminator": "The original report or receiving service confirms the outstanding action.",
+    "tests": "Obtain the original report and directly verify referral status.",
+    "expected": "An unacted critical finding or an uncompleted urgent referral.",
+    "management": "Assign an owner, contact the patient and receiving service, and act on the specific finding; address handover and access barriers.",
+    "disposition": "Same-day clinical review or ED according to the finding and current condition; track the action to completion."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate self-harm risk",
+    "features": "Thoughts of self-harm with concern about current intent, plan, means or ability to stay safe.",
+    "discriminator": "The person cannot maintain immediate safety or has a current plan and intent.",
+    "tests": "Clinical assessment of intent, plan, means, supports and immediate safety; no routine investigations required for risk assessment.",
+    "expected": "Disclosure of current intent, plan, access to means or inability to stay safe.",
+    "management": "Stay with the person if safe and arrange urgent mental health or emergency assistance.",
+    "disposition": "Call 000 if there is immediate danger and no safe alternative; otherwise arrange urgent same-day assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Adverse medicine effect, interaction or withdrawal",
+    "features": "Symptoms begin or change after starting, changing or stopping a medicine or substance.",
+    "discriminator": "The timing and symptom pattern are consistent with the specific agent.",
+    "tests": "Medicine reconciliation and targeted tests only if indicated by the suspected effect.",
+    "expected": "A relevant temporal association or agent-specific abnormality.",
+    "management": "Review the suspected agent and interactions; make a supervised adjustment when appropriate, without abruptly stopping essential treatment.",
+    "disposition": "Review after the agreed adjustment, sooner or in ED for severe reactions."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Physical disease attributed to anxiety or an established diagnosis",
+    "features": "New or changing physical symptoms have been attributed to a mental health diagnosis, disability or chronic illness.",
+    "discriminator": "A new objective finding or symptom pattern is not adequately explained by the established diagnosis.",
+    "tests": "Fresh symptom-directed history, examination and investigations.",
+    "expected": "A new finding or positive targeted test supporting a physical condition.",
+    "management": "Reconsider anchoring or diagnostic overshadowing and treat the identified condition; continue appropriate support for coexisting distress.",
+    "disposition": "ED for emergency features; otherwise arrange a dated GP review or relevant specialist referral."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, collapse, new stroke symptoms, severe bleeding or another immediate medical emergency.",
+    "Call 000 for immediate danger of serious self-harm when no safe alternative is available; stay with the person if safe."
+   ],
+   "amber": [
+    "Arrange same-day assessment for rapid worsening, a concerning new symptom or inability to manage safely at home.",
+    "Contact the practice on the agreed date if an expected result has not been received; the practice should also actively track it."
+   ],
+   "green": [
+    "If stable, attend the agreed review, generally within 1–2 weeks or sooner as clinically indicated.",
+    "Bring a symptom timeline, medicine list and any available reports; request a second opinion if helpful."
+   ]
+  },
+  "pearls": [
+   "Listen without interruption and reassess the current problem before deciding whether an earlier diagnosis was reasonable.",
+   "Review the original timeline without hindsight bias; disease evolution and diagnostic error can both occur.",
+   "Record who owns each result and referral, when it is due and how the patient will be contacted.",
+   "When a patient safety incident has caused or may have caused harm, follow the Australian Open Disclosure Framework and local policy.",
+   "No medicine is routinely indicated for diagnostic doubt itself."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Current time-critical illness",
+    "clue": "Fever, poor feeding, lethargy or breathing difficulty warrants urgent assessment; serious illness may be subtle."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Current time-critical illness, A second concurrent condition or atypical presentation of a common disease",
+    "clue": "Ask about pregnancy or recent birth when relevant and assess new symptoms for pregnancy-related emergencies."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "A second concurrent condition or atypical presentation of a common disease, Adverse medicine effect, interaction or withdrawal",
+    "clue": "Illness may be atypical; reassess function, cognition and the complete medicine list."
+   }
+  ]
+ }
 }

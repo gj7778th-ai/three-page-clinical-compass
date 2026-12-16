@@ -679,6 +679,333 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Rural/remote",
+   "ddx": "Local service unavailable or long public wait, Transport or distance barrier",
+   "clue": "Check regional outreach, retrieval needs and the relevant state or territory travel assistance pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Time-critical emergency",
+   "clue": "Bleeding, severe pain, reduced fetal movements or maternal deterioration warrants prompt obstetric assessment rather than a routine access workaround.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What service was recommended, by whom, and what is it intended to achieve?",
+    "answers": [
+     {
+      "answer": "A named specialist procedure or medicine was recommended",
+      "pointsTo": "Need for specialist-only prescribing or procedure",
+      "why": "The receiving service must have the required capability."
+     },
+     {
+      "answer": "The recommendation or expected benefit is unclear",
+      "pointsTo": "Communication or expectation mismatch",
+      "why": "Clarification may identify an acceptable alternative."
+     }
+    ]
+   },
+   {
+    "q": "What happened when you tried to access it?",
+    "answers": [
+     {
+      "answer": "There is no local service or the waitlist is closed or long",
+      "pointsTo": "Local service unavailable or long public wait",
+      "why": "An alternative service or escalation may be needed."
+     },
+     {
+      "answer": "The service cannot treat my age group or problem",
+      "pointsTo": "Service mismatch despite availability",
+      "why": "The referral needs a suitable subspecialty or age-specific provider."
+     },
+     {
+      "answer": "I cannot afford or reach the appointment",
+      "pointsTo": "Cost barrier or transport or distance barrier",
+      "why": "Financial and travel support may make attendance possible."
+     }
+    ]
+   },
+   {
+    "q": "Can you safely wait, and what happens if the service is delayed?",
+    "answers": [
+     {
+      "answer": "Rapid deterioration or a life- or organ-threatening symptom",
+      "pointsTo": "Time-critical emergency",
+      "why": "Emergency transfer takes priority over routine referral."
+     },
+     {
+      "answer": "Stable, but the likely wait exceeds the treating clinician's recommended timeframe",
+      "pointsTo": "Local service unavailable or long public wait",
+      "why": "Direct escalation and a time-limited interim plan are needed."
+     }
+    ]
+   },
+   {
+    "q": "Is there anything about the referral pathway that makes you feel unsafe?",
+    "answers": [
+     {
+      "answer": "Contacting the service or travelling with someone may expose me to harm",
+      "pointsTo": "Safeguarding issue where standard referral pathways are unsafe or inappropriate",
+      "why": "A confidential, patient-led safety plan is needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Obtain the recommending clinician's letter and relevant existing results",
+    "why": "Confirm the indication, requested service and safe timeframe without duplicating tests.",
+    "positive": "Documented diagnosis or clinical concern, recommendation and urgency.",
+    "changes": "Directs referral to the appropriate service and supports triage."
+   },
+   {
+    "test": "Contact the proposed receiving service",
+    "why": "Confirm capability, eligibility, referral requirements and likely wait.",
+    "positive": "Service confirms acceptance and an appointment within the clinically safe timeframe.",
+    "changes": "If unavailable or too delayed, seek another provider or clinician-to-clinician escalation."
+   },
+   {
+    "test": "Condition-directed clinical assessment and investigations",
+    "why": "Assess stability and whether further evidence will change urgency or interim care.",
+    "positive": "A new abnormal finding specific to the underlying condition or evidence of deterioration.",
+    "changes": "Escalate to urgent specialist assessment or ED according to the finding."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Local service unavailable or long public wait",
+    "features": "The required service is absent locally, the waitlist is closed, or the offered wait is prolonged.",
+    "discriminator": "The access barrier is confirmed by the service rather than assumed.",
+    "tests": "Contact the local service and check its referral status and estimated wait.",
+    "expected": "No local appointment or an appointment beyond the clinically acceptable timeframe.",
+    "management": "Seek a suitable public, outreach, telehealth or regional alternative; document the consequence of delay and agree on condition-specific interim care.",
+    "disposition": "Set a GP review date based on clinical urgency; confirm referral receipt and escalate if no suitable appointment is secured."
+   },
+   {
+    "tier": "common",
+    "condition": "Cost barrier / no private cover",
+    "features": "The patient cannot afford consultation, treatment or associated out-of-pocket costs.",
+    "discriminator": "An otherwise suitable service is available but unaffordable.",
+    "tests": "Confirm the likely fees and available public or funded options.",
+    "expected": "A gap between expected costs and the patient's available resources.",
+    "management": "Discuss public pathways, financial counselling or social work and any applicable assistance without promising eligibility.",
+    "disposition": "GP review at an agreed date to confirm a financially workable booking."
+   },
+   {
+    "tier": "common",
+    "condition": "Transport or distance barrier",
+    "features": "A suitable service is reachable only with travel the patient cannot arrange.",
+    "discriminator": "Distance, transport, accommodation or travel support prevents attendance.",
+    "tests": "Check the destination, transport options and relevant state or territory patient travel assistance scheme.",
+    "expected": "A specific travel barrier or identified assistance pathway.",
+    "management": "Arrange care coordination, travel assistance application or a suitable closer outreach or telehealth option.",
+    "disposition": "GP or care coordinator confirms travel arrangements before the appointment."
+   },
+   {
+    "tier": "common",
+    "condition": "Need for specialist-only prescribing or procedure",
+    "features": "The recommended treatment requires a credentialled prescriber, facility or procedure not available locally.",
+    "discriminator": "The treating clinician or service confirms that the required treatment cannot be provided locally.",
+    "tests": "Verify the treatment indication and provider capability with the recommending clinician or receiving service.",
+    "expected": "Confirmation of the required specialist or facility.",
+    "management": "Refer to a capable service; seek specialist advice on safe interim care and prescribing responsibilities.",
+    "disposition": "Specialist referral with urgency based on the condition; GP review before any critical treatment interruption."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Service mismatch despite availability",
+    "features": "A local service exists but does not accept the patient's condition, subspecialty or age group.",
+    "discriminator": "The service confirms that it is not appropriate for this referral.",
+    "tests": "Check service eligibility and referral criteria.",
+    "expected": "The patient falls outside the service's scope.",
+    "management": "Identify the correct age-specific or subspecialty service and send the relevant records.",
+    "disposition": "Refer to the appropriate service with urgency determined by the underlying condition; confirm acceptance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication supply disruption or authority restriction",
+    "features": "An indicated medicine cannot be dispensed because of a supply or prescribing-authority problem.",
+    "discriminator": "The pharmacist or prescriber identifies the specific supply or authorisation obstacle.",
+    "tests": "Check stock, prescription validity and applicable PBS or specialist authority requirements.",
+    "expected": "A confirmed shortage, missing authority or unavailable authorised prescriber.",
+    "management": "Contact the pharmacist and treating specialist about lawful supply or an appropriate substitute; do not assume medicines are interchangeable.",
+    "disposition": "Review before supply runs out; urgently contact the treating team if interruption could cause harm."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Need for language, disability, or culturally safe service coordination",
+    "features": "Communication, accessibility or cultural safety needs prevent effective use of an otherwise available service.",
+    "discriminator": "The patient identifies a specific unmet communication, accessibility or cultural safety need.",
+    "tests": "Ask the patient which supports are needed and confirm the service can provide them.",
+    "expected": "An identified support gap, such as lack of an interpreter or accessible transport.",
+    "management": "Arrange an accredited interpreter, accessibility supports or culturally safe care coordination with the patient's agreement.",
+    "disposition": "Confirm support is in place before the appointment; GP review at the agreed coordination date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Need for multi-disciplinary team rather than single clinician",
+    "features": "The recommended treatment requires coordinated input from several disciplines.",
+    "discriminator": "A single available clinician cannot provide the components specified in the treatment plan.",
+    "tests": "Review the recommended care plan and confirm team capability with the receiving service.",
+    "expected": "A documented need for multiple disciplines not available through one local provider.",
+    "management": "Refer to a suitable multidisciplinary service and agree on a named coordinator and local interim responsibilities.",
+    "disposition": "GP review at an agreed date to confirm team acceptance and coordination."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare disease requiring tertiary centre expertise or highly specialised interstate care",
+    "features": "The recommended expertise, procedure or trial is restricted to a tertiary or interstate centre.",
+    "discriminator": "The treating specialist identifies a specific centre or capability required.",
+    "tests": "Obtain specialist documentation and confirm the centre's eligibility and referral pathway.",
+    "expected": "A documented need for tertiary expertise and an identified receiving service.",
+    "management": "Arrange specialist-to-specialist referral, records transfer and applicable travel support; discuss trial eligibility with the trial centre.",
+    "disposition": "Tertiary specialist review within the treating team's recommended timeframe; GP coordinates interim care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Safeguarding issue where standard referral pathways are unsafe or inappropriate",
+    "features": "Coercion, violence or an unsafe contact arrangement may make the usual referral or travel pathway dangerous.",
+    "discriminator": "The patient identifies a person or communication route that could expose them to harm.",
+    "tests": "Private, trauma-informed safety discussion; no routine investigation establishes this access barrier.",
+    "expected": "Disclosure of an immediate or foreseeable safety risk.",
+    "management": "Agree on safe contact methods and a patient-led safety plan; involve safeguarding services as appropriate and explain confidentiality limits.",
+    "disposition": "Immediate danger: call 000. Otherwise arrange timely safeguarding support and an agreed GP follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical emergency",
+    "features": "Severe breathing difficulty, chest pain, stroke symptoms, major bleeding, imminent self-harm or another rapidly progressive threat.",
+    "discriminator": "Life, limb, vision, pregnancy or organ function may be threatened before routine access can be arranged.",
+    "tests": "Immediate ABCDE assessment and condition-directed observations.",
+    "expected": "Critical abnormal observations or a time-critical clinical presentation.",
+    "management": "Call 000, provide condition-specific stabilisation within scope and communicate with the receiving service; do not delay transfer for paperwork.",
+    "disposition": "Immediate ambulance transfer to ED or the appropriate acute receiving service."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Communication or expectation mismatch",
+    "features": "The patient and clinicians understand the recommendation differently, or a proposed alternative does not address the patient's priorities.",
+    "discriminator": "Clarification reveals disagreement or uncertainty about the goal, urgency or acceptability of the service.",
+    "tests": "With consent, review the recommendation and clarify it with the original clinician.",
+    "expected": "A specific discrepancy in the understood recommendation or treatment goal.",
+    "management": "Explain options and trade-offs, use shared decision-making and document the agreed plan.",
+    "disposition": "GP review at an agreed date after clarification; refer or escalate according to the confirmed clinical need."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, chest pain, stroke symptoms, major bleeding, imminent self-harm or another immediate threat.",
+    "Do not wait for a routine referral if the underlying condition becomes life- or organ-threatening."
+   ],
+   "amber": [
+    "Seek urgent assessment for worsening symptoms, new functional decline, inability to manage safely, or an impending interruption of essential treatment.",
+    "Contact the practice if the referral is declined or no appointment is available within the agreed safe timeframe."
+   ],
+   "green": [
+    "Keep the agreed review date and a copy of the referral and interim plan.",
+    "Contact the practice if no referral response is received by the agreed date."
+   ]
+  },
+  "pearls": [
+   "A service existing somewhere does not mean it is clinically suitable, affordable or accessible to this patient.",
+   "Document the clinical question, safe timeframe, consequences of delay and unsuccessful local access attempts.",
+   "Assign responsibility for checking referral receipt, appointment timing and interim monitoring.",
+   "Do not prescribe a bridging medicine solely because access is delayed; the indication and regimen depend on the underlying condition."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Rural/remote",
+    "ddx": "Local service unavailable or long public wait, Transport or distance barrier",
+    "clue": "Check regional outreach, retrieval needs and the relevant state or territory travel assistance pathway."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Time-critical emergency",
+    "clue": "Bleeding, severe pain, reduced fetal movements or maternal deterioration warrants prompt obstetric assessment rather than a routine access workaround."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Requested service",
+    "q": "What treatment or service was recommended, who recommended it, and what outcome is it intended to achieve?",
+    "why": "Defines the request and its clinical purpose."
+   },
+   {
+    "area": "Clinical context",
+    "q": "What diagnosis or concern led to the recommendation, and what results or specialist letters do you have?",
+    "why": "Confirms the indication and existing evidence."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the service recommended, what timeframe were you given, and how long have you been waiting?",
+    "why": "Identifies potentially unsafe delay."
+   },
+   {
+    "area": "Access barrier",
+    "q": "What exactly is unavailable: an appointment, procedure, medicine, equipment, investigation or suitable clinician?",
+    "why": "Targets the search for an alternative."
+   },
+   {
+    "area": "Previous attempts",
+    "q": "Which local, public, private, outreach, telehealth or Aboriginal Community Controlled services have you contacted, and what did they say?",
+    "why": "Avoids repeating failed approaches."
+   },
+   {
+    "area": "Referral status",
+    "q": "Has a referral been sent, received, accepted or declined, and were you told why?",
+    "why": "Identifies a fixable referral or eligibility problem."
+   },
+   {
+    "area": "Change while waiting",
+    "q": "Has your health or ability to work, care for yourself or manage at home changed since the recommendation?",
+    "why": "Reassesses urgency and functional impact."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Is there any rapidly worsening problem or immediate safety concern that needs assessment before we work on the referral?",
+    "why": "Identifies the need for urgent escalation."
+   },
+   {
+    "area": "Interim care",
+    "q": "What treatment, monitoring or support are you using while waiting, and is anything about to run out?",
+    "why": "Identifies gaps and unsafe treatment interruptions."
+   },
+   {
+    "area": "Travel and finances",
+    "q": "What would make travelling or paying for care difficult, including transport, accommodation, work, childcare or carer responsibilities?",
+    "why": "Makes the plan practically achievable."
+   },
+   {
+    "area": "Communication and accessibility",
+    "q": "Would an accredited interpreter, disability support, Aboriginal Health Worker or another support person help you access care?",
+    "why": "Identifies preferred communication and culturally safe supports."
+   },
+   {
+    "area": "Preferences",
+    "q": "What matters most about the recommended service, and which alternatives would you consider acceptable?",
+    "why": "Supports shared decisions about trade-offs."
+   },
+   {
+    "area": "Privacy and safeguarding",
+    "q": "Is there a safe way to contact you, and is there anyone you do or do not want involved?",
+    "why": "Avoids unsafe disclosure or referral arrangements."
+   },
+   {
+    "area": "Coordination",
+    "q": "Who can help organise the referral and travel, and when should we check together that an appointment has been secured?",
+    "why": "Assigns responsibility and prevents an open-ended wait."
+   }
+  ]
+ }
 }

@@ -42,7 +42,7 @@
   "call000": [
    "Acute airway obstruction or stridor from bulky cervical lymphadenopathy",
    "Superior Vena Cava (SVC) Syndrome: facial swelling, Pemberton's sign, venous distension",
-   "Severe systemic illness with high fever and neutropenic sepsis suspicion",
+   "Suspected neutropenic sepsis or systemic deterioration in an immunocompromised patient: immediate emergency assessment even without high fever.",
    "Rapidly enlarging mediastinal mass causing respiratory distress",
    "Altered mental state or acute neurological deficit associated with lymphadenopathy"
   ]
@@ -461,7 +461,8 @@
   "Therapeutic Guidelines: Antibiotic (Infections causing lymphadenopathy), 2023",
   "Australian Immunisation Handbook (Vaccine-preventable causes)",
   "AMH: Corticosteroids and Antibiotics sections, 2024",
-  "Cancer Council Australia: Referral guidelines for suspected lymphoma"
+  "Cancer Council Australia: Referral guidelines for suspected lymphoma",
+  "ACSQHC. Sepsis Clinical Care Standard (2022), quality statement 1. https://www.safetyandquality.gov.au/clinical-care-standards/sepsis (accessed 2026-12-15)."
  ],
  "presentation": "Doctor, I have swollen glands.",
  "discriminators": [
@@ -755,6 +756,455 @@
   "Have you had similar swellings before, and is there anything else—even if it seems unrelated—that started around the same time?"
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location",
+    "q": "Where are the swellings? Have you noticed lumps in more than one separate area?",
+    "why": "Distinguishes localised from generalised lymphadenopathy."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice them? Are they growing, shrinking or coming and going?",
+    "why": "Persistent or progressive swelling needs assessment."
+   },
+   {
+    "area": "Character",
+    "q": "Are the lumps painful? Is the skin red or hot, or has any fluid drained?",
+    "why": "Identifies inflammation or possible suppuration."
+   },
+   {
+    "area": "Possible mimics",
+    "q": "Does the swelling change with meals or move when you swallow?",
+    "why": "Suggests a salivary or thyroid swelling rather than a node."
+   },
+   {
+    "area": "Airway and swallowing",
+    "q": "Any noisy or difficult breathing, difficulty swallowing saliva, voice change or trouble opening your mouth?",
+    "why": "Screens for airway compromise or deep neck infection."
+   },
+   {
+    "area": "Constitutional symptoms",
+    "q": "Have you had unexplained fever, drenching night sweats or unintentional weight loss?",
+    "why": "Raises concern for systemic infection or malignancy."
+   },
+   {
+    "area": "Local infection",
+    "q": "Have you had a sore throat, dental pain, ear symptoms, a skin wound or infection near the swelling?",
+    "why": "Identifies a source in the drainage area."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had marked fatigue, a rash, joint pain, unusual bruising or bleeding, or recurrent infections?",
+    "why": "Helps assess viral, autoimmune, drug-related and haematological causes."
+   },
+   {
+    "area": "Head and neck symptoms",
+    "q": "Any persistent mouth ulcer, hoarseness, difficulty swallowing or one-sided ear pain?",
+    "why": "May identify an upper aerodigestive tract primary."
+   },
+   {
+    "area": "Infectious exposures",
+    "q": "Any cat scratch or bite, tuberculosis contact, travel, undercooked meat or time living where tuberculosis is common?",
+    "why": "Directs testing for exposure-associated infections."
+   },
+   {
+    "area": "Sexual and blood exposures",
+    "q": "Would you be comfortable discussing new sexual partners, condom use and any injecting drug exposure?",
+    "why": "Guides confidential HIV and other STI testing."
+   },
+   {
+    "area": "Medicines and vaccination",
+    "q": "Have you started any medicines or supplements, particularly phenytoin or allopurinol, or had a recent vaccination? Which site and when?",
+    "why": "Identifies possible drug reactions or regional post-vaccine nodes."
+   },
+   {
+    "area": "Background risk",
+    "q": "Have you had cancer, immune suppression or similar swellings before? Do you smoke or drink alcohol?",
+    "why": "Informs cancer and infection risk."
+   },
+   {
+    "area": "Impact and concerns",
+    "q": "How is this affecting your sleep, eating, work or daily activities, and what worries you most?",
+    "why": "Assesses impact and supports shared planning."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there a sore throat, fever and marked fatigue?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Viral infection, including Epstein–Barr virus",
+      "why": "A mononucleosis-like illness can cause cervical or generalised nodes."
+     }
+    ]
+   },
+   {
+    "q": "Is the swelling red, hot and painful with a nearby wound or dental problem?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Local bacterial infection",
+      "why": "The node may drain the infected site."
+     }
+    ]
+   },
+   {
+    "q": "Is the lump above the collarbone, growing, hard or fixed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible malignancy or significant infection",
+      "why": "These features warrant prompt investigation and referral."
+     }
+    ]
+   },
+   {
+    "q": "Have there been unexplained fever, drenching sweats or weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lymphoma, tuberculosis or another systemic illness",
+      "why": "Constitutional symptoms increase concern but are not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent cat scratch on the affected limb?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cat-scratch disease",
+      "why": "A regional node may enlarge after inoculation."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent possible HIV exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute HIV infection",
+      "why": "A viral-like illness with generalised nodes can occur during seroconversion."
+     }
+    ]
+   },
+   {
+    "q": "Did a new medicine precede the swelling, particularly with fever or rash?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Drug hypersensitivity",
+      "why": "The combination can indicate a serious systemic drug reaction."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess unexplained generalised nodes, systemic symptoms or suspected haematological disease.",
+    "positive": "Blasts, cytopenias or atypical lymphocytes provide diagnostic clues.",
+    "changes": "Discuss blasts or significant unexplained cytopenias urgently with haematology; a normal result does not exclude lymphoma."
+   },
+   {
+    "test": "Epstein–Barr virus serology",
+    "why": "Clarify a compatible mononucleosis-like illness when confirmation would affect care.",
+    "positive": "An acute-infection antibody pattern supports recent infection.",
+    "changes": "Supports supportive care and advice about splenic injury risk."
+   },
+   {
+    "test": "CMV or toxoplasma serology",
+    "why": "Consider for a compatible mononucleosis-like illness or relevant exposure, especially if initial testing is unrevealing.",
+    "positive": "A compatible recent-infection serological pattern supports the diagnosis; interpretation depends on timing.",
+    "changes": "Seek specialist advice for pregnancy, immunosuppression or uncertain results."
+   },
+   {
+    "test": "HIV antigen/antibody test, with HIV RNA when indicated",
+    "why": "Investigate compatible symptoms or exposure with informed consent.",
+    "positive": "A reactive screening test requires confirmation; RNA may detect very early infection.",
+    "changes": "Arrange confirmatory testing and specialist care; repeat testing as advised for the exposure window."
+   },
+   {
+    "test": "Syphilis serology",
+    "why": "Consider with relevant sexual exposure, genital lesion or compatible rash.",
+    "positive": "Interpret treponemal and non-treponemal results together and alongside prior treatment.",
+    "changes": "Stage and treat confirmed infection; arrange follow-up and partner management."
+   },
+   {
+    "test": "Ultrasound of a superficial lump",
+    "why": "Characterise an uncertain lump or assess for a collection when clinically useful.",
+    "positive": "A suspicious nodal appearance or collection helps guide sampling or drainage.",
+    "changes": "Arrange sampling or abscess management as appropriate; reassuring imaging does not override persistent clinical suspicion."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Consider when thoracic disease, sarcoidosis or tuberculosis is suspected.",
+    "positive": "Hilar or mediastinal enlargement, or pulmonary abnormalities, can direct assessment.",
+    "changes": "Arrange further imaging or specialist review as indicated; a normal film does not exclude extrapulmonary tuberculosis."
+   },
+   {
+    "test": "Node tissue for histology and, when indicated, mycobacterial testing",
+    "why": "Investigate unexplained suspicious or persistent lymphadenopathy.",
+    "positive": "Histology may identify malignancy; mycobacterial molecular testing or culture may identify tuberculosis.",
+    "changes": "Agree on site and sampling method with the receiving specialist; excision is often preferred when lymphoma is suspected."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Reactive viral upper respiratory lymphadenopathy",
+    "features": "Mobile, often tender cervical nodes during a respiratory illness.",
+    "discriminator": "Nodes develop with the illness and subsequently regress.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Hydration and, if needed, adult paracetamol 500 mg–1 g orally every 4–6 hours, maximum 4 g daily.",
+    "disposition": "Book GP review in 2–4 weeks to confirm regression."
+   },
+   {
+    "tier": "common",
+    "condition": "Epstein–Barr virus infectious mononucleosis",
+    "features": "Fatigue, fever, pharyngitis and cervical lymphadenopathy; splenomegaly may occur.",
+    "discriminator": "A compatible mononucleosis-like illness with an acute EBV serology pattern.",
+    "tests": "FBC and EBV serology when confirmation is useful.",
+    "expected": "Atypical lymphocytes and an acute-infection EBV antibody pattern.",
+    "management": "Hydration and adult paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g daily; avoid contact sports because of splenic injury risk.",
+    "disposition": "GP review within 1–2 weeks; ED for severe abdominal pain, inability to swallow fluids or breathing difficulty."
+   },
+   {
+    "tier": "common",
+    "condition": "Dental abscess",
+    "features": "Toothache, dental tenderness or gum swelling with a draining submandibular node.",
+    "discriminator": "A localised dental source on oral examination.",
+    "tests": "Clinical dental examination; dental imaging if required by the dentist.",
+    "expected": "An affected tooth or localised dental collection.",
+    "management": "Urgent dental source control; adult paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g daily. Antibiotics do not replace drainage or dental treatment.",
+    "disposition": "Urgent dentist review, preferably within 24 hours; ED for spreading swelling, trismus, dysphagia or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Skin cellulitis with regional lymphadenopathy",
+    "features": "Expanding erythema, warmth and tenderness around a skin break with a regional tender node.",
+    "discriminator": "The inflamed skin lies in the affected node's drainage territory.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated cellulitis.",
+    "expected": "Not applicable; a collection, if present, may yield pus for culture.",
+    "management": "For uncomplicated adult cellulitis, flucloxacillin 500 mg orally four times daily for 5 days when appropriate; assess any collection for drainage.",
+    "disposition": "GP review within 48 hours; ED for rapid progression, systemic illness or failure of oral treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cat-scratch disease",
+    "features": "Regional lymphadenopathy after a cat scratch or bite, sometimes with an inoculation papule.",
+    "discriminator": "Cat exposure in the drainage territory.",
+    "tests": "Bartonella serology when the diagnosis is uncertain.",
+    "expected": "Compatible positive Bartonella serology.",
+    "management": "Usually supportive in an immunocompetent patient; seek advice for severe, persistent or complicated disease.",
+    "disposition": "GP review in 2–4 weeks; refer to infectious diseases promptly for systemic complications or immunosuppression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute HIV infection",
+    "features": "Fever, rash, sore throat and generalised lymphadenopathy after exposure.",
+    "discriminator": "Compatible exposure and appropriately timed HIV testing.",
+    "tests": "HIV antigen/antibody test; add HIV RNA and repeat testing when indicated.",
+    "expected": "Reactive screening test with confirmatory testing, or detectable HIV RNA in early infection.",
+    "management": "Arrange confirmation, prevention advice and early HIV specialist care.",
+    "disposition": "Prompt HIV specialist referral; GP follow-up when results are available. ED if severely unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early syphilis",
+    "features": "A painless genital ulcer with regional nodes, or a generalised rash and nodes in secondary disease.",
+    "discriminator": "Compatible lesion or rash with a relevant exposure and serology.",
+    "tests": "Treponemal and non-treponemal serology; lesion PCR when available.",
+    "expected": "Reactive serology or positive lesion PCR, interpreted with prior treatment and exposure timing.",
+    "management": "For confirmed early syphilis, benzathine benzylpenicillin 1.8 g intramuscularly as a single dose; arrange partner management.",
+    "disposition": "Sexual health specialist advice promptly, particularly for pregnancy, allergy, neurological symptoms or uncertain stage; arrange serological follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tuberculous lymphadenitis",
+    "features": "Persistent, often cervical lymphadenopathy, sometimes with constitutional symptoms.",
+    "discriminator": "Relevant exposure or epidemiological risk with compatible node testing.",
+    "tests": "Chest X-ray and specialist-directed node sampling for mycobacterial molecular testing, culture and histology.",
+    "expected": "Mycobacterial DNA or culture positive for tuberculosis; granulomatous inflammation may be present.",
+    "management": "Refer to a tuberculosis service for assessment and multidrug treatment.",
+    "disposition": "Prompt tuberculosis service referral; ED if severely unwell or respiratory compromise. Assess for pulmonary disease and infection-control needs."
+   },
+   {
+    "tier": "rare",
+    "condition": "Kikuchi–Fujimoto disease",
+    "features": "Tender cervical nodes and fever, often in a young adult.",
+    "discriminator": "Characteristic lymph node histology after other causes are assessed.",
+    "tests": "Specialist-directed lymph node biopsy.",
+    "expected": "Necrotising lymphadenitis with characteristic histological features.",
+    "management": "Usually supportive; specialist assessment for persistent or severe disease and associated autoimmune disease.",
+    "disposition": "Refer to an appropriate specialist for diagnosis; GP review after results and during recovery."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent or progressive nodes, sometimes with fever, drenching sweats or weight loss.",
+    "discriminator": "Lymph node tissue diagnosis; symptoms and texture alone are insufficient.",
+    "tests": "FBC and film; specialist-directed biopsy, often excisional.",
+    "expected": "Biopsy demonstrates lymphoma; FBC may be normal or show cytopenias.",
+    "management": "Arrange tissue diagnosis; avoid empirical corticosteroids before biopsy unless urgently indicated after specialist discussion.",
+    "disposition": "Urgent haematology or appropriate surgical referral; ED for airway compromise or severe systemic illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Metastatic head and neck squamous cell carcinoma",
+    "features": "Persistent adult cervical lump, sometimes with hoarseness, dysphagia, mouth ulcer or unilateral ear pain.",
+    "discriminator": "A suspicious neck mass with an upper aerodigestive tract lesion or concerning risk history.",
+    "tests": "ENT examination and specialist-directed imaging and tissue sampling.",
+    "expected": "Cytology or histology identifies squamous cell carcinoma.",
+    "management": "Arrange urgent ENT assessment and tissue diagnosis rather than repeated observation.",
+    "disposition": "Urgent ENT referral; ED for airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "Lymphadenopathy with fatigue, pallor, bruising, bleeding or recurrent infections.",
+    "discriminator": "Blasts or significant cytopenias on urgent blood testing.",
+    "tests": "Urgent FBC and blood film; further testing directed by haematology.",
+    "expected": "Blasts and/or cytopenias; definitive classification requires specialist testing.",
+    "management": "Discuss urgently with haematology and avoid delay in definitive assessment.",
+    "disposition": "Same-day haematology discussion; ED immediately if clinically unwell, bleeding or febrile with suspected neutropenia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Kawasaki disease",
+    "features": "A child with persistent fever and possible cervical node enlargement, rash, conjunctival, mucosal or extremity changes.",
+    "discriminator": "A compatible febrile inflammatory illness, including incomplete presentations.",
+    "tests": "Urgent paediatric clinical assessment, inflammatory tests and echocardiography as directed.",
+    "expected": "Inflammatory markers are often elevated; echocardiography may show coronary changes but can initially be normal.",
+    "management": "Urgent paediatric-directed treatment to reduce coronary complications.",
+    "disposition": "Same-day paediatric or ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Infected epidermoid cyst",
+    "features": "A superficial skin-centred lump, sometimes red, tender or draining.",
+    "discriminator": "A visible central punctum or attachment to the skin favours a cyst over a lymph node.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Assess for a drainable collection; arrange drainage when indicated and treat surrounding cellulitis if present.",
+    "disposition": "GP review within 48 hours if inflamed; ED for rapid spread or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Phenytoin-associated drug hypersensitivity",
+    "features": "Lymphadenopathy after starting phenytoin, particularly with fever, widespread rash or facial swelling.",
+    "discriminator": "Temporal association with phenytoin and possible internal organ involvement.",
+    "tests": "Urgent FBC, liver and renal function tests when systemic hypersensitivity is suspected.",
+    "expected": "Eosinophilia, atypical lymphocytes or liver or kidney abnormalities may occur.",
+    "management": "Stop suspected phenytoin promptly in a serious reaction and arrange urgent assessment and specialist advice on seizure management.",
+    "disposition": "Same-day ED assessment for fever, widespread rash, facial swelling or suspected organ involvement."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg–1 g per dose; maximum 4 g in 24 hours.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while symptomatic",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Hypersensitivity; seek advice before use in significant liver disease.",
+    "monitoring": "Check combination products for paracetamol; lower dosing may be needed with low body weight or liver disease.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "Adults: 500 mg per dose for uncomplicated cellulitis.",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days; reassess clinical response.",
+    "adverse": "Gastrointestinal upset, rash and rare cholestatic hepatitis.",
+    "contraindications": "Penicillin hypersensitivity or previous flucloxacillin-associated jaundice.",
+    "monitoring": "Review clinical response and assess for an abscess; adjust for clinical circumstances.",
+    "source": "Therapeutic Guidelines: cellulitis"
+   },
+   {
+    "drug": "Benzathine benzylpenicillin",
+    "dose": "1.8 g (2.4 million units) for early syphilis.",
+    "route": "Intramuscular",
+    "frequency": "Once",
+    "duration": "Single dose",
+    "adverse": "Injection-site pain, anaphylaxis and Jarisch–Herxheimer reaction.",
+    "contraindications": "Serious penicillin hypersensitivity; seek specialist advice.",
+    "monitoring": "Observe after administration; arrange quantitative non-treponemal serological follow-up.",
+    "source": "Australian STI Management Guidelines: syphilis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, rapidly progressive neck swelling with airway symptoms, or collapse.",
+    "Attend ED immediately for inability to swallow saliva, severe systemic illness, rapidly worsening swelling, or fever during chemotherapy or known neutropenia.",
+    "Arrange same-day paediatric assessment for a child with persistent fever and features suggestive of Kawasaki disease."
+   ],
+   "amber": [
+    "Arrange prompt assessment for a supraclavicular, hard, fixed or enlarging node, unexplained bruising, or unexplained fever, drenching sweats or weight loss.",
+    "Review sooner for increasing pain, redness, fever or a possible abscess.",
+    "Investigate or refer persistent unexplained nodes; do not wait for an arbitrary size or duration threshold when features are suspicious."
+   ],
+   "green": [
+    "For a clearly low-risk reactive node, book review in 2–4 weeks to document regression.",
+    "Rest, maintain hydration and use simple analgesia if needed.",
+    "Agree on how results will be communicated and whom to contact if the lump changes or review is delayed."
+   ]
+  },
+  "pearls": [
+   "Tenderness and mobility are clues, not reliable rules for excluding malignancy.",
+   "Examine the drainage territory and other nodal groups; a lump may not be a lymph node.",
+   "Consider CMV, toxoplasmosis, autoimmune disease and sarcoidosis when the history and examination support them; direct testing to the suspected condition.",
+   "Ultrasound is useful for selected superficial lumps but cannot exclude lymphoma.",
+   "A normal FBC or a negative IGRA does not rule out lymphoma or active nodal tuberculosis respectively.",
+   "Avoid empirical antibiotics without evidence of bacterial infection and empirical corticosteroids when lymphoma is possible unless urgently required after specialist discussion.",
+   "The existing sheet's diagnostic accuracy figures require verification; check notification requirements against current state or territory law."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Kawasaki Disease (Paediatric)",
+   "clue": "Fever for 5 days or more with rash, conjunctivitis, mucosal or extremity changes and a cervical node warrants urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Infectious Mononucleosis (EBV/Glandular fever)",
+   "clue": "Fever, sore throat, fatigue and posterior cervical nodes suggest EBV.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Glandular fever-like illness (CMV, Toxoplasmosis)",
+   "clue": "Suspected acute infection has fetal implications; arrange targeted serology and specialist advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Metastatic Carcinoma (e.g. Lung, Breast, GI), Leukaemia (CLL/ALL), Hodgkin or Non-Hodgkin Lymphoma",
+   "clue": "A persistent, painless or enlarging node, especially in the neck, warrants prompt malignancy assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Tuberculosis (Scrofula)",
+   "clue": "Consider TB with exposure or residence in a high-prevalence setting and a chronic cervical node; arrange chest imaging and node sampling as indicated. IGRA alone cannot rule out active TB.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "HIV Seroconversion, Primary Syphilis",
+   "clue": "Consider testing after relevant sexual exposure: HIV antigen/antibody and syphilis serology, with repeat testing if within the window period.",
+   "kind": "age-sex"
+  }
  ]
 }

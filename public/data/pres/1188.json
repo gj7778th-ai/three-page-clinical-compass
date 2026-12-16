@@ -714,6 +714,42 @@
   {
    "variant": "Inhalational Occupational Anthrax (Woolsorter's Disease)",
    "features": "Processor of imported raw wool, hides, or bonemeal presenting with acute biphasic respiratory deterioration and widened mediastinum."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Botulism",
+   "clue": "Constipation, poor feeding, weak cry and hypotonia warrant urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: bat handling",
+   "ddx": "Australian bat lyssavirus",
+   "clue": "Immediately wash a bite or scratch and seek same-day post-exposure assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: horse handling",
+   "ddx": "Hendra virus infection",
+   "clue": "Contact with a sick horse or its body fluids warrants urgent public health assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: livestock work or feral pig hunting",
+   "ddx": "Q fever, Brucellosis",
+   "clue": "Ask about birth products, livestock dust and handling pig carcasses; alert the laboratory if brucellosis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote tropical northern Australia",
+   "ddx": "Melioidosis",
+   "clue": "Ask about wet-season soil or muddy-water exposure and obtain cultures in compatible illness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Viral haemorrhagic fever, Plague, Tularemia",
+   "clue": "Document itinerary, dates, outbreak and animal exposures; call public health before specimen collection if a high-consequence infection is plausible.",
+   "kind": "age-sex"
   }
  ],
  "openingQuestions": [
@@ -727,6 +763,450 @@
   "Do you have any immediate questions about the protective antibiotics or the steps we are taking right now?"
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there an active suspicious release or threatening package?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible deliberate biological release",
+      "why": "Avoid disturbing the material; call 000 and the public health unit."
+     }
+    ]
+   },
+   {
+    "q": "Was there a bat bite, scratch or saliva contact with broken skin or eyes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Australian bat lyssavirus",
+      "why": "Immediate wound care and urgent assessment for rabies post-exposure prophylaxis are required."
+     }
+    ]
+   },
+   {
+    "q": "Was there contact with a sick horse or its secretions?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hendra virus infection",
+      "why": "Exposure assessment and testing require urgent public health and infectious diseases advice."
+     }
+    ]
+   },
+   {
+    "q": "Is there diplopia, ptosis or difficulty swallowing after preserved food or injecting drugs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Botulism",
+      "why": "Cranial nerve symptoms can precede respiratory paralysis."
+     },
+     {
+      "answer": "Weakness without a relevant exposure",
+      "pointsTo": "Guillain-Barré syndrome, myasthenia gravis",
+      "why": "Both can cause dangerous weakness and require urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was there exposure to livestock birth products, feral pigs or unpasteurised dairy?",
+    "answers": [
+     {
+      "answer": "Livestock birth products or dust",
+      "pointsTo": "Q fever",
+      "why": "Inhalation of contaminated aerosols is a recognised route."
+     },
+     {
+      "answer": "Feral pigs or unpasteurised dairy",
+      "pointsTo": "Brucellosis",
+      "why": "Animal tissue and unpasteurised dairy are relevant exposures."
+     }
+    ]
+   },
+   {
+    "q": "Was there contact with birds, floodwater or tropical soil?",
+    "answers": [
+     {
+      "answer": "Birds",
+      "pointsTo": "Psittacosis",
+      "why": "Bird exposure with fever and pneumonia warrants targeted testing."
+     },
+     {
+      "answer": "Animal urine or floodwater",
+      "pointsTo": "Leptospirosis",
+      "why": "Contaminated water can enter through skin or mucosa."
+     },
+     {
+      "answer": "Wet soil in tropical northern Australia",
+      "pointsTo": "Melioidosis",
+      "why": "Inoculation or inhalation can cause severe pneumonia or sepsis."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever and cough without a confirmed unusual exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Influenza, COVID-19, respiratory syncytial virus or community-acquired pneumonia",
+      "why": "Common respiratory infections remain plausible; assess severity and test according to the clinical setting."
+     },
+     {
+      "answer": "Water aerosol exposure with pneumonia",
+      "pointsTo": "Legionella pneumonia",
+      "why": "Consider targeted Legionella testing and appropriate antimicrobial treatment."
+     }
+    ]
+   },
+   {
+    "q": "Was a toxin-containing material or suspicious castor bean preparation inhaled or ingested?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ricin toxin poisoning",
+      "why": "Call the Poisons Information Centre on 13 11 26 and obtain emergency assessment; treatment is supportive."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Public health unit and reference laboratory consultation",
+    "why": "Agree on exposure risk, PPE, sampling and transport before collecting specimens for a suspected high-consequence agent.",
+    "positive": "A credible exposure or compatible syndrome triggers an agent-specific response.",
+    "changes": "Directs isolation, specimen handling, prophylaxis and contact management."
+   },
+   {
+    "test": "Anthrax PCR and culture from lesion or blood, as directed",
+    "why": "Investigates a compatible eschar or systemic illness.",
+    "positive": "Bacillus anthracis detected by validated PCR or culture.",
+    "changes": "Guides treatment and public health management; do not delay urgent treatment for results."
+   },
+   {
+    "test": "Botulinum toxin testing of serum, stool or implicated food",
+    "why": "Supports the diagnosis when botulism is suspected.",
+    "positive": "Botulinum toxin detected in a relevant specimen.",
+    "changes": "Confirms the cause; antitoxin should not wait for confirmation."
+   },
+   {
+    "test": "Q fever PCR and paired phase I/II serology",
+    "why": "PCR is useful early; serology may become positive later.",
+    "positive": "Coxiella burnetii DNA detected or a significant rise in antibody titres.",
+    "changes": "Supports targeted treatment and notification; an early negative serology does not exclude infection."
+   },
+   {
+    "test": "Blood cultures and appropriate respiratory or lesion cultures for melioidosis",
+    "why": "Detects Burkholderia pseudomallei in a compatible endemic exposure.",
+    "positive": "Burkholderia pseudomallei isolated.",
+    "changes": "Triggers prolonged specialist-directed therapy; alert the laboratory to the suspicion."
+   },
+   {
+    "test": "Targeted plague, tularemia or brucellosis testing",
+    "why": "Exposure-specific PCR, culture or serology is selected with the reference laboratory.",
+    "positive": "The suspected organism is detected or compatible seroconversion occurs.",
+    "changes": "Confirms the diagnosis and directs treatment and public health action."
+   },
+   {
+    "test": "Viral haemorrhagic fever or orthopoxvirus PCR",
+    "why": "Reference laboratory testing is indicated for a compatible illness and epidemiological risk.",
+    "positive": "Agent-specific viral nucleic acid detected.",
+    "changes": "Directs isolation, hospital treatment and contact management; collection and transport require prior coordination."
+   },
+   {
+    "test": "Respiratory viral PCR and pneumonia investigations",
+    "why": "Consider common respiratory pathogens and bacterial pneumonia according to symptoms and severity.",
+    "positive": "Influenza, SARS-CoV-2 or respiratory syncytial virus detected; bacterial culture or Legionella testing may identify a bacterial cause.",
+    "changes": "Guides infection control and pathogen-specific treatment."
+   },
+   {
+    "test": "Leptospira or Chlamydia psittaci testing",
+    "why": "Select PCR and/or serology after compatible water, animal urine or bird exposure.",
+    "positive": "Pathogen DNA detected or compatible seroconversion.",
+    "changes": "Supports targeted treatment and appropriate notification."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Q fever",
+    "features": "Fever, severe headache, sweats and sometimes hepatitis or pneumonia after livestock or birth-product exposure.",
+    "discriminator": "Inhalation of contaminated dust can cause infection without direct animal contact.",
+    "tests": "Coxiella burnetii PCR and paired phase I/II serology.",
+    "expected": "Positive PCR early or a significant rise in antibody titres.",
+    "management": "For suspected acute disease, doxycycline 100 mg orally twice daily for 14 days; seek advice for pregnancy or complicated disease.",
+    "disposition": "Notify according to jurisdiction; GP review within 48 hours if stable, or ED for severe pneumonia, confusion or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Melioidosis",
+    "features": "Fever, pneumonia, abscess or sepsis after exposure to soil or muddy water in endemic tropical regions.",
+    "discriminator": "Diabetes and wet-season exposure in northern Australia increase suspicion.",
+    "tests": "Blood cultures and cultures from sputum, wounds or abscesses; alert the laboratory.",
+    "expected": "Burkholderia pseudomallei isolated.",
+    "management": "Urgent hospital intravenous antibiotics followed by prolonged oral eradication therapy, directed by infectious diseases.",
+    "disposition": "ED for suspected systemic disease; urgent infectious diseases consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Brucellosis",
+    "features": "Intermittent fever, sweats, fatigue and musculoskeletal pain after feral pig handling or unpasteurised dairy.",
+    "discriminator": "Feral pig hunting or butchering in Australia is a relevant exposure.",
+    "tests": "Blood cultures and Brucella serology after warning the laboratory.",
+    "expected": "Brucella isolated or compatible serology.",
+    "management": "Specialist-directed combination antibiotics, commonly including doxycycline and rifampicin.",
+    "disposition": "Urgent infectious diseases advice; ED if septic or unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tularemia",
+    "features": "Fever with an ulcer and tender regional nodes, or pneumonia after an appropriate animal, tick or laboratory exposure.",
+    "discriminator": "Ulceroglandular illness following a plausible exposure supports targeted testing.",
+    "tests": "Francisella tularensis PCR or serology arranged with a reference laboratory.",
+    "expected": "Pathogen DNA detected or compatible seroconversion.",
+    "management": "Urgent specialist-directed antibiotics; severe disease generally requires intravenous therapy.",
+    "disposition": "Same-day infectious diseases and public health advice; ED if systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Smallpox",
+    "features": "Febrile prodrome followed by deep, firm, often synchronous lesions concentrated on the face and extremities.",
+    "discriminator": "A credible epidemiological or laboratory link is essential; naturally occurring smallpox has been eradicated.",
+    "tests": "Orthopoxvirus and variola-specific PCR only through public health and a designated reference laboratory.",
+    "expected": "Variola virus DNA detected by validated testing.",
+    "management": "Immediate isolation and specialist-directed supportive care and antiviral or vaccine access if indicated.",
+    "disposition": "Immediately contact public health and arrange emergency transfer with advance warning."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anthrax",
+    "features": "Painless skin lesion progressing to a black eschar with marked oedema, or febrile respiratory illness after a credible aerosol exposure.",
+    "discriminator": "A painless eschar with disproportionate oedema is characteristic of cutaneous disease.",
+    "tests": "Lesion or blood PCR and culture; hospital chest imaging for respiratory disease.",
+    "expected": "Bacillus anthracis detected; mediastinal widening or pleural effusions can occur in inhalational disease.",
+    "management": "For a credible inhalational exposure, public health may direct ciprofloxacin 500 mg orally twice daily for 60 days; systemic illness requires urgent intravenous combination therapy.",
+    "disposition": "Immediate public health and infectious diseases consultation; ED for suspected illness. A normal early chest radiograph does not exclude inhalational anthrax."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Botulism",
+    "features": "Diplopia, ptosis, dysarthria or dysphagia followed by symmetrical descending weakness.",
+    "discriminator": "Prominent early cranial nerve symptoms with preserved sensation suggest botulism.",
+    "tests": "Serum and stool toxin testing arranged urgently with the reference laboratory.",
+    "expected": "Botulinum toxin detected; testing can be negative despite clinical disease.",
+    "management": "Protect the airway and urgently request botulinum antitoxin; do not wait for laboratory confirmation.",
+    "disposition": "Call 000 for emergency hospital and intensive care assessment; notify public health immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Australian bat lyssavirus",
+    "features": "Usually an asymptomatic bite or scratch exposure initially; established disease causes progressive encephalitis.",
+    "discriminator": "Any bat bite, scratch or saliva exposure to mucosa or broken skin requires urgent assessment.",
+    "tests": "Clinical exposure assessment; public health may arrange testing of the bat if safely available.",
+    "expected": "A credible bat exposure is sufficient to assess the need for prophylaxis; do not await bat testing.",
+    "management": "Wash wounds thoroughly with soap and water for at least 15 minutes; seek urgent advice about rabies vaccine and immunoglobulin according to vaccination history.",
+    "disposition": "Same-day public health and ED assessment for indicated post-exposure prophylaxis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hendra virus infection",
+    "features": "Fever with respiratory or neurological illness after exposure to an infected horse or its body fluids.",
+    "discriminator": "Direct exposure to a sick horse or its secretions is a key epidemiological clue.",
+    "tests": "Hendra virus PCR and serology arranged through public health and a reference laboratory.",
+    "expected": "Hendra virus RNA detected or compatible serology.",
+    "management": "Supportive hospital care; public health and infectious diseases specialists direct exposure management and any investigational treatment.",
+    "disposition": "Immediate public health consultation; urgent hospital assessment if symptomatic."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Plague",
+    "features": "Fever with a very painful bubo, or rapidly progressive pneumonia with cough and possible haemoptysis.",
+    "discriminator": "Compatible travel and rodent or flea exposure, or close contact with a pneumonic case.",
+    "tests": "Yersinia pestis PCR and culture of blood, sputum or bubo aspirate, arranged with the laboratory.",
+    "expected": "Yersinia pestis detected.",
+    "management": "Start urgent specialist-directed antibiotics, including gentamicin when appropriate; use droplet precautions for pneumonic disease.",
+    "disposition": "Immediate ED transfer with advance warning and public health notification."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Viral haemorrhagic fever",
+    "features": "Fever with severe gastrointestinal symptoms, shock or bleeding after a relevant exposure or outbreak-region travel.",
+    "discriminator": "Specific exposure history and timing matter; bleeding may be absent.",
+    "tests": "Agent-specific PCR through the designated reference laboratory after public health consultation.",
+    "expected": "Viral RNA detected.",
+    "management": "Isolate using precautions advised by public health; arrange supportive hospital care and agent-specific treatment where available.",
+    "disposition": "Immediate public health and infectious diseases consultation; emergency transfer with advance notification."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Guillain-Barré syndrome",
+    "features": "Progressive symmetrical limb weakness with reduced or absent reflexes, often after an infection.",
+    "discriminator": "Weakness commonly ascends from the legs; autonomic and respiratory involvement can occur.",
+    "tests": "Hospital nerve conduction studies and cerebrospinal fluid analysis.",
+    "expected": "Compatible neuropathy on nerve studies; elevated cerebrospinal fluid protein with few cells may develop.",
+    "management": "Monitor breathing and autonomic function; hospital specialists consider intravenous immunoglobulin or plasma exchange.",
+    "disposition": "Immediate ED referral for progressive weakness, bulbar symptoms or breathlessness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "14 days for acute Q fever",
+    "adverse": "Nausea, photosensitivity and oesophageal irritation.",
+    "contraindications": "Tetracycline hypersensitivity; seek specialist advice in pregnancy and young children.",
+    "monitoring": "Clinical response and tolerability; take with water while upright.",
+    "source": "Therapeutic Guidelines: Q fever; Australian Medicines Handbook."
+   },
+   {
+    "drug": "ciprofloxacin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "60 days for confirmed or credible inhalational anthrax exposure when directed by public health",
+    "adverse": "Gastrointestinal upset, tendinopathy, QT prolongation and neuropsychiatric effects.",
+    "contraindications": "Quinolone hypersensitivity; assess interactions and individual risk before prescribing.",
+    "monitoring": "Adherence, adverse effects, renal function and interactions; separate from antacids and mineral supplements.",
+    "source": "CDC: Anthrax post-exposure prophylaxis; Australian Medicines Handbook for medicine safety."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, collapse, confusion, rapidly progressive weakness, difficulty swallowing, severe bleeding or suspected sepsis; tell dispatch about the exposure.",
+    "For an active suspicious package or release, call 000 and the public health unit; do not handle or disturb the material."
+   ],
+   "amber": [
+    "New fever, cough, rash, skin lesion or other illness after a credible exposure: contact the public health unit or treating service promptly and warn them before attending.",
+    "After a bat bite or scratch, wash immediately and seek same-day post-exposure assessment."
+   ],
+   "green": [
+    "If well and the threat is assessed as low risk or excluded, follow the public health unit's exposure-specific advice; monitoring duration and prophylaxis depend on the agent and exposure.",
+    "Review prescribed prophylaxis, side effects and results within 48–72 hours, or sooner as directed."
+   ]
+  },
+  "pearls": [
+   "Use risk-assessed infection-control precautions and a closed room; public health and emergency services direct further containment and decontamination.",
+   "Visible powder alone does not establish anthrax or justify automatic antibiotics. Do not shake clothing or attempt to identify suspicious material.",
+   "For potential skin contamination, remove contaminated clothing gently and wash exposed skin with soap and water; do not apply bleach.",
+   "Do not send specimens from a suspected high-consequence infection without first coordinating with public health and the receiving laboratory.",
+   "Normal early imaging or an early negative test cannot reliably exclude inhalational anthrax, botulism or other evolving infection.",
+   "Post-exposure prophylaxis, contact tracing and monitoring are agent-specific; pregnancy and childhood require individual risk–benefit assessment, not automatic waiver of precautions."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Botulism",
+    "clue": "Constipation, poor feeding, weak cry and hypotonia warrant urgent paediatric assessment."
+   },
+   {
+    "variant": "Occupation or activity: bat handling",
+    "ddx": "Australian bat lyssavirus",
+    "clue": "Immediately wash a bite or scratch and seek same-day post-exposure assessment."
+   },
+   {
+    "variant": "Occupation or activity: horse handling",
+    "ddx": "Hendra virus infection",
+    "clue": "Contact with a sick horse or its body fluids warrants urgent public health assessment."
+   },
+   {
+    "variant": "Occupation or activity: livestock work or feral pig hunting",
+    "ddx": "Q fever, Brucellosis",
+    "clue": "Ask about birth products, livestock dust and handling pig carcasses; alert the laboratory if brucellosis is suspected."
+   },
+   {
+    "variant": "Rural or remote tropical northern Australia",
+    "ddx": "Melioidosis",
+    "clue": "Ask about wet-season soil or muddy-water exposure and obtain cultures in compatible illness."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Viral haemorrhagic fever, Plague, Tularemia",
+    "clue": "Document itinerary, dates, outbreak and animal exposures; call public health before specimen collection if a high-consequence infection is plausible."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure onset",
+    "q": "When and where did the exposure occur, and when did you first notice any symptoms?",
+    "why": "Establishes incubation time and urgency."
+   },
+   {
+    "area": "Material",
+    "q": "What was the material or source, and was it a leaking package, powder, aerosol, fluid, food or animal?",
+    "why": "Distinguishes a credible exposure from an unidentified or inactive source."
+   },
+   {
+    "area": "Route",
+    "q": "Did you inhale or swallow anything, or was there contact with broken skin, eyes or mouth?",
+    "why": "Determines relevant exposure routes and immediate first aid."
+   },
+   {
+    "area": "Current severity",
+    "q": "Do you have breathlessness, chest pain, faintness, confusion, bleeding or rapidly worsening symptoms?",
+    "why": "Identifies the need for emergency transfer."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you developed double vision, drooping eyelids, a weak voice, swallowing difficulty or weakness, and where did it start?",
+    "why": "Detects bulbar or respiratory risk and helps distinguish patterns of weakness."
+   },
+   {
+    "area": "Skin and glands",
+    "q": "Have you noticed a painless sore, black scab, unusual swelling, rash or a very painful enlarged gland?",
+    "why": "Looks for characteristic anthrax, orthopoxvirus or plague findings."
+   },
+   {
+    "area": "Respiratory and systemic course",
+    "q": "Have you had fever, rigors, headache, sweats, cough or blood in sputum, and are these getting worse?",
+    "why": "Characterises evolving infection and severity."
+   },
+   {
+    "area": "Animal exposure",
+    "q": "Have you been bitten or scratched by a bat, handled a sick horse, or contacted livestock birth fluids or feral pigs?",
+    "why": "Identifies exposures requiring agent-specific urgent action."
+   },
+   {
+    "area": "Environment and occupation",
+    "q": "Have you handled laboratory cultures, animal hides, birds, floodwater or tropical soil, or worked with livestock or mail?",
+    "why": "Directs testing and laboratory safety precautions."
+   },
+   {
+    "area": "Food and injecting",
+    "q": "Have you eaten home-preserved food or injected drugs recently, and do you have any injection-site wounds?",
+    "why": "Assesses foodborne and wound botulism exposure."
+   },
+   {
+    "area": "Travel",
+    "q": "Where have you travelled recently, when did you return, and did you visit an outbreak area or have animal or healthcare contact?",
+    "why": "Identifies geographically and epidemiologically plausible infections."
+   },
+   {
+    "area": "Other exposed people",
+    "q": "Who else was exposed or shared the food, and has anyone developed similar symptoms?",
+    "why": "Identifies a possible cluster and people needing public health assessment."
+   },
+   {
+    "area": "Previous protection and medicines",
+    "q": "Have you received rabies or Q fever vaccination, taken antibiotics or received immunoglobulin, and do you have medicine allergies?",
+    "why": "Guides agent-specific prophylaxis and safe prescribing."
+   },
+   {
+    "area": "Patient factors",
+    "q": "Could you be pregnant or breastfeeding, or do you have immune suppression, diabetes, kidney disease or significant heart disease?",
+    "why": "Changes the risk assessment and selection or dosing of treatment."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you swallow medicines, remain safely where advised and access urgent review or transport?",
+    "why": "Checks whether the proposed safety and follow-up plan is practical."
+   }
+  ]
+ }
 }

@@ -693,9 +693,370 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Allergic rhinitis; urticaria; contact dermatitis; polypharmacy; frailty-related causes · Less common: Drug hypersensitivity; hereditary angioedema; autoimmune disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Anaphylaxis; severe cutaneous adverse reaction; immunodeficiency; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant or young child",
+   "ddx": "Febrile seizure (in susceptible children)",
+   "clue": "Febrile seizures occur mainly from 6 months to 5 years. A first seizure requires urgent assessment; call 000 if it lasts 5 minutes or longer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Vasovagal syncope (fainting, usually immediate)",
+   "clue": "Fainting typically occurs immediately after vaccination; assess injury and distinguish it from anaphylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent and young adult males",
+   "ddx": "Myocarditis / Pericarditis (mRNA vaccines)",
+   "clue": "Chest pain, breathlessness or palpitations after an mRNA vaccine warrant prompt assessment, including ECG and troponin.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request and concerns",
+    "q": "Which vaccine or reaction would you like advice about, and what worries you most?",
+    "why": "Identifies the decision and concerns to address."
+   },
+   {
+    "area": "Vaccine details",
+    "q": "Which vaccine, dose and brand were given, when and at which site? Were other vaccines given that day?",
+    "why": "Links symptoms to the exposure and supports reporting."
+   },
+   {
+    "area": "Onset and course",
+    "q": "How long after vaccination did symptoms start, and are they improving, spreading or recurring?",
+    "why": "Distinguishes immediate reactions from delayed or coincidental illness."
+   },
+   {
+    "area": "Reaction character",
+    "q": "What did the pain, rash, swelling or fever look and feel like, and how severe was it?",
+    "why": "Characterises the reaction and its impact."
+   },
+   {
+    "area": "Allergy red flags",
+    "q": "Did you have hives, tongue or throat swelling, wheeze, difficulty breathing, dizziness or collapse?",
+    "why": "Identifies possible anaphylaxis."
+   },
+   {
+    "area": "Fainting",
+    "q": "Did you become pale, sweaty or nauseated around the needle, and did you recover promptly after lying down?",
+    "why": "Supports a vasovagal reaction."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Have you had chest pain, breathlessness, palpitations or fainting since vaccination?",
+    "why": "Identifies possible myocarditis or another cardiac emergency."
+   },
+   {
+    "area": "Neurological and clotting symptoms",
+    "q": "Have you developed progressive weakness, severe persistent headache, visual change, abdominal pain, leg swelling or unusual bruising?",
+    "why": "Identifies possible neurological or thrombotic complications."
+   },
+   {
+    "area": "Shoulder function",
+    "q": "Did shoulder pain or restricted movement begin soon after injection, and can you lift the arm for normal activities?",
+    "why": "Assesses persistent shoulder injury and functional impact."
+   },
+   {
+    "area": "Infection and exposures",
+    "q": "Are there respiratory or gastrointestinal symptoms, sick contacts, or worsening warmth, tenderness or discharge at the injection site?",
+    "why": "Assesses coincidental infection or injection-site infection."
+   },
+   {
+    "area": "Previous reactions and allergies",
+    "q": "Have you had a similar reaction to a vaccine or a diagnosed allergy to a vaccine or its components? What happened?",
+    "why": "Clarifies whether specialist assessment is needed before another dose."
+   },
+   {
+    "area": "Medical context",
+    "q": "Are you pregnant, immunocompromised, taking immunosuppressants, or currently moderately or severely unwell?",
+    "why": "Identifies vaccine-specific precautions and contraindications."
+   },
+   {
+    "area": "Immunisation history",
+    "q": "Which doses have you already received, including overseas, and can we check your AIR statement or records?",
+    "why": "Supports schedule and catch-up planning."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How has this affected sleep, work, school or daily care, and what information or practical support would help your decision?",
+    "why": "Guides shared decisions and follow-up."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Were there breathing or circulation symptoms, with or without a rash?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway, breathing or circulatory compromise after vaccination needs emergency treatment."
+     },
+     {
+      "answer": "Pallor and brief fainting with prompt recovery lying flat",
+      "pointsTo": "Vasovagal syncope",
+      "why": "This pattern is typical of a needle-related faint."
+     }
+    ]
+   },
+   {
+    "q": "Is there chest pain, breathlessness or palpitations after vaccination?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Myocarditis or pericarditis",
+      "why": "Requires urgent cardiac assessment; timing alone does not establish causation."
+     }
+    ]
+   },
+   {
+    "q": "Is the injection-site pain limited and improving, or is shoulder movement persistently restricted?",
+    "answers": [
+     {
+      "answer": "Limited and improving",
+      "pointsTo": "Injection-site reaction",
+      "why": "Transient soreness is common."
+     },
+     {
+      "answer": "Persistent shoulder pain and restricted movement",
+      "pointsTo": "SIRVA",
+      "why": "Early-onset pain with ongoing functional limitation warrants assessment."
+     }
+    ]
+   },
+   {
+    "q": "What would help you decide about vaccination?",
+    "answers": [
+     {
+      "answer": "Concern about safety or a previous reaction",
+      "pointsTo": "Shared vaccine decision",
+      "why": "Acknowledge the concern, explain benefits and risks, and offer a specialist opinion if indicated."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment of a mild local or systemic reaction",
+    "why": "Typical self-limited reactions do not need routine tests.",
+    "positive": "Compatible timing and local soreness or transient fever without concerning features.",
+    "changes": "Supportive care and safety-netting; assess atypical or worsening symptoms."
+   },
+   {
+    "test": "Acute and baseline serum tryptase",
+    "why": "May support retrospective assessment of suspected anaphylaxis.",
+    "positive": "Acute tryptase elevated relative to the patient's baseline.",
+    "changes": "Supports specialist assessment; a normal result does not exclude anaphylaxis and sampling must not delay adrenaline."
+   },
+   {
+    "test": "ECG and troponin",
+    "why": "Assess suspected myocarditis or pericarditis in an emergency setting.",
+    "positive": "Troponin elevation or new ECG changes, including diffuse ST elevation and PR depression in pericarditis.",
+    "changes": "Urgent hospital and cardiology assessment; normal initial tests do not exclude disease."
+   },
+   {
+    "test": "FBC, D-dimer and fibrinogen",
+    "why": "Assess possible TTS after an adenoviral-vector vaccine when symptoms and timing are compatible.",
+    "positive": "Thrombocytopenia with markedly raised D-dimer and potentially low fibrinogen.",
+    "changes": "Emergency haematology assessment, thrombosis imaging and anti-PF4 testing; do not delay transfer for results."
+   },
+   {
+    "test": "Injection-site ultrasound",
+    "why": "Assess a suspected collection when examination is uncertain.",
+    "positive": "A localised fluid collection.",
+    "changes": "Guides drainage; ultrasound alone does not distinguish a sterile from an infected collection."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Injection-site inflammatory reaction",
+    "features": "Local pain, redness and swelling beginning soon after vaccination; occasionally extensive swelling.",
+    "discriminator": "Usually peaks early and improves without progressive systemic illness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Local tenderness and swelling without fluctuance.",
+    "management": "Cool compress; adults may use paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g daily.",
+    "disposition": "Self-care if improving; GP review within 24–48 hours if worsening or not settling."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope",
+    "features": "Pallor, sweating and nausea around the injection, sometimes followed by brief loss of consciousness.",
+    "discriminator": "Bradycardia and prompt improvement when supine are characteristic.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and fully recovered.",
+    "expected": "Pallor and transient bradycardia with recovery lying flat.",
+    "management": "Lay supine, elevate legs, monitor and protect from injury.",
+    "disposition": "Observe until fully recovered; ED assessment for persistent altered consciousness, injury or an atypical episode."
+   },
+   {
+    "tier": "common",
+    "condition": "Mild systemic vaccine reaction",
+    "features": "Transient fever, malaise, headache or myalgia after vaccination.",
+    "discriminator": "Symptoms are mild and improve over the next few days.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Mild systemic symptoms without focal or severe findings.",
+    "management": "Rest and fluids; adults may use paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g daily.",
+    "disposition": "GP review if worsening or persistent; fever of 38°C or higher in an infant under 3 months requires urgent assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Isolated urticaria",
+    "features": "Itchy, transient raised wheals without airway, breathing or circulatory compromise.",
+    "discriminator": "Skin symptoms alone are not anaphylaxis, but may precede progression.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Blanching wheals that move or resolve.",
+    "management": "For adults, loratadine 10 mg orally once daily as needed; monitor for progression.",
+    "disposition": "Urgent assessment if progressing; discuss significant immediate reactions with a specialist immunisation service before another dose."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Febrile seizure",
+    "features": "A seizure associated with fever in a susceptible child.",
+    "discriminator": "A generalised convulsion with fever and subsequent recovery supports a febrile seizure, after assessment for its cause.",
+    "tests": "Clinical assessment and targeted investigations for the fever source.",
+    "expected": "Fever; no single routine test confirms a febrile seizure.",
+    "management": "Protect from injury, time the seizure and place on the side when safe; do not restrain or put anything in the mouth.",
+    "disposition": "Call 000 for an ongoing seizure; urgent paediatric assessment, particularly for a first seizure or incomplete recovery."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Shoulder injury related to vaccine administration",
+    "features": "Shoulder pain and restricted movement beginning soon after injection and persisting beyond expected local soreness.",
+    "discriminator": "Functional limitation localised to the injected shoulder.",
+    "tests": "Clinical shoulder examination; ultrasound if indicated.",
+    "expected": "Restricted shoulder movement; ultrasound may show bursitis or rotator cuff pathology.",
+    "management": "Activity modification, appropriate analgesia and physiotherapy; assess injection technique.",
+    "disposition": "GP review within 1–2 weeks; refer for persistent or severe functional restriction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Injection-site abscess",
+    "features": "Focal swelling and tenderness, sometimes with fluctuance or discharge.",
+    "discriminator": "A localised collection suggests an abscess; it may be sterile or infected.",
+    "tests": "Ultrasound if uncertain; culture drained material if infection is suspected.",
+    "expected": "Localised fluid collection; bacterial growth supports infection.",
+    "management": "Arrange drainage when indicated and select antibiotics for bacterial infection according to local guidance and allergy history.",
+    "disposition": "Same-day assessment for suspected abscess; ED for systemic illness or rapid progression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway, breathing or circulatory compromise, sometimes with hives or swelling.",
+    "discriminator": "Skin signs may be absent; diagnosis is clinical.",
+    "tests": "Clinical diagnosis; acute and baseline tryptase may support later assessment.",
+    "expected": "Airway, respiratory or circulatory compromise; tryptase may be elevated relative to baseline.",
+    "management": "Call 000; lay flat or allow legs-outstretched sitting if breathing is difficult. Give adrenaline 0.01 mg/kg up to 0.5 mg intramuscularly into the mid-outer thigh; repeat every 5 minutes if needed.",
+    "disposition": "Ambulance to ED for monitoring; report the significant AEFI and arrange specialist immunisation or allergy review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Myocarditis or pericarditis",
+    "features": "Chest pain, breathlessness or palpitations after vaccination.",
+    "discriminator": "Pericarditic pain may worsen lying flat and improve leaning forward.",
+    "tests": "ECG and troponin; echocardiography and further imaging as directed by hospital clinicians.",
+    "expected": "Troponin may be elevated; ECG may show inflammatory changes.",
+    "management": "Avoid exertion and arrange urgent hospital assessment; treatment depends on the cardiac diagnosis.",
+    "disposition": "ED now; call 000 for severe symptoms, collapse or significant breathlessness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Guillain–Barré syndrome",
+    "features": "Progressive, usually bilateral limb weakness, often with reduced reflexes.",
+    "discriminator": "Progression and possible bulbar or respiratory weakness require urgent evaluation.",
+    "tests": "Neurological and respiratory assessment; nerve conduction studies and cerebrospinal fluid testing in hospital.",
+    "expected": "Reduced reflexes; supportive nerve conduction changes or raised cerebrospinal fluid protein may develop.",
+    "management": "Arrange emergency transfer and respiratory monitoring; hospital treatment may include intravenous immunoglobulin or plasma exchange.",
+    "disposition": "ED now by ambulance if weakness is progressing or breathing or swallowing is affected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thrombosis with thrombocytopenia syndrome",
+    "features": "Severe persistent headache, abdominal pain, breathlessness, leg swelling or unusual bruising after an adenoviral-vector vaccine.",
+    "discriminator": "Compatible timing with thrombosis and thrombocytopenia raises concern for TTS.",
+    "tests": "FBC, D-dimer, fibrinogen, thrombosis imaging and anti-PF4 testing under specialist guidance.",
+    "expected": "Low platelets, markedly raised D-dimer and thrombosis; anti-PF4 antibodies may be detected.",
+    "management": "Arrange emergency transfer and haematology consultation; do not delay transfer for results.",
+    "disposition": "ED now; call 000 for severe or rapidly worsening symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coincidental viral illness",
+    "features": "Fever or malaise with respiratory or gastrointestinal symptoms or sick contacts.",
+    "discriminator": "An exposure history and illness course consistent with infection may indicate coincidental timing.",
+    "tests": "Clinical assessment; targeted viral testing if it would change care.",
+    "expected": "A compatible clinical syndrome or positive pathogen-specific test.",
+    "management": "Fluids and supportive care; adults may use paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g daily.",
+    "disposition": "GP review if worsening or not improving; urgent assessment for severe illness or fever in an infant under 3 months."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg, maximum 0.5 mg per dose, using 1 mg/mL solution",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat every 5 minutes if needed",
+    "duration": "Emergency treatment until response and transfer",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, blood pressure and response; do not allow sudden standing",
+    "source": "Australian Immunisation Handbook: anaphylaxis management"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500–1000 mg; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term for pain or fever",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; assess liver disease and other paracetamol-containing products",
+    "monitoring": "Symptom relief and total daily intake",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Loratadine",
+    "dose": "Adults: 10 mg",
+    "route": "Oral",
+    "frequency": "Once daily as needed",
+    "duration": "Short term for isolated urticaria",
+    "adverse": "Occasional headache or drowsiness",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Rash and signs of progression; not a substitute for adrenaline in anaphylaxis",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected anaphylaxis, an ongoing seizure, collapse, severe breathing difficulty or rapidly progressive weakness.",
+    "Attend ED urgently for chest pain, significant breathlessness, severe persistent headache, new neurological symptoms or unusual bruising with concerning symptoms.",
+    "An infant under 3 months with a temperature of 38°C or higher needs urgent assessment even after vaccination."
+   ],
+   "amber": [
+    "Arrange GP review within 24–48 hours for worsening injection-site redness, persistent fever or symptoms that are not settling.",
+    "Seek prompt assessment for persistent shoulder restriction, a suspected abscess or an extensive reaction.",
+    "Report significant or unexpected AEFI to the relevant state or territory service, even if causation is uncertain."
+   ],
+   "green": [
+    "Mild soreness and transient systemic symptoms usually settle with supportive care.",
+    "Document the vaccine, batch, site, timing and reaction; check the administered dose is recorded on AIR.",
+    "Discuss the next dose individually; mild local symptoms alone are not usually a contraindication."
+   ]
+  },
+  "pearls": [
+   "Use an empathetic CASE or motivational interviewing approach; ask permission before sharing evidence and offer Australian Immunisation Handbook or NCIRS resources.",
+   "Observe for at least 15 minutes after vaccination and ensure adrenaline and an emergency plan are available.",
+   "Anaphylaxis is a clinical diagnosis: absence of rash or a normal tryptase does not exclude it. Do not delay adrenaline for tests.",
+   "The simplified Brighton table on the existing sheet should not be used as diagnostic criteria; use the validated criteria when assessing diagnostic certainty after acute care.",
+   "Normal initial ECG and troponin do not by themselves exclude myocarditis; normal examination or imaging alone does not reliably exclude SIRVA, GBS or TTS.",
+   "Check current Australian Immunisation Handbook guidance for vaccine-specific contraindications, catch-up and special populations. Prophylactic paracetamol is recommended in specific circumstances, including infant meningococcal B vaccination; it is not universally prohibited.",
+   "AIR records vaccine administration; significant suspected AEFIs should also be reported through the relevant state or territory surveillance pathway."
+  ]
+ }
 }

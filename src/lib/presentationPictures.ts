@@ -11,6 +11,17 @@ export const PRESENTATION_PICTURES: Record<number, SheetPicture[]> = {
   3133: [P("/__l5e/assets-v1/9fdbef62-4932-4ea8-90ea-7977eac62747/Lichenoid_Disorders.png", "Lichenoid disorders"), P("/__l5e/assets-v1/6f690f97-56a5-4ee3-a306-57a8417e1de1/2f26e755f7f17857.jpg", "Lichenoid disorders atlas")],
   3134: [P("/__l5e/assets-v1/a3fd6c14-0ace-4213-9eaa-2461160b36c3/Keratoses.png", "Keratoses"), P("/__l5e/assets-v1/6beb5aeb-3aa6-4ee7-9629-f207ee52ebf6/924456c685030891.jpg", "Keratoacanthoma dermoscopy")],
   3135: [P("/__l5e/assets-v1/742066d2-885b-460a-86ef-b8a5e4329061/948574ddeb6d0983.jpg", "Facial skin tumours"), P("/__l5e/assets-v1/4a7feba0-1729-4236-8d0d-a9f3aa7aa04a/b8476410c19f303c.jpg", "Facial skin diseases"), P("/__l5e/assets-v1/c4f50762-6109-4751-aa1a-22bee257a1d4/1e5d01e670addd76.jpg", "20 common skin lumps"), P("/__l5e/assets-v1/4f07b53a-5656-4616-9852-336d5fb4dedc/c4338a04a4e962bf.jpg", "Tumours of pilosebaceous structures and appendages")],
+  845: [P("/__l5e/assets-v1/7592d8c7-245f-4bc8-92ee-0f53868adc48/shingles-chest-dermatome.jpg", "Herpes zoster (shingles) – grouped vesicles in a chest dermatome (Preston Hunt, CC BY 3.0, Wikimedia Commons)")],
   251: VISION_TESTS,  252: VISION_TESTS,  253: VISION_TESTS,  260: VISION_TESTS,  261: VISION_TESTS,  2914: VISION_TESTS,  2915: VISION_TESTS,  3054: VISION_TESTS,  482: SEMEN,  1251: SEMEN,  1253: SEMEN,  1256: SEMEN,  1261: SEMEN,
 };
 export const picturesFor = (id: string | number | undefined) => PRESENTATION_PICTURES[Number(id)] ?? [];
+
+import LINKS from "@/data/refs/plate-links.json";
+/** Automatic links from scripts/match-plates.mjs (owner 15 Dec 2026); owner removes one via content_overrides kind "plate-link", key "<n>:<sha256>". */
+export type AutoPicture = { sha256: string; url: string; title: string; section: "examination" | "investigations"; word: string };
+export const PLATE_LINKS = LINKS as Record<string, AutoPicture[]>;
+export const plateLinkKey = (n: string | number, sha: string) => `${Number(n)}:${sha}`;
+export function autoPicturesFor(id: string | number | undefined, removed: Set<string>, section: AutoPicture["section"]): SheetPicture[] {
+  const have = new Set(picturesFor(id).map((x) => x.src));
+  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+}

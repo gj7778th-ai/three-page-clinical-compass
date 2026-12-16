@@ -668,5 +668,389 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Bronchiolitis in infants and young children, Gastro-oesophageal reflux or aspiration, Congenital heart disease or cardiac failure",
+   "clue": "Ask about feeding, apnoea, growth and symptoms since birth; assess hydration and work of breathing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Preschool child",
+   "ddx": "Preschool episodic viral wheeze, Inhaled airway foreign body",
+   "clue": "Ask whether episodes occur only with colds and whether onset followed eating or play with small objects.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Asthma, including exercise-induced bronchoconstriction and viral-triggered asthma, Inducible laryngeal obstruction",
+   "clue": "Ask privately about exercise symptoms, vaping and inhaler use; inspiratory throat noise during exercise suggests laryngeal obstruction.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are episodes variable, with symptoms between colds or during exercise, and does salbutamol help?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma",
+      "why": "Variable symptoms and a reproducible reliever response support asthma."
+     },
+     {
+      "answer": "Only during viral illnesses, with well intervals",
+      "pointsTo": "Preschool episodic viral wheeze",
+      "why": "A viral-associated pattern is common in preschool children."
+     }
+    ]
+   },
+   {
+    "q": "Did coughing or breathing difficulty start suddenly while eating or playing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inhaled airway foreign body",
+      "why": "A choking event followed by persistent symptoms warrants urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did breathing symptoms begin suddenly after food, medicine or an insect sting?",
+    "answers": [
+     {
+      "answer": "Yes, especially with swelling, vomiting or collapse",
+      "pointsTo": "Anaphylaxis",
+      "why": "Respiratory or cardiovascular compromise after an allergen can be anaphylaxis, even without a rash."
+     }
+    ]
+   },
+   {
+    "q": "Is the noise mainly when breathing in, with throat tightness during exercise?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inducible laryngeal obstruction",
+      "why": "Inspiratory throat noise with abrupt exercise-related symptoms suggests laryngeal obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Is there a persistent wet cough rather than variable isolated wheeze?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Protracted bacterial bronchitis",
+      "why": "A chronic wet cough is atypical of uncomplicated asthma and warrants assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the breathing difficulty start, and was onset sudden or gradual? Is it getting worse?",
+    "why": "Distinguishes abrupt obstruction from a developing respiratory illness."
+   },
+   {
+    "area": "Immediate severity",
+    "q": "Can your child speak or cry normally, drink, feed, walk and stay awake?",
+    "why": "Identifies severe respiratory compromise."
+   },
+   {
+    "area": "Noise",
+    "q": "Is the noise mainly when breathing out or in, and does it seem to come from the chest or throat?",
+    "why": "Distinguishes lower-airway wheeze from possible upper-airway obstruction."
+   },
+   {
+    "area": "Triggers",
+    "q": "Did symptoms follow a cold, exercise, smoke, vaping, an animal, food, medicine or insect sting?",
+    "why": "Identifies asthma triggers and possible anaphylaxis."
+   },
+   {
+    "area": "Choking",
+    "q": "Was there sudden coughing or choking while eating or playing with small objects?",
+    "why": "Raises suspicion of an inhaled foreign body."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Is there fever, chest pain, runny nose, a wet cough, hives, swelling, vomiting or faintness?",
+    "why": "Helps identify infection, focal lung disease or anaphylaxis."
+   },
+   {
+    "area": "Reliever response",
+    "q": "Which reliever was given, how many puffs, when and with what spacer or mask? How long did improvement last?",
+    "why": "Assesses delivery and response to treatment."
+   },
+   {
+    "area": "Previous attacks",
+    "q": "Has this happened before? Were emergency visits, hospital admission, intensive care, ventilation or oral steroids needed?",
+    "why": "Identifies risk of a future severe attack."
+   },
+   {
+    "area": "Between episodes",
+    "q": "Between colds, is there wheeze, cough or breathlessness at night, with exercise or during play?",
+    "why": "Assesses interval asthma symptoms."
+   },
+   {
+    "area": "Impact",
+    "q": "Has breathing interrupted sleep, feeding, sport, school or childcare?",
+    "why": "Assesses control and functional impact."
+   },
+   {
+    "area": "Atypical features",
+    "q": "Has there been persistent wet cough, recurrent pneumonia, poor weight gain, coughing with feeds or symptoms since infancy?",
+    "why": "Suggests aspiration, chronic infection or structural disease."
+   },
+   {
+    "area": "Background",
+    "q": "Was your child premature, or do they have eczema, allergic rhinitis, food allergy or a family history of asthma or atopy?",
+    "why": "Adds context to the likelihood and consequences of asthma."
+   },
+   {
+    "area": "Preventer and technique",
+    "q": "What preventer is prescribed, how often is it actually taken, and can you show me how the inhaler and spacer are used?",
+    "why": "Identifies missed treatment or ineffective delivery before stepping up."
+   },
+   {
+    "area": "Environment and access",
+    "q": "Is there tobacco or vape exposure, damp housing, difficulty obtaining medicines, or a different routine at school or childcare?",
+    "why": "Identifies modifiable exposures and barriers to treatment."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry during acute symptoms",
+    "why": "Helps assess oxygenation alongside work of breathing, air entry and alertness.",
+    "positive": "Room-air SpO2 below 92% is concerning; a normal result does not exclude severe asthma.",
+    "changes": "Escalate urgent care and provide oxygen if available; do not delay transfer for severe clinical signs."
+   },
+   {
+    "test": "Spirometry with bronchodilator response when well enough and able to cooperate",
+    "why": "Supports objective confirmation of variable airflow limitation, usually from about age 6.",
+    "positive": "FEV1/FVC below the age-appropriate lower limit of normal and an FEV1 increase of at least 12% of predicted after bronchodilator support obstruction and reversibility.",
+    "changes": "Supports asthma diagnosis; normal results between episodes do not exclude asthma."
+   },
+   {
+    "test": "Chest X-ray when focal findings, suspected foreign body, pneumonia or an atypical course are present",
+    "why": "Looks for an alternative diagnosis or complication; not routine in typical asthma.",
+    "positive": "Focal consolidation, collapse or air trapping may identify the relevant pathology.",
+    "changes": "Guides urgent investigation or referral; a normal film does not exclude an inhaled foreign body."
+   },
+   {
+    "test": "Blood gas in hospital for suspected impending respiratory failure",
+    "why": "Assesses ventilation in a severely distressed or deteriorating child.",
+    "positive": "Normal or rising carbon dioxide despite severe distress is concerning.",
+    "changes": "Prompts critical-care escalation; do not delay emergency treatment or transfer to obtain it."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Asthma, including exercise-induced bronchoconstriction and viral-triggered asthma",
+    "features": "Recurrent variable wheeze, cough or breathlessness, often with exercise, at night or during viral illness.",
+    "discriminator": "Symptoms vary over time and may improve reproducibly with salbutamol.",
+    "tests": "Spirometry with bronchodilator response when feasible and well enough.",
+    "expected": "Variable airflow obstruction; FEV1 increase of at least 12% of predicted after bronchodilator supports the diagnosis. Normal interval spirometry does not exclude it.",
+    "management": "For an acute attack give salbutamol 100 micrograms per puff, 4 separate puffs via spacer with 4 breaths after each puff; reassess after 4 minutes. Consider an age-appropriate inhaled corticosteroid preventer for recurrent or persistent asthma.",
+    "disposition": "Call 000 immediately for severe symptoms; if not improving after 4 minutes, call 000 and repeat 4 puffs every 4 minutes while waiting. Review within 1–2 days after an attack."
+   },
+   {
+    "tier": "common",
+    "condition": "Preschool episodic viral wheeze",
+    "features": "Wheeze during viral respiratory illnesses, with well intervals in a preschool child.",
+    "discriminator": "Episodes are confined to colds without persistent interval symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Recurrent viral-associated wheeze with well intervals; assess severity and response to treatment.",
+    "management": "For an acute wheezing episode, trial salbutamol 100 micrograms per puff, 4 separate puffs via an age-appropriate spacer and mask, with 4 breaths after each puff; reassess after 4 minutes.",
+    "disposition": "Call 000 for severe symptoms or lack of improvement after first aid; review within 1–2 days after an acute episode."
+   },
+   {
+    "tier": "common",
+    "condition": "Bronchiolitis in infants and young children",
+    "features": "First viral respiratory episode in an infant, with coryza, feeding difficulty, widespread crackles or wheeze.",
+    "discriminator": "Infant age, feeding difficulty and widespread crackles favour bronchiolitis.",
+    "tests": "Clinical diagnosis – no routine investigations required; measure SpO2 during acute assessment.",
+    "expected": "Viral prodrome with increased work of breathing and widespread chest findings; oxygen saturation may be low.",
+    "management": "Support feeding and hydration; provide oxygen if indicated. Bronchodilators are not routinely recommended for typical bronchiolitis.",
+    "disposition": "Send to ED urgently for significant work of breathing, apnoea, hypoxaemia or inadequate feeding; otherwise arrange review within 1–2 days or sooner if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gastro-oesophageal reflux or aspiration",
+    "features": "Coughing or choking with feeds, recurrent chest infections or poor weight gain.",
+    "discriminator": "A consistent relationship to swallowing or feeds suggests aspiration.",
+    "tests": "Speech pathology feeding assessment and, when indicated, a specialist-directed swallow study.",
+    "expected": "Swallow study may show material entering the airway during swallowing.",
+    "management": "Arrange feeding assessment and an individualised safe-feeding plan; treat identified causes rather than empirically attributing wheeze to reflux.",
+    "disposition": "Refer to paediatrics and feeding or speech pathology services; urgent hospital assessment if respiratory distress or unsafe hydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cystic fibrosis",
+    "features": "Persistent wet cough, recurrent chest infections, poor growth and bulky greasy stools.",
+    "discriminator": "Respiratory symptoms combined with malabsorption or poor growth suggest cystic fibrosis.",
+    "tests": "Sweat chloride testing through an accredited service; genetic testing as directed by a cystic fibrosis team.",
+    "expected": "Elevated sweat chloride supports cystic fibrosis and requires specialist interpretation.",
+    "management": "Arrange specialist-directed airway clearance, nutritional care and treatment of respiratory infections.",
+    "disposition": "Refer promptly to a paediatric cystic fibrosis service; ED if significant respiratory distress or dehydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Primary ciliary dyskinesia",
+    "features": "Persistent wet cough and nasal congestion from early life, recurrent otitis or chest infections.",
+    "discriminator": "Unexplained neonatal respiratory distress or situs abnormalities with lifelong wet respiratory symptoms are suggestive.",
+    "tests": "Specialist-directed ciliary function and genetic testing.",
+    "expected": "A disease-causing genetic result or abnormal ciliary structure or function may support diagnosis.",
+    "management": "Arrange specialist-directed airway clearance and treatment of respiratory and ear infections.",
+    "disposition": "Refer to a paediatric respiratory specialist; ED for significant respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inhaled airway foreign body",
+    "features": "Sudden cough or choking while eating or playing, followed by persistent cough, wheeze or unilateral reduced air entry.",
+    "discriminator": "Abrupt onset and focal chest findings are concerning even if the choking event was unwitnessed.",
+    "tests": "Chest X-ray if stable; urgent specialist assessment for possible bronchoscopy.",
+    "expected": "Focal air trapping, collapse or a visible object may occur; a normal X-ray does not exclude aspiration.",
+    "management": "If severe ongoing obstruction, give age-appropriate choking first aid; avoid delaying assessment for imaging.",
+    "disposition": "Call 000 for severe breathing difficulty; otherwise arrange urgent ED assessment and paediatric airway specialist review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Sudden breathing difficulty or collapse after a likely allergen, sometimes with hives, swelling or vomiting.",
+    "discriminator": "Respiratory or cardiovascular compromise after an allergen can occur without skin signs.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute compatible symptoms following a likely exposure; rash may be absent.",
+    "management": "Give adrenaline 1 mg/mL intramuscularly into the outer mid-thigh at 0.01 mg/kg, maximum 0.5 mg; repeat after 5 minutes if symptoms persist. Follow the ASCIA action plan.",
+    "disposition": "Call 000 immediately; keep the child lying flat or seated with legs outstretched if breathing is difficult, and transfer to ED for observation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumonia",
+    "features": "Fever, cough, tachypnoea and focal crackles, bronchial breathing or reduced air entry.",
+    "discriminator": "Fever with focal chest findings is more suggestive than variable isolated wheeze.",
+    "tests": "Chest X-ray when severe, focal, complicated or diagnostically uncertain.",
+    "expected": "Focal consolidation supports pneumonia.",
+    "management": "Provide oxygen if needed and arrange age-appropriate antibiotics when bacterial pneumonia is suspected, using local paediatric guidance.",
+    "disposition": "ED urgently for hypoxaemia, significant respiratory distress, dehydration or toxic appearance; otherwise GP review within 1–2 days."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inducible laryngeal obstruction",
+    "features": "Abrupt inspiratory throat noise and tightness, often during exercise.",
+    "discriminator": "Symptoms peak during exercise and respond poorly to bronchodilator; asthma may coexist.",
+    "tests": "Specialist laryngoscopy during symptoms or provocation when appropriate.",
+    "expected": "Inappropriate laryngeal narrowing during symptoms supports the diagnosis.",
+    "management": "Arrange speech pathology-led breathing and laryngeal control strategies; assess coexisting asthma.",
+    "disposition": "Refer to paediatric respiratory or ENT services; ED if significant current airway compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Protracted bacterial bronchitis",
+    "features": "Persistent daily wet cough, usually without the variable symptom pattern of asthma.",
+    "discriminator": "A wet cough lasting more than 4 weeks is a key clue.",
+    "tests": "Clinical diagnosis – no routine investigations required in an otherwise typical presentation.",
+    "expected": "Chronic wet cough resolves following appropriate antibiotic treatment; reassess if it does not.",
+    "management": "Treat with an appropriate antibiotic using current paediatric guidance; reassess cough response and look for alternative causes if persistent.",
+    "disposition": "Review after treatment; refer to a paediatric respiratory specialist for persistent or recurrent wet cough."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Congenital heart disease or cardiac failure",
+    "features": "Breathlessness with feeding, sweating, poor growth, murmur or hepatomegaly.",
+    "discriminator": "Feeding-related distress with poor growth or cardiac signs is atypical for uncomplicated asthma.",
+    "tests": "Echocardiography and ECG guided by paediatric assessment.",
+    "expected": "Echocardiography may show a structural lesion or impaired cardiac function.",
+    "management": "Stabilise breathing and circulation; arrange cardiac treatment under paediatric guidance.",
+    "disposition": "ED urgently for respiratory distress, poor perfusion or inability to feed; otherwise refer promptly to paediatrics or paediatric cardiology."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100 micrograms per puff: 4 separate puffs, with 4 breaths after each puff",
+    "route": "Inhaled by metered-dose inhaler and spacer; use a mask if needed",
+    "frequency": "Reassess after 4 minutes; if not improving, call 000 and repeat 4 puffs every 4 minutes while awaiting help",
+    "duration": "During acute first aid until emergency help takes over",
+    "adverse": "Tremor, tachycardia and palpitations; hypokalaemia with high or repeated doses.",
+    "contraindications": "Hypersensitivity is rare; do not withhold emergency treatment for expected transient tachycardia.",
+    "monitoring": "Reassess breathing, air entry, heart rate and SpO2; monitor potassium in hospital with high-dose treatment when indicated.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook; Royal Children's Hospital Melbourne, Acute asthma guideline."
+   },
+   {
+    "drug": "Prednisolone",
+    "dose": "1 mg/kg, maximum 50 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Up to 3 days; confirm against the local paediatric protocol",
+    "adverse": "Vomiting, sleep and mood disturbance; repeated courses increase corticosteroid harms.",
+    "contraindications": "Use caution with active infection or varicella exposure; do not delay treatment of a severe attack.",
+    "monitoring": "Clinical response, tolerance and cumulative number of courses.",
+    "source": "Royal Children's Hospital Melbourne, Acute asthma guideline; Australian Asthma Handbook."
+   },
+   {
+    "drug": "Fluticasone propionate",
+    "dose": "Child aged 6–11 years: 50–100 micrograms per dose as a commonly used low starting dose; check product and clinical assessment",
+    "route": "Inhaled",
+    "frequency": "Twice daily",
+    "duration": "Regular preventer treatment, reviewed according to control",
+    "adverse": "Oral candidiasis and dysphonia; dose-related systemic effects including small effects on growth.",
+    "contraindications": "Not a reliever for an acute attack; check product age approval and hypersensitivity.",
+    "monitoring": "Symptoms, attacks, adherence, inhaler technique and growth; rinse or wipe the mouth after use.",
+    "source": "Australian Asthma Handbook; Australian Medicines Handbook Children's Dosing Companion."
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "1 mg/mL: 0.01 mg/kg, maximum 0.5 mg",
+    "route": "Intramuscularly into the outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if symptoms persist",
+    "duration": "Emergency treatment while awaiting ambulance care",
+    "adverse": "Transient pallor, tremor, anxiety and palpitations.",
+    "contraindications": "No absolute contraindication when treating suspected anaphylaxis.",
+    "monitoring": "Breathing, consciousness, circulation and response; do not delay administration for monitoring.",
+    "source": "Australasian Society of Clinical Immunology and Allergy, Action Plan for Anaphylaxis."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for severe breathing difficulty, inability to speak or feed, blue or grey colour, exhaustion, drowsiness, collapse or a quiet chest.",
+    "For suspected anaphylaxis, give intramuscular adrenaline first and call 000; salbutamol does not replace adrenaline.",
+    "If not improving after the first 4 minutes of asthma first aid, call 000 and repeat reliever while awaiting help."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment if breathing worsens, symptoms return soon after reliever, repeated reliever is needed or the child cannot maintain fluids.",
+    "Seek urgent assessment after a suspected inhaled object, even if breathing has improved."
+   ],
+   "green": [
+    "After an acute attack, arrange GP review within 1–2 days even if improved.",
+    "Use the written action plan, check spacer technique and ensure medicines are available at home and school or childcare."
+   ]
+  },
+  "pearls": [
+   "A quiet chest, exhaustion or altered consciousness can indicate life-threatening asthma; normal SpO2 alone is not reassuring.",
+   "A normal chest X-ray does not exclude an inhaled foreign body.",
+   "Check inhaler technique and adherence before increasing preventer treatment.",
+   "Spirometry can be normal between asthma episodes; do not delay acute treatment to obtain it."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Bronchiolitis in infants and young children, Gastro-oesophageal reflux or aspiration, Congenital heart disease or cardiac failure",
+    "clue": "Ask about feeding, apnoea, growth and symptoms since birth; assess hydration and work of breathing."
+   },
+   {
+    "variant": "Preschool child",
+    "ddx": "Preschool episodic viral wheeze, Inhaled airway foreign body",
+    "clue": "Ask whether episodes occur only with colds and whether onset followed eating or play with small objects."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Asthma, including exercise-induced bronchoconstriction and viral-triggered asthma, Inducible laryngeal obstruction",
+    "clue": "Ask privately about exercise symptoms, vaping and inhaler use; inspiratory throat noise during exercise suggests laryngeal obstruction."
+   }
+  ]
+ }
 }

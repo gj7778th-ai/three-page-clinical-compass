@@ -494,5 +494,411 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Medicine-related diarrhoea, including cytotoxic chemotherapy, targeted therapy and laxatives",
+   "clue": "Fluid loss can cause rapid deterioration; contact paediatric oncology urgently and use paediatric protocols.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Clostridioides difficile infection, including antibiotic-associated colitis, Faecal impaction or malignancy-related bowel obstruction with overflow",
+   "clue": "Ask about recent antibiotics and constipation preceding leakage; assess hydration and function even with a modest stool count.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Infectious gastroenteritis",
+   "clue": "Ask about destination, food and water exposures and travel dates; inform the receiving team when selecting stool tests.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How many stools have you passed in the last 24 hours above your usual number?",
+    "answers": [
+     {
+      "answer": "Seven or more above baseline, incontinence, or daily activities severely affected",
+      "pointsTo": "Severe diarrhoea",
+      "why": "Requires same-day emergency assessment; complications can occur at lower stool counts."
+     }
+    ]
+   },
+   {
+    "q": "Can you drink and pass urine normally?",
+    "answers": [
+     {
+      "answer": "Unable to maintain fluids, markedly reduced urine or dizziness",
+      "pointsTo": "Dehydration or acute kidney injury",
+      "why": "Fluid and electrolyte losses can progress rapidly."
+     }
+    ]
+   },
+   {
+    "q": "Which cancer treatments have you received and when?",
+    "answers": [
+     {
+      "answer": "Recent cytotoxic chemotherapy or targeted therapy",
+      "pointsTo": "Medicine-related diarrhoea",
+      "why": "Timing and prior cycle effects help identify treatment toxicity but do not exclude infection."
+     },
+     {
+      "answer": "Current or previous immune checkpoint inhibitor",
+      "pointsTo": "Immune checkpoint inhibitor-associated colitis or enteritis",
+      "why": "Immune toxicity can occur during treatment or after it has stopped."
+     },
+     {
+      "answer": "Allogeneic stem-cell transplant",
+      "pointsTo": "Graft-versus-host disease",
+      "why": "Transplant history changes the differential and urgency of specialist input."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, chills, severe pain or abdominal swelling?",
+    "answers": [
+     {
+      "answer": "Fever or chills after chemotherapy",
+      "pointsTo": "Neutropenic sepsis",
+      "why": "Urgent emergency assessment and empiric treatment may be needed; absence of fever does not exclude sepsis."
+     },
+     {
+      "answer": "Abdominal pain or distension after myelosuppressive treatment",
+      "pointsTo": "Neutropenic enterocolitis",
+      "why": "Bowel inflammation can progress to perforation and shock."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently taken antibiotics or been in hospital?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with new watery diarrhoea",
+      "pointsTo": "Clostridioides difficile infection",
+      "why": "Antibiotic and healthcare exposure increase risk."
+     }
+    ]
+   },
+   {
+    "q": "Was there constipation or reduced stool passage before the watery leakage?",
+    "answers": [
+     {
+      "answer": "Yes, especially with distension",
+      "pointsTo": "Faecal impaction or malignancy-related bowel obstruction with overflow",
+      "why": "Liquid stool can bypass retained stool or an obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Is there blood in the stool or sudden severe abdominal pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ischaemic colitis or bowel perforation",
+      "why": "These require urgent hospital assessment; significant bleeding, peritonism or instability warrants 000."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the diarrhoea start, and is it worsening or recurring after previous treatment cycles?",
+    "why": "Establishes tempo and relation to treatment."
+   },
+   {
+    "area": "Frequency and baseline",
+    "q": "How many stools have you passed in the last 24 hours compared with your usual number, including overnight?",
+    "why": "Helps communicate severity."
+   },
+   {
+    "area": "Stool characteristics",
+    "q": "Are the stools watery, bloody or black, or is there mucus or incontinence?",
+    "why": "Identifies bleeding and inflammatory features."
+   },
+   {
+    "area": "Stoma",
+    "q": "If you have a stoma, how has its output and consistency changed from your usual pattern?",
+    "why": "High output can cause rapid fluid and electrolyte loss."
+   },
+   {
+    "area": "Hydration",
+    "q": "Can you keep fluids down? How much urine are you passing, and are you thirsty or dizzy on standing?",
+    "why": "Identifies dehydration and impaired intake."
+   },
+   {
+    "area": "Abdominal symptoms",
+    "q": "Where is the pain, when did it start, how severe is it, and is there distension or persistent vomiting?",
+    "why": "Helps identify enterocolitis, obstruction or perforation."
+   },
+   {
+    "area": "Systemic red flags",
+    "q": "Have you had fever, chills, confusion, collapse, severe weakness or breathlessness?",
+    "why": "Screens for sepsis and instability."
+   },
+   {
+    "area": "Cancer treatment",
+    "q": "What chemotherapy, targeted therapy or immunotherapy did you receive, on what dates, and have you had pelvic radiotherapy?",
+    "why": "Identifies treatment-specific causes and supports handover."
+   },
+   {
+    "area": "Transplant and immunosuppression",
+    "q": "Have you had a stem-cell transplant, previous neutropenia or medicines that suppress your immune system?",
+    "why": "Identifies neutropenic and opportunistic complications."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Have you recently taken antibiotics, been admitted to hospital, had sick contacts, travelled or eaten potentially unsafe food?",
+    "why": "Guides infectious stool testing."
+   },
+   {
+    "area": "Medicines",
+    "q": "What laxatives, magnesium products, antibiotics and antidiarrhoeals have you taken, including doses and last use?",
+    "why": "Identifies medicine-related diarrhoea and informs safe treatment."
+   },
+   {
+    "area": "Constipation and bowel history",
+    "q": "Was there constipation before the leakage, or have you had bowel disease, surgery or obstruction?",
+    "why": "Raises suspicion of overflow or malabsorption."
+   },
+   {
+    "area": "Associated treatment effects",
+    "q": "Do you have mouth sores, a new rash or problems around your central line?",
+    "why": "May identify mucosal injury, graft-versus-host disease or another infection source."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you stand and travel safely, and who can help with transport and communicate your treatment details?",
+    "why": "Determines safe transfer and handover support."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC with differential",
+    "why": "Assess current neutrophil count and other cytopenias after treatment.",
+    "positive": "Absolute neutrophil count below 0.5 × 10⁹/L indicates severe neutropenia.",
+    "changes": "Escalates concern for serious infection; do not delay transfer or empiric treatment while awaiting the count."
+   },
+   {
+    "test": "Electrolytes, urea, creatinine and magnesium",
+    "why": "Assess losses and renal function.",
+    "positive": "Creatinine rise from baseline or electrolyte disturbance.",
+    "changes": "Guides hospital fluid and electrolyte replacement."
+   },
+   {
+    "test": "Blood cultures and lactate when sepsis is suspected",
+    "why": "Identify bloodstream infection and assess severity; include central-line cultures when appropriate.",
+    "positive": "Pathogen growth or elevated lactate.",
+    "changes": "Guides antimicrobial adjustment and resuscitation; do not delay urgent treatment for cultures."
+   },
+   {
+    "test": "Diarrhoeal stool enteric pathogen PCR or culture and C. difficile testing when indicated",
+    "why": "Identify infectious causes, especially after antibiotics or healthcare exposure.",
+    "positive": "Enteric pathogen detected, or a positive C. difficile result interpreted using the local testing algorithm.",
+    "changes": "Directs infection control and pathogen-specific treatment."
+   },
+   {
+    "test": "Hospital abdominal CT when indicated",
+    "why": "Assess significant pain, distension, peritonism or suspected bowel complications.",
+    "positive": "Bowel-wall thickening, obstruction, ischaemic changes or free air, depending on the cause.",
+    "changes": "Directs urgent oncology, gastroenterology or surgical management."
+   },
+   {
+    "test": "Endoscopy with biopsy when directed by the hospital team",
+    "why": "Investigate persistent or suspected immune-mediated, microscopic or opportunistic colitis when safe.",
+    "positive": "Condition-specific inflammation or biopsy findings, including CMV tissue staining when relevant.",
+    "changes": "Helps distinguish causes requiring different treatments; timing depends on stability and perforation risk."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medicine-related diarrhoea, including cytotoxic chemotherapy, targeted therapy and laxatives",
+    "features": "Watery stools after starting or receiving a causative medicine; cytotoxic injury may occur with mucositis.",
+    "discriminator": "Timing, dose and recurrence with the same agent support the association but do not exclude infection.",
+    "tests": "Clinical diagnosis supported by medicine review; FBC, electrolytes and renal function when severe.",
+    "expected": "Compatible exposure; possible cytopenias or fluid and electrolyte abnormalities.",
+    "management": "Stop laxatives contributing to symptoms; urgently discuss anticancer treatment with oncology. Rehydrate; hospital assessment for severe symptoms.",
+    "disposition": "Same-day ED for severe diarrhoea; oncology to decide treatment interruption and review."
+   },
+   {
+    "tier": "common",
+    "condition": "Infectious gastroenteritis",
+    "features": "Acute watery diarrhoea, sometimes with vomiting or affected contacts.",
+    "discriminator": "Sick contacts, unsafe food or travel support an infectious exposure.",
+    "tests": "Stool enteric pathogen PCR or culture when indicated.",
+    "expected": "A causative enteric pathogen may be detected.",
+    "management": "Replace fluids and electrolytes; use pathogen-directed treatment when indicated and apply local infection-control precautions.",
+    "disposition": "Same-day ED if severe after cancer treatment; follow stool results with the receiving team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clostridioides difficile infection, including antibiotic-associated colitis",
+    "features": "New watery diarrhoea, potentially with fever, abdominal pain or severe colitis.",
+    "discriminator": "Recent antibiotics or healthcare exposure increase suspicion.",
+    "tests": "C. difficile testing on diarrhoeal stool using the local laboratory algorithm.",
+    "expected": "Positive C. difficile result consistent with infection in the clinical context.",
+    "management": "Institute contact precautions and review the precipitating antibiotic. Hospital-directed oral vancomycin may be used for non-fulminant infection; fulminant disease needs a separate urgent protocol.",
+    "disposition": "Same-day ED for severe symptoms; urgent inpatient review if systemic toxicity or ileus."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immune checkpoint inhibitor-associated colitis or enteritis",
+    "features": "Diarrhoea, abdominal pain or blood after checkpoint inhibitor exposure, including after treatment has stopped.",
+    "discriminator": "Checkpoint inhibitor exposure changes treatment and requires exclusion of competing infection.",
+    "tests": "Stool pathogen and C. difficile testing; hospital endoscopy and biopsy when indicated and safe.",
+    "expected": "Inflammatory colitis on endoscopy or biopsy; infectious testing may be negative.",
+    "management": "Urgently involve oncology; hold further immunotherapy pending specialist assessment. Severe suspected immune toxicity may require hospital corticosteroids after appropriate assessment.",
+    "disposition": "Same-day ED and urgent oncology contact for severe diarrhoea."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Radiation enteritis or proctitis",
+    "features": "Diarrhoea, urgency or rectal bleeding after bowel or pelvic radiotherapy.",
+    "discriminator": "Radiation field and timing support the diagnosis; symptoms may arise during or after treatment.",
+    "tests": "Clinical assessment; endoscopy or imaging if directed by the treating team.",
+    "expected": "Radiation-related mucosal changes in the treated field when investigated.",
+    "management": "Replace fluid losses and discuss symptom control and radiotherapy effects with oncology; investigate bleeding or severe symptoms.",
+    "disposition": "Same-day ED if severe; oncology review after stabilisation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease or microscopic colitis",
+    "features": "Recurrent diarrhoea; inflammatory bowel disease may cause blood and urgency, while microscopic colitis typically causes chronic watery diarrhoea.",
+    "discriminator": "A pre-existing history or persistent symptoms outside treatment cycles raises suspicion.",
+    "tests": "Gastroenterology-directed colonoscopy with biopsies.",
+    "expected": "Inflammatory bowel disease shows compatible inflammation; microscopic colitis has diagnostic biopsy changes despite often normal-appearing mucosa.",
+    "management": "Rehydrate and arrange diagnosis-specific treatment with gastroenterology after infection is assessed.",
+    "disposition": "Same-day ED if severe; gastroenterology referral after acute stabilisation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Malabsorption, including bile acid diarrhoea",
+    "features": "Persistent watery diarrhoea, sometimes after ileal disease or resection; other malabsorption may cause bulky, greasy stools and weight loss.",
+    "discriminator": "Relevant bowel surgery or symptoms persisting beyond an acute treatment episode.",
+    "tests": "Gastroenterology-directed investigation based on suspected mechanism and surgical history.",
+    "expected": "Evidence of the relevant malabsorptive cause, such as ileal disease or resection associated with bile acid diarrhoea.",
+    "management": "Replace fluid and nutritional losses; consider a bile acid binder for confirmed or strongly suspected bile acid diarrhoea with specialist advice.",
+    "disposition": "Same-day ED if severe; gastroenterology and dietitian review after stabilisation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic enterocolitis, also called typhlitis",
+    "features": "Abdominal pain or tenderness, diarrhoea and possible fever after myelosuppressive treatment.",
+    "discriminator": "Abdominal findings with suspected or confirmed neutropenia; fever may be absent.",
+    "tests": "Urgent FBC with differential and hospital abdominal CT.",
+    "expected": "Neutropenia and bowel-wall thickening, often involving the caecum.",
+    "management": "Urgent hospital resuscitation and broad-spectrum IV antibiotics under the local neutropenic sepsis pathway; surgical review for complications.",
+    "disposition": "Immediate ED assessment; call 000 if unstable or peritonitic."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cytomegalovirus colitis in an immunocompromised patient",
+    "features": "Persistent diarrhoea, abdominal pain or bleeding in a significantly immunocompromised patient.",
+    "discriminator": "Transplant or substantial immunosuppression increases suspicion.",
+    "tests": "Hospital-directed colonoscopy with tissue biopsy and CMV testing.",
+    "expected": "CMV demonstrated in colonic tissue with compatible inflammation.",
+    "management": "Specialist-directed antiviral treatment and review of immunosuppression.",
+    "disposition": "Same-day ED if severe; urgent infectious diseases and gastroenterology input."
+   },
+   {
+    "tier": "rare",
+    "condition": "Graft-versus-host disease after allogeneic stem-cell transplantation",
+    "features": "Watery diarrhoea after transplant, possibly with rash or abnormal liver function.",
+    "discriminator": "Allogeneic transplant history is essential; infection remains a competing diagnosis.",
+    "tests": "Stool infection testing and transplant-team-directed endoscopy with biopsy.",
+    "expected": "Biopsy findings compatible with graft-versus-host disease.",
+    "management": "Urgent transplant-team assessment, fluid replacement and specialist-directed immunosuppression.",
+    "disposition": "Same-day ED for severe diarrhoea; contact the transplant team immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ischaemic colitis or bowel perforation",
+    "features": "Ischaemic colitis may cause sudden abdominal pain and bloody diarrhoea; perforation may cause severe pain, guarding or shock.",
+    "discriminator": "Peritonism, significant bleeding or rapid deterioration requires immediate escalation.",
+    "tests": "Urgent hospital abdominal CT and blood tests including lactate when indicated.",
+    "expected": "CT may show ischaemic bowel changes or free air from perforation; lactate may be elevated.",
+    "management": "Resuscitation and urgent surgical assessment; hospital-directed antibiotics when perforation or sepsis is suspected.",
+    "disposition": "Call 000 for instability, peritonism or significant bleeding; otherwise immediate ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Faecal impaction or malignancy-related bowel obstruction with overflow",
+    "features": "Watery leakage after constipation or reduced stool passage, sometimes with distension and vomiting.",
+    "discriminator": "Liquid stool can bypass impacted stool or a partial obstruction.",
+    "tests": "Hospital abdominal assessment and imaging when obstruction is suspected; avoid rectal examination if neutropenia is suspected unless directed by the treating team.",
+    "expected": "Imaging may show retained stool or a transition point consistent with obstruction.",
+    "management": "Do not treat as uncomplicated diarrhoea; hospital management of impaction or obstruction according to the cause.",
+    "disposition": "Same-day ED for severe symptoms; immediate transfer for severe pain, distension or vomiting."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "vancomycin",
+    "dose": "125 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "10 days",
+    "adverse": "Nausea or abdominal discomfort; systemic absorption can occur with severe colitis.",
+    "contraindications": "Hypersensitivity to vancomycin.",
+    "monitoring": "Clinical response and hydration; hospital team to assess severity and need for a different fulminant-disease regimen.",
+    "source": "Therapeutic Guidelines: Clostridioides difficile infection; verify current local protocol."
+   },
+   {
+    "drug": "loperamide",
+    "dose": "4 mg initially, then 2 mg after each loose stool; maximum 16 mg daily",
+    "route": "oral",
+    "frequency": "As directed by the oncology team",
+    "duration": "According to the oncology plan",
+    "adverse": "Constipation, abdominal distension; ileus can occur.",
+    "contraindications": "Suspected ileus or bowel obstruction; avoid without urgent specialist advice with fever, blood, severe abdominal pain or suspected infectious colitis.",
+    "monitoring": "Stool output, abdominal symptoms and hydration; do not delay transfer to assess response.",
+    "source": "eviQ: Treatment induced diarrhoea; verify the current regimen and local oncology plan."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, new confusion, shock, severe weakness, breathing difficulty, severe abdominal pain, peritonism, significant bleeding or rapid deterioration.",
+    "A normal temperature does not exclude neutropenic sepsis."
+   ],
+   "amber": [
+    "Attend ED today for severe diarrhoea after cancer treatment, fever or chills, inability to drink, reduced urine output or worsening symptoms.",
+    "Do not delay transfer for blood tests, stool samples or a response to oral treatment.",
+    "Contact oncology urgently and send treatment dates, observations, medication list, allergies and available blood counts."
+   ],
+   "green": [
+    "While arranging care, take small frequent sips of oral rehydration solution if able to swallow safely.",
+    "Do not start or increase antidiarrhoeals without oncology or emergency-team advice.",
+    "After discharge, GP review within 48 hours or sooner if directed; identify who will follow outstanding results."
+   ]
+  },
+  "pearls": [
+   "Compare stool frequency or stoma output with the patient's own baseline; serious dehydration can occur at any stool count.",
+   "A recent normal neutrophil count does not exclude current neutropenia.",
+   "Immune-mediated colitis can occur after immunotherapy has stopped and requires a different pathway from cytotoxic toxicity.",
+   "Avoid rectal examination when neutropenia is suspected unless directed by the treating team.",
+   "Use teach-back to confirm transport and the escalation plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Medicine-related diarrhoea, including cytotoxic chemotherapy, targeted therapy and laxatives",
+    "clue": "Fluid loss can cause rapid deterioration; contact paediatric oncology urgently and use paediatric protocols."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Clostridioides difficile infection, including antibiotic-associated colitis, Faecal impaction or malignancy-related bowel obstruction with overflow",
+    "clue": "Ask about recent antibiotics and constipation preceding leakage; assess hydration and function even with a modest stool count."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Infectious gastroenteritis",
+    "clue": "Ask about destination, food and water exposures and travel dates; inform the receiving team when selecting stool tests."
+   }
+  ]
+ }
 }

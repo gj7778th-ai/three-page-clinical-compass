@@ -646,6 +646,397 @@
   "Before your next dose, is anything unclear about which insulin to take, how much to take, how to check your glucose, or who to contact if you have a hypo or become unwell?"
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Purpose and diabetes type",
+    "q": "Are you starting insulin, considering a change, or having trouble with your current regimen? What type of diabetes have you been told you have?",
+    "why": "Separates initiation counselling from troubleshooting and identifies insulin-dependent diabetes."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did your glucose readings or symptoms change, and was the change gradual or over days?",
+    "why": "Rapid deterioration can indicate insulin deficiency or acute illness."
+   },
+   {
+    "area": "Glucose pattern",
+    "q": "What are your recent fasting, pre-meal, bedtime and overnight readings or sensor trends? What is your usual range?",
+    "why": "Identifies fasting, post-meal or nocturnal patterns before adjusting insulin."
+   },
+   {
+    "area": "Hyperglycaemia",
+    "q": "Have you had increased thirst, urine volume, blurred vision or unintentional weight loss?",
+    "why": "Identifies symptomatic hyperglycaemia and possible insulin deficiency."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you vomited, had abdominal pain, deep breathing, unusual drowsiness or confusion? What are your blood ketones?",
+    "why": "Detects possible ketoacidosis or another hyperglycaemic emergency."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "Have you had readings below 4 mmol/L, shaking, sweating or confusion? When do episodes occur, and has anyone needed to help you?",
+    "why": "Establishes severity, timing and hypoglycaemia awareness."
+   },
+   {
+    "area": "Insulin regimen",
+    "q": "Can you show me your pens or pump and prescription? What exact insulin names, strengths, doses and times do you use, and what have you taken today?",
+    "why": "Identifies wrong-product, missed-dose or duplicate-dose errors."
+   },
+   {
+    "area": "Administration",
+    "q": "Can you demonstrate how you prepare and inject insulin or use your pump? Do you rotate sites, reuse needles or inject into lumps?",
+    "why": "Identifies delivery errors and lipohypertrophy."
+   },
+   {
+    "area": "Storage and supplies",
+    "q": "How is your insulin stored, has it frozen or overheated, and do you have reliable access to insulin, needles, glucose and ketone supplies?",
+    "why": "Detects compromised insulin and access barriers."
+   },
+   {
+    "area": "Food and activity",
+    "q": "Have meals, carbohydrate intake, fasting, exercise, shift work or alcohol use changed around your high or low readings?",
+    "why": "Identifies changes in insulin requirements and hypo triggers."
+   },
+   {
+    "area": "Illness and medicines",
+    "q": "Have you had fever, painful urination, another infection, recent surgery or a new medicine such as a corticosteroid or an SGLT2 inhibitor?",
+    "why": "Identifies illness-related hyperglycaemia and medication-associated risks."
+   },
+   {
+    "area": "Medical context",
+    "q": "Have your kidney function or weight changed? Have you had pancreatitis, pancreatic surgery, or diabetes in several generations of your family?",
+    "why": "Identifies altered insulin clearance and possible alternative diabetes types."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Are you pregnant, planning pregnancy or could you be pregnant?",
+    "why": "Pregnancy requires prompt specialist-supported glucose management."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How are injections and glucose fluctuations affecting driving, work, sleep and mood? Do vision, dexterity, memory, cost, fear or language make treatment difficult?",
+    "why": "Identifies safety risks and practical or psychological support needs."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you vomiting, breathing deeply, drowsy or ketotic?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible diabetic ketoacidosis",
+      "why": "Insulin deficiency can cause life-threatening acidosis, sometimes without marked hyperglycaemia."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a glucose reading below 4 mmol/L or needed help during a low?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Timing, awareness and need for assistance guide immediate treatment and insulin review."
+     }
+    ]
+   },
+   {
+    "q": "Was diabetes accompanied by rapid weight loss or early failure of non-insulin treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Autoimmune diabetes, including LADA",
+      "why": "Progressive insulin deficiency can be mistaken for type 2 diabetes."
+     }
+    ]
+   },
+   {
+    "q": "Are you injecting repeatedly into firm or rubbery lumps?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Injection-site lipohypertrophy",
+      "why": "Absorption from affected tissue can be unpredictable."
+     }
+    ]
+   },
+   {
+    "q": "Is the problem urinary urgency or burning rather than increased urine volume?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urinary tract infection",
+      "why": "Local urinary symptoms suggest infection, which can also raise glucose."
+     }
+    ]
+   },
+   {
+    "q": "Is fatigue accompanied by persistent low mood, loss of interest, or thoughts of self-harm?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Depression",
+      "why": "Depression can overlap with diabetes symptoms and interfere with treatment; self-harm risk needs immediate assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose or CGM, confirmed by finger-prick if the reading does not fit symptoms",
+    "why": "Identify current hypoglycaemia and glucose patterns.",
+    "positive": "Glucose below 4 mmol/L indicates hypoglycaemia; repeated readings above the individual target indicate hyperglycaemia.",
+    "changes": "Treat a low immediately; use patterns, meals and insulin timing to guide review."
+   },
+   {
+    "test": "Blood ketones",
+    "why": "Assess insulin-deficient or unwell patients, including those taking an SGLT2 inhibitor.",
+    "positive": "Elevated blood ketones, particularly above 1.5 mmol/L, require urgent clinical action; above 3 mmol/L is an emergency.",
+    "changes": "Arrange urgent assessment; send to ED immediately if severely elevated or accompanied by vomiting, deep breathing or drowsiness."
+   },
+   {
+    "test": "Venous blood gas, electrolytes, glucose and renal function",
+    "why": "Assess suspected DKA or HHS and dehydration.",
+    "positive": "Acidosis with ketonaemia supports DKA; marked hyperglycaemia and hyperosmolality support HHS.",
+    "changes": "Emergency hospital treatment and monitoring."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess longer-term glycaemia against the person's individual target.",
+    "positive": "HbA1c above the agreed target suggests sustained hyperglycaemia.",
+    "changes": "Review glucose patterns, treatment and barriers rather than adjusting insulin from HbA1c alone."
+   },
+   {
+    "test": "Creatinine and eGFR",
+    "why": "Assess kidney function when selecting treatment and evaluating hypo risk.",
+    "positive": "Reduced eGFR indicates impaired kidney function.",
+    "changes": "Individualise treatment and monitor for hypoglycaemia as insulin requirements may fall."
+   },
+   {
+    "test": "Diabetes autoantibodies and C-peptide",
+    "why": "Clarify diabetes type when the diagnosis is uncertain.",
+    "positive": "Positive islet autoantibodies support autoimmune diabetes; low C-peptide in the appropriate glucose context supports insulin deficiency.",
+    "changes": "Arrange specialist assessment; do not delay urgent treatment while awaiting results."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate cold intolerance, constipation or unexplained fatigue suggesting hypothyroidism.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Treat confirmed hypothyroidism and reassess insulin needs."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate pallor, exertional breathlessness or possible iron deficiency; anaemia can also affect HbA1c interpretation.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Investigate the cause, replace iron and interpret HbA1c cautiously."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Progressive type 2 diabetes with inadequate non-insulin treatment",
+    "features": "Gradually rising fasting glucose and HbA1c despite established treatment.",
+    "discriminator": "Progressive loss of glycaemic control without rapid weight loss or ketosis.",
+    "tests": "HbA1c and fasting glucose profile.",
+    "expected": "HbA1c and repeated fasting readings above individual targets.",
+    "management": "If insulin is appropriate, consider insulin glargine 100 units/mL 10 units subcutaneously once daily, with an individualised titration plan and hypo education.",
+    "disposition": "GP or diabetes educator review within one week during initiation; specialist input if control remains difficult."
+   },
+   {
+    "tier": "common",
+    "condition": "Lower urinary tract infection",
+    "features": "Dysuria, urgency and frequent small-volume voids.",
+    "discriminator": "Urinary burning and urgency distinguish cystitis from osmotic polyuria.",
+    "tests": "Urinalysis and urine culture.",
+    "expected": "Pyuria and a positive culture in bacterial infection.",
+    "management": "Treat according to infection severity, culture, renal function and Australian antibiotic guidance; monitor glucose more frequently while unwell.",
+    "disposition": "GP review when results return or sooner if worsening; ED for sepsis, inability to drink or suspected DKA."
+   },
+   {
+    "tier": "common",
+    "condition": "Difficulty taking prescribed diabetes medication",
+    "features": "Missed doses or inconsistent use associated with cost, access, adverse effects or competing demands.",
+    "discriminator": "The person's reported use differs from the agreed regimen.",
+    "tests": "Clinical assessment; medication reconciliation and dispensing history where available.",
+    "expected": "A specific gap between prescribed and actual treatment is identified.",
+    "management": "Address the person's stated barriers, simplify the regimen where safe and use teach-back; avoid simply increasing doses without understanding actual use.",
+    "disposition": "GP or diabetes educator review within one week if insulin use is affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Injection-site lipohypertrophy",
+    "features": "Firm or rubbery thickening at repeatedly used injection sites with variable glucose readings.",
+    "discriminator": "Palpable abnormal tissue at the usual injection site.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised thickened tissue on inspection or palpation.",
+    "management": "Avoid affected areas, rotate injections systematically and use a new needle each time. Monitor closely when moving to normal tissue because absorption may increase.",
+    "disposition": "Diabetes educator or GP review within one week to assess technique and insulin requirements."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Corticosteroid-induced hyperglycaemia",
+    "features": "Glucose rises after starting or increasing corticosteroids, often later in the day with morning prednisolone.",
+    "discriminator": "Glucose pattern follows corticosteroid exposure and dose.",
+    "tests": "Glucose profile including afternoon and evening readings.",
+    "expected": "Readings rise in temporal association with corticosteroid treatment.",
+    "management": "Review corticosteroid necessity and arrange an individualised insulin plan matched to the steroid schedule; anticipate falling insulin needs as steroids are reduced.",
+    "disposition": "Prompt GP review, with diabetes specialist advice for marked hyperglycaemia or complex changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pancreatogenic diabetes",
+    "features": "Diabetes after pancreatitis or pancreatic surgery, sometimes with steatorrhoea and weight loss.",
+    "discriminator": "Known pancreatic disease or exocrine pancreatic insufficiency.",
+    "tests": "Review pancreatic imaging and consider faecal elastase when exocrine insufficiency is suspected.",
+    "expected": "Pancreatic structural disease or low faecal elastase supports the diagnosis.",
+    "management": "Arrange individualised glucose treatment and nutritional assessment; treat confirmed pancreatic exocrine insufficiency.",
+    "disposition": "Refer to endocrinology and gastroenterology; urgency depends on symptoms and glycaemic stability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Maturity-onset diabetes of the young",
+    "features": "Diabetes at a young age with affected relatives across successive generations.",
+    "discriminator": "Autosomal-dominant family pattern and preserved insulin production raise suspicion.",
+    "tests": "Specialist-directed genetic testing for monogenic diabetes.",
+    "expected": "A pathogenic variant in a diabetes-associated gene confirms the subtype.",
+    "management": "Tailor treatment to the genetic subtype with specialist advice; do not stop insulin while awaiting assessment.",
+    "disposition": "Refer to endocrinology or a monogenic diabetes service."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, sweating and palpitations with hypertension and possible hyperglycaemia.",
+    "discriminator": "Paroxysmal adrenergic episodes are not explained by glucose readings alone.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines.",
+    "expected": "Elevated metanephrines support catecholamine excess.",
+    "management": "Specialist-directed confirmation and alpha blockade before definitive treatment.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension, chest pain or acute instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acromegaly",
+    "features": "Progressive enlargement of hands or feet, coarse facial features and worsening insulin resistance.",
+    "discriminator": "Increasing ring or shoe size and characteristic physical changes.",
+    "tests": "Serum IGF-1, followed by specialist-directed confirmatory testing.",
+    "expected": "Elevated age-adjusted IGF-1 supports suspected acromegaly.",
+    "management": "Specialist-directed treatment of growth hormone excess and associated diabetes.",
+    "disposition": "Refer to endocrinology for confirmation and pituitary assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration, deep breathing or drowsiness in an insulin-deficient person.",
+    "discriminator": "Ketonaemia and metabolic acidosis; glucose may be less elevated with an SGLT2 inhibitor.",
+    "tests": "Blood glucose, blood ketones, venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis.",
+    "management": "Call 000 for a severely unwell person; hospital treatment requires intravenous fluids, insulin and electrolyte monitoring.",
+    "disposition": "Immediate ED assessment by ambulance when seriously unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hyperosmolar hyperglycaemic state",
+    "features": "Progressive profound dehydration, weakness and confusion, usually with type 2 diabetes.",
+    "discriminator": "Marked hyperosmolality with severe hyperglycaemia and no significant ketotic acidosis.",
+    "tests": "Venous glucose, electrolytes, renal function, osmolality, blood gas and ketones.",
+    "expected": "Very high glucose and osmolality with absent or relatively mild ketosis and acidosis.",
+    "management": "Urgent hospital fluid replacement, electrolyte monitoring and insulin under a hospital protocol.",
+    "disposition": "Immediate ED assessment; call 000 for confusion, shock or reduced consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Latent autoimmune diabetes in adults",
+    "features": "Adult-onset diabetes initially resembling type 2 diabetes, followed by unexpectedly rapid deterioration.",
+    "discriminator": "Islet autoantibody positivity and progressive insulin deficiency.",
+    "tests": "Islet autoantibodies, including GAD antibodies, and C-peptide interpreted with glucose.",
+    "expected": "Positive islet antibodies and relatively low or falling C-peptide support autoimmune diabetes.",
+    "management": "Arrange specialist-supported insulin treatment and ketone education; do not delay urgent treatment for test results.",
+    "disposition": "Prompt endocrinology review; same-day emergency assessment if ketotic or clinically unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "insulin glargine",
+    "dose": "100 units/mL formulation: 10 units as an example starting dose for an adult with type 2 diabetes; individualise",
+    "route": "subcutaneous",
+    "frequency": "once daily",
+    "duration": "ongoing, with individualised titration",
+    "adverse": "Hypoglycaemia, weight gain, injection-site reactions",
+    "contraindications": "Current hypoglycaemia",
+    "monitoring": "Fasting glucose, hypoglycaemia, injection sites and renal function; confirm formulation and pen strength.",
+    "source": "RACGP, Management of type 2 diabetes: A handbook for general practice; Australian Medicines Handbook, insulins"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g fast-acting carbohydrate for a conscious person able to swallow",
+    "route": "oral",
+    "frequency": "once, then recheck glucose after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "until glucose has recovered; follow with longer-acting carbohydrate if the next meal is not due",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally to a person unable to swallow safely.",
+    "monitoring": "Recheck glucose after 15 minutes.",
+    "source": "NDSS, hypoglycaemia resources"
+   },
+   {
+    "drug": "glucagon",
+    "dose": "1 mg for an adult with severe hypoglycaemia when unable to swallow safely",
+    "route": "intramuscular or subcutaneous",
+    "frequency": "once while awaiting ambulance",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Phaeochromocytoma and insulinoma",
+    "monitoring": "Place the person on their side, call 000 and monitor consciousness and glucose; give oral carbohydrate once fully awake and able to swallow.",
+    "source": "Australian Medicines Handbook, glucagon; NDSS, hypoglycaemia resources"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unconsciousness, seizure, severe confusion, shock or deep laboured breathing.",
+    "Suspected DKA, blood ketones above 3 mmol/L, or vomiting with inability to keep fluids down requires immediate emergency assessment.",
+    "For severe hypoglycaemia, do not give food or drink by mouth if swallowing is unsafe; give glucagon if available and call 000.",
+    "An extra or wrong insulin dose can cause prolonged hypoglycaemia: contact the Poisons Information Centre on 13 11 26 immediately, or call 000 if symptomatic or severely unwell."
+   ],
+   "amber": [
+    "Blood ketones above 1.5 mmol/L, rapidly rising ketones or worsening hyperglycaemia require urgent medical advice, even if glucose is not markedly elevated.",
+    "Arrange prompt review for recurrent lows, impaired hypo awareness, persistent highs, suspected pump failure or difficulty obtaining insulin.",
+    "Suspected new type 1 diabetes needs same-day specialist assessment; do not wait for antibody results.",
+    "During illness follow an individual sick-day plan. People with type 1 diabetes should not stop basal insulin; contact the treating team if unable to eat or uncertain about doses."
+   ],
+   "green": [
+    "Keep a written glucose, insulin and hypo record and arrange weekly review while starting or changing insulin.",
+    "Carry fast-acting glucose and follow current Austroads driving advice; do not drive when hypoglycaemic.",
+    "Check product-specific storage instructions, rotate injection sites and use a new needle for each injection."
+   ]
+  },
+  "pearls": [
+   "Individualise glucose targets and titration: a fasting target of 4–6 mmol/L is not appropriate for everyone, especially those at high risk of hypoglycaemia.",
+   "Inspect and palpate injection sites before increasing insulin for unexplained variability; moving injections away from lipohypertrophy can increase absorption.",
+   "Insulin glargine products of different concentrations are not automatically interchangeable; check the exact product and device.",
+   "SGLT2 inhibitors can be associated with DKA despite less marked hyperglycaemia.",
+   "In-use insulin storage time varies by product; do not assume every pen can be kept for 28 days.",
+   "Hypothyroidism, depression and iron deficiency anaemia can contribute to fatigue or complicate interpretation of diabetes symptoms; investigate according to the clinical presentation."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "MODY (Maturity Onset Diabetes of the Young), Pancreatogenic diabetes (e.g., post-pancreatitis, cystic fibrosis)",
+   "clue": "Consider MODY with diabetes across three generations; consider pancreatogenic diabetes in a person with cystic fibrosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Diabetic Ketoacidosis (DKA)",
+   "clue": "During pregnancy, DKA can occur at lower glucose levels; check blood ketones urgently if unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hyperosmolar Hyperglycaemic State (HHS), Intercurrent infection (causing temporary insulin resistance)",
+   "clue": "Marked dehydration, confusion or severe hyperglycaemia warrants urgent assessment for HHS and infection.",
+   "kind": "age-sex"
+  }
  ]
 }

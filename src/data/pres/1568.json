@@ -584,6 +584,368 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "High-risk teratogen exposure from conflicting lists in pregnancy or preconception",
+   "clue": "Confirm actual exposure and pregnancy status; obtain urgent specialist medicines advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Strength, formulation, or frequency transcription error",
+   "clue": "Check current weight, liquid concentration and caregiver-measured volume against the original order.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Adherence problem due to confusion, cost, or access, Administration error in residential aged care or with dose administration aids",
+   "clue": "Compare actual administration and pack contents with the current authorised chart; assess cognition and support needs.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines are you actually taking, and what has changed since the lists were issued?",
+    "answers": [
+     {
+      "answer": "I take medicines from both the old and new packs.",
+      "pointsTo": "Duplicate medicine in different lists or packaging",
+      "why": "The same active ingredient may be present in both supplies."
+     },
+     {
+      "answer": "A regular medicine is absent from the discharge list.",
+      "pointsTo": "Medicine omitted during hospital discharge or specialist review",
+      "why": "The omission may be unintentional or a deliberate stop."
+     },
+     {
+      "answer": "The strength or timing differs between the lists.",
+      "pointsTo": "Strength, formulation, or frequency transcription error",
+      "why": "Different instructions can result in underdosing or toxicity."
+     }
+    ]
+   },
+   {
+    "q": "Was the medicine stopped temporarily, and was a restart plan given?",
+    "answers": [
+     {
+      "answer": "It was held during an acute illness, but I have no restart date.",
+      "pointsTo": "Intentional temporary hold",
+      "why": "The original reason and current clinical status determine whether restarting is safe."
+     }
+    ]
+   },
+   {
+    "q": "What happened when you took the medicine recorded as an allergy?",
+    "answers": [
+     {
+      "answer": "I had nausea but no rash, swelling or breathing problem.",
+      "pointsTo": "Allergy list inaccurate or over-called intolerance",
+      "why": "Nausea alone is more consistent with an adverse effect than an immune allergy."
+     },
+     {
+      "answer": "I developed tongue swelling and difficulty breathing.",
+      "pointsTo": "Serious drug hypersensitivity",
+      "why": "Airway involvement suggests possible anaphylaxis."
+     }
+    ]
+   },
+   {
+    "q": "Have you taken extra doses, run out, or had difficulty obtaining or using a medicine?",
+    "answers": [
+     {
+      "answer": "I took an extra anticoagulant dose.",
+      "pointsTo": "Severe harm from duplicate anticoagulant exposure",
+      "why": "Bleeding risk and the urgency of assessment depend on the medicine, dose and symptoms."
+     },
+     {
+      "answer": "I cannot afford or organise my medicines.",
+      "pointsTo": "Adherence problem due to confusion, cost, or access",
+      "why": "The documented regimen may differ from what is actually taken."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Best possible medication history and source comparison",
+    "why": "Establish actual use and the intended regimen using the patient, packs and independent records.",
+    "positive": "A name, strength, formulation, schedule, start or stop instruction differs between sources.",
+    "changes": "Contact the responsible prescriber or pharmacist; document and communicate the resolved regimen."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Assess suspected insulin or sulfonylurea dosing error, especially with symptoms.",
+    "positive": "Low glucose supports hypoglycaemia; marked hyperglycaemia may indicate insufficient treatment.",
+    "changes": "Treat hypoglycaemia urgently or assess for hyperglycaemic emergency; clarify the diabetes regimen."
+   },
+   {
+    "test": "FBC, creatinine/eGFR and INR when warfarin is involved",
+    "why": "Assess bleeding, renal function and warfarin effect after a relevant discrepancy.",
+    "positive": "Falling haemoglobin suggests bleeding; an elevated INR suggests excessive warfarin effect.",
+    "changes": "Urgent assessment for suspected significant bleeding; use the INR and clinical context to guide warfarin management. INR does not reliably quantify direct oral anticoagulant effect."
+   },
+   {
+    "test": "Pregnancy test with consent when pregnancy is possible",
+    "why": "Clarify possible exposure to a medicine with fetal risk.",
+    "positive": "A positive test confirms pregnancy but does not establish fetal harm.",
+    "changes": "Arrange urgent individualised prescriber and obstetric advice; do not abruptly stop essential treatment without a plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Duplicate medicine in different lists or packaging",
+    "features": "The same active ingredient appears in two packs or lists; old and new supplies may both be used.",
+    "discriminator": "Match active ingredient, strength and formulation rather than packaging or brand.",
+    "tests": "Inspect packs and compare the dispensing history with the prescriber's intended regimen.",
+    "expected": "Two supplies or entries contain the same active ingredient without an intended combined schedule.",
+    "management": "Clarify the intended regimen and remove the unintended duplicate from use and the active list; assess any extra doses for harm.",
+    "disposition": "Same-day clarification for high-risk medicines; GP review within 1 week after routine resolution."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine omitted during hospital discharge or specialist review",
+    "features": "A previously regular medicine is absent from a newer list.",
+    "discriminator": "No documented reason for stopping distinguishes a possible omission from a confirmed deliberate cessation.",
+    "tests": "Compare the previous regimen, discharge instructions and specialist plan; contact the prescriber.",
+    "expected": "A previously prescribed medicine is missing without a documented stop instruction.",
+    "management": "Confirm indication and whether omission was deliberate before restarting; agree an interim plan with the prescriber.",
+    "disposition": "Same-day clarification if an essential medicine is affected; otherwise GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Strength, formulation, or frequency transcription error",
+    "features": "Instructions differ in strength, frequency, route or immediate- versus modified-release formulation.",
+    "discriminator": "The original order and current pack label identify the precise field that differs.",
+    "tests": "Compare the original prescription or specialist order with the chart, label and actual use.",
+    "expected": "A dose, route, formulation or frequency does not match the verified order.",
+    "management": "Confirm the intended instruction before the next dose if high risk; correct the prescription, list and administration chart.",
+    "disposition": "Same-day clarification for high-risk medicines; GP review within 1 week for lower-risk errors."
+   },
+   {
+    "tier": "common",
+    "condition": "Allergy list inaccurate or over-called intolerance",
+    "features": "A record says allergy but the described reaction is isolated nausea or another predictable adverse effect.",
+    "discriminator": "Reaction details, timing, severity and subsequent tolerance help distinguish intolerance from allergy.",
+    "tests": "Clinical history and review of prior records; no routine investigations required.",
+    "expected": "A reproducible non-immune adverse effect or documented subsequent tolerance without features of hypersensitivity.",
+    "management": "Record the drug, reaction and certainty accurately; correct an unsupported label only after assessment. Do not perform an unsupervised challenge.",
+    "disposition": "GP review within 1–2 weeks; refer to allergy services if the reaction remains uncertain and the label affects care."
+   },
+   {
+    "tier": "common",
+    "condition": "Adherence problem due to confusion, cost, or access",
+    "features": "Actual doses differ from the list because the person cannot obtain, understand or administer the regimen.",
+    "discriminator": "Teach-back or demonstration reveals the specific practical barrier.",
+    "tests": "Ask the patient to demonstrate their routine and check dispensing and supply history.",
+    "expected": "Missed doses, an empty supply or administration inconsistent with the intended schedule.",
+    "management": "Address the identified barrier with the patient; involve a pharmacist, interpreter or support person with consent and simplify the regimen where appropriate.",
+    "disposition": "Arrange follow-up within 1 week, sooner if an essential medicine has been missed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intentional temporary hold",
+    "features": "A medicine was withheld during surgery, bleeding, kidney injury, hypotension or acute illness.",
+    "discriminator": "The original hold reason and any restart conditions or date are documented.",
+    "tests": "Review the discharge plan and relevant observations or renal function when the hold was related to kidney injury.",
+    "expected": "A documented temporary hold, with or without a clear restart plan; creatinine may remain elevated after kidney injury.",
+    "management": "Contact the treating team if the plan is unclear; reassess the reason for the hold and document when and how to restart if appropriate.",
+    "disposition": "Same-day clarification for essential or high-risk treatment; otherwise review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Administration error in residential aged care or with dose administration aids",
+    "features": "The administration chart or packed doses do not reflect the latest authorised change.",
+    "discriminator": "The chart and pack contents differ from the verified current order.",
+    "tests": "Compare the signed medication order, administration record and dose administration aid with the latest prescriber instruction.",
+    "expected": "A dose is packed or recorded contrary to the verified order.",
+    "management": "Contact the prescriber and supplying pharmacist to correct the chart and pack; assess and document any doses already given and follow local incident procedures.",
+    "disposition": "Same-day action for high-risk or ongoing errors; review the corrected administration process within 1 week."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-risk teratogen exposure from conflicting lists in pregnancy or preconception",
+    "features": "A potentially teratogenic medicine appears on one list but not another, with possible current use during pregnancy or pregnancy planning.",
+    "discriminator": "Confirm the actual medicine, exposure dates and pregnancy status rather than assuming a listed drug was taken.",
+    "tests": "Pregnancy test with consent when appropriate and verification of dispensing and actual use.",
+    "expected": "A positive pregnancy test with confirmed exposure to a medicine associated with fetal risk.",
+    "management": "Urgently contact the prescriber and an obstetric medicines information service for an individualised plan; avoid abrupt cessation of essential therapy without advice.",
+    "disposition": "Same-day specialist advice if pregnant or pregnancy is suspected and exposure is current; prompt preconception specialist review otherwise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe harm from duplicate anticoagulant exposure",
+    "features": "Extra anticoagulant doses or overlapping products, especially with bleeding, bruising, weakness or collapse.",
+    "discriminator": "Confirm the exact agent, dose, time and whether overlap was intentionally prescribed.",
+    "tests": "FBC and renal function; INR if warfarin is involved. Investigate suspected bleeding according to site and severity.",
+    "expected": "Falling haemoglobin, overt bleeding or an elevated INR with excessive warfarin effect; a normal INR does not exclude direct oral anticoagulant effect.",
+    "management": "For major bleeding, call 000. For a possible extra dose without major symptoms, contact the prescriber or Poisons Information Centre on 13 11 26 immediately for a medicine-specific plan.",
+    "disposition": "ED immediately for major bleeding, collapse or suspected intracranial bleeding; same-day assessment for other significant exposure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious drug hypersensitivity",
+    "features": "Rapidly developing tongue or throat swelling, wheeze, breathing difficulty or collapse after medicine exposure.",
+    "discriminator": "Airway, breathing or circulatory compromise after exposure suggests anaphylaxis; skin signs may be absent.",
+    "tests": "Clinical diagnosis; do not delay treatment for investigations.",
+    "expected": "Acute compatible airway, breathing or circulatory features after exposure.",
+    "management": "Stop exposure, call 000, lay the patient flat unless breathing difficulty requires sitting with legs outstretched, and give adrenaline 500 micrograms intramuscularly into the outer mid-thigh in adults; repeat after 5 minutes if symptoms persist.",
+    "disposition": "Emergency ambulance and ED assessment even if symptoms improve; subsequent allergy specialist referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unrecognised poisoning or deliberate self-harm via medication misuse",
+    "features": "A possible overdose, unexplained missing tablets, altered consciousness or an expressed intention to self-harm.",
+    "discriminator": "Establish the substances, maximum possible amounts, timing and intent without relying on symptoms alone.",
+    "tests": "Targeted toxicology assessment and tests guided by the substance and Poisons Information Centre.",
+    "expected": "A potentially toxic exposure history; early tests or examination may be normal.",
+    "management": "Call 000 for reduced consciousness, breathing difficulty or imminent danger. Contact Poisons Information Centre on 13 11 26 immediately; do not induce vomiting.",
+    "disposition": "ED urgently for potentially toxic ingestion or deliberate self-poisoning, with psychosocial assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pharmacy stock substitution or brand/generic confusion",
+    "features": "Tablets or packaging look different after a pharmacy supply change.",
+    "discriminator": "Different brands may contain the same active ingredient, strength and formulation.",
+    "tests": "Inspect both packages and compare active ingredient, strength and release formulation with pharmacy records.",
+    "expected": "Different brand names correspond to the same active ingredient, strength and formulation.",
+    "management": "Explain the substitution and ensure the person does not unintentionally take both supplies; check with the pharmacist if formulation differs.",
+    "disposition": "Pharmacist or GP review within 1 week; same-day clarification if a high-risk medicine may have been duplicated."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "500 micrograms of 1 mg/mL solution for an adult; repeat after 5 minutes if anaphylaxis persists",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately; repeat if required",
+    "duration": "Emergency treatment pending ambulance care",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication to intramuscular adrenaline for anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response; arrange emergency transfer",
+    "source": "Australasian Society of Clinical Immunology and Allergy anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for tongue or throat swelling, breathing difficulty, collapse, major bleeding, seizure or marked drowsiness.",
+    "Call 000 for suspected opioid overdose with slow breathing; use available naloxone as directed.",
+    "For suspected poisoning or an extra potentially toxic dose, call Poisons Information Centre on 13 11 26 immediately; do not wait for symptoms."
+   ],
+   "amber": [
+    "Obtain same-day advice for conflicting anticoagulant, insulin, opioid, anticonvulsant, corticosteroid or immunosuppressant instructions.",
+    "Do not double up on uncertain doses. Obtain an individual interim plan before the next dose; do not abruptly stop essential treatment without advice."
+   ],
+   "green": [
+    "Bring all packs, devices and relevant records to the review.",
+    "After confirmation, share the dated current list and reasons for changes with the patient, pharmacy and relevant clinicians."
+   ]
+  },
+  "pearls": [
+   "No single list is automatically authoritative: verify dates, clinical intent and actual use with the patient and another source.",
+   "A dispensing record shows supply, not necessarily ingestion; My Health Record may be incomplete or out of date.",
+   "Methotrexate for inflammatory disease is normally prescribed once weekly: clarify any apparent daily instruction immediately.",
+   "Document the reason for a hold and who will decide when to restart; do not assume every discharge omission is permanent."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "High-risk teratogen exposure from conflicting lists in pregnancy or preconception",
+    "clue": "Confirm actual exposure and pregnancy status; obtain urgent specialist medicines advice."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Strength, formulation, or frequency transcription error",
+    "clue": "Check current weight, liquid concentration and caregiver-measured volume against the original order."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Adherence problem due to confusion, cost, or access, Administration error in residential aged care or with dose administration aids",
+    "clue": "Compare actual administration and pack contents with the current authorised chart; assess cognition and support needs."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and transition",
+    "q": "When did the lists first differ, and was there a recent discharge, specialist visit or transfer of care?",
+    "why": "Dates the discrepancy and identifies the likely source."
+   },
+   {
+    "area": "Sources",
+    "q": "Who produced each list, when was it updated, and can we see the original orders or discharge instructions?",
+    "why": "Helps establish intended changes without assuming the newest list is correct."
+   },
+   {
+    "area": "Actual use",
+    "q": "Please show me each medicine you take, including inhalers, injections, patches, eye drops, creams and medicines used only when needed.",
+    "why": "Identifies medicines missing from written lists."
+   },
+   {
+    "area": "Dose and formulation",
+    "q": "For each medicine, what strength, formulation, route and schedule do you actually use, and when was the last dose?",
+    "why": "Finds dose, timing and formulation mismatches."
+   },
+   {
+    "area": "Old and new supplies",
+    "q": "Are you using any old bottles, new brands or more than one pack for the same purpose?",
+    "why": "Detects duplication and brand confusion."
+   },
+   {
+    "area": "Indication and changes",
+    "q": "Why was each medicine prescribed, and were you told to start, stop, substitute or change it?",
+    "why": "Links each item to its indication and intended change."
+   },
+   {
+    "area": "Temporary holds",
+    "q": "Was anything held because of bleeding, surgery, kidney problems, infection, low blood pressure or poor intake, and who gave the restart plan?",
+    "why": "Avoids restarting a medicine before it is safe."
+   },
+   {
+    "area": "High-risk exposure",
+    "q": "Have you taken extra or missed doses of insulin, anticoagulants, opioids, seizure medicines, steroids or immunosuppressants?",
+    "why": "Identifies discrepancies needing same-day action."
+   },
+   {
+    "area": "Harm and red flags",
+    "q": "Have you had bleeding, black stools, severe drowsiness, slow breathing, fainting, low glucose symptoms or a seizure?",
+    "why": "Identifies possible immediate harm."
+   },
+   {
+    "area": "Allergy and reactions",
+    "q": "What exactly happened with the medicine labelled as an allergy, how soon did it occur, and have you taken it since?",
+    "why": "Distinguishes serious hypersensitivity from intolerance."
+   },
+   {
+    "area": "Other exposures",
+    "q": "What non-prescription, herbal, vitamin or borrowed medicines do you use, including alcohol or other drugs?",
+    "why": "Detects unrecorded ingredients and interactions."
+   },
+   {
+    "area": "Administration and access",
+    "q": "How do you organise and administer doses, who helps, and have cost, supply, vision, language or memory made this difficult?",
+    "why": "Identifies practical barriers and support needs."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or are you planning pregnancy, where relevant to your medicines?",
+    "why": "Identifies possible exposure to medicines with fetal risk."
+   },
+   {
+    "area": "Safety and intent",
+    "q": "Has any extra medicine been taken accidentally or intentionally, and do you feel safe now?",
+    "why": "Identifies poisoning and immediate self-harm risk."
+   },
+   {
+    "area": "Coordination",
+    "q": "Which pharmacy and clinicians should receive the corrected list, and who will coordinate the next review?",
+    "why": "Prevents the discrepancy recurring across providers."
+   }
+  ]
+ }
 }

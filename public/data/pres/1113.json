@@ -679,9 +679,434 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Medication effect; dehydration; chronic kidney disease; polypharmacy; frailty-related causes · Less common: Adrenal disease; SIADH; renal tubular disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Life-threatening arrhythmia; severe symptomatic hyponatraemia; acute renal failure; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Lymphoma or leukaemia, sarcomas",
+   "clue": "Use age-specific reference ranges and arrange prompt paediatric specialist assessment for concerning findings.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Rare germ cell tumours",
+   "clue": "A testicular mass or mediastinal mass in a young man warrants testicular examination, ultrasound and urgent specialist assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Primary malignancy",
+   "clue": "Confirm pregnancy status and coordinate necessary imaging and treatment with obstetric and oncology teams; do not delay emergency care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation involving asbestos exposure",
+   "ddx": "Mesothelioma",
+   "clue": "Pleural thickening or effusion with prior asbestos exposure warrants respiratory specialist assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Granulomatous disease",
+   "clue": "A relevant tuberculosis exposure or origin history may change testing and infection-control needs.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What does the report say, and has a biopsy confirmed cancer?",
+    "answers": [
+     {
+      "answer": "Malignant cells identified",
+      "pointsTo": "Primary malignancy",
+      "why": "Pathology can establish the diagnosis and guide site-specific referral."
+     },
+     {
+      "answer": "Suspicious imaging but no diagnostic tissue",
+      "pointsTo": "Primary malignancy, benign tumours, granulomatous disease",
+      "why": "Imaging suspicion is not equivalent to a tissue diagnosis."
+     },
+     {
+      "answer": "Malignancy in a biopsy but primary site unclear",
+      "pointsTo": "Metastatic disease from an unknown primary",
+      "why": "Pathology review and targeted investigations guide the search."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed new back pain, leg weakness or bladder changes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Malignant spinal cord compression",
+      "why": "Emergency assessment is needed before neurological damage becomes irreversible."
+     }
+    ]
+   },
+   {
+    "q": "Have you had recent anticancer treatment and developed fever or feel acutely unwell?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Neutropenic sepsis",
+      "why": "Urgent antibiotics must not wait for the neutrophil result."
+     }
+    ]
+   },
+   {
+    "q": "What site and exposure does the report or history suggest?",
+    "answers": [
+     {
+      "answer": "Pleural thickening and previous asbestos exposure",
+      "pointsTo": "Mesothelioma",
+      "why": "Pleural biopsy and specialist review may be needed."
+     },
+     {
+      "answer": "Testicular mass or mediastinal mass in a young man",
+      "pointsTo": "Rare germ cell tumours",
+      "why": "Testicular examination, ultrasound and tumour markers can direct urgent referral."
+     },
+     {
+      "answer": "Flushing or episodic diarrhoea with a suspicious lesion",
+      "pointsTo": "Neuroendocrine tumours",
+      "why": "Symptoms and pathology may direct specialist testing."
+     }
+    ]
+   },
+   {
+    "q": "Are there unexplained symptoms or blood results that could have another cause?",
+    "answers": [
+     {
+      "answer": "Unexplained neurological, endocrine or skin syndrome with suspected cancer",
+      "pointsTo": "Paraneoplastic syndromes",
+      "why": "The syndrome may precede identification of the tumour."
+     },
+     {
+      "answer": "Fatigue with low haemoglobin, low mood or thyroid symptoms",
+      "pointsTo": "Anaemia, depression, hypothyroidism",
+      "why": "These can coexist with cancer and should not be assumed to represent progression."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agenda",
+    "q": "Which result would you like to discuss, and what are your main concerns today?",
+    "why": "Prioritises the patient's questions."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you already been told, and what do you understand about whether cancer is confirmed?",
+    "why": "Identifies uncertainty and misconceptions."
+   },
+   {
+    "area": "Result context",
+    "q": "When and why was the test done, and have you had earlier scans or biopsies for comparison?",
+    "why": "Establishes the clinical question and change over time."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the concerning symptom or lump start, and is it growing or changing quickly?",
+    "why": "Helps assess urgency and progression."
+   },
+   {
+    "area": "Site-specific symptoms",
+    "q": "Have you noticed bleeding, a change in bowel or urinary habits, a breast or testicular lump, or a persistent cough?",
+    "why": "Directs assessment to a possible primary site."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, is it worse at night or with movement, and what relieves it?",
+    "why": "Characterises focal or potentially malignant bone pain."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new back pain with leg weakness, numbness, difficulty walking, urinary retention or loss of bowel control?",
+    "why": "Screens for spinal cord compression."
+   },
+   {
+    "area": "Airway and bleeding",
+    "q": "Any facial or neck swelling, noisy breathing, severe breathlessness, coughing blood or heavy gastrointestinal bleeding?",
+    "why": "Identifies potentially life-threatening complications."
+   },
+   {
+    "area": "Infection and treatment",
+    "q": "Have you had chemotherapy or other immune-suppressing treatment recently, and have you had fever, chills or sudden deterioration?",
+    "why": "Identifies possible neutropenic sepsis."
+   },
+   {
+    "area": "Constitutional symptoms",
+    "q": "Have you had drenching night sweats, fever, unintentional weight loss or reduced appetite, and over what period?",
+    "why": "Helps interpret lymphadenopathy and systemic illness."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you had relevant smoking, asbestos, animal, tuberculosis, travel or infection exposures?",
+    "why": "May change the likely cause and tests."
+   },
+   {
+    "area": "Past and family history",
+    "q": "Have you had cancer before, and which relatives had cancer, at what ages?",
+    "why": "May suggest recurrence or inherited risk."
+   },
+   {
+    "area": "Function and medicines",
+    "q": "What can you still do independently, and which medicines, supplements and recent treatments are you taking?",
+    "why": "Assesses function, treatment effects and interactions."
+   },
+   {
+    "area": "Distress and support",
+    "q": "How are you coping, who would you like involved, and have you felt unsafe or had thoughts of harming yourself?",
+    "why": "Identifies support needs and immediate psychological risk."
+   },
+   {
+    "area": "Reproductive goals",
+    "q": "Could you be pregnant, or are fertility and future children important to discuss before treatment?",
+    "why": "May alter investigation choices and prompt fertility referral."
+   },
+   {
+    "area": "Communication and access",
+    "q": "Would you prefer a professional interpreter, written information or help arranging appointments and travel?",
+    "why": "Supports informed decisions and completion of the pathway."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original histopathology and, when needed, pathology review",
+    "why": "Check specimen adequacy, tumour type, grade and relevant markers in context.",
+    "positive": "Malignant cells with morphology and immunohistochemistry supporting a tumour type.",
+    "changes": "Directs site-specific referral and further molecular testing; nondiagnostic tissue may require repeat biopsy."
+   },
+   {
+    "test": "Review of imaging report and prior images",
+    "why": "Clarify site, size, interval change and whether the finding is indeterminate or suspicious.",
+    "positive": "An enlarging suspicious lesion or lesions concerning for spread.",
+    "changes": "Guides targeted biopsy and staging; imaging alone does not always confirm malignancy."
+   },
+   {
+    "test": "Site-directed staging imaging",
+    "why": "Assess extent after considering tumour type and specialist pathway.",
+    "positive": "Regional nodes or distant lesions consistent with spread.",
+    "changes": "Influences stage and MDT planning; PET uptake can also occur with inflammation."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess anaemia, cytopenias or abnormal circulating cells when clinically indicated.",
+    "positive": "Low haemoglobin or neutrophils, or abnormal circulating cells.",
+    "changes": "Guides urgent assessment and supportive care; normal counts do not exclude cancer."
+   },
+   {
+    "test": "Creatinine, electrolytes, liver function and calcium",
+    "why": "Assess organ function and possible metabolic complications.",
+    "positive": "Raised calcium, impaired renal function or abnormal liver tests.",
+    "changes": "Significant abnormalities prompt urgent assessment and influence investigation and treatment choices."
+   },
+   {
+    "test": "Site-specific tumour markers",
+    "why": "Use selectively when the suspected tumour and clinical question justify them.",
+    "positive": "A marker elevated in a compatible clinical context.",
+    "changes": "Can support investigation or provide a baseline for monitoring; an elevated marker alone does not diagnose cancer."
+   },
+   {
+    "test": "Emergency MRI spine when cord compression is suspected",
+    "why": "Identify the level and extent of compression.",
+    "positive": "Epidural tumour compressing the spinal cord or cauda equina.",
+    "changes": "Directs urgent specialist decompression or radiotherapy; do not delay ED transfer to arrange outpatient imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Primary malignancy",
+    "features": "A persistent site-specific mass, bleeding or progressive organ-specific symptoms.",
+    "discriminator": "Invasive malignant cells on tissue pathology establish a primary cancer when the site is supported by the findings.",
+    "tests": "Site-directed biopsy and appropriate staging imaging.",
+    "expected": "Malignant histology; imaging may show a local mass, regional nodes or distant spread.",
+    "management": "Explain certainty and limitations; arrange site-specific MDT assessment. For pain, paracetamol 1 g orally up to four times daily if appropriate.",
+    "disposition": "Urgent referral to the relevant cancer specialist; GP review within 1 week or sooner if deteriorating."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign tumours",
+    "features": "A slowly growing, well-circumscribed lesion; a lipoma may be soft and mobile.",
+    "discriminator": "Concordant benign imaging and pathology, where tissue is indicated.",
+    "tests": "Site-specific imaging and biopsy if imaging is indeterminate or discordant.",
+    "expected": "Benign lesion without invasive malignant cells.",
+    "management": "Reassure only when findings are concordant; consider removal if symptomatic or uncertain.",
+    "disposition": "GP review when results are available; refer to the relevant specialty if enlarging or discordant."
+   },
+   {
+    "tier": "common",
+    "condition": "Infectious lymphadenopathy",
+    "features": "Tender nodes with a compatible recent infection; cat exposure can suggest cat-scratch disease.",
+    "discriminator": "A relevant exposure and infection-specific findings with nodes resolving after illness.",
+    "tests": "Targeted infection testing, such as EBV serology when clinically indicated.",
+    "expected": "EBV-specific serology consistent with recent infection when EBV is the cause.",
+    "management": "Provide supportive care for confirmed EBV; treat other infections according to the identified organism.",
+    "disposition": "GP review in 2–4 weeks; investigate persistent, enlarging or suspicious nodes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Metastatic disease from an unknown primary",
+    "features": "Biopsy-proven metastatic malignancy without an identified primary site.",
+    "discriminator": "Pathology and targeted examination do not identify the primary after initial assessment.",
+    "tests": "Pathology review with immunohistochemistry and targeted imaging.",
+    "expected": "Metastatic malignant cells; immunophenotype may suggest a tissue of origin.",
+    "management": "Coordinate targeted investigation and symptom management with the cancer MDT.",
+    "disposition": "Urgent oncology referral; GP review within 1 week to confirm the plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphoma or leukaemia",
+    "features": "Persistent lymphadenopathy, drenching night sweats, fevers or cytopenias.",
+    "discriminator": "Clonal lymphoid tissue or abnormal circulating cells establish the relevant diagnosis.",
+    "tests": "Full blood count and film; lymph node biopsy or bone marrow assessment as directed by haematology.",
+    "expected": "Clonal lymphoid cells on biopsy or abnormal circulating or marrow cells.",
+    "management": "Arrange haematology-directed diagnostic work-up; avoid starting corticosteroids before biopsy when feasible unless urgently indicated by the specialist.",
+    "disposition": "Urgent haematology referral; ED for acute deterioration or suspected sepsis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sarcomas",
+    "features": "A deep or enlarging soft-tissue mass, or persistent focal bone pain.",
+    "discriminator": "Sarcoma-specific histology from a planned biopsy.",
+    "tests": "MRI of the affected region and specialist-planned core biopsy.",
+    "expected": "Suspicious soft-tissue or bone lesion with sarcoma on histology.",
+    "management": "Refer before biopsy or excision so the biopsy tract can be planned by the sarcoma team.",
+    "disposition": "Urgent referral to a sarcoma service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignant spinal cord compression",
+    "features": "New progressive back pain with limb weakness, altered sensation or bladder dysfunction.",
+    "discriminator": "New neurological deficits in a person with known or suspected malignancy.",
+    "tests": "Emergency MRI spine.",
+    "expected": "Epidural tumour compressing the cord or cauda equina.",
+    "management": "Arrange emergency transfer; discuss immediate corticosteroids and spinal precautions with the receiving specialist team.",
+    "disposition": "ED immediately; call 000 for significant neurological deficit or inability to transfer safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever or acute illness after systemic anticancer treatment, sometimes without localising signs.",
+    "discriminator": "Recent myelosuppressive treatment with fever or clinical deterioration.",
+    "tests": "Urgent full blood count and blood cultures in hospital.",
+    "expected": "Neutropenia may be present; cultures may identify a pathogen but can be negative.",
+    "management": "Immediate ED transfer for empiric intravenous antibiotics under the local sepsis protocol; do not wait for blood results.",
+    "disposition": "ED immediately; call 000 if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Superior vena cava syndrome",
+    "features": "Facial or neck swelling, distended neck or chest veins and breathlessness.",
+    "discriminator": "Swelling and venous distension associated with obstruction of the superior vena cava.",
+    "tests": "Contrast-enhanced CT chest in hospital when appropriate.",
+    "expected": "Compression or thrombosis obstructing the superior vena cava.",
+    "management": "Urgent hospital assessment; management depends on airway status, cause and specialist advice.",
+    "disposition": "ED immediately; call 000 for stridor, severe breathlessness or altered consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Granulomatous disease",
+    "features": "Sarcoidosis or tuberculosis can produce lymphadenopathy or pulmonary lesions.",
+    "discriminator": "Granulomatous tissue findings and organism-directed testing help distinguish causes.",
+    "tests": "Biopsy with histology and mycobacterial testing when indicated.",
+    "expected": "Granulomas; tuberculosis testing may detect Mycobacterium tuberculosis.",
+    "management": "Arrange cause-specific specialist assessment; follow infection-control advice if pulmonary tuberculosis is suspected.",
+    "disposition": "Prompt respiratory or infectious diseases referral; same-day assessment if infectious tuberculosis is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cystic lesions",
+    "features": "An incidentally detected renal or ovarian fluid-containing lesion.",
+    "discriminator": "A simple cyst has characteristic benign imaging features; complex components require further assessment.",
+    "tests": "Site-appropriate ultrasound or other dedicated imaging.",
+    "expected": "A simple cyst shows a thin wall and fluid contents without solid components.",
+    "management": "Reassure for a confidently characterised simple cyst; investigate complex or symptomatic lesions.",
+    "disposition": "GP review after imaging; refer to urology or gynaecology if complex or concerning."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Autoimmune mimics",
+    "features": "Inflammatory bowel disease may cause bowel symptoms and inflammatory thickening that resemble colorectal cancer.",
+    "discriminator": "Distribution and biopsy findings support inflammatory bowel disease rather than malignancy.",
+    "tests": "Colonoscopy with biopsies when indicated.",
+    "expected": "Chronic inflammatory mucosal changes without malignancy in adequately sampled tissue.",
+    "management": "Arrange gastroenterology-directed treatment after diagnosis.",
+    "disposition": "Prompt gastroenterology referral; ED for severe bleeding or acute deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for an appropriate adult",
+    "route": "Oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "Short term pending pain review",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or regular heavy alcohol use",
+    "monitoring": "Pain relief and total paracetamol from all products; consider a lower dose when appropriate",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new significant weakness, inability to walk, stridor, severe breathlessness, major bleeding, collapse or rapidly worsening consciousness.",
+    "Go immediately to ED for new back pain with weakness, numbness or bladder or bowel changes.",
+    "After anticancer treatment, fever or sudden illness requires immediate contact with the treating service and ED assessment; do not wait for a blood test.",
+    "Facial or neck swelling with breathlessness needs immediate ED assessment."
+   ],
+   "amber": [
+    "Contact the GP or cancer team the same day for worsening pain, persistent vomiting, increasing confusion, reduced intake or rapidly changing symptoms.",
+    "Contact the GP promptly if a planned biopsy, result or specialist appointment has not been received."
+   ],
+   "green": [
+    "Arrange a GP review within 1 week to revisit the explanation, distress and specialist plan.",
+    "Keep a written list of questions and contact numbers; Cancer Council is available on 13 11 20."
+   ]
+  },
+  "pearls": [
+   "Read the original report: distinguish confirmed malignancy, suspicion, indeterminate findings and an inadequate sample.",
+   "Explain stage and prognosis only to the extent supported by current pathology and staging; PET uptake and tumour markers are not cancer-specific.",
+   "Check imaging–pathology concordance and track every pending result and referral.",
+   "ECOG describes function but does not alone determine treatment eligibility.",
+   "Use a professional interpreter when needed and offer a patient-chosen support person.",
+   "Offer early supportive and palliative care for symptoms alongside cancer-directed treatment.",
+   "Mesothelioma, neuroendocrine tumours, germ cell tumours and paraneoplastic syndromes need site- and pathology-directed specialist assessment.",
+   "Assess anaemia, hypothyroidism and depression on their own merits; do not assume fatigue or weight change is cancer progression."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Lymphoma or leukaemia, sarcomas",
+    "clue": "Use age-specific reference ranges and arrange prompt paediatric specialist assessment for concerning findings."
+   },
+   {
+    "variant": "Adult man",
+    "ddx": "Rare germ cell tumours",
+    "clue": "A testicular mass or mediastinal mass in a young man warrants testicular examination, ultrasound and urgent specialist assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Primary malignancy",
+    "clue": "Confirm pregnancy status and coordinate necessary imaging and treatment with obstetric and oncology teams; do not delay emergency care."
+   },
+   {
+    "variant": "Occupation involving asbestos exposure",
+    "ddx": "Mesothelioma",
+    "clue": "Pleural thickening or effusion with prior asbestos exposure warrants respiratory specialist assessment."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Granulomatous disease",
+    "clue": "A relevant tuberculosis exposure or origin history may change testing and infection-control needs."
+   }
+  ]
+ }
 }

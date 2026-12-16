@@ -735,6 +735,370 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Coagulopathy or senile/corticosteroid purpura mimicking non-accidental bruising, Spontaneous pathological fractures",
+   "clue": "Ask about anticoagulants, corticosteroids and low-trauma injury; assess bruising and bone pain without dismissing abuse.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Acute Sexual Assault within 72 Hours, Acute Non-Fatal Strangulation",
+   "clue": "Ask privately about safety; arrange urgent obstetric assessment after abdominal trauma or for bleeding, pain or reduced fetal movements.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you feel safe leaving the clinic today?",
+    "answers": [
+     {
+      "answer": "No, or I am in immediate danger",
+      "pointsTo": "Immediate safety assessment",
+      "why": "Arrange a private, accessible safety plan; call 000 for immediate danger."
+     },
+     {
+      "answer": "I want to go home",
+      "pointsTo": "Supported decision-making and harm reduction",
+      "why": "Explore safe contact and alternatives without assuming that dependence means incapacity."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone touched you sexually without your agreement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute Sexual Assault within 72 Hours",
+      "why": "Offer urgent sexual assault service assessment; HIV PEP is time-critical, and care remains available after 72 hours."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone put pressure on your neck or made it difficult to breathe?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute Non-Fatal Strangulation",
+      "why": "Urgent ED assessment is needed even if there are no visible marks."
+     }
+    ]
+   },
+   {
+    "q": "Are medicines ever withheld or given to make you sleep?",
+    "answers": [
+     {
+      "answer": "Extra medicine makes me hard to wake",
+      "pointsTo": "Intentional Toxic Overdose / Chemical Restraint",
+      "why": "Assess airway and breathing and arrange emergency transfer if significantly sedated."
+     },
+     {
+      "answer": "I choose not to take a medicine",
+      "pointsTo": "Medication non-adherence due to patient refusal rather than deliberate carer withholding",
+      "why": "Explore informed choice, adverse effects and accessible alternatives."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, electrolytes, urea and creatinine when clinically indicated",
+    "why": "Assess suspected infection, dehydration, renal injury or anaemia.",
+    "positive": "Leucocytosis, raised creatinine or electrolyte disturbance may support the relevant complication.",
+    "changes": "Severity guides urgent hospital care and fluid or medicine decisions; results do not establish neglect."
+   },
+   {
+    "test": "Targeted radiograph of a painful or tender site",
+    "why": "Assess suspected fracture.",
+    "positive": "A fracture is visible at the symptomatic site.",
+    "changes": "Immobilise and arrange fracture care; record the history without inferring the cause from imaging alone."
+   },
+   {
+    "test": "Non-contrast CT head in ED when head injury features warrant it",
+    "why": "Assess altered consciousness, focal deficit or other concerning head injury features.",
+    "positive": "Acute intracranial blood or another traumatic lesion.",
+    "changes": "Urgent hospital and neurosurgical management as indicated."
+   },
+   {
+    "test": "ECG and targeted drug testing when clinically indicated",
+    "why": "Assess suspected sedative or other medicine toxicity.",
+    "positive": "Drug-specific evidence or an ECG abnormality consistent with the exposure may be found.",
+    "changes": "Guides monitored care and toxicology advice; a negative routine screen does not exclude exposure."
+   },
+   {
+    "test": "Sexual assault service assessment with consented site-specific STI tests and forensic samples",
+    "why": "Assess exposure and offer evidence collection without making it a condition of treatment.",
+    "positive": "A site-specific nucleic acid test detects an organism, or forensic samples yield interpretable evidence.",
+    "changes": "Directs treatment and follow-up; initial negative STI tests do not exclude a recent exposure."
+   },
+   {
+    "test": "FBC, platelet count and coagulation studies for unexplained bruising",
+    "why": "Assess a possible bleeding disorder alongside medication review.",
+    "positive": "Thrombocytopenia or prolonged coagulation times may identify a bleeding tendency.",
+    "changes": "Directs further haematological assessment; normal results do not prove abuse."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Carer burnout leading to passive/unintentional neglect",
+    "features": "Missed meals, personal care or transfers in the setting of unmet support needs.",
+    "discriminator": "The carer describes being unable to provide required care; intent cannot be assumed from appearance alone.",
+    "tests": "Clinical assessment of care needs; targeted electrolytes, urea and creatinine if dehydrated.",
+    "expected": "Possible acute kidney injury or electrolyte disturbance if significant dehydration is present.",
+    "management": "With the patient's agreement, arrange replacement care, accessible respite and practical support; treat identified injuries or dehydration.",
+    "disposition": "Same-day hospital assessment if basic needs cannot safely be met; otherwise GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Self-neglect due to severe depression, cognitive decline, or executive dysfunction",
+    "features": "Difficulty initiating meals, hygiene or medicines when support is available.",
+    "discriminator": "Accessible assessment identifies low mood, cognitive change or difficulty planning tasks; self-neglect does not exclude abuse.",
+    "tests": "Clinical assessment of mood, cognition, suicide risk and decision-specific capacity.",
+    "expected": "Symptoms or functional deficits consistent with the identified disorder.",
+    "management": "Address the underlying disorder and organise supports chosen with the patient; use supported decision-making.",
+    "disposition": "Urgent mental health or ED assessment for imminent suicide risk; otherwise GP review within one week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication non-adherence due to patient refusal rather than deliberate carer withholding",
+    "features": "The patient reports declining a prescribed medicine, often because of adverse effects, difficulty swallowing or differing preferences.",
+    "discriminator": "The patient can describe their own reasons when asked privately using accessible communication.",
+    "tests": "Clinical diagnosis – no routine investigations required; check disease-specific tests if missed treatment poses risk.",
+    "expected": "A consistent account of the medicine decision and its reason.",
+    "management": "Discuss benefits, harms and accessible alternatives; respect an informed refusal and document the plan.",
+    "disposition": "GP review within one week, sooner if an essential medicine has been interrupted."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Spontaneous pathological fractures",
+    "features": "Focal bone pain or deformity after minimal trauma in a person with disuse osteopenia or prolonged corticosteroid exposure.",
+    "discriminator": "A low-trauma fracture may arise during routine movement or transfer.",
+    "tests": "Targeted plain radiograph of the painful site.",
+    "expected": "Fracture at the site of pain or tenderness.",
+    "management": "Immobilise, provide pain relief such as paracetamol 500 mg–1 g orally every 4–6 hours as needed, and assess bone health after acute treatment.",
+    "disposition": "Same-day ED or fracture service assessment; emergency transfer for deformity or neurovascular compromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ehlers-Danlos syndrome or rare connective tissue disorders",
+    "features": "Longstanding easy bruising with skin fragility or characteristic joint and skin findings.",
+    "discriminator": "A personal or family history of hypermobility, unusual scarring or tissue fragility supports a connective tissue disorder.",
+    "tests": "Clinical assessment; genetics assessment and testing where a specific inherited disorder is suspected.",
+    "expected": "Characteristic clinical features or a relevant pathogenic variant when testing is indicated.",
+    "management": "Protect fragile skin and joints and tailor care to the diagnosed subtype; continue a separate safeguarding assessment.",
+    "disposition": "Routine GP review and genetics or relevant specialty referral; urgent ED assessment for acute vascular symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Persecutory delusional disorder",
+    "features": "A persistent persecutory belief accompanied by other evidence of a fixed delusion.",
+    "discriminator": "A thorough independent assessment supports a fixed belief not explained by available evidence or cultural context; a disclosure alone is not evidence of delusion.",
+    "tests": "Clinical mental health assessment; investigate medical causes if presentation is acute or atypical.",
+    "expected": "Assessment findings consistent with a delusional disorder.",
+    "management": "Offer psychiatric assessment and supportive care while independently evaluating the person's safety and the allegation.",
+    "disposition": "Urgent mental health or ED assessment for imminent risk; otherwise arrange GP and psychiatry follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Non-Fatal Strangulation",
+    "features": "Neck pressure with voice change, swallowing pain, breathing difficulty, neck pain or neurological symptoms.",
+    "discriminator": "A history of neck compression is important even with no visible injury.",
+    "tests": "Urgent ED clinical assessment; CT angiography of the neck when indicated by the hospital assessment.",
+    "expected": "Possible vascular injury or other neck injury; imaging and examination may be normal.",
+    "management": "Call 000 for airway compromise or neurological symptoms; do not delay transfer for GP investigations.",
+    "disposition": "Same-day ED assessment, with emergency ambulance if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Sexual Assault within 72 Hours",
+    "features": "Unwanted sexual contact or penetration, with or without genital injury.",
+    "discriminator": "The person's account establishes the need for supportive care; normal examination does not exclude assault.",
+    "tests": "Offer specialist forensic assessment and consented, exposure-directed STI and pregnancy tests.",
+    "expected": "Injury, infection or forensic findings may be present, but can be absent.",
+    "management": "Offer urgent sexual assault service care, HIV PEP assessment within 72 hours, and emergency contraception when pregnancy is possible; ulipristal acetate 30 mg orally once may be suitable within 120 hours.",
+    "disposition": "Same-day sexual assault service or ED; offer care and follow-up even when more than 72 hours have passed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intentional Toxic Overdose / Chemical Restraint",
+    "features": "Unexpected drowsiness, confusion or respiratory depression after medicines administered by another person.",
+    "discriminator": "A temporal relationship to administration or a discrepancy between the prescribed and administered medicines raises concern.",
+    "tests": "Clinical assessment, ECG and targeted drug levels when available and relevant.",
+    "expected": "Reduced respiratory rate, drug-specific level or ECG abnormality may be present; routine toxicology may be negative.",
+    "management": "Support airway and breathing; call 000 if difficult to rouse or breathing abnormally. Bring medicine packaging and seek Poisons Information Centre advice on 13 11 26.",
+    "disposition": "Immediate ED assessment for suspected significant overdose or sedation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Accidental trauma secondary to neuromuscular disability",
+    "features": "Bruises or injury following a fall, spasm or difficult transfer.",
+    "discriminator": "The patient's own account, injury site and functional assessment may identify a plausible accidental mechanism; this does not exclude concurrent abuse.",
+    "tests": "Clinical assessment; targeted radiograph if focal bone tenderness or deformity.",
+    "expected": "A fracture may be visible at a symptomatic site.",
+    "management": "Treat injury and arrange an independent falls and transfer assessment; paracetamol 500 mg–1 g orally every 4–6 hours as needed for pain.",
+    "disposition": "Same-day ED or fracture service for suspected fracture; otherwise GP review within one week."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coagulopathy or senile/corticosteroid purpura mimicking non-accidental bruising",
+    "features": "Easy bruising, spontaneous bleeding or fragile skin, sometimes with anticoagulant or corticosteroid exposure.",
+    "discriminator": "A bleeding history, medicine exposure and purpura on sun-exposed skin may suggest a bleeding tendency.",
+    "tests": "FBC, platelet count and coagulation studies guided by the history.",
+    "expected": "Low platelets or abnormal coagulation may occur with a coagulopathy; tests may be normal in skin fragility.",
+    "management": "Review contributing medicines and treat the identified bleeding disorder; do not dismiss a separate disclosure of harm.",
+    "disposition": "Urgent ED for major bleeding; otherwise GP review within one week and haematology referral if indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Financial exploitation and coercive control",
+    "features": "Restricted access to money, communication, visitors or disability equipment, with threats of abandonment or institutionalisation.",
+    "discriminator": "The patient describes another person controlling choices or resources against their wishes.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Private, accessible discussion identifies specific restrictions or threats.",
+    "management": "Offer a confidential safety plan and independent disability advocacy; discuss reporting options and confidentiality limits.",
+    "disposition": "Arrange safe GP contact within 24–48 hours; call 000 for immediate danger."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review ongoing pain",
+    "adverse": "Hepatotoxicity in overdose; occasional nausea or rash.",
+    "contraindications": "Hypersensitivity; use specialist advice in severe hepatic impairment.",
+    "monitoring": "Pain relief and total daily intake; consider a lower maximum in low body weight, malnutrition or liver disease.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ulipristal acetate",
+    "dose": "30 mg",
+    "route": "Oral",
+    "frequency": "Once, as soon as possible within 120 hours of intercourse",
+    "duration": "Single dose",
+    "adverse": "Nausea, headache and menstrual changes.",
+    "contraindications": "Hypersensitivity; assess pregnancy, severe asthma and interacting medicines before use.",
+    "monitoring": "Discuss pregnancy testing and ongoing contraception; defer starting or restarting progestogen-containing contraception for 5 days.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, serious threat, abnormal breathing, inability to wake, collapse or new neurological symptoms.",
+    "Arrange immediate ED assessment after neck compression; absence of marks does not exclude injury.",
+    "Urgent ED assessment for severe head injury symptoms, severe dehydration, a rapidly worsening wound or suspected sepsis.",
+    "Offer same-day sexual assault care; do not delay HIV PEP assessment when exposure was within 72 hours."
+   ],
+   "amber": [
+    "Arrange same-day assessment if medicines, food, water, toileting assistance or essential equipment are being withheld.",
+    "Review within 24–48 hours using a contact method the patient confirms is safe.",
+    "Escalate promptly for increasing wound pain, redness, fever, worsening bruising or new functional decline."
+   ],
+   "green": [
+    "Agree on a safe way to contact the practice and an independent trusted person or advocate.",
+    "Offer 1800RESPECT on 1800 737 732 and the National Disability Abuse and Neglect Hotline on 1800 880 052 if safe to access.",
+    "Reassess safety, care arrangements and the patient's priorities at follow-up."
+   ]
+  },
+  "pearls": [
+   "See the patient privately using their preferred communication aid and an independent interpreter or supporter where needed.",
+   "Presume capacity; support each decision and assess capacity for that specific decision if there is a concern. Do not automatically exclude a patient with capacity from deciding where to go.",
+   "Document the patient's words verbatim, objective findings and consent; photographs and forensic examination require consent and should not delay care.",
+   "Abuse can coexist with accidental injury, a bleeding disorder, mental illness or carer exhaustion. Do not use unvalidated injury-pattern accuracy estimates to prove or exclude it.",
+   "Reporting duties and adult safeguarding pathways vary by jurisdiction and role. NDIS provider reportable-incident obligations do not automatically make every GP a mandatory reporter; seek local advice and discuss confidentiality limits.",
+   "Albumin is affected by inflammation and is not a stand-alone measure of nutritional neglect; routine drug screens do not reliably identify all sedatives."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Coagulopathy or senile/corticosteroid purpura mimicking non-accidental bruising, Spontaneous pathological fractures",
+    "clue": "Ask about anticoagulants, corticosteroids and low-trauma injury; assess bruising and bone pain without dismissing abuse."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Acute Sexual Assault within 72 Hours, Acute Non-Fatal Strangulation",
+    "clue": "Ask privately about safety; arrange urgent obstetric assessment after abdominal trauma or for bleeding, pain or reduced fetal movements."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe here and safe to leave today? What might happen if your carer learns we spoke privately?",
+    "why": "Identifies immediate danger and safe consultation options."
+   },
+   {
+    "area": "Communication",
+    "q": "How would you like us to communicate, and would an independent interpreter, communication aid or advocate help?",
+    "why": "Supports the patient's own account and choices."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the mistreatment or difficulty with care start, and has it become more frequent or severe?",
+    "why": "Identifies escalation and recent changes."
+   },
+   {
+    "area": "Physical harm",
+    "q": "Has anyone hit, pinched, shaken, burned, restrained or handled you roughly? Where does it hurt and when did it happen?",
+    "why": "Guides injury examination and urgent treatment."
+   },
+   {
+    "area": "Neck compression",
+    "q": "Has anyone pressed on your neck or stopped you breathing? Have you noticed voice change, pain swallowing or weakness?",
+    "why": "Identifies potentially serious strangulation complications."
+   },
+   {
+    "area": "Sexual safety",
+    "q": "Has anyone touched your private areas or done anything sexual that you did not want? If so, when was the most recent contact?",
+    "why": "Guides time-sensitive care and consented forensic options."
+   },
+   {
+    "area": "Basic care",
+    "q": "Are you ever left without food, water, toileting help, repositioning or help getting out of bed? For how long?",
+    "why": "Identifies immediate unmet needs and risk of dehydration or pressure injury."
+   },
+   {
+    "area": "Skin and infection",
+    "q": "Do you have sore areas, wounds, fever or increasing pain, and can someone help you check your skin?",
+    "why": "Identifies pressure injury and possible infection."
+   },
+   {
+    "area": "Medicines",
+    "q": "Who gives you your medicines? Have any been withheld, changed or given to make you sleep, and what happened afterwards?",
+    "why": "Identifies interrupted treatment or possible chemical restraint."
+   },
+   {
+    "area": "Control and threats",
+    "q": "Does anyone restrict your phone, mobility aids, visitors or choices, or threaten to abandon or move you if you disagree?",
+    "why": "Identifies coercive control and barriers to safety."
+   },
+   {
+    "area": "Money and documents",
+    "q": "Who controls your bank card, pension, identification and support funding, and can you access them when you choose?",
+    "why": "Identifies financial exploitation and practical barriers to leaving."
+   },
+   {
+    "area": "Impact and mental health",
+    "q": "How is this affecting your sleep, mood and daily life? Have you felt so trapped that you thought about harming yourself?",
+    "why": "Assesses distress and immediate suicide risk."
+   },
+   {
+    "area": "Alternative explanations",
+    "q": "Have you had falls, spasms, easy bruising, bleeding or medication side effects that might also explain an injury?",
+    "why": "Identifies treatable contributors without dismissing the disclosure."
+   },
+   {
+    "area": "Supports and preferences",
+    "q": "What would you like to happen next, who can we safely contact, and what accessible care or accommodation would you need?",
+    "why": "Builds a practical safety plan around the patient's decisions."
+   }
+  ]
+ }
 }

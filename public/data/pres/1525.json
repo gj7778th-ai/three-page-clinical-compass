@@ -638,5 +638,374 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Sepsis",
+   "clue": "Poor feeding, lethargy or abnormal temperature can be subtle; seek urgent paediatric or retrieval advice if serious infection is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Testicular torsion",
+   "clue": "Ask privately about sudden testicular pain; arrange immediate surgical assessment if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Ectopic pregnancy",
+   "clue": "For pregnancy possibility with pain, bleeding or syncope, offer hCG testing and arrange urgent assessment without waiting for an unavailable test.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis, Acute coronary syndrome",
+   "clue": "New confusion, functional decline, breathlessness or unexplained fatigue can be the presenting feature.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the symptoms start, and are they worsening?",
+    "answers": [
+     {
+      "answer": "Sudden onset or rapidly worsening",
+      "pointsTo": "Possible time-critical illness",
+      "why": "The patient may deteriorate before a deferred test and report."
+     },
+     {
+      "answer": "Stable or improving",
+      "pointsTo": "Possible planned deferral",
+      "why": "Stability helps only if dangerous diagnoses and the complete testing interval are considered."
+     }
+    ]
+   },
+   {
+    "q": "Is there collapse, confusion, severe breathlessness, bleeding or new weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency assessment and retrieval",
+      "why": "These can indicate shock, stroke or other immediately dangerous illness."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, and do you have abdominal pain, bleeding or faintness?",
+    "answers": [
+     {
+      "answer": "Pregnancy possible with any of these symptoms",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Rupture can cause life-threatening haemorrhage; do not defer assessment."
+     }
+    ]
+   },
+   {
+    "q": "When can the investigation actually be performed, reported and acted on?",
+    "answers": [
+     {
+      "answer": "Appointment, report or response time uncertain",
+      "pointsTo": "Unsafe or unresolved deferral",
+      "why": "The relevant interval extends until the result is reviewed and acted upon."
+     }
+    ]
+   },
+   {
+    "q": "Can you travel safely and obtain help if you deteriorate?",
+    "answers": [
+     {
+      "answer": "No reliable transport, communication or required support",
+      "pointsTo": "Senior advice and alternative assessment or transfer",
+      "why": "A clinically stable patient may still be unable to implement a safe plan."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Investigation",
+    "q": "What investigation was recommended, by whom, and what clinical question is it intended to answer?",
+    "why": "Clarifies whether the proposed test addresses the suspected condition."
+   },
+   {
+    "area": "Onset",
+    "q": "When did the symptom begin, was onset sudden, and when were you last definitely well?",
+    "why": "Identifies time-critical onset and potential treatment windows."
+   },
+   {
+    "area": "Course",
+    "q": "Has it been constant, recurrent, improving or progressively worsening? What has changed today?",
+    "why": "Deterioration may make waiting unsafe."
+   },
+   {
+    "area": "Character",
+    "q": "Where is the main symptom, what does it feel like, how severe is it, and does pain spread anywhere?",
+    "why": "Directs examination and identifies condition-specific patterns."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does exertion, breathing, movement, food, position or rest alter it?",
+    "why": "Helps distinguish relevant cardiac, respiratory, abdominal and musculoskeletal causes."
+   },
+   {
+    "area": "Emergency features",
+    "q": "Have you fainted, become confused, had new weakness or speech change, severe breathlessness, chest pain or significant bleeding?",
+    "why": "Identifies features requiring immediate assessment."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever or rigors, cough, painful urination, flank pain, reduced urine or a suspected wound infection?",
+    "why": "Identifies possible infection source and systemic illness."
+   },
+   {
+    "area": "Abdominal and reproductive",
+    "q": "Have you had abdominal pain, vomiting, vaginal bleeding or testicular pain? Could pregnancy be possible?",
+    "why": "Identifies possible ectopic pregnancy, torsion or acute abdominal disease."
+   },
+   {
+    "area": "Function",
+    "q": "Can you drink, pass urine, walk and manage usual activities? What is different from your normal function?",
+    "why": "Assesses severity and ability to undertake travel."
+   },
+   {
+    "area": "Medicines and vulnerability",
+    "q": "What medicines and allergies do you have, including anticoagulants or diabetes medicines? Are you immunosuppressed or pregnant?",
+    "why": "Changes the risks of deterioration, bleeding and treatment."
+   },
+   {
+    "area": "Exposure",
+    "q": "Has there been recent injury, surgery, infection, travel or another exposure relevant to these symptoms?",
+    "why": "Identifies relevant injury, infection and thromboembolic risks."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "When and where can testing and reporting occur, how will you travel, and can you call for help? What support or cultural, language or cost needs matter to you?",
+    "why": "Tests whether the complete plan is feasible and acceptable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Observations and bedside glucose",
+    "why": "Assess physiological stability and identify a reversible cause of altered behaviour or focal symptoms.",
+    "positive": "Glucose below 4.0 mmol/L indicates hypoglycaemia; abnormal observations are interpreted against age, baseline and local escalation criteria.",
+    "changes": "Treat hypoglycaemia promptly; escalate instability without waiting for other tests."
+   },
+   {
+    "test": "ECG",
+    "why": "Investigate symptoms suggestive of acute coronary syndrome or another cardiac problem.",
+    "positive": "ST-segment elevation in a compatible presentation suggests acute coronary occlusion.",
+    "changes": "Seek immediate emergency advice and transfer; a normal initial ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Urine or serum hCG",
+    "why": "Assess pregnancy possibility when the result affects urgency, imaging or treatment.",
+    "positive": "Detectable hCG supports pregnancy but does not establish its location.",
+    "changes": "Pain or bleeding with pregnancy possible requires urgent ectopic assessment; an early negative urine test does not reliably exclude it."
+   },
+   {
+    "test": "Focused point-of-care ultrasound",
+    "why": "A trained operator may answer a specific question when the result can inform immediate care.",
+    "positive": "Free intraperitoneal fluid in a shocked patient suggests possible haemorrhage.",
+    "changes": "Expedite emergency assessment; a negative or indeterminate scan does not exclude serious disease."
+   },
+   {
+    "test": "Definitive investigation and report",
+    "why": "Resolve the specific diagnostic question using a test appropriate to the presentation.",
+    "positive": "Depends on the suspected condition and the test selected.",
+    "changes": "Confirm the appointment, report deadline and named result owner; arrange alternative assessment if these cannot be secured."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal pain or minor soft-tissue injury",
+    "features": "Local pain after strain or minor injury, reproduced by movement or palpation.",
+    "discriminator": "Focal soft-tissue tenderness with preserved limb perfusion and function supports a minor injury when serious injury has been excluded.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised tenderness consistent with the injury.",
+    "management": "Relative rest and gradual return to activity; consider paracetamol for pain.",
+    "disposition": "GP review if not improving within the agreed interval or earlier for worsening pain or loss of function."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncomplicated viral respiratory illness",
+    "features": "Rhinorrhoea, sore throat and cough with a mild, self-limiting course.",
+    "discriminator": "Upper respiratory symptoms without respiratory distress or focal chest findings support an uncomplicated illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Upper respiratory symptoms without signs of severe lower respiratory illness.",
+    "management": "Fluids and symptomatic care; consider paracetamol for discomfort.",
+    "disposition": "GP review if not improving within the agreed interval; urgent reassessment for breathlessness or deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncomplicated urinary tract infection",
+    "features": "Dysuria and urinary frequency without flank pain or systemic illness.",
+    "discriminator": "Lower urinary symptoms in a clinically stable patient without features of upper tract infection.",
+    "tests": "Urine microscopy and culture when indicated.",
+    "expected": "Pyuria and growth of a urinary pathogen support infection.",
+    "management": "Use an appropriate antibiotic according to current Australian guidance, local resistance and patient factors.",
+    "disposition": "GP review if not improving within 48 hours or earlier for fever, flank pain or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia",
+    "features": "Cough, fever, pleuritic pain or breathlessness, with focal chest signs.",
+    "discriminator": "Focal crackles or bronchial breathing in a compatible illness suggest lung consolidation.",
+    "tests": "Chest X-ray when indicated.",
+    "expected": "New focal air-space opacity supports pneumonia.",
+    "management": "Give condition-appropriate antibiotics according to current guidance and severity; provide oxygen if indicated under local protocol.",
+    "disposition": "Same-day clinical assessment; ED or retrieval for hypoxaemia, instability or inability to manage safely at home."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Appendicitis",
+    "features": "Progressive abdominal pain, often migrating to the right lower abdomen, with anorexia or vomiting.",
+    "discriminator": "Localised right lower abdominal tenderness or peritonism raises suspicion.",
+    "tests": "Clinical assessment and appropriate abdominal imaging at the receiving hospital.",
+    "expected": "Imaging may show an inflamed appendix with surrounding inflammatory change.",
+    "management": "Keep nil by mouth, provide analgesia and arrange urgent surgical discussion.",
+    "disposition": "ED and surgical assessment now; do not defer if appendicitis is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Aortic dissection",
+    "features": "Abrupt severe chest or back pain, sometimes with syncope or a neurological deficit.",
+    "discriminator": "Pain maximal at onset with pulse or blood-pressure asymmetry raises suspicion.",
+    "tests": "CT angiography at an appropriate receiving hospital.",
+    "expected": "An intimal flap and separate aortic lumens support the diagnosis.",
+    "management": "Arrange immediate emergency consultation; manage pain and haemodynamics under specialist advice.",
+    "disposition": "Immediate ED transfer or retrieval; do not wait locally for imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute stroke",
+    "features": "Sudden unilateral weakness, facial droop, speech disturbance or other focal neurological deficit.",
+    "discriminator": "A new focal deficit with a known last-well time requires a time-critical stroke pathway.",
+    "tests": "Bedside glucose and urgent brain imaging at the receiving hospital.",
+    "expected": "Brain imaging may show haemorrhage or ischaemic changes; early imaging can be normal in ischaemic stroke.",
+    "management": "Record last known well, check glucose and contact the stroke or emergency service immediately.",
+    "disposition": "Call 000 or activate local retrieval now; do not defer imaging for routine travel."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Testicular torsion",
+    "features": "Sudden severe unilateral testicular pain, often with nausea or vomiting.",
+    "discriminator": "A high-riding or abnormally oriented tender testis raises suspicion.",
+    "tests": "Urgent surgical assessment; Doppler ultrasound only if it will not delay definitive care.",
+    "expected": "Reduced or absent intratesticular blood flow supports torsion.",
+    "management": "Provide analgesia and keep nil by mouth while arranging urgent surgical consultation.",
+    "disposition": "Immediate ED transfer and surgical assessment; do not wait for ultrasound when suspicion is high."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, altered mental state, poor perfusion or abnormal observations.",
+    "discriminator": "New organ dysfunction or shock in the setting of infection is concerning, even without fever.",
+    "tests": "Observations, lactate and blood cultures when available without delaying treatment.",
+    "expected": "Raised lactate may indicate impaired perfusion; blood cultures may identify a pathogen.",
+    "management": "Start the local sepsis pathway, including timely antibiotics and fluid resuscitation as indicated.",
+    "disposition": "Immediate emergency consultation and transfer or retrieval when sepsis is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome",
+    "features": "May present with epigastric discomfort, breathlessness, nausea or unexplained fatigue.",
+    "discriminator": "New symptoms with exertional worsening or associated diaphoresis warrant cardiac assessment even without typical chest pain.",
+    "tests": "ECG and serial troponin according to the receiving service's pathway.",
+    "expected": "New ischaemic ECG changes or a troponin rise or fall supports myocardial injury in the appropriate context.",
+    "management": "Contact emergency services and provide acute coronary syndrome treatment under local protocol.",
+    "disposition": "Immediate ED assessment or retrieval; a normal initial ECG or single troponin does not exclude it."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Ectopic pregnancy",
+    "features": "Abdominal pain, vaginal bleeding, shoulder-tip pain or syncope when pregnancy is possible.",
+    "discriminator": "Unilateral pain or collapse with pregnancy possible raises concern for ectopic pregnancy and haemorrhage.",
+    "tests": "Urine or serum hCG and urgent pelvic ultrasound at an appropriate service.",
+    "expected": "A positive hCG with an adnexal pregnancy or free pelvic fluid supports the diagnosis.",
+    "management": "Arrange immediate gynaecological or emergency consultation; establish IV access and resuscitate under local protocol if unstable.",
+    "disposition": "Immediate ED transfer or retrieval; do not defer because early urine hCG is negative."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, altered behaviour, confusion or focal neurological symptoms.",
+    "discriminator": "Bedside glucose below 4.0 mmol/L identifies hypoglycaemia.",
+    "tests": "Immediate bedside blood glucose.",
+    "expected": "Blood glucose below 4.0 mmol/L.",
+    "management": "If alert and able to swallow, give glucose 15 g orally and recheck glucose after 15 minutes; use the local emergency protocol if unable to swallow safely.",
+    "disposition": "Urgent clinical reassessment; ED or retrieval for persistent symptoms, recurrent hypoglycaemia or inability to maintain safe glucose."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500–1000 mg; maximum 4 g in 24 hours. Individualise the maximum for low body weight or liver risk.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Shortest period needed",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; use caution with liver disease, malnutrition or low body weight.",
+    "monitoring": "Check total intake from all products; monitor INR if used regularly with warfarin.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Glucose",
+    "dose": "15 g for a conscious person able to swallow safely",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes and repeat according to the local hypoglycaemia protocol if still low.",
+    "duration": "Until hypoglycaemia is corrected and a continuing source of carbohydrate is arranged",
+    "adverse": "Aspiration risk if given to a person unable to swallow safely.",
+    "contraindications": "Do not give orally if consciousness or swallowing is impaired.",
+    "monitoring": "Repeat bedside glucose and assess clinical response.",
+    "source": "RACGP guidance on management of type 2 diabetes"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or activate the local retrieval pathway for collapse, new confusion, severe breathlessness, chest pain, new focal weakness, uncontrolled bleeding or rapidly worsening severe pain.",
+    "Do not wait for an unavailable investigation when a time-critical diagnosis is plausible; contact emergency or retrieval services."
+   ],
+   "amber": [
+    "Arrange urgent reassessment the same day for new fever, persistent vomiting, reduced urine output or worsening symptoms.",
+    "If transport, the appointment or the result is not confirmed by the agreed deadline, contact the responsible clinician that day."
+   ],
+   "green": [
+    "For an agreed deferral, keep the written test location, appointment, result-review deadline, contact details and contingency plan accessible.",
+    "Use teach-back to confirm the patient knows when to seek help and who will communicate the result."
+   ]
+  },
+  "pearls": [
+   "Judge safety over the entire interval until the test is performed, reported and acted upon—not just travel time.",
+   "A normal initial ECG, limited point-of-care test or negative focused scan does not necessarily exclude serious disease.",
+   "When clinical risk or logistics remain uncertain, seek senior or retrieval advice and arrange supervised assessment if safety cannot be established.",
+   "The matrix illustrates selected existing differentials; retain the other conditions on the sheet and assess them according to the actual presentation.",
+   "Document a named clinician responsible for tracking attendance, the result, patient notification and closure of the investigation loop."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Sepsis",
+    "clue": "Poor feeding, lethargy or abnormal temperature can be subtle; seek urgent paediatric or retrieval advice if serious infection is suspected."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Testicular torsion",
+    "clue": "Ask privately about sudden testicular pain; arrange immediate surgical assessment if suspected."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Ectopic pregnancy",
+    "clue": "For pregnancy possibility with pain, bleeding or syncope, offer hCG testing and arrange urgent assessment without waiting for an unavailable test."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis, Acute coronary syndrome",
+    "clue": "New confusion, functional decline, breathlessness or unexplained fatigue can be the presenting feature."
+   }
+  ]
+ }
 }

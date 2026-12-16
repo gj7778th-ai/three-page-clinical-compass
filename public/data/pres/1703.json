@@ -527,5 +527,295 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What were you told about the test and its result?",
+    "answers": [
+     {
+      "answer": "The test was done, but I never received the result.",
+      "pointsTo": "Test or result process failure",
+      "why": "The result may not have been received, reviewed or communicated."
+     }
+    ]
+   },
+   {
+    "q": "What happened after the referral was made?",
+    "answers": [
+     {
+      "answer": "I never received an appointment.",
+      "pointsTo": "Referral or follow-up failure",
+      "why": "An order does not confirm receipt, triage or attendance."
+     }
+    ]
+   },
+   {
+    "q": "Did your symptoms or findings change over time?",
+    "answers": [
+     {
+      "answer": "They became clearer or different at later visits.",
+      "pointsTo": "Disease evolution or initial diagnostic uncertainty",
+      "why": "The information available at each decision point may have differed."
+     }
+    ]
+   },
+   {
+    "q": "Is there anything about your health or safety that needs attention today?",
+    "answers": [
+     {
+      "answer": "I have worsening symptoms or feel unsafe.",
+      "pointsTo": "Unaddressed current clinical or mental health safety risk",
+      "why": "Immediate care must not wait for the incident review."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Chronological clinical record review",
+    "why": "Compare the patient's account with contemporaneous notes, test requests, results and correspondence.",
+    "positive": "A dated gap, discrepancy or undocumented action is identified.",
+    "changes": "Clarify uncertainty, assign outstanding actions and consider a governed incident review."
+   },
+   {
+    "test": "Result and referral audit trails",
+    "why": "Check completion, receipt, review, communication and follow-up.",
+    "positive": "A result or referral has an uncompleted step or no documented owner.",
+    "changes": "Assess urgency, contact the relevant service and close the loop."
+   },
+   {
+    "test": "Current condition-specific assessment and investigations",
+    "why": "Identify current harm or unmet treatment needs; tests depend on the diagnosed condition and symptoms.",
+    "positive": "Condition-specific evidence of deterioration or an untreated problem.",
+    "changes": "Arrange treatment or urgent referral according to the finding."
+   },
+   {
+    "test": "Governed incident analysis",
+    "why": "Examine contributing factors using information available at the time, without hindsight bias.",
+    "positive": "A verified process gap or contributing system factor.",
+    "changes": "Assign corrective actions, monitor them and update the patient."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Diagnostic reasoning failure",
+    "features": "A working diagnosis was retained despite new, conflicting information.",
+    "discriminator": "The record shows relevant evidence was not incorporated into reassessment.",
+    "tests": "Chronological review of consultation notes and available findings.",
+    "expected": "Documented competing clues or changes not addressed in the reasoning.",
+    "management": "Reassess the current diagnosis; examine contributing factors without assuming fault.",
+    "disposition": "Assign a treating clinician now; discuss review findings at the agreed update within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Test or result process failure",
+    "features": "A test was not ordered, completed, received, reviewed, communicated or acted on; an incidental abnormality may lack follow-up.",
+    "discriminator": "The result-handling chain has a missing or delayed step.",
+    "tests": "Request, laboratory and practice inbox audit trails.",
+    "expected": "An outstanding result or abnormal finding without documented action.",
+    "management": "Obtain and assess the result, inform the patient and assign an owner for action.",
+    "disposition": "Act immediately on a critical result; otherwise set a clinically appropriate review date and track completion."
+   },
+   {
+    "tier": "common",
+    "condition": "Referral or follow-up failure",
+    "features": "A referral or planned review did not lead to the intended assessment.",
+    "discriminator": "Receipt, triage, appointment or follow-up cannot be confirmed.",
+    "tests": "Referral correspondence and receiving-service confirmation.",
+    "expected": "An unsent, unreceived, untriaged or uncompleted referral.",
+    "management": "With consent, contact the service, resend or redirect the referral and track its progress.",
+    "disposition": "Refer with urgency determined by current clinical need; confirm the appointment and agree on GP follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Handover or record-linkage failure",
+    "features": "Information failed to reach the clinician responsible across services, clinicians or patient identifiers.",
+    "discriminator": "A result or plan exists in one record but is absent from the receiving record.",
+    "tests": "Compare identifiers, correspondence and handover records across services.",
+    "expected": "A mismatched record, missing handover or unclear responsibility.",
+    "management": "Verify identity, share the relevant information with consent and assign a named clinician.",
+    "disposition": "Arrange GP review according to clinical urgency; promptly escalate significant linkage failures to governance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Access barriers",
+    "features": "The patient could not readily obtain testing, appointments or follow-up because of cost, transport, availability, language, disability, cultural safety or digital access.",
+    "discriminator": "The patient identifies a specific barrier at a particular step.",
+    "tests": "Patient account and appointment or service records.",
+    "expected": "A documented or reported access barrier associated with an incomplete step.",
+    "management": "Offer practical alternatives, an interpreter or support service as appropriate; do not assume the patient caused the delay.",
+    "disposition": "Arrange an accessible care pathway and agree on a date to confirm access."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Technical, specimen, imaging or laboratory error",
+    "features": "A test result may have been affected by specimen, technical or interpretive limitations, including a false-negative result.",
+    "discriminator": "The result conflicts with later findings or a laboratory or imaging discrepancy is identified.",
+    "tests": "Review the report, specimen details and, where appropriate, request laboratory or radiology review.",
+    "expected": "A documented limitation, discrepancy or error; an initial false-negative result may have no identifiable technical cause.",
+    "management": "Discuss with the relevant service and arrange repeat or alternative testing only if clinically indicated.",
+    "disposition": "Review according to current clinical urgency; escalate a confirmed significant error through governance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Failure to recognise a medication adverse effect",
+    "features": "Symptoms developed or changed after a medicine was started or changed.",
+    "discriminator": "The timing and known effects of the medicine support a possible association.",
+    "tests": "Medication reconciliation and review of the prescribing and symptom timeline.",
+    "expected": "A plausible temporal relationship or documented adverse effect.",
+    "management": "Review the suspected medicine and alternatives with the prescriber; do not stop essential treatment without an individualised plan.",
+    "disposition": "Review promptly according to severity; ED for a severe acute reaction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serious information-system failure affecting multiple patients",
+    "features": "Results, referrals or recalls may be missing for more than one patient.",
+    "discriminator": "The same interface or workflow failure recurs across records.",
+    "tests": "Governance-led interface and affected-patient audit.",
+    "expected": "A reproducible failure or a defined group of unprocessed items.",
+    "management": "Activate the local incident response, establish a safe workaround and identify affected patients.",
+    "disposition": "Escalate immediately to practice leadership and clinical governance; contact affected patients according to clinical urgency."
+   },
+   {
+    "tier": "rare",
+    "condition": "Deliberate record alteration or concealment",
+    "features": "A record contains an unexplained discrepancy that may warrant investigation.",
+    "discriminator": "An audit trail suggests an unattributed or inappropriate change; discrepancy alone does not establish intent.",
+    "tests": "Preserved original records and authorised audit-log review.",
+    "expected": "A verifiable unexplained alteration or concealment, if present.",
+    "management": "Preserve records, avoid speculation and seek governance and MDO advice.",
+    "disposition": "Escalate promptly to practice leadership under local policy; maintain the patient's clinical follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unaddressed current clinical or mental health safety risk",
+    "features": "New or worsening illness, an urgent unmet treatment need, or concern about immediate personal safety.",
+    "discriminator": "The patient needs assessment or protection now, independently of the cause of the delay.",
+    "tests": "Urgent clinical assessment and, when indicated, direct individualised safety assessment; investigations depend on current symptoms.",
+    "expected": "Evidence of deterioration, an urgent untreated problem or immediate safety risk.",
+    "management": "Arrange immediate care and support; do not leave a person at imminent suicide risk alone.",
+    "disposition": "Call 000 for an immediate threat to life or imminent suicide risk; otherwise arrange same-day assessment when urgent."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Disease evolution or initial diagnostic uncertainty",
+    "features": "An unusual disease or presentation may initially have had nonspecific findings or nondiagnostic investigations.",
+    "discriminator": "The diagnosis became apparent later, despite an appropriate initial assessment and follow-up plan.",
+    "tests": "Compare symptoms, findings, investigations and safety-net advice at each consultation.",
+    "expected": "Later emergence of diagnostic evidence that was absent or inconclusive earlier.",
+    "management": "Explain what was known and uncertain at each stage; assess the contemporaneous follow-up plan without assuming either error or its absence.",
+    "disposition": "Coordinate current condition-specific care and provide an update on the review within 1–2 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparent test or referral completion",
+    "features": "A test or referral is documented as ordered, but the later steps remain uncertain.",
+    "discriminator": "An order alone does not prove completion, communication or action.",
+    "tests": "Check provider receipt, completion, result communication and documented follow-up.",
+    "expected": "An order is present but one or more downstream steps cannot be confirmed.",
+    "management": "Verify each step with the relevant service and patient; assign ownership of any outstanding action.",
+    "disposition": "Act according to the clinical urgency of the outstanding item and confirm closure with the patient."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for an immediate threat to life or imminent suicide risk; do not leave the person alone while arranging help."
+   ],
+   "amber": [
+    "Arrange same-day assessment for concerning new or worsening symptoms, an outstanding urgent result or an urgent treatment need.",
+    "Contact the practice within 24 hours if a promised urgent action has not occurred or distress is worsening; use after-hours care or ED according to urgency."
+   ],
+   "green": [
+    "Agree on a named contact, written action list and first update within 1–2 weeks, or sooner if needed.",
+    "Do not wait for the incident review to seek care for a new concern."
+   ]
+  },
+  "pearls": [
+   "Listen to the patient's account, acknowledge the impact and apologise sincerely; explain known facts and uncertainty without blame.",
+   "Review what was knowable at each decision point. Delay alone does not establish negligence.",
+   "Preserve contemporaneous records; make any correction as a dated, attributable addendum.",
+   "Notify practice leadership and the MDO promptly for a significant incident. Seek jurisdiction-specific advice on reporting, privacy, record access and apology protections; do not promise legal immunity or privilege.",
+   "Offer a private meeting, qualified interpreter, support person and accessible information. Obtain consent before sharing information.",
+   "Use the Australian Open Disclosure Framework and local policy; document actions, owners and follow-up.",
+   "No medicine treats diagnostic error itself; manage the actual condition separately."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Patient's account",
+    "q": "Can you tell me, in your own words, what happened and what concerns you most?",
+    "why": "Starts with the patient's priorities and perspective."
+   },
+   {
+    "area": "First presentation",
+    "q": "When did you first notice the problem or seek care, and what were you told then?",
+    "why": "Establishes the beginning of the diagnostic timeline."
+   },
+   {
+    "area": "Course",
+    "q": "How did the problem change between visits, and when was the diagnosis finally made?",
+    "why": "Identifies evolving information and key dates."
+   },
+   {
+    "area": "Consultations",
+    "q": "Which clinicians or services did you see, and what explanations or plans do you recall?",
+    "why": "Identifies decision points and possible handover gaps."
+   },
+   {
+    "area": "Patient concerns",
+    "q": "Were there concerns you raised that you feel were not heard or acted on?",
+    "why": "Includes the patient's experience in the review."
+   },
+   {
+    "area": "Investigations",
+    "q": "Which tests were discussed or done, and what results were you expecting or given?",
+    "why": "Identifies possible gaps in the test pathway."
+   },
+   {
+    "area": "Referrals",
+    "q": "Were referrals made, and did you receive and attend the expected appointments?",
+    "why": "Checks referral receipt, access and completion."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What follow-up or advice about returning if things changed were you given?",
+    "why": "Clarifies the agreed plan and safety-net advice."
+   },
+   {
+    "area": "Current care",
+    "q": "Are there symptoms, results, treatment decisions or appointments that need attention now?",
+    "why": "Separates urgent care needs from the incident review."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How has this affected your health, sleep, mood, daily life and sense of safety?",
+    "why": "Identifies harm, distress and support needs."
+   },
+   {
+    "area": "Access and communication",
+    "q": "Did cost, transport, language, disability access, cultural safety or other barriers affect any step?",
+    "why": "Identifies remediable barriers without assigning blame."
+   },
+   {
+    "area": "Medicines",
+    "q": "Were any medicines started, stopped or changed during the journey, and did you notice effects?",
+    "why": "Supports reconciliation and identifies a possible adverse effect."
+   },
+   {
+    "area": "Meeting needs",
+    "q": "Would you like a qualified interpreter, support person or accessible written information?",
+    "why": "Supports informed participation and communication."
+   },
+   {
+    "area": "Desired outcome",
+    "q": "What would be most helpful now: an explanation, apology, records, second opinion, treatment coordination or complaint information?",
+    "why": "Guides the disclosure and practical next steps."
+   }
+  ]
+ }
 }

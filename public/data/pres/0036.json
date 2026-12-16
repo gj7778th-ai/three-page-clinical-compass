@@ -871,10 +871,428 @@
    "variant": "Rapid deterioration with pain, dyspnoea or neurological symptoms",
    "ddx": "Hypertensive emergency, stroke, acute coronary syndrome, aortic dissection, pulmonary oedema, shock or serious arrhythmia.",
    "clue": "Emergency transfer; do not defer for home monitoring or attempt rapid unsupervised BP correction."
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pre-eclampsia, volume depletion or drug-induced postural hypotension",
+   "clue": "Repeat BP, assess symptoms and urine protein, and use urgent maternity pathways; BP ≥160/110 mmHg requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Postprandial hypotension, volume depletion or drug-induced postural hypotension, atrial fibrillation or other arrhythmia, autonomic failure with supine hypertension and orthostatic hypotension",
+   "clue": "Check lying and standing BP, relate symptoms to meals and medication, and obtain an ECG if arrhythmia is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Measurement artefact, CKD or renovascular disease, coarctation of the aorta",
+   "clue": "Use an appropriately sized cuff and paediatric BP standards; assess femoral pulses and investigate persistent hypertension.",
+   "kind": "age-sex"
   }
  ],
  "n": 36,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fluctuations begin, and are they new, worsening or longstanding?",
+    "why": "Abrupt change may warrant assessment for a secondary cause."
+   },
+   {
+    "area": "Reading pattern",
+    "q": "What are the highest, lowest and usual readings, and when do they occur?",
+    "why": "Distinguishes isolated peaks from a persistently abnormal pattern."
+   },
+   {
+    "area": "Measurement technique",
+    "q": "What monitor and cuff do you use, and what are you doing before and during measurement?",
+    "why": "Identifies device, cuff and technique errors."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "How do you feel during high and low readings, and do symptoms start before or after checking?",
+    "why": "Correlates symptoms with BP and checking-related distress."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had chest or sudden back pain, breathlessness, weakness, speech difficulty, confusion, severe headache or sudden visual loss?",
+    "why": "Screens for acute cardiovascular or neurological illness."
+   },
+   {
+    "area": "Posture and meals",
+    "q": "Do dizziness or low readings occur after standing, meals, exercise or hot showers?",
+    "why": "Suggests orthostatic or postprandial hypotension."
+   },
+   {
+    "area": "Impact",
+    "q": "Have you fainted, fallen or avoided activities, including driving?",
+    "why": "Assesses injury risk and functional impact."
+   },
+   {
+    "area": "Prescribed medicines",
+    "q": "Which medicines do you take and when? Have you missed, stopped, doubled or taken extra doses?",
+    "why": "Identifies inconsistent dosing, withdrawal and dose stacking."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Do you use anti-inflammatories, decongestants, steroids, supplements, liquorice, alcohol, nicotine, caffeine or stimulant drugs?",
+    "why": "Identifies substances that can alter BP."
+   },
+   {
+    "area": "Volume loss",
+    "q": "Have you had vomiting, diarrhoea, poor fluid intake, bleeding or recent illness?",
+    "why": "Identifies possible volume depletion or kidney injury."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you snore, stop breathing during sleep, wake unrefreshed or feel sleepy by day?",
+    "why": "Identifies possible obstructive sleep apnoea."
+   },
+   {
+    "area": "Episodic symptoms",
+    "q": "Do sudden spells include a pounding headache, sweating and a racing heart? How long do they last?",
+    "why": "Identifies a pattern that may warrant targeted endocrine assessment."
+   },
+   {
+    "area": "Relevant conditions",
+    "q": "Do you have kidney disease, diabetes, Parkinson disease, spinal cord injury, or previous neck surgery or radiotherapy?",
+    "why": "Identifies renal and autonomic contributors."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, are you planning pregnancy, or have you recently given birth?",
+    "why": "Changes urgency, assessment and medicine choices."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are high readings accompanied by chest pain, breathlessness or new neurological symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible acute organ injury",
+      "why": "Requires emergency assessment rather than home monitoring."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Elevated BP without reported emergency symptoms",
+      "why": "Repeat correctly; persistent severe elevation still needs same-day assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are clinic and home averages consistently different?",
+    "answers": [
+     {
+      "answer": "High in clinic, normal at home",
+      "pointsTo": "White-coat hypertension or effect",
+      "why": "Confirm with valid home or ambulatory monitoring."
+     },
+     {
+      "answer": "Normal in clinic, high at home",
+      "pointsTo": "Masked hypertension",
+      "why": "Out-of-office hypertension can be missed in the clinic."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms or low readings occur after standing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Orthostatic hypotension",
+      "why": "Measure supine and standing BP and review medicines and volume status."
+     },
+     {
+      "answer": "No, but symptoms follow meals",
+      "pointsTo": "Postprandial hypotension",
+      "why": "Timed readings can help correlate symptoms with meals."
+     }
+    ]
+   },
+   {
+    "q": "Do fluctuations follow missed doses or extra tablets?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medicine-related variability",
+      "why": "Missed doses, withdrawal or dose stacking can alter BP."
+     }
+    ]
+   },
+   {
+    "q": "Are spikes accompanied by stereotyped headache, sweating and palpitations?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible catecholamine spells",
+      "why": "Consider targeted metanephrine testing and endocrine advice."
+     },
+     {
+      "answer": "No associated spells",
+      "pointsTo": "Other causes of variability",
+      "why": "BP variation alone does not justify broad endocrine testing."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or recently postpartum?",
+    "answers": [
+     {
+      "answer": "Yes, with severe BP or concerning symptoms",
+      "pointsTo": "Possible pregnancy-related hypertensive emergency",
+      "why": "Requires urgent maternity assessment; severe symptoms may require an ambulance."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Structured home BP monitoring",
+    "why": "Establish the average using a validated upper-arm device and standard technique.",
+    "positive": "Mean at or above 135/85 mmHg after a valid seven-day series.",
+    "changes": "Supports out-of-office hypertension assessment; do not escalate treatment for one peak."
+   },
+   {
+    "test": "24-hour ambulatory BP monitoring",
+    "why": "Clarify white-coat or masked hypertension, nocturnal readings and unexplained variability.",
+    "positive": "Awake mean at or above 135/85, 24-hour mean at or above 130/80, or asleep mean at or above 120/70 mmHg.",
+    "changes": "Guides phenotype, treatment and follow-up using actual sleep times."
+   },
+   {
+    "test": "Supine and standing BP and heart rate",
+    "why": "Assess dizziness, falls or suspected autonomic dysfunction.",
+    "positive": "Systolic fall of at least 20 or diastolic fall of at least 10 mmHg within three minutes of standing.",
+    "changes": "Review volume status and medicines; individualise BP targets."
+   },
+   {
+    "test": "Creatinine, eGFR, electrolytes, urinalysis and urine ACR",
+    "why": "Assess renal disease, organ risk and suitability for treatment.",
+    "positive": "Reduced eGFR, albuminuria or abnormal potassium.",
+    "changes": "Repeat or investigate as appropriate; adjust medicines and consider renal referral."
+   },
+   {
+    "test": "HbA1c or glucose and lipids",
+    "why": "Assess cardiovascular risk when hypertension is confirmed or suspected.",
+    "positive": "Abnormal glucose or lipid results.",
+    "changes": "Guide cardiovascular prevention and further assessment."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess rhythm and possible cardiac effects of hypertension.",
+    "positive": "Atrial fibrillation, conduction abnormality or voltage criteria for left ventricular hypertrophy.",
+    "changes": "Guide cardiac assessment; consider ambulatory rhythm monitoring if symptoms are intermittent."
+   },
+   {
+    "test": "Aldosterone–renin ratio",
+    "why": "Investigate resistant hypertension, unexplained hypokalaemia or other specific indications.",
+    "positive": "Raised ratio with suppressed renin and inappropriate aldosterone.",
+    "changes": "Arrange specialist interpretation and confirmatory assessment; correct potassium and plan interfering medicines."
+   },
+   {
+    "test": "Plasma free or urinary fractionated metanephrines",
+    "why": "Investigate convincing catecholamine spells or an adrenal mass, not variability alone.",
+    "positive": "Elevated metanephrines under appropriate collection conditions.",
+    "changes": "Seek endocrine interpretation; false positives can occur."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Physiological BP variation",
+    "features": "Readings change with sleep, activity, pain or stress.",
+    "discriminator": "The validated out-of-office average remains normal.",
+    "tests": "Structured home BP monitoring if needed.",
+    "expected": "Home mean below 135/85 mmHg.",
+    "management": "Explain normal variation; do not treat isolated peaks.",
+    "disposition": "GP review of a home record within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Sustained hypertension",
+    "features": "Repeated elevated clinic and out-of-office averages.",
+    "discriminator": "The average remains elevated with standardised measurement.",
+    "tests": "Home BP monitoring, renal function, electrolytes, urine ACR and ECG.",
+    "expected": "Home mean at or above 135/85 mmHg; albuminuria or ECG left ventricular hypertrophy may be present.",
+    "management": "Address cardiovascular risk and lifestyle. If medicine is indicated, one option is amlodipine 5 mg orally once daily, individualised to the patient.",
+    "disposition": "GP BP and symptom review in 2–4 weeks after treatment initiation or change."
+   },
+   {
+    "tier": "common",
+    "condition": "White-coat hypertension",
+    "features": "Elevated clinic BP in an untreated person with normal out-of-office readings.",
+    "discriminator": "The clinic–home discrepancy persists across a valid series.",
+    "tests": "Structured home or ambulatory BP monitoring.",
+    "expected": "Clinic BP at or above 140/90 mmHg with home mean below 135/85 mmHg.",
+    "management": "Address cardiovascular risk; do not prescribe solely for isolated clinic peaks.",
+    "disposition": "GP review of the record within 1–2 weeks; repeat out-of-office assessment within 6–12 months or earlier if risk changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Orthostatic hypotension",
+    "features": "Dizziness, visual dimming or falls after standing.",
+    "discriminator": "Symptoms correlate with a documented standing BP fall.",
+    "tests": "Supine and standing BP and heart rate.",
+    "expected": "Systolic fall of at least 20 or diastolic fall of at least 10 mmHg within three minutes of standing.",
+    "management": "Review volume status and medicines selectively; advise slow positional changes.",
+    "disposition": "Prompt GP review for recurrent symptoms or falls; ED for collapse with persistent hypotension or poor perfusion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas and daytime sleepiness, sometimes with nocturnal or resistant hypertension.",
+    "discriminator": "Sleep-related breathing symptoms accompany the BP pattern.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas during sleep.",
+    "management": "Support weight management where appropriate and discuss positive airway pressure if confirmed and indicated.",
+    "disposition": "Refer for sleep assessment; GP review after the sleep study."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma or paraganglioma",
+    "features": "Stereotyped spells of pounding headache, sweating and palpitations, sometimes with hypertension.",
+    "discriminator": "Compatible spells, adrenal mass or relevant familial syndrome.",
+    "tests": "Plasma free or urinary fractionated metanephrines under appropriate collection conditions.",
+    "expected": "Elevated metanephrines; collection conditions and medicines affect interpretation.",
+    "management": "Seek endocrine advice; do not use beta blockade alone.",
+    "disposition": "Refer to endocrinology for suspected disease; ED for a severe symptomatic spell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Afferent baroreflex failure",
+    "features": "Marked BP lability with stress-related hypertensive episodes.",
+    "discriminator": "Relevant prior neck surgery or radiotherapy.",
+    "tests": "Specialist autonomic assessment.",
+    "expected": "Impaired baroreflex responses on specialist testing.",
+    "management": "Arrange an individualised specialist plan rather than self-directed rescue dosing.",
+    "disposition": "Refer to a hypertension or autonomic specialist; GP review while awaiting assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypertensive emergency",
+    "features": "Elevated BP with acute neurological, cardiac, renal or retinal injury.",
+    "discriminator": "Acute organ injury, not the BP number alone, defines the emergency.",
+    "tests": "Emergency hospital assessment with organ-directed ECG, blood tests and imaging.",
+    "expected": "Acute organ-injury findings, such as ischaemic ECG changes or acute kidney injury; findings depend on the affected organ.",
+    "management": "Call 000; do not rapidly lower BP unsupervised or delay transfer for investigations.",
+    "disposition": "Immediate ED transfer for monitored hospital treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pre-eclampsia",
+    "features": "Hypertension during pregnancy or postpartum, potentially with headache, visual symptoms or upper abdominal pain.",
+    "discriminator": "Pregnancy or recent birth with a compatible clinical assessment; proteinuria may be absent.",
+    "tests": "Urgent obstetric BP assessment, urine protein and obstetric blood tests.",
+    "expected": "Hypertension with proteinuria or other maternal organ dysfunction; proteinuria is not essential.",
+    "management": "Arrange urgent maternity assessment; use obstetric-directed treatment.",
+    "disposition": "Urgent hospital assessment for persistent BP at or above 160/110 mmHg; call 000 for severe symptoms or collapse."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Measurement artefact",
+    "features": "Unexpected or inconsistent readings with an unsuitable cuff, device or technique.",
+    "discriminator": "Readings become reproducible with observed correct technique.",
+    "tests": "Compare the home monitor and cuff with clinic measurements.",
+    "expected": "A discrepancy or inconsistent readings associated with the device or technique.",
+    "management": "Use a validated upper-arm device, correct cuff and standardised technique.",
+    "disposition": "GP review of corrected home readings within 1–2 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Masked hypertension",
+    "features": "Normal clinic BP but elevated out-of-office BP.",
+    "discriminator": "A valid home or ambulatory average is elevated despite reassuring clinic readings.",
+    "tests": "Structured home or ambulatory BP monitoring.",
+    "expected": "Clinic BP below 140/90 mmHg with home mean at or above 135/85 mmHg.",
+    "management": "Assess cardiovascular risk and organ damage; if medicine is indicated, one option is amlodipine 5 mg orally once daily.",
+    "disposition": "GP review of results within 1–2 weeks and review 2–4 weeks after treatment initiation or change."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Autonomic failure",
+    "features": "Symptomatic standing hypotension, sometimes with supine hypertension and a limited heart-rate response.",
+    "discriminator": "Reproducible postural BP pattern in a compatible neurological context.",
+    "tests": "Supine and standing BP and heart rate; specialist autonomic testing when indicated.",
+    "expected": "Orthostatic BP fall, potentially with supine hypertension and limited heart-rate increase.",
+    "management": "Individualise treatment; review medicines and avoid worsening supine hypertension.",
+    "disposition": "Refer to a geriatrician or autonomic specialist for disabling symptoms, recurrent falls or supine hypertension."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Perindopril arginine",
+    "dose": "2.5–5 mg initially; titrate according to response, up to 10 mg daily",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Cough, dizziness, hyperkalaemia, renal impairment; rare angioedema.",
+    "contraindications": "Pregnancy, previous ACE inhibitor angioedema, bilateral renal artery stenosis and significant hyperkalaemia.",
+    "monitoring": "BP, creatinine and potassium at baseline and 1–2 weeks after starting or increasing the dose.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Cardiovascular"
+   },
+   {
+    "drug": "Candesartan",
+    "dose": "4–8 mg initially; titrate according to response, up to 32 mg daily",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Dizziness, hyperkalaemia and renal impairment.",
+    "contraindications": "Pregnancy, bilateral renal artery stenosis and significant hyperkalaemia.",
+    "monitoring": "BP, creatinine and potassium at baseline and 1–2 weeks after starting or increasing the dose.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Cardiovascular"
+   },
+   {
+    "drug": "Amlodipine",
+    "dose": "5 mg initially; consider 2.5 mg in frailty or hepatic impairment; maximum 10 mg daily",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Ankle oedema, flushing, headache and palpitations.",
+    "contraindications": "Severe hypotension or shock; caution in severe aortic stenosis and hepatic impairment.",
+    "monitoring": "BP, postural symptoms and oedema after starting or changing the dose.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Cardiovascular"
+   },
+   {
+    "drug": "Indapamide sustained release",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "once each morning",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Hyponatraemia, hypokalaemia, dehydration, gout and postural symptoms.",
+    "contraindications": "Severe renal impairment, significant hypokalaemia or severe hepatic disease; not routine pregnancy treatment.",
+    "monitoring": "Electrolytes and renal function before treatment and after initiation, especially in higher-risk patients.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Cardiovascular"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest or sudden severe back pain, severe breathlessness, new weakness or speech difficulty, confusion, seizure, acute visual loss or collapse, regardless of the BP reading.",
+    "In pregnancy or postpartum, call 000 for severe symptoms or collapse. Persistent BP at or above 160/110 mmHg requires urgent hospital assessment even without symptoms.",
+    "Sudden headache, sweating and a BP rise in a person with spinal cord injury may be autonomic dysreflexia: sit upright, follow their emergency plan and seek urgent emergency assessment."
+   ],
+   "amber": [
+    "If BP is at or above 180 systolic or 120 diastolic without acute symptoms, rest quietly for five minutes and repeat correctly; seek same-day assessment if still elevated.",
+    "Seek prompt review for recurrent low readings with dizziness, falls or near-fainting.",
+    "During vomiting, diarrhoea or poor intake, seek an individual hydration and medicine plan."
+   ],
+   "green": [
+    "For stable variability, record paired morning and evening readings for seven days and arrange review within 1–2 weeks.",
+    "Bring the monitor, cuff, readings and medicine list to the appointment.",
+    "Do not skip, double or add medicine doses for an isolated reading unless following a clinician-directed plan."
+   ]
+  },
+  "pearls": [
+   "Treat the person and the validated average, not an isolated peak.",
+   "A normal clinic BP does not exclude masked hypertension.",
+   "Check standing BP and symptoms before intensifying treatment in someone with dizziness or falls.",
+   "Do not combine an ACE inhibitor with an angiotensin receptor blocker.",
+   "Avoid rapid outpatient BP reduction and unsupervised rescue doses."
+  ]
+ }
 }

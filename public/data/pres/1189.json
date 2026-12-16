@@ -812,6 +812,30 @@
    "favours": "Delayed Neurological Sequelae (DNS) / post-hypoxic demyelinating leukoencephalopathy",
    "investigation": "Brain MRI (looking for globus pallidus necrosis and diffuse cerebral white matter hyperintensities), formal neuropsychological testing",
    "management": "Supportive multidisciplinary neuro-rehabilitation, trial of dopaminergic therapy (Levodopa) or Donepezil, hyperbaric consultation"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Acute carbon monoxide poisoning",
+   "clue": "In pregnancy, fetal risk may exceed apparent maternal illness; give oxygen and arrange urgent ED, obstetric and hyperbaric consultation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant and child",
+   "ddx": "Acute carbon monoxide poisoning, Viral gastroenteritis or influenza-like illness (cluster in household)",
+   "clue": "Poor feeding, irritability, vomiting or lethargy may replace a reported headache; assess all exposed children.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome / non-ST-elevation myocardial infarction (primary or CO-triggered), Acute carbon monoxide poisoning",
+   "clue": "Pre-existing coronary disease increases vulnerability; obtain ECG and troponin in symptomatic patients.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Firefighters and enclosed-space workers",
+   "ddx": "Domestic or industrial smoke inhalation with cyanide co-toxicity, Hydrogen sulfide (H2S) 'knockdown' gas toxicity",
+   "clue": "Clarify fire, sewer or industrial exposure; prioritise protected rescue, airway assessment and blood gas with lactate.",
+   "kind": "age-sex"
   }
  ],
  "openingQuestions": [
@@ -827,6 +851,445 @@
   "Do you have an appointment booked to see me in 2 to 4 weeks so we can formally test your memory and coordination?"
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did you faint, become confused, have a seizure or have trouble walking?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute carbon monoxide poisoning",
+      "why": "Neurological involvement requires emergency assessment and hyperbaric consultation."
+     }
+    ]
+   },
+   {
+    "q": "Were you exposed to smoke in an enclosed fire?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Domestic or industrial smoke inhalation with cyanide co-toxicity",
+      "why": "Smoke may cause airway injury and simultaneous cyanide and carbon monoxide poisoning."
+     }
+    ]
+   },
+   {
+    "q": "Are others or pets unwell, especially when the heater or engine is running?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute carbon monoxide poisoning",
+      "why": "A shared exposure with symptoms improving away from the site is a strong clue."
+     }
+    ]
+   },
+   {
+    "q": "Do you have chest pressure, breathlessness or palpitations?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome / non-ST-elevation myocardial infarction (primary or CO-triggered)",
+      "why": "Carbon monoxide can cause myocardial injury; an independent acute coronary syndrome is also possible."
+     }
+    ]
+   },
+   {
+    "q": "Did memory, behaviour or walking deteriorate after you initially recovered?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Delayed post-hypoxic leukoencephalopathy (DNS) from remote CO exposure",
+      "why": "A delayed neurological relapse may follow an apparent recovery."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Source",
+    "q": "What appliances, fuels, engines, heaters, charcoal, waterpipes or solvents were present?",
+    "why": "Identifies combustion or dichloromethane exposure."
+   },
+   {
+    "area": "Environment",
+    "q": "Where were you, was it enclosed or ventilated, and was there a fire or visible smoke?",
+    "why": "Estimates exposure and identifies smoke co-toxicity."
+   },
+   {
+    "area": "Timing",
+    "q": "When did exposure start and end, how long were you there, and when did you reach fresh air?",
+    "why": "Relates symptoms and measured COHb to exposure timing."
+   },
+   {
+    "area": "Course",
+    "q": "Do symptoms recur at a particular place or when an appliance runs, and improve away from it?",
+    "why": "Suggests an ongoing environmental source."
+   },
+   {
+    "area": "Contacts",
+    "q": "Are household members, colleagues or pets also unwell, and are any still at the site?",
+    "why": "Identifies a shared hazard and others needing assessment."
+   },
+   {
+    "area": "Headache and gastrointestinal symptoms",
+    "q": "Describe the headache, nausea or vomiting; have you had fever, diarrhoea or abdominal cramps?",
+    "why": "Characterises the illness and possible infectious or foodborne alternatives."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you fainted, blacked out, had a seizure, become confused or noticed weakness, visual change or unsteady walking?",
+    "why": "Identifies neurological injury and possible stroke."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Have you had chest pressure, palpitations, breathlessness, cough, hoarseness or difficulty swallowing?",
+    "why": "Identifies cardiac injury or inhalational airway injury."
+   },
+   {
+    "area": "Delayed effects",
+    "q": "After initially improving, have memory, concentration, mood, bladder control or walking changed?",
+    "why": "Screens for delayed neurological sequelae."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Is pregnancy possible or confirmed, and have you noticed reduced fetal movements or abdominal pain?",
+    "why": "Fetal exposure may be important even with mild maternal symptoms."
+   },
+   {
+    "area": "Smoking and exposures",
+    "q": "Do you smoke or vape, use cannabis or a waterpipe, or work with fuels, forklifts, sewers or pesticides?",
+    "why": "Helps interpret COHb and identify alternative toxic exposures."
+   },
+   {
+    "area": "Treatment and comorbidity",
+    "q": "Have you already received oxygen, and do you have heart disease, lung disease, diabetes or relevant medicines?",
+    "why": "Oxygen lowers measured COHb; comorbidity changes risk and treatment."
+   },
+   {
+    "area": "Intent and safety",
+    "q": "Could this exposure have been deliberate, and is the location now safe and somewhere else available to stay?",
+    "why": "Identifies self-harm risk and prevents re-exposure."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Venous or arterial blood gas with laboratory co-oximetry",
+    "why": "Measures COHb and methaemoglobin; venous blood is suitable for COHb.",
+    "positive": "Elevated COHb supports exposure; interpret in relation to smoking, elapsed time and prior oxygen.",
+    "changes": "Supports diagnosis and monitoring; a normal or modest result after oxygen does not exclude clinically important exposure."
+   },
+   {
+    "test": "Blood gas and lactate",
+    "why": "Assesses acidosis and tissue stress, especially after enclosed-space smoke exposure.",
+    "positive": "Metabolic acidosis or markedly raised lactate suggests severe poisoning but is not specific to cyanide.",
+    "changes": "Escalates resuscitation and toxicology consultation; do not use a lactate of 2.5 mmol/L alone to diagnose cyanide poisoning."
+   },
+   {
+    "test": "12-lead ECG and serial high-sensitivity troponin",
+    "why": "Detects myocardial injury or ischaemia in symptomatic patients.",
+    "positive": "New ischaemic ECG changes, arrhythmia or troponin above the assay's reference limit.",
+    "changes": "Continuous monitoring, emergency cardiac assessment and consideration of hyperbaric consultation."
+   },
+   {
+    "test": "Capillary blood glucose",
+    "why": "Rapidly identifies a treatable cause of altered consciousness.",
+    "positive": "Low glucose during symptoms.",
+    "changes": "Immediate glucose treatment and repeat measurement."
+   },
+   {
+    "test": "Creatine kinase and renal function",
+    "why": "Assesses prolonged collapse or muscle injury.",
+    "positive": "Raised creatine kinase with or without rising creatinine.",
+    "changes": "Guides intravenous fluids, renal monitoring and admission."
+   },
+   {
+    "test": "Brain imaging when clinically indicated",
+    "why": "Investigates focal deficits, persistent altered consciousness or delayed deterioration.",
+    "positive": "MRI may show bilateral globus pallidus or white-matter abnormalities; these are not specific to CO.",
+    "changes": "Directs urgent neurological assessment; a normal scan does not exclude poisoning."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion after combustion exposure.",
+    "discriminator": "Several occupants or pets are affected and symptoms improve away from the source.",
+    "tests": "Venous or arterial co-oximetry; ECG and troponin if symptomatic.",
+    "expected": "Elevated COHb supports exposure; ECG or troponin may show myocardial injury. COHb may fall before sampling.",
+    "management": "Evacuate safely; give oxygen 15 L/min by non-rebreather mask immediately.",
+    "disposition": "ED assessment; call 000 for significant symptoms. Discuss severe cases or pregnancy urgently with a hyperbaric service and Poisons Information Centre."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Viral gastroenteritis or influenza-like illness (cluster in household)",
+    "features": "Fever, respiratory symptoms or diarrhoea with sick contacts.",
+    "discriminator": "A contagious course with fever or diarrhoea rather than symptoms tied to a room or appliance.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical pattern of an acute viral illness.",
+    "management": "Oral rehydration; paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g/day in adults.",
+    "disposition": "GP review within 48–72 hours if not improving; ED for severe dehydration or altered consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Tension-type headache or acute migraine exacerbation",
+    "features": "Recurrent bilateral pressing headache in tension-type headache, or episodic headache with nausea and light sensitivity in migraine.",
+    "discriminator": "A recognisable previous headache pattern without a shared environmental trigger.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic headache history and normal neurological examination.",
+    "management": "Paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g/day in adults; avoid medication overuse.",
+    "disposition": "GP review within 1 week if persistent; ED for thunderclap headache, new neurological deficit or altered consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Foodborne illness / acute toxin-mediated gastroenteritis",
+    "features": "Abrupt vomiting, abdominal cramps or diarrhoea after a shared meal.",
+    "discriminator": "People who ate the same food become ill over a similar interval.",
+    "tests": "Clinical diagnosis – no routine investigations required; stool testing if severe, bloody or prolonged.",
+    "expected": "Clinical illness linked to food; stool testing may identify a pathogen.",
+    "management": "Oral rehydration solution in frequent small amounts; intravenous fluids if unable to maintain hydration.",
+    "disposition": "GP review within 48 hours if not improving; ED for severe dehydration, bloody diarrhoea or collapse."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Domestic or industrial smoke inhalation with cyanide co-toxicity",
+    "features": "Enclosed fire, soot, hoarseness, reduced consciousness or cardiovascular instability.",
+    "discriminator": "Heavy smoke exposure with severe acidosis or collapse raises concern for cyanide as well as airway injury.",
+    "tests": "Blood gas, lactate and co-oximetry; airway assessment.",
+    "expected": "Metabolic acidosis and markedly elevated lactate may support severe cyanide toxicity; COHb may also be elevated.",
+    "management": "Oxygen 15 L/min by non-rebreather; urgent airway management. For strongly suspected severe cyanide poisoning, hydroxocobalamin 5 g IV over 15 minutes in adults on toxicology advice.",
+    "disposition": "Call 000; resuscitation-capable ED and urgent toxicology consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acquired methaemoglobinaemia (nitrates, dapsone, local anaesthetics)",
+    "features": "Cyanosis, headache and breathlessness after an oxidant drug or chemical.",
+    "discriminator": "Cyanosis and an unexpectedly low pulse oximeter reading despite oxygen; blood may appear chocolate-brown.",
+    "tests": "Blood gas with laboratory co-oximetry.",
+    "expected": "Elevated methaemoglobin fraction.",
+    "management": "Stop the agent; give high-flow oxygen. For significant symptoms, discuss methylthioninium chloride 1–2 mg/kg IV over 5 minutes with toxicology.",
+    "disposition": "ED urgently; consult Poisons Information Centre, particularly with G6PD deficiency or serotonergic medicines."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome / non-ST-elevation myocardial infarction (primary or CO-triggered)",
+    "features": "Central chest pressure, sweating, breathlessness or an ischaemic equivalent.",
+    "discriminator": "New ischaemic ECG changes or a dynamic troponin rise in a compatible presentation.",
+    "tests": "Serial ECG and high-sensitivity troponin.",
+    "expected": "Ischaemic ST/T changes or a rise and/or fall in troponin.",
+    "management": "Aspirin 300 mg orally chewed if acute coronary syndrome is suspected and no contraindication; specialist-directed acute coronary care.",
+    "disposition": "Call 000; ED with cardiac monitoring and urgent cardiology assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Panic disorder with acute hyperventilation syndrome",
+    "features": "Sudden fear, rapid breathing, tingling around the mouth or fingers and carpopedal spasm.",
+    "discriminator": "Recurrent brief episodes with a characteristic panic pattern and no physical cause identified.",
+    "tests": "Clinical diagnosis – no routine investigations required once dangerous causes have been assessed.",
+    "expected": "Typical panic symptoms with resolution as breathing settles.",
+    "management": "Reassure and coach slow breathing; do not use paper-bag rebreathing.",
+    "disposition": "GP review within 1 week for recurrent episodes; ED if first severe episode, syncope or chest pain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute severe hypoglycaemia",
+    "features": "Sweating, tremor, confusion or seizure, especially with glucose-lowering medicines.",
+    "discriminator": "Symptoms occur with low blood glucose and improve after glucose.",
+    "tests": "Immediate capillary blood glucose.",
+    "expected": "Low glucose during symptoms.",
+    "management": "If alert and able to swallow, give 15 g rapid-acting carbohydrate orally and recheck in 15 minutes; if unable to swallow, give IV glucose or glucagon via emergency services.",
+    "disposition": "Call 000 for severe or persistent hypoglycaemia; GP review within 24–48 hours after recovery to address the cause."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute cerebrovascular accident / transient ischaemic attack",
+    "features": "Sudden unilateral weakness, facial droop, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological deficit with a defined last-known-well time.",
+    "tests": "Urgent brain CT and vascular imaging as directed by the stroke service.",
+    "expected": "CT may show haemorrhage or early infarction; early imaging can be normal in ischaemic stroke.",
+    "management": "Record onset time; emergency stroke team assessment for reperfusion if eligible.",
+    "disposition": "Call 000 immediately, including for symptoms that have resolved."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hydrogen sulfide (H2S) 'knockdown' gas toxicity",
+    "features": "Rapid collapse or respiratory irritation after sewer, manure pit or industrial exposure.",
+    "discriminator": "Sudden collapse in a confined-space hydrogen sulfide setting; smell is unreliable.",
+    "tests": "Blood gas and lactate; diagnosis is primarily exposure-based.",
+    "expected": "Acidosis or raised lactate may occur but is not specific.",
+    "management": "Do not enter the contaminated space without specialist protection; provide high-flow oxygen and respiratory support after safe rescue.",
+    "disposition": "Call 000 and hazardous-materials responders; ED and urgent toxicology advice."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delayed post-hypoxic leukoencephalopathy (DNS) from remote CO exposure",
+    "features": "New memory loss, behaviour change, gait impairment or parkinsonism after initial recovery.",
+    "discriminator": "A symptom-free or improved interval followed by neurological deterioration after CO exposure.",
+    "tests": "Neurological assessment and brain MRI when indicated.",
+    "expected": "MRI may show bilateral white-matter abnormalities; imaging can be normal.",
+    "management": "Supportive care and multidisciplinary neurological rehabilitation; seek specialist advice on symptom-directed treatment.",
+    "disposition": "Same-day ED assessment for acute deterioration; urgent neurology referral for new or progressive symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe carbon dioxide narcosis (confined-space hypercapnic asphyxiation)",
+    "features": "Headache, drowsiness and progressing confusion or unconsciousness in a poorly ventilated high-CO2 environment.",
+    "discriminator": "Exposure to accumulated CO2, such as in a confined fermentation or industrial space, with hypercapnia.",
+    "tests": "Arterial blood gas.",
+    "expected": "Elevated PaCO2 with respiratory acidosis.",
+    "management": "Safe removal from exposure; emergency airway and ventilatory support.",
+    "disposition": "Call 000; ED and critical care assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Isolated domestic or industrial cyanide ingestion/inhalation",
+    "features": "Rapid headache, confusion, seizures or cardiovascular collapse after a cyanide source.",
+    "discriminator": "Known cyanide chemical exposure with rapid severe deterioration and metabolic acidosis.",
+    "tests": "Blood gas and lactate; cyanide concentration if available, without delaying treatment.",
+    "expected": "Severe metabolic acidosis and markedly raised lactate; cyanide testing may be delayed.",
+    "management": "Safe decontamination and high-flow oxygen; hydroxocobalamin 5 g IV over 15 minutes in adults for strongly suspected severe poisoning, with toxicology advice.",
+    "disposition": "Call 000; resuscitation-capable ED and immediate Poisons Information Centre consultation."
+   },
+   {
+    "tier": "rare",
+    "condition": "Organophosphate or carbamate toxicity presenting with cholinergic excess",
+    "features": "Salivation, sweating, pinpoint pupils, bronchorrhoea, diarrhoea and muscle fasciculations after pesticide exposure.",
+    "discriminator": "Secretions and bronchospasm together with a pesticide exposure.",
+    "tests": "Cholinesterase activity where available; clinical diagnosis guides immediate treatment.",
+    "expected": "Reduced cholinesterase activity supports exposure, although results may be delayed.",
+    "management": "Protect staff, remove contaminated clothing and decontaminate; atropine 1.2–3 mg IV initially in adults for significant poisoning, repeated and escalated under toxicology guidance.",
+    "disposition": "Call 000; ED resuscitation and immediate toxicology consultation."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "oxygen",
+    "dose": "15 L/min",
+    "route": "Inhaled via non-rebreather mask",
+    "frequency": "Continuous",
+    "duration": "Until emergency team advises; continue during transfer",
+    "adverse": "Dryness and, with prolonged high concentrations, oxygen toxicity",
+    "contraindications": "Do not withhold emergency oxygen for suspected CO poisoning; discuss special risks with toxicology.",
+    "monitoring": "Neurological state, respiratory status and laboratory COHb; standard pulse oximetry is unreliable for COHb.",
+    "source": "Therapeutic Guidelines: Carbon monoxide poisoning"
+   },
+   {
+    "drug": "hydroxocobalamin",
+    "dose": "Adult: 5 g",
+    "route": "IV infusion",
+    "frequency": "Once over 15 minutes; further dosing on toxicology advice",
+    "duration": "Emergency treatment",
+    "adverse": "Red skin and urine, hypertension, laboratory assay interference and possible kidney injury",
+    "contraindications": "No absolute contraindication in life-threatening suspected cyanide poisoning",
+    "monitoring": "Blood pressure, lactate, renal function and urine output; collect blood before treatment if this does not delay care.",
+    "source": "Australian Medicines Handbook: hydroxocobalamin"
+   },
+   {
+    "drug": "methylthioninium chloride",
+    "dose": "1–2 mg/kg",
+    "route": "IV over 5 minutes",
+    "frequency": "Initial dose; further dosing on toxicology advice",
+    "duration": "Emergency treatment",
+    "adverse": "Haemolysis, serotonin toxicity and blue-green urine",
+    "contraindications": "G6PD deficiency; seek urgent toxicology advice if serotonergic medicines are taken.",
+    "monitoring": "Methaemoglobin by co-oximetry, haemoglobin and clinical response",
+    "source": "Australian Medicines Handbook: methylthioninium chloride"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "Adult: 500–1000 mg; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Overdose can cause severe liver injury",
+    "contraindications": "Hypersensitivity; seek advice in significant liver disease or low body weight.",
+    "monitoring": "Total daily intake from all products",
+    "source": "Australian Medicines Handbook: paracetamol"
+   },
+   {
+    "drug": "aspirin",
+    "dose": "300 mg chewed",
+    "route": "Oral",
+    "frequency": "Once for suspected acute coronary syndrome",
+    "duration": "Initial emergency dose",
+    "adverse": "Bleeding and bronchospasm",
+    "contraindications": "Active major bleeding or known serious aspirin hypersensitivity",
+    "monitoring": "Bleeding, ECG and clinical response",
+    "source": "Australian acute coronary syndrome guidelines"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g rapid-acting carbohydrate",
+    "route": "Oral",
+    "frequency": "Once; recheck glucose after 15 minutes",
+    "duration": "Repeat according to glucose result and emergency advice",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unable to swallow safely.",
+    "monitoring": "Blood glucose and consciousness",
+    "source": "Australian Diabetes Society: hypoglycaemia management"
+   },
+   {
+    "drug": "atropine",
+    "dose": "Adult initial dose: 1.2–3 mg",
+    "route": "IV",
+    "frequency": "Repeat and escalate under toxicology guidance",
+    "duration": "Titrated to resolution of dangerous bronchial secretions",
+    "adverse": "Tachycardia, hyperthermia and delirium",
+    "contraindications": "No absolute contraindication in life-threatening organophosphate poisoning",
+    "monitoring": "Airway secretions, breathing, heart rate and blood pressure",
+    "source": "Therapeutic Guidelines: toxicology"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Leave the exposure site without endangering rescuers. Call 000 for collapse, confusion, seizure, chest pain, breathlessness, focal weakness or difficulty walking.",
+    "Call 000 for rapidly worsening memory, behaviour or walking after exposure, or for significant symptoms during pregnancy.",
+    "Do not re-enter a potentially contaminated building; tell emergency responders if others remain inside."
+   ],
+   "amber": [
+    "Any symptomatic suspected CO exposure needs prompt ED assessment even if a finger oxygen reading is normal.",
+    "After discharge, seek same-day medical advice for new memory, mood, concentration or balance changes.",
+    "Arrange GP review within 48–72 hours and neurological follow-up at 2–6 weeks, earlier if symptoms emerge."
+   ],
+   "green": [
+    "Return only after the source has been assessed and made safe by the relevant fire service or licensed professional.",
+    "Ensure other exposed people are assessed and arrange safe alternative accommodation if needed.",
+    "Use a suitable audible CO alarm and have fuel-burning appliances professionally serviced."
+   ]
+  },
+  "pearls": [
+   "Standard pulse oximetry cannot reliably distinguish oxyhaemoglobin from carboxyhaemoglobin.",
+   "COHb can fall substantially before sampling; its value alone does not reliably predict severity or exclude poisoning after oxygen.",
+   "HBOT decisions are individualised with a hyperbaric service; COHb thresholds and neurological or cardiac findings are not automatic, universal indications.",
+   "A lactate above 2.5 mmol/L alone neither diagnoses cyanide poisoning nor mandates hydroxocobalamin.",
+   "Notify the relevant regulator or public health authority according to local requirements; do not assume every exposure is mandatorily notifiable.",
+   "Poisons Information Centre: 13 11 26."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Acute carbon monoxide poisoning",
+    "clue": "In pregnancy, fetal risk may exceed apparent maternal illness; give oxygen and arrange urgent ED, obstetric and hyperbaric consultation."
+   },
+   {
+    "variant": "Infant and child",
+    "ddx": "Acute carbon monoxide poisoning, Viral gastroenteritis or influenza-like illness (cluster in household)",
+    "clue": "Poor feeding, irritability, vomiting or lethargy may replace a reported headache; assess all exposed children."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome / non-ST-elevation myocardial infarction (primary or CO-triggered), Acute carbon monoxide poisoning",
+    "clue": "Pre-existing coronary disease increases vulnerability; obtain ECG and troponin in symptomatic patients."
+   },
+   {
+    "variant": "Firefighters and enclosed-space workers",
+    "ddx": "Domestic or industrial smoke inhalation with cyanide co-toxicity, Hydrogen sulfide (H2S) 'knockdown' gas toxicity",
+    "clue": "Clarify fire, sewer or industrial exposure; prioritise protected rescue, airway assessment and blood gas with lactate."
+   }
+  ]
+ }
 }

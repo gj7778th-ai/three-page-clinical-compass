@@ -345,5 +345,340 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Otitis media with effusion, Auditory neuropathy spectrum disorder",
+   "clue": "Ask about speech, learning and screening results; arrange age-appropriate paediatric audiology.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Age-related hearing loss",
+   "clue": "Ask about communication in groups and hearing-aid handling; do not attribute sudden or asymmetric loss to ageing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Hazardous occupational or recreational noise exposure",
+   "ddx": "Noise-induced hearing loss",
+   "clue": "Ask about duration, protection and impulse noise; review high-frequency thresholds.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When were you last hearing normally, and how quickly did the change occur?",
+    "answers": [
+     {
+      "answer": "Over hours to three days",
+      "pointsTo": "Sudden sensorineural hearing loss",
+      "why": "Needs same-day assessment even if otoscopy is normal."
+     },
+     {
+      "answer": "Gradual change over years",
+      "pointsTo": "Age-related hearing loss or noise-induced hearing loss",
+      "why": "The audiogram and exposure history help distinguish likely contributors."
+     }
+    ]
+   },
+   {
+    "q": "Is one ear noticeably worse, or is there tinnitus only on one side?",
+    "answers": [
+     {
+      "answer": "Yes, without a clear conductive cause",
+      "pointsTo": "Vestibular schwannoma",
+      "why": "Unexplained asymmetry or persistent unilateral tinnitus warrants ENT assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there episodes of spinning vertigo with fluctuating hearing or ear fullness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ménière disease",
+      "why": "The combination suggests an episodic inner-ear disorder."
+     }
+    ]
+   },
+   {
+    "q": "Has hearing change occurred with new weakness, speech difficulty or severe imbalance?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Posterior circulation stroke",
+      "why": "Acute neurological symptoms require an emergency response."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review of pure-tone air- and bone-conduction audiogram",
+    "why": "Classifies the pattern by ear and frequency; check masking and reliability.",
+    "positive": "Conductive: air thresholds worse than bone with a reproducible gap; sensorineural: both elevated without a significant gap; mixed: elevated bone thresholds plus a gap.",
+    "changes": "Guides ear examination, rehabilitation and referral; a small gap alone does not establish a cause."
+   },
+   {
+    "test": "Otoscopy",
+    "why": "Identifies visible outer- or middle-ear abnormalities.",
+    "positive": "Obstructing wax, effusion, perforation or a suspicious retraction pocket.",
+    "changes": "Guides treatment or ENT referral; a normal finding does not exclude inner-ear disease."
+   },
+   {
+    "test": "Tympanometry with ear-canal volume",
+    "why": "Assesses middle-ear mechanics alongside otoscopy.",
+    "positive": "A flat type B tracing with appropriate canal volume supports an effusion.",
+    "changes": "Supports a middle-ear explanation but is not diagnostic on its own."
+   },
+   {
+    "test": "Speech audiometry",
+    "why": "Adds information about speech recognition and rehabilitation needs.",
+    "positive": "Reduced word recognition under the stated test conditions.",
+    "changes": "Helps plan communication support; quiet-room performance may not reflect hearing in noise."
+   },
+   {
+    "test": "MRI of internal auditory canals, specialist-directed",
+    "why": "Investigates unexplained asymmetric sensorineural loss or suspected retrocochlear disease.",
+    "positive": "A lesion of the vestibulocochlear nerve or internal auditory canal.",
+    "changes": "Directs specialist management; not required for every hearing loss."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Age-related hearing loss",
+    "features": "Gradual bilateral difficulty hearing speech, particularly in background noise.",
+    "discriminator": "Typically symmetric, high-frequency loss developing over years.",
+    "tests": "Pure-tone audiometry",
+    "expected": "Bilateral high-frequency sensorineural loss.",
+    "management": "Discuss hearing aids, assistive devices and communication strategies according to the patient's goals.",
+    "disposition": "Audiology for rehabilitation; GP review in 2–4 weeks to confirm the plan."
+   },
+   {
+    "tier": "common",
+    "condition": "Cerumen impaction",
+    "features": "Blocked sensation and hearing reduction with visible obstructing wax.",
+    "discriminator": "Wax obscures the canal or tympanic membrane on otoscopy.",
+    "tests": "Otoscopy; audiometry if hearing remains affected after removal",
+    "expected": "Obstructing wax; a conductive component may improve after removal.",
+    "management": "Remove wax using an appropriate method after checking for perforation, previous surgery and other contraindications.",
+    "disposition": "GP reassessment after removal; audiology or ENT if hearing remains affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Otitis media with effusion",
+    "features": "Reduced hearing and fullness; a dull or retracted tympanic membrane or visible fluid may be present.",
+    "discriminator": "Middle-ear fluid without the acute inflammatory features of acute otitis media.",
+    "tests": "Otoscopy, tympanometry and audiometry",
+    "expected": "Effusion on otoscopy, often a flat type B tympanogram and conductive hearing loss.",
+    "management": "Monitor hearing and function; follow age-appropriate ear-health guidance and address communication needs.",
+    "disposition": "Arrange audiology and GP review; refer to ENT for persistent effusion or hearing impact. Adult unexplained unilateral effusion warrants ENT assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Noise-induced hearing loss",
+    "features": "Hearing difficulty after sustained occupational or recreational noise or an impulse exposure.",
+    "discriminator": "Exposure history and a high-frequency pattern, sometimes with a notch around 3–6 kHz.",
+    "tests": "Pure-tone audiometry",
+    "expected": "High-frequency sensorineural loss, often bilateral.",
+    "management": "Reduce hazardous exposure, use suitable hearing protection and discuss hearing rehabilitation.",
+    "disposition": "Audiology for rehabilitation; GP review in 2–4 weeks. Assess unexplained asymmetry separately."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Otosclerosis",
+    "features": "Gradually progressive hearing loss, often with a normal-looking tympanic membrane.",
+    "discriminator": "Conductive loss despite a normal ear canal and tympanic membrane; family history may be present.",
+    "tests": "Audiometry and tympanometry",
+    "expected": "Conductive or mixed loss; tympanometry may show reduced compliance.",
+    "management": "Discuss hearing aids and ENT assessment for possible surgery.",
+    "disposition": "Routine ENT and audiology referral; GP review to confirm referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ménière disease",
+    "features": "Recurrent episodes of vertigo with fluctuating hearing loss, tinnitus or fullness in the affected ear.",
+    "discriminator": "Episodic vestibular symptoms accompany fluctuating, usually unilateral hearing symptoms.",
+    "tests": "Audiometry, including repeat testing if hearing fluctuates",
+    "expected": "Sensorineural loss in the affected ear, often involving lower frequencies early.",
+    "management": "Discuss attack safety and hearing support; ENT to confirm diagnosis and guide treatment.",
+    "disposition": "ENT referral; same-day assessment if a new hearing loss was sudden or neurological symptoms occur."
+   },
+   {
+    "tier": "rare",
+    "condition": "Auditory neuropathy spectrum disorder",
+    "features": "Speech understanding disproportionately difficult compared with pure-tone thresholds.",
+    "discriminator": "Disordered auditory neural synchrony despite evidence of outer hair-cell function.",
+    "tests": "Specialist auditory brainstem response and otoacoustic emissions",
+    "expected": "Absent or abnormal auditory brainstem responses with preserved otoacoustic emissions or cochlear microphonic.",
+    "management": "Individualise communication and hearing support with specialist audiology.",
+    "disposition": "Refer to specialist audiology and ENT; expedite assessment in infants and children."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sudden sensorineural hearing loss",
+    "features": "A new hearing reduction developing over hours to three days, sometimes with tinnitus or fullness.",
+    "discriminator": "Often a normal ear examination; do not assume fullness means wax or congestion.",
+    "tests": "Otoscopy and urgent audiometry where immediately available",
+    "expected": "Sensorineural loss in the affected ear without an explanatory conductive cause.",
+    "management": "Arrange same-day assessment; ENT may recommend prompt corticosteroid treatment. Do not delay referral for routine audiometry.",
+    "disposition": "Same-day ENT or emergency department if urgent ENT access is unavailable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Vestibular schwannoma",
+    "features": "Progressive unilateral or asymmetric hearing difficulty, sometimes with unilateral tinnitus or imbalance.",
+    "discriminator": "Unexplained asymmetric sensorineural loss with a normal-looking ear.",
+    "tests": "Audiometry; specialist-directed MRI of internal auditory canals",
+    "expected": "Asymmetric sensorineural loss; MRI may show a vestibular nerve lesion.",
+    "management": "ENT to discuss imaging and, if confirmed, surveillance or specialist treatment.",
+    "disposition": "ENT referral for unexplained asymmetry or persistent unilateral tinnitus; track the appointment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cholesteatoma",
+    "features": "Hearing loss with persistent or recurrent, sometimes offensive, ear discharge.",
+    "discriminator": "Retraction pocket, keratin debris or a suspicious white mass on otoscopy.",
+    "tests": "Otoscopy and audiometry; specialist-directed imaging when indicated",
+    "expected": "Suspicious retraction pocket or keratin debris, often with conductive hearing loss.",
+    "management": "Keep the ear dry and arrange ENT assessment; definitive treatment is usually surgical.",
+    "disposition": "Prompt ENT referral; urgent assessment for facial weakness, severe vertigo or other complications."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Posterior circulation stroke",
+    "features": "Acute hearing change with severe imbalance or other sudden neurological symptoms.",
+    "discriminator": "Accompanying focal neurological signs, such as limb weakness, facial weakness or speech disturbance.",
+    "tests": "Emergency neurological assessment and brain imaging",
+    "expected": "Focal neurological findings; imaging may demonstrate posterior circulation ischaemia.",
+    "management": "Activate emergency stroke care; do not delay for audiometry.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Superior semicircular canal dehiscence",
+    "features": "Hearing disturbance with sound- or pressure-induced vertigo or unusually loud perception of one's own voice.",
+    "discriminator": "A conductive-appearing air–bone gap despite an otherwise unremarkable middle-ear examination.",
+    "tests": "Specialist audiometry, vestibular evoked myogenic potentials and temporal bone CT",
+    "expected": "Air–bone gap with supportive vestibular test findings and a canal roof defect on appropriately reconstructed CT.",
+    "management": "Avoid provoking stimuli where practical; ENT to discuss observation or specialist surgical options.",
+    "disposition": "Refer to ENT or a specialist vestibular service."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden hearing change with facial droop, limb weakness, speech difficulty or other sudden stroke symptoms.",
+    "Seek same-day ENT or emergency assessment for hearing loss developing over hours to three days, even if the ear looks normal.",
+    "Seek same-day urgent assessment for hearing loss with new facial weakness, severe vertigo or severe headache."
+   ],
+   "amber": [
+    "Contact the practice within 24 hours for new ear pain, discharge or rapidly worsening hearing; seek urgent care sooner if severe.",
+    "Contact the practice if a referral has not been acknowledged within two weeks."
+   ],
+   "green": [
+    "Agree on GP review within 2–4 weeks for non-urgent results and referral decisions.",
+    "Use captions, reduce background noise and protect hearing during hazardous noise exposure."
+   ]
+  },
+  "pearls": [
+   "Review each ear and frequency, air and bone thresholds, masking and test reliability; an average can conceal asymmetry or high-frequency loss.",
+   "A flat tympanogram must be interpreted with otoscopy and ear-canal volume.",
+   "A normal otoscopic examination does not exclude sudden sensorineural loss or retrocochlear pathology.",
+   "Use teach-back and relate results to the patient's communication goals."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Otitis media with effusion, Auditory neuropathy spectrum disorder",
+    "clue": "Ask about speech, learning and screening results; arrange age-appropriate paediatric audiology."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Age-related hearing loss",
+    "clue": "Ask about communication in groups and hearing-aid handling; do not attribute sudden or asymmetric loss to ageing."
+   },
+   {
+    "variant": "Hazardous occupational or recreational noise exposure",
+    "ddx": "Noise-induced hearing loss",
+    "clue": "Ask about duration, protection and impulse noise; review high-frequency thresholds."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose and consent",
+    "q": "What were you told about the hearing test, what would you like explained or decided, and may we obtain the full report?",
+    "why": "Clarifies the request and whether the information is sufficient."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When were you last hearing normally, and did the change occur over hours, days or years?",
+    "why": "Identifies time-critical sudden loss."
+   },
+   {
+    "area": "Laterality and fluctuation",
+    "q": "Which ear is affected, and has the hearing changed or fluctuated since the test?",
+    "why": "Identifies asymmetry and episodic disease."
+   },
+   {
+    "area": "Audiogram context",
+    "q": "Where and when was the test done, and were you told whether the results were reliable or needed repeating?",
+    "why": "Establishes the source and limitations of interpretation."
+   },
+   {
+    "area": "Ear symptoms",
+    "q": "Have you had blockage, pain, discharge, bleeding or previous ear infections or surgery?",
+    "why": "Looks for outer- and middle-ear causes."
+   },
+   {
+    "area": "Tinnitus",
+    "q": "Is there ringing or another sound in either ear, and is it persistent or only on one side?",
+    "why": "Unilateral persistent tinnitus can require ENT assessment."
+   },
+   {
+    "area": "Vestibular symptoms",
+    "q": "Have you had spinning episodes or imbalance, how long do they last, and do they occur with hearing change or fullness?",
+    "why": "Helps identify vestibular causes and urgent presentations."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "With the hearing change, have you noticed facial or limb weakness, speech difficulty, severe headache or inability to walk normally?",
+    "why": "Identifies a possible neurological emergency."
+   },
+   {
+    "area": "Noise exposure",
+    "q": "What loud noise have you encountered at work or recreationally, including a recent blast, and what protection did you use?",
+    "why": "Assesses cumulative or impulse noise exposure."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you received medicines that can affect hearing, such as certain chemotherapy drugs or intravenous antibiotics?",
+    "why": "Identifies possible ototoxic exposure for review."
+   },
+   {
+    "area": "Injury and pressure",
+    "q": "Did symptoms follow a head injury, diving, flying or another pressure change?",
+    "why": "Identifies trauma or pressure-related ear injury."
+   },
+   {
+    "area": "Family and childhood history",
+    "q": "Is there a family history of hearing loss, and were there childhood hearing or speech concerns?",
+    "why": "May suggest an inherited or longstanding cause."
+   },
+   {
+    "area": "Function and priorities",
+    "q": "Where is hearing most difficult—conversation, background noise, telephone, work or alarms—and what would you most like to improve?",
+    "why": "Connects the result to daily function and shared decisions."
+   },
+   {
+    "area": "Previous support and access",
+    "q": "Have you tried hearing aids or other supports, and what communication format or interpreter would help today?",
+    "why": "Guides accessible counselling and rehabilitation."
+   }
+  ]
+ }
 }

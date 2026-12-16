@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { EcgStrip } from "@/components/Ecg";
@@ -48,7 +49,7 @@ function Page() {
       </nav>
       {base && <OwnerToolbar kind="guide" id={`ecg-${slug}`} source={base} />}
       <ReviewBox kind="guide" id={`ecg-${slug}`} />
-      <main className="mx-auto max-w-5xl px-4 py-6">
+      <main className="mx-auto max-w-5xl px-4 py-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
         <p className="text-sm font-semibold text-primary">{meta.seq != null ? `S${meta.seq} · ` : ""}ECG Interpretation</p>
         <h1 className="font-display text-3xl font-bold">{meta.t}</h1>
         {err && <p className="mt-4 text-red-700">This topic could not be loaded. Please refresh the page.</p>}

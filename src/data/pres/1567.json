@@ -1060,6 +1060,349 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Dose change made in hospital not reflected in the patient’s current list, Medicine unintentionally duplicated",
+   "clue": "Check current weight, liquid strength, measuring device and caregiver administration against the discharge prescription.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium causing unreliable history, Cognitive impairment or functional decline after admission",
+   "clue": "Establish baseline attention and function with collateral history, then observe medicine administration.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Adverse drug reaction mislabelled as a new illness, Medicine omitted at discharge",
+   "clue": "Check pregnancy or breastfeeding status and the indication and safety of each medicine before continuation or restart.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Poor adherence or community pharmacy supply mismatch",
+   "clue": "Confirm local availability and access to required blood tests before discharge supply runs out.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines are you actually taking, including loose tablets and those in a dose pack?",
+    "answers": [
+     {
+      "answer": "I take both the old and new packs.",
+      "pointsTo": "Medicine unintentionally duplicated",
+      "why": "The same medicine may be supplied under different names or in two packs."
+     },
+     {
+      "answer": "A regular medicine is missing.",
+      "pointsTo": "Medicine omitted at discharge",
+      "why": "The omission may be intentional or a transition error."
+     }
+    ]
+   },
+   {
+    "q": "Did a new symptom start after a medicine was added, changed or stopped?",
+    "answers": [
+     {
+      "answer": "It started after a new medicine or dose increase.",
+      "pointsTo": "Adverse drug reaction mislabelled as a new illness",
+      "why": "The timing raises suspicion of a medicine-related effect."
+     },
+     {
+      "answer": "It started after a regular medicine was stopped.",
+      "pointsTo": "Rebound or withdrawal after abrupt cessation",
+      "why": "Some medicines require a planned taper or restart."
+     }
+    ]
+   },
+   {
+    "q": "Can you obtain and take the discharge medicines as directed?",
+    "answers": [
+     {
+      "answer": "The pharmacy pack differs, or I cannot obtain or manage the medicine.",
+      "pointsTo": "Poor adherence or community pharmacy supply mismatch",
+      "why": "Supply and practical barriers can cause missed or incorrect doses."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Comparison of discharge summary, pre-admission record, pharmacy supply and patient or carer report",
+    "why": "Establish what was intended and what is actually taken.",
+    "positive": "An unexplained omission, duplication, dose change or supply mismatch.",
+    "changes": "Clarify with the hospital team or pharmacist, correct the list and communicate the verified plan."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes when indicated by the regimen",
+    "why": "Detect renal deterioration or electrolyte effects after medicine changes.",
+    "positive": "Creatinine increased from baseline or potassium outside the reference range.",
+    "changes": "Review renal dosing and implicated medicines; escalate urgently if severe."
+   },
+   {
+    "test": "Point-of-care glucose when symptoms or diabetes medicines warrant it",
+    "why": "Identify hypoglycaemia or marked hyperglycaemia after a regimen change.",
+    "positive": "Glucose below 4 mmol/L or markedly elevated.",
+    "changes": "Treat hypoglycaemia promptly and review the verified diabetes regimen."
+   },
+   {
+    "test": "INR for a patient taking warfarin",
+    "why": "Check anticoagulant effect after discharge or an interacting medicine change.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Assess bleeding and arrange an individualised warfarin and repeat-INR plan."
+   },
+   {
+    "test": "Full blood count when bleeding or medicine-related marrow suppression is suspected",
+    "why": "Look for anaemia or thrombocytopenia.",
+    "positive": "Haemoglobin or platelet count has fallen from baseline.",
+    "changes": "Assess the cause and urgency; suspected major bleeding requires emergency care."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dose change made in hospital not reflected in the patient’s current list",
+    "features": "The patient continues the pre-admission dose despite a documented discharge change.",
+    "discriminator": "The same medicine appears at different strengths or frequencies across sources.",
+    "tests": "Compare discharge directions, medicine containers and actual administration.",
+    "expected": "The dose being taken differs from the verified discharge plan.",
+    "management": "Confirm the intended drug, dose and timing with the hospital team; update prescriptions and the patient-held list. Do not guess the dose.",
+    "disposition": "Clarify high-risk changes immediately; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine omitted at discharge",
+    "features": "A pre-admission medicine is absent from the discharge supply or list.",
+    "discriminator": "No documented reason is available for stopping a previously necessary medicine.",
+    "tests": "Compare pre-admission and discharge records and contact the discharging team.",
+    "expected": "The medicine is missing without a verified stop or hold plan.",
+    "management": "Confirm whether omission was intended and obtain an individualised restart plan; do not automatically restart a medicine held for harm.",
+    "disposition": "Clarify interruption of insulin, anticoagulants, antiepileptics, corticosteroids or transplant medicines immediately; otherwise review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine unintentionally duplicated",
+    "features": "The same active ingredient is taken from an old container and a new container or dose pack.",
+    "discriminator": "Different packaging or names conceal the same generic medicine.",
+    "tests": "Inspect all containers and the dose pack against the verified medication list.",
+    "expected": "Two sources contain the same active ingredient for the same dosing period.",
+    "management": "Prevent further duplicate doses once verified; assess exposure and contact the Poisons Information Centre on 13 11 26 if overdose is possible.",
+    "disposition": "Same-day review for a high-risk duplicate; ED or 000 for significant toxicity."
+   },
+   {
+    "tier": "common",
+    "condition": "Short-term medicine continued longer than intended",
+    "features": "A discharge medicine remains in use after its intended course or review date.",
+    "discriminator": "An antibiotic, postoperative analgesic or prophylactic medicine has a documented end date that has passed.",
+    "tests": "Compare the discharge indication and stop date with remaining supply and actual use.",
+    "expected": "Use continues beyond the confirmed intended duration.",
+    "management": "Confirm the indication and stop or taper plan with the prescriber; update the list and dose pack.",
+    "disposition": "GP review within 1–2 weeks; sooner for adverse effects or uncertainty about a high-risk medicine."
+   },
+   {
+    "tier": "common",
+    "condition": "Poor adherence or community pharmacy supply mismatch",
+    "features": "Doses are missed because the medicine is unavailable, unaffordable, confusing or difficult to administer.",
+    "discriminator": "The pharmacy pack or dispensing record does not match the verified plan, or the patient describes a specific access barrier.",
+    "tests": "Compare dispensing history and pack contents with the discharge plan; observe administration if relevant.",
+    "expected": "A supply gap, incorrect pack or practical administration barrier is identified.",
+    "management": "Arrange correct supply and a revised pack if needed; use teach-back and involve a pharmacist or carer with consent.",
+    "disposition": "Resolve critical medicine supply immediately; GP or pharmacist review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Delirium causing unreliable history",
+    "features": "Acute fluctuating attention and awareness after admission or discharge.",
+    "discriminator": "Inattention and fluctuation represent a change from the person's usual mental state.",
+    "tests": "Clinical assessment of attention and baseline, with collateral history; targeted glucose, observations and other tests according to suspected cause.",
+    "expected": "Acute inattention with a fluctuating course; a contributing cause may be found on targeted testing.",
+    "management": "Assess for acute causes, including medicine toxicity or withdrawal; support orientation and avoid adding sedatives without a clear indication.",
+    "disposition": "Same-day urgent assessment; ED if severely confused, medically unstable or unsafe at home."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cognitive impairment or functional decline after admission",
+    "features": "Persistent difficulty identifying medicines, opening containers or using devices after discharge.",
+    "discriminator": "A collateral account or observed task reveals difficulty managing medicines, rather than an isolated list discrepancy.",
+    "tests": "Observe a medicine-management task and assess cognition and function after excluding delirium.",
+    "expected": "Errors in identifying, preparing or administering the regimen.",
+    "management": "Simplify the verified regimen where appropriate and arrange administration support or a home medicines review.",
+    "disposition": "GP review within 1 week; refer to pharmacist, community nursing or aged-care services according to need."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rebound or withdrawal after abrupt cessation",
+    "features": "Symptoms follow abrupt interruption of a regularly used corticosteroid, clonidine, beta blocker or benzodiazepine.",
+    "discriminator": "The symptom pattern and timing correspond to the specific medicine stopped.",
+    "tests": "Compare administration and discharge records with symptom onset; use targeted observations according to the medicine.",
+    "expected": "A recent interruption precedes compatible symptoms.",
+    "management": "Clarify the original regimen and obtain an individualised restart or taper plan; do not prescribe a uniform replacement dose.",
+    "disposition": "Same-day prescriber discussion; ED for severe withdrawal, seizure, collapse or suspected adrenal crisis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Discharge communication or transcription error, including wrong patient, dose or route",
+    "features": "A discharge instruction conflicts with the inpatient chart, clinical indication or patient identity.",
+    "discriminator": "The error persists in the document itself rather than arising only during home administration.",
+    "tests": "Check patient identifiers, inpatient chart, prescription and discharge summary with the hospital team.",
+    "expected": "A wrong identifier, medicine, dose or route is confirmed.",
+    "management": "Prevent use of the erroneous instruction, obtain a corrected plan and notify affected clinicians and pharmacy.",
+    "disposition": "Clarify immediately if a high-risk medicine is involved; report the incident through local safety processes."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unrecognised overdose from a medicine change",
+    "features": "Excess dosing after discharge may cause reduced consciousness, slow breathing, bleeding or hypoglycaemia, depending on the medicine.",
+    "discriminator": "A tablet count, pack review or history identifies excess exposure to a specific medicine.",
+    "tests": "Assess airway, breathing, circulation and glucose; targeted drug levels or other tests depend on the exposure.",
+    "expected": "Evidence of excess exposure and a compatible clinical or laboratory abnormality.",
+    "management": "Call 000 for severe toxicity; support airway and breathing and seek Poisons Information Centre advice on 13 11 26. Do not induce vomiting.",
+    "disposition": "ED immediately for significant or potentially serious overdose."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Adverse drug reaction mislabelled as a new illness",
+    "features": "A new symptom begins after a medicine is started or its dose is increased.",
+    "discriminator": "The symptom is compatible with the specific medicine and its timing, without proof of causation from timing alone.",
+    "tests": "Clinical assessment and medication timeline; targeted tests depend on the reaction, such as creatinine for suspected medicine-related kidney injury.",
+    "expected": "A compatible temporal relationship and, where applicable, an abnormal targeted test.",
+    "management": "Assess severity and alternatives; withhold a suspected causative medicine when clinically indicated, document the reaction and arrange an alternative plan.",
+    "disposition": "Same-day review for concerning reactions; 000 for anaphylaxis, airway swelling or collapse."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hidden complementary medicine interaction",
+    "features": "A supplement is taken alongside a discharge medicine but is absent from the medication list.",
+    "discriminator": "The product contains an interacting ingredient, such as St John's wort, and use coincides with altered medicine effect.",
+    "tests": "Inspect the product label and check the ingredients against a current interaction reference.",
+    "expected": "A clinically relevant interaction is identified for the specific product and medicine.",
+    "management": "Discuss stopping or replacing the interacting product and arrange medicine-specific monitoring; check before changing critical therapy.",
+    "disposition": "Contact the prescriber or pharmacist promptly; urgency depends on the medicine and symptoms."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for airway swelling, severe breathing difficulty, collapse, severe drowsiness or seizure.",
+    "Call 000 for major bleeding, chest pain, stroke symptoms or severe hypoglycaemia with impaired consciousness.",
+    "For suspected poisoning, call the Poisons Information Centre on 13 11 26; call 000 if severely unwell."
+   ],
+   "amber": [
+    "Seek same-day advice for new confusion, falls, recurrent vomiting, concerning rash, bleeding or inability to take a critical medicine.",
+    "Clarify any uncertain high-risk dose, duplicate or omission immediately with the GP, hospital team or pharmacist."
+   ],
+   "green": [
+    "Bring all medicines and the discharge paperwork to review.",
+    "Use the verified current list and ask before restarting a medicine stopped in hospital.",
+    "Arrange review within 48–72 hours to 1 week for high-risk changes, or within 1–2 weeks when stable."
+   ]
+  },
+  "pearls": [
+   "A dispensing record shows supply, not necessarily what was taken.",
+   "Confirm whether a medicine was intentionally stopped or temporarily held before restarting it.",
+   "Reconciliation itself does not require a new prescription; doses must match the verified indication and patient-specific plan.",
+   "Send the reconciled list and monitoring plan to the community pharmacy and relevant clinicians, with patient consent."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Dose change made in hospital not reflected in the patient’s current list, Medicine unintentionally duplicated",
+    "clue": "Check current weight, liquid strength, measuring device and caregiver administration against the discharge prescription."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium causing unreliable history, Cognitive impairment or functional decline after admission",
+    "clue": "Establish baseline attention and function with collateral history, then observe medicine administration."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Adverse drug reaction mislabelled as a new illness, Medicine omitted at discharge",
+    "clue": "Check pregnancy or breastfeeding status and the indication and safety of each medicine before continuation or restart."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Poor adherence or community pharmacy supply mismatch",
+    "clue": "Confirm local availability and access to required blood tests before discharge supply runs out."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Discharge context",
+    "q": "When were you discharged, what was the admission for, and which team gave you the medication plan?",
+    "why": "Establishes timing, indication and who can clarify changes."
+   },
+   {
+    "area": "Actual use",
+    "q": "Can you show me every tablet, injection, inhaler, patch, drop and dose pack, and walk me through what you take on a usual day?",
+    "why": "Identifies actual use, including medicines absent from records."
+   },
+   {
+    "area": "Hospital changes",
+    "q": "Which medicines were started, stopped, held or changed in hospital, and what were you told about each change?",
+    "why": "Identifies discrepancies and the patient's understanding."
+   },
+   {
+    "area": "Dose and formulation",
+    "q": "What strength, amount, route and time do you use for each medicine, including doses taken only when needed?",
+    "why": "Detects dose, route and formulation errors."
+   },
+   {
+    "area": "Duplicate use",
+    "q": "Are you taking loose tablets as well as a dose pack, or using both old and new containers?",
+    "why": "Detects accidental duplication."
+   },
+   {
+    "area": "Temporary treatment",
+    "q": "Were you given a stop date or review date for antibiotics, pain medicines, steroids or clot-prevention injections?",
+    "why": "Identifies courses that need completion, cessation or tapering."
+   },
+   {
+    "area": "Held medicines",
+    "q": "Was any regular medicine held because of surgery, bleeding, kidney problems or poor intake, and were you told when to restart it?",
+    "why": "Distinguishes intentional holds from unintended omissions."
+   },
+   {
+    "area": "Symptoms and timing",
+    "q": "Since discharge have you developed dizziness, falls, rash, constipation, diarrhoea, swelling or confusion, and when did each begin relative to medicine changes?",
+    "why": "Assesses possible adverse effects and their chronology."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had bleeding or black stools, severe drowsiness, slow breathing, low glucose, chest pain or difficulty breathing?",
+    "why": "Identifies medicine-related harm requiring urgent assessment."
+   },
+   {
+    "area": "Monitoring",
+    "q": "Were you asked to have blood tests, INR checks, glucose checks, blood pressure or weight monitoring, and have these been arranged?",
+    "why": "Finds monitoring gaps after medicine changes."
+   },
+   {
+    "area": "Supply",
+    "q": "Have you collected every discharge prescription, and does your pharmacy pack match the hospital list?",
+    "why": "Identifies supply gaps and pack mismatches."
+   },
+   {
+    "area": "Adherence and function",
+    "q": "Have cost, memory, vision, swallowing, hand function or device technique made any medicine difficult to take?",
+    "why": "Identifies practical barriers and support needs."
+   },
+   {
+    "area": "Other products",
+    "q": "What non-prescription medicines, supplements, herbal products or alcohol do you use, including products started since discharge?",
+    "why": "Identifies unrecorded exposures and interactions."
+   },
+   {
+    "area": "Support and communication",
+    "q": "Who helps you manage medicines, and may we share the confirmed list with them and your pharmacist? Would an interpreter or accessible schedule help?",
+    "why": "Supports safe administration and communication with consent."
+   }
+  ]
+ }
 }

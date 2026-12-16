@@ -1,8 +1,11 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { topicFiles, topicMeta } from "@/lib/topics";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { hiddenSheet } from "@/lib/hiddenSheets";
+import { useEffect, useRef } from "react";
+import { highlight } from "@/lib/highlight";
 
 export const Route = createFileRoute("/t/$id")({
   loader: async ({ params }) => {
@@ -37,11 +40,13 @@ function TopicPage() {
   );
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
+      <BackToChapter className="text-sm underline" />
       <p className="mt-2 text-sm text-muted-foreground">{d.part} · {d.chapter} · {id}</p>
       <h1 className="font-display text-3xl font-bold text-primary">{d.title}</h1>
-      <article className="ref-doc mt-4" dangerouslySetInnerHTML={{ __html: d.html ?? "" }} />
+      <HlArticle html={d.html ?? ""} />
       <p className="mt-6 text-xs text-muted-foreground">Clinical reference only – verify against current RACGP, Therapeutic Guidelines and AMH.</p>
     </main>
   );
 }
+
+function HlArticle({ html }: { html: string }) { const r = useRef<HTMLElement>(null); useEffect(() => { if (r.current) highlight(r.current); }, [html]); return <article ref={r} className="ref-doc mt-4" dangerouslySetInnerHTML={{ __html: html }} />; }

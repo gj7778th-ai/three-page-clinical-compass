@@ -13,7 +13,7 @@ export const CLINICAL_PLATE_GROUPS = [
   { key: "12_Paediatrics_Obstetrics_and_Womens_Health", title: "Paediatrics, obstetrics and women’s health", guides: [], home: "atlas" },
   { key: "13_Anatomy_and_Other_Clinical_Guides", title: "Anatomy and other clinical guides", guides: [], home: "atlas" },
 ] as const;
-export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string };
+export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string; bannered?: boolean };
 export function groupsForGuide(slug: string): string[] {
   if (slug === "clinical-picture-atlas") return groupsByHome("atlas");
   if (/^cannabis-/.test(slug)) return ["cannabis"];
@@ -34,4 +34,24 @@ export function signGroupsForExam(slug: string): string[] {
   if (/^(cvs|resp|vascular|arterial|veins|chest|cardiac)/.test(slug)) return ["11_Cardiovascular_and_Respiratory", "08_Clinical_Examination_and_Signs"];
   if (slug === "history" || slug === "amc-stations") return [];
   return ["08_Clinical_Examination_and_Signs"];
+}
+
+/** Chapter accent colour (CSS variable) and plate type tag, keyed by group prefix. */
+export function plateAccent(group: string): string {
+  const n = group.slice(0, 2);
+  if (n === "01") return "var(--atlas-imaging)";
+  if (n === "07") return "var(--atlas-pathology)";
+  return `var(--plate-${n})`;
+}
+export function plateTag(title: string, group: string): string | null {
+  const t = title.toLowerCase();
+  if (/\bct\b|computed tomograph/.test(t)) return "CT";
+  if (/\bmri\b|magnetic resonance/.test(t)) return "MRI";
+  if (/ultrasound|\buss\b|sonograph/.test(t)) return "Ultrasound";
+  if (/x-?ray|radiograph/.test(t)) return "X-ray";
+  if (/blood film|smear/.test(t)) return "Blood film";
+  if (/histolog|biops|stain/.test(t)) return "Histology";
+  if (group.startsWith("01")) return "Imaging";
+  if (group.startsWith("07")) return "Pathology";
+  return null;
 }

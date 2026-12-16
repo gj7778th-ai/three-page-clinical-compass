@@ -629,5 +629,414 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "People with a cervix aged 25–74 who have ever had sexual contact",
+   "ddx": "Transient oncogenic HPV infection, Cervical intraepithelial neoplasia, Cervical adenocarcinoma in situ, Cervical cancer",
+   "clue": "Offer HPV screening when due; symptoms or previous cervical treatment may require a different pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People aged 45–74 at average colorectal risk",
+   "ddx": "Colorectal adenoma or advanced polyp, Colorectal cancer",
+   "clue": "Offer biennial iFOBT when eligible; people aged 45–49 can request their first kit.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Women aged 50–74",
+   "ddx": "Benign breast finding, Breast cancer",
+   "clue": "BreastScreen actively targets this age group for two-yearly screening; investigate symptoms diagnostically.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People aged 50–70 with a qualifying cigarette-smoking history",
+   "ddx": "Lung cancer",
+   "clue": "Calculate pack-years; eligible asymptomatic people can enter the national low-dose CT screening pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Cervical intraepithelial neoplasia, Cervical cancer",
+   "clue": "Cervical screening can be undertaken when due; use pregnancy-specific guidance for symptoms and abnormal results.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Cervical cancer",
+   "clue": "Postmenopausal bleeding needs diagnostic assessment rather than routine cervical screening alone.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you seeking routine screening, or do you have symptoms or an outstanding abnormal result?",
+    "answers": [
+     {
+      "answer": "Asymptomatic, with no outstanding abnormality",
+      "pointsTo": "Population screening eligibility",
+      "why": "Routine screening is intended for people without relevant symptoms."
+     },
+     {
+      "answer": "New bleeding, breast change, persistent cough or unexplained weight loss",
+      "pointsTo": "Symptom-directed diagnostic assessment",
+      "why": "A recent negative screen does not exclude cancer."
+     },
+     {
+      "answer": "An abnormal result has not been followed up",
+      "pointsTo": "Retrieve the report and arrange result-specific follow-up",
+      "why": "Repeating routine screening can delay diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you had cancer, polyps, cervical treatment or a specialist surveillance plan?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Individualised surveillance",
+      "why": "The recommended schedule may differ from population screening."
+     }
+    ]
+   },
+   {
+    "q": "Which blood relatives had cancer or advanced polyps, and at what ages?",
+    "answers": [
+     {
+      "answer": "Young-onset cancer, multiple related cancers or a known pathogenic variant",
+      "pointsTo": "Familial cancer assessment",
+      "why": "An inherited syndrome may change testing and surveillance."
+     }
+    ]
+   },
+   {
+    "q": "How many cigarettes did you smoke per day, for how many years, and when did you stop?",
+    "answers": [
+     {
+      "answer": "At least 30 pack-years, currently smoking or quit within the past 10 years",
+      "pointsTo": "Lung screening eligibility",
+      "why": "Check age 50–70 and absence of symptoms before referring to the national program."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Which screening tests or cancer concerns would you like to review today?",
+    "why": "Establishes the patient's priorities."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you noticed new bleeding, a breast change, bowel change, persistent cough or unexplained weight loss?",
+    "why": "Identifies symptoms needing diagnostic assessment."
+   },
+   {
+    "area": "Symptom course",
+    "q": "If present, when did the symptom start, is it persistent or worsening, and how does it affect daily activities?",
+    "why": "Helps determine urgency."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had rectal, postcoital, intermenstrual or postmenopausal bleeding, or coughed up blood? How much and how often?",
+    "why": "Identifies site-specific red flags and substantial bleeding."
+   },
+   {
+    "area": "Previous tests",
+    "q": "Which screening tests have you had, where and when, and what were the actual results?",
+    "why": "Establishes due dates and identifies missing reports."
+   },
+   {
+    "area": "Outstanding follow-up",
+    "q": "Have you ever been advised to repeat a test or attend colonoscopy, colposcopy or breast assessment? Was it completed?",
+    "why": "Finds unresolved abnormalities."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had cancer, bowel polyps, inflammatory bowel disease, cervical precancer or treatment, or chest radiotherapy?",
+    "why": "These can change the surveillance pathway."
+   },
+   {
+    "area": "Family history",
+    "q": "Which blood relatives had cancer or advanced polyps, what type and at what age? Has anyone had genetic testing?",
+    "why": "Identifies possible inherited cancer predisposition."
+   },
+   {
+    "area": "Anatomy and cervical history",
+    "q": "With your permission, do you have a cervix, have you ever had sexual contact, and have you had HPV vaccination or cervical treatment?",
+    "why": "Helps establish cervical screening eligibility and follow-up."
+   },
+   {
+    "area": "Smoking",
+    "q": "Have you smoked cigarettes? How many per day, for how many years, and when did you stop?",
+    "why": "Allows pack-year calculation and lung screening eligibility assessment."
+   },
+   {
+    "area": "Medicines and immune status",
+    "q": "Do you take anticoagulants, antiplatelets or immunosuppressants, or have a condition affecting your immune system?",
+    "why": "May alter cervical follow-up or procedural planning."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you had substantial occupational exposures, such as asbestos, or previous radiation treatment?",
+    "why": "Informs individual risk assessment."
+   },
+   {
+    "area": "Preferences and access",
+    "q": "What matters to you about screening, and would an interpreter, self-collection, accessible information or help with transport make it easier?",
+    "why": "Supports informed choice and practical access."
+   },
+   {
+    "area": "Results plan",
+    "q": "How would you prefer to receive results, and who should we contact if we cannot reach you?",
+    "why": "Supports safe communication and recall."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "National Cancer Screening Register, BreastScreen and previous specialist records",
+    "why": "Confirm actual results, follow-up and due dates.",
+    "positive": "An outstanding abnormal result or overdue test.",
+    "changes": "Retrieve the full report and arrange its specific follow-up; do not assume routine screening applies."
+   },
+   {
+    "test": "Cervical oncogenic HPV test",
+    "why": "Routine screening for eligible people with a cervix aged 25–74, generally every five years after a negative result.",
+    "positive": "HPV 16/18 or other oncogenic HPV detected.",
+    "changes": "HPV 16/18 generally warrants colposcopy; other results require risk-based follow-up using the complete report and current NCSP guidance."
+   },
+   {
+    "test": "Home immunochemical faecal occult blood test",
+    "why": "Biennial population screening for eligible average-risk people aged 45–74.",
+    "positive": "Human blood detected in the stool sample.",
+    "changes": "Refer promptly for colonoscopy assessment; do not repeat the test instead."
+   },
+   {
+    "test": "Screening mammography",
+    "why": "BreastScreen offers two-yearly screening, actively targeting women aged 50–74; access is available from age 40 and at 75 and over.",
+    "positive": "A program-classified suspicious mass, calcification or other abnormality.",
+    "changes": "Arrange BreastScreen diagnostic assessment; a breast symptom requires diagnostic assessment independently of screening."
+   },
+   {
+    "test": "Low-dose chest CT",
+    "why": "Screening for eligible asymptomatic people aged 50–70 with the specified cigarette-smoking history.",
+    "positive": "A pulmonary nodule or other finding classified as requiring follow-up by the program.",
+    "changes": "Follow the program's imaging or specialist referral recommendation."
+   },
+   {
+    "test": "Full blood count and iron studies when clinically indicated",
+    "why": "Assess suspected anaemia or iron deficiency in a person with relevant symptoms or risk.",
+    "positive": "Anaemia or iron deficiency.",
+    "changes": "Investigate the cause, including possible gastrointestinal blood loss; this is not a general cancer screening panel."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Average-risk person without cancer or symptoms",
+    "features": "Well, with no relevant symptom or existing surveillance schedule.",
+    "discriminator": "Eligibility and due dates depend on age, organs, exposure and documented prior results.",
+    "tests": "Review screening records and offer eligible program tests.",
+    "expected": "Previous negative results and a routine next-due date, or an overdue test.",
+    "management": "Discuss benefits, false positives, false negatives and overdiagnosis; offer eligible screening by informed choice.",
+    "disposition": "GP to communicate results and record the next due date; review an incomplete test within four weeks if assistance is needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Transient oncogenic HPV infection",
+    "features": "Usually asymptomatic; oncogenic HPV detected on cervical screening.",
+    "discriminator": "A positive HPV result does not itself establish cervical precancer.",
+    "tests": "Review HPV genotype and any reflex cytology.",
+    "expected": "Oncogenic HPV detected; cytology may be normal.",
+    "management": "Follow the current NCSP pathway for the exact result; no medicine reliably clears HPV.",
+    "disposition": "Arrange result-specific repeat testing or colposcopy; track the plan and review outstanding referrals within two weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign breast finding",
+    "features": "A breast cyst or other benign lesion may produce a focal lump or screening abnormality.",
+    "discriminator": "A benign diagnosis requires concordant clinical assessment, imaging and biopsy when indicated.",
+    "tests": "Diagnostic breast imaging and targeted biopsy when indicated.",
+    "expected": "Imaging or pathology demonstrates a benign lesion concordant with the clinical finding.",
+    "management": "Manage according to the confirmed lesion and breast service advice.",
+    "disposition": "Refer a new suspicious breast change promptly to a diagnostic breast service; GP review the completed assessment and plan."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Haemorrhoids",
+    "features": "Bright-red blood on wiping or in the toilet, sometimes with prolapse.",
+    "discriminator": "Haemorrhoids do not establish the cause of a positive bowel screening test.",
+    "tests": "Anorectal examination when appropriate; colonoscopy assessment after a positive iFOBT.",
+    "expected": "Haemorrhoids may be visible or palpable; colonoscopy determines whether another lesion is present.",
+    "management": "Treat confirmed symptomatic haemorrhoids while completing indicated bowel investigation; do not repeat a positive iFOBT as follow-up.",
+    "disposition": "Refer promptly for colonoscopy assessment after a positive iFOBT; GP review referral progress within two weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Colorectal adenoma or advanced polyp",
+    "features": "Often asymptomatic; may be found after a positive iFOBT.",
+    "discriminator": "Histology, size and number determine subsequent surveillance.",
+    "tests": "Colonoscopy with polypectomy or biopsy.",
+    "expected": "Adenomatous polyp confirmed on histology.",
+    "management": "Endoscopic removal when appropriate and surveillance based on the colonoscopy and pathology report.",
+    "disposition": "Gastroenterology or colonoscopy service follow-up; GP to obtain the report and record the specified surveillance date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cervical intraepithelial neoplasia",
+    "features": "Usually asymptomatic and detected through an abnormal cervical screening pathway.",
+    "discriminator": "Grade is established histologically, not by HPV detection alone.",
+    "tests": "Colposcopy and directed cervical biopsy when indicated by the screening result.",
+    "expected": "Cervical intraepithelial neoplasia on histology.",
+    "management": "Gynaecology-directed management according to grade, pregnancy status and current guidance.",
+    "disposition": "Refer to colposcopy according to the result-specific pathway; GP to track completion and the surveillance plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cervical adenocarcinoma in situ",
+    "features": "Usually detected through abnormal cervical cytology or colposcopy rather than symptoms.",
+    "discriminator": "Glandular precancer requires specialist assessment and histological confirmation.",
+    "tests": "Colposcopy and cervical tissue sampling.",
+    "expected": "Adenocarcinoma in situ on histology.",
+    "management": "Specialist excisional assessment and subsequent surveillance according to histology and current guidance.",
+    "disposition": "Prompt gynaecology or colposcopy referral; GP to track the pathology and treatment plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease",
+    "features": "Established colitis may cause recurrent diarrhoea, abdominal pain and rectal bleeding.",
+    "discriminator": "Colitis extent and duration affect colorectal surveillance.",
+    "tests": "Colonoscopy with biopsies when indicated.",
+    "expected": "Endoscopic and histological evidence of chronic intestinal inflammation.",
+    "management": "Treat and arrange colorectal surveillance with the gastroenterology team according to disease extent and duration.",
+    "disposition": "Gastroenterology follow-up; GP to obtain and record the individual surveillance plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lynch syndrome",
+    "features": "Family pattern may include colorectal and endometrial cancers, sometimes at young ages.",
+    "discriminator": "A pathogenic mismatch-repair gene or EPCAM variant confirms the inherited syndrome.",
+    "tests": "Familial cancer assessment and indicated tumour or germline genetic testing.",
+    "expected": "A pathogenic variant consistent with Lynch syndrome.",
+    "management": "Specialist-directed cancer surveillance and genetic counselling; offer appropriate family testing.",
+    "disposition": "Refer to a familial cancer service; GP to track the appointment and documented surveillance plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Familial adenomatous polyposis",
+    "features": "Multiple colorectal adenomas, sometimes developing at a young age; attenuated disease may have fewer polyps.",
+    "discriminator": "A pathogenic APC variant and the characteristic polyposis phenotype support diagnosis.",
+    "tests": "Colonoscopy and familial cancer assessment with indicated genetic testing.",
+    "expected": "Multiple colorectal adenomas and, where identified, a pathogenic APC variant.",
+    "management": "Specialist-directed colorectal surveillance and consideration of surgery; genetic counselling for the family.",
+    "disposition": "Refer promptly to gastroenterology and a familial cancer service; track the agreed plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary breast and ovarian cancer associated with BRCA1 or BRCA2",
+    "features": "Family history may include young-onset breast cancer, ovarian cancer or male breast cancer.",
+    "discriminator": "A pathogenic BRCA1 or BRCA2 variant confirms the inherited predisposition.",
+    "tests": "Familial cancer assessment and indicated germline genetic testing.",
+    "expected": "A pathogenic BRCA1 or BRCA2 variant.",
+    "management": "Specialist-directed breast and ovarian risk management, genetic counselling and appropriate family testing.",
+    "disposition": "Refer to a familial cancer service; GP to record and track the individual surveillance plan."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "May present with rectal bleeding, persistent bowel change, iron deficiency or weight loss, or a positive iFOBT.",
+    "discriminator": "A negative iFOBT does not exclude cancer in a symptomatic person.",
+    "tests": "Colonoscopy with biopsy.",
+    "expected": "A colorectal lesion with malignancy on histology.",
+    "management": "Arrange diagnostic assessment and specialist staging and treatment; do not substitute repeat screening for investigation.",
+    "disposition": "Urgent gastroenterology or colorectal referral for concerning symptoms; ED for severe uncontrolled bleeding or collapse."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Breast cancer",
+    "features": "New persistent breast lump, skin tethering, nipple inversion or spontaneous bloody nipple discharge.",
+    "discriminator": "A recent normal screening mammogram does not exclude cancer in a person with a new breast change.",
+    "tests": "Diagnostic breast imaging and tissue biopsy as part of triple assessment.",
+    "expected": "Suspicious imaging and malignant cells or tissue on biopsy.",
+    "management": "Complete diagnostic assessment and arrange specialist treatment if confirmed.",
+    "disposition": "Arrange same-day assessment for a suspicious new breast change and urgent referral to a diagnostic breast service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical cancer",
+    "features": "Postcoital bleeding, persistent abnormal discharge or intermenstrual bleeding may occur.",
+    "discriminator": "Symptoms require diagnostic assessment even after a negative cervical screen.",
+    "tests": "Symptom-directed pelvic examination and cervical diagnostic assessment; biopsy of a suspicious lesion by the appropriate service.",
+    "expected": "A suspicious cervical lesion with malignancy on histology.",
+    "management": "Arrange diagnostic gynaecological assessment; follow the symptomatic pathway rather than routine screening.",
+    "disposition": "Urgent gynaecology referral for a suspicious lesion; ED for severe uncontrolled bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "Persistent or changing cough, haemoptysis, unexplained weight loss or a suspicious lung lesion.",
+    "discriminator": "Respiratory symptoms need diagnostic assessment regardless of screening eligibility.",
+    "tests": "Diagnostic chest imaging and tissue sampling as directed by the respiratory service.",
+    "expected": "A suspicious lung lesion and malignant histology or cytology.",
+    "management": "Arrange diagnostic imaging and specialist assessment; offer smoking cessation support.",
+    "disposition": "Same-day assessment for haemoptysis or rapidly worsening symptoms; urgent respiratory referral for a suspicious finding."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe uncontrolled bleeding or another immediately life-threatening deterioration.",
+    "Arrange same-day assessment for substantial bleeding, coughing blood, a suspicious new breast change or rapidly worsening symptoms."
+   ],
+   "amber": [
+    "Seek assessment within 24 hours for new persistent bleeding, a new breast lump or another concerning symptom, even after a negative screen.",
+    "Contact the practice within two weeks if an expected result or referral appointment has not arrived, or sooner if a shorter timeframe was agreed."
+   ],
+   "green": [
+    "Keep a record of test results and next due dates.",
+    "Return within four weeks if an agreed screening test has not been completed so barriers and alternatives can be reviewed."
+   ]
+  },
+  "pearls": [
+   "Screening, symptom investigation and surveillance are different pathways.",
+   "A positive iFOBT requires colonoscopy assessment, not a repeat iFOBT.",
+   "Base cervical screening eligibility on the cervix and relevant history, not gender marker alone.",
+   "Cervical self-collection is an option for eligible people; some positive results need a clinician-collected sample.",
+   "Do not order tumour markers or full-body imaging as a general cancer screening panel."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "People with a cervix aged 25–74 who have ever had sexual contact",
+    "ddx": "Transient oncogenic HPV infection, Cervical intraepithelial neoplasia, Cervical adenocarcinoma in situ, Cervical cancer",
+    "clue": "Offer HPV screening when due; symptoms or previous cervical treatment may require a different pathway."
+   },
+   {
+    "variant": "People aged 45–74 at average colorectal risk",
+    "ddx": "Colorectal adenoma or advanced polyp, Colorectal cancer",
+    "clue": "Offer biennial iFOBT when eligible; people aged 45–49 can request their first kit."
+   },
+   {
+    "variant": "Women aged 50–74",
+    "ddx": "Benign breast finding, Breast cancer",
+    "clue": "BreastScreen actively targets this age group for two-yearly screening; investigate symptoms diagnostically."
+   },
+   {
+    "variant": "People aged 50–70 with a qualifying cigarette-smoking history",
+    "ddx": "Lung cancer",
+    "clue": "Calculate pack-years; eligible asymptomatic people can enter the national low-dose CT screening pathway."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Cervical intraepithelial neoplasia, Cervical cancer",
+    "clue": "Cervical screening can be undertaken when due; use pregnancy-specific guidance for symptoms and abnormal results."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Cervical cancer",
+    "clue": "Postmenopausal bleeding needs diagnostic assessment rather than routine cervical screening alone."
+   }
+  ]
+ }
 }

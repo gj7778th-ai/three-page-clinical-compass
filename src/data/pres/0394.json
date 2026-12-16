@@ -656,6 +656,419 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Concern and timing",
+    "q": "Which medicines worry you, and what prompted your concern? When did symptoms or changes begin?",
+    "why": "Links the concern to a possible exposure and its timing."
+   },
+   {
+    "area": "Complete reconciliation",
+    "q": "Can you show me all medicine containers or photos, including doses, how you actually take them, and what each is for?",
+    "why": "Identifies discrepancies, duplicates and medicines without a current indication."
+   },
+   {
+    "area": "Recent changes",
+    "q": "What has been started, stopped or changed recently, including antibiotics, discharge medicines and medicines from other prescribers?",
+    "why": "Identifies interactions after both starting and stopping treatment."
+   },
+   {
+    "area": "Non-prescription products",
+    "q": "Do you use painkillers, cold medicines, vitamins, herbal or traditional products, including St John's wort?",
+    "why": "Finds exposures missing from the prescription record."
+   },
+   {
+    "area": "Alcohol, food and other substances",
+    "q": "How much alcohol do you drink, and do you use recreational drugs, grapefruit or other foods you have been advised may interact?",
+    "why": "Identifies substance and food interactions."
+   },
+   {
+    "area": "Administration and adherence",
+    "q": "Who gives your medicines, and have you missed, doubled or accidentally taken a daily dose of a weekly medicine?",
+    "why": "Detects administration errors, including methotrexate dosing errors."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had black stools, blood in vomit or urine, persistent nosebleeds, or unusual bruising, particularly since a medicine changed?",
+    "why": "Identifies potentially serious anticoagulant or antiplatelet harm."
+   },
+   {
+    "area": "Sedation and function",
+    "q": "Have you become unusually sleepy, confused, breathless, unsteady or fallen, and is this affecting driving or daily activities?",
+    "why": "Assesses additive sedative effects and functional harm."
+   },
+   {
+    "area": "Neuromuscular symptoms",
+    "q": "Have you developed tremor, muscle jerks, sweating, diarrhoea, agitation or fever after a medicine change?",
+    "why": "Screens for serotonin toxicity."
+   },
+   {
+    "area": "Cardiovascular symptoms",
+    "q": "Have you had palpitations, fainting, a slow pulse or dizziness on standing, and when do these occur in relation to your doses?",
+    "why": "Identifies arrhythmia, bradycardia or postural hypotension."
+   },
+   {
+    "area": "Kidney and fluid status",
+    "q": "Have you had vomiting, diarrhoea, poor fluid intake or reduced urine, or taken an anti-inflammatory while on a blood pressure tablet and diuretic?",
+    "why": "Identifies acute kidney injury risk and dehydration."
+   },
+   {
+    "area": "Muscle and metabolic symptoms",
+    "q": "Have you noticed new muscle pain or weakness, dark urine, thirst, abdominal pain or rapid breathing?",
+    "why": "Screens for myopathy, rhabdomyolysis and metabolic emergencies."
+   },
+   {
+    "area": "Underlying risks",
+    "q": "Do you have kidney or liver disease, diabetes, heart failure or a previous serious medicine reaction? Are you pregnant, planning pregnancy or breastfeeding?",
+    "why": "Changes interaction risk, investigation and treatment choices."
+   },
+   {
+    "area": "Care coordination",
+    "q": "Which prescribers and pharmacies are involved, when were your last blood tests, and can you access follow-up and a pharmacist review?",
+    "why": "Supports safe monitoring and coordinated medicine changes."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did symptoms begin after a medicine, supplement or dose was changed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible medicine-related harm",
+      "why": "Temporal association directs reconciliation and targeted assessment but does not prove causation."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking an ACE inhibitor or ARB, a diuretic and an NSAID?",
+    "answers": [
+     {
+      "answer": "Yes, especially with dehydration or reduced urine",
+      "pointsTo": "Triple-whammy acute kidney injury",
+      "why": "The combination can reduce kidney perfusion."
+     }
+    ]
+   },
+   {
+    "q": "Have tremor, sweating or agitation appeared after a serotonergic medicine was added?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Serotonin toxicity",
+      "why": "Examine urgently for clonus, hyperreflexia and instability."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking warfarin or another anticoagulant, and have you noticed bleeding or started an antibiotic?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anticoagulant-associated bleeding or warfarin instability",
+      "why": "Bleeding risk can rise; antibiotics may also change warfarin's INR."
+     }
+    ]
+   },
+   {
+    "q": "Do you take methotrexate, and have you developed mouth ulcers or fever after starting trimethoprim?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Methotrexate toxicity",
+      "why": "The combination can cause severe marrow suppression."
+     }
+    ]
+   },
+   {
+    "q": "Have you been taking an SGLT2 inhibitor while unwell or eating very little?",
+    "answers": [
+     {
+      "answer": "Yes, with nausea, abdominal pain or rapid breathing",
+      "pointsTo": "Euglycaemic ketoacidosis",
+      "why": "Ketoacidosis can occur without marked hyperglycaemia."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urea, electrolytes, creatinine and eGFR",
+    "why": "Assess suspected kidney injury and renal clearance of interacting medicines.",
+    "positive": "Creatinine increased from baseline, potentially with potassium abnormality.",
+    "changes": "Stop the NSAID, review renal-risk medicines and arrange urgency according to severity."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess bleeding, anaemia or suspected methotrexate marrow toxicity.",
+    "positive": "Falling haemoglobin, neutropenia or thrombocytopenia, according to the suspected problem.",
+    "changes": "Significant bleeding or cytopenia requires urgent hospital assessment."
+   },
+   {
+    "test": "INR",
+    "why": "Assess warfarin effect after a relevant interaction or with bleeding.",
+    "positive": "INR above the patient's target range.",
+    "changes": "Use a current warfarin reversal or dose-adjustment protocol; clinically significant bleeding requires ED."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess syncope, palpitations or exposure to QT-prolonging medicines.",
+    "positive": "Prolonged corrected QT interval or ventricular arrhythmia.",
+    "changes": "Remove implicated medicines where safe and arrange urgent assessment for syncope or arrhythmia."
+   },
+   {
+    "test": "Creatine kinase and renal function",
+    "why": "Assess muscle symptoms during statin therapy, especially after an interacting medicine.",
+    "positive": "Elevated creatine kinase; creatinine may rise with rhabdomyolysis.",
+    "changes": "Hold the statin and arrange urgent hospital assessment for severe weakness, dark urine or major abnormalities."
+   },
+   {
+    "test": "Lithium level, renal function and electrolytes",
+    "why": "Assess suspected toxicity after NSAID, thiazide or ACE inhibitor exposure.",
+    "positive": "Elevated lithium level or worsening renal function; toxicity can occur despite a level in the usual therapeutic range.",
+    "changes": "Withhold lithium and seek urgent toxicology advice; interpret the level with its sampling time and symptoms."
+   },
+   {
+    "test": "Digoxin level, ECG, potassium and renal function",
+    "why": "Assess suspected digoxin toxicity, especially with diuretic-associated hypokalaemia.",
+    "positive": "Elevated digoxin level, hypokalaemia or compatible arrhythmia; toxicity can occur at a usual-range level.",
+    "changes": "Withhold digoxin and arrange urgent assessment; document time since the last dose."
+   },
+   {
+    "test": "Blood ketones, glucose and venous blood gas",
+    "why": "Assess an unwell person taking an SGLT2 inhibitor for ketoacidosis.",
+    "positive": "Raised ketones and metabolic acidosis, potentially with normal or only moderately raised glucose.",
+    "changes": "Withhold the SGLT2 inhibitor and send to ED urgently."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Triple-whammy acute kidney injury",
+    "features": "Reduced urine, dehydration or a creatinine rise after an NSAID is added to an ACE inhibitor or ARB and a diuretic.",
+    "discriminator": "The three-medicine combination is particularly risky during intercurrent fluid loss.",
+    "tests": "Urea, electrolytes and creatinine compared with baseline.",
+    "expected": "Creatinine rises, sometimes with hyperkalaemia.",
+    "management": "Stop the NSAID; assess volume status and review the ACE inhibitor or ARB and diuretic. Individualise fluid replacement.",
+    "disposition": "Same-day assessment if unwell or urine output is reduced; ED for severe illness, significant hyperkalaemia or rapidly worsening kidney function. Repeat renal function within 48–72 hours when managed in the community."
+   },
+   {
+    "tier": "common",
+    "condition": "Additive CNS and respiratory depression",
+    "features": "Increasing drowsiness, impaired coordination or slow breathing after combining opioids with benzodiazepines or pregabalin.",
+    "discriminator": "Sedation follows overlapping sedative exposure; respiratory depression indicates severe toxicity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reduced alertness, potentially with slow or shallow breathing.",
+    "management": "Withhold the suspected sedating agents during acute toxicity; support airway and breathing and use naloxone when opioid toxicity is suspected according to the emergency protocol.",
+    "disposition": "Call 000 for difficulty waking or slow breathing. Otherwise arrange same-day GP assessment and a supervised taper plan where dependence is possible."
+   },
+   {
+    "tier": "common",
+    "condition": "Anticoagulant-associated bleeding and warfarin instability",
+    "features": "New bruising, melaena or other bleeding after adding an NSAID, antiplatelet or interacting antibiotic.",
+    "discriminator": "A raised INR indicates increased warfarin effect; bleeding can occur with a therapeutic INR or a direct oral anticoagulant.",
+    "tests": "Full blood count and renal function; INR for warfarin.",
+    "expected": "Falling haemoglobin with significant bleeding; INR may be above the warfarin target.",
+    "management": "Stop the non-prescribed NSAID; review antithrombotic indications. Withhold or reverse anticoagulation for significant bleeding using the relevant emergency protocol.",
+    "disposition": "ED or 000 for major bleeding, black stools with illness or haemodynamic symptoms. Same-day GP review for new minor bleeding or an out-of-range INR."
+   },
+   {
+    "tier": "common",
+    "condition": "Statin-associated myopathy",
+    "features": "New proximal muscle pain or weakness after starting a statin or an interacting medicine such as clarithromycin.",
+    "discriminator": "Dark urine or marked weakness suggests rhabdomyolysis rather than uncomplicated muscle symptoms.",
+    "tests": "Creatine kinase and renal function.",
+    "expected": "Creatine kinase may be elevated; it can be normal with uncomplicated muscle symptoms.",
+    "management": "Temporarily hold the statin; review the interacting medicine and later consider a safer statin regimen.",
+    "disposition": "Same-day assessment for significant symptoms; ED for severe weakness, dark urine or suspected rhabdomyolysis. GP review after results and symptom improvement."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine-associated orthostatic hypotension",
+    "features": "Light-headedness or falls on standing after increases in antihypertensives or nitrates.",
+    "discriminator": "Symptoms occur on standing and improve on lying down.",
+    "tests": "Lying and standing blood pressure and pulse.",
+    "expected": "Blood pressure falls on standing in association with symptoms.",
+    "management": "Review and adjust the contributing medicines and assess hydration; advise rising slowly.",
+    "disposition": "Same-day assessment for recurrent falls or near-syncope; ED for syncope with injury, chest pain or persistent instability. GP review within one week after changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug-induced QT prolongation",
+    "features": "Palpitations or syncope after combining QT-prolonging medicines such as citalopram and clarithromycin.",
+    "discriminator": "Syncope with a prolonged corrected QT raises concern for torsades de pointes.",
+    "tests": "ECG, potassium, magnesium and renal function.",
+    "expected": "Prolonged corrected QT; potassium or magnesium may be low.",
+    "management": "Withhold the implicated QT-prolonging medicines when clinically appropriate and correct electrolyte abnormalities.",
+    "disposition": "ED urgently for syncope, ventricular arrhythmia or marked QT prolongation; cardiology advice for persistent prolongation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lithium toxicity",
+    "features": "Coarse tremor, vomiting, ataxia or confusion after starting an NSAID, thiazide or ACE inhibitor, or during dehydration.",
+    "discriminator": "Neurological deterioration in a person taking lithium is concerning even if the measured level is not markedly elevated.",
+    "tests": "Lithium level, electrolytes and creatinine; record time of last dose.",
+    "expected": "Lithium level may be elevated and renal function may be impaired.",
+    "management": "Withhold lithium and the suspected interacting medicine; seek poisons or toxicology advice and assess hydration.",
+    "disposition": "ED urgently for suspected symptomatic toxicity; call 000 for severe confusion, collapse or seizures."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Digoxin toxicity",
+    "features": "Nausea, anorexia, confusion, visual disturbance or bradyarrhythmia in a person taking digoxin.",
+    "discriminator": "Diuretic-related hypokalaemia or kidney impairment increases susceptibility.",
+    "tests": "ECG, digoxin level, potassium and creatinine; document time since the dose.",
+    "expected": "Bradyarrhythmia or other arrhythmia, sometimes with an elevated digoxin level or low potassium.",
+    "management": "Withhold digoxin and seek urgent toxicology advice; correct electrolyte abnormalities under monitoring.",
+    "disposition": "ED urgently for suspected symptomatic toxicity or arrhythmia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Metformin-associated lactic acidosis",
+    "features": "Severe malaise, vomiting, abdominal discomfort or rapid breathing during acute kidney injury in a person taking metformin.",
+    "discriminator": "Acidosis and raised lactate occur in the setting of metformin exposure and impaired clearance.",
+    "tests": "Venous blood gas, lactate and renal function.",
+    "expected": "Metabolic acidosis, elevated lactate and often impaired renal function.",
+    "management": "Withhold metformin; hospital treatment addresses acidosis and the precipitating illness.",
+    "disposition": "ED urgently; call 000 for severe illness or altered consciousness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tyramine reaction with a monoamine oxidase inhibitor",
+    "features": "Sudden severe headache, palpitations or sweating after tyramine-rich food in a person taking a monoamine oxidase inhibitor.",
+    "discriminator": "Abrupt symptoms and severe hypertension follow a relevant food exposure.",
+    "tests": "Blood pressure and clinical assessment.",
+    "expected": "Markedly elevated blood pressure during the reaction.",
+    "management": "Stop further tyramine intake and seek urgent emergency advice; hospital management controls blood pressure.",
+    "disposition": "Call 000 for severe headache, chest pain, neurological symptoms or suspected hypertensive emergency."
+   },
+   {
+    "tier": "rare",
+    "condition": "Colchicine toxicity",
+    "features": "Severe vomiting and diarrhoea followed by possible muscle weakness or marrow suppression after colchicine with clarithromycin or ciclosporin.",
+    "discriminator": "A strong interacting medicine or renal impairment can precipitate severe toxicity at prescribed colchicine doses.",
+    "tests": "Full blood count, renal function, liver tests and creatine kinase.",
+    "expected": "Cytopenias, kidney injury or elevated creatine kinase may develop.",
+    "management": "Withhold colchicine and seek immediate poisons advice; hospital treatment is supportive.",
+    "disposition": "ED urgently for suspected toxicity; call 000 if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serotonin toxicity",
+    "features": "Agitation, sweating, diarrhoea, tremor and hyperreflexia after combining serotonergic medicines such as an SSRI and tramadol.",
+    "discriminator": "Clonus and hyperreflexia, particularly in the lower limbs, support the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Inducible or spontaneous clonus and hyperreflexia may be present.",
+    "management": "Withhold serotonergic agents and arrange supportive care; severe agitation or hyperthermia requires emergency treatment.",
+    "disposition": "Same-day urgent assessment for suspected toxicity; call 000 for fever, rigidity, marked agitation, confusion or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Methotrexate toxicity",
+    "features": "Mouth ulcers, fever, sore throat, bruising or diarrhoea after methotrexate with trimethoprim or a dosing error.",
+    "discriminator": "Weekly methotrexate mistakenly taken daily or combined with trimethoprim can cause life-threatening marrow suppression.",
+    "tests": "Full blood count, renal function and liver tests.",
+    "expected": "Neutropenia, thrombocytopenia or pancytopenia may be present.",
+    "management": "Withhold methotrexate and trimethoprim; seek urgent toxicology or specialist advice about rescue treatment.",
+    "disposition": "ED urgently for suspected toxicity, especially fever, mouth ulcers or bruising."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "SGLT2-inhibitor-associated euglycaemic ketoacidosis",
+    "features": "Nausea, vomiting, abdominal pain or rapid breathing during illness or restricted intake while taking an SGLT2 inhibitor.",
+    "discriminator": "Ketoacidosis can occur without marked hyperglycaemia.",
+    "tests": "Blood ketones, glucose and venous blood gas.",
+    "expected": "Raised ketones with metabolic acidosis, sometimes with near-normal glucose.",
+    "management": "Withhold the SGLT2 inhibitor; hospital treatment includes fluids and insulin according to the ketoacidosis protocol.",
+    "disposition": "ED urgently for suspected ketoacidosis; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Persistent fatigue, cold intolerance, constipation and dry skin may be attributed to medicine interactions.",
+    "discriminator": "Symptoms persist independently of recent medicine changes; lithium can also contribute to hypothyroidism.",
+    "tests": "Thyroid-stimulating hormone and free thyroxine.",
+    "expected": "Primary overt hypothyroidism typically has elevated thyroid-stimulating hormone and low free thyroxine.",
+    "management": "Treat confirmed overt hypothyroidism with individualised levothyroxine; review lithium treatment with its prescriber rather than stopping it abruptly.",
+    "disposition": "GP review when results are available, usually within one week; urgent hospital assessment for severe hypothermia, reduced consciousness or suspected myxoedema coma."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ibuprofen",
+    "adverse": "Acute kidney injury and gastrointestinal bleeding, especially with interacting medicines.",
+    "contraindications": "Avoid during acute kidney injury; review use with anticoagulants or an ACE inhibitor or ARB plus a diuretic.",
+    "monitoring": "Renal function and bleeding symptoms when clinically indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication and INR target.",
+    "route": "oral",
+    "adverse": "Bleeding.",
+    "contraindications": "Active major bleeding; assess other contraindications individually.",
+    "monitoring": "INR, with additional checks after relevant medicine changes.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "lithium",
+    "dose": "Individualised to clinical response, formulation and serum concentration.",
+    "route": "oral",
+    "adverse": "Tremor, gastrointestinal symptoms and toxicity with neurological impairment.",
+    "monitoring": "Lithium level, renal function and thyroid function; arrange extra testing after interacting medicine changes or illness.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "methotrexate",
+    "dose": "Individualised; confirm the prescribed weekly schedule for non-malignant indications.",
+    "adverse": "Mouth ulcers, marrow suppression and liver toxicity.",
+    "contraindications": "Avoid concurrent trimethoprim unless a specialist explicitly directs otherwise.",
+    "monitoring": "Full blood count, renal function and liver function according to the treatment protocol.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for slow breathing, inability to wake, collapse, seizure, severe allergic reaction or uncontrolled bleeding.",
+    "Seek emergency assessment for black stools with illness, chest pain, fainting, severe confusion, high fever with rigidity or suspected severe medicine toxicity.",
+    "Go to ED urgently for suspected methotrexate toxicity, lithium or digoxin toxicity, or ketoacidosis."
+   ],
+   "amber": [
+    "Contact a GP the same day for new bruising, minor bleeding, worsening dizziness, reduced urine, significant muscle pain, new tremor or mouth ulcers.",
+    "Seek prompt advice before the next dose if toxicity is suspected; do not stop essential long-term treatment indiscriminately."
+   ],
+   "green": [
+    "Keep an updated medicine list, including doses, supplements and recent changes; share it with every prescriber and pharmacist.",
+    "Check before starting or stopping an over-the-counter medicine or supplement, especially an NSAID or St John's wort.",
+    "Follow the agreed monitoring and sick-day plan and arrange review after any medicine change."
+   ]
+  },
+  "pearls": [
+   "Check a current Australian interaction resource for the exact medicines, doses and renal function; an interaction alert does not always mean the combination must be stopped.",
+   "Reconcile actual use against the discharge summary, prescriptions and containers; consider a GP-referred Home Medicines Review when clinically indicated and eligible.",
+   "Do not abruptly stop benzodiazepines or other dependence-forming medicines without a supervised plan unless managing an acute emergency.",
+   "Stopping an enzyme-inducing product such as St John's wort can also change exposure to other medicines.",
+   "Consider anaemia, depression, alcohol use and diabetes as alternative or contributing explanations for fatigue, confusion or other symptoms; investigate according to the clinical presentation.",
+   "A normal glucose does not exclude SGLT2-inhibitor-associated ketoacidosis.",
+   "A normal or usual-range drug level does not reliably exclude lithium or digoxin toxicity."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "The 'Triple Whammy' (ACEi/ARB + Diuretic + NSAID) causing AKI, Orthostatic hypotension (Multiple antihypertensives + Nitrates), Additive CNS sedation (Opioids + Benzodiazepines + Pregabalin)",
+   "clue": "Review all prescribed and over-the-counter medicines; check renal function and postural blood pressure when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "QT prolongation (Citalopram + Domperidone / Clarithromycin)",
+   "clue": "Female sex increases susceptibility to drug-induced QT prolongation; consider ECG when QT-prolonging medicines are combined.",
+   "kind": "age-sex"
+  }
  ]
 }

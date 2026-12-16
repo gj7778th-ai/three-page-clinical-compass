@@ -727,5 +727,412 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Meningitis or meningoencephalitis",
+   "clue": "Lethargy or systemic illness requires urgent assessment even without fever or meningeal signs.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute angle-closure glaucoma",
+   "clue": "A painful red eye with halos, headache or nausea requires immediate eye assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact lens wearer",
+   "ddx": "Microbial keratitis, Acanthamoeba keratitis",
+   "clue": "Ask about sleeping or swimming in lenses; remove them and arrange immediate eye assessment for a painful photophobic eye.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the light causing pain in the eye, a headache, or both? Is one eye affected?",
+    "answers": [
+     {
+      "answer": "One painful red eye",
+      "pointsTo": "Anterior uveitis, corneal abrasion or microbial keratitis",
+      "why": "A focal ocular cause needs acuity and corneal assessment."
+     },
+     {
+      "answer": "Light worsens a familiar episodic headache",
+      "pointsTo": "Migraine",
+      "why": "A stereotyped headache with nausea or sound sensitivity supports migraine."
+     }
+    ]
+   },
+   {
+    "q": "Has vision changed, or are there halos and nausea?",
+    "answers": [
+     {
+      "answer": "Blurred vision and halos with severe eye pain or vomiting",
+      "pointsTo": "Acute angle-closure glaucoma",
+      "why": "This combination requires immediate emergency eye assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you wear contact lenses, including overnight or while swimming?",
+    "answers": [
+     {
+      "answer": "Yes, with a painful photophobic eye",
+      "pointsTo": "Microbial keratitis; Acanthamoeba keratitis after water exposure",
+      "why": "Contact lens-associated infection can rapidly threaten sight."
+     }
+    ]
+   },
+   {
+    "q": "Was there recent eye surgery, an injection or penetrating injury?",
+    "answers": [
+     {
+      "answer": "Yes, followed by increasing pain and reduced vision",
+      "pointsTo": "Endophthalmitis",
+      "why": "Intraocular infection needs immediate ophthalmology assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did the headache reach maximum intensity suddenly?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Subarachnoid haemorrhage",
+      "why": "Thunderclap onset requires emergency neurological assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there fever, neck stiffness, confusion or a rash?",
+    "answers": [
+     {
+      "answer": "Fever or systemic illness with headache and photophobia",
+      "pointsTo": "Meningitis or meningoencephalitis",
+      "why": "Meningitis may be present even without rash or neck stiffness."
+     }
+    ]
+   },
+   {
+    "q": "Does the pain recur on opening the eye, particularly on waking?",
+    "answers": [
+     {
+      "answer": "Yes, especially after a previous abrasion",
+      "pointsTo": "Recurrent corneal erosion",
+      "why": "Pain on waking is a useful clue even when the eye looks relatively quiet."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Visual acuity in each eye, with usual correction and pinhole if reduced",
+    "why": "Document visual function and identify a new deficit.",
+    "positive": "Acuity reduced from the patient's baseline.",
+    "changes": "A new reduction with a painful photophobic eye warrants urgent eye assessment."
+   },
+   {
+    "test": "Fluorescein with cobalt blue light",
+    "why": "Identify corneal epithelial defects when examination is safe.",
+    "positive": "Focal staining in abrasion; a branching dendritic defect may suggest herpes simplex keratitis.",
+    "changes": "An infiltrate, dendrite or contact lens-associated painful eye requires urgent eye assessment. Avoid routine manipulation if an open globe is suspected."
+   },
+   {
+    "test": "Slit-lamp examination",
+    "why": "Ophthalmology can assess the cornea and anterior chamber.",
+    "positive": "Anterior chamber cells and flare in anterior uveitis; a corneal infiltrate in microbial keratitis.",
+    "changes": "Guides specialist treatment; do not delay referral if unavailable."
+   },
+   {
+    "test": "Intraocular pressure",
+    "why": "Support assessment of suspected acute angle closure.",
+    "positive": "Markedly raised pressure in a compatible presentation.",
+    "changes": "Arrange immediate eye assessment without waiting for measurement; do not measure if globe rupture is suspected."
+   },
+   {
+    "test": "Ophthalmology-directed corneal scraping and culture",
+    "why": "Identify an organism in suspected microbial keratitis.",
+    "positive": "Growth or identification of a causative organism.",
+    "changes": "Guides antimicrobial treatment; do not delay referral to obtain specimens in general practice."
+   },
+   {
+    "test": "Hospital blood cultures and lumbar puncture",
+    "why": "Investigate suspected meningitis when clinically appropriate.",
+    "positive": "A pathogen in blood or cerebrospinal fluid, or inflammatory cerebrospinal fluid findings.",
+    "changes": "Guides hospital antimicrobial treatment; investigations must not delay emergency transfer or indicated antibiotics."
+   },
+   {
+    "test": "Hospital CT brain and further investigation as indicated",
+    "why": "Investigate suspected subarachnoid haemorrhage.",
+    "positive": "Blood in the subarachnoid space.",
+    "changes": "Triggers urgent specialist management; a negative CT does not always end the investigation pathway."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dry eye disease",
+    "features": "Bilateral burning, grittiness and fluctuating blur, often worse with prolonged screen use.",
+    "discriminator": "Symptoms may improve with blinking and the eye may look relatively quiet.",
+    "tests": "Clinical diagnosis; examine the ocular surface and measure acuity.",
+    "expected": "Acuity is usually preserved; tear film may be reduced or unstable.",
+    "management": "Use lubricating eye drops and reduce provoking environmental exposure.",
+    "disposition": "GP review within 24–48 hours if photophobia persists or sooner if worse."
+   },
+   {
+    "tier": "common",
+    "condition": "Corneal abrasion",
+    "features": "Acute unilateral pain, tearing and foreign-body sensation after superficial trauma.",
+    "discriminator": "A focal epithelial defect stains with fluorescein.",
+    "tests": "Visual acuity and fluorescein examination when safe.",
+    "expected": "Focal corneal epithelial staining.",
+    "management": "For a confirmed uncomplicated abrasion, provide oral paracetamol 500 mg–1 g as needed every 4–6 hours, maximum 4 g/day in adults; consider topical chloramphenicol. Do not supply topical anaesthetic for home use.",
+    "disposition": "Review within 24 hours if central, large, painful or not clearly improving; urgent eye assessment if contact lens-associated infection or penetration is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Migraine",
+    "features": "Recurrent episodic headache with photophobia, often nausea and sound sensitivity.",
+    "discriminator": "A familiar stereotyped attack and normal ocular examination support the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required for an established typical pattern.",
+    "expected": "Typical recurrent attack without a new neurological deficit.",
+    "management": "Rest and hydration; for adults consider paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g/day, or appropriate migraine-specific treatment.",
+    "disposition": "GP review if attacks are recurrent or disabling; emergency assessment for thunderclap onset or a new neurological deficit."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute anterior uveitis",
+    "features": "Unilateral deep eye pain, photophobia, ciliary redness and sometimes blurred vision.",
+    "discriminator": "Consensual photophobia or an irregular pupil suggests uveitis but is not diagnostic.",
+    "tests": "Ophthalmology slit-lamp examination.",
+    "expected": "Anterior chamber cells and flare.",
+    "management": "Arrange specialist-directed cycloplegic and corticosteroid treatment after assessment; do not independently start steroid drops in an undiagnosed red eye.",
+    "disposition": "Same-day ophthalmology or emergency eye assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Herpes simplex keratitis",
+    "features": "Unilateral pain, redness, tearing and photophobia; episodes may recur.",
+    "discriminator": "A branching corneal epithelial lesion is suggestive.",
+    "tests": "Fluorescein and specialist slit-lamp examination.",
+    "expected": "A dendritic epithelial defect with fluorescein staining.",
+    "management": "Urgent ophthalmology-directed antiviral treatment; avoid empiric topical corticosteroids.",
+    "disposition": "Same-day ophthalmology or emergency eye assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acanthamoeba keratitis",
+    "features": "Progressive unilateral eye pain and photophobia, often after contact lens exposure to water.",
+    "discriminator": "Pain can be disproportionate to early visible corneal findings.",
+    "tests": "Urgent specialist slit-lamp examination and organism-directed corneal sampling.",
+    "expected": "Corneal epithelial or stromal abnormalities; microscopy or culture may identify Acanthamoeba.",
+    "management": "Remove lenses; ophthalmology directs prolonged anti-amoebic treatment. Retain lenses and case for possible culture.",
+    "disposition": "Immediate emergency eye assessment; specialist follow-up, often daily initially."
+   },
+   {
+    "tier": "rare",
+    "condition": "Endophthalmitis",
+    "features": "Increasing eye pain, redness and reduced vision after intraocular surgery or injection.",
+    "discriminator": "Recent intraocular procedure with deterioration is a critical clue.",
+    "tests": "Immediate ophthalmology examination and specialist-directed intraocular sampling.",
+    "expected": "Intraocular inflammation, sometimes with hypopyon; culture may identify an organism.",
+    "management": "Immediate specialist-directed intraocular antimicrobial treatment and possible surgery.",
+    "disposition": "Immediate ophthalmology or emergency eye assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Microbial keratitis",
+    "features": "Painful red photophobic eye with tearing or reduced vision, particularly in a contact lens wearer.",
+    "discriminator": "A white corneal infiltrate with an overlying epithelial defect suggests infection.",
+    "tests": "Visual acuity and fluorescein; urgent specialist slit-lamp examination and corneal scraping as indicated.",
+    "expected": "Corneal infiltrate, often with fluorescein staining; culture may identify a pathogen.",
+    "management": "Remove contact lenses; arrange immediate specialist-directed intensive antimicrobial drops. Do not start topical corticosteroids.",
+    "disposition": "Immediate emergency eye assessment; specialist review often daily initially."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute angle-closure glaucoma",
+    "features": "Severe eye pain, blurred vision, halos, headache and nausea or vomiting.",
+    "discriminator": "A cloudy cornea and fixed mid-dilated pupil are concerning.",
+    "tests": "Urgent specialist eye examination and intraocular pressure when safe.",
+    "expected": "Markedly raised intraocular pressure, often with corneal oedema.",
+    "management": "Arrange immediate specialist-directed pressure-lowering treatment; do not delay transfer for pressure measurement.",
+    "disposition": "Immediate emergency eye assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningitis or meningoencephalitis",
+    "features": "Headache and photophobia with fever, neck stiffness, altered consciousness or seizures.",
+    "discriminator": "Systemic illness or altered mental state is concerning; absence of rash or neck stiffness does not exclude meningitis.",
+    "tests": "Hospital blood cultures and lumbar puncture when appropriate.",
+    "expected": "Inflammatory cerebrospinal fluid findings or a pathogen identified in blood or cerebrospinal fluid.",
+    "management": "Arrange emergency transfer; give indicated pre-transfer parenteral antibiotics if immediately available and consistent with local guidance, without delaying transfer.",
+    "disposition": "Immediate ED assessment; call 000 for systemic compromise, altered consciousness, seizures or rapidly progressive illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subarachnoid haemorrhage",
+    "features": "Sudden severe headache, sometimes with photophobia, vomiting, collapse or neck stiffness.",
+    "discriminator": "Headache reaching maximum intensity suddenly is a key red flag.",
+    "tests": "Emergency CT brain and further hospital investigation according to timing and clinical assessment.",
+    "expected": "Subarachnoid blood on CT; further testing may be needed if CT is negative.",
+    "management": "Call 000 and arrange emergency transfer; monitor airway, observations and neurological status.",
+    "disposition": "Immediate ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Recurrent corneal erosion",
+    "features": "Recurrent unilateral sharp pain, tearing and photophobia, often on waking.",
+    "discriminator": "Prior corneal abrasion and pain when opening the eye after sleep are clues; the eye may appear quiet between episodes.",
+    "tests": "Visual acuity and fluorescein examination during symptoms.",
+    "expected": "An epithelial defect may stain; examination may be normal between episodes.",
+    "management": "Lubricating drops; ophthalmology-directed treatment for recurrent episodes.",
+    "disposition": "GP review within 24–48 hours if symptoms persist; arrange ophthalmology review for recurrence, and urgent assessment for reduced vision or an infiltrate."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg–1 g; maximum 4 g in 24 hours.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while the cause is assessed",
+    "adverse": "Hepatotoxicity in overdose; uncommon rash.",
+    "contraindications": "Hypersensitivity; consider a lower maximum dose with low body weight, liver disease, malnutrition or heavy alcohol use.",
+    "monitoring": "Check total daily dose, including combination products; monitor INR where relevant with regular warfarin use.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "Adults: 200–400 mg; maximum 1200 mg/day without specialist advice.",
+    "route": "Oral",
+    "frequency": "Every 6–8 hours with food as needed",
+    "duration": "Short term",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, renal injury and fluid retention.",
+    "contraindications": "Active ulcer or bleeding, significant renal impairment, dehydration, NSAID hypersensitivity; avoid from 20 weeks of pregnancy unless specifically advised and contraindicated in the third trimester.",
+    "monitoring": "Assess pain response, gastrointestinal symptoms and renal risk; check for anticoagulants and other NSAIDs.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for thunderclap headache, collapse, confusion, seizure, new weakness, or rapidly worsening illness with fever or a non-blanching rash.",
+    "Attend an emergency eye service or ED immediately for new vision loss, worsening severe eye pain, a cloudy cornea, halos with nausea, or symptoms after an intraocular procedure or penetrating injury.",
+    "After chemical exposure, begin immediate irrigation and seek emergency care without waiting for an appointment."
+   ],
+   "amber": [
+    "A painful photophobic eye with redness, contact lens use or suspected uveitis needs same-day eye assessment.",
+    "Return within 24 hours if symptoms are not clearly improving, or sooner if pain, redness or light sensitivity increases.",
+    "If urgent referral cannot be accessed on the same day, contact the GP immediately or attend an ED with eye services."
+   ],
+   "green": [
+    "For a diagnosed low-risk cause, follow the agreed treatment and review plan.",
+    "Keep contact lenses out until recovered and advised it is safe to restart; do not use leftover steroid or anaesthetic eye drops.",
+    "Do not drive if vision or light sensitivity makes driving unsafe."
+   ]
+  },
+  "pearls": [
+   "Record visual acuity in each eye before treatment when feasible; normal acuity does not exclude early keratitis.",
+   "Consensual photophobia suggests anterior uveitis but is not pathognomonic.",
+   "A painful photophobic eye in a contact lens wearer needs urgent assessment for keratitis.",
+   "Do not press on the eye or measure intraocular pressure when globe rupture is suspected."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Meningitis or meningoencephalitis",
+    "clue": "Lethargy or systemic illness requires urgent assessment even without fever or meningeal signs."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute angle-closure glaucoma",
+    "clue": "A painful red eye with halos, headache or nausea requires immediate eye assessment."
+   },
+   {
+    "variant": "Contact lens wearer",
+    "ddx": "Microbial keratitis, Acanthamoeba keratitis",
+    "clue": "Ask about sleeping or swimming in lenses; remove them and arrange immediate eye assessment for a painful photophobic eye."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Location",
+    "q": "Is the pain in one eye, both eyes, around the eye or mainly in your head?",
+    "why": "Helps distinguish ocular pain from headache-associated light sensitivity."
+   },
+   {
+    "area": "Onset",
+    "q": "When did it start, and did it come on suddenly or gradually?",
+    "why": "Sudden onset can indicate trauma or an emergency headache."
+   },
+   {
+    "area": "Course",
+    "q": "Is it constant, worsening or occurring in episodes? How long does each episode last?",
+    "why": "Distinguishes progressive disease from recurrent patterns."
+   },
+   {
+    "area": "Pain character",
+    "q": "Is the feeling gritty or sharp, or is it a deep ache? Does blinking or eye movement make it worse?",
+    "why": "Helps localise surface versus deeper ocular pain."
+   },
+   {
+    "area": "Visual function",
+    "q": "Has either eye developed blurred or lost vision, halos, flashes, floaters or a missing area of vision?",
+    "why": "Identifies potentially sight-threatening visual changes."
+   },
+   {
+    "area": "Eye symptoms",
+    "q": "Have you noticed redness, tearing, discharge, a cloudy spot or swelling?",
+    "why": "Helps identify corneal, intraocular or surface disease."
+   },
+   {
+    "area": "Headache",
+    "q": "Do you have a headache, and did it reach its worst intensity suddenly? Is it like previous headaches?",
+    "why": "Distinguishes a familiar migraine from thunderclap headache."
+   },
+   {
+    "area": "Neurological and systemic red flags",
+    "q": "Any fever, neck stiffness, rash, confusion, seizure, weakness or persistent vomiting?",
+    "why": "Screens for meningitis and other neurological emergencies."
+   },
+   {
+    "area": "Contact lenses",
+    "q": "Do you wear contact lenses, sleep or swim in them, and have you removed them?",
+    "why": "Identifies risk of microbial and water-associated keratitis."
+   },
+   {
+    "area": "Trauma and exposure",
+    "q": "Was there a scratch, foreign body, chemical splash, welding or intense ultraviolet exposure?",
+    "why": "Identifies injury, chemical burns and photokeratitis."
+   },
+   {
+    "area": "Procedures",
+    "q": "Have you recently had eye surgery, an injection or a penetrating eye injury?",
+    "why": "Identifies risk of endophthalmitis or open-globe injury."
+   },
+   {
+    "area": "Previous episodes",
+    "q": "Have you had similar symptoms, uveitis or an abrasion before? Does pain occur when you open the eye on waking?",
+    "why": "Identifies recurrent uveitis or corneal erosion."
+   },
+   {
+    "area": "Inflammatory and infectious history",
+    "q": "Any inflammatory back or joint pain, bowel symptoms, mouth or genital ulcers, recent infection or immunosuppression?",
+    "why": "May point to an associated cause of uveitis or infection."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, over-the-counter or borrowed medicines and eye drops have you used, including steroid or pupil-dilating drops?",
+    "why": "Identifies treatment-related symptoms and potentially harmful self-treatment."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you read, work and travel safely, and can you get to an eye service today if needed?",
+    "why": "Assesses functional impact and barriers to urgent care."
+   }
+  ]
+ }
 }

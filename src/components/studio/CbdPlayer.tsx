@@ -1,6 +1,8 @@
+import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { DictateButton } from "@/components/studio/DictateButton";
 import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
 import { caseModeTicks } from "@/lib/stationMode";
 
@@ -21,7 +23,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
-  useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); setAnswers(x.tasks.map(() => "")); }).catch(() => setErr(true)); }, [id, bank]);
+  useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []); setAnswers(x.tasks.map((_, i) => (typeof saved[i] === "string" ? saved[i] : ""))); }).catch(() => setErr(true)); }, [id, bank]);
+  useEffect(() => { if (c && answers.length) saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers); }, [answers, c, bank, id]);
   useEffect(() => {
     if (left === null || stage !== "tasks") return;
     if (left <= 0) { submit(); return; }
@@ -81,8 +84,11 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
             <label className="mt-3 block text-sm font-semibold" htmlFor={`ans-${step}`}>Your answer</label>
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
             <div className="mt-2 flex flex-wrap gap-2">
+              <span className="text-xs text-muted-foreground">{answers[step] ? "Saved on this device" : ""}</span>
+              {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
+              <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
               <button onClick={() => setShowPrompt((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">💬 {showPrompt[step] ? "Hide" : "Show"} examiner prompt</button>
-              <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button>
+              {t.material.length ? <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button> : null}
             </div>
             {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
             {showPrompt[step] && <p className="mt-2 rounded bg-secondary p-2 text-sm italic">Examiner: “{t.prompt}”</p>}

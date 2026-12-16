@@ -570,5 +570,402 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Nutritional iron deficiency, including increased iron requirements",
+   "clue": "Ask about prematurity, prior supplementation and the timing and content of complementary feeds; use an individual neonatal plan for premature infants.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Nutritional iron deficiency, including increased iron requirements, Meckel diverticulum with gastrointestinal bleeding",
+   "clue": "Quantify cow's milk after 12 months and ask about painless rectal bleeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Heavy menstrual bleeding, Bleeding disorder",
+   "clue": "Offer confidential time and ask about flooding, clots and bleeding history; discuss pregnancy testing when relevant.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which result was low, and was haemoglobin also low?",
+    "answers": [
+     {
+      "answer": "Ferritin is low but haemoglobin is within the age-specific range.",
+      "pointsTo": "Iron deficiency without anaemia",
+      "why": "Iron stores can be depleted before haemoglobin falls."
+     },
+     {
+      "answer": "Ferritin and haemoglobin are both low.",
+      "pointsTo": "Iron deficiency anaemia",
+      "why": "Low stores with age-adjusted anaemia support iron deficiency anaemia."
+     },
+     {
+      "answer": "Only serum iron was low.",
+      "pointsTo": "Unconfirmed iron deficiency",
+      "why": "Serum iron fluctuates and does not measure iron stores."
+     }
+    ]
+   },
+   {
+    "q": "What does your child eat and drink on a usual day?",
+    "answers": [
+     {
+      "answer": "Few iron-rich foods, or more than 500 mL cow's milk daily after 12 months.",
+      "pointsTo": "Dietary iron deficiency",
+      "why": "Low iron intake and excess milk can contribute to deficiency."
+     },
+     {
+      "answer": "Intake is adequate but growth has been rapid.",
+      "pointsTo": "Increased iron requirements",
+      "why": "Rapid growth increases iron requirements."
+     }
+    ]
+   },
+   {
+    "q": "Is there blood loss or a gastrointestinal problem?",
+    "answers": [
+     {
+      "answer": "Periods involve flooding, clots or prolonged bleeding.",
+      "pointsTo": "Heavy menstrual bleeding",
+      "why": "Menstrual blood loss can deplete iron stores."
+     },
+     {
+      "answer": "There is diarrhoea, abdominal pain or faltering growth.",
+      "pointsTo": "Coeliac disease or inflammatory bowel disease",
+      "why": "Intestinal disease can impair absorption or cause blood loss."
+     },
+     {
+      "answer": "There are recurrent nosebleeds or easy bruising.",
+      "pointsTo": "Bleeding disorder",
+      "why": "Recurrent mucosal bleeding may be the source of iron loss."
+     }
+    ]
+   },
+   {
+    "q": "Has a correctly measured oral iron course improved the blood count?",
+    "answers": [
+     {
+      "answer": "No, despite confirmed adherence.",
+      "pointsTo": "Persistent blood loss, malabsorption or an alternative diagnosis",
+      "why": "Recheck the dose and formulation, then investigate the cause and consider paediatric advice."
+     },
+     {
+      "answer": "Iron stores recover but microcytosis persists.",
+      "pointsTo": "Thalassaemia trait",
+      "why": "A haemoglobinopathy can coexist with iron deficiency."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC",
+    "why": "Confirm anaemia using age- and sex-specific ranges and review all cell lines.",
+    "positive": "Low haemoglobin, often with low MCV and MCH in iron deficiency anaemia.",
+    "changes": "Severity and other cell-line abnormalities guide urgency and further investigation."
+   },
+   {
+    "test": "Ferritin",
+    "why": "Assess iron stores, including deficiency before anaemia.",
+    "positive": "Low ferritin; the Royal Children's Hospital uses less than 20 micrograms/L as borderline or low, although local thresholds vary.",
+    "changes": "Supports iron replacement; a normal or raised result during inflammation does not exclude deficiency."
+   },
+   {
+    "test": "CRP",
+    "why": "Help interpret ferritin when inflammation is suspected.",
+    "positive": "Elevated CRP supports concurrent inflammation.",
+    "changes": "Interpret ferritin cautiously and investigate the inflammatory cause."
+   },
+   {
+    "test": "Reticulocyte count and blood film",
+    "why": "Assess marrow response or atypical anaemia when indicated.",
+    "positive": "An unexpectedly low reticulocyte count or abnormal cells can suggest an alternative haematological cause.",
+    "changes": "Seek paediatric or haematology advice for concerning findings."
+   },
+   {
+    "test": "Coeliac serology: tissue transglutaminase IgA and total IgA",
+    "why": "Investigate possible malabsorption, including unexplained or persistent deficiency.",
+    "positive": "Elevated tissue transglutaminase IgA with sufficient total IgA.",
+    "changes": "Refer for diagnostic assessment; keep gluten in the diet until assessment is complete."
+   },
+   {
+    "test": "Haemoglobinopathy testing",
+    "why": "Investigate disproportionate or persistent microcytosis or a suggestive family history.",
+    "positive": "Raised HbA2 can support beta-thalassaemia trait; testing may be normal in alpha-thalassaemia trait.",
+    "changes": "Consider repeat interpretation after iron repletion and specialist advice."
+   },
+   {
+    "test": "Venous blood lead concentration",
+    "why": "Test when pica or a plausible environmental exposure is present.",
+    "positive": "Elevated venous blood lead concentration.",
+    "changes": "Remove exposure and seek public health and specialist advice."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Nutritional iron deficiency, including increased iron requirements",
+    "features": "Low iron-rich food intake, excess cow's milk after 12 months or rapid growth; fatigue or pica may occur.",
+    "discriminator": "A feeding history identifies inadequate iron supply relative to requirements.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low ferritin, with normal haemoglobin or microcytic anaemia.",
+    "management": "Ferrous sulfate 3–6 mg/kg/day elemental iron orally, usually once daily; improve age-appropriate iron intake and address excess milk.",
+    "disposition": "GP review and FBC in 2–4 weeks if anaemic; continue iron for at least 3 months after haemoglobin normalises, then check FBC and ferritin."
+   },
+   {
+    "tier": "common",
+    "condition": "Heavy menstrual bleeding",
+    "features": "Prolonged periods, flooding, clots or bleeding that disrupts school or activities.",
+    "discriminator": "Iron loss tracks with substantial menstrual bleeding.",
+    "tests": "FBC and ferritin; pregnancy test with consent if relevant.",
+    "expected": "Low ferritin, with or without anaemia; pregnancy test may identify pregnancy-related bleeding.",
+    "management": "Treat iron deficiency with oral ferrous sulfate 3–6 mg/kg/day elemental iron, subject to local adolescent maximum dosing; assess and treat the bleeding cause.",
+    "disposition": "GP review within 2–4 weeks if stable; refer to adolescent gynaecology when bleeding persists or requires further assessment; ED for heavy ongoing bleeding or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Persistent deficiency, abdominal symptoms, poor growth or a family history; gastrointestinal symptoms may be absent.",
+    "discriminator": "Iron deficiency can persist despite adequate intake because of small-bowel malabsorption.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten.",
+    "expected": "Elevated tissue transglutaminase IgA with sufficient total IgA.",
+    "management": "Treat confirmed iron deficiency; maintain gluten until diagnostic assessment and arrange dietetic support after diagnosis.",
+    "disposition": "Refer to paediatric gastroenterology for positive serology or strong suspicion; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease",
+    "features": "Chronic diarrhoea, abdominal pain, blood in stool, weight loss or faltering growth.",
+    "discriminator": "Persistent bowel symptoms and impaired growth suggest intestinal inflammation and blood loss.",
+    "tests": "FBC, CRP and faecal calprotectin; specialist endoscopic assessment.",
+    "expected": "Anaemia, raised inflammatory markers or calprotectin, and intestinal inflammation on endoscopy.",
+    "management": "Treat iron deficiency and arrange specialist assessment for disease-specific treatment.",
+    "disposition": "Prompt paediatric gastroenterology referral; ED for severe pain, significant bleeding, dehydration or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bleeding disorder",
+    "features": "Recurrent prolonged epistaxis, easy bruising, heavy menstrual bleeding or bleeding after procedures.",
+    "discriminator": "Bleeding from multiple sites or a family history suggests an underlying haemostatic disorder.",
+    "tests": "FBC and targeted coagulation and von Willebrand testing in consultation with a specialist.",
+    "expected": "Iron deficiency from recurrent loss; disorder-specific haemostatic abnormalities may be present.",
+    "management": "Treat iron deficiency and control active bleeding; arrange disorder-specific treatment with haematology.",
+    "disposition": "Refer to paediatric haematology; ED for significant or uncontrolled bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Iron-refractory iron deficiency anaemia",
+    "features": "Persistent microcytic iron deficiency anaemia despite a verified adequate oral iron trial, sometimes with a family history.",
+    "discriminator": "Poor oral iron response persists after adherence, blood loss and common malabsorption causes are assessed.",
+    "tests": "FBC, ferritin and transferrin saturation; specialist-directed TMPRSS6 testing.",
+    "expected": "Microcytic anaemia with very low transferrin saturation; a pathogenic TMPRSS6 variant may be identified.",
+    "management": "Specialist-directed iron replacement; intravenous iron may be considered.",
+    "disposition": "Refer to paediatric haematology for persistent unexplained poor response."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sideroblastic anaemia",
+    "features": "Persistent anaemia with an atypical iron profile or poor response to iron.",
+    "discriminator": "Iron stores are often normal or increased rather than depleted.",
+    "tests": "FBC, iron studies and specialist-directed bone marrow examination.",
+    "expected": "Anaemia with normal or increased iron stores and ring sideroblasts on marrow examination.",
+    "management": "Avoid unnecessary iron; treatment depends on the cause and is specialist directed.",
+    "disposition": "Refer to paediatric haematology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meckel diverticulum with gastrointestinal bleeding",
+    "features": "Painless rectal bleeding or recurrent unexplained gastrointestinal blood loss in a child.",
+    "discriminator": "Painless bleeding can be substantial even when abdominal examination is unremarkable.",
+    "tests": "FBC and specialist-directed Meckel scan.",
+    "expected": "Anaemia from blood loss; a positive scan shows ectopic gastric mucosa.",
+    "management": "Stabilise bleeding and arrange surgical assessment; definitive treatment is usually surgical.",
+    "disposition": "ED for significant active bleeding, syncope or instability; urgent paediatric or surgical assessment for suspected ongoing bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bone marrow disease, including leukaemia",
+    "features": "Anaemia with unexplained bruising, persistent fever, bone pain, lymphadenopathy or other abnormal cell counts.",
+    "discriminator": "Abnormal white cells or platelets, blasts, or systemic features are not explained by nutritional iron deficiency alone.",
+    "tests": "Urgent FBC and blood film.",
+    "expected": "Cytopenias or abnormal cells, potentially including blasts.",
+    "management": "Arrange urgent specialist assessment; do not delay referral while trialling iron.",
+    "disposition": "Same-day paediatric or haematology advice; ED if acutely unwell, bleeding or clinically unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thalassaemia trait",
+    "features": "Microcytosis out of proportion to anaemia, sometimes with a family history.",
+    "discriminator": "Small red cells persist after iron stores are replenished; thalassaemia and iron deficiency can coexist.",
+    "tests": "FBC, ferritin and haemoglobinopathy testing.",
+    "expected": "Low MCV; raised HbA2 may support beta-thalassaemia trait, while alpha-thalassaemia trait may have normal haemoglobin analysis.",
+    "management": "Treat coexisting confirmed iron deficiency; avoid ongoing iron when stores are adequate.",
+    "disposition": "GP review after iron repletion; seek haematology advice for uncertain results or family counselling."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia of inflammation or chronic disease",
+    "features": "Anaemia alongside an inflammatory or chronic illness.",
+    "discriminator": "Ferritin may be normal or elevated despite reduced iron availability.",
+    "tests": "FBC, ferritin, CRP and transferrin saturation when indicated.",
+    "expected": "Anaemia with raised inflammatory markers, low transferrin saturation and normal or elevated ferritin.",
+    "management": "Treat the underlying inflammatory condition; assess for coexisting iron deficiency rather than assuming adequate stores.",
+    "disposition": "GP review within 2–4 weeks or earlier according to illness severity; refer for the underlying condition when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lead poisoning",
+    "features": "Pica or exposure to old paint, contaminated dust or another lead source, with possible abdominal or developmental concerns.",
+    "discriminator": "A plausible exposure plus an elevated venous lead concentration identifies the problem.",
+    "tests": "Venous blood lead concentration and FBC.",
+    "expected": "Elevated venous blood lead concentration; anaemia may be present.",
+    "management": "Remove the exposure and seek specialist and public health advice; treat coexisting confirmed iron deficiency.",
+    "disposition": "Prompt paediatric and public health advice; ED for significant symptoms or as advised by the Poisons Information Centre."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "3–6 mg/kg/day of elemental iron; calculate from current weight and the specific formulation, and check local maximum dosing.",
+    "route": "Oral",
+    "frequency": "Usually once daily",
+    "duration": "Continue for at least 3 months after haemoglobin normalises, then check FBC and ferritin.",
+    "adverse": "Abdominal discomfort, nausea, constipation or diarrhoea, dark stools and possible tooth staining.",
+    "contraindications": "Iron overload or known hypersensitivity; do not assume all microcytic anaemia is iron deficiency.",
+    "monitoring": "Check dose, adherence and tolerance; review FBC in approximately 2–4 weeks if anaemic, earlier for severe anaemia.",
+    "source": "Royal Children's Hospital Melbourne, Clinical Practice Guideline: Iron deficiency; check current local paediatric dosing guidance."
+   },
+   {
+    "drug": "Ferrous fumarate",
+    "dose": "3–6 mg/kg/day of elemental iron; calculate from the formulation and check local maximum dosing.",
+    "route": "Oral",
+    "frequency": "Usually once daily",
+    "duration": "Continue for at least 3 months after haemoglobin normalises, then check FBC and ferritin.",
+    "adverse": "Gastrointestinal upset, constipation or diarrhoea and dark stools.",
+    "contraindications": "Iron overload or known hypersensitivity.",
+    "monitoring": "Check adherence, tolerance, haemoglobin response and subsequent ferritin.",
+    "source": "Royal Children's Hospital Melbourne, Clinical Practice Guideline: Iron deficiency; check current formulation and local guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, reduced consciousness, severe breathing difficulty, shock or suspected significant ongoing bleeding.",
+    "Arrange immediate ED assessment for fainting, chest pain, marked breathlessness at rest or rapidly worsening pallor or weakness.",
+    "For suspected excess iron ingestion, immediately call the Poisons Information Centre on 13 11 26, even if the child appears well; do not induce vomiting. Call 000 for collapse, reduced consciousness or severe symptoms."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for persistent vomiting, inability to take iron, worsening fatigue or new concerning symptoms.",
+    "Seek prompt paediatric advice for haemoglobin below 80 g/L or significant symptoms; urgency also depends on clinical status.",
+    "If the agreed review or blood test has not occurred, contact the practice within one working day."
+   ],
+   "green": [
+    "For stable iron deficiency anaemia, review symptoms, adherence and FBC in approximately 2–4 weeks.",
+    "Continue iron for at least 3 months after haemoglobin normalises, then check FBC and ferritin.",
+    "Keep iron locked away in its original child-resistant container."
+   ]
+  },
+  "pearls": [
+   "A low ferritin can indicate iron deficiency before anaemia develops; ferritin may be falsely reassuring during inflammation.",
+   "Prescribe elemental iron, not the total weight of the iron salt; check the product concentration and use teach-back.",
+   "Milk, calcium and antacids reduce iron absorption; separate administration according to product or pharmacist advice.",
+   "An inadequate response warrants reassessment of dose, adherence, ongoing loss, malabsorption and alternative diagnoses."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Nutritional iron deficiency, including increased iron requirements",
+    "clue": "Ask about prematurity, prior supplementation and the timing and content of complementary feeds; use an individual neonatal plan for premature infants."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Nutritional iron deficiency, including increased iron requirements, Meckel diverticulum with gastrointestinal bleeding",
+    "clue": "Quantify cow's milk after 12 months and ask about painless rectal bleeding."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Heavy menstrual bleeding, Bleeding disorder",
+    "clue": "Offer confidential time and ask about flooding, clots and bleeding history; discuss pregnancy testing when relevant."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result and course",
+    "q": "Which test was reported low, when was it taken, and what prompted testing? Are previous results available?",
+    "why": "Confirms whether iron stores, haemoglobin or only serum iron were measured."
+   },
+   {
+    "area": "Symptoms and onset",
+    "q": "When did tiredness, pallor, irritability or reduced play or exercise tolerance start, and are they worsening?",
+    "why": "Assesses clinical impact and the pace of change."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Has your child fainted, had chest pain, breathlessness at rest, a racing heart or become unusually drowsy?",
+    "why": "Identifies possible severe symptomatic anaemia."
+   },
+   {
+    "area": "Diet and feeding",
+    "q": "Talk me through a usual day's food and drinks, including iron-rich foods, formula or breastfeeds and the amount of cow's milk.",
+    "why": "Identifies low iron intake and excess milk."
+   },
+   {
+    "area": "Infant history",
+    "q": "Was your child premature or low birth weight, and when were iron-rich complementary foods introduced?",
+    "why": "Identifies reduced initial iron stores and feeding-related risk."
+   },
+   {
+    "area": "Growth and function",
+    "q": "Have growth, development, attention, school attendance or activity changed?",
+    "why": "Assesses impact and possible underlying disease."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Is there abdominal pain, persistent diarrhoea, vomiting, weight loss or difficulty gaining weight?",
+    "why": "Suggests intestinal disease or malabsorption."
+   },
+   {
+    "area": "Gastrointestinal blood loss",
+    "q": "Has there been visible blood in the stool or black stool before starting iron, and was any bleeding painful?",
+    "why": "Identifies gastrointestinal bleeding, including possible painless bleeding."
+   },
+   {
+    "area": "Other bleeding",
+    "q": "Are there frequent or prolonged nosebleeds, easy bruising, blood in urine or unusual bleeding after procedures?",
+    "why": "Identifies recurrent blood loss or a bleeding disorder."
+   },
+   {
+    "area": "Menstrual and sexual health",
+    "q": "If relevant, how long do periods last; are there clots or flooding, and could pregnancy be possible? May we discuss this privately?",
+    "why": "Assesses menstrual loss and pregnancy-related considerations confidentially."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "Which iron product and amount have been given, how often, with what food or drink, and were doses missed or difficult to tolerate?",
+    "why": "Checks elemental dose, absorption, adherence and adverse effects."
+   },
+   {
+    "area": "Exposure and safety",
+    "q": "Does your child eat non-food items or have access to old paint or contaminated dust? Could they have accessed extra iron tablets or liquid?",
+    "why": "Identifies possible lead exposure or accidental iron ingestion."
+   },
+   {
+    "area": "Medical and family history",
+    "q": "Has your child had chronic inflammation, bowel disease or surgery, and is there a family history of anaemia, thalassaemia or bleeding disorders?",
+    "why": "Identifies malabsorption, chronic disease and inherited causes."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Are feeding difficulties, sensory issues, food costs or difficulty obtaining medicines or attending review making the plan harder?",
+    "why": "Supports a feasible, non-blaming treatment and follow-up plan."
+   }
+  ]
+ }
 }

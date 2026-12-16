@@ -24,7 +24,7 @@ export type ConditionSheet = {
   openingQuestions?: { patientSays: string; ask: string; pointsTo: string }[];
   closingQuestions?: string[];
   /** Differentials by variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
-  variantDdx?: { variant: string; ddx: string; clue: string }[];
+  variantDdx?: { variant: string; ddx: string; clue: string; kind?: "age-sex" }[];
   short: {
     summary: string;
     keyFeatures: string[];

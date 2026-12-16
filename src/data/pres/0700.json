@@ -633,9 +633,412 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Climbers with previous HAPE or HACE",
+   "ddx": "High Altitude Pulmonary Oedema (HAPE), High Altitude Cerebral Oedema (HACE)",
+   "clue": "Both can recur. Obtain experienced medical advice before further ascent; do not ascend while symptoms persist.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Climbers using stoves in enclosed tents",
+   "ddx": "Carbon Monoxide Poisoning",
+   "clue": "Ask about stove use and others with symptoms; check carboxyhaemoglobin if available. Standard pulse oximetry can be misleading.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance climbers drinking excessive fluids",
+   "ddx": "Hyponatraemia",
+   "clue": "Confusion after excessive water intake warrants urgent assessment, including serum sodium.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Altitude and ascent",
+    "q": "What altitude are you at now, where did you sleep last night, and how quickly did you gain sleeping altitude?",
+    "why": "Links symptoms to recent ascent and identifies opportunities for descent."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms begin relative to ascent, and are they improving, stable or worsening?",
+    "why": "Helps assess acclimatisation and urgency."
+   },
+   {
+    "area": "Headache",
+    "q": "Where is the headache, how severe is it, and is it like your usual headaches? Has it resolved without pain medicine?",
+    "why": "Characterises AMS and migraine and checks recovery."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had nausea, vomiting, loss of appetite, unusual fatigue or dizziness?",
+    "why": "Identifies symptoms accompanying altitude headache."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you or your companions noticed stumbling, inability to walk heel-to-toe, confusion, unusual behaviour or drowsiness?",
+    "why": "Identifies possible HACE."
+   },
+   {
+    "area": "Breathing",
+    "q": "Are you breathless at rest, slower than companions on exertion, or coughing? Is the sputum frothy or blood-stained?",
+    "why": "Identifies possible HAPE."
+   },
+   {
+    "area": "Other emergency symptoms",
+    "q": "Have you had chest pain, one-sided leg swelling, a sudden severe headache, fever, neck stiffness, weakness or speech difficulty?",
+    "why": "Screens for pulmonary embolism, meningitis and stroke."
+   },
+   {
+    "area": "Exposure",
+    "q": "Have you used a stove, heater or generator in a tent or enclosed shelter, and is anyone else unwell?",
+    "why": "Identifies possible carbon monoxide exposure."
+   },
+   {
+    "area": "Intake and fluid loss",
+    "q": "How much have you been drinking and urinating? Have you had diarrhoea, vomiting or unusually large amounts of water?",
+    "why": "Assesses dehydration and dilutional hyponatraemia."
+   },
+   {
+    "area": "Impact",
+    "q": "Can you walk, eat, drink and perform your usual tasks, and are you keeping up with companions?",
+    "why": "Assesses functional recovery and safe descent."
+   },
+   {
+    "area": "Treatment and response",
+    "q": "Have rest, descent, oxygen or medicines changed your symptoms? When was your last dose of an analgesic, acetazolamide or dexamethasone?",
+    "why": "Assesses response and whether medicines may mask symptoms."
+   },
+   {
+    "area": "Previous illness and health",
+    "q": "Have you previously had AMS, HACE or HAPE, or do you have lung or heart disease, anaemia, diabetes or migraine?",
+    "why": "Identifies recurrence risk and alternative explanations."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What medicines, supplements, alcohol or sedatives have you used, and have you had a serious reaction to acetazolamide or sulfonamides?",
+    "why": "Identifies masking, adverse effects and prophylaxis risks."
+   },
+   {
+    "area": "Climbing plan",
+    "q": "What is your intended route and sleeping-altitude gain, and can your group access oxygen, communication and assisted descent?",
+    "why": "Determines whether a conservative return plan is feasible."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you confused, unusually drowsy or unable to walk straight?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible HACE",
+      "why": "New ataxia or altered mental state after ascent requires immediate descent and emergency care."
+     }
+    ]
+   },
+   {
+    "q": "Are you breathless at rest or coughing, with reduced exercise tolerance?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible HAPE",
+      "why": "Resting breathlessness and cough after ascent are emergency signs."
+     }
+    ]
+   },
+   {
+    "q": "Have all mild AMS symptoms resolved for at least 24 hours without symptom-masking medicine?",
+    "answers": [
+     {
+      "answer": "Yes, and there were no HACE or HAPE features",
+      "pointsTo": "Consider cautious re-ascent",
+      "why": "Resume gradually with a buddy and stop if symptoms recur."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Do not ascend",
+      "why": "Persistent symptoms may worsen with further ascent."
+     }
+    ]
+   },
+   {
+    "q": "Were you cooking or heating in an enclosed shelter, or are several people affected?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "Exposure can cause headache, nausea and confusion resembling altitude illness."
+     }
+    ]
+   },
+   {
+    "q": "Does fatigue or breathlessness persist after descent, or did it precede the climb?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Consider anaemia, including iron deficiency, or another underlying illness",
+      "why": "Persistent or pre-existing symptoms need assessment rather than attribution to altitude."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms follow heavy exertion, alcohol use or a familiar panic episode?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Consider exhaustion, alcohol effects or anxiety",
+      "why": "These can mimic altitude symptoms but do not exclude concurrent altitude illness."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial pulse oximetry",
+    "why": "Assess oxygenation and trend, comparing with healthy companions at the same altitude where possible.",
+    "positive": "Oxygen saturation substantially below peers or falling with deterioration supports serious illness, including HAPE.",
+    "changes": "Escalate to oxygen, assisted descent and emergency assessment; a normal or single reading does not exclude illness. Cold fingers and poor perfusion can impair accuracy."
+   },
+   {
+    "test": "Neurological examination including tandem gait",
+    "why": "Detect new ataxia or altered mental state.",
+    "positive": "New inability to walk heel-to-toe or confusion supports suspected HACE.",
+    "changes": "Immediate assisted descent, oxygen, dexamethasone and emergency evacuation; do not delay for imaging."
+   },
+   {
+    "test": "Lake Louise AMS score",
+    "why": "Structure assessment of headache, gastrointestinal symptoms, fatigue and dizziness after ascent.",
+    "positive": "Headache with associated symptoms and a total score of at least 3 supports AMS in the appropriate setting.",
+    "changes": "Stop ascent and monitor clinically; the score must not override red flags or be used alone to clear re-ascent."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Support assessment of suspected HAPE or an alternative pulmonary diagnosis after evacuation.",
+    "positive": "Patchy, often asymmetric air-space opacities support HAPE.",
+    "changes": "Supports hospital management; imaging must not delay descent or oxygen."
+   },
+   {
+    "test": "Blood glucose",
+    "why": "Check a rapidly reversible cause of confusion or collapse.",
+    "positive": "Low glucose supports hypoglycaemia.",
+    "changes": "Give glucose promptly and reassess; investigate the cause."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess suspected hyponatraemia, dehydration or renal impairment.",
+    "positive": "Low serum sodium supports hyponatraemia; elevated urea or creatinine can support volume depletion or renal injury.",
+    "changes": "Guide supervised fluid and electrolyte treatment."
+   },
+   {
+    "test": "Co-oximetry for carboxyhaemoglobin",
+    "why": "Investigate suspected carbon monoxide exposure.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; a lower level after oxygen or elapsed time does not exclude it.",
+    "changes": "Continue oxygen and arrange emergency assessment; ordinary pulse oximetry may be falsely reassuring."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Assess persistent or pre-existing fatigue and breathlessness for anaemia and iron deficiency.",
+    "positive": "Low haemoglobin indicates anaemia; low ferritin supports iron deficiency.",
+    "changes": "Investigate the cause and treat before further strenuous climbing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute mountain sickness",
+    "features": "Headache after recent ascent with nausea, fatigue or dizziness.",
+    "discriminator": "Mild illness has no new ataxia, confusion or breathlessness at rest.",
+    "tests": "Clinical diagnosis; Lake Louise score can support assessment.",
+    "expected": "Headache with associated symptoms and score of at least 3 after ascent.",
+    "management": "Stop ascent; rest, drink to thirst and consider paracetamol 1 g orally every 6 hours as needed, maximum 4 g daily for a suitable adult.",
+    "disposition": "Buddy review at least twice daily. Descend if worsening or not improving after 24 hours. Consider gradual re-ascent only after complete symptom resolution for 24 hours without symptom-masking medicines."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration",
+    "features": "Thirst, reduced urine output and fluid loss after exertion, vomiting or diarrhoea.",
+    "discriminator": "History of inadequate intake or excess losses with improvement after appropriate rehydration.",
+    "tests": "Clinical assessment; electrolytes, urea and creatinine if significant illness or persistent symptoms.",
+    "expected": "Possible elevated urea or creatinine with significant volume depletion.",
+    "management": "Replace fluids orally if alert and able to drink; avoid forced excessive water intake.",
+    "disposition": "Review response within hours; urgent medical assessment if unable to drink, fainting or worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection",
+    "features": "Coryza, sore throat, sneezing and cough.",
+    "discriminator": "Prominent nasal and throat symptoms, often with sick contacts.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible upper respiratory symptoms without routine test confirmation.",
+    "management": "Rest, fluids to thirst and paracetamol 1 g orally every 6 hours as needed, maximum 4 g daily for a suitable adult.",
+    "disposition": "GP review if not improving over several days; urgent assessment for breathlessness at rest or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Migraine",
+    "features": "Recurrent characteristic headache, sometimes unilateral or pulsating, with nausea or light sensitivity.",
+    "discriminator": "Similar to previous migraine attacks; altitude illness can coexist.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical established pattern.",
+    "expected": "Recognisable prior migraine pattern with no new neurological deficit.",
+    "management": "Rest and use an established migraine plan; paracetamol 1 g orally every 6 hours as needed, maximum 4 g daily for a suitable adult.",
+    "disposition": "Do not ascend while symptomatic; GP review if the pattern changes, and emergency assessment for sudden severe headache or new neurological signs."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, confusion or collapse, particularly with diabetes treatment or prolonged exertion.",
+    "discriminator": "Low glucose with improvement after glucose administration.",
+    "tests": "Capillary blood glucose.",
+    "expected": "Low blood glucose during symptoms.",
+    "management": "If conscious and able to swallow, give 15 g rapid-acting oral carbohydrate and recheck glucose after 15 minutes; repeat if still low.",
+    "disposition": "Emergency evacuation for impaired consciousness, seizure or persistent hypoglycaemia; GP review promptly to prevent recurrence."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Exercise-associated hyponatraemia",
+    "features": "Headache, nausea, vomiting or confusion after prolonged exertion and excessive fluid intake.",
+    "discriminator": "Large fluid intake with low serum sodium; severe cases may cause seizures.",
+    "tests": "Serum sodium.",
+    "expected": "Low serum sodium.",
+    "management": "Stop excessive fluid intake; severe neurological symptoms require urgent clinician-directed hypertonic saline.",
+    "disposition": "Immediate ED or emergency evacuation for confusion, seizure or vomiting; do not resume climbing."
+   },
+   {
+    "tier": "rare",
+    "condition": "Meningitis",
+    "features": "Fever, severe headache, neck stiffness, photophobia or altered consciousness.",
+    "discriminator": "Fever and meningeal symptoms suggest infection, although absence of neck stiffness does not exclude it.",
+    "tests": "Blood cultures and lumbar puncture when safe, in hospital.",
+    "expected": "Cerebrospinal fluid pleocytosis with organism-specific results where infection is confirmed.",
+    "management": "Urgent empiric antimicrobials according to local emergency protocol; do not delay transfer for lumbar puncture.",
+    "disposition": "Immediate ED or emergency evacuation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "High-altitude cerebral oedema",
+    "features": "New ataxia, confusion, behavioural change or reduced consciousness after ascent.",
+    "discriminator": "New truncal or gait ataxia or altered mental state is an emergency.",
+    "tests": "Clinical diagnosis; neurological examination including tandem gait if safe.",
+    "expected": "New ataxia or altered mental state.",
+    "management": "Immediate assisted descent, oxygen and dexamethasone 8 mg orally, intramuscularly or intravenously initially, then 4 mg every 6 hours. Portable hyperbaric treatment can bridge a delayed descent.",
+    "disposition": "Emergency evacuation and ED assessment even if improving; no re-ascent on the same expedition."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "High-altitude pulmonary oedema",
+    "features": "Reduced exercise tolerance progressing to breathlessness at rest, cough and sometimes frothy sputum.",
+    "discriminator": "Resting respiratory symptoms with hypoxaemia disproportionate to altitude and often crackles.",
+    "tests": "Pulse oximetry; chest X-ray after evacuation if available.",
+    "expected": "Low oxygen saturation relative to peers and patchy lung opacities.",
+    "management": "Immediate assisted descent, minimise exertion and give oxygen. If descent or oxygen is unavailable or delayed, a clinician may use nifedipine modified-release 30 mg orally every 12 hours while monitoring blood pressure.",
+    "disposition": "Emergency evacuation and ED assessment even if improving; no re-ascent on the same expedition."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or unilateral leg swelling.",
+    "discriminator": "Pleuritic pain or unilateral leg swelling raises suspicion; HAPE may coexist.",
+    "tests": "Hospital clinical probability assessment and CT pulmonary angiography when indicated.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Oxygen if hypoxaemic and urgent hospital assessment for anticoagulation when appropriate.",
+    "disposition": "Immediate ED or emergency evacuation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion after exposure to combustion fumes.",
+    "discriminator": "Stove or heater in an enclosed shelter, especially when several people are affected.",
+    "tests": "Blood carboxyhaemoglobin by co-oximetry.",
+    "expected": "Elevated carboxyhaemoglobin; a later normal result does not exclude exposure.",
+    "management": "Move to fresh air without endangering rescuers and give high-concentration oxygen.",
+    "disposition": "Immediate ED or emergency evacuation; seek specialist advice about hyperbaric oxygen when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial weakness, unilateral limb weakness, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological deficit suggests a vascular event rather than uncomplicated AMS.",
+    "tests": "Urgent hospital brain imaging and vascular assessment.",
+    "expected": "Imaging may show acute infarction, haemorrhage or vascular occlusion; early imaging can be normal.",
+    "management": "Record time last known well and arrange urgent stroke assessment; do not give oral food or drink if swallowing is unsafe.",
+    "disposition": "Immediate ED or emergency evacuation, including if symptoms resolve."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Acetazolamide",
+    "dose": "125 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "For prevention, start the day before ascent and continue for the first 2 days at altitude or longer if ascent continues.",
+    "adverse": "Paraesthesia, increased urination and altered taste.",
+    "contraindications": "Previous serious reaction to acetazolamide; severe renal or hepatic impairment.",
+    "monitoring": "Symptoms, hydration and adverse effects; consider electrolytes with prolonged use or renal risk.",
+    "source": "Wilderness Medical Society Clinical Practice Guidelines for Acute Altitude Illness, 2019"
+   },
+   {
+    "drug": "Dexamethasone",
+    "dose": "8 mg initially, then 4 mg",
+    "route": "Oral, intramuscular or intravenous",
+    "frequency": "Initial dose followed by every 6 hours",
+    "duration": "During emergency treatment and evacuation, under clinical direction.",
+    "adverse": "Hyperglycaemia, insomnia and mood changes.",
+    "contraindications": "Consider infection and other corticosteroid risks, but do not delay emergency treatment of suspected HACE.",
+    "monitoring": "Mental state, gait, blood glucose where available and response to descent.",
+    "source": "Wilderness Medical Society Clinical Practice Guidelines for Acute Altitude Illness, 2019"
+   },
+   {
+    "drug": "Nifedipine",
+    "dose": "30 mg modified-release",
+    "route": "Oral",
+    "frequency": "Every 12 hours",
+    "duration": "During emergency treatment when descent or oxygen is unavailable or delayed, under clinical direction.",
+    "adverse": "Hypotension, headache and flushing.",
+    "contraindications": "Hypotension or shock.",
+    "monitoring": "Blood pressure, breathing and oxygen saturation.",
+    "source": "Wilderness Medical Society Clinical Practice Guidelines for Acute Altitude Illness, 2019"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for a suitable adult",
+    "route": "Oral",
+    "frequency": "Every 6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek dose advice for liver disease, low body weight or regular heavy alcohol use.",
+    "monitoring": "Total dose from all products and symptom resolution.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "New confusion, drowsiness, inability to walk straight, breathlessness at rest, frothy sputum, collapse or seizure: stop climbing, give oxygen if available, arrange immediate assisted descent and emergency evacuation; call 000 in Australia when accessible.",
+    "Sudden focal weakness, speech disturbance, severe chest pain or suspected carbon monoxide exposure also requires emergency evacuation.",
+    "Do not leave the person alone or let a person with suspected HACE or HAPE exert themselves during descent."
+   ],
+   "amber": [
+    "Do not ascend with any altitude symptoms. If mild symptoms worsen or are not improving after 24 hours at the same altitude, descend and seek medical advice.",
+    "Seek prompt assessment for persistent vomiting, inability to drink, significant medication adverse effects, or symptoms persisting after descent."
+   ],
+   "green": [
+    "After mild AMS only, consider re-ascent once completely symptom-free for at least 24 hours without symptom-masking medicines, with a buddy and a feasible descent plan.",
+    "Above 3,000 m, generally increase sleeping altitude by no more than 500 m per day and include a rest day for each 1,000 m gained.",
+    "After HACE or HAPE, do not re-ascend on the same expedition; arrange clinical review before any future high-altitude trip."
+   ]
+  },
+  "pearls": [
+   "Descent and oxygen take priority over tests and medicines in suspected HACE or HAPE.",
+   "A Lake Louise score below 3 alone does not establish readiness to ascend; assess complete symptom resolution and function.",
+   "Pulse oximetry varies with altitude and device conditions; there is no single saturation threshold that safely rules altitude illness in or out.",
+   "Acetazolamide can help prevent AMS but does not replace gradual ascent; discuss prophylaxis and suitability before a future trip.",
+   "Climb high and sleep low when practical, but do not climb higher while symptomatic.",
+   "Persistent fatigue or breathlessness after descent warrants assessment for other causes, including iron deficiency anaemia."
+  ]
+ }
 }

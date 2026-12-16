@@ -697,5 +697,433 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Ischaemic stroke",
+   "clue": "Seizures, apnoea or reduced movement on one side may be presenting signs; arrange emergency paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Ischaemic stroke, Cervical carotid or vertebral artery dissection",
+   "clue": "Sudden focal symptoms require emergency stroke assessment even without adult vascular risk factors.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Cerebral venous sinus thrombosis, Reversible cerebral vasoconstriction syndrome, Ischaemic stroke",
+   "clue": "New severe headache, seizure or focal deficit requires emergency assessment and obstetric and neurological advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Ischaemic stroke, Transient ischaemic attack (TIA)",
+   "clue": "Obtain collateral last-known-well time and baseline function; do not attribute a new deficit to age or dementia.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When were you last definitely well, and did the symptoms start suddenly?",
+    "answers": [
+     {
+      "answer": "Sudden onset at a known time",
+      "pointsTo": "Ischaemic stroke or TIA",
+      "why": "The time last known well guides emergency treatment decisions."
+     },
+     {
+      "answer": "Symptoms noticed on waking",
+      "pointsTo": "Ischaemic stroke",
+      "why": "The time last known well may be before sleep; hospital imaging can guide eligibility."
+     }
+    ]
+   },
+   {
+    "q": "Is the dizziness continuous, or does it last seconds after a particular head movement?",
+    "answers": [
+     {
+      "answer": "Continuous with sudden severe imbalance or neurological symptoms",
+      "pointsTo": "Posterior circulation stroke",
+      "why": "Stroke can present without facial or arm weakness."
+     },
+     {
+      "answer": "Brief, reproducible episodes after head movement with recovery between",
+      "pointsTo": "Benign paroxysmal positional vertigo",
+      "why": "This is a characteristic positional pattern when no focal deficit is present."
+     }
+    ]
+   },
+   {
+    "q": "Did the symptoms disappear completely?",
+    "answers": [
+     {
+      "answer": "Yes, after an abrupt focal deficit",
+      "pointsTo": "TIA",
+      "why": "A resolved deficit still needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did visual or sensory symptoms spread gradually over minutes?",
+    "answers": [
+     {
+      "answer": "Yes, with positive visual or sensory phenomena",
+      "pointsTo": "Migraine with aura",
+      "why": "Gradual spread favours aura but does not exclude stroke."
+     }
+    ]
+   },
+   {
+    "q": "Was there new one-sided head or neck pain, trauma or neck manipulation?",
+    "answers": [
+     {
+      "answer": "Yes, with neurological symptoms",
+      "pointsTo": "Cervical artery dissection",
+      "why": "Dissection can cause stroke, including in younger adults."
+     }
+    ]
+   },
+   {
+    "q": "Was a convulsion witnessed or is there a risk of low blood glucose?",
+    "answers": [
+     {
+      "answer": "Convulsion followed by focal weakness",
+      "pointsTo": "Seizure with postictal weakness",
+      "why": "Todd paralysis can mimic stroke; stroke and seizure can coexist."
+     },
+     {
+      "answer": "Glucose below 4.0 mmol/L",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Low glucose is a treatable mimic or coexisting problem."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Identify a rapidly treatable stroke mimic or coexisting hypoglycaemia without delaying transfer.",
+    "positive": "Below 4.0 mmol/L.",
+    "changes": "Treat promptly and reassess; persistent deficits still require emergency stroke assessment."
+   },
+   {
+    "test": "Hospital non-contrast CT brain",
+    "why": "Identify intracranial haemorrhage and guide acute treatment.",
+    "positive": "Acute intracranial blood indicates haemorrhage; early ischaemia may not be visible.",
+    "changes": "Haemorrhage changes antithrombotic and acute management. A normal early CT does not exclude ischaemic stroke."
+   },
+   {
+    "test": "Hospital CT angiography of head and neck",
+    "why": "Assess for treatable vessel occlusion or cervical artery dissection.",
+    "positive": "Large-vessel occlusion, arterial narrowing or dissection features.",
+    "changes": "Guides stroke-team decisions about thrombectomy and mechanism-specific treatment."
+   },
+   {
+    "test": "Hospital MRI brain with diffusion-weighted imaging",
+    "why": "Detect acute ischaemia, including posterior fossa infarction, when indicated.",
+    "positive": "Restricted diffusion in an acute infarct.",
+    "changes": "Supports stroke diagnosis; a negative early MRI does not always exclude posterior circulation stroke."
+   },
+   {
+    "test": "ECG",
+    "why": "Identify atrial fibrillation as a possible embolic source.",
+    "positive": "Irregularly irregular rhythm without consistent discrete P waves.",
+    "changes": "Prompts stroke-team assessment of anticoagulation when safe; it does not establish the current event's cause."
+   },
+   {
+    "test": "Hospital CT or MR venography",
+    "why": "Investigate suspected cerebral venous sinus thrombosis.",
+    "positive": "Venous sinus filling defect or absent flow consistent with thrombosis.",
+    "changes": "Guides urgent specialist-directed treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Ischaemic stroke",
+    "features": "Abrupt focal weakness, sensory loss, speech or visual disturbance.",
+    "discriminator": "A deficit reaching maximum at onset is concerning even without conventional vascular risk factors.",
+    "tests": "Emergency non-contrast CT, CT angiography and MRI brain as directed.",
+    "expected": "CT may show early ischaemia or be normal; angiography may show an occlusion; MRI may show restricted diffusion.",
+    "management": "Call 000; record last known well. Stroke team determines eligibility for reperfusion and, after haemorrhage is excluded, antithrombotic treatment.",
+    "disposition": "Immediate ED and stroke-service assessment; GP review within 1 week of discharge."
+   },
+   {
+    "tier": "common",
+    "condition": "Transient ischaemic attack (TIA)",
+    "features": "Abrupt focal neurological symptoms that resolve completely, such as unilateral weakness or speech or visual loss.",
+    "discriminator": "Resolution before examination does not eliminate early stroke risk.",
+    "tests": "Emergency brain and vascular imaging and ECG.",
+    "expected": "Imaging may be normal; vascular imaging may reveal a relevant stenosis and ECG may reveal atrial fibrillation.",
+    "management": "Call 000 even if symptoms have resolved; stroke team directs prevention after assessment and imaging.",
+    "disposition": "Immediate ED and stroke-service assessment; GP review within 1 week of discharge."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign paroxysmal positional vertigo (BPPV)",
+    "features": "Brief recurrent spinning triggered by rolling over or looking up, with recovery between episodes.",
+    "discriminator": "Positional episodes last seconds rather than causing continuous focal neurological deficits.",
+    "tests": "Dix–Hallpike manoeuvre when safe and the history is consistent with posterior-canal BPPV.",
+    "expected": "Reproduction of brief vertigo with characteristic positional nystagmus.",
+    "management": "Perform a canalith repositioning manoeuvre such as Epley when appropriate and safe.",
+    "disposition": "GP review within 1 week if symptoms persist; urgent assessment if the pattern is atypical or neurological symptoms develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Vestibular neuritis",
+    "features": "Acute sustained vertigo, nausea and spontaneous nystagmus without new hearing loss.",
+    "discriminator": "A continuous vestibular syndrome without new hearing loss can be peripheral, but stroke must be considered.",
+    "tests": "Clinical assessment; HINTS only in acute continuous vestibular syndrome with spontaneous nystagmus, by a suitably trained clinician.",
+    "expected": "A peripheral HINTS pattern may support the diagnosis; an untrained or inappropriate examination cannot exclude stroke.",
+    "management": "Provide hydration and symptom relief as clinically appropriate; begin vestibular rehabilitation when safe.",
+    "disposition": "If stroke is possible, immediate ED assessment via 000. Otherwise arrange GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Migraine with aura, including vestibular migraine",
+    "features": "Recurrent episodes with migraine-associated headache, light sensitivity or visual or sensory aura.",
+    "discriminator": "Positive visual or sensory symptoms that spread gradually over minutes favour aura, but do not exclude stroke.",
+    "tests": "Clinical diagnosis – no routine investigations required for an established typical pattern.",
+    "expected": "A characteristic recurrent migraine pattern with no new focal deficit.",
+    "management": "Treat the established migraine plan and discuss trigger management; do not assume a new abrupt focal deficit is migraine.",
+    "disposition": "GP review within 1 week for recurrent symptoms; immediate ED assessment via 000 if current or recent stroke is possible."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cervical carotid or vertebral artery dissection",
+    "features": "New unilateral head or neck pain with focal neurological symptoms, sometimes after neck trauma or manipulation.",
+    "discriminator": "Pain accompanying sudden posterior circulation or retinal symptoms raises suspicion, including in younger patients.",
+    "tests": "Emergency CT angiography or MR angiography of head and neck.",
+    "expected": "Arterial narrowing, occlusion or other dissection features.",
+    "management": "Call 000; stroke team directs antithrombotic treatment and any reperfusion after imaging.",
+    "disposition": "Immediate ED and stroke-service assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Seizure with postictal weakness (Todd paralysis)",
+    "features": "Transient focal weakness after a witnessed seizure, often with postictal confusion.",
+    "discriminator": "Witnessed convulsive activity preceding weakness supports seizure, but stroke can also cause a seizure.",
+    "tests": "Emergency glucose and brain imaging; EEG as directed.",
+    "expected": "EEG may show epileptiform activity; imaging may identify an underlying cause.",
+    "management": "Protect from injury, support airway and arrange emergency assessment; treat ongoing seizures under local emergency protocol.",
+    "disposition": "Immediate ED assessment if a first seizure, persistent weakness or stroke is possible; neurology follow-up as directed."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cerebral venous sinus thrombosis",
+    "features": "New progressive or severe headache, seizures, focal deficits or features of raised intracranial pressure.",
+    "discriminator": "Consider particularly during pregnancy or postpartum, especially when headache accompanies seizure or focal deficit.",
+    "tests": "Emergency CT or MR venography.",
+    "expected": "Venous sinus filling defect or absent flow consistent with thrombosis.",
+    "management": "Emergency transfer; hospital specialists direct anticoagulation and treatment of complications.",
+    "disposition": "Immediate ED and neurology or stroke-service assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Reversible cerebral vasoconstriction syndrome",
+    "features": "Recurrent sudden-onset thunderclap headaches, sometimes with focal neurological symptoms or seizures.",
+    "discriminator": "Repeated thunderclap headaches over days are a characteristic clue.",
+    "tests": "Emergency brain imaging and cerebral vascular imaging; repeat vascular imaging may be required.",
+    "expected": "Multifocal cerebral arterial narrowing may be seen, although early vascular imaging can be normal.",
+    "management": "Emergency assessment for complications and specialist-directed management; identify potential vasoactive triggers.",
+    "disposition": "Immediate ED and neurology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracerebral haemorrhage or subarachnoid haemorrhage",
+    "features": "Sudden focal deficit, reduced consciousness or sudden severe headache; subarachnoid haemorrhage may present with thunderclap headache.",
+    "discriminator": "A sudden severe headache or rapidly deteriorating consciousness warrants urgent assessment for bleeding.",
+    "tests": "Emergency non-contrast CT brain; further investigations as directed when indicated.",
+    "expected": "Acute intracranial or subarachnoid blood may be visible on CT.",
+    "management": "Call 000; hospital team directs blood pressure management and anticoagulant reversal when indicated. Do not start antithrombotics.",
+    "disposition": "Immediate ED and stroke or neurosurgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion or focal neurological symptoms, particularly with insulin or other glucose-lowering medicines.",
+    "discriminator": "Low capillary glucose provides an immediately actionable finding.",
+    "tests": "Immediate capillary glucose, repeated after treatment.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If safely swallowing, give 15 g rapid-acting oral carbohydrate and recheck in 15 minutes; otherwise use IV glucose under local protocol.",
+    "disposition": "Call 000 if swallowing is unsafe, recovery is incomplete or stroke remains possible; arrange prompt review of the cause and medicines."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Posterior circulation or cerebellar stroke",
+    "features": "Sudden continuous vertigo, vomiting, diplopia, dysarthria or severe gait or truncal instability.",
+    "discriminator": "May resemble a peripheral vestibular disorder and occur without facial droop or arm weakness; a negative FAST does not exclude it.",
+    "tests": "Emergency brain and vascular imaging; MRI diffusion-weighted imaging when directed by the stroke team.",
+    "expected": "Restricted diffusion may show posterior fossa infarction; early CT or MRI can be normal.",
+    "management": "Call 000, record last known well and communicate the posterior circulation symptoms; do not delay transfer for office testing.",
+    "disposition": "Immediate ED and stroke-service assessment; GP review within 1 week of discharge."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g rapid-acting carbohydrate if safely swallowing",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes and treat further according to local protocol",
+    "duration": "Acute correction",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not give orally if swallowing is unsafe.",
+    "monitoring": "Repeat glucose and neurological assessment; persistent deficits require emergency assessment.",
+    "source": "Australian Medicines Handbook; local hypoglycaemia protocol"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg loading dose, commonly followed by 100 mg daily",
+    "route": "Oral",
+    "frequency": "Once daily after loading",
+    "duration": "Hospital-directed; long-term prevention may be appropriate",
+    "adverse": "Bleeding and gastrointestinal irritation",
+    "contraindications": "Active bleeding, aspirin hypersensitivity or haemorrhagic stroke",
+    "monitoring": "Bleeding, haemoglobin when indicated and adherence",
+    "source": "Stroke Foundation Clinical Guidelines for Stroke Management; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Clopidogrel",
+    "dose": "75 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Stroke-team directed; document the stop date if combined with aspirin.",
+    "adverse": "Bleeding and bruising",
+    "contraindications": "Active pathological bleeding or hypersensitivity",
+    "monitoring": "Bleeding, adherence and intended duration of combination therapy",
+    "source": "Stroke Foundation Clinical Guidelines for Stroke Management; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Atorvastatin",
+    "dose": "40–80 mg, individualised",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Long-term when indicated",
+    "adverse": "Myalgia, liver enzyme elevation and rare rhabdomyolysis",
+    "contraindications": "Active significant liver disease or hypersensitivity; seek specialist advice in pregnancy or breastfeeding.",
+    "monitoring": "Lipids and liver function as indicated; creatine kinase if significant muscle symptoms",
+    "source": "Stroke Foundation Clinical Guidelines for Stroke Management; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for new or recurrent sudden weakness, speech or vision change, severe imbalance, neurological symptoms with persistent vertigo, or sudden severe headache—even if symptoms resolve.",
+    "Do not drive, eat or drink while awaiting assessment for suspected stroke. Do not delay transfer for office investigations.",
+    "Call 000 for major bleeding, collapse or reduced consciousness."
+   ],
+   "amber": [
+    "After discharge, contact the treating team or GP the same day for medication uncertainty, new bleeding or difficulty managing at home.",
+    "If an agreed result, referral or disclosure discussion has not occurred by its stated date, contact the practice within 1 working day."
+   ],
+   "green": [
+    "Arrange GP review within 1 week after discharge, or sooner if directed.",
+    "Keep the medicine list, rehabilitation contacts and written emergency plan accessible."
+   ]
+  },
+  "pearls": [
+   "A negative FAST screen does not exclude posterior circulation stroke.",
+   "A normal early CT or MRI does not always exclude posterior circulation ischaemia.",
+   "HINTS is not a general dizziness screen and must not delay transfer.",
+   "Do not give aspirin or anticoagulation for suspected acute stroke before imaging and stroke-team direction.",
+   "Listen to the patient's account of the earlier assessment, acknowledge uncertainty and distress, and offer an open-disclosure discussion."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Ischaemic stroke",
+    "clue": "Seizures, apnoea or reduced movement on one side may be presenting signs; arrange emergency paediatric assessment."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Ischaemic stroke, Cervical carotid or vertebral artery dissection",
+    "clue": "Sudden focal symptoms require emergency stroke assessment even without adult vascular risk factors."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Cerebral venous sinus thrombosis, Reversible cerebral vasoconstriction syndrome, Ischaemic stroke",
+    "clue": "New severe headache, seizure or focal deficit requires emergency assessment and obstetric and neurological advice."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Ischaemic stroke, Transient ischaemic attack (TIA)",
+    "clue": "Obtain collateral last-known-well time and baseline function; do not attribute a new deficit to age or dementia."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset",
+    "q": "When were you last definitely well, and when were symptoms first noticed? Did they begin suddenly or on waking?",
+    "why": "Establishes the emergency treatment timeline."
+   },
+   {
+    "area": "Distribution",
+    "q": "What changed in your face, arm, leg, sensation, vision or speech? Was one side affected?",
+    "why": "Identifies focal neurological symptoms."
+   },
+   {
+    "area": "Vestibular symptoms",
+    "q": "Was there spinning, unsteadiness or both, and did it continue at rest or occur only briefly with a particular head movement?",
+    "why": "Distinguishes continuous from brief positional patterns."
+   },
+   {
+    "area": "Function",
+    "q": "Could you sit, stand or walk without support, and what can you no longer do compared with usual?",
+    "why": "Identifies severe imbalance and change from baseline."
+   },
+   {
+    "area": "Brainstem features",
+    "q": "Have you had double vision, slurred speech, difficulty swallowing or new clumsiness?",
+    "why": "Identifies posterior circulation warning features."
+   },
+   {
+    "area": "Time course",
+    "q": "Are symptoms still present, fluctuating or completely resolved? How long did each episode last?",
+    "why": "A resolved focal episode may be a TIA."
+   },
+   {
+    "area": "Migraine pattern",
+    "q": "Did any visual or sensory symptoms appear suddenly, or spread gradually over minutes? Was there headache or light sensitivity?",
+    "why": "Helps assess for migraine aura without excluding stroke."
+   },
+   {
+    "area": "Head and neck",
+    "q": "Was there a sudden severe headache, new one-sided head or neck pain, injury or neck manipulation?",
+    "why": "Raises concern for haemorrhage or cervical artery dissection."
+   },
+   {
+    "area": "Seizure",
+    "q": "Did anyone see shaking, unusual movements or loss of awareness, and were you confused or weak afterwards?",
+    "why": "Assesses for seizure and postictal weakness."
+   },
+   {
+    "area": "Glucose and medicines",
+    "q": "Do you use insulin or other glucose-lowering medicines? Have you checked your glucose, and when did you last eat?",
+    "why": "Identifies risk of treatable hypoglycaemia."
+   },
+   {
+    "area": "Antithrombotics",
+    "q": "Do you take an anticoagulant or antiplatelet medicine, and when was the last dose?",
+    "why": "Affects bleeding risk and emergency treatment decisions."
+   },
+   {
+    "area": "Cardiovascular context",
+    "q": "Have you had palpitations, atrial fibrillation, a prior stroke or TIA, or known vascular disease?",
+    "why": "Identifies possible stroke mechanisms and risk."
+   },
+   {
+    "area": "Pregnancy and postpartum",
+    "q": "Could you be pregnant, or have you recently given birth?",
+    "why": "Changes the differential and specialist advice needed."
+   },
+   {
+    "area": "Previous assessment and concerns",
+    "q": "What were you told at the earlier assessment, what changed afterwards, and what concerns you most about what happened?",
+    "why": "Reconstructs the diagnostic trajectory and supports open disclosure."
+   }
+  ]
+ }
 }

@@ -406,7 +406,7 @@
   "Amaurosis fugax is a TIA of the eye – requires urgent stroke-risk workup."
  ],
  "safetyNet": [
-  "Advise the patient that if they are waiting for an appointment and the 'curtain' moves to the centre, they must go to ED immediately.",
+  "A new fixed curtain or visual field defect requires immediate ophthalmology or ED assessment, even when central vision is preserved. Do not wait for the shadow to progress.",
   "Provide contact details for the nearest 24-hour eye emergency clinic."
  ],
  "references": [
@@ -415,7 +415,8 @@
   "AJGP: Retinal Detachment: A guide for GPs (2020)",
   "eTG: Management of Giant Cell Arteritis",
   "Australian Medicines Handbook 2024",
-  "Optometry Australia: Clinical Practice Guidelines for Retinal Detachment"
+  "Optometry Australia: Clinical Practice Guidelines for Retinal Detachment",
+  "Healthdirect retinal detachment https://www.healthdirect.gov.au/conditions/eye-diseases/retinal-detachment ; RACGP https://www.racgp.org.au/afp/2014/april/flashes-and-floaters (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, i have a curtain-like shadow across my vision.",
  "discriminators": [
@@ -616,6 +617,364 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the shadow first appear? Did it start suddenly, spread, or completely resolve?",
+    "why": "Separates persistent retinal loss from transient ischaemia or evolving aura."
+   },
+   {
+    "area": "Laterality",
+    "q": "Is the change in one eye or both? Did you cover each eye separately to check?",
+    "why": "Monocular loss suggests an eye or optic nerve cause; a binocular field defect may be cerebral."
+   },
+   {
+    "area": "Shadow",
+    "q": "Where did the shadow start, and is it fixed like a curtain or moving with your eye?",
+    "why": "A fixed peripheral field defect raises concern for retinal detachment."
+   },
+   {
+    "area": "Central vision and impact",
+    "q": "Can you still read and recognise faces? What can you no longer do safely?",
+    "why": "Identifies central vision involvement and immediate safety needs."
+   },
+   {
+    "area": "Flashes and floaters",
+    "q": "Have you had new flashes, a shower of black dots, cobwebs or a sudden increase in floaters?",
+    "why": "Suggests vitreoretinal traction, retinal tear or haemorrhage."
+   },
+   {
+    "area": "Pain and redness",
+    "q": "Is the eye painful or red? Does moving it hurt? Are there halos, nausea or vomiting?",
+    "why": "Helps identify optic neuritis or acute angle-closure glaucoma."
+   },
+   {
+    "area": "Transient visual symptoms",
+    "q": "If the vision returned, how long was it absent? Did you see shimmering zigzags that gradually spread?",
+    "why": "Helps distinguish transient retinal ischaemia from migraine aura."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had weakness, facial droop, speech difficulty, imbalance or a new severe headache?",
+    "why": "Identifies possible stroke or other neurological emergency."
+   },
+   {
+    "area": "Giant cell arteritis",
+    "q": "Any new headache, scalp tenderness, jaw pain or fatigue when chewing, fever or shoulder and hip stiffness?",
+    "why": "Identifies possible giant cell arteritis, particularly after age 50."
+   },
+   {
+    "area": "Trauma and procedures",
+    "q": "Have you had a recent eye injury, cataract operation, laser treatment or eye injection?",
+    "why": "Identifies risks for retinal detachment and other urgent eye complications."
+   },
+   {
+    "area": "Eye history",
+    "q": "Are you very short-sighted, or have you had a retinal tear or detachment in either eye? Is there a family history?",
+    "why": "Identifies increased retinal detachment risk."
+   },
+   {
+    "area": "Systemic and vascular risks",
+    "q": "Do you have diabetes, high blood pressure, atrial fibrillation or previous stroke? Do you smoke?",
+    "why": "Helps assess retinal haemorrhage and vascular occlusion risks."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take anticoagulants or antiplatelets, or have you recently taken sildenafil or tadalafil? Have you ever injected drugs?",
+    "why": "Identifies bleeding risk, possible medicine-related visual changes and infection exposures."
+   },
+   {
+    "area": "Access and support",
+    "q": "Can someone accompany you, and do you need an interpreter or help getting to an emergency eye service?",
+    "why": "Supports safe, timely access without driving with impaired vision."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is the curtain fixed and accompanied by new flashes or floaters?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Retinal tear or detachment",
+      "why": "Vitreoretinal traction can cause flashes and a progressive field defect."
+     },
+     {
+      "answer": "Floaters or flashes without a fixed field defect",
+      "pointsTo": "Posterior vitreous detachment",
+      "why": "A retinal tear still needs to be excluded by dilated examination."
+     }
+    ]
+   },
+   {
+    "q": "Did vision suddenly disappear in one eye and then return?",
+    "answers": [
+     {
+      "answer": "Yes, within minutes",
+      "pointsTo": "Amaurosis fugax",
+      "why": "Transient monocular ischaemia is a possible retinal TIA even after recovery."
+     }
+    ]
+   },
+   {
+    "q": "Is there a new headache, scalp tenderness or jaw pain when chewing?",
+    "answers": [
+     {
+      "answer": "Yes, particularly over age 50",
+      "pointsTo": "Giant cell arteritis",
+      "why": "Visual ischaemia can become irreversible and affect the other eye."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe eye pain, redness, halos or vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute angle-closure glaucoma",
+      "why": "A rapid rise in intraocular pressure can threaten sight."
+     }
+    ]
+   },
+   {
+    "q": "Did shimmering zigzags gradually spread across the visual field in both eyes?",
+    "answers": [
+     {
+      "answer": "Yes, with complete resolution",
+      "pointsTo": "Migraine aura",
+      "why": "Gradually evolving positive binocular symptoms are characteristic; a new or atypical episode still needs assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Visual acuity in each eye, with glasses and pinhole",
+    "why": "Documents baseline severity and central visual function.",
+    "positive": "Reduced acuity in the affected eye; pinhole improvement suggests a refractive component.",
+    "changes": "Communicate results to the receiving service; preserved acuity does not exclude peripheral retinal detachment."
+   },
+   {
+    "test": "Confrontation visual fields and pupils",
+    "why": "Maps the field defect and looks for an afferent defect.",
+    "positive": "A peripheral field defect may accompany retinal detachment; a relative afferent pupillary defect suggests significant retinal or optic nerve dysfunction.",
+    "changes": "Supports urgent referral; normal bedside findings do not exclude a retinal tear."
+   },
+   {
+    "test": "Dilated retinal examination by a trained clinician",
+    "why": "Identifies retinal breaks, detachment, haemorrhage and vascular signs.",
+    "positive": "A retinal tear or elevated grey retina indicates a retinal break or detachment.",
+    "changes": "Directs urgent specialist treatment; do not delay transfer if examination is unavailable."
+   },
+   {
+    "test": "Ocular B-scan ultrasound",
+    "why": "Helps assess the retina when media opacity prevents a fundal view.",
+    "positive": "An elevated retinal membrane is consistent with detachment; mobile echoes may indicate vitreous haemorrhage.",
+    "changes": "Supports urgent ophthalmology assessment but does not reliably exclude every retinal tear. Avoid pressure on the eye if globe rupture is suspected."
+   },
+   {
+    "test": "ESR, CRP and full blood count",
+    "why": "Support investigation of suspected giant cell arteritis.",
+    "positive": "Raised inflammatory markers or platelets support the diagnosis.",
+    "changes": "Arrange urgent specialist assessment and treatment; normal markers do not reliably exclude the condition and results must not delay treatment."
+   },
+   {
+    "test": "ECG and urgent stroke-service vascular assessment",
+    "why": "Investigates a possible embolic source after retinal TIA or arterial occlusion.",
+    "positive": "Atrial fibrillation on ECG or relevant carotid stenosis on vascular imaging may identify a source.",
+    "changes": "Guides stroke prevention and possible carotid intervention; do not delay emergency transfer."
+   },
+   {
+    "test": "Blood glucose and HbA1c",
+    "why": "Assesses diabetes when diabetic retinal disease is suspected.",
+    "positive": "Elevated glucose or HbA1c supports hyperglycaemia; retinal examination establishes retinopathy.",
+    "changes": "Guides diabetes care but must not delay urgent eye assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Rhegmatogenous retinal detachment",
+    "features": "Painless, persistent peripheral curtain, often preceded by flashes and new floaters.",
+    "discriminator": "A fixed or expanding field defect differs from mobile floaters.",
+    "tests": "Dilated retinal examination; B-scan if the retina cannot be seen.",
+    "expected": "Elevated grey retina, often with a retinal break; ultrasound may show an elevated retinal membrane.",
+    "management": "Contact ophthalmology immediately for possible retinal repair. Avoid exertion and follow the receiving team's fasting instructions.",
+    "disposition": "Immediate transfer to an eye emergency service or ED, including when central vision is already affected."
+   },
+   {
+    "tier": "common",
+    "condition": "Posterior vitreous detachment",
+    "features": "New moving floaters and brief peripheral flashes, usually without a fixed curtain.",
+    "discriminator": "Symptoms arise from vitreous separation, but an associated retinal tear cannot be excluded from history alone.",
+    "tests": "Dilated peripheral retinal examination.",
+    "expected": "Posterior vitreous separation, sometimes with a Weiss ring; examination must also assess for a tear.",
+    "management": "Arrange a dilated retinal examination; treat any associated tear as directed by ophthalmology.",
+    "disposition": "New flashes or floaters require urgent eye assessment, ideally within 24 hours; a field defect or reduced vision requires same-day assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitreous haemorrhage",
+    "features": "Sudden haze, dark specks or cobweb-like floaters, sometimes in a person with proliferative diabetic retinopathy.",
+    "discriminator": "Blood within the vitreous obscures the fundal view and may coexist with a retinal tear.",
+    "tests": "Dilated fundus examination and B-scan if the fundus is obscured.",
+    "expected": "Vitreous blood or a reduced red reflex; ultrasound may show mobile vitreous echoes.",
+    "management": "Urgently identify and treat the cause; ophthalmology may consider retinal treatment or vitrectomy. Do not independently stop prescribed anticoagulation.",
+    "disposition": "Same-day ophthalmology or eye emergency assessment, particularly to exclude detachment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Amaurosis fugax",
+    "features": "Sudden painless monocular darkening or curtain that typically resolves within minutes.",
+    "discriminator": "Complete recovery does not remove the risk of stroke.",
+    "tests": "Urgent stroke assessment, ECG and carotid imaging.",
+    "expected": "Examination may be normal after recovery; carotid stenosis or atrial fibrillation may identify an embolic source.",
+    "management": "Manage as suspected retinal TIA; arrange urgent stroke assessment and antithrombotic treatment as directed after assessment of contraindications.",
+    "disposition": "Immediate ED or stroke-service assessment, even if vision has returned; call 000 for associated acute neurological deficits."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Branch retinal vein occlusion",
+    "features": "Painless blurred vision or a sectoral visual field defect.",
+    "discriminator": "Retinal haemorrhages are confined to the territory of an affected branch vein.",
+    "tests": "Dilated fundus examination and specialist optical coherence tomography.",
+    "expected": "Sectoral retinal haemorrhages and dilated tortuous veins; macular oedema may be visible on optical coherence tomography.",
+    "management": "Ophthalmology treats complications such as macular oedema, including intravitreal therapy when indicated; assess blood pressure and vascular risks.",
+    "disposition": "Urgent ophthalmology assessment; acute unexplained vision loss warrants same-day eye emergency assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Migraine with visual aura",
+    "features": "Gradually spreading shimmering or zigzag visual disturbance, usually affecting the visual field of both eyes, followed by complete resolution.",
+    "discriminator": "Positive evolving binocular symptoms differ from a fixed monocular curtain.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical, established aura.",
+    "expected": "Characteristic recurrent aura with complete resolution and no persistent visual field defect.",
+    "management": "Treat associated migraine according to the patient's established plan; avoid attributing a first, monocular or persistent deficit to migraine without assessment.",
+    "disposition": "ED assessment for first or atypical sudden visual loss; GP review within days for recurrent typical aura or inadequate migraine control."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cataract",
+    "features": "Gradual painless blurring, glare and difficulty with night vision.",
+    "discriminator": "A slowly progressive reduction in clarity is unlike a sudden fixed curtain.",
+    "tests": "Visual acuity and eye examination.",
+    "expected": "Reduced acuity and visible lens opacity or diminished red reflex.",
+    "management": "Optimise vision and consider cataract surgery if symptoms affect function.",
+    "disposition": "Routine optometry or ophthalmology review; a new sudden curtain still requires emergency assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "Visual loss after age 50 with possible new headache, scalp tenderness, jaw claudication or proximal stiffness.",
+    "discriminator": "Ischaemic visual loss can be permanent and threaten the fellow eye; systemic symptoms can be absent.",
+    "tests": "ESR, CRP and full blood count; urgent specialist-directed temporal artery imaging or biopsy.",
+    "expected": "Inflammatory markers are often elevated; temporal artery imaging or biopsy may show arteritis.",
+    "management": "Start high-dose corticosteroids immediately when strongly suspected; with visual symptoms urgently discuss intravenous treatment with the receiving specialist. Do not wait for blood results or biopsy.",
+    "disposition": "Immediate ED and ophthalmology assessment with urgent rheumatology involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Central retinal artery occlusion",
+    "features": "Sudden, profound, painless monocular visual loss, often with a relative afferent pupillary defect.",
+    "discriminator": "An acute retinal arterial occlusion is a stroke emergency.",
+    "tests": "Urgent dilated fundus examination and stroke assessment.",
+    "expected": "Retinal whitening with a cherry-red macula may develop; early examination can be unrevealing.",
+    "management": "Record time last known well and immediately contact the stroke and ophthalmology services for assessment of time-critical treatment and embolic source.",
+    "disposition": "Immediate emergency transfer; call 000, especially if onset is recent or neurological symptoms are present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Optic neuritis",
+    "features": "Subacute monocular visual loss with impaired colour vision and pain on eye movement.",
+    "discriminator": "Central visual loss and a relative afferent pupillary defect suggest optic nerve dysfunction.",
+    "tests": "Visual acuity, colour vision and pupils; specialist-directed MRI of brain and orbits.",
+    "expected": "Reduced colour vision and an afferent defect; MRI may show optic nerve enhancement.",
+    "management": "Specialist assessment determines the cause and whether corticosteroid treatment is appropriate.",
+    "disposition": "Urgent ophthalmology or neuro-ophthalmology assessment; ED if rapid or severe loss or associated neurological deficits."
+   },
+   {
+    "tier": "rare",
+    "condition": "Choroidal melanoma",
+    "features": "May be asymptomatic or cause progressive field loss, flashes or blurred vision.",
+    "discriminator": "A choroidal mass may produce a secondary retinal detachment.",
+    "tests": "Dilated fundus examination and specialist ocular ultrasound.",
+    "expected": "A choroidal lesion on fundus examination with a corresponding mass on ultrasound.",
+    "management": "Ocular oncology assessment determines treatment, which may include radiotherapy or surgery.",
+    "disposition": "Urgent ophthalmology referral for a suspected mass; same-day eye assessment if there is a new curtain or acute vision loss."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute angle-closure glaucoma",
+    "features": "Severe eye pain and redness with blurred vision, halos, headache, nausea or vomiting.",
+    "discriminator": "A cloudy cornea and a poorly reactive mid-dilated pupil suggest acute pressure elevation.",
+    "tests": "Intraocular pressure measurement and urgent ophthalmic examination.",
+    "expected": "Markedly elevated intraocular pressure with a shallow anterior chamber.",
+    "management": "Urgently lower intraocular pressure under ophthalmology direction and arrange definitive laser treatment when appropriate.",
+    "disposition": "Immediate ED or ophthalmology emergency assessment; do not dilate the pupil."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "prednisolone",
+    "dose": "1 mg/kg, maximum 75 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Initially; ongoing dose and taper directed by the treating specialist",
+    "adverse": "Hyperglycaemia, insomnia, mood change and gastrointestinal irritation.",
+    "contraindications": "Hypersensitivity; assess infection risk, but do not delay sight-saving treatment for suspected giant cell arteritis.",
+    "monitoring": "Blood glucose, blood pressure and clinical response; arrange specialist follow-up.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "A new fixed curtain, sudden major vision loss, or a curtain spreading towards central vision requires immediate eye emergency or ED assessment; do not wait overnight.",
+    "Call 000 for acute visual loss with weakness, facial droop, speech difficulty or other stroke symptoms, or for suspected penetrating eye injury.",
+    "New visual loss with jaw claudication, scalp tenderness or a new headache requires immediate assessment for giant cell arteritis.",
+    "Severe painful red eye with halos or vomiting requires immediate emergency assessment.",
+    "Do not drive; arrange safe transport. If remote, contact the receiving service immediately to organise transfer."
+   ],
+   "amber": [
+    "New flashes or floaters without a curtain still require urgent dilated retinal assessment, ideally within 24 hours.",
+    "If symptoms worsen while awaiting review, develop a curtain, or vision decreases, go immediately to an eye emergency service or ED."
+   ],
+   "green": [
+    "After the urgent problem is assessed, attend the ophthalmologist's recommended follow-up.",
+    "Contact the GP for help with vascular risk, diabetes management, driving advice or access to low-vision support as needed."
+   ]
+  },
+  "pearls": [
+   "Test and document each eye separately; preserved central acuity does not exclude a peripheral retinal detachment.",
+   "A normal direct ophthalmoscopy examination or an absent cherry-red spot does not rule out a sight-threatening cause.",
+   "A retinal tear can accompany posterior vitreous detachment or vitreous haemorrhage; specialist peripheral retinal examination is important.",
+   "Macular involvement and surgical timing are determined by ophthalmology; both macula-on and macula-off detachments need urgent assessment.",
+   "Do not delay emergency referral for imaging, blood tests, fasting or pupil dilation.",
+   "Do not assume that normal ESR or CRP excludes giant cell arteritis.",
+   "If globe rupture is suspected, avoid pressure, tonometry and ocular ultrasound; shield the eye and arrange emergency transfer."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Posterior Vitreous Detachment (PVD), Rhegmatogenous Retinal Detachment, Giant Cell Arteritis (GCA), Amaurosis Fugax (TIA)",
+   "clue": "Urgent dilated retinal examination for a fixed curtain. Transient loss requires emergency stroke assessment; headache, jaw claudication or scalp tenderness raises concern for GCA.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Migraine Aura, Optic Neuritis",
+   "clue": "Migraine aura typically has temporary, bilateral positive visual phenomena; optic neuritis typically causes central vision loss with pain on eye movement. A fixed monocular curtain still needs urgent retinal assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact sport",
+   "ddx": "Rhegmatogenous Retinal Detachment, Vitreous Haemorrhage",
+   "clue": "Recent eye or head trauma raises concern for retinal injury; arrange urgent ophthalmology assessment.",
+   "kind": "age-sex"
+  }
  ]
 }

@@ -717,6 +717,341 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Sepsis",
+   "clue": "Fever of 38°C or higher in an infant under 3 months requires urgent in-person assessment; call 000 for severe breathing difficulty or unresponsiveness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Post-discharge continuity gap, Communication barrier",
+   "clue": "Check hearing, cognition and ability to manage changed medicines; involve a support person with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Access barrier",
+   "clue": "Confirm the patient’s location, local examination options and emergency retrieval pathway before closing the call.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you need help with, and why can’t you attend?",
+    "answers": [
+     {
+      "answer": "Transport, distance, disability, work or caring responsibilities",
+      "pointsTo": "Access barrier",
+      "why": "The problem may be suitable for remote care, but an examination pathway may still be needed."
+     },
+     {
+      "answer": "Stable follow-up, results or repeat prescription",
+      "pointsTo": "Stable chronic disease follow-up",
+      "why": "Telehealth may be appropriate after checking current status and monitoring."
+     },
+     {
+      "answer": "Recent hospital discharge",
+      "pointsTo": "Post-discharge continuity gap",
+      "why": "Medicine changes, outstanding results and follow-up need reconciliation."
+     }
+    ]
+   },
+   {
+    "q": "Are you experiencing chest pain, severe breathlessness, collapse, stroke symptoms or rapidly worsening illness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency assessment",
+      "why": "Time-critical illness cannot safely wait for a routine telehealth consultation."
+     }
+    ]
+   },
+   {
+    "q": "Can you speak privately and understand the consultation?",
+    "answers": [
+     {
+      "answer": "No privacy or someone controls the conversation",
+      "pointsTo": "Family violence or coercive control",
+      "why": "A private assessment and safe contact plan may be needed."
+     },
+     {
+      "answer": "Hearing, language, speech or cognitive difficulty",
+      "pointsTo": "Communication barrier",
+      "why": "Adapt the modality and arrange appropriate communication support."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinically relevant home observations",
+    "why": "Support assessment when a reliable device and an appropriate clinical indication are present.",
+    "positive": "A reading markedly abnormal for the patient or consistent with deterioration.",
+    "changes": "Arrange urgent in-person assessment according to the reading and clinical context; a normal reading does not exclude serious illness."
+   },
+   {
+    "test": "Discharge summary and current medicine list",
+    "why": "Reconcile treatment after a transition of care.",
+    "positive": "A discrepancy, unintended omission or unresolved monitoring instruction.",
+    "changes": "Clarify with the treating service or pharmacy, update the list and arrange follow-up."
+   },
+   {
+    "test": "Condition-directed pathology, imaging or in-person examination",
+    "why": "Answer a clinical question that remote assessment cannot resolve.",
+    "positive": "A finding consistent with the suspected condition.",
+    "changes": "The requesting clinician must allocate responsibility for reviewing and acting on results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Access barrier",
+    "features": "Distance, transport, cost, disability, work or caring duties prevent attendance.",
+    "discriminator": "The obstacle is practical; the underlying clinical issue still requires assessment.",
+    "tests": "Clinical assessment of access needs – no routine investigations required.",
+    "expected": "A specific barrier and feasible alternatives are identified.",
+    "management": "Offer an accessible phone or video consultation, transport support, local care or home visit where available.",
+    "disposition": "Arrange follow-up at the interval required for the underlying issue; organise in-person care if examination is necessary."
+   },
+   {
+    "tier": "common",
+    "condition": "Stable chronic disease follow-up",
+    "features": "Planned review of a known condition, results or established medicines without reported deterioration.",
+    "discriminator": "The patient can describe current treatment and has a monitoring and continuity plan.",
+    "tests": "Condition-specific monitoring only when due or clinically indicated.",
+    "expected": "Previously agreed monitoring results are within the patient’s treatment targets.",
+    "management": "Reconcile medicines, allergies and monitoring before considering a repeat prescription; do not prescribe solely because a repeat was requested.",
+    "disposition": "Book a specific GP review according to the disease and monitoring plan; arrange examination if needed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Communication barrier",
+    "features": "Hearing, speech, language or cognitive difficulty prevents reliable exchange of information.",
+    "discriminator": "The patient cannot understand or convey the plan adequately using the current modality.",
+    "tests": "Clinical assessment of communication needs – no routine investigations required.",
+    "expected": "The patient can explain the agreed plan using a suitable communication method.",
+    "management": "Offer an accredited interpreter, Auslan support, accessible format or a different modality; involve a support person with consent.",
+    "disposition": "Rebook promptly with appropriate support, or arrange face-to-face assessment if the issue cannot safely wait."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Wound requiring examination",
+    "features": "Wound with spreading redness, discharge, deep tissue exposure or uncertain healing.",
+    "discriminator": "A photograph may show the surface but cannot reliably establish depth or permit procedures.",
+    "tests": "In-person wound assessment; wound swab when clinically infected and microbiology will guide treatment.",
+    "expected": "Examination defines wound depth and infection; a positive swab identifies a causative organism.",
+    "management": "Arrange local wound care and treat infection according to in-person findings and relevant guidance.",
+    "disposition": "Same-day review for spreading infection or deep injury; ED for systemic illness or rapidly progressive infection."
+   },
+   {
+    "tier": "rare",
+    "condition": "Identity fraud or concealed identity",
+    "features": "Material inconsistencies in identity or records that cannot be clarified.",
+    "discriminator": "Identity remains unverified after reasonable checks; technical or access difficulties alone do not establish fraud.",
+    "tests": "Identity verification against practice records – no routine investigations required.",
+    "expected": "Key identifying details match available records.",
+    "management": "Use practice verification and privacy procedures; do not disclose records or prescribe until identity is sufficiently established.",
+    "disposition": "Arrange a safe verification pathway and follow-up; triage urgent symptoms regardless of identity uncertainty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New persistent chest pressure or pain, sometimes with sweating, nausea or breathlessness.",
+    "discriminator": "Acute chest discomfort at rest or with systemic symptoms warrants emergency assessment even if atypical.",
+    "tests": "Urgent ECG and serial cardiac troponin in emergency care.",
+    "expected": "Ischaemic ECG changes and/or a rise or fall in troponin; early results may be normal.",
+    "management": "Call 000, stop exertion and follow ambulance instructions.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial droop, arm weakness or speech disturbance, including symptoms that have resolved.",
+    "discriminator": "Abrupt focal neurological change and its time of onset are critical.",
+    "tests": "Urgent brain imaging and stroke assessment in hospital.",
+    "expected": "Imaging may show infarction, haemorrhage or vascular occlusion; early imaging can be normal.",
+    "management": "Call 000 immediately; note the time last known well.",
+    "disposition": "Immediate ambulance transfer to ED, including when symptoms have resolved."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, breathing difficulty or collapse after a possible trigger.",
+    "discriminator": "Airway, breathing or circulatory compromise can occur without a rash.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute compatible airway, breathing or circulatory compromise.",
+    "management": "Call 000; give intramuscular adrenaline immediately and repeat after 5 minutes if no response. Lay the patient flat, or allow sitting with legs outstretched if breathing is difficult; do not allow standing or walking.",
+    "disposition": "Immediate ambulance transfer to ED even if symptoms improve."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with new confusion, marked weakness, rapid breathing or other signs of systemic deterioration.",
+    "discriminator": "A patient with infection who is acutely deteriorating needs urgent observations and in-person assessment.",
+    "tests": "Hospital observations, lactate and blood cultures before antibiotics when feasible without delaying treatment.",
+    "expected": "Organ dysfunction may be present, lactate may be elevated and cultures may identify an organism; normal results do not exclude sepsis.",
+    "management": "Arrange emergency transfer and alert the receiving service to suspected sepsis.",
+    "disposition": "Call 000 for collapse, confusion, severe breathing difficulty or other instability; otherwise arrange urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidal crisis",
+    "features": "Current suicidal thoughts with intent, a plan, access to means or inability to remain safe.",
+    "discriminator": "Direct questions establish immediacy, intent and whether the person can stay safe.",
+    "tests": "Clinical suicide risk and immediate safety assessment – no routine investigations required.",
+    "expected": "Current intent, plan, recent attempt or inability to maintain safety identifies urgent risk.",
+    "management": "Stay connected if possible, establish location and mobilise emergency help; do not promise secrecy.",
+    "disposition": "Call 000 for immediate danger or a recent potentially harmful act; otherwise arrange urgent same-day mental health assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Family violence or coercive control",
+    "features": "A partner controls the conversation, the patient cannot speak freely or expresses fear of attending.",
+    "discriminator": "Privacy and a safe method of contact are prerequisites for asking about violence.",
+    "tests": "Private clinical and immediate safety assessment – no routine investigations required.",
+    "expected": "Disclosure of controlling behaviour, violence or immediate safety concerns.",
+    "management": "Ask privately without pressuring disclosure; agree on safe contact and offer specialist family violence support.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange a safe follow-up and referral with the patient’s agreement, subject to applicable safeguarding obligations."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Post-discharge continuity gap",
+    "features": "Recent admission with changed medicines, missing results or unclear review arrangements.",
+    "discriminator": "The discharge plan differs from what the patient is actually taking or expecting.",
+    "tests": "Compare discharge summary, current medicines and outstanding investigations.",
+    "expected": "A discrepancy, unresolved result or missing follow-up appointment.",
+    "management": "Clarify discrepancies with the hospital or pharmacy; update the medicine list and assign responsibility for results.",
+    "disposition": "Arrange a specific GP review promptly according to discharge instructions and clinical risk; escalate deterioration urgently."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately; repeat after 5 minutes if no response",
+    "duration": "Emergency treatment pending ambulance care",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication when treating anaphylaxis",
+    "monitoring": "Airway, breathing and circulation; do not delay ambulance transfer.",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, stroke symptoms, anaphylaxis or immediate suicidal danger.",
+    "If emergency help is needed, provide the patient’s current location and stay connected where possible."
+   ],
+   "amber": [
+    "Arrange same-day in-person assessment for worsening illness, a concerning wound or an assessment that cannot safely be completed remotely.",
+    "If privacy, identity or communication is inadequate, arrange a safe alternative promptly rather than proceeding with an unreliable assessment."
+   ],
+   "green": [
+    "For stable care, agree on a specific follow-up, who will check results and how to access face-to-face care if needed.",
+    "Provide the plan in an accessible written format when safe and acceptable."
+   ]
+  },
+  "pearls": [
+   "Telehealth is a mode of care, not a diagnosis or a substitute for a necessary examination.",
+   "Confirm identity, current location, callback number, privacy and consent at the start.",
+   "Normal home readings or an apparently reassuring video do not exclude serious illness.",
+   "Check current Medicare eligibility and billing requirements separately; eligibility does not determine clinical suitability."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Sepsis",
+    "clue": "Fever of 38°C or higher in an infant under 3 months requires urgent in-person assessment; call 000 for severe breathing difficulty or unresponsiveness."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Post-discharge continuity gap, Communication barrier",
+    "clue": "Check hearing, cognition and ability to manage changed medicines; involve a support person with consent."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Access barrier",
+    "clue": "Confirm the patient’s location, local examination options and emergency retrieval pathway before closing the call."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What would you like help with today: a new concern, results, a prescription, referral or follow-up?",
+    "why": "Defines the request and whether remote care can address it."
+   },
+   {
+    "area": "Urgency",
+    "q": "How urgent does this feel, and has anything changed since you booked?",
+    "why": "Identifies deterioration or a time-critical request."
+   },
+   {
+    "area": "Access",
+    "q": "What prevents you attending: distance, transport, mobility, cost, work, caring duties, infection concerns or something else?",
+    "why": "Identifies practical alternatives without assuming the reason."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Are you having chest pain, severe breathing difficulty, collapse, heavy bleeding, sudden weakness or trouble speaking?",
+    "why": "Identifies emergencies requiring immediate escalation."
+   },
+   {
+    "area": "Location",
+    "q": "Where are you right now, what is your callback number, and is someone nearby if you need help?",
+    "why": "Allows reconnection and emergency assistance."
+   },
+   {
+    "area": "Privacy",
+    "q": "Can you speak privately, who else is present, and is it safe for us to contact you on this number?",
+    "why": "Protects confidentiality and allows safe assessment of coercion."
+   },
+   {
+    "area": "Identity and consent",
+    "q": "Can you confirm your name and date of birth, and are you comfortable proceeding by phone or video after discussing its limits?",
+    "why": "Supports identification and informed consent."
+   },
+   {
+    "area": "Communication",
+    "q": "Can you hear and understand me clearly, and would an interpreter, Auslan support, captioning or another format help?",
+    "why": "Makes the consultation accessible and reliable."
+   },
+   {
+    "area": "Examination",
+    "q": "Have you been told that you need an examination, procedure, observations or a test that cannot be done at home?",
+    "why": "Identifies when remote care is insufficient."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines are you taking, have any doses changed, and are you running out or having adverse effects?",
+    "why": "Supports reconciliation and safe continuity."
+   },
+   {
+    "area": "Transitions",
+    "q": "Have you recently left hospital or seen another clinician, and do you have the discharge or treatment instructions?",
+    "why": "Identifies changed treatment, outstanding results and follow-up gaps."
+   },
+   {
+    "area": "Local options",
+    "q": "If you need an examination, pathology or pharmacy, what services and transport can you access locally?",
+    "why": "Makes escalation and investigations workable."
+   },
+   {
+    "area": "Function and support",
+    "q": "Are you managing eating, drinking, daily activities and medicines, and who can help if needed?",
+    "why": "Identifies support needs and inability to manage safely at home."
+   },
+   {
+    "area": "Preferences and follow-up",
+    "q": "What outcome do you need today, and what contact method and follow-up time would be safe and practical?",
+    "why": "Creates an achievable plan and avoids unsafe communications."
+   }
+  ]
+ }
 }

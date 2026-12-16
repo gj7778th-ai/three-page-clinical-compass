@@ -905,9 +905,436 @@
     "Post-stroke spasticity requiring focal botulinum toxin",
     "Silent aspiration dysphagia and subclinical aspiration pneumonitis"
    ]
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hospital-Acquired Deconditioning / Disuse Atrophy, Resolving Post-Operative / Post-Infective Delirium, Occult Femoral Neck Fracture",
+   "clue": "Obtain collateral baseline cognition and assess new fluctuating attention; after a fall, inability to bear weight warrants urgent fracture assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism",
+   "clue": "New sudden breathlessness or pleuritic pain needs urgent assessment; anticoagulant choice requires obstetric input.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is your weakness slowly improving, or is it new or rapidly worsening?",
+    "answers": [
+     {
+      "answer": "Slowly improving since discharge",
+      "pointsTo": "Hospital-Acquired Deconditioning / Disuse Atrophy",
+      "why": "A gradual trajectory after bed rest supports deconditioning, provided no new red flags emerge."
+     },
+     {
+      "answer": "Rapidly worsening or ascending",
+      "pointsTo": "Guillain-Barré Syndrome",
+      "why": "Progressive weakness can threaten breathing and swallowing."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed sudden breathlessness, pleuritic chest pain or one-sided leg swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary Embolism",
+      "why": "Recent hospitalisation and immobility increase venous thromboembolism risk."
+     }
+    ]
+   },
+   {
+    "q": "Does your attention or alertness change over hours or across the day?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Resolving Post-Operative / Post-Infective Delirium",
+      "why": "Acute fluctuating inattention is characteristic of delirium."
+     }
+    ]
+   },
+   {
+    "q": "Did leg weakness begin after high-dose corticosteroids, with difficulty rising from a chair?",
+    "answers": [
+     {
+      "answer": "Yes, with normal sensation",
+      "pointsTo": "Iatrogenic Steroid-Induced Myopathy",
+      "why": "Painless proximal weakness after corticosteroid exposure is suggestive."
+     }
+    ]
+   },
+   {
+    "q": "Are hospital memories, nightmares or equipment sounds interfering with rehabilitation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Post-Traumatic Stress Disorder (ICU-Related)",
+      "why": "Intrusions and avoidance after a traumatic ICU experience warrant assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you fallen and now have groin or hip pain when trying to stand?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Occult Femoral Neck Fracture",
+      "why": "A fracture can be missed on initial radiographs."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Admission",
+    "q": "What was the reason for admission, how long were you in hospital or ICU, and were you ventilated or delirious?",
+    "why": "Identifies the underlying illness and ICU-related rehabilitation risks."
+   },
+   {
+    "area": "Trajectory",
+    "q": "When did the weakness or fatigue begin, and has it improved, plateaued or worsened since discharge?",
+    "why": "Separates expected recovery from a new complication."
+   },
+   {
+    "area": "Function",
+    "q": "Before admission and now, could you transfer, walk, use the toilet, dress, cook and shop without help?",
+    "why": "Establishes baseline, current dependence and rehabilitation goals."
+   },
+   {
+    "area": "Weakness",
+    "q": "Are both sides equally weak? Is it harder to rise from a chair, lift your arms, grip or clear your feet when walking?",
+    "why": "Maps proximal, distal and focal deficits."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Is weakness spreading or rapidly worsening, or is there new numbness, back pain, saddle sensory loss or bladder or bowel change?",
+    "why": "Screens for acute neuropathy and spinal cord compression."
+   },
+   {
+    "area": "Breathing and swallowing",
+    "q": "Is breathlessness new or sudden, or associated with chest pain, coughing during meals, a weak voice or difficulty swallowing?",
+    "why": "Identifies cardiopulmonary complications and possible bulbar weakness."
+   },
+   {
+    "area": "Falls and pain",
+    "q": "Have you fallen or nearly fallen? Where does it hurt, and can you bear weight and transfer safely?",
+    "why": "Identifies fracture and immediate falls risk."
+   },
+   {
+    "area": "Circulation",
+    "q": "Do you become dizzy on standing, or have one-sided calf swelling, palpitations or increasing ankle swelling?",
+    "why": "Screens for postural hypotension, thrombosis and fluid overload."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or someone close to you noticed new confusion, poor attention or changes that fluctuate during the day?",
+    "why": "Detects delirium that the patient may not recognise."
+   },
+   {
+    "area": "Nutrition",
+    "q": "How much weight have you lost, how much are you eating and drinking, and are nausea, swallowing problems or a high-output stoma limiting intake?",
+    "why": "Identifies malnutrition, dehydration and refeeding risk."
+   },
+   {
+    "area": "Skin and devices",
+    "q": "Are there painful or discoloured areas on your heels or bottom, wound discharge, or problems with a catheter, stoma or feeding tube?",
+    "why": "Finds pressure injury and device-related complications."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can we compare your discharge list with everything you actually take, including steroids, anticoagulants, pain medicines, sedatives and supplements?",
+    "why": "Detects discrepancies, interactions and medicines needing an indication or stop date."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "Have you had low mood, anxiety, nightmares or distressing hospital memories, and have you had thoughts of harming yourself?",
+    "why": "Identifies post-ICU psychological symptoms and immediate safety needs."
+   },
+   {
+    "area": "Environment and support",
+    "q": "Who helps you at home, can they manage safely, and are stairs, equipment, transport or missed services preventing recovery?",
+    "why": "Determines whether home rehabilitation is safe and achievable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Functional assessment and Timed Up and Go",
+    "why": "Establish transfer, gait and rehabilitation baseline when safe.",
+    "positive": "Needs assistance, cannot complete safely or performs substantially below premorbid function.",
+    "changes": "Guide physiotherapy, equipment and rehabilitation setting; do not use a score alone to determine placement."
+   },
+   {
+    "test": "4AT with collateral history",
+    "why": "Assess suspected new or fluctuating cognitive impairment.",
+    "positive": "Score of 4 or more suggests possible delirium; clinical assessment is required.",
+    "changes": "Promptly identify causes and arrange urgent assessment if acute or unsafe."
+   },
+   {
+    "test": "Full blood examination, electrolytes, creatinine and eGFR",
+    "why": "Investigate fatigue, blood loss, electrolyte disturbance and kidney recovery when clinically indicated.",
+    "positive": "Anaemia, electrolyte abnormality or creatinine rise from baseline.",
+    "changes": "Investigate the cause and adjust treatment; muscle loss can make creatinine-based eGFR overestimate kidney function."
+   },
+   {
+    "test": "Phosphate, magnesium and potassium",
+    "why": "Assess patients at risk of refeeding complications before and during nutritional escalation.",
+    "positive": "Low or falling phosphate, magnesium or potassium after feeding begins.",
+    "changes": "Arrange urgent monitored replacement and a supervised feeding plan."
+   },
+   {
+    "test": "Venous duplex ultrasound",
+    "why": "Investigate a clinically suspected lower-limb DVT, not routine screening.",
+    "positive": "A non-compressible deep vein containing thrombus.",
+    "changes": "Prompt assessment for anticoagulation and associated pulmonary embolism."
+   },
+   {
+    "test": "CT pulmonary angiography or ventilation-perfusion scan",
+    "why": "Investigate suspected pulmonary embolism in an appropriate acute-care pathway.",
+    "positive": "Pulmonary arterial filling defect on CT, or a diagnostic perfusion defect pattern on ventilation-perfusion scanning.",
+    "changes": "Confirm embolism and guide anticoagulation and inpatient risk assessment."
+   },
+   {
+    "test": "Nerve conduction studies and electromyography",
+    "why": "Clarify unexplained or disproportionate weakness when neuropathy or myopathy is suspected.",
+    "positive": "Axonal motor and sensory abnormalities suggest critical illness polyneuropathy; myopathic changes suggest myopathy.",
+    "changes": "Guide neurology assessment, prognosis and rehabilitation."
+   },
+   {
+    "test": "Chest X-ray and natriuretic peptide",
+    "why": "Investigate suspected heart failure when symptoms or examination support it.",
+    "positive": "Pulmonary congestion or pleural effusions and an elevated natriuretic peptide support heart failure.",
+    "changes": "Prompt cardiac assessment and echocardiography; interpret peptides in clinical context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hospital-Acquired Deconditioning / Disuse Atrophy",
+    "features": "Reduced endurance and generalised weakness after bed rest, usually slowly improving.",
+    "discriminator": "Loss of function is proportional to inactivity without a new focal neurological deficit.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reduced transfer ability, walking distance or sit-to-stand performance compared with baseline.",
+    "management": "Individualised, progressively increased activity and resistance exercise with physiotherapy; address nutrition and equipment.",
+    "disposition": "GP review within 1–2 weeks; community rehabilitation if safe at home, otherwise urgent subacute assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-Intensive Care Syndrome (PICS)",
+    "features": "New or worsening physical, cognitive or psychological impairment after critical illness.",
+    "discriminator": "Deficits involve one or more post-ICU domains and impair daily life.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient or carer identifies new functional, thinking or emotional difficulties after ICU.",
+    "management": "Set patient-led goals and coordinate physical, cognitive and psychological rehabilitation.",
+    "disposition": "GP review within 2 weeks; refer to rehabilitation or post-ICU clinic if available."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-Sepsis Syndrome",
+    "features": "Persistent fatigue, weakness or cognitive difficulty after sepsis.",
+    "discriminator": "Symptoms persist after the acute infection has resolved and affect previous activities.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Persistent functional symptoms following sepsis without evidence of an active acute infection on assessment.",
+    "management": "Pace activity, provide nutritional support and coordinate rehabilitation.",
+    "disposition": "GP review within 2 weeks; earlier reassessment for deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Resolving Post-Operative / Post-Infective Delirium",
+    "features": "Recent-onset inattention and confusion fluctuating through the day.",
+    "discriminator": "Collateral history establishes an acute change from usual cognition.",
+    "tests": "4AT and clinical assessment.",
+    "expected": "4AT score of 4 or more suggests delirium; a lower score does not exclude it.",
+    "management": "Identify and treat precipitating causes; support orientation, sleep, hydration and sensory aids; review deliriogenic medicines.",
+    "disposition": "Same-day assessment for new or ongoing delirium; ED for acute deterioration, unsafe care or serious illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Critical Illness Polyneuropathy",
+    "features": "Symmetrical limb weakness and difficulty weaning or mobilising after critical illness.",
+    "discriminator": "Distal sensory loss and reduced reflexes favour neuropathy over isolated myopathy.",
+    "tests": "Nerve conduction studies and electromyography.",
+    "expected": "Reduced motor and sensory response amplitudes consistent with an axonal neuropathy.",
+    "management": "Individualised physiotherapy, pressure care and functional aids; address neuropathic pain if present.",
+    "disposition": "Refer to rehabilitation physician or neurologist; urgent ED assessment for rapidly progressive or respiratory weakness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe Protein-Energy Malnutrition / Refeeding Catabolism",
+    "features": "Substantial unintentional weight loss, muscle wasting and inadequate intake.",
+    "discriminator": "Low or falling phosphate, potassium or magnesium after feeding escalation suggests refeeding complications.",
+    "tests": "Weight and dietary assessment; phosphate, magnesium and potassium.",
+    "expected": "Documented weight or intake loss; electrolytes may fall after nutrition is restarted.",
+    "management": "Dietitian-led nutritional plan; in patients at refeeding risk, give thiamine and increase intake cautiously with electrolyte monitoring.",
+    "disposition": "Urgent dietitian review; hospital assessment for severe electrolyte disturbance or inability to maintain intake."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unrecognized Sacral / Heel Pressure Injury with Deep Tissue Injury",
+    "features": "Persistent non-blanching discoloration or skin breakdown over a pressure-bearing area.",
+    "discriminator": "Localised injury corresponds to prolonged pressure; deep tissue injury may appear purple or maroon.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Non-blanching skin change, blistering or ulceration on direct inspection.",
+    "management": "Offload pressure, protect surrounding skin and arrange wound-care assessment; treat spreading infection when present.",
+    "disposition": "Wound nurse review promptly; ED for rapidly spreading infection, systemic illness or extensive tissue destruction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-Traumatic Stress Disorder (ICU-Related)",
+    "features": "Intrusive ICU memories, nightmares, avoidance and hyperarousal impairing recovery.",
+    "discriminator": "Hospital-related sensory triggers provoke distress or avoidance.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Trauma-related symptoms and functional impairment on structured clinical assessment.",
+    "management": "Offer trauma-focused psychological therapy; consider sertraline 25–50 mg orally daily when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks and psychology referral; urgent mental health assessment for immediate suicide risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Critical Illness-Associated Adrenal Insufficiency",
+    "features": "Persistent hypotension and systemic illness, particularly in critical care.",
+    "discriminator": "Possible adrenal suppression after prolonged glucocorticoid exposure requires separate assessment; critical illness-related corticosteroid insufficiency is not diagnosed from fatigue alone.",
+    "tests": "Cortisol and related testing guided by acute-care or endocrine specialists.",
+    "expected": "Inappropriately low cortisol for the clinical context may support adrenal insufficiency; interpretation depends on illness and steroid exposure.",
+    "management": "If adrenal crisis is suspected, arrange immediate hospital treatment; do not delay treatment for testing.",
+    "disposition": "ED immediately for shock or suspected adrenal crisis; endocrinology advice for stable suspected suppression."
+   },
+   {
+    "tier": "rare",
+    "condition": "Guillain-Barré Syndrome",
+    "features": "Progressive bilateral weakness, often ascending, with reduced or absent reflexes after infection.",
+    "discriminator": "Weakness progresses over days to weeks and may involve swallowing or breathing.",
+    "tests": "Hospital nerve conduction studies and lumbar puncture.",
+    "expected": "Compatible neuropathy on nerve studies; cerebrospinal fluid may show raised protein with few cells, but early tests can be normal.",
+    "management": "Urgent hospital respiratory and autonomic monitoring; specialist-directed intravenous immunoglobulin or plasma exchange.",
+    "disposition": "Immediate ED transfer; call 000 for rapidly progressing weakness, bulbar symptoms or breathlessness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary Embolism",
+    "features": "New breathlessness, pleuritic chest pain, syncope or unexplained hypoxaemia after immobility.",
+    "discriminator": "Acute cardiopulmonary change, sometimes with unilateral leg swelling, is not explained by stable deconditioning.",
+    "tests": "CT pulmonary angiography or ventilation-perfusion scan in an acute-care pathway.",
+    "expected": "Pulmonary arterial filling defect or diagnostic ventilation-perfusion mismatch.",
+    "management": "Urgent acute-care assessment and anticoagulation if confirmed and appropriate; apixaban 10 mg orally twice daily for 7 days, then 5 mg twice daily is one treatment option.",
+    "disposition": "ED immediately; call 000 for severe breathlessness, syncope, chest pain or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal Epidural Abscess",
+    "features": "New severe spinal pain with fever or evolving limb weakness, sensory change or bladder dysfunction.",
+    "discriminator": "Back pain plus progressive neurological deficit after infection or spinal instrumentation is especially concerning.",
+    "tests": "Urgent spinal MRI with contrast where appropriate.",
+    "expected": "Epidural collection with or without spinal cord compression.",
+    "management": "Urgent hospital assessment, specialist-directed antibiotics and consideration of surgical drainage.",
+    "disposition": "Immediate ED transfer; call 000 for progressive weakness or acute bladder or bowel dysfunction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult Femoral Neck Fracture",
+    "features": "Hip or groin pain and inability to bear weight after a fall.",
+    "discriminator": "Persistent focal pain despite normal initial radiographs.",
+    "tests": "Hip and pelvis radiographs; MRI if suspicion remains after negative X-rays.",
+    "expected": "Fracture line on X-ray or occult fracture visible on MRI.",
+    "management": "Avoid weight bearing, provide analgesia and arrange orthopaedic assessment.",
+    "disposition": "ED immediately if unable to bear weight or fracture suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iatrogenic Steroid-Induced Myopathy",
+    "features": "Painless, predominantly proximal weakness after corticosteroid exposure.",
+    "discriminator": "Difficulty rising from a chair with preserved sensation; creatine kinase is often normal.",
+    "tests": "Clinical assessment and creatine kinase when evaluating alternative muscle disease.",
+    "expected": "Proximal weakness with normal or minimally elevated creatine kinase.",
+    "management": "Review the steroid indication and reduce under the treating clinician's guidance; do not abruptly stop potentially suppressive treatment.",
+    "disposition": "GP review within 1–2 weeks; specialist review for diagnostic uncertainty or tapering difficulty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Atypical Heart Failure / Fluid Overload",
+    "features": "Poor exercise tolerance, fatigue or subtle dependent oedema after discharge.",
+    "discriminator": "Weight gain, basal crackles or congestion may provide a clue when breathlessness is not prominent.",
+    "tests": "Chest X-ray, natriuretic peptide and echocardiography as indicated.",
+    "expected": "Pulmonary congestion or raised natriuretic peptide; echocardiography may show cardiac dysfunction.",
+    "management": "Assess fluid status and treat heart failure according to phenotype and clinical stability.",
+    "disposition": "Same-day assessment for new worsening symptoms; ED for breathlessness at rest, hypoxaemia or haemodynamic instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "10 mg for 7 days, then 5 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Treatment duration is individualised; reassess after at least 3 months for a provoked venous thromboembolism.",
+    "adverse": "Bleeding, bruising, anaemia.",
+    "contraindications": "Active clinically significant bleeding; hepatic disease associated with coagulopathy.",
+    "monitoring": "Baseline full blood count, kidney and liver function; review bleeding, interactions and renal function during treatment.",
+    "source": "Australian approved apixaban product information; Australian Medicines Handbook."
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25–50 mg initially; titrate according to response and tolerability.",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise and review response; do not stop abruptly.",
+    "adverse": "Nausea, diarrhoea, sleep disturbance, sexual dysfunction, hyponatraemia.",
+    "contraindications": "Concurrent monoamine oxidase inhibitors or pimozide.",
+    "monitoring": "Mood, suicidality, adverse effects and sodium in patients at risk of hyponatraemia.",
+    "source": "Australian approved sertraline product information; Australian Medicines Handbook."
+   },
+   {
+    "drug": "thiamine",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "two to three times daily",
+    "duration": "Individualise to nutritional risk and the supervised refeeding plan.",
+    "adverse": "Nausea or gastrointestinal discomfort; hypersensitivity is rare.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Nutritional intake, neurological symptoms and refeeding electrolytes; suspected Wernicke encephalopathy requires urgent hospital treatment.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden severe breathlessness, chest pain, collapse, new focal neurological deficit or rapidly progressive weakness affecting breathing or swallowing.",
+    "Go to ED immediately for new severe back pain with weakness or bladder or bowel dysfunction, suspected hip fracture with inability to bear weight, or suspected sepsis.",
+    "Seek emergency mental health help for immediate risk of self-harm."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new or fluctuating confusion, unilateral calf swelling, worsening wound redness or drainage, or a substantial decline in mobility.",
+    "Seek prompt assessment for poor intake, dizziness on standing, repeated falls or inability of the patient or carer to manage safely at home."
+   ],
+   "green": [
+    "If stable, follow the agreed rehabilitation plan and review function, medicines, nutrition and support within 1–2 weeks.",
+    "Provide the patient and carer with written contact details and a falls action plan."
+   ]
+  },
+  "pearls": [
+   "Compare current function with the pre-admission baseline; frailty scores alone do not determine rehabilitation placement.",
+   "Reconcile medicines against the discharge summary and actual use. Confirm the indication and plan before stopping or tapering steroids, anticoagulants, opioids or sedatives.",
+   "Low albumin is an inflammation marker and does not by itself diagnose malnutrition; creatinine-based eGFR may overestimate kidney function after muscle loss.",
+   "Transition Care eligibility and timing require coordination with the hospital and aged-care assessment service; do not assume it can be initiated after discharge.",
+   "Other existing sheet differentials requiring tailored assessment include critical illness myopathy, myasthenia gravis, paraneoplastic neuromyopathy, spinal cord infarction or epidural haematoma, stiff-person syndrome and motor neuron disease. Rapid progression, bulbar symptoms or respiratory compromise require urgent assessment.",
+   "Consider urinary retention after catheter removal when there is suprapubic discomfort, overflow or new delirium; bladder ultrasound and clinical assessment guide urgent management."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hospital-Acquired Deconditioning / Disuse Atrophy, Resolving Post-Operative / Post-Infective Delirium, Occult Femoral Neck Fracture",
+    "clue": "Obtain collateral baseline cognition and assess new fluctuating attention; after a fall, inability to bear weight warrants urgent fracture assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pulmonary Embolism",
+    "clue": "New sudden breathlessness or pleuritic pain needs urgent assessment; anticoagulant choice requires obstetric input."
+   }
+  ]
+ }
 }

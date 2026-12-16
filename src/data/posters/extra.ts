@@ -9,6 +9,8 @@ import cervical_spine_examination_clinical_guide from "@/assets/exam-plates/cerv
 import clinical_facial_features_reference_chart from "@/assets/exam-plates/clinical-facial-features-reference-chart.webp.asset.json";
 import cns_examination_clinical_reference_poster from "@/assets/exam-plates/cns-examination-clinical-reference-poster.webp.asset.json";
 import comprehensive_abdominal_examination_infographic from "@/assets/exam-plates/comprehensive-abdominal-examination-infographic.webp.asset.json";
+import ankle_exam_key_tests from "@/assets/clinical-plates/08_Clinical_Examination_and_Signs/ankle-examination-key-tests-and-positive-findings.webp.asset.json";
+import apophysitis_sites from "@/assets/clinical-plates/08_Clinical_Examination_and_Signs/apophysitis-typical-sites-and-key-points.webp.asset.json";
 import comprehensive_ankle_examination_clinical_infographic from "@/assets/exam-plates/comprehensive-ankle-examination-clinical-infographic.webp.asset.json";
 import comprehensive_facial_and_ocular_signs_atlas from "@/assets/exam-plates/comprehensive-facial-and-ocular-signs-atlas.webp.asset.json";
 import comprehensive_foot_examination_clinical_guide from "@/assets/exam-plates/comprehensive-foot-examination-clinical-guide.webp.asset.json";
@@ -59,7 +61,7 @@ export const PLATES: Record<string, Plate[]> = {
   mse: [pl(psychiatric_examination_mental_state_examination_guide, "Mental state examination guide")],
   foot: [pl(comprehensive_foot_examination_clinical_guide, "Foot examination incl. diabetic foot")],
   lymph: [pl(lymphatic_system_examination_infographic, "Lymphatic system – node groups and examination")],
-  msk: [pl(cervical_spine_examination_clinical_guide, "Cervical spine"), pl(thoracic_spine_examination_clinical_guide, "Thoracic spine"), pl(lumbosacral_spine_examination_clinical_guide, "Lumbosacral spine"), pl(comprehensive_shoulder_examination_infographic, "Shoulder"), pl(elbow_examination_key_findings_and_management, "Elbow"), pl(wrist_and_hand_examination_clinical_infographic, "Wrist and hand"), pl(hip_examination_clinical_infographic, "Hip"), pl(hip_examination_clinical_cheat_sheet, "Hip – cheat sheet"), pl(knee_examination_clinical_approach_infographic, "Knee"), pl(comprehensive_ankle_examination_clinical_infographic, "Ankle")],
+  msk: [pl(cervical_spine_examination_clinical_guide, "Cervical spine"), pl(thoracic_spine_examination_clinical_guide, "Thoracic spine"), pl(lumbosacral_spine_examination_clinical_guide, "Lumbosacral spine"), pl(comprehensive_shoulder_examination_infographic, "Shoulder"), pl(elbow_examination_key_findings_and_management, "Elbow"), pl(wrist_and_hand_examination_clinical_infographic, "Wrist and hand"), pl(hip_examination_clinical_infographic, "Hip"), pl(hip_examination_clinical_cheat_sheet, "Hip – cheat sheet"), pl(knee_examination_clinical_approach_infographic, "Knee"), pl(comprehensive_ankle_examination_clinical_infographic, "Ankle"), pl(ankle_exam_key_tests, "Ankle – key tests and positive findings"), pl(apophysitis_sites, "Apophysitis – typical sites")],
 };
 
 const H = (h: string, icon: string, items: string[]) => ({ h, icon, items });

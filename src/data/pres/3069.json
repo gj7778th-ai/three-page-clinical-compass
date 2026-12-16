@@ -534,5 +534,397 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Contained anastomotic leak",
+   "clue": "Confusion or functional decline may be prominent without fever or obvious peritonism; escalate on clinical concern.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anastomotic leak or anastomotic dehiscence",
+   "clue": "Tell the receiving team if pregnancy is possible; testing and obstetric input must not delay necessary imaging, antibiotics or source control.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Anastomotic leak or anastomotic dehiscence",
+   "clue": "Activate emergency retrieval early and communicate directly with the receiving surgical team.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the operation, what bowel join was made, and who was the surgeon?",
+    "answers": [
+     {
+      "answer": "Recent bowel anastomosis",
+      "pointsTo": "Anastomotic leak",
+      "why": "The operation and treating team guide urgent assessment and imaging."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain worsening after initial improvement, or is there stool-like fluid from a drain or wound?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anastomotic leak",
+      "why": "A changing recovery course or faeculent output raises concern for leakage."
+     }
+    ]
+   },
+   {
+    "q": "Is there vomiting, distension or reduced flatus or stoma output?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Postoperative ileus or postoperative small-bowel obstruction",
+      "why": "These findings suggest impaired bowel transit; a leak can coexist."
+     }
+    ]
+   },
+   {
+    "q": "Is there new breathlessness, pleuritic chest pain, cough or calf swelling?",
+    "answers": [
+     {
+      "answer": "Sudden breathlessness or pleuritic pain",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Recent surgery increases thromboembolic risk."
+     },
+     {
+      "answer": "Cough and sputum",
+      "pointsTo": "Pneumonia",
+      "why": "A respiratory source may explain postoperative fever."
+     }
+    ]
+   },
+   {
+    "q": "Have you had watery diarrhoea or recent antibiotics?",
+    "answers": [
+     {
+      "answer": "New frequent watery stools after antibiotics",
+      "pointsTo": "Clostridioides difficile infection",
+      "why": "Antibiotic exposure and diarrhoea suggest infectious colitis."
+     }
+    ]
+   },
+   {
+    "q": "Have you felt faint or noticed blood in the wound, drain or stool?",
+    "answers": [
+     {
+      "answer": "Faintness or significant bleeding",
+      "pointsTo": "Intra-abdominal haemorrhage",
+      "why": "Bleeding and shock require immediate emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, electrolytes, creatinine, liver function and CRP",
+    "why": "Assess inflammation, organ dysfunction and treatment suitability in hospital.",
+    "positive": "Leucocytosis or leucopenia, raised CRP or acute kidney injury.",
+    "changes": "Supports severity assessment and antimicrobial or fluid decisions; normal results do not exclude a leak."
+   },
+   {
+    "test": "Blood gas and lactate",
+    "why": "Assess perfusion and metabolic disturbance.",
+    "positive": "Lactate above 2 mmol/L may indicate impaired perfusion or metabolic stress.",
+    "changes": "Prompts urgent reassessment; a normal lactate does not exclude sepsis."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Identify bloodstream infection where feasible before antibiotics without delaying treatment or transfer.",
+    "positive": "Growth of a clinically relevant pathogen.",
+    "changes": "Guides antimicrobial narrowing; negative cultures do not exclude a leak."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Assess the anastomosis and other intra-abdominal complications in hospital.",
+    "positive": "Extraluminal enteric contrast or a collection adjacent to the anastomosis.",
+    "changes": "Guides surgical source control; a negative CT does not exclude a leak."
+   },
+   {
+    "test": "Pregnancy test when relevant",
+    "why": "Inform hospital imaging and treatment planning.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Informs obstetric consultation; do not delay necessary emergency care."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Anastomotic leak or anastomotic dehiscence",
+    "features": "Worsening pain after bowel anastomosis, tachycardia or fever.",
+    "discriminator": "Faeculent drain output or deterioration after initial improvement; fever and peritonism may be absent.",
+    "tests": "Hospital CT abdomen and pelvis with contrast tailored to the anastomosis.",
+    "expected": "Extraluminal enteric contrast or a collection near the anastomosis; a negative CT does not exclude leakage.",
+    "management": "Nil by mouth, ABCDE support and urgent IV antibiotics with enteric Gram-negative and anaerobic coverage; hospital surgical source control. Piperacillin with tazobactam 4 g/500 mg IV every 6–8 hours is one adult example, subject to local guidance and renal adjustment.",
+    "disposition": "Call 000 now for this presentation; notify ED and the operating surgical team. Do not delay transfer for tests or treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Postoperative ileus",
+    "features": "Distension, nausea and delayed passage of flatus after surgery.",
+    "discriminator": "Diffuse reduction in bowel activity without a focal transition point.",
+    "tests": "Hospital abdominal imaging if indicated.",
+    "expected": "Diffuse bowel dilatation without a discrete transition point.",
+    "management": "Nil by mouth if vomiting, IV fluids and hospital-directed decompression when indicated; review contributing medicines and complications.",
+    "disposition": "Urgent same-day surgical assessment; ED or 000 if deteriorating."
+   },
+   {
+    "tier": "common",
+    "condition": "Surgical-site infection or wound infection",
+    "features": "Increasing wound pain, erythema and purulent discharge.",
+    "discriminator": "Inflammation centred on the incision.",
+    "tests": "Clinical examination; wound culture if purulent discharge is sampled.",
+    "expected": "Purulent wound discharge, potentially with pathogen growth on culture.",
+    "management": "Surgical wound assessment and drainage if needed; antibiotics guided by severity and local advice. Assess for deeper infection.",
+    "disposition": "Same-day surgical review; ED or 000 for systemic illness or deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Intra-abdominal abscess",
+    "features": "Persistent fever and focal abdominal pain after surgery.",
+    "discriminator": "A localised postoperative collection may occur without generalised peritonism.",
+    "tests": "Hospital CT abdomen and pelvis with contrast as appropriate.",
+    "expected": "Localised fluid collection, sometimes containing gas.",
+    "management": "Hospital IV antibiotics and surgical or image-guided drainage when appropriate.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Postoperative small-bowel obstruction",
+    "features": "Vomiting, distension and reduced flatus or stoma output.",
+    "discriminator": "Colicky pain and a focal transition point favour mechanical obstruction.",
+    "tests": "Hospital CT abdomen and pelvis.",
+    "expected": "Dilated proximal bowel with a transition point and distal decompression.",
+    "management": "Nil by mouth, IV fluids and hospital-directed gastric decompression; surgery if indicated.",
+    "disposition": "Immediate ED and surgical assessment; call 000 for deterioration or constant severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "Dysuria, frequency or flank pain, sometimes after urinary catheterisation.",
+    "discriminator": "Urinary symptoms or costovertebral angle tenderness point to a urinary source.",
+    "tests": "Urinalysis and urine culture.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Antibiotics guided by site, severity, culture and local guidance; review catheter need.",
+    "disposition": "Same-day assessment if febrile after surgery; ED or 000 if systemically unwell. Do not assume a urinary source excludes a leak."
+   },
+   {
+    "tier": "common",
+    "condition": "Pneumonia",
+    "features": "Fever, cough, sputum or breathlessness after surgery.",
+    "discriminator": "Focal chest signs and a new pulmonary infiltrate support a respiratory source.",
+    "tests": "Chest examination and chest X-ray.",
+    "expected": "New focal air-space opacity.",
+    "management": "Oxygen for hypoxaemia and antibiotics guided by severity and local hospital guidance.",
+    "disposition": "Same-day hospital assessment if febrile and worsening after surgery; call 000 for respiratory distress or systemic deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Clostridioides difficile infection",
+    "features": "New frequent watery diarrhoea, abdominal pain and fever, particularly after antibiotics.",
+    "discriminator": "Antibiotic-associated diarrhoea with a positive stool assay.",
+    "tests": "Stool testing for C. difficile according to local laboratory protocol.",
+    "expected": "Positive toxigenic C. difficile assay interpreted with symptoms.",
+    "management": "Hospital infection-control precautions, fluid assessment and treatment according to severity and local guidance; review unnecessary antibiotics.",
+    "disposition": "Same-day assessment; ED or 000 for severe pain, distension or systemic deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stoma ischaemia or necrosis",
+    "features": "New stoma colour change, pain or reduced output.",
+    "discriminator": "Dusky, black or nonviable-looking stoma tissue.",
+    "tests": "Urgent direct surgical examination.",
+    "expected": "Dusky or black stoma tissue; depth of ischaemia assessed by the surgical team.",
+    "management": "Do not manipulate the stoma; urgent surgical assessment for viability and possible revision.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if unwell or deteriorating."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mesenteric ischaemia or bowel infarction",
+    "features": "Severe abdominal pain, potentially with initially limited abdominal signs.",
+    "discriminator": "Pain disproportionate to examination or later peritonism and shock.",
+    "tests": "Hospital CT angiography when appropriate and surgical assessment.",
+    "expected": "Mesenteric vascular occlusion or bowel findings suggesting ischaemia.",
+    "management": "Resuscitation and urgent surgical and vascular assessment for reperfusion or resection.",
+    "disposition": "Call 000 and notify ED and surgery immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postoperative pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, tachycardia or collapse after surgery.",
+    "discriminator": "Hypoxaemia or sudden respiratory symptoms may predominate over abdominal findings.",
+    "tests": "Hospital CT pulmonary angiography when appropriate.",
+    "expected": "Pulmonary arterial filling defect.",
+    "management": "ABCDE support; hospital assessment for anticoagulation or other treatment, balancing recent surgical bleeding risk.",
+    "disposition": "Call 000 for suspected pulmonary embolism with respiratory compromise or deterioration; immediate ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contained anastomotic leak",
+    "features": "Persistent pain, tachycardia or failure to recover after bowel surgery.",
+    "discriminator": "A soft abdomen and absence of fever or generalised peritonitis do not exclude a contained leak.",
+    "tests": "Hospital CT abdomen and pelvis with contrast tailored to the anastomosis.",
+    "expected": "A localised collection or extraluminal contrast near the join; early imaging may be negative.",
+    "management": "Urgent surgical assessment, antibiotics when indicated and drainage or surgery according to the collection and clinical course.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if systemically unwell or deteriorating."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Piperacillin with tazobactam",
+    "dose": "Adult 4 g/500 mg",
+    "route": "IV",
+    "frequency": "Every 6–8 hours",
+    "duration": "Hospital-directed according to source control and response.",
+    "adverse": "Rash, diarrhoea, cytopenias, renal adverse effects and anaphylaxis.",
+    "contraindications": "Serious immediate penicillin hypersensitivity; assess other beta-lactam allergy.",
+    "monitoring": "Renal function, FBC, allergy and clinical response; adjust for renal impairment.",
+    "source": "Therapeutic Guidelines: Antibiotic; verify local hospital protocol."
+   },
+   {
+    "drug": "Ceftriaxone",
+    "dose": "Adult 2 g",
+    "route": "IV",
+    "frequency": "Every 24 hours",
+    "duration": "Hospital-directed according to source control and response.",
+    "adverse": "Rash, diarrhoea, biliary sludging and rare anaphylaxis.",
+    "contraindications": "Serious cephalosporin hypersensitivity; assess severe beta-lactam allergy.",
+    "monitoring": "Allergy, clinical response and INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: Antibiotic; verify local hospital protocol. Use with metronidazole only when appropriate for local resistance and healthcare-associated infection risk."
+   },
+   {
+    "drug": "Metronidazole",
+    "dose": "Adult 500 mg",
+    "route": "IV",
+    "frequency": "Every 12 hours",
+    "duration": "Hospital-directed according to source control and response.",
+    "adverse": "Nausea, metallic taste and peripheral neuropathy with prolonged treatment.",
+    "contraindications": "Hypersensitivity; use caution in severe hepatic impairment.",
+    "monitoring": "Clinical response and INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: Antibiotic; verify local hospital protocol. Provides anaerobic coverage when used with an appropriate companion antibiotic."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "For the current worsening pain and fever after bowel surgery, call 000 now; do not wait for GP tests or a routine appointment.",
+    "Collapse, confusion, breathing difficulty, hypotension, peritonism or faeculent wound or drain output requires immediate escalation.",
+    "While awaiting transfer, reassess ABCDE and tell the ambulance dispatcher if the patient deteriorates."
+   ],
+   "amber": [
+    "After discharge, new or worsening pain, fever, vomiting, distension or reduced stoma output warrants immediate contact with the surgical team or ED assessment."
+   ],
+   "green": [
+    "After hospital treatment, follow the surgical team's discharge plan and arrange GP review within its specified timeframe."
+   ]
+  },
+  "pearls": [
+   "Keep nil by mouth and hand over the operation date, anastomosis, observations, allergies and treating surgeon.",
+   "A diverting stoma, normal temperature, normal lactate or negative early CT does not exclude a leak.",
+   "Antibiotics and resuscitation support care but do not replace timely source control.",
+   "Obtain cultures or give IV treatment only if feasible without delaying urgent transfer."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Contained anastomotic leak",
+    "clue": "Confusion or functional decline may be prominent without fever or obvious peritonism; escalate on clinical concern."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Anastomotic leak or anastomotic dehiscence",
+    "clue": "Tell the receiving team if pregnancy is possible; testing and obstetric input must not delay necessary imaging, antibiotics or source control."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Anastomotic leak or anastomotic dehiscence",
+    "clue": "Activate emergency retrieval early and communicate directly with the receiving surgical team."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Procedure",
+    "q": "What operation did you have, when was it, which bowel join was made, and who was the surgeon?",
+    "why": "Identifies the anastomosis and team for urgent handover."
+   },
+   {
+    "area": "Course",
+    "q": "When did the pain start, and is it worsening after an initial improvement?",
+    "why": "A deteriorating recovery raises concern for a postoperative complication."
+   },
+   {
+    "area": "Pain character",
+    "q": "Where is the pain, is it constant or cramping, and does it spread to the shoulder or back?",
+    "why": "Localises pain and helps distinguish impaired transit from peritoneal irritation."
+   },
+   {
+    "area": "Triggers",
+    "q": "Is it worse with movement or coughing, and do your prescribed pain medicines still help?",
+    "why": "Movement-related pain may suggest peritoneal irritation."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, chills, rigors, marked weakness or new confusion?",
+    "why": "Identifies possible systemic infection or deterioration."
+   },
+   {
+    "area": "Perfusion",
+    "q": "Have you felt faint, collapsed or passed less urine than usual?",
+    "why": "May indicate dehydration, poor perfusion or shock."
+   },
+   {
+    "area": "Bowel function",
+    "q": "Are you vomiting or bloated, and when did you last pass stool or flatus?",
+    "why": "Assesses impaired bowel transit and obstruction."
+   },
+   {
+    "area": "Stoma",
+    "q": "Has your stoma output or colour changed?",
+    "why": "Reduced output or dusky tissue can indicate a stoma complication."
+   },
+   {
+    "area": "Wounds and drains",
+    "q": "Is there increasing redness, pus, blood or stool-like fluid from the wound or drains?",
+    "why": "May identify infection, bleeding or enteric leakage."
+   },
+   {
+    "area": "Diarrhoea and antibiotics",
+    "q": "Have you developed frequent watery diarrhoea, and which antibiotics have you recently taken?",
+    "why": "Assesses for C. difficile infection and informs antimicrobial choice."
+   },
+   {
+    "area": "Respiratory and thromboembolic symptoms",
+    "q": "Have you had sudden breathlessness, chest pain, cough, sputum or calf swelling?",
+    "why": "Looks for pulmonary embolism or pneumonia."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Is urination painful or frequent, is there flank pain, or have you recently had a catheter?",
+    "why": "Assesses for a urinary source of fever."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "What medicines and anticoagulants are you taking, and have you had an antibiotic allergy or serious reaction?",
+    "why": "Informs urgent treatment and handover."
+   },
+   {
+    "area": "Impact and background",
+    "q": "Can you walk and drink, and do you have diabetes, immune suppression or kidney disease?",
+    "why": "Assesses deterioration and factors affecting healing or treatment."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "When relevant and asked privately, is pregnancy possible?",
+    "why": "Informs hospital planning without delaying emergency care."
+   }
+  ]
+ }
 }

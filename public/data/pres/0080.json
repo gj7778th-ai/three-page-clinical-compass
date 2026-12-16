@@ -321,7 +321,7 @@
    "drug": "Salmeterol/Fluticasone (fluticasone-salmeterol)",
    "class": "LABA/ICS",
    "indication": "COPD with frequent exacerbations or Asthma/COPD overlap",
-   "dose": "50/250mcg 2 puffs BD (Accuhaler/MDI).",
+   "dose": "Device-specific maintenance dosing: Seretide Accuhaler 250/50 (fluticasone/salmeterol micrograms) ONE inhalation twice daily; MDI has different strengths (salmeterol 25 micrograms per actuation), usually two actuations twice daily at the prescribed strength. Not a rescue inhaler; confirm indication and current Australian PI.",
    "sideEffects": "Dysphonia, oral candidiasis, pneumonia risk (in COPD).",
    "contraindications": "Acute bronchospasm (not a reliever).",
    "interactions": "Strong CYP3A4 inhibitors.",
@@ -446,7 +446,8 @@
   "RACGP Red Book: Preventive activities in general practice (9th Ed)",
   "Cancer Council Australia: National Lung Cancer Screening Program guidelines",
   "Therapeutic Guidelines: Respiratory, 2023",
-  "Australian Medicines Handbook (AMH), 2024"
+  "Australian Medicines Handbook (AMH), 2024",
+  "Australian Seretide consumer medicine information. https://media.healthdirect.org.au/medicines/GuildLink_Information/70091/CMI/gwcserti10921-5.html (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, I need advice about smoking and lung health.",
  "discriminators": [
@@ -725,9 +726,484 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Asthma",
+   "clue": "Variable wheeze or nocturnal symptoms; assess vaping and smoking as well as asthma.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "COPD, Lung Cancer, Congestive Heart Failure",
+   "clue": "Smoking exposure, persistent cough, haemoptysis, weight loss or orthopnoea warrant clinical assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism",
+   "clue": "Acute dyspnoea, pleuritic chest pain or haemoptysis requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Tuberculosis",
+   "clue": "Consider exposure or origin in a high-incidence country, especially with chronic cough, fever or night sweats; arrange chest X-ray and sputum testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Mining or other silica-exposed work",
+   "ddx": "Interstitial Lung Disease, Lung Cancer, Tuberculosis",
+   "clue": "Ask about silica exposure and use of respiratory protection; investigate persistent respiratory symptoms.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Reason for attendance",
+    "q": "Are you seeking help to quit, concerned about future lung health, or experiencing a new or changing symptom?",
+    "why": "Separates preventive advice from symptom-led assessment."
+   },
+   {
+    "area": "Tobacco exposure",
+    "q": "What tobacco products do you use, how much each day and for how many years? If you stopped, when?",
+    "why": "Estimates cumulative exposure and screening eligibility."
+   },
+   {
+    "area": "Nicotine dependence",
+    "q": "How soon after waking do you smoke, and what happens when you go without?",
+    "why": "Early use and withdrawal suggest greater dependence."
+   },
+   {
+    "area": "Quitting",
+    "q": "How do you feel about quitting now? What have you tried, what helped and what led you to smoke again?",
+    "why": "Guides a personalised quit plan."
+   },
+   {
+    "area": "Triggers and support",
+    "q": "When is smoking hardest to resist, such as with stress, alcohol, coffee or other smokers? What support would help?",
+    "why": "Identifies triggers and practical supports."
+   },
+   {
+    "area": "Cough and sputum",
+    "q": "When did your cough start? Is it changing, and do you bring up sputum or blood?",
+    "why": "A changed or persistent cough and haemoptysis need assessment."
+   },
+   {
+    "area": "Breathlessness",
+    "q": "Did breathlessness start suddenly or gradually? Is it present at rest, and what activities can you no longer manage?",
+    "why": "Determines urgency and functional impact."
+   },
+   {
+    "area": "Wheeze and variability",
+    "q": "Do you wheeze or feel chest tightness at night or with exercise, cold air or workplace exposures?",
+    "why": "Variable or exposure-related symptoms suggest asthma."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had fever, night sweats, recurrent chest infections, chest pain, hoarseness, difficulty swallowing or unexplained weight loss?",
+    "why": "Identifies infection and possible malignancy."
+   },
+   {
+    "area": "Acute red flags",
+    "q": "Have you had sudden severe breathlessness, fainting, a large amount of blood in your sputum, or chest pain with a painful swollen leg?",
+    "why": "Identifies potentially life-threatening disease."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Are you breathless when lying flat or waking at night, or have you noticed ankle swelling?",
+    "why": "Suggests possible heart failure."
+   },
+   {
+    "area": "Vaping and other inhalants",
+    "q": "Do you vape or inhale cannabis or other substances? What products do you use, how often, and have symptoms changed since starting?",
+    "why": "Identifies ongoing exposures and possible inhalation injury."
+   },
+   {
+    "area": "Environmental exposure",
+    "q": "Are you exposed to tobacco smoke at home or work, asbestos, silica, dusts or fumes? For how long?",
+    "why": "Identifies passive and occupational risks."
+   },
+   {
+    "area": "Medical and medicine history",
+    "q": "Have you had asthma, COPD, tuberculosis exposure, previous lung tests or imaging? What medicines do you take, including clozapine, olanzapine or warfarin?",
+    "why": "Guides investigation and monitoring after smoking cessation."
+   },
+   {
+    "area": "Treatment safety and context",
+    "q": "Are you pregnant or breastfeeding, or have you had seizures, kidney disease or mental health difficulties? Are children exposed to smoke at home or in the car?",
+    "why": "Affects treatment choice, monitoring and household advice."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "How soon after waking do you smoke your first cigarette?",
+    "answers": [
+     {
+      "answer": "Within 30 minutes",
+      "pointsTo": "Greater nicotine dependence",
+      "why": "Early smoking can indicate a need for more intensive withdrawal support."
+     },
+     {
+      "answer": "More than 60 minutes",
+      "pointsTo": "Possibly lower dependence",
+      "why": "Consider this alongside daily consumption and withdrawal."
+     }
+    ]
+   },
+   {
+    "q": "Is your cough new or changing, and have you coughed up blood?",
+    "answers": [
+     {
+      "answer": "Persistent or changing cough",
+      "pointsTo": "Airway disease, infection or malignancy",
+      "why": "Do not attribute a changed cough to smoking without assessment."
+     },
+     {
+      "answer": "Blood in sputum",
+      "pointsTo": "Haemoptysis",
+      "why": "Requires prompt assessment; substantial bleeding or instability is an emergency."
+     }
+    ]
+   },
+   {
+    "q": "How did your breathlessness start?",
+    "answers": [
+     {
+      "answer": "Gradually with exertion",
+      "pointsTo": "COPD or cardiac disease",
+      "why": "Examination and targeted testing help distinguish causes."
+     },
+     {
+      "answer": "Suddenly, especially with chest pain or fainting",
+      "pointsTo": "Possible acute cardiopulmonary emergency",
+      "why": "Pulmonary embolism, pneumothorax or acute cardiac disease requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is wheeze variable or triggered by exercise, cold air or work?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma or work-related asthma",
+      "why": "Variable symptoms and triggers support assessment of variable airflow limitation."
+     }
+    ]
+   },
+   {
+    "q": "Do you currently smoke or did you quit within the past 10 years, and how much have you smoked?",
+    "answers": [
+     {
+      "answer": "Age 50–70 years with at least 30 pack-years and current smoking or quitting within 10 years",
+      "pointsTo": "Potential National Lung Cancer Screening Program eligibility",
+      "why": "Discuss biennial screening if asymptomatic and confirm eligibility."
+     },
+     {
+      "answer": "Concerning respiratory symptoms",
+      "pointsTo": "Diagnostic assessment",
+      "why": "Screening is not a substitute for investigating symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Are you ready to stop smoking, and what support would suit you?",
+    "answers": [
+     {
+      "answer": "Ready to try",
+      "pointsTo": "Quit plan, behavioural support and pharmacotherapy",
+      "why": "Combining support with effective medicines improves quit success."
+     },
+     {
+      "answer": "Not ready",
+      "pointsTo": "Brief advice and future review",
+      "why": "Respect preferences, explore barriers and offer support without pressure."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Post-bronchodilator spirometry",
+    "why": "Assess persistent respiratory symptoms or suspected COPD; not routinely required for every asymptomatic smoker.",
+    "positive": "Persistent airflow obstruction, including FEV1/FVC below 0.70, supports COPD in the appropriate context.",
+    "changes": "Interpret with symptoms and exposures; assess severity and arrange COPD care or further evaluation."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Investigate concerning or persistent respiratory symptoms when clinically indicated.",
+    "positive": "A mass, focal opacity or other abnormality directs further assessment.",
+    "changes": "Arrange diagnostic CT and referral as indicated; a normal X-ray does not exclude lung cancer."
+   },
+   {
+    "test": "Low-dose CT screening",
+    "why": "Offer through the National Lung Cancer Screening Program to eligible asymptomatic people after discussing benefits and harms.",
+    "positive": "A nodule or other abnormality may require assessment under the program pathway.",
+    "changes": "Follow program recall and referral recommendations; symptomatic patients need a diagnostic pathway instead."
+   },
+   {
+    "test": "Pulse oximetry",
+    "why": "Assess oxygenation in a symptomatic patient.",
+    "positive": "Low saturation or a significant fall with exertion may indicate impaired oxygenation.",
+    "changes": "Escalate according to severity and context; normal saturation does not exclude serious disease."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Consider for unexplained breathlessness, suspected anaemia, infection or chronic hypoxaemia.",
+    "positive": "Anaemia, raised white cell count or elevated haemoglobin may provide a clue.",
+    "changes": "Investigate and manage the abnormality in context."
+   },
+   {
+    "test": "Sputum tuberculosis testing and chest X-ray",
+    "why": "Investigate compatible symptoms and epidemiological risk; seek local public health advice.",
+    "positive": "Mycobacterial nucleic acid testing or culture identifies tuberculosis.",
+    "changes": "Arrange urgent specialist and public health management and appropriate infection precautions."
+   },
+   {
+    "test": "Alpha-1 antitrypsin level",
+    "why": "Consider in early-onset emphysema, disproportionate disease or suggestive family history.",
+    "positive": "A low level raises suspicion of deficiency and requires confirmatory testing.",
+    "changes": "Refer for confirmation, management and family counselling."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "COPD",
+    "features": "Persistent exertional breathlessness, cough or sputum with relevant exposure.",
+    "discriminator": "Persistent post-bronchodilator airflow obstruction supports diagnosis.",
+    "tests": "Post-bronchodilator spirometry.",
+    "expected": "FEV1/FVC below 0.70 after bronchodilator in the appropriate clinical context.",
+    "management": "Support smoking cessation; consider salbutamol 100 micrograms, 1–2 inhalations as needed, and pulmonary rehabilitation for symptomatic limitation.",
+    "disposition": "GP review within 2–4 weeks after starting treatment; respiratory referral for diagnostic uncertainty or severe disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma",
+    "features": "Variable wheeze, breathlessness, cough or chest tightness.",
+    "discriminator": "Symptoms vary over time and may be triggered by exercise, allergens or work.",
+    "tests": "Spirometry with bronchodilator response; assess variability further if needed.",
+    "expected": "Variable expiratory airflow limitation or a significant bronchodilator response.",
+    "management": "Use an inhaled corticosteroid-containing regimen, check inhaler technique and provide a written asthma action plan.",
+    "disposition": "GP review within 2–4 weeks after treatment initiation; ED for severe or rapidly worsening symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Upper airway cough syndrome",
+    "features": "Cough with nasal congestion, postnasal symptoms or throat clearing.",
+    "discriminator": "Prominent rhinitis or sinonasal symptoms accompany the cough.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible nasal or sinonasal symptoms and examination findings.",
+    "management": "Treat the underlying rhinitis or sinonasal condition, including saline irrigation where appropriate.",
+    "disposition": "GP review in 2–4 weeks; investigate persistent cough or concerning features."
+   },
+   {
+    "tier": "common",
+    "condition": "Congestive heart failure",
+    "features": "Exertional breathlessness, orthopnoea, nocturnal breathlessness and ankle swelling.",
+    "discriminator": "Positional breathlessness and fluid overload support a cardiac cause.",
+    "tests": "ECG, chest X-ray, natriuretic peptide testing and echocardiography as indicated.",
+    "expected": "Raised natriuretic peptide or echocardiographic evidence of cardiac dysfunction.",
+    "management": "Assess and treat congestion and the underlying cardiac cause; consider diuresis if fluid overloaded.",
+    "disposition": "ED for acute respiratory distress or decompensation; otherwise prompt GP and cardiology assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "ACE inhibitor-associated cough",
+    "features": "Persistent dry cough during ACE inhibitor treatment.",
+    "discriminator": "Cough improves after withdrawal, although improvement may not be immediate.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Resolution or improvement after stopping the ACE inhibitor.",
+    "management": "Discuss stopping or substituting the ACE inhibitor with the prescriber.",
+    "disposition": "GP review in 2–4 weeks; investigate if cough persists or red flags are present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bronchiectasis",
+    "features": "Chronic productive cough and recurrent chest infections.",
+    "discriminator": "Persistent, sometimes copious purulent sputum with recurrent infections.",
+    "tests": "High-resolution chest CT and sputum culture.",
+    "expected": "Bronchial dilatation on CT; sputum may identify a bacterial pathogen.",
+    "management": "Arrange airway clearance and treat infections according to clinical findings and sputum results.",
+    "disposition": "Respiratory referral for confirmation and cause assessment; GP review within 2–4 weeks or sooner if deteriorating."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Interstitial lung disease",
+    "features": "Progressive exertional breathlessness, dry cough and fine inspiratory crackles.",
+    "discriminator": "Fine basal crackles and restrictive physiology rather than predominant airflow obstruction.",
+    "tests": "Lung function including gas transfer and high-resolution chest CT.",
+    "expected": "Restrictive physiology or reduced gas transfer; CT may show interstitial abnormalities.",
+    "management": "Remove relevant exposures and arrange specialist assessment before disease-specific treatment.",
+    "disposition": "Prompt respiratory referral; ED if severe or rapidly worsening breathlessness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "Changed persistent cough, haemoptysis, weight loss, persistent chest pain or hoarseness.",
+    "discriminator": "Focal signs, systemic symptoms or suspicious diagnostic imaging raise concern.",
+    "tests": "Chest X-ray and diagnostic chest CT as clinically indicated.",
+    "expected": "Suspicious mass, nodule or persistent focal abnormality; a normal X-ray does not exclude cancer.",
+    "management": "Arrange prompt diagnostic assessment and tissue diagnosis through the specialist pathway.",
+    "disposition": "Urgent respiratory or lung cancer service referral; ED for substantial haemoptysis or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tuberculosis",
+    "features": "Persistent cough, fever, night sweats, weight loss or haemoptysis.",
+    "discriminator": "Epidemiological exposure or prior tuberculosis increases suspicion.",
+    "tests": "Chest X-ray and sputum mycobacterial nucleic acid testing and culture.",
+    "expected": "Compatible radiographic abnormality or positive mycobacterial test.",
+    "management": "Use appropriate infection precautions and involve tuberculosis and public health services.",
+    "disposition": "Urgent specialist and public health discussion; ED if severely unwell, with advance infection-control notification."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary hypertension",
+    "features": "Progressive exertional breathlessness, fatigue, syncope or signs of right heart strain.",
+    "discriminator": "Exertional syncope or right ventricular findings may be disproportionate to apparent lung disease.",
+    "tests": "Echocardiography; specialist-directed right heart catheterisation.",
+    "expected": "Echocardiographic evidence of raised pulmonary pressure or right ventricular strain; catheterisation confirms haemodynamics.",
+    "management": "Assess for and treat contributing disease; arrange specialist assessment before targeted therapy.",
+    "disposition": "Prompt respiratory or cardiology referral; ED for syncope, severe breathlessness or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alpha-1 antitrypsin deficiency",
+    "features": "Early or disproportionate emphysema; possible liver disease or family history.",
+    "discriminator": "Emphysema at a young age or with relatively little smoking exposure.",
+    "tests": "Alpha-1 antitrypsin level followed by confirmatory testing.",
+    "expected": "Low alpha-1 antitrypsin level with a compatible genotype or phenotype.",
+    "management": "Support smoking avoidance and arrange specialist assessment and family counselling.",
+    "disposition": "Respiratory referral for confirmation; GP review after results."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sarcoidosis",
+    "features": "Dry cough or breathlessness with possible eye, skin or systemic symptoms.",
+    "discriminator": "Bilateral hilar lymphadenopathy with compatible multisystem findings.",
+    "tests": "Chest X-ray or CT; biopsy when indicated.",
+    "expected": "Bilateral hilar lymphadenopathy or non-caseating granulomas after alternative causes are excluded.",
+    "management": "Assess organ involvement; specialist-directed treatment depends on severity and affected organs.",
+    "disposition": "Respiratory referral; urgent assessment for visual symptoms, syncope or cardiac symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Oesophageal cancer",
+    "features": "Progressive dysphagia, weight loss and sometimes cough or hoarseness.",
+    "discriminator": "Progressive difficulty swallowing, particularly solids, points to an oesophageal cause.",
+    "tests": "Upper gastrointestinal endoscopy with biopsy.",
+    "expected": "Suspicious oesophageal lesion with malignancy on histology.",
+    "management": "Arrange urgent endoscopic diagnosis and nutritional assessment.",
+    "disposition": "Urgent gastroenterology referral; ED if unable to swallow fluids or acutely unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Granulomatosis with polyangiitis",
+    "features": "Chronic sinus symptoms, haemoptysis and possible renal involvement.",
+    "discriminator": "Combined upper airway, lung and kidney findings suggest systemic vasculitis.",
+    "tests": "Urinalysis, renal function, chest imaging and ANCA; tissue biopsy when appropriate.",
+    "expected": "Haematuria or impaired renal function, compatible lung findings and sometimes positive ANCA.",
+    "management": "Arrange urgent specialist assessment for confirmation and immunosuppressive treatment.",
+    "disposition": "Same-day ED assessment for haemoptysis, suspected rapidly progressive renal disease or systemic deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain, tachycardia or haemoptysis.",
+    "discriminator": "Abrupt onset and thromboembolic risk factors increase suspicion.",
+    "tests": "Clinical probability assessment followed by appropriate D-dimer testing or CT pulmonary angiography.",
+    "expected": "CT pulmonary angiography may show a pulmonary arterial filling defect.",
+    "management": "Arrange urgent emergency assessment and anticoagulation when indicated after clinical evaluation.",
+    "disposition": "ED immediately; call 000 for severe symptoms, collapse or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "nicotine",
+    "dose": "A 21 mg/24-hour patch is one possible starting strength; individualise to smoking pattern and product instructions.",
+    "route": "Transdermal",
+    "frequency": "Daily",
+    "adverse": "Skin irritation, vivid dreams and sleep disturbance.",
+    "contraindications": "Hypersensitivity to the product; seek clinical advice for recent acute cardiovascular events or unstable cardiovascular disease.",
+    "monitoring": "Cravings, withdrawal, smoking status, sleep and skin reactions; rotate application sites.",
+    "source": "RACGP, Supporting smoking cessation; Australian Medicines Handbook."
+   },
+   {
+    "drug": "nicotine",
+    "dose": "Select 2 mg or 4 mg gum or lozenge according to dependence and product instructions.",
+    "route": "Oromucosal",
+    "frequency": "As needed for cravings, alone or with a patch",
+    "adverse": "Mouth irritation, hiccups, nausea; jaw discomfort with gum.",
+    "contraindications": "Hypersensitivity to the product; gum may be unsuitable with jaw problems.",
+    "monitoring": "Cravings, correct gum or lozenge technique and adverse effects.",
+    "source": "RACGP, Supporting smoking cessation; Australian Medicines Handbook."
+   },
+   {
+    "drug": "varenicline",
+    "dose": "0.5 mg daily for 3 days, then 0.5 mg twice daily for 4 days, then 1 mg twice daily.",
+    "route": "Oral",
+    "frequency": "As titrated",
+    "duration": "Usually 12 weeks; start before the quit date.",
+    "adverse": "Nausea, insomnia and abnormal dreams.",
+    "contraindications": "Hypersensitivity; generally avoid in pregnancy and breastfeeding.",
+    "monitoring": "Quit status, tolerability, mood and behaviour; adjust dose in severe renal impairment.",
+    "source": "RACGP, Supporting smoking cessation; Australian Medicines Handbook."
+   },
+   {
+    "drug": "bupropion",
+    "dose": "150 mg daily for 3 days, then 150 mg twice daily, with at least 8 hours between doses.",
+    "route": "Oral",
+    "frequency": "As titrated",
+    "duration": "Usually 7–9 weeks; start before the quit date.",
+    "adverse": "Insomnia, dry mouth and seizures.",
+    "contraindications": "Seizure disorder, current or previous eating disorder, monoamine oxidase inhibitor use and circumstances associated with abrupt alcohol or sedative withdrawal.",
+    "monitoring": "Blood pressure, sleep, mood, seizure risk and interacting medicines.",
+    "source": "RACGP, Supporting smoking cessation; Australian Medicines Handbook."
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms, 1–2 inhalations as needed.",
+    "route": "Inhaled",
+    "frequency": "As needed",
+    "adverse": "Tremor, palpitations and tachycardia.",
+    "contraindications": "Hypersensitivity; use caution in significant cardiovascular disease.",
+    "monitoring": "Symptom relief, frequency of use and inhaler technique.",
+    "source": "COPD-X Plan; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or rapidly worsening breathlessness, inability to speak normally, collapse, new confusion, severe chest pain or a large amount of haemoptysis.",
+    "Sudden breathlessness with pleuritic pain or a painful swollen leg needs emergency assessment."
+   ],
+   "amber": [
+    "Arrange prompt same-day assessment for any haemoptysis; substantial bleeding or an unwell patient needs emergency care.",
+    "Promptly review a new or changing persistent cough, unexplained weight loss, persistent chest pain, hoarseness or recurrent infections.",
+    "Seek prompt help for significant mood or behaviour changes, suicidal thoughts or serious medicine adverse effects."
+   ],
+   "green": [
+    "Arrange follow-up around one week after the quit date to review withdrawal, treatment and any lapse.",
+    "Offer Quitline 13 7848 and a smoke-free home and car; revisit the quit plan without judgement.",
+    "Review eligibility for influenza, COVID-19 and pneumococcal vaccines using the Australian Immunisation Handbook."
+   ]
+  },
+  "pearls": [
+   "National Lung Cancer Screening Program: biennial low-dose CT for eligible asymptomatic people aged 50–70 with at least 30 pack-years who currently smoke or quit within the past 10 years.",
+   "A symptomatic patient needs diagnostic assessment, not screening LDCT as a substitute.",
+   "The existing sheet gives conflicting screening intervals and pack-year thresholds; use current national program eligibility and recall guidance.",
+   "The four-question Fagerström table on the existing sheet is incomplete; do not interpret it as the full six-question score.",
+   "Smoking cessation, not nicotine replacement itself, can increase clozapine and olanzapine levels; coordinate monitoring with the prescriber. Monitor INR when appropriate for warfarin.",
+   "Varenicline requires dose adjustment in severe renal impairment; renal impairment is not automatically a contraindication.",
+   "Use the current Australian Immunisation Handbook rather than a fixed five-year pneumococcal schedule.",
+   "In pregnancy, offer behavioural support first; consider nicotine replacement after an individual benefits-and-risks discussion.",
+   "The occupational-injury variant differentials on the existing sheet are not specific to this presentation and should not guide routine assessment."
+  ]
+ }
 }

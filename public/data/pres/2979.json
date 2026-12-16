@@ -644,5 +644,435 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Acute calculous cholecystitis, Ectopic pregnancy",
+   "clue": "Offer hCG when pregnancy is possible without delaying transfer; ultrasound is first-line and coordinate obstetric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute calculous cholecystitis, Acute coronary syndrome",
+   "clue": "Fever or local tenderness may be muted; new confusion or functional decline warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Acute calculous cholecystitis, Acute acalculous cholecystitis",
+   "clue": "Symptoms may be atypical; arrange urgent paediatric assessment and use weight-based treatment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Has the pain been constant for more than 6 hours, and have you had fever?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute calculous cholecystitis",
+      "why": "Persistent right upper quadrant pain with fever suggests gallbladder inflammation."
+     },
+     {
+      "answer": "Episodes resolve completely within a few hours without fever",
+      "pointsTo": "Biliary colic due to symptomatic cholelithiasis",
+      "why": "Transient pain without systemic inflammation is more typical of biliary colic."
+     }
+    ]
+   },
+   {
+    "q": "Have your eyes become yellow, or have you had dark urine, pale stools or shaking chills?",
+    "answers": [
+     {
+      "answer": "Jaundice with fever or rigors",
+      "pointsTo": "Ascending cholangitis: acute cholangitis",
+      "why": "Biliary obstruction with systemic infection requires urgent drainage assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain central and going through to your back, with vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute pancreatitis, including gallstone pancreatitis",
+      "why": "Epigastric pain radiating to the back is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Do you have chest pressure, breathlessness, cough or pain on breathing?",
+    "answers": [
+     {
+      "answer": "Chest pressure or unexplained breathlessness",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Cardiac ischaemia can present as upper abdominal pain."
+     },
+     {
+      "answer": "Cough and pleuritic pain",
+      "pointsTo": "Right lower lobe pneumonia or pleurisy",
+      "why": "Lower lung infection can refer pain to the right upper abdomen."
+     }
+    ]
+   },
+   {
+    "q": "Is pregnancy possible, and have you had vaginal bleeding or lower abdominal pain?",
+    "answers": [
+     {
+      "answer": "Pregnancy possible, particularly with bleeding, pain or faintness",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Rupture can cause life-threatening haemorrhage and referred shoulder pain."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Right upper quadrant ultrasound",
+    "why": "First-line assessment of the gallbladder and bile ducts.",
+    "positive": "Gallstones with wall thickening, pericholecystic fluid or a sonographic Murphy sign support acute calculous cholecystitis; duct dilatation suggests obstruction.",
+    "changes": "Supports surgical assessment or further duct imaging; an equivocal scan does not exclude cholecystitis."
+   },
+   {
+    "test": "FBC and CRP",
+    "why": "Assess systemic inflammation.",
+    "positive": "Leucocytosis or elevated CRP supports inflammation.",
+    "changes": "Helps assess severity but normal results do not exclude disease or delay referral."
+   },
+   {
+    "test": "Bilirubin, ALP, GGT and transaminases",
+    "why": "Assess for biliary obstruction and liver injury.",
+    "positive": "Raised bilirubin and cholestatic enzymes suggest obstruction.",
+    "changes": "Prompts assessment for a duct stone or cholangitis and possible MRCP or ERCP."
+   },
+   {
+    "test": "Electrolytes and creatinine",
+    "why": "Assess dehydration, kidney function and organ dysfunction.",
+    "positive": "Elevated creatinine or electrolyte disturbance may indicate dehydration or acute kidney injury.",
+    "changes": "Guides fluid therapy and medicine dosing."
+   },
+   {
+    "test": "Lipase",
+    "why": "Assess for pancreatitis.",
+    "positive": "Lipase at least three times the laboratory upper limit of normal supports pancreatitis with compatible symptoms or imaging.",
+    "changes": "Directs hospital treatment and investigation for a biliary cause."
+   },
+   {
+    "test": "Blood cultures and venous lactate",
+    "why": "Assess suspected sepsis and identify a bloodstream pathogen.",
+    "positive": "Positive cultures identify an organism; elevated lactate can indicate impaired perfusion.",
+    "changes": "Guides antimicrobial review and resuscitation; normal lactate does not exclude sepsis. Collect cultures before antibiotics only if this does not delay treatment."
+   },
+   {
+    "test": "Urine or serum hCG",
+    "why": "Assess pregnancy possibility and pregnancy-related emergencies.",
+    "positive": "Detectable hCG indicates pregnancy but does not establish its location.",
+    "changes": "Prompts pregnancy-specific assessment and influences imaging and treatment; do not delay transfer."
+   },
+   {
+    "test": "ECG and serial troponins",
+    "why": "Assess possible acute coronary syndrome in an atypical presentation.",
+    "positive": "Ischaemic ECG changes or a rise and/or fall in troponin support acute myocardial injury.",
+    "changes": "Triggers an acute coronary syndrome pathway; a single normal ECG does not exclude it."
+   },
+   {
+    "test": "MRCP or HIDA scan in hospital",
+    "why": "Clarify suspected duct obstruction or an equivocal gallbladder ultrasound, respectively.",
+    "positive": "MRCP may show a duct stone; HIDA may show non-visualisation of the gallbladder.",
+    "changes": "Helps direct ERCP or surgical management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute calculous cholecystitis",
+    "features": "Persistent right upper quadrant pain, fever and local tenderness.",
+    "discriminator": "Inspiratory arrest with right subcostal palpation; pain persists rather than resolving completely.",
+    "tests": "Right upper quadrant ultrasound; FBC and CRP.",
+    "expected": "Gallstones with wall thickening, pericholecystic fluid or sonographic Murphy sign; inflammatory markers may be raised.",
+    "management": "Analgesia such as paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g daily in an appropriate adult; hospital IV antibiotics and early surgical source control as indicated.",
+    "disposition": "Same-day ED and surgical assessment; call 000 for instability or unsafe transport."
+   },
+   {
+    "tier": "common",
+    "condition": "Biliary colic due to symptomatic cholelithiasis",
+    "features": "Episodic right upper quadrant or epigastric pain, sometimes after eating.",
+    "discriminator": "Pain resolves completely within hours without fever or persistent tenderness.",
+    "tests": "Right upper quadrant ultrasound.",
+    "expected": "Gallstones without inflammatory gallbladder changes.",
+    "management": "For a resolved uncomplicated episode, paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g daily in an appropriate adult; discuss definitive surgical treatment.",
+    "disposition": "GP review within 1 week and elective surgical referral; fever or persistent pain requires same-day ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Choledocholithiasis: common bile duct stone",
+    "features": "Biliary pain with jaundice, dark urine or pale stools.",
+    "discriminator": "Cholestatic liver tests or duct dilatation suggest a stone in the common bile duct.",
+    "tests": "Liver tests and ultrasound; hospital MRCP if needed.",
+    "expected": "Raised bilirubin, ALP and GGT; dilated duct or visible duct stone.",
+    "management": "Analgesia and hospital assessment for duct clearance, often by ERCP when indicated.",
+    "disposition": "Same-day ED assessment for suspected obstruction; immediate ambulance transfer if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute pancreatitis, including gallstone pancreatitis",
+    "features": "Severe persistent epigastric pain radiating to the back, often with vomiting.",
+    "discriminator": "Compatible pain with lipase at least three times the laboratory upper limit of normal supports the diagnosis.",
+    "tests": "Lipase, liver tests and right upper quadrant ultrasound.",
+    "expected": "Elevated lipase; ultrasound may show gallstones.",
+    "management": "Hospital IV fluids and analgesia; assess the need for biliary intervention.",
+    "disposition": "Same-day ED assessment; call 000 for shock or organ dysfunction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute acalculous cholecystitis",
+    "features": "Right upper quadrant inflammation without gallstones, sometimes with muted local symptoms.",
+    "discriminator": "Recent critical illness, major surgery, trauma or prolonged fasting raises suspicion.",
+    "tests": "Right upper quadrant ultrasound.",
+    "expected": "Gallbladder wall thickening, distension or pericholecystic fluid without stones.",
+    "management": "Hospital IV antibiotics and urgent surgical assessment for cholecystectomy or drainage.",
+    "disposition": "Same-day ED and surgical assessment; ambulance if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Liver abscess",
+    "features": "Fever and right upper quadrant pain, sometimes with prolonged constitutional symptoms.",
+    "discriminator": "A focal hepatic collection on imaging distinguishes it from gallbladder inflammation.",
+    "tests": "Blood cultures and liver ultrasound or CT.",
+    "expected": "Hepatic fluid collection; blood cultures may identify an organism.",
+    "management": "Hospital IV antibiotics guided by local advice and cultures; assess for image-guided drainage.",
+    "disposition": "Same-day ED assessment and urgent hospital specialist review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Emphysematous cholecystitis",
+    "features": "Acute gallbladder pain and systemic illness, sometimes with relatively modest initial tenderness.",
+    "discriminator": "Gas in the gallbladder wall or lumen; diabetes is a recognised risk factor.",
+    "tests": "Urgent CT or ultrasound.",
+    "expected": "Gas within the gallbladder wall or lumen.",
+    "management": "Hospital IV antibiotics and urgent surgical source control.",
+    "disposition": "Immediate ED and surgical assessment; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ascending cholangitis: acute cholangitis",
+    "features": "Fever or rigors with right upper quadrant pain and possible jaundice.",
+    "discriminator": "Infected biliary obstruction; the full triad may be absent.",
+    "tests": "Blood cultures, liver tests and biliary ultrasound; MRCP as directed by hospital team.",
+    "expected": "Cholestatic liver tests and a dilated or obstructed bile duct; cultures may be positive.",
+    "management": "Time-critical IV antibiotics under the local sepsis pathway and urgent assessment for biliary drainage, usually by ERCP.",
+    "disposition": "Immediate ED assessment; call 000 for sepsis, organ dysfunction or unsafe transport."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perforated peptic ulcer",
+    "features": "Sudden severe upper abdominal pain, often with guarding or rigidity.",
+    "discriminator": "Abrupt onset and generalised peritonism suggest perforation.",
+    "tests": "Urgent hospital CT abdomen or erect chest radiograph.",
+    "expected": "Free intraperitoneal air or an identified gastroduodenal perforation; absence of free air does not exclude it.",
+    "management": "Nil by mouth, IV fluids, hospital IV antibiotics and urgent surgical assessment.",
+    "disposition": "Call 000 for peritonism, shock or severe deterioration; immediate ED and surgical review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Pregnancy possibility with abdominal or pelvic pain, vaginal bleeding, faintness or shoulder-tip pain.",
+    "discriminator": "A positive pregnancy test with no confirmed intrauterine pregnancy requires urgent assessment of pregnancy location.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound.",
+    "expected": "Positive hCG with an extrauterine pregnancy or no identified intrauterine pregnancy; ultrasound alone may be inconclusive.",
+    "management": "Urgent gynaecological assessment; resuscitation and surgery if ruptured or unstable.",
+    "disposition": "Immediate ED assessment; call 000 for collapse, shock or severe pain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome",
+    "features": "Upper abdominal discomfort with possible chest pressure, sweating or breathlessness.",
+    "discriminator": "Exertional symptoms or cardiovascular risk may be present, but typical chest pain can be absent.",
+    "tests": "ECG and serial troponins.",
+    "expected": "Ischaemic ECG changes or a rise and/or fall in troponin; the initial ECG may be normal.",
+    "management": "Activate the local acute coronary syndrome pathway; consider aspirin 300 mg orally chewed if indicated and not contraindicated.",
+    "disposition": "Immediate ED assessment; call 000 for suspected acute coronary syndrome."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Right lower lobe pneumonia or pleurisy",
+    "features": "Fever and right upper abdominal pain with cough, breathlessness or pleuritic pain.",
+    "discriminator": "Focal lower chest crackles or bronchial breathing can point to a pulmonary source.",
+    "tests": "Chest examination, oxygen saturation and chest radiograph.",
+    "expected": "Right lower lobe infiltrate on chest radiograph in pneumonia.",
+    "management": "For confirmed bacterial pneumonia, prescribe antibiotics according to severity and local Australian guidance; give oxygen if hypoxaemic.",
+    "disposition": "Same-day ED if hypoxaemic, unstable or unable to maintain intake; otherwise GP review within 48 hours or earlier if worsening."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 1 g; maximum 4 g in 24 hours. A lower maximum may be needed with low body weight, liver disease or malnutrition.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; reassess after hospital assessment",
+    "adverse": "Rash or nausea; overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; use caution with hepatic impairment or toxicity risk.",
+    "monitoring": "Pain and total daily intake, including combination products; regular use can increase warfarin effect.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Morphine",
+    "dose": "Adult: 2.5–5 mg slowly, titrated in small increments to response.",
+    "route": "IV",
+    "frequency": "As needed under monitoring",
+    "duration": "Acute supervised treatment",
+    "adverse": "Sedation, respiratory depression, nausea and hypotension.",
+    "contraindications": "Significant respiratory depression without resuscitation capability; caution with hypotension, reduced consciousness or renal impairment.",
+    "monitoring": "Pain, respiratory rate, oxygen saturation, blood pressure and sedation; have naloxone and resuscitation capability available.",
+    "source": "Australian Medicines Handbook; local emergency protocol"
+   },
+   {
+    "drug": "Ceftriaxone",
+    "dose": "Adult: 2 g",
+    "route": "IV",
+    "frequency": "Once daily",
+    "duration": "According to the treating team and local antimicrobial guideline",
+    "adverse": "Diarrhoea, rash and hypersensitivity.",
+    "contraindications": "Serious cephalosporin allergy; assess beta-lactam allergy history. Neonatal restrictions apply.",
+    "monitoring": "Allergy and clinical response; monitor INR if taking warfarin.",
+    "source": "Australian Medicines Handbook; local biliary infection guideline"
+   },
+   {
+    "drug": "Metronidazole",
+    "dose": "Adult: 500 mg",
+    "route": "IV",
+    "frequency": "Every 12 hours when included in the local regimen",
+    "duration": "According to the treating team and local antimicrobial guideline",
+    "adverse": "Nausea, metallic taste and diarrhoea; neuropathy with prolonged use.",
+    "contraindications": "Hypersensitivity; caution in severe hepatic impairment.",
+    "monitoring": "Clinical response and adverse effects; monitor INR with warfarin.",
+    "source": "Australian Medicines Handbook; local biliary infection guideline"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "Adult: 300 mg chewed",
+    "route": "Oral",
+    "frequency": "Once for suspected acute coronary syndrome when indicated",
+    "duration": "Single initial dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Aspirin hypersensitivity or active major bleeding.",
+    "monitoring": "Bleeding and clinical status during emergency transfer.",
+    "source": "Australian Medicines Handbook; local acute coronary syndrome pathway"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, new confusion, severe breathlessness, a rigid abdomen or rapidly worsening pain.",
+    "Suspected acute coronary syndrome or ruptured ectopic pregnancy requires immediate ambulance assessment."
+   ],
+   "amber": [
+    "Attend ED today for suspected acute cholecystitis, even if analgesia improves the pain.",
+    "Escalate immediately if jaundice, rigors, persistent vomiting or worsening pain develops while awaiting transfer.",
+    "After discharge, seek same-day assessment for recurrent fever, increasing pain, jaundice or persistent vomiting."
+   ],
+   "green": [
+    "Confirm arrival at hospital and review the discharge plan within 2–7 days if clinically indicated.",
+    "Confirm the surgical or imaging follow-up plan and use teach-back to check understanding."
+   ]
+  },
+  "pearls": [
+   "Do not delay ED transfer for GP-ordered imaging, blood tests or antibiotics.",
+   "A negative Murphy sign, normal inflammatory markers or an equivocal ultrasound does not exclude cholecystitis.",
+   "Fever and jaundice with biliary pain raise concern for cholangitis; the full triad need not be present.",
+   "Antibiotics do not replace source control; follow local antimicrobial and sepsis pathways."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Acute calculous cholecystitis, Ectopic pregnancy",
+    "clue": "Offer hCG when pregnancy is possible without delaying transfer; ultrasound is first-line and coordinate obstetric assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute calculous cholecystitis, Acute coronary syndrome",
+    "clue": "Fever or local tenderness may be muted; new confusion or functional decline warrants urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Acute calculous cholecystitis, Acute acalculous cholecystitis",
+    "clue": "Symptoms may be atypical; arrange urgent paediatric assessment and use weight-based treatment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain begin, was onset sudden, and has it been constant for more than 6 hours?",
+    "why": "Persistent pain suggests inflammation; sudden severe onset raises concern for perforation."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Where is the pain worst, and does it travel to the right shoulder blade, shoulder tip, chest or through to the back?",
+    "why": "Radiation helps identify biliary, pancreatic, cardiac or diaphragmatic causes."
+   },
+   {
+    "area": "Character and severity",
+    "q": "Is the pain steady or episodic, how severe is it, and can you move or take a deep breath?",
+    "why": "Distinguishes episodic biliary pain from persistent inflammation or peritonism."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "Did eating, especially a fatty meal, trigger it; does movement or breathing worsen it; and what has helped?",
+    "why": "Identifies biliary and pleuritic patterns."
+   },
+   {
+    "area": "Systemic illness",
+    "q": "Have you had fever, shaking chills, faintness, confusion, reduced urine or rapidly worsening symptoms?",
+    "why": "Screens for sepsis and organ dysfunction."
+   },
+   {
+    "area": "Obstruction",
+    "q": "Have your eyes or skin turned yellow, or have you noticed dark urine or pale stools?",
+    "why": "Suggests biliary obstruction or cholangitis."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had nausea, vomiting, inability to drink, black stools, blood in vomit or bowel changes?",
+    "why": "Assesses dehydration, pancreatitis and ulcer complications."
+   },
+   {
+    "area": "Previous biliary disease",
+    "q": "Have you had similar episodes, known gallstones, pancreatitis, gallbladder surgery or a recent biliary procedure?",
+    "why": "Identifies prior stones, complications and procedure-related infection risk."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Have you had chest pressure, sweating, breathlessness, cough or pain that worsens on breathing?",
+    "why": "Screens for cardiac and lower respiratory mimics."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Have you had flank pain, burning or frequent urination, or blood in the urine?",
+    "why": "Suggests pyelonephritis or ureteric stone."
+   },
+   {
+    "area": "Pregnancy and gynaecological symptoms",
+    "q": "With your permission, is pregnancy possible, when was your last period, and have you had pelvic pain, vaginal bleeding or discharge?",
+    "why": "Identifies ectopic pregnancy and pelvic causes."
+   },
+   {
+    "area": "Relevant exposures",
+    "q": "Have you recently been critically ill, had major surgery or trauma, or had prolonged fasting or intravenous nutrition?",
+    "why": "Raises suspicion of acalculous cholecystitis."
+   },
+   {
+    "area": "Medicines and background",
+    "q": "Do you have diabetes, immune suppression or kidney or liver disease? What medicines, recent antibiotics and allergies do you have, and what reaction occurred?",
+    "why": "Assesses complication risk and treatment safety."
+   },
+   {
+    "area": "Impact and transfer",
+    "q": "Can you drink, pass urine and travel safely, and is anything likely to prevent you reaching hospital?",
+    "why": "Assesses dehydration and practical transfer needs."
+   }
+  ]
+ }
 }

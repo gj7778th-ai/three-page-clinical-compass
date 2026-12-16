@@ -744,9 +744,441 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Viral upper respiratory infection; asthma; post-infectious symptoms; polypharmacy; frailty-related causes · Less common: Pneumonia; COPD; bronchiectasis; GORD; atypical infection; multimorbidity",
    "clue": "Must not miss: Pulmonary embolism; lung cancer; pneumothorax; respiratory failure; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Vesicoureteral Reflux (VUR), Pelvic Ureteric Junction (PUJ) Obstruction",
+   "clue": "Recurrent febrile UTIs warrant paediatric assessment and renal tract ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Recurrent Cystitis, Interstitial Cystitis",
+   "clue": "Obtain urine culture during symptoms; chronic pelvic pain with repeatedly sterile cultures suggests interstitial cystitis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Prostatitis",
+   "clue": "Ask about pelvic pain and obstructive voiding symptoms; send urine for culture.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Recurrent Cystitis",
+   "clue": "Send urine for culture; fever or flank pain in pregnancy requires urgent obstetric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Atrophic Vaginitis, Recurrent Cystitis",
+   "clue": "Vaginal dryness and dysuria suggest atrophic vaginitis; confirm suspected UTI with urine culture.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Urothelial Malignancy",
+   "clue": "Persistent or visible haematuria warrants urgent urological assessment, including cystoscopy and appropriate upper tract imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Renal Tuberculosis",
+   "clue": "Consider with prior TB exposure or residence in a high-incidence country and persistent sterile pyuria; collect three early-morning urine samples for TB testing.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Current episode",
+    "q": "When did this episode start, and are symptoms worsening or improving?",
+    "why": "Establishes acuity and response."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, is it constant or colicky, and does it travel to the groin?",
+    "why": "Helps distinguish renal infection from a ureteric stone."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Do you have burning, urgency, frequency, visible blood or difficulty passing urine?",
+    "why": "Identifies lower urinary symptoms, haematuria or retention."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, rigors, vomiting, faintness, confusion or reduced urine output?",
+    "why": "Identifies possible sepsis, dehydration or kidney injury."
+   },
+   {
+    "area": "Recurrence",
+    "q": "How many episodes occurred in the last 6 and 12 months, and were you completely well between them?",
+    "why": "Establishes recurrence versus persistent symptoms."
+   },
+   {
+    "area": "Previous evidence",
+    "q": "Were urine cultures positive before antibiotics, and were the same bacteria found each time?",
+    "why": "Confirms infection and suggests relapse or reinfection."
+   },
+   {
+    "area": "Treatment",
+    "q": "Which antibiotics have you taken, for how long, and did symptoms resolve? Do you have antibiotic allergies?",
+    "why": "Guides treatment and identifies failure or resistance."
+   },
+   {
+    "area": "Urinary tract history",
+    "q": "Have you had stones, childhood reflux, kidney surgery, a catheter or an abnormal scan?",
+    "why": "Identifies a structural source of recurrence."
+   },
+   {
+    "area": "Bladder function",
+    "q": "Do you have a weak stream, incomplete emptying, incontinence, constipation or a neurological condition?",
+    "why": "Identifies retention and functional risk factors."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, and when was your last menstrual period?",
+    "why": "Pregnancy changes urgency and treatment."
+   },
+   {
+    "area": "Sexual and genital symptoms",
+    "q": "Do episodes follow sex? Is there discharge, genital irritation, painful sex or a new sexual partner?",
+    "why": "Identifies triggers and alternative genital or sexually transmitted diagnoses."
+   },
+   {
+    "area": "Menopause",
+    "q": "After menopause, have you noticed vaginal dryness, irritation or pain with sex?",
+    "why": "Suggests genitourinary syndrome of menopause."
+   },
+   {
+    "area": "Exposures and comorbidity",
+    "q": "Do you have diabetes, kidney disease or immunosuppression, or exposure to tuberculosis? Have you used ketamine?",
+    "why": "Identifies risk factors and infection mimics."
+   },
+   {
+    "area": "Impact and priorities",
+    "q": "How are episodes affecting sleep, work and relationships, and what would you most like help with today?",
+    "why": "Assesses burden and guides a shared plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are there fever or rigors with flank pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute pyelonephritis",
+      "why": "Systemic illness with flank pain suggests upper UTI."
+     },
+     {
+      "answer": "No; dysuria and frequency only",
+      "pointsTo": "Cystitis",
+      "why": "Localised urinary symptoms favour lower UTI."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms return soon after treatment, and was the same organism cultured?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Relapse or persistent source",
+      "why": "Consider resistance, a stone, obstruction or another reservoir."
+     }
+    ]
+   },
+   {
+    "q": "Is pain colicky and radiating towards the groin?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ureteric calculus",
+      "why": "Migrating colic is characteristic of a ureteric stone."
+     }
+    ]
+   },
+   {
+    "q": "Are cultures repeatedly negative and pain worse with bladder filling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bladder pain syndrome",
+      "why": "Bladder-related pain with negative cultures suggests a noninfectious cause."
+     }
+    ]
+   },
+   {
+    "q": "Is there new confusion, faintness, inability to drink or markedly reduced urine output?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible sepsis or acute kidney injury",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Midstream urine microscopy, culture and susceptibility",
+    "why": "Obtain before antibiotics where possible; compare prior isolates.",
+    "positive": "Pyuria and growth of a urinary pathogen; interpret colony count in clinical context.",
+    "changes": "Direct antibiotics and distinguish recurrent infection from mimics; do not delay urgent treatment."
+   },
+   {
+    "test": "Full blood count, creatinine, electrolytes and eGFR",
+    "why": "Assess systemic illness, kidney function and antibiotic safety.",
+    "positive": "Neutrophilia or a rise in creatinine from baseline.",
+    "changes": "Escalate for significant illness or acute kidney injury and adjust renally cleared medicines."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Consider before antibiotics in severe illness or suspected bacteraemia, without delaying treatment.",
+    "positive": "Growth of a urinary pathogen.",
+    "changes": "Guide antimicrobial treatment and assessment for complications."
+   },
+   {
+    "test": "Renal tract ultrasound with post-void residual",
+    "why": "Assess recurrent upper UTI for obstruction, stones and incomplete emptying.",
+    "positive": "Hydronephrosis, a calculus or an elevated residual volume.",
+    "changes": "Arrange urological assessment; infected obstruction needs emergency decompression."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Select protocol according to suspected stone, obstruction or abscess; consider renal function and pregnancy.",
+    "positive": "Non-contrast CT may show a ureteric stone; contrast-enhanced CT may show an abscess.",
+    "changes": "Identifies a source needing drainage or other urological treatment."
+   },
+   {
+    "test": "Pregnancy test when relevant",
+    "why": "Pregnancy changes disposition, imaging and antibiotic choices.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Suspected pyelonephritis requires urgent hospital assessment."
+   },
+   {
+    "test": "Three early-morning urine samples for mycobacterial culture and nucleic acid testing",
+    "why": "Investigate persistent sterile pyuria when urinary tuberculosis is plausible.",
+    "positive": "Mycobacterium tuberculosis detected.",
+    "changes": "Refer promptly to a tuberculosis service for treatment and public health assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute recurrent pyelonephritis",
+    "features": "Fever or rigors, flank pain and often dysuria; prior culture-confirmed episodes.",
+    "discriminator": "Systemic illness with loin pain favours upper rather than lower UTI.",
+    "tests": "Urine culture and susceptibility; creatinine and full blood count; renal tract ultrasound for recurrence.",
+    "expected": "Urinary pathogen with pyuria; possible neutrophilia or hydronephrosis.",
+    "management": "If stable and suitable for oral treatment, use culture-directed antibiotics; cefalexin 500 mg orally four times daily for 10–14 days may be appropriate if susceptible. Check local guidance, allergy and renal function.",
+    "disposition": "Review within 48 hours; ED for sepsis, pregnancy, vomiting, obstruction or deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Recurrent cystitis",
+    "features": "Dysuria, urgency and frequency without fever or flank pain.",
+    "discriminator": "Symptoms are localised to the bladder.",
+    "tests": "Urine culture during an episode.",
+    "expected": "A urinary pathogen with pyuria.",
+    "management": "For an appropriate nonpregnant adult, trimethoprim 300 mg orally once daily for 3 days if suitable; tailor to susceptibility and local guidance.",
+    "disposition": "GP review if not improving within 48 hours; investigate recurrent episodes."
+   },
+   {
+    "tier": "common",
+    "condition": "Ureteric calculus",
+    "features": "Sudden unilateral colicky flank pain radiating to the groin, often with haematuria.",
+    "discriminator": "Waves of migrating pain suggest a stone.",
+    "tests": "Urinalysis and non-contrast CT KUB when indicated.",
+    "expected": "Haematuria and a ureteric calculus, sometimes with upstream dilatation.",
+    "management": "Analgesia such as paracetamol 1 g orally up to four times daily in a suitable adult; urological treatment according to stone size and position.",
+    "disposition": "ED immediately if fever, infection, anuria, uncontrolled pain or suspected obstruction; otherwise prompt GP or urology review."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute bacterial prostatitis",
+    "features": "Fever, perineal pain, dysuria and obstructive voiding symptoms in a person with a prostate.",
+    "discriminator": "A tender prostate on gentle examination and perineal pain favour prostatitis.",
+    "tests": "Urine culture and susceptibility; blood cultures if systemically unwell.",
+    "expected": "Growth of a urinary pathogen.",
+    "management": "Start an antibiotic with prostatic penetration guided by local guidelines and culture; avoid vigorous prostate massage.",
+    "disposition": "Same-day assessment; ED for sepsis or retention. Review response within 48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vesicoureteral reflux",
+    "features": "Recurrent febrile UTIs, particularly with childhood infections or known reflux.",
+    "discriminator": "A childhood history of reflux or renal scarring is a clue.",
+    "tests": "Renal ultrasound; specialist-directed micturating cystourethrogram.",
+    "expected": "Micturating cystourethrogram shows contrast reflux into a ureter or kidney.",
+    "management": "Treat confirmed infections and bladder or bowel dysfunction; discuss reflux-specific prevention or correction with a specialist.",
+    "disposition": "Refer to urology or paediatrics; urgency increases with recurrent febrile infection or impaired renal function."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Renal papillary necrosis",
+    "features": "Flank pain and haematuria in a person with diabetes or prolonged analgesic exposure; papillae may be passed.",
+    "discriminator": "Relevant risk factors plus sloughed papillary tissue suggest papillary necrosis.",
+    "tests": "Urine microscopy, renal function and specialist-directed CT urography.",
+    "expected": "Haematuria; papillary or collecting-system defects on imaging.",
+    "management": "Stop the implicated analgesic where applicable, optimise diabetes care and treat infection if present.",
+    "disposition": "Prompt nephrology or urology referral; ED for obstruction, infection or acute kidney injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelviureteric junction obstruction",
+    "features": "Recurrent flank pain or infection, sometimes with intermittent hydronephrosis.",
+    "discriminator": "Dilated renal pelvis with narrowing at the pelviureteric junction suggests obstruction.",
+    "tests": "Renal ultrasound followed by specialist-directed functional imaging.",
+    "expected": "Hydronephrosis with impaired drainage on a diuretic renogram.",
+    "management": "Urological assessment for correction or drainage; treat a concurrent confirmed infection.",
+    "disposition": "Refer to urology; infected obstruction requires immediate ED transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Xanthogranulomatous pyelonephritis",
+    "features": "Chronic flank pain, recurrent infection and sometimes weight loss, often with a staghorn calculus.",
+    "discriminator": "A chronically enlarged, destructively abnormal kidney with a staghorn stone is suggestive.",
+    "tests": "Urine culture and CT abdomen.",
+    "expected": "CT shows a calculus and a destructively abnormal kidney with dilated calyces.",
+    "management": "Culture-directed antibiotics and urological source control, often nephrectomy.",
+    "disposition": "Urgent urology referral; ED if septic or acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perinephric abscess",
+    "features": "Persistent fever and flank pain despite appropriate antibiotic treatment.",
+    "discriminator": "Failure to improve suggests a drainable collection.",
+    "tests": "Contrast-enhanced CT when appropriate; urine and blood cultures.",
+    "expected": "Perinephric fluid collection, sometimes with a cultured pathogen.",
+    "management": "Hospital IV antibiotics and drainage when indicated.",
+    "disposition": "Same-day ED transfer and urgent urological or interventional assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Urothelial malignancy",
+    "features": "Visible haematuria, sometimes recurrent urinary symptoms or obstruction.",
+    "discriminator": "Painless visible haematuria or haematuria persisting after infection requires assessment.",
+    "tests": "Specialist-directed cystoscopy and upper tract imaging.",
+    "expected": "A urothelial lesion on cystoscopy or imaging, confirmed by tissue pathology.",
+    "management": "Urological diagnosis and stage-directed treatment.",
+    "disposition": "Prompt urology referral; ED for clot retention or severe bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Renal tuberculosis",
+    "features": "Persistent sterile pyuria, chronic urinary symptoms or haematuria with relevant exposure.",
+    "discriminator": "Pyuria with repeatedly negative routine cultures and tuberculosis risk suggests urinary tuberculosis.",
+    "tests": "Three early-morning urine samples for mycobacterial culture and nucleic acid testing.",
+    "expected": "Mycobacterium tuberculosis detected in urine.",
+    "management": "Specialist-directed multidrug tuberculosis treatment.",
+    "disposition": "Prompt infectious diseases or tuberculosis service referral; follow local notification requirements."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Genitourinary syndrome of menopause",
+    "features": "Vaginal dryness, irritation, dyspareunia and external dysuria after menopause.",
+    "discriminator": "Atrophic vaginal changes and negative urine cultures support a noninfectious cause.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Pale, thin vaginal mucosa on examination when examination is appropriate.",
+    "management": "Vaginal moisturisers; consider oestriol 0.5 mg vaginally daily for 2 weeks, then twice weekly, after checking product instructions and contraindications.",
+    "disposition": "GP review in 6–12 weeks; investigate unexplained vaginal bleeding promptly."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bladder pain syndrome",
+    "features": "Chronic bladder-related pain with frequency and urgency, often worse as the bladder fills.",
+    "discriminator": "Pain related to filling and repeated negative cultures favour this diagnosis.",
+    "tests": "Urine culture and assessment for other causes.",
+    "expected": "Repeated urine cultures do not show a urinary pathogen.",
+    "management": "Discuss bladder irritants, pain management and pelvic floor physiotherapy; avoid repeated antibiotics without evidence of infection.",
+    "disposition": "GP review within 4–6 weeks; refer to urology for persistent symptoms or diagnostic uncertainty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mechanical thoracolumbar pain",
+    "features": "Localised flank or back pain reproduced by movement or palpation.",
+    "discriminator": "Mechanical provocation without urinary or systemic symptoms favours a musculoskeletal source.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and without red flags.",
+    "expected": "Pain reproduced with relevant movement or palpation.",
+    "management": "Encourage graded activity; consider paracetamol 1 g orally up to four times daily in a suitable adult.",
+    "disposition": "GP review in 2–4 weeks if not improving; reassess sooner for fever, urinary symptoms or neurological deficits."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "10–14 days for suitable pyelonephritis cases, guided by local advice and susceptibility",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Serious cephalosporin hypersensitivity; assess serious beta-lactam allergy",
+    "monitoring": "Clinical response, culture and renal function; adjust for renal impairment",
+    "source": "Therapeutic Guidelines: Urinary tract infections; Australian Medicines Handbook"
+   },
+   {
+    "drug": "trimethoprim",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "3 days for suitable uncomplicated cystitis",
+    "adverse": "Rash, nausea, hyperkalaemia",
+    "contraindications": "Hypersensitivity; avoid in first-trimester pregnancy where possible",
+    "monitoring": "Susceptibility and clinical response; potassium and renal function in at-risk patients",
+    "source": "Therapeutic Guidelines: Urinary tract infections; Australian Medicines Handbook"
+   },
+   {
+    "drug": "oestriol",
+    "dose": "0.5 mg",
+    "route": "vaginal",
+    "frequency": "daily for 2 weeks, then twice weekly",
+    "duration": "Ongoing according to response and product instructions",
+    "adverse": "Local irritation or discharge",
+    "contraindications": "Unexplained vaginal bleeding; seek specialist advice with oestrogen-dependent cancer",
+    "monitoring": "Symptom response and any vaginal bleeding",
+    "source": "Australian Medicines Handbook; product information"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g, maximum 4 g daily",
+    "route": "oral",
+    "frequency": "up to four times daily",
+    "duration": "Short term as needed",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or regular alcohol use",
+    "monitoring": "Total dose from all products and pain response",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, new confusion, severe breathlessness or signs of shock.",
+    "Go to ED immediately for suspected pyelonephritis in pregnancy, fever with suspected obstruction, inability to retain fluids, markedly reduced urine output or severe uncontrolled pain."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening symptoms, persistent fever or poor response to treatment.",
+    "Review culture results and clinical progress within 48 hours; escalate if not improving.",
+    "Seek prompt assessment for visible haematuria or symptoms recurring soon after antibiotics."
+   ],
+   "green": [
+    "If stable, take treatment as prescribed, drink to thirst unless fluid-restricted, and attend the planned review.",
+    "Provide a urine sample before antibiotics for future suspected episodes where feasible, without delaying urgent care."
+   ]
+  },
+  "pearls": [
+   "Confirm whether episodes were culture-proven upper UTIs; a negative culture does not exclude infection if antibiotics were already started.",
+   "A fixed urine colony-count threshold should not override the clinical picture and laboratory interpretation.",
+   "Infected urinary obstruction is a urological emergency requiring antibiotics and drainage.",
+   "Nitrofurantoin does not achieve adequate kidney tissue concentrations for pyelonephritis.",
+   "Diabetes can predispose to recurrent infection; assess glycaemic control when clinically indicated.",
+   "Anaemia alone does not explain recurrent febrile urinary infection; investigate it on its own merits.",
+   "Do not routinely treat asymptomatic bacteriuria outside pregnancy or selected urological procedures.",
+   "D-mannose has insufficient evidence for routine prevention; individualise hydration and preventive measures."
+  ]
+ }
 }

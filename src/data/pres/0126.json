@@ -40,7 +40,7 @@
    }
   ],
   "call000": [
-   "Any symptoms present within a 24-hour window (Stroke Call)",
+   "Suspected acute stroke or TIA: call 000 immediately, even if symptoms have resolved. Document last known well; do not exclude emergency assessment because a reperfusion time window has elapsed.",
    "Sudden onset facial drooping, arm weakness, or speech difficulty (FAST)",
    "Sudden onset severe 'thunderclap' headache (suspected SAH)",
    "Decreased level of consciousness or seizure activity",
@@ -301,7 +301,7 @@
    "drug": "Aspirin",
    "class": "Antiplatelet",
    "indication": "Acute TIA/Stroke and long-term prevention",
-   "dose": "300mg chewed (acute), 100mg daily (long-term).",
+   "dose": "Do not give aspirin empirically during suspected acute stroke before brain imaging excludes haemorrhage. Acute antiplatelet initiation and timing are directed by the stroke team, including after reperfusion therapy. Long-term aspirin commonly 100 mg daily when indicated.",
    "sideEffects": "Dyspepsia, GI bleed, tinnitus.",
    "contraindications": "NSAID-exacerbated respiratory disease.",
    "interactions": "NSAIDs, Anticoagulants.",
@@ -476,7 +476,11 @@
   "RACGP Red Book (9th Ed): Preventive activities in general practice",
   "Australian Medicines Handbook (AMH) 2024",
   "Austroads Assessing Fitness to Drive, 2022",
-  "AFP: TIA management in general practice, 2017"
+  "AFP: TIA management in general practice, 2017",
+  "ACSQHC Australian Eliquis product information https://www.safetyandquality.gov.au/medicine-finder/eliquis (accessed 2026-12-16).",
+  "ACSQHC Australian Apexa product information https://www.safetyandquality.gov.au/medicine-finder/apexa (accessed 2026-12-16).",
+  "Stroke Foundation, What to do while you wait for an ambulance https://strokefoundation.org.au/about-stroke/learn/signs-of-stroke/what-to-do-while-you-wait-for-an-ambulance (accessed 2026-12-16).",
+  "Healthdirect Stroke https://www.healthdirect.gov.au/conditions/brain-diseases/stroke (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, i have had a suspected stroke or TIA.",
  "discriminators": [
@@ -743,9 +747,447 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Epileptic seizure; provoked seizure from sleep deprivation; polypharmacy; frailty-related causes · Less common: Medication/substance withdrawal; hypoglycaemia; electrolyte disturbance; atypical infection; multimorbidity",
    "clue": "Must not miss: Intracranial haemorrhage; encephalitis; brain tumour; status epilepticus; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Migraine Aura, Post-ictal state (Todd's Paralysis), Hypoglycaemia, Mitochondrial disorders (MELAS)",
+   "clue": "Ask about seizure, spreading symptoms and a maternal family history; check BGL. Acute focal deficits still require emergency stroke assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent or young adult",
+   "ddx": "Migraine Aura, Demyelinating disease (Multiple Sclerosis), Carotid or Vertebral Artery Dissection",
+   "clue": "Neck pain or Horner's syndrome, especially after minor neck trauma, raises concern for dissection; arrange urgent vascular imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Venous Sinus Thrombosis",
+   "clue": "Headache with focal deficits or seizure warrants urgent hospital assessment and consideration of CT or MR venography.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Giant Cell Arteritis, Subdural Haematoma, Atrial Fibrillation",
+   "clue": "Ask about temporal headache, jaw claudication, visual loss and falls; obtain urgent brain imaging and ECG. Suspected giant cell arteritis requires urgent treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact sport",
+   "ddx": "Carotid or Vertebral Artery Dissection, Subdural Haematoma",
+   "clue": "Ask about recent head or neck trauma; acute focal deficits require emergency brain and vascular imaging.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Time",
+    "q": "When was the person last definitely well, and when were symptoms first noticed?",
+    "why": "Determines eligibility for time-sensitive treatment."
+   },
+   {
+    "area": "Course",
+    "q": "Did symptoms start suddenly, spread gradually, fluctuate or resolve completely? At what times?",
+    "why": "Helps distinguish vascular events from mimics."
+   },
+   {
+    "area": "Motor",
+    "q": "Was there facial droop or weakness of an arm or leg, and which side?",
+    "why": "Identifies focal motor deficit."
+   },
+   {
+    "area": "Speech",
+    "q": "Was speech slurred, or was it difficult to find or understand words?",
+    "why": "Distinguishes dysarthria from aphasia."
+   },
+   {
+    "area": "Vision",
+    "q": "Was there vision loss in one eye, loss of part of the visual field, double vision or flashing lights?",
+    "why": "Localises symptoms and identifies vascular or migraine clues."
+   },
+   {
+    "area": "Posterior circulation",
+    "q": "Was there sudden vertigo, imbalance, difficulty walking, swallowing difficulty or double vision?",
+    "why": "Posterior circulation stroke may be FAST-negative."
+   },
+   {
+    "area": "Headache",
+    "q": "Was there a sudden severe headache, vomiting, neck stiffness or a new headache with the event?",
+    "why": "Raises concern for intracranial haemorrhage or another emergency."
+   },
+   {
+    "area": "Seizure",
+    "q": "Was there witnessed jerking, a blank spell, tongue injury, confusion afterwards or weakness following the event?",
+    "why": "Suggests seizure with post-ictal deficit."
+   },
+   {
+    "area": "Glucose",
+    "q": "Do you use insulin or a sulfonylurea, and was there a missed meal, sweating or a low glucose reading?",
+    "why": "Identifies possible hypoglycaemia."
+   },
+   {
+    "area": "Neck and trauma",
+    "q": "Was there recent head or neck injury, neck manipulation, or new unilateral neck pain?",
+    "why": "Raises concern for dissection or subdural bleeding."
+   },
+   {
+    "area": "Cardiac and previous events",
+    "q": "Have there been palpitations, atrial fibrillation, valve disease, prior stroke or brief similar episodes?",
+    "why": "Identifies potential embolic sources and recurrent TIA."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What anticoagulants, antiplatelets or other medicines do you take, and when was the last dose? Any recent cocaine or methamphetamine?",
+    "why": "Informs bleeding risk and emergency treatment."
+   },
+   {
+    "area": "Thrombosis and pregnancy",
+    "q": "Could you be pregnant or recently postpartum? Do you use oestrogen-containing contraception or have a history of thrombosis?",
+    "why": "Identifies relevant arterial and venous thrombotic risks."
+   },
+   {
+    "area": "Baseline and impact",
+    "q": "What is your usual mobility, communication and neurological function, and what can you no longer do?",
+    "why": "Establishes baseline disability and current functional change."
+   },
+   {
+    "area": "Giant cell arteritis",
+    "q": "If aged over 50, have you had new scalp tenderness, jaw pain when chewing or transient visual loss?",
+    "why": "Identifies a cause of potentially preventable blindness."
+   },
+   {
+    "area": "Nutrition and alcohol",
+    "q": "Have you had prolonged poor intake, vomiting or heavy alcohol use, with recent confusion or unsteadiness?",
+    "why": "Raises concern for thiamine deficiency."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are the neurological symptoms present now, or did they occur within the last 24 hours?",
+    "answers": [
+     {
+      "answer": "Yes, including symptoms that have resolved.",
+      "pointsTo": "Acute stroke or TIA",
+      "why": "Call 000 for urgent stroke assessment; do not wait for recurrence."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms appear suddenly or spread gradually over minutes?",
+    "answers": [
+     {
+      "answer": "Sudden loss of function.",
+      "pointsTo": "Stroke or TIA",
+      "why": "Abrupt focal deficits suggest vascular onset."
+     },
+     {
+      "answer": "Gradually spreading positive visual or sensory symptoms.",
+      "pointsTo": "Migraine aura",
+      "why": "A typical aura spreads progressively, although a first or unusual event still needs urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was a seizure witnessed before the weakness?",
+    "answers": [
+     {
+      "answer": "Yes, followed by a temporary focal deficit.",
+      "pointsTo": "Todd paralysis",
+      "why": "Post-ictal weakness can mimic stroke; seizure does not exclude stroke."
+     }
+    ]
+   },
+   {
+    "q": "Was there new unilateral neck pain or recent neck trauma?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Cervical artery dissection",
+      "why": "Dissection can cause cerebral ischaemia."
+     }
+    ]
+   },
+   {
+    "q": "Was there jaw claudication or transient monocular visual loss?",
+    "answers": [
+     {
+      "answer": "Yes, particularly in a person over 50.",
+      "pointsTo": "Giant cell arteritis",
+      "why": "Immediate treatment can prevent permanent visual loss."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Identify a rapidly reversible stroke mimic without delaying ambulance transfer.",
+    "positive": "Low glucose supports hypoglycaemia.",
+    "changes": "Treat immediately and reassess; persistent focal deficits still require stroke assessment."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Urgently distinguish haemorrhage from suspected ischaemia and assess other structural causes.",
+    "positive": "Acute intracranial blood is typically hyperdense.",
+    "changes": "Haemorrhage changes antithrombotic and specialist management; an early normal CT does not exclude ischaemic stroke."
+   },
+   {
+    "test": "CT angiography of head and neck",
+    "why": "Assess for large-vessel occlusion, stenosis or dissection when indicated.",
+    "positive": "Arterial occlusion, focal stenosis or dissection flap.",
+    "changes": "May identify candidates for thrombectomy or urgent vascular management."
+   },
+   {
+    "test": "MRI brain with diffusion-weighted imaging",
+    "why": "Identify acute infarction when clinically indicated.",
+    "positive": "Restricted diffusion in an acute ischaemic lesion.",
+    "changes": "Supports infarction and localisation; a negative study does not alone exclude TIA."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Identify atrial fibrillation as a potential embolic source.",
+    "positive": "Irregularly irregular rhythm without discrete P waves.",
+    "changes": "Prompts assessment for anticoagulation after stroke type and timing are established."
+   },
+   {
+    "test": "FBC, electrolytes, renal function and coagulation studies",
+    "why": "Assess treatment safety, mimics and bleeding risk, including anticoagulant exposure.",
+    "positive": "For example, thrombocytopenia, significant electrolyte disturbance or elevated INR.",
+    "changes": "May alter acute treatment and medicine selection; do not delay transfer to obtain results."
+   },
+   {
+    "test": "ESR and CRP when giant cell arteritis is suspected",
+    "why": "Support assessment of suspected giant cell arteritis.",
+    "positive": "Elevated inflammatory markers support the diagnosis.",
+    "changes": "Urgent steroids and specialist assessment should not wait for results or biopsy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute ischaemic stroke",
+    "features": "Sudden focal weakness, aphasia, visual loss or ataxia persisting at assessment.",
+    "discriminator": "Abrupt negative neurological symptoms localise to an arterial territory.",
+    "tests": "Non-contrast CT brain; CT angiography; MRI diffusion imaging when indicated.",
+    "expected": "CT may be initially normal; vessel occlusion or restricted diffusion may demonstrate ischaemia.",
+    "management": "Hospital stroke team assesses for reperfusion; aspirin 300 mg orally after haemorrhage is excluded and swallowing is safe, unless contraindicated or the reperfusion plan requires otherwise.",
+    "disposition": "Call 000 immediately for stroke-capable ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Transient ischaemic attack",
+    "features": "Sudden focal weakness, speech disturbance or monocular visual loss that has completely resolved.",
+    "discriminator": "A transient focal vascular syndrome without evidence of acute infarction; duration alone does not establish the diagnosis.",
+    "tests": "Urgent brain and vascular imaging; ECG.",
+    "expected": "MRI may show no acute infarct; vascular imaging may reveal a relevant stenosis.",
+    "management": "Urgent stroke assessment; aspirin 300 mg orally after haemorrhage is excluded, if appropriate and swallowing is safe.",
+    "disposition": "If within 24 hours, call 000 even if resolved; otherwise arrange urgent same-day specialist or ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Migraine with aura",
+    "features": "Recurrent stereotyped spreading visual scintillations or tingling, sometimes followed by headache.",
+    "discriminator": "Positive symptoms typically develop and spread over minutes rather than starting all at once.",
+    "tests": "Clinical diagnosis – no routine investigations required for established typical aura.",
+    "expected": "Typical recurrent aura with normal examination between episodes.",
+    "management": "For a confirmed attack, paracetamol 1 g orally as needed, up to four times daily, if appropriate.",
+    "disposition": "New, atypical or persistent focal symptoms: emergency stroke assessment; established typical aura: GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-ictal Todd paralysis",
+    "features": "Transient focal weakness following a witnessed focal or generalised seizure.",
+    "discriminator": "Witnessed seizure and post-ictal confusion precede the weakness.",
+    "tests": "Clinical assessment; brain imaging and EEG as directed by the treating team.",
+    "expected": "EEG may show epileptiform activity; imaging assesses an underlying lesion.",
+    "management": "Protect from injury, time any seizure and manage prolonged seizures according to emergency protocol.",
+    "disposition": "Call 000 for a first seizure, prolonged seizure or new focal deficit; urgent neurology assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional neurological disorder",
+    "features": "Weakness or sensory symptoms with demonstrable internal inconsistency on examination.",
+    "discriminator": "A positive Hoover sign may support functional leg weakness; diagnosis is not based solely on normal imaging.",
+    "tests": "Clinical diagnosis based on positive examination signs after appropriate assessment.",
+    "expected": "Inconsistency between voluntary and automatic movement.",
+    "management": "Explain the positive findings non-judgementally and arrange condition-specific neurological rehabilitation.",
+    "disposition": "Acute new focal symptoms require emergency stroke assessment first; otherwise neurology and GP follow-up within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bell palsy",
+    "features": "Unilateral weakness of the upper and lower face, often with impaired eye closure.",
+    "discriminator": "An isolated peripheral facial palsy involves the forehead; other neurological deficits are not typical.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical presentation.",
+    "expected": "Unilateral lower motor neuron facial weakness without other focal neurological findings.",
+    "management": "Protect the eye with lubricants and closure at night; consider prednisolone promptly in a confirmed typical case.",
+    "disposition": "Review eye protection and recovery with GP within 1 week; urgent ED assessment if other neurological deficits or stroke concern."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intracranial tumour",
+    "features": "Progressive focal deficit, new seizures or headache that worsens over time.",
+    "discriminator": "Gradual progression or recurrent seizures suggests a mass lesion.",
+    "tests": "MRI brain with contrast, or CT brain initially if urgent.",
+    "expected": "Focal mass, sometimes with surrounding oedema or mass effect.",
+    "management": "Specialist-directed treatment according to tumour type; manage seizures if present.",
+    "disposition": "Urgent ED for rapidly progressive deficit, reduced consciousness or raised intracranial pressure; otherwise urgent neurology or neurosurgery referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Subdural haematoma",
+    "features": "Headache, fluctuating cognition or focal weakness after head injury, particularly with anticoagulant use.",
+    "discriminator": "Delayed or fluctuating symptoms after trauma suggest subdural bleeding.",
+    "tests": "Non-contrast CT brain.",
+    "expected": "Crescent-shaped extra-axial blood collection.",
+    "management": "Hospital assessment for anticoagulant reversal and possible surgical evacuation.",
+    "disposition": "Immediate ED transfer; call 000 for acute neurological symptoms or reduced consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracerebral haemorrhage",
+    "features": "Sudden focal deficit, sometimes with headache, vomiting or reduced consciousness.",
+    "discriminator": "Clinical findings cannot reliably distinguish haemorrhage from ischaemia.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Acute intraparenchymal hyperdense blood.",
+    "management": "Do not give antiplatelets; hospital team manages blood pressure, anticoagulant reversal and neurosurgical needs.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion or focal weakness, especially with insulin or sulfonylurea use.",
+    "discriminator": "Low measured glucose with improvement after correction supports the diagnosis.",
+    "tests": "Immediate point-of-care blood glucose.",
+    "expected": "Low blood glucose.",
+    "management": "If awake and able to swallow safely, give 15 g rapid-acting oral carbohydrate and recheck glucose; otherwise give parenteral glucose or glucagon according to emergency protocol.",
+    "disposition": "Call 000 for impaired consciousness, unsafe swallow, persistent deficit or recurrent hypoglycaemia; review the cause and medicines urgently."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical artery dissection",
+    "features": "Unilateral head or neck pain with focal neurological symptoms, sometimes after minor neck trauma.",
+    "discriminator": "Painful partial Horner syndrome or a history of neck injury is suggestive.",
+    "tests": "CT angiography or MR angiography of the head and neck.",
+    "expected": "Arterial narrowing, occlusion or an intimal flap.",
+    "management": "Hospital stroke specialist determines antithrombotic treatment after imaging.",
+    "disposition": "Call 000 for acute neurological symptoms; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "New temporal headache, scalp tenderness, jaw claudication or visual disturbance in a person usually over 50.",
+    "discriminator": "Jaw claudication with transient monocular vision loss strongly raises suspicion.",
+    "tests": "ESR and CRP; temporal artery ultrasound or biopsy arranged urgently.",
+    "expected": "Inflammatory markers are often elevated; imaging or biopsy may show temporal artery inflammation.",
+    "management": "Start systemic corticosteroids immediately on strong suspicion; urgent hospital-directed treatment is required for visual symptoms.",
+    "disposition": "Same-day ED and ophthalmology assessment for visual symptoms; otherwise same-day specialist assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cerebral venous sinus thrombosis",
+    "features": "Persistent or progressive headache, seizures, focal deficit or papilloedema, particularly postpartum or with thrombophilia.",
+    "discriminator": "Headache with seizures and venous thrombotic risk factors suggests venous rather than arterial pathology.",
+    "tests": "CT venography or MR venography.",
+    "expected": "Absent flow or filling defect in a cerebral venous sinus.",
+    "management": "Hospital specialist-directed anticoagulation and seizure management.",
+    "disposition": "Urgent ED assessment; call 000 for acute deficit, seizure or reduced consciousness."
+   },
+   {
+    "tier": "rare",
+    "condition": "MELAS",
+    "features": "Recurrent stroke-like episodes, seizures and migraine-like headache, often with hearing loss or diabetes.",
+    "discriminator": "Episodes may not follow a single arterial territory and may occur at a young age.",
+    "tests": "MRI brain and specialist-directed mitochondrial genetic testing.",
+    "expected": "Stroke-like lesions crossing arterial territories; a pathogenic mitochondrial variant may be identified.",
+    "management": "Specialist-directed seizure and metabolic management; avoid valproate when a mitochondrial disorder is suspected until specialist advice.",
+    "disposition": "Acute episode: ED; refer urgently to neurology or a metabolic specialist."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait ataxia or ophthalmoplegia in a person with malnutrition, prolonged vomiting or heavy alcohol use.",
+    "discriminator": "Ocular signs and ataxia in a nutritionally vulnerable person suggest thiamine deficiency; the full triad is often absent.",
+    "tests": "Clinical diagnosis – do not wait for investigations before treatment.",
+    "expected": "Compatible neurological findings and nutritional risk; MRI may show characteristic symmetric lesions.",
+    "management": "Give urgent parenteral thiamine according to the local hospital protocol.",
+    "disposition": "Immediate ED transfer for parenteral treatment and assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "aspirin",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "Initial dose for confirmed or strongly suspected ischaemic stroke/TIA after haemorrhage is excluded, when appropriate",
+    "adverse": "Bleeding, dyspepsia, hypersensitivity",
+    "contraindications": "Active bleeding, intracranial haemorrhage or serious aspirin hypersensitivity",
+    "monitoring": "Bleeding and swallowing safety; coordinate with the stroke team.",
+    "source": "Stroke Foundation Clinical Guidelines for Stroke Management"
+   },
+   {
+    "drug": "clopidogrel",
+    "dose": "75 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term secondary prevention when selected by the treating team",
+    "adverse": "Bleeding, bruising, diarrhoea",
+    "contraindications": "Active pathological bleeding or hypersensitivity",
+    "monitoring": "Bleeding and adherence; review interacting medicines.",
+    "source": "Australian Medicines Handbook; Stroke Foundation Clinical Guidelines for Stroke Management"
+   },
+   {
+    "drug": "atorvastatin",
+    "dose": "40–80 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term after ischaemic stroke or TIA when indicated",
+    "adverse": "Myalgia, elevated liver enzymes",
+    "contraindications": "Active liver disease or pregnancy",
+    "monitoring": "Lipid response, liver function and muscle symptoms.",
+    "source": "Australian Medicines Handbook; Stroke Foundation Clinical Guidelines for Stroke Management"
+   },
+   {
+    "drug": "apixaban",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Long-term for eligible non-valvular atrial fibrillation",
+    "adverse": "Bleeding",
+    "contraindications": "Active clinically significant bleeding; mechanical heart valve",
+    "monitoring": "Renal function, bleeding, interactions and dose-reduction criteria; stroke team determines initiation timing.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for new or recurrent facial droop, weakness, speech or vision disturbance, sudden severe vertigo with imbalance, or sudden severe headache—even if symptoms resolve.",
+    "Do not drive the patient to hospital or delay ambulance transfer for GP investigations.",
+    "Keep the person nil by mouth until swallowing safety is established, except for necessary hypoglycaemia treatment when safe."
+   ],
+   "amber": [
+    "A suspected TIA more than 24 hours ago still needs urgent assessment; do not use a low ABCD2 score to defer referral.",
+    "After discharge, seek urgent advice for bleeding, medicine intolerance or worsening function."
+   ],
+   "green": [
+    "Arrange GP review within 7 days of discharge to reconcile medicines, check recovery and confirm specialist and rehabilitation follow-up.",
+    "If symptoms recur, call 000 rather than waiting for the planned review."
+   ]
+  },
+  "pearls": [
+   "Record last known well and anticoagulant use; neither a normal early CT nor a negative FAST assessment excludes stroke.",
+   "Check glucose immediately, but do not delay emergency transfer.",
+   "The existing sheet contains conflicting aspirin instructions: coordinate with the stroke service and exclude haemorrhage before antiplatelet treatment.",
+   "Short-term dual antiplatelet therapy is for selected patients after specialist assessment, not every suspected TIA.",
+   "Thrombectomy and thrombolysis eligibility depend on imaging, timing and individual factors; the hospital stroke team decides.",
+   "A seizure at onset or a low glucose reading does not by itself exclude a concurrent stroke."
+  ]
+ }
 }

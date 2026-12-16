@@ -601,5 +601,318 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Identity and safety",
+    "q": "Can you confirm your full name, date of birth and address? Where are you now, and what number can I call back?",
+    "why": "Confirms identity and enables emergency assistance or reconnection."
+   },
+   {
+    "area": "Privacy and access",
+    "q": "Is it safe and private to talk, and would you like an interpreter or support person?",
+    "why": "Supports confidential, accessible communication."
+   },
+   {
+    "area": "Reason for testing",
+    "q": "What were you told the test was looking for, and what do you understand about the result?",
+    "why": "Connects the report to the original clinical question."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Have the symptoms that prompted testing changed since the sample or scan? When did any change begin?",
+    "why": "Identifies evolving disease despite an earlier result."
+   },
+   {
+    "area": "Character and location",
+    "q": "Where are the symptoms, what do they feel like, and are they in the area investigated?",
+    "why": "Helps distinguish a relevant finding from an incidental one."
+   },
+   {
+    "area": "Triggers and treatment",
+    "q": "What brings the symptoms on or relieves them, and has any treatment helped?",
+    "why": "Clarifies the clinical problem and response to treatment."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Do you currently have severe chest pain or breathlessness, collapse, new weakness, confusion or uncontrolled bleeding?",
+    "why": "Identifies immediate danger requiring emergency care."
+   },
+   {
+    "area": "Associated features",
+    "q": "Have you developed fever, weight loss, bleeding, urinary changes or other new symptoms relevant to the result?",
+    "why": "Identifies associated illness and changes urgency."
+   },
+   {
+    "area": "Previous results",
+    "q": "Have you had a similar result or scan before, and were any follow-up tests recommended?",
+    "why": "Distinguishes a new change from a stable finding."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, pharmacy products and supplements do you take, including biotin, and have any recently changed?",
+    "why": "Identifies medicine effects and possible assay interference."
+   },
+   {
+    "area": "Collection conditions",
+    "q": "Were you unwell, dehydrated or exercising heavily before the test? Were there collection difficulties or possible contamination?",
+    "why": "Identifies factors that can alter or invalidate a result."
+   },
+   {
+    "area": "Relevant risks",
+    "q": "Is pregnancy possible, or do you have relevant family history, immunosuppression or exposure risks?",
+    "why": "Changes interpretation and the investigation pathway."
+   },
+   {
+    "area": "Impact and coping",
+    "q": "How are the symptoms and the result affecting daily activities and mood? Are you worried about your immediate safety?",
+    "why": "Assesses function, distress and possible self-harm risk."
+   },
+   {
+    "area": "Follow-through",
+    "q": "What might make a repeat test or appointment difficult, and how would you prefer to receive the written plan?",
+    "why": "Identifies transport, cost, communication and access barriers."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you experiencing severe breathlessness, chest pain, collapse or uncontrolled bleeding now?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible immediate emergency",
+      "why": "Call 000; do not delay for video or repeat testing."
+     }
+    ]
+   },
+   {
+    "q": "Does the finding explain why the test was ordered?",
+    "answers": [
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Possible incidental finding or unanswered clinical question",
+      "why": "Both the finding and the original symptoms need an explicit plan."
+     }
+    ]
+   },
+   {
+    "q": "Is this result unexpected compared with previous results or how you feel?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "True change, sample problem or assay interference",
+      "why": "Compare reports and collection conditions; seek laboratory advice without delaying urgent care."
+     }
+    ]
+   },
+   {
+    "q": "What do you understand will happen next?",
+    "answers": [
+     {
+      "answer": "Unable to describe the plan",
+      "pointsTo": "Communication or access barrier",
+      "why": "Clarify using teach-back, arrange support and document ownership."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original complete report and identifiers",
+    "why": "Confirm the patient, test, collection date, report status and original clinical question.",
+    "positive": "Identifier mismatch, preliminary status or an outstanding component.",
+    "changes": "Contact the laboratory or imaging service, prevent action on an unverified report and track the correct or final result."
+   },
+   {
+    "test": "Comparison with previous results and laboratory comments",
+    "why": "Distinguish a significant trend from stable variation or a collection issue.",
+    "positive": "A substantial change from baseline or a comment indicating haemolysis or interference.",
+    "changes": "Adjust urgency and discuss targeted repeat testing with the laboratory where appropriate."
+   },
+   {
+    "test": "HbA1c when clinically appropriate",
+    "why": "Investigate possible diabetes using an appropriate assay.",
+    "positive": "At least 48 mmol/mol (6.5%); confirm on another day if asymptomatic.",
+    "changes": "Arrange diabetes assessment if confirmed; use another diagnostic approach when HbA1c is unreliable."
+   },
+   {
+    "test": "Renal function and urine albumin-to-creatinine ratio",
+    "why": "Assess suspected kidney damage and compare with previous results.",
+    "positive": "Persistently reduced eGFR or albuminuria for at least 3 months.",
+    "changes": "Assess CKD complications and progression risk; act sooner for suspected acute kidney injury."
+   },
+   {
+    "test": "Complete imaging report",
+    "why": "Identify the finding, certainty, comparison studies and radiologist's recommendation.",
+    "positive": "An acute pulmonary embolus, suspicious lesion or recommendation for further imaging.",
+    "changes": "Escalate an emergency immediately or arrange and track the recommended diagnostic pathway."
+   },
+   {
+    "test": "Targeted repeat or confirmatory test",
+    "why": "Resolve a clinically appropriate uncertainty or suspected interference.",
+    "positive": "The abnormality persists under suitable collection conditions or is confirmed by an alternative method.",
+    "changes": "Supports further disease-specific assessment; never delay emergency action for a routine repeat."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal biological or measurement variation",
+    "features": "A well patient has an isolated borderline result with no meaningful change from previous values.",
+    "discriminator": "The result remains compatible with the clinical question and laboratory reference interval.",
+    "tests": "Review the original report and prior results.",
+    "expected": "Normal or stable findings without a clinically significant trend.",
+    "management": "Explain the result and its limitations; no medicine is needed solely for result communication.",
+    "disposition": "GP review if symptoms persist or change; agree on any screening or repeat-test date."
+   },
+   {
+    "tier": "common",
+    "condition": "Haemolysed specimen",
+    "features": "An unexpected blood result follows a difficult collection or is inconsistent with the patient's condition.",
+    "discriminator": "The laboratory identifies haemolysis, which can falsely elevate potassium.",
+    "tests": "Review the haemolysis comment and repeat potassium with a carefully collected specimen if appropriate.",
+    "expected": "Haemolysis reported on the original sample; repeat potassium may be normal.",
+    "management": "Discuss interpretation with the laboratory; do not assume a critical potassium result is spurious.",
+    "disposition": "Immediate emergency assessment for a critical result or concerning symptoms; otherwise arrange repeat and GP review promptly."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic kidney disease",
+    "features": "Previously documented reduced kidney function or albuminuria persists over time.",
+    "discriminator": "Kidney damage is present for at least 3 months, rather than representing an isolated acute change.",
+    "tests": "Compare serial eGFR and urine albumin-to-creatinine ratio.",
+    "expected": "Persistently reduced eGFR or albuminuria for at least 3 months.",
+    "management": "Assess progression risk, blood pressure and medicines; manage cardiovascular risk and the underlying cause.",
+    "disposition": "Arrange GP review of results and monitoring plan; refer to nephrology according to severity and progression. Suspected acute kidney injury needs more urgent assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Incidental adrenal lesion",
+    "features": "An adrenal lesion is reported on imaging performed for an unrelated indication.",
+    "discriminator": "The lesion is anatomically separate from the original symptom but may be hormonally active or require malignancy assessment.",
+    "tests": "Review the imaging report and arrange adrenal imaging or hormonal assessment as recommended.",
+    "expected": "An adrenal lesion with reported size and imaging characteristics; hormone tests may identify excess secretion.",
+    "management": "Explain uncertainty and follow the radiologist's and endocrine recommendations; do not treat solely on the word 'incidental'.",
+    "disposition": "GP review promptly to organise work-up; refer to endocrinology according to imaging and biochemical findings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Newly identified diabetes",
+    "features": "Elevated glucose or HbA1c may be found during investigation of thirst, polyuria or an unrelated problem.",
+    "discriminator": "A diagnostic result is confirmed when required and interpreted in the context of factors affecting HbA1c.",
+    "tests": "HbA1c or plasma glucose using the appropriate diagnostic pathway.",
+    "expected": "HbA1c at least 48 mmol/mol (6.5%); repeat on another day if asymptomatic.",
+    "management": "After confirmation, assess diabetes type, symptoms and complications; agree on a disease-specific treatment and education plan.",
+    "disposition": "Prompt GP review; immediate ED assessment if acutely unwell with suspected hyperglycaemic emergency."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary haemochromatosis",
+    "features": "Persistently elevated transferrin saturation and ferritin, sometimes with a family history or liver abnormalities.",
+    "discriminator": "An elevated ferritin alone is not diagnostic because inflammation and liver disease can also increase it.",
+    "tests": "Repeat iron studies and consider HFE testing when clinically indicated.",
+    "expected": "Persistent raised transferrin saturation with a relevant HFE genotype when present.",
+    "management": "Assess iron overload and liver involvement; arrange specialist-guided venesection when indicated.",
+    "disposition": "GP review after confirmatory results; refer to gastroenterology or haematology according to iron overload and local pathways."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wrong-patient specimen or report",
+    "features": "Identifiers or collection details do not match, or a result is profoundly inconsistent with the patient's history.",
+    "discriminator": "The discrepancy is confirmed by the laboratory or imaging service rather than assumed from the result alone.",
+    "tests": "Check three patient identifiers, collection details and specimen or report provenance with the service.",
+    "expected": "A confirmed identifier or provenance discrepancy.",
+    "management": "Do not make non-emergency treatment decisions from an unverified report; notify the service and follow the incident process.",
+    "disposition": "Escalate immediately to the responsible clinician and service; obtain and track the correct result, while managing any immediate clinical risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "An imaging report identifies pulmonary embolus, sometimes unexpectedly; breathlessness, pleuritic pain or collapse may be present.",
+    "discriminator": "The report identifies a clot in a pulmonary artery.",
+    "tests": "Review the diagnostic imaging report and assess current symptoms.",
+    "expected": "Pulmonary arterial filling defect reported on CT pulmonary angiography or other diagnostic imaging.",
+    "management": "Contact the patient immediately and arrange emergency assessment; hand over the report without waiting for video.",
+    "disposition": "Call 000 for severe symptoms or instability; otherwise arrange immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suspected lung cancer",
+    "features": "Imaging describes a suspicious lung mass or nodule; weight loss, haemoptysis or cough may be present.",
+    "discriminator": "A suspicious imaging appearance warrants work-up but does not establish cancer without diagnostic confirmation.",
+    "tests": "Review the full imaging report and recommended diagnostic investigation.",
+    "expected": "A suspicious pulmonary lesion with radiologist-recommended further assessment.",
+    "management": "Explain the finding and uncertainty; arrange recommended imaging or tissue diagnosis through the appropriate pathway.",
+    "disposition": "Prompt urgent referral to a respiratory or rapid-access diagnostic service; track acknowledgement and appointment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate self-harm risk",
+    "features": "During distressing result disclosure, the patient expresses suicidal intent, a plan or inability to remain safe.",
+    "discriminator": "Current intent, access to means and immediate safety determine urgency.",
+    "tests": "Clinical assessment of suicide risk; no routine pathology investigation establishes immediate risk.",
+    "expected": "Expressed intent, plan, access to means or inability to maintain safety.",
+    "management": "Remain engaged, involve emergency support and a trusted person with consent where feasible, and arrange immediate assessment.",
+    "disposition": "Call 000 or the local mental health crisis service for imminent risk; confirm handover."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Biotin immunoassay interference",
+    "features": "A result is discordant with symptoms or previous tests in a patient taking a biotin-containing supplement.",
+    "discriminator": "Interference depends on the assay and can produce falsely high or low results.",
+    "tests": "Discuss the assay and supplement use with the laboratory; repeat or use an alternative method if advised.",
+    "expected": "A substantially different result after interference is addressed or with an unaffected method.",
+    "management": "Avoid disease-specific treatment based solely on the suspect result; follow laboratory advice about repeat collection.",
+    "disposition": "Arrange GP review of the verified result; do not delay emergency care if the patient is unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Early appendicitis despite non-diagnostic imaging",
+    "features": "Abdominal pain progresses or localises to the right lower abdomen despite an initially non-diagnostic scan.",
+    "discriminator": "A non-visualised appendix on ultrasound does not exclude appendicitis.",
+    "tests": "Urgent clinical reassessment; further imaging or surgical assessment as clinically indicated.",
+    "expected": "Evolving right lower abdominal tenderness or subsequent imaging evidence of appendiceal inflammation.",
+    "management": "Arrange in-person assessment rather than reassuring solely from the earlier report.",
+    "disposition": "Same-day ED or surgical assessment for worsening or localising pain, fever or concerning examination findings."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain or breathlessness, collapse, new focal neurological deficit, uncontrolled bleeding or imminent self-harm risk.",
+    "Act immediately on critical results; do not wait for video, secure messaging or routine repeat testing."
+   ],
+   "amber": [
+    "Seek urgent assessment for worsening symptoms, inability to manage at home or an urgent result without an agreed care pathway.",
+    "If a referral or repeat test has not been arranged by the agreed date, contact the practice that day."
+   ],
+   "green": [
+    "For a stable result, agree on a dated review or screening interval and who is responsible.",
+    "Reassess persistent symptoms even when the initial result is normal."
+   ]
+  },
+  "pearls": [
+   "Verify identity, location, callback number, privacy and consent before discussing results.",
+   "A preliminary or missing result requires a named reviewer and tracking until the final report is communicated and actioned.",
+   "For failed contact, escalate attempts proportionate to risk under local policy and document them.",
+   "Use teach-back and send an agreed secure written summary; record the result, uncertainty, actions, owner and due dates.",
+   "Consult RACGP standards, local critical-result pathways and current disease-specific Australian guidance when planning care."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "child",
+   "ddx": "Normal result or expected biological variation",
+   "clue": "Interpret results using age-specific reference intervals.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "pregnancy/postpartum",
+   "ddx": "Normal result or expected biological variation, Critical laboratory abnormality or an unexpected pulmonary embolism requiring immediate action",
+   "clue": "Use pregnancy- or postpartum-specific reference intervals; urgently assess an unexpected pulmonary embolism.",
+   "kind": "age-sex"
+  }
  ]
 }

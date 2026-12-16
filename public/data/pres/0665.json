@@ -670,6 +670,339 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Are you seeking treatment advice, a fitness opinion, a new certificate, or advice about a change since your last medical?",
+    "why": "Separates clinical care from regulatory certification."
+   },
+   {
+    "area": "Privileges",
+    "q": "What aviation role, licence and medical certificate class do you hold or need, and when is your next duty?",
+    "why": "Determines the relevant pathway and immediate safety implications."
+   },
+   {
+    "area": "Operations",
+    "q": "What aircraft and operations do you undertake, including passengers, single-pilot duties and night flying?",
+    "why": "Identifies safety-sensitive tasks and possible certification restrictions."
+   },
+   {
+    "area": "Course",
+    "q": "What health changes, admissions or operations have occurred since your last aviation medical, and when did they start?",
+    "why": "Establishes stability and whether notification advice is needed."
+   },
+   {
+    "area": "Incapacitation",
+    "q": "Have you had a blackout, seizure, unexplained collapse, chest pain or sudden weakness, including during flight?",
+    "why": "Identifies potentially sudden incapacitation requiring urgent assessment."
+   },
+   {
+    "area": "Cardiorespiratory",
+    "q": "Have palpitations, breathlessness or wheeze occurred at rest, with exertion or at altitude, and how long did they last?",
+    "why": "Characterises possible arrhythmia, ischaemia or respiratory disease."
+   },
+   {
+    "area": "Sleep and fatigue",
+    "q": "Do you snore, stop breathing in sleep, wake unrefreshed or struggle to stay awake during duty?",
+    "why": "Identifies possible sleep apnoea or fatigue-related impairment."
+   },
+   {
+    "area": "Vision",
+    "q": "Have you noticed difficulty reading instruments, seeing at night, distinguishing signal colours or a sudden change in one eye?",
+    "why": "Identifies visual impairment relevant to aviation tasks."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "Have low mood, anxiety, concentration problems or thoughts of self-harm affected your work or daily life?",
+    "why": "Assesses clinical severity and immediate safety needs."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, over-the-counter and complementary medicines do you take, including recent changes, sleep aids and antihistamines? Have any caused drowsiness or dizziness?",
+    "why": "Detects potentially impairing treatment and adverse effects."
+   },
+   {
+    "area": "Alcohol and other substances",
+    "q": "How much alcohol do you drink, when was your last drink before duty, and do you use cannabis, stimulants or other drugs?",
+    "why": "Identifies intoxication, residual impairment and substance-related harm."
+   },
+   {
+    "area": "Impact and support",
+    "q": "Have symptoms or treatment affected your performance or caused you to stop flying, and what help do you need to contact a DAME or CASA?",
+    "why": "Assesses functional impact and barriers to safe follow-up."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Do you need a clinical opinion or an aviation medical certificate?",
+    "answers": [
+     {
+      "answer": "Clinical advice",
+      "pointsTo": "GP assessment and treatment",
+      "why": "A clinical opinion alone does not confer aviation privileges."
+     },
+     {
+      "answer": "Formal certificate",
+      "pointsTo": "Relevant CASA medical pathway and DAME",
+      "why": "Certification depends on the certificate class and CASA requirements."
+     },
+     {
+      "answer": "Basic Class 2",
+      "pointsTo": "Check CASA eligibility and GP assessment pathway",
+      "why": "A GP assessment is part of the process; it is not unrestricted certification."
+     }
+    ]
+   },
+   {
+    "q": "Is there a new condition or treatment that could impair safe duty?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Stop safety-sensitive duty; assess clinically and contact DAME or CASA",
+      "why": "A current certificate does not establish fitness during an impairing illness or treatment."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Routine clinical care and applicable certification review",
+      "why": "Further investigations should be clinically or regulatorily indicated."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Evaluate palpitations, syncope or suspected arrhythmia.",
+    "positive": "Atrial fibrillation shows an irregular rhythm without discrete P waves.",
+    "changes": "Promptly assess symptoms, treat as indicated and arrange aviation medical review; a normal ECG does not exclude intermittent arrhythmia."
+   },
+   {
+    "test": "Ambulatory blood pressure monitoring",
+    "why": "Confirm persistently elevated clinic blood pressure.",
+    "positive": "Elevated average out-of-office blood pressure supports hypertension.",
+    "changes": "Guides cardiovascular risk management and treatment."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Assess suspected obstructive sleep apnoea with snoring, witnessed apnoeas or daytime sleepiness.",
+    "positive": "Recurrent obstructive respiratory events during sleep.",
+    "changes": "Guides treatment and assessment of treatment effectiveness."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Investigate symptoms or risk of diabetes and monitor established diabetes.",
+    "positive": "An elevated result supports diabetes when interpreted using diagnostic criteria and confirmation requirements.",
+    "changes": "Guides treatment and assessment of hypoglycaemia risk."
+   },
+   {
+    "test": "Visual acuity and refraction",
+    "why": "Evaluate difficulty seeing instruments or distant objects.",
+    "positive": "Reduced acuity that improves with appropriate refraction supports refractive error.",
+    "changes": "Guides optical correction and any formal aviation vision assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Correctable refractive error",
+    "features": "Blurred distance or near vision that improves with lenses.",
+    "discriminator": "Improvement with pinhole or refraction distinguishes optical blur from some ocular pathology.",
+    "tests": "Distance and near visual acuity; optometry refraction.",
+    "expected": "Reduced uncorrected acuity improves with appropriate lenses.",
+    "management": "Prescribe appropriate spectacles or contact lenses.",
+    "disposition": "Routine optometry and GP review after correction; DAME assesses applicable vision standards."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypertension",
+    "features": "Repeated elevated blood pressure, often without symptoms.",
+    "discriminator": "Persistently elevated out-of-office readings support sustained hypertension.",
+    "tests": "Validated home or ambulatory blood pressure monitoring.",
+    "expected": "Elevated average blood pressure outside the clinic.",
+    "management": "Lifestyle measures; consider perindopril 2.5–5 mg orally once daily when indicated.",
+    "disposition": "GP review within 2–4 weeks after treatment initiation; DAME review if relevant to certification."
+   },
+   {
+    "tier": "common",
+    "condition": "Seasonal allergic rhinitis",
+    "features": "Seasonal sneezing, nasal itching and watery rhinorrhoea.",
+    "discriminator": "Itching and exposure-related recurrence favour allergy.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic seasonal symptoms and nasal findings.",
+    "management": "Allergen avoidance and loratadine 10 mg orally once daily if appropriate; assess individual sedation before duty.",
+    "disposition": "GP review in 2–4 weeks if not controlled; discuss impairing symptoms or medicines with DAME."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma",
+    "features": "Variable wheeze, cough and chest tightness, often triggered by exercise or allergens.",
+    "discriminator": "Variable symptoms with reversible airflow limitation support asthma.",
+    "tests": "Spirometry with bronchodilator response when indicated.",
+    "expected": "Obstruction with significant bronchodilator reversibility supports the diagnosis.",
+    "management": "Provide an inhaled corticosteroid-containing regimen and an asthma action plan tailored to severity.",
+    "disposition": "GP review within 2–4 weeks after treatment change; ED for severe attack. DAME review if symptoms impair duty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with sleep, energy or concentration changes.",
+    "discriminator": "Symptoms persist beyond an isolated stressful shift and impair functioning.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment establishes symptom pattern, impairment and suicide risk.",
+    "management": "Offer psychological treatment and consider sertraline 50 mg orally once daily when clinically appropriate; discuss aviation implications before duty.",
+    "disposition": "GP review within 1–2 weeks after starting treatment; urgent mental health assessment for significant suicide risk; DAME review before return to duty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-bariatric surgery nutritional deficiency",
+    "features": "Fatigue, paraesthesia or anaemia after bariatric surgery.",
+    "discriminator": "Prior bariatric procedure with inadequate supplementation or follow-up raises suspicion of deficiency.",
+    "tests": "Full blood count, ferritin and vitamin B12, guided by procedure and symptoms.",
+    "expected": "Anaemia or low nutrient levels if deficiency is present.",
+    "management": "Replace the identified deficiency and provide procedure-specific nutritional follow-up.",
+    "disposition": "GP review within 2–4 weeks; refer to bariatric team or dietitian. Discuss post-operative fitness with DAME."
+   },
+   {
+    "tier": "rare",
+    "condition": "Monocular vision",
+    "features": "Loss of useful vision in one eye with impaired depth perception or visual field.",
+    "discriminator": "Persistently reduced vision in one eye despite appropriate correction.",
+    "tests": "Monocular visual acuity and visual field assessment.",
+    "expected": "Reduced acuity or visual field in the affected eye.",
+    "management": "Treat the underlying eye condition where possible and protect the better-seeing eye.",
+    "disposition": "Ophthalmology referral; urgent referral for new loss of vision. DAME and CASA determine any aviation assessment or restrictions."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas and excessive daytime sleepiness.",
+    "discriminator": "Sleepiness with witnessed breathing pauses suggests sleep-disordered breathing rather than simple fatigue.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas during sleep.",
+    "management": "Arrange sleep specialist assessment; positive airway pressure when indicated, with objective adherence and response review.",
+    "disposition": "Stop duty if sleepy or otherwise impaired; arrange prompt GP and sleep specialist review and DAME assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Epileptic seizure",
+    "features": "Unprovoked convulsion, tongue injury, post-event confusion or stereotyped focal episodes.",
+    "discriminator": "Postictal confusion or witnessed stereotyped movements favour seizure over a simple faint.",
+    "tests": "Specialist-directed EEG and brain MRI.",
+    "expected": "Epileptiform EEG activity or a relevant structural lesion may support the diagnosis; normal tests do not exclude it.",
+    "management": "Protect from injury, assess for provoking causes and arrange neurologist-directed antiseizure treatment when indicated.",
+    "disposition": "Stop flying; ED for a first seizure, prolonged seizure or incomplete recovery. Neurology and DAME/CASA review are required before considering return."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coronary artery disease",
+    "features": "Exertional central chest pressure, sometimes radiating to the arm or jaw.",
+    "discriminator": "Predictable exertional discomfort relieved by rest suggests angina; pain at rest raises concern for acute coronary syndrome.",
+    "tests": "ECG and, for suspected acute coronary syndrome, serial troponins in ED.",
+    "expected": "Ischaemic ECG changes or a dynamic troponin rise may be present; normal initial tests do not exclude disease.",
+    "management": "Stop exertion and arrange emergency assessment for suspected acute coronary syndrome.",
+    "disposition": "Call 000 for current or prolonged chest pain; do not fly. Cardiology and aviation medical review after assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Type 2 diabetes",
+    "features": "Fatigue, thirst, polyuria or recurrent infections; may be asymptomatic.",
+    "discriminator": "Persistent hyperglycaemia distinguishes diabetes from fatigue alone.",
+    "tests": "HbA1c or plasma glucose using diagnostic confirmation requirements.",
+    "expected": "Results in the diagnostic diabetes range, confirmed when required.",
+    "management": "Lifestyle measures; consider metformin 500 mg orally once daily initially if appropriate, increasing as tolerated.",
+    "disposition": "GP review within 2–4 weeks after starting treatment; urgent assessment for marked hyperglycaemia or illness. Discuss treatment and hypoglycaemia risk with DAME."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Colour vision deficiency",
+    "features": "Difficulty distinguishing aviation signal or display colours, often unnoticed in daily life.",
+    "discriminator": "Specific colour discrimination difficulty despite otherwise adequate visual acuity.",
+    "tests": "Colour vision screening and CASA-directed specialist testing if indicated.",
+    "expected": "Screening errors consistent with colour vision deficiency.",
+    "management": "Explain the finding and arrange the assessment required for the intended operations.",
+    "disposition": "Routine DAME and specialist vision assessment; CASA determines eligibility and any operational conditions."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "loratadine",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "while needed for symptoms",
+    "adverse": "Drowsiness can still occur.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Assess symptom control and individual impairment before duty.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "perindopril",
+    "dose": "2.5–5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated",
+    "adverse": "Cough, dizziness, hypotension and hyperkalaemia.",
+    "contraindications": "Pregnancy, previous ACE-inhibitor angioedema.",
+    "monitoring": "Blood pressure, renal function and potassium after initiation or dose change.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "individualised",
+    "adverse": "Nausea, insomnia, anxiety and sexual dysfunction.",
+    "contraindications": "Concomitant monoamine oxidase inhibitor use.",
+    "monitoring": "Mood, suicidality and adverse effects, especially after initiation; DAME review of aviation implications.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "once daily initially; increase as tolerated",
+    "duration": "ongoing if indicated",
+    "adverse": "Nausea and diarrhoea; vitamin B12 deficiency with long-term use.",
+    "contraindications": "Severe renal impairment, including eGFR below 30 mL/min/1.73 m².",
+    "monitoring": "Renal function, HbA1c and vitamin B12 when indicated.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current or prolonged chest pain, stroke symptoms, a prolonged seizure, severe breathing difficulty or immediate danger of self-harm.",
+    "Do not undertake aviation duty after unexplained loss of consciousness, seizure or other potentially incapacitating symptoms; seek urgent medical assessment."
+   ],
+   "amber": [
+    "Stop safety-sensitive duty if illness, fatigue, alcohol, drugs or medicines may impair performance. Seek GP and DAME advice before resuming.",
+    "Discuss notification promptly with the DAME or CASA when a health change may affect aviation safety; check the current rule applicable to the certificate and circumstances.",
+    "Do not rely on a fixed 24-hour medication rule: effects and aviation requirements vary by medicine and individual."
+   ],
+   "green": [
+    "Continue routine clinical care and certificate renewal through the applicable CASA pathway.",
+    "Keep treatment and investigation records for the DAME, with the patient's consent where appropriate."
+   ]
+  },
+  "pearls": [
+   "Clinical treatment and formal aviation certification are distinct; a GP's general fitness opinion does not itself authorise flight.",
+   "A DAME's authority and CASA's role vary by medical class and pathway. Check current CASA guidance, including Basic Class 2 eligibility and operating limits.",
+   "Do not assume every diagnosis automatically disqualifies a person or that fixed seizure-free periods, medication washouts or investigation intervals apply to everyone.",
+   "The existing sheet's blanket statement that every treating doctor must report an unfit pilot under section 32AG should not be relied on: that provision permits disclosure in specified circumstances. Check current law, confidentiality duties and the particular facts.",
+   "The existing sheet's fixed notification, certificate-validity and investigation claims should be verified against current CASA rules rather than applied universally."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pilots and aviation applicants",
+   "ddx": "Obstructive Sleep Apnoea, History of seizure, Colour vision deficiency",
+   "clue": "Clarify the licence and medical certificate class. CASA certification is separate from clinical fitness and may require a designated aviation medical examiner assessment, specialist evidence or operational restrictions.",
+   "kind": "age-sex"
+  }
  ]
 }

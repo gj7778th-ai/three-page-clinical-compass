@@ -758,5 +758,425 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Febrile young infant with invasive bacterial infection, urinary tract infection, including pyelonephritis",
+   "clue": "Temperature at least 38°C requires immediate ED assessment, even if well appearing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Bronchiolitis",
+   "clue": "Coryza followed by increased work of breathing and feeding difficulty; assess respiratory effort and SpO2.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Malaria or other travel-associated infection",
+   "clue": "Ask about destinations and dates; fever after travel to a malaria-endemic area requires urgent malaria testing and assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How old is your child, and what was the measured temperature?",
+    "answers": [
+     {
+      "answer": "Under 3 months and temperature at least 38°C",
+      "pointsTo": "Febrile young infant with possible invasive bacterial infection",
+      "why": "Immediate ED assessment is needed even if the infant appears well."
+     }
+    ]
+   },
+   {
+    "q": "When did your child last drink and last pass urine?",
+    "answers": [
+     {
+      "answer": "Cannot drink or retain fluids, or markedly reduced urine",
+      "pointsTo": "Dehydration",
+      "why": "Needs urgent assessment and may require hospital rehydration."
+     }
+    ]
+   },
+   {
+    "q": "Is your child responding normally, and is there a rash that does not blanch?",
+    "answers": [
+     {
+      "answer": "Difficult to wake or rapidly spreading non-blanching rash",
+      "pointsTo": "Sepsis, including meningococcal disease",
+      "why": "Call 000 and begin ABCDE support."
+     }
+    ]
+   },
+   {
+    "q": "Does swallowing hurt, and can your child swallow saliva?",
+    "answers": [
+     {
+      "answer": "Mouth ulcers and painful drinking",
+      "pointsTo": "Viral gingivostomatitis",
+      "why": "Oral pain can prevent drinking."
+     },
+     {
+      "answer": "Drooling with noisy breathing",
+      "pointsTo": "Epiglottitis",
+      "why": "Possible threatened airway requires emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Has fever lasted five days or more, with red eyes or cracked lips?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with rash or swollen hands or feet",
+      "pointsTo": "Kawasaki disease",
+      "why": "Incomplete presentations occur and need same-day paediatric assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was there increased thirst or urination, weight loss, vomiting or deep breathing before the poor intake?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Check bedside glucose and ketones and arrange emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Age-appropriate observations, SpO2 and perfusion",
+    "why": "Assess physiological compromise in every febrile child.",
+    "positive": "Hypoxaemia, marked work of breathing, abnormal age-adjusted vital signs or poor perfusion.",
+    "changes": "Escalate to ED; call 000 for instability."
+   },
+   {
+    "test": "Bedside glucose",
+    "why": "Indicated with altered consciousness, seizure or prolonged poor intake; also assess suspected diabetes.",
+    "positive": "Below 3.0 mmol/L indicates hypoglycaemia; elevated glucose suggests diabetes in the appropriate context.",
+    "changes": "Treat hypoglycaemia urgently under local protocol; check ketones and transfer if diabetic ketoacidosis is suspected."
+   },
+   {
+    "test": "Urine dipstick and culture from an appropriate specimen",
+    "why": "Investigate urinary symptoms or unexplained fever, especially in young children.",
+    "positive": "Leucocytes or nitrites on dipstick and a significant bacterial growth on culture.",
+    "changes": "Start or adjust antibiotics according to clinical assessment and culture; a bag specimen is not reliable for culture."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Consider with significant dehydration, atypical losses or IV fluid treatment.",
+    "positive": "Abnormal sodium or raised urea and creatinine.",
+    "changes": "Guides hospital fluid selection, rate and repeat monitoring."
+   },
+   {
+    "test": "Blood cultures and targeted blood tests",
+    "why": "Hospital-directed assessment of suspected sepsis or a febrile young infant.",
+    "positive": "A pathogenic organism in blood culture; inflammatory markers may be elevated.",
+    "changes": "Guides antibiotics; normal inflammatory markers do not exclude serious bacterial infection."
+   },
+   {
+    "test": "Lumbar puncture",
+    "why": "Hospital investigation when meningitis is suspected and the child is stable enough.",
+    "positive": "CSF pleocytosis, positive Gram stain, culture or pathogen PCR.",
+    "changes": "Directs antimicrobial treatment; do not delay transfer or urgent treatment for the procedure."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Targeted assessment for significant respiratory disease or focal findings, not routinely for every fever.",
+    "positive": "Focal consolidation.",
+    "changes": "Supports a diagnosis of pneumonia and may identify complications requiring hospital care."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory infection, including influenza, COVID-19 and respiratory syncytial virus infection",
+    "features": "Fever, rhinorrhoea, cough and reduced appetite.",
+    "discriminator": "Coryza and diffuse upper respiratory symptoms without a focal source.",
+    "tests": "Clinical diagnosis – no routine investigations required; viral testing if it will change management.",
+    "expected": "If tested, a respiratory PCR may identify a causative virus.",
+    "management": "Offer small frequent fluids; paracetamol 15 mg/kg orally every 4–6 hours as needed for distress, maximum 4 doses and 60 mg/kg in 24 hours.",
+    "disposition": "Urgent same-day assessment if not drinking; after a successful fluid trial, review within 24 hours if fever or poor intake persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute viral gastroenteritis",
+    "features": "Acute vomiting and watery diarrhoea with fever.",
+    "discriminator": "Vomiting and diarrhoea predominate; sick contacts may have similar symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical pattern of acute vomiting and watery diarrhoea.",
+    "management": "If alert and able to swallow, offer oral rehydration solution 5 mL orally every 1–2 minutes initially, increasing as tolerated; continue breastfeeding.",
+    "disposition": "Same-day assessment if intake or urine is reduced; ED for failure to retain fluids or significant dehydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral pharyngitis, tonsillitis, gingivostomatitis or hand-foot-and-mouth disease",
+    "features": "Fever and painful swallowing, sometimes with oral ulcers.",
+    "discriminator": "Visible oral vesicles or ulcers; hand and foot lesions support hand-foot-and-mouth disease.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic oral lesions or pharyngeal inflammation on gentle examination.",
+    "management": "Give paracetamol 15 mg/kg orally every 4–6 hours as needed for pain, maximum 4 doses and 60 mg/kg in 24 hours; offer small frequent fluids.",
+    "disposition": "Reassess drinking after analgesia; ED if unable to drink or if hydration is significantly impaired."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute otitis media",
+    "features": "Fever, ear pain or irritability, sometimes following a respiratory infection.",
+    "discriminator": "A bulging, inflamed tympanic membrane on otoscopy.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bulging tympanic membrane with signs of middle-ear inflammation.",
+    "management": "Paracetamol 15 mg/kg orally every 4–6 hours as needed for pain, maximum 4 doses and 60 mg/kg in 24 hours; antibiotics when indicated by age and severity.",
+    "disposition": "Same-day assessment for poor intake; review within 24 hours if fever or poor intake persists, sooner if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary tract infection, including pyelonephritis",
+    "features": "Fever without an obvious source in a young child; older children may report dysuria or flank pain.",
+    "discriminator": "Urinary symptoms, previous UTI or unexplained fever with an appropriate positive urine culture.",
+    "tests": "Urine dipstick and culture from clean catch, catheter or suprapubic aspirate.",
+    "expected": "Pyuria or nitrites and significant growth of a urinary pathogen.",
+    "management": "Obtain urine before antibiotics if feasible without delaying urgent care; start age- and severity-appropriate antibiotics under current paediatric guidance.",
+    "disposition": "ED for a febrile infant under 3 months, systemic illness or inability to tolerate oral treatment; otherwise review promptly when culture returns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia",
+    "features": "Fever, cough, tachypnoea and increased work of breathing.",
+    "discriminator": "Focal crackles or reduced breath sounds with respiratory signs.",
+    "tests": "Pulse oximetry; chest X-ray if significant disease, focal findings or complications warrant imaging.",
+    "expected": "Low SpO2 in significant disease; focal consolidation on chest X-ray when present.",
+    "management": "Give oxygen if hypoxaemic and arrange age- and severity-appropriate antibiotics when bacterial pneumonia is suspected.",
+    "disposition": "ED for hypoxaemia, respiratory distress or inability to drink; call 000 for severe respiratory compromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Kawasaki disease, including incomplete Kawasaki disease",
+    "features": "Persistent fever with conjunctival redness, oral changes, rash or swollen hands and feet.",
+    "discriminator": "Fever for five days or more with mucocutaneous changes; not all features need be present.",
+    "tests": "Hospital-directed inflammatory markers, blood count and echocardiography.",
+    "expected": "Raised inflammatory markers or platelets; echocardiography may show coronary artery abnormalities.",
+    "management": "Urgent paediatric assessment for specialist-directed intravenous immunoglobulin and other treatment.",
+    "disposition": "Same-day paediatric or ED assessment; do not wait for all classical features."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis, including meningococcal disease",
+    "features": "Fever or hypothermia with lethargy, poor perfusion or rapidly progressive illness.",
+    "discriminator": "An unwell child with a non-blanching rash or shock is particularly concerning.",
+    "tests": "Clinical recognition and ABCDE assessment; hospital blood cultures and lactate as directed.",
+    "expected": "Poor perfusion or altered responsiveness; cultures may grow a pathogen and lactate may be elevated.",
+    "management": "Call 000 and support ABCDE. For suspected invasive meningococcal disease, benzylpenicillin 50 mg/kg IV or IM once, maximum 1.2 g, if indicated by local guidance and it will not delay transfer.",
+    "disposition": "Immediate ambulance transfer to ED with repeated reassessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bacterial meningitis or encephalitis",
+    "features": "Fever with altered behaviour, headache, seizure or poor feeding; infants may lack neck stiffness.",
+    "discriminator": "Altered mental state, meningism or seizure without another clear explanation.",
+    "tests": "Hospital-directed blood cultures and lumbar puncture when safe; pathogen testing on CSF.",
+    "expected": "CSF pleocytosis or detection of a causative pathogen.",
+    "management": "Support ABCDE and arrange immediate transfer for urgent antimicrobial treatment; do not delay transfer for lumbar puncture.",
+    "disposition": "Immediate ED assessment; call 000 for altered consciousness, seizure or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Retropharyngeal abscess or epiglottitis",
+    "features": "Fever with drooling, painful swallowing, muffled voice, neck stiffness or noisy breathing.",
+    "discriminator": "Inability to handle secretions, stridor or a preferred upright posture suggests threatened airway.",
+    "tests": "Clinical assessment; airway assessment and imaging are hospital-directed only when safe.",
+    "expected": "Drooling, stridor or other evidence of airway compromise.",
+    "management": "Keep the child calm and in a position of comfort; do not force throat examination. Arrange emergency airway-capable care.",
+    "disposition": "Call 000 for suspected threatened airway; immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe dehydration, hypoglycaemia or electrolyte disturbance",
+    "features": "Very poor intake, minimal urine, lethargy, sunken eyes or poor perfusion.",
+    "discriminator": "Combined hydration and perfusion findings, particularly inability to drink or signs of shock.",
+    "tests": "Bedside glucose; hospital electrolytes, urea and creatinine.",
+    "expected": "Glucose below 3.0 mmol/L if hypoglycaemic; sodium or renal function may be abnormal.",
+    "management": "For shock, sodium chloride 0.9% 10 mL/kg IV with immediate reassessment under local paediatric guidance; treat hypoglycaemia under local protocol.",
+    "disposition": "Immediate ED assessment; call 000 for shock, impaired consciousness or severe lethargy."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and deep breathing, often preceded by thirst, polyuria and weight loss.",
+    "discriminator": "Hyperglycaemia with ketonaemia and acidosis.",
+    "tests": "Bedside glucose and blood ketones; hospital blood gas and electrolytes.",
+    "expected": "Elevated glucose and ketones with metabolic acidosis.",
+    "management": "Arrange immediate hospital treatment with carefully monitored IV fluids and insulin under a paediatric diabetic ketoacidosis protocol.",
+    "disposition": "Immediate ED transfer; call 000 if unstable or consciousness is impaired."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Oral rehydration salts",
+    "dose": "5 mL initially, increasing as tolerated",
+    "route": "Oral",
+    "frequency": "Every 1–2 minutes initially",
+    "duration": "During rehydration and ongoing losses, with reassessment",
+    "adverse": "Vomiting if given too quickly; incorrect dilution can cause electrolyte disturbance.",
+    "contraindications": "Shock, impaired consciousness or inability to protect the airway.",
+    "monitoring": "Intake, vomiting, urine output, alertness and perfusion.",
+    "source": "Royal Children's Hospital Melbourne: Dehydration clinical guideline"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "15 mg/kg; maximum 4 doses and 60 mg/kg in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term for pain or fever-associated distress",
+    "adverse": "Overdose can cause liver injury.",
+    "contraindications": "Hypersensitivity; seek dosing advice in significant liver disease or malnutrition.",
+    "monitoring": "Check weight, formulation and all recent doses, including combination products; reassess comfort and drinking.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion"
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "10 mL/kg bolus for shock, with immediate reassessment",
+    "route": "Intravenous",
+    "frequency": "Repeat only according to response and local paediatric or retrieval advice",
+    "duration": "Emergency resuscitation; subsequent fluids require a separate plan",
+    "adverse": "Fluid overload and electrolyte disturbance.",
+    "contraindications": "Use particular caution in cardiac or renal failure; seek urgent senior advice.",
+    "monitoring": "Perfusion, breathing, heart rate, blood pressure, urine output and fluid balance.",
+    "source": "Royal Children's Hospital Melbourne: Dehydration clinical guideline"
+   },
+   {
+    "drug": "Benzylpenicillin",
+    "dose": "50 mg/kg once, maximum 1.2 g",
+    "route": "Intravenous or intramuscular",
+    "frequency": "Once before transfer when indicated",
+    "duration": "Single pre-transfer dose",
+    "adverse": "Rash and rare anaphylaxis.",
+    "contraindications": "Previous immediate severe penicillin hypersensitivity; seek urgent specialist advice.",
+    "monitoring": "Observe for anaphylaxis and repeatedly reassess ABCDE.",
+    "source": "Therapeutic Guidelines: Antibiotic; confirm local meningococcal emergency guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for difficulty waking, collapse, blue or grey colour, severe breathing difficulty, shock or a rapidly spreading non-blanching rash.",
+    "Call 000 for a seizure lasting 5 minutes or more, repeated seizures without recovery, or a first seizure with incomplete recovery.",
+    "Attend ED immediately for temperature at least 38°C in an infant under 3 months.",
+    "Seek immediate ED assessment for drooling with noisy breathing, suspected diabetic ketoacidosis or inability to drink with significant dehydration."
+   ],
+   "amber": [
+    "Arrange urgent same-day assessment if the child cannot drink or retain fluids, has markedly reduced urine or is worsening.",
+    "Seek same-day assessment for fever lasting five days or more, particularly with red eyes, cracked lips, rash or swollen extremities.",
+    "After an observed fluid trial, review the same day if intake remains poor or urine remains reduced."
+   ],
+   "green": [
+    "Home care is appropriate only after assessment confirms adequate drinking, urine output, supervision and a clear plan.",
+    "Offer small frequent amounts of correctly prepared oral rehydration solution and continue breastfeeding.",
+    "Review within 24 hours if fever or poor intake persists; return sooner for deterioration."
+   ]
+  },
+  "pearls": [
+   "Appearance, breathing, perfusion and hydration matter more than the temperature alone; improvement after an antipyretic does not exclude serious illness.",
+   "A febrile infant under 3 months needs immediate ED assessment even when initially well appearing.",
+   "Avoid ibuprofen in dehydration because of acute kidney injury risk.",
+   "Do not delay emergency transfer to collect tests or give pre-transfer antibiotics."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Febrile young infant with invasive bacterial infection, urinary tract infection, including pyelonephritis",
+    "clue": "Temperature at least 38°C requires immediate ED assessment, even if well appearing."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Bronchiolitis",
+    "clue": "Coryza followed by increased work of breathing and feeding difficulty; assess respiratory effort and SpO2."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Malaria or other travel-associated infection",
+    "clue": "Ask about destinations and dates; fever after travel to a malaria-endemic area requires urgent malaria testing and assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Age and baseline",
+    "q": "How old is your child, were they born prematurely, and what is their usual behaviour and feeding pattern?",
+    "why": "Age and baseline change risk and interpretation of subtle illness."
+   },
+   {
+    "area": "Fever course",
+    "q": "When did the fever start, what was the highest measured temperature, and how was it measured?",
+    "why": "Identifies age-related risk and prolonged fever."
+   },
+   {
+    "area": "Drinking",
+    "q": "How much have they drunk compared with usual, and when was the last successful drink or breastfeed?",
+    "why": "Quantifies intake and urgency of rehydration."
+   },
+   {
+    "area": "Urine and hydration",
+    "q": "When was the last wet nappy or urine, and have there been fewer tears or noticeable weight loss?",
+    "why": "Assesses possible dehydration."
+   },
+   {
+    "area": "Behaviour",
+    "q": "Can you wake them fully, do they recognise you, and are they playing or responding as usual?",
+    "why": "Altered responsiveness can signal serious illness."
+   },
+   {
+    "area": "Breathing",
+    "q": "Is there cough, fast or laboured breathing, noisy breathing, blue colour or pauses in breathing?",
+    "why": "Identifies respiratory compromise and possible infection source."
+   },
+   {
+    "area": "Mouth and swallowing",
+    "q": "Do they try to drink but stop because it hurts? Are there mouth ulcers, drooling or difficulty swallowing saliva?",
+    "why": "Distinguishes painful oral disease from a potentially threatened airway."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "How often are they vomiting or having diarrhoea? Is vomit green or bloody, or is there severe or localising abdominal pain?",
+    "why": "Assesses fluid losses and possible surgical pathology."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Is there pain or crying with urination, frequency, flank pain or a previous UTI?",
+    "why": "Identifies a possible urinary source."
+   },
+   {
+    "area": "Neurological and rash",
+    "q": "Have there been headache, neck stiffness, confusion, seizure or a rash that does not blanch?",
+    "why": "Screens for meningitis and sepsis."
+   },
+   {
+    "area": "Prolonged fever",
+    "q": "Has fever lasted five days or more, with red eyes, cracked lips, rash or swollen hands or feet?",
+    "why": "Raises suspicion of Kawasaki disease."
+   },
+   {
+    "area": "Diabetes symptoms",
+    "q": "Before this illness, were they unusually thirsty or urinating more, losing weight, vomiting or breathing deeply?",
+    "why": "Identifies possible diabetic ketoacidosis."
+   },
+   {
+    "area": "Exposures",
+    "q": "Are immunisations up to date? Have there been sick contacts, recent travel or mosquito exposure?",
+    "why": "Changes the likelihood of vaccine-preventable or travel-associated infection."
+   },
+   {
+    "area": "Medical risks and medicines",
+    "q": "Does your child have diabetes, immune suppression, urinary abnormalities or other chronic illness? What medicines and doses have been given, and could they have accessed any medicines?",
+    "why": "Identifies higher-risk illness, dosing errors and possible ingestion."
+   },
+   {
+    "area": "Care and access",
+    "q": "What fluids and medicines have you tried, and do you have transport and support to obtain urgent care if needed?",
+    "why": "Assesses response to treatment and whether the safety plan is feasible."
+   }
+  ]
+ }
 }

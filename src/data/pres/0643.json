@@ -716,9 +716,381 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Dental caries; poor oral intake; inadequate dietary intake; polypharmacy; frailty-related causes · Less common: Dysphagia; malabsorption; iron or B12 deficiency; atypical infection; multimorbidity",
    "clue": "Must not miss: Oropharyngeal cancer; aspiration; severe malnutrition; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Dehydration, Gastroenteritis, Aviation Otalgia / Barotrauma",
+   "clue": "Assess intake, urine output and hydration; lethargy or poor feeding requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep Vein Thrombosis, Pulmonary Embolism",
+   "clue": "Unilateral leg swelling, sudden breathlessness or chest pain warrants urgent assessment for VTE.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Dehydration, Deep Vein Thrombosis, Pulmonary Embolism, TIA or Stroke",
+   "clue": "Assess hydration and mobility; acute neurological symptoms, breathlessness or unilateral leg swelling need urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Infectious Disease (Malarial/Viral), Gastroenteritis",
+   "clue": "Ask about destinations and exposures. Fever after travel to a malaria-endemic area requires urgent malaria blood film and rapid antigen testing.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first feel unwell, and was that before, during or after the flight? Is it improving or worsening?",
+    "why": "Links symptoms to travel and identifies deterioration."
+   },
+   {
+    "area": "Itinerary",
+    "q": "Where did you travel, when did you return, how long were the flights and stopovers, and how many time zones did you cross?",
+    "why": "Assesses circadian disruption, immobility and infection exposures."
+   },
+   {
+    "area": "Fluids and urine",
+    "q": "How much have you drunk and eaten, and are you thirsty or passing less urine than usual?",
+    "why": "Assesses intake and possible fluid loss."
+   },
+   {
+    "area": "Dizziness",
+    "q": "Is the dizziness faintness on standing, spinning, or a rocking sensation? Have you fainted?",
+    "why": "Distinguishes postural symptoms from vestibular symptoms and syncope."
+   },
+   {
+    "area": "Chest and breathing",
+    "q": "Have you developed breathlessness, pain on breathing, coughing blood or a racing heart?",
+    "why": "Screens for pulmonary embolism."
+   },
+   {
+    "area": "Leg symptoms",
+    "q": "Is either leg newly swollen, painful, red or tender, and is one side worse?",
+    "why": "Identifies possible DVT."
+   },
+   {
+    "area": "VTE risks",
+    "q": "Have you had a clot, cancer, recent surgery or immobilisation? Are you pregnant or using oestrogen-containing medicines?",
+    "why": "Estimates VTE probability and informs treatment choices."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had sudden facial droop, arm or leg weakness, speech difficulty, vision loss or a severe new headache, even if resolved?",
+    "why": "Screens for stroke or TIA."
+   },
+   {
+    "area": "Sleep and function",
+    "q": "When are you sleeping in local time, do you feel sleepy during the day, and can you work and drive safely?",
+    "why": "Assesses jet lag and safety impact."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had vomiting or diarrhoea, blood in the stool, abdominal pain, or difficulty keeping fluids down?",
+    "why": "Assesses gastroenteritis and severity."
+   },
+   {
+    "area": "Fever and exposures",
+    "q": "Have you had fever or chills? Did you visit a malaria-risk area or have mosquito bites, freshwater exposure or sick contacts?",
+    "why": "Identifies travel-acquired infection requiring urgent assessment."
+   },
+   {
+    "area": "Ear and respiratory symptoms",
+    "q": "Did ear pain or muffled hearing start during descent? Do you also have a blocked nose, sore throat or cough?",
+    "why": "Identifies barotrauma and respiratory infection."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What medicines, diuretics, alcohol, caffeine or recreational drugs have you used, and did you miss or change any doses during travel?",
+    "why": "Identifies medication effects, fluid loss and missed treatment."
+   },
+   {
+    "area": "Thirst and background health",
+    "q": "Were thirst, frequent urination, weight loss or fatigue present before travel? Do you have diabetes, kidney or heart disease?",
+    "why": "Identifies underlying disease and fluid-management risks."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there new breathlessness or pleuritic chest pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism",
+      "why": "New respiratory symptoms after prolonged immobility require urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is one leg newly swollen or painful?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Deep vein thrombosis",
+      "why": "Unilateral swelling or deep venous tenderness warrants a DVT pathway."
+     },
+     {
+      "answer": "Both ankles are mildly swollen without pain",
+      "pointsTo": "Dependent oedema",
+      "why": "Symmetrical swelling after prolonged sitting is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms include sudden weakness or difficulty speaking?",
+    "answers": [
+     {
+      "answer": "Yes, even if resolved",
+      "pointsTo": "Stroke or transient ischaemic attack",
+      "why": "Transient symptoms still require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever after travel to a malaria-risk area?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Malaria",
+      "why": "Malaria can deteriorate rapidly and requires urgent testing."
+     }
+    ]
+   },
+   {
+    "q": "Did sleep disruption start after crossing time zones?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Jet lag",
+      "why": "Sleep timing is temporarily misaligned with destination time."
+     }
+    ]
+   },
+   {
+    "q": "Was excessive thirst accompanied by frequent urination or weight loss before travel?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetes mellitus",
+      "why": "Persistent osmotic symptoms suggest hyperglycaemia rather than flight-related thirst alone."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urea, electrolytes and creatinine",
+    "why": "Assess significant fluid loss, reduced urine output or kidney-risk medicines.",
+    "positive": "Raised creatinine or electrolyte abnormality may accompany clinically significant fluid depletion.",
+    "changes": "Guides fluid replacement, medication review and need for ED assessment."
+   },
+   {
+    "test": "D-dimer using a validated local VTE pathway",
+    "why": "For selected patients with low or intermediate pretest probability; not a stand-alone VTE test.",
+    "positive": "Elevated D-dimer is nonspecific and requires appropriate imaging.",
+    "changes": "A negative result can exclude VTE in eligible patients; high probability generally requires imaging without relying on D-dimer."
+   },
+   {
+    "test": "Compression venous ultrasound",
+    "why": "Investigates suspected leg DVT.",
+    "positive": "A non-compressible deep vein supports DVT.",
+    "changes": "A positive result prompts anticoagulation assessment; arrange repeat imaging if indicated by the local pathway."
+   },
+   {
+    "test": "CT pulmonary angiography or ventilation–perfusion scan",
+    "why": "Investigates suspected PE in an appropriate emergency pathway.",
+    "positive": "A pulmonary arterial filling defect on CT or a compatible perfusion defect supports PE.",
+    "changes": "Confirmation guides anticoagulation and admission decisions."
+   },
+   {
+    "test": "Malaria thick and thin blood films and rapid antigen test",
+    "why": "Urgently investigate fever after travel to a malaria-risk area.",
+    "positive": "Malaria parasites on film or a positive antigen test support infection.",
+    "changes": "Urgent hospital treatment; repeat films if initially negative and suspicion remains."
+   },
+   {
+    "test": "Blood glucose",
+    "why": "Assess unexplained thirst, polyuria or altered mental state.",
+    "positive": "Elevated glucose supports hyperglycaemia; check ketones if clinically indicated.",
+    "changes": "Marked hyperglycaemia, ketones or illness may require ED assessment; otherwise arrange diagnostic confirmation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mild dehydration",
+    "features": "Thirst, dry mouth, reduced urine and postural light-headedness after poor intake or fluid loss.",
+    "discriminator": "Symptoms improve with oral fluids and there is no shock or persistent inability to drink.",
+    "tests": "Clinical diagnosis – no routine investigations required; check electrolytes and creatinine if significant fluid loss or kidney risk.",
+    "expected": "If investigated, creatinine may be elevated; normal results do not exclude mild dehydration.",
+    "management": "Sip water or oral rehydration solution; replace ongoing losses and review medicines contributing to fluid loss.",
+    "disposition": "GP review within 24–48 hours if not improving; ED for confusion, collapse or inability to tolerate fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Jet lag",
+    "features": "Sleep onset or waking at an unwanted local time with daytime sleepiness after crossing time zones.",
+    "discriminator": "Symptoms follow a time-zone shift and gradually improve as sleep aligns with destination time.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic timing and sleep disturbance.",
+    "management": "Adopt destination meal and sleep times, use appropriately timed daylight and avoid driving while sleepy.",
+    "disposition": "GP review in 48 hours if worsening or not beginning to improve, or later if sleep disturbance persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Dependent oedema",
+    "features": "Mild bilateral ankle swelling after prolonged sitting, often improving overnight.",
+    "discriminator": "Symmetrical, minimally painful swelling that improves with walking and elevation.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and resolving.",
+    "expected": "Bilateral dependent ankle oedema.",
+    "management": "Walk, perform calf movements and elevate the legs when resting.",
+    "disposition": "GP review within a few days if persistent; same-day assessment if swelling becomes unilateral or painful."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection",
+    "features": "Rhinorrhoea, sore throat and cough, sometimes with low-grade fever.",
+    "discriminator": "Predominant nasal and throat symptoms following respiratory exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required; consider respiratory viral testing when it changes management or infection control.",
+    "expected": "If tested, a viral assay may identify the causative virus.",
+    "management": "Rest, fluids and paracetamol 500–1000 mg orally every 4–6 hours as needed in adults, maximum 4 g in 24 hours; antibiotics are not routinely indicated.",
+    "disposition": "GP review if worsening or not improving over several days; urgent assessment for breathlessness or persistent high fever."
+   },
+   {
+    "tier": "common",
+    "condition": "Ear barotrauma",
+    "features": "Ear pain, pressure and muffled hearing beginning during descent.",
+    "discriminator": "Temporal relationship to pressure change, sometimes with a retracted or blood-stained tympanic membrane.",
+    "tests": "Clinical diagnosis – no routine investigations required; examine the ears by otoscopy.",
+    "expected": "Otoscopy may show tympanic membrane retraction, effusion or haemotympanum.",
+    "management": "Swallow or yawn to equalise pressure; paracetamol 500–1000 mg orally every 4–6 hours as needed in adults, maximum 4 g in 24 hours.",
+    "disposition": "GP review within several days if persistent; urgent ENT assessment for sudden significant hearing loss, severe vertigo or facial weakness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Travel-associated gastroenteritis",
+    "features": "Acute diarrhoea or vomiting after food or water exposure, sometimes with abdominal cramps.",
+    "discriminator": "Frequent loose stools with a compatible exposure.",
+    "tests": "Usually clinical; stool testing if bloody, severe, persistent or clinically indicated.",
+    "expected": "Stool testing may identify an enteric pathogen.",
+    "management": "Use oral rehydration solution in frequent small sips; select antibiotics only when clinically indicated and guided by local advice.",
+    "disposition": "GP review within 24–48 hours if not improving; ED for severe dehydration, severe abdominal pain or inability to drink."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Motion sickness",
+    "features": "Nausea, pallor and sweating during travel-associated movement.",
+    "discriminator": "Symptoms begin with motion and usually settle after movement stops.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms are reproducibly associated with movement.",
+    "management": "Rest, rehydrate and avoid further motion triggers; avoid sedating medicines if driving.",
+    "disposition": "GP review within 24–48 hours if symptoms persist after travel or worsen."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malaria",
+    "features": "Fever or chills after travel to a malaria-risk area, sometimes with headache and malaise.",
+    "discriminator": "Relevant exposure even when prophylaxis was taken or return was weeks earlier.",
+    "tests": "Urgent malaria thick and thin films and rapid antigen test.",
+    "expected": "Parasites on blood film or positive malaria antigen; an initial negative test does not exclude malaria.",
+    "management": "Arrange urgent hospital assessment and species-directed antimalarial treatment; repeat testing if suspicion persists.",
+    "disposition": "Immediate ED assessment, with infectious diseases advice."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis",
+    "features": "New unilateral leg swelling, pain or tenderness along the deep veins.",
+    "discriminator": "Unilateral swelling after prolonged immobility; examination alone cannot confirm or exclude DVT.",
+    "tests": "Use a validated DVT probability pathway and urgent compression venous ultrasound; D-dimer for eligible lower-probability patients.",
+    "expected": "A non-compressible deep vein on ultrasound supports DVT.",
+    "management": "Arrange anticoagulation after assessment; for eligible adults, rivaroxaban 15 mg orally twice daily with food for 21 days, then 20 mg once daily with food, with treatment duration determined clinically.",
+    "disposition": "Same-day assessment and imaging pathway; ED if imaging or treatment cannot be arranged promptly."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, haemoptysis or syncope.",
+    "discriminator": "Acute respiratory or circulatory symptoms after prolonged immobility; normal oxygen saturation does not exclude PE.",
+    "tests": "Emergency PE probability assessment and CT pulmonary angiography or ventilation–perfusion scan as appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT or a compatible perfusion defect.",
+    "management": "Arrange emergency transfer; hospital-directed anticoagulation and supportive care if indicated.",
+    "disposition": "Call 000 for severe breathlessness, collapse or chest pain; otherwise immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial weakness, limb weakness, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological symptoms, even when they have resolved.",
+    "tests": "Emergency brain imaging and stroke assessment.",
+    "expected": "CT may show haemorrhage; CT or MRI may show ischaemia, but early imaging can be normal.",
+    "management": "Record symptom onset or last-known-well time; arrange emergency stroke care. Do not give aspirin before brain imaging excludes haemorrhage.",
+    "disposition": "Call 000 immediately, including for resolved symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus with hyperglycaemia",
+    "features": "Excessive thirst, frequent urination, fatigue and possible weight loss predating travel.",
+    "discriminator": "Persistent osmotic symptoms rather than brief thirst after a flight.",
+    "tests": "Blood glucose; blood ketones if unwell or glucose is markedly elevated; HbA1c when appropriate for diagnosis.",
+    "expected": "Elevated glucose; ketones may be present in diabetic ketoacidosis.",
+    "management": "Assess hydration and ketones; arrange diabetes treatment and education after diagnostic assessment.",
+    "disposition": "Same-day assessment for significant hyperglycaemia; ED for ketones with vomiting, abdominal pain, rapid breathing or altered consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in significant liver disease or low body weight",
+    "monitoring": "Total daily dose, including combination products",
+    "source": "Australian paracetamol product information"
+   },
+   {
+    "drug": "Rivaroxaban",
+    "dose": "15 mg twice daily for 21 days, then 20 mg once daily",
+    "route": "Oral, with food",
+    "frequency": "Twice daily initially, then once daily",
+    "duration": "Determined by the treating clinician after VTE assessment",
+    "adverse": "Bleeding, anaemia",
+    "contraindications": "Active major bleeding; pregnancy; severe renal impairment requires product-information assessment",
+    "monitoring": "Bleeding, full blood count and renal function; review interacting medicines",
+    "source": "Australian rivaroxaban product information"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, or sudden facial, arm or speech symptoms—even if neurological symptoms resolve.",
+    "Go immediately to ED for fever after travel to a malaria-risk area, severe confusion, or inability to keep fluids down."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new one-sided painful leg swelling, significant hyperglycaemia or worsening illness.",
+    "Seek urgent assessment for bloody diarrhoea, persistent fever, markedly reduced urine or sudden significant hearing loss."
+   ],
+   "green": [
+    "If symptoms are mild and improving, drink to thirst, resume local sleep and meal times, and walk gently.",
+    "Review with the GP within 24–48 hours if dehydration is not improving, or if symptoms persist or the diagnosis is uncertain."
+   ]
+  },
+  "pearls": [
+   "Economy class syndrome is travel-associated VTE, not a separate diagnosis from DVT or PE.",
+   "A normal neurological examination after symptoms resolve does not exclude TIA; a normal oxygen saturation does not exclude PE.",
+   "Concentrated urine alone does not reliably diagnose dehydration; avoid forced fluid intake, particularly with heart or kidney disease.",
+   "If fatigue persists, consider anaemia, hypothyroidism, anxiety, medication effects and alcohol in addition to diabetes; investigate according to the history and examination.",
+   "For future long flights, encourage mobility and calf exercises; consider appropriately fitted compression stockings for increased VTE risk. Anticoagulant prophylaxis requires individual specialist assessment."
+  ]
+ }
 }

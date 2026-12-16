@@ -627,9 +627,391 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
    "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Routine refill of chronic stable medication, Suboptimal control requiring dose adjustment",
+   "clue": "Confirm current weight, dose and monitoring requirements with the child and caregiver.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Routine refill of chronic stable medication",
+   "clue": "Check pregnancy or breastfeeding status and medicine safety; do not abruptly stop essential treatment without a plan.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Side effect intolerance causing irregular use, Inadvertent double-dosing (taking brand and generic)",
+   "clue": "Reconcile all medicines, including brands, and review adverse effects and relevant renal function.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Misunderstanding of instructions/health literacy issue, Inadvertent double-dosing (taking brand and generic)",
+   "clue": "Use an interpreter if needed and confirm the generic ingredients and doses of medicines obtained overseas.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicines, strengths and formulations do you need, and how much remains?",
+    "why": "Confirm the request and risk of treatment interruption."
+   },
+   {
+    "area": "Indication",
+    "q": "What do you take each medicine for, who started it and when was it last reviewed?",
+    "why": "Verify the indication and prescribing responsibility."
+   },
+   {
+    "area": "Course and control",
+    "q": "Since your last prescription, how has the condition changed, and what symptoms or measurements have you noticed?",
+    "why": "Identify treatment failure or deterioration."
+   },
+   {
+    "area": "Actual use",
+    "q": "Talk me through how you take each medicine on a typical day, including missed or extra doses.",
+    "why": "Compare actual use with the prescribed regimen."
+   },
+   {
+    "area": "Early request",
+    "q": "If you are running out earlier than expected, what do you think has happened?",
+    "why": "Explore access problems, dose changes or dispensing discrepancies without assumptions."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have you developed dizziness, falls, cough, bleeding, rash or another problem since starting or changing a medicine?",
+    "why": "Link symptoms and timing to possible adverse effects."
+   },
+   {
+    "area": "Interactions and exposures",
+    "q": "What medicines from other prescribers, pharmacies or overseas do you take, including non-prescription products, herbs and supplements?",
+    "why": "Find duplications and interactions."
+   },
+   {
+    "area": "High-risk medicines",
+    "q": "If you take an opioid, benzodiazepine or other monitored medicine, has your use changed, and do you experience withdrawal or difficulty cutting down?",
+    "why": "Assess dependence and treatment needs without inferring misuse from a request."
+   },
+   {
+    "area": "Asthma medicines",
+    "q": "If you use inhalers, how often do you need your reliever, wake with symptoms or have trouble with your inhaler technique?",
+    "why": "Detect poor control and barriers to effective treatment."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you taken more than intended, felt unusually sleepy or breathless, or had thoughts of using medicines to harm yourself?",
+    "why": "Identify overdose or immediate self-harm risk."
+   },
+   {
+    "area": "Monitoring",
+    "q": "When were your last relevant blood tests, blood pressure checks or other medicine reviews, and what were the results?",
+    "why": "Identify overdue or abnormal monitoring."
+   },
+   {
+    "area": "Changed circumstances",
+    "q": "Have you had a hospital admission, new kidney or liver problem, pregnancy or plans for pregnancy since the last prescription?",
+    "why": "Reassess medicine choice and dose."
+   },
+   {
+    "area": "Practical access",
+    "q": "Are cost, travel, pharmacy stock, packaging or remembering doses making treatment difficult?",
+    "why": "Find remediable barriers to continuity."
+   },
+   {
+    "area": "Understanding and support",
+    "q": "Could you show me your medicine list or containers and explain how you use them? Would you like an interpreter or support person involved?",
+    "why": "Reconcile products and tailor communication."
+   },
+   {
+    "area": "Storage",
+    "q": "Where are medicines kept, and could children or others access them?",
+    "why": "Reduce accidental exposure and unsafe sharing."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is the medicine about to run out, and what happens if a dose is missed?",
+    "answers": [
+     {
+      "answer": "Insulin, an anticoagulant or another essential medicine is nearly exhausted",
+      "pointsTo": "Risk of treatment interruption",
+      "why": "Prompt verification and a continuity plan may prevent harm."
+     }
+    ]
+   },
+   {
+    "q": "Why is the repeat needed earlier than expected?",
+    "answers": [
+     {
+      "answer": "Taking extra doses because symptoms persist",
+      "pointsTo": "Poor control or unauthorised dose escalation",
+      "why": "Review the underlying condition and actual use before changing treatment."
+     },
+     {
+      "answer": "Different packets contain the same active ingredient",
+      "pointsTo": "Inadvertent duplicate dosing",
+      "why": "Generic substitution can make duplicate products less recognisable."
+     },
+     {
+      "answer": "The dispensed product or quantity differs from the prescription",
+      "pointsTo": "Possible dispensing error",
+      "why": "Reconcile the prescription, label and pharmacy record."
+     }
+    ]
+   },
+   {
+    "q": "Did a new symptom begin after a medicine was started or changed?",
+    "answers": [
+     {
+      "answer": "Persistent dry cough after starting ramipril",
+      "pointsTo": "ACE inhibitor-associated cough",
+      "why": "The timing and dry character support a medicine effect, though other causes remain possible."
+     }
+    ]
+   },
+   {
+    "q": "Have you taken extra sedatives or opioids, or saved medicines to harm yourself?",
+    "answers": [
+     {
+      "answer": "Current overdose, slowed breathing or immediate intent to self-harm",
+      "pointsTo": "Time-critical poisoning or suicide risk",
+      "why": "Requires emergency assessment, not a routine repeat."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicine reconciliation with containers, prescription and dispensing records",
+    "why": "Confirm the active ingredient, strength, actual use and supply history.",
+    "positive": "A discrepancy between prescribed and dispensed products, quantities or patient use.",
+    "changes": "Clarify with the patient and pharmacy; correct the medication list and prescribing plan."
+   },
+   {
+    "test": "Blood pressure",
+    "why": "Assess control and adverse effects when reviewing antihypertensive treatment.",
+    "positive": "Persistently elevated readings or symptomatic low blood pressure.",
+    "changes": "Confirm readings and review adherence, treatment and follow-up."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess kidney function and potassium when clinically indicated, including with ACE inhibitors or diuretics.",
+    "positive": "A rise in creatinine or elevated potassium compared with baseline.",
+    "changes": "Review contributing medicines and arrange urgency of repeat testing or hospital assessment according to severity."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess longer-term glucose control when reviewing diabetes treatment.",
+    "positive": "HbA1c above the patient's agreed target or rising from baseline.",
+    "changes": "Review adherence, treatment and the individualised diabetes plan."
+   },
+   {
+    "test": "INR",
+    "why": "Monitor warfarin, particularly after relevant medicine changes or bleeding.",
+    "positive": "INR outside the patient's prescribed target range.",
+    "changes": "Adjust warfarin and review urgency using the clinical context; significant bleeding requires emergency assessment."
+   },
+   {
+    "test": "Real-time prescription monitoring",
+    "why": "Review monitored-medicine supply and prescribers where available and required by jurisdiction.",
+    "positive": "Overlapping supplies or multiple prescribers shown in the record.",
+    "changes": "Discuss findings and coordinate care; an alert alone does not establish misuse or diversion."
+   },
+   {
+    "test": "Urine drug testing",
+    "why": "Consider selectively when the result would inform care, with explanation, consent and an interpretation plan.",
+    "positive": "An unexpected detected substance or absence of an expected substance, subject to assay limitations.",
+    "changes": "Discuss timing and assay limitations; confirm unexpected results when necessary rather than treating a screen as proof of diversion."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable treated hypertension",
+    "features": "Repeat request with established indication, consistent use and satisfactory blood pressure.",
+    "discriminator": "No new adverse effects and monitoring is current.",
+    "tests": "Blood pressure and creatinine, eGFR and electrolytes as indicated.",
+    "expected": "Blood pressure at the agreed target and stable kidney function and potassium.",
+    "management": "Continue the verified antihypertensive and individualised dose if appropriate.",
+    "disposition": "GP review generally within 6–12 months, earlier if monitoring is due or control changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Treatment interruption due to access or planning",
+    "features": "Supply is nearly exhausted because of travel, cost, pharmacy availability or a missed appointment.",
+    "discriminator": "A practical supply barrier is identified without evidence of a dose change.",
+    "tests": "Clinical assessment and medicine reconciliation; no routine investigations required solely for the supply problem.",
+    "expected": "The verified supply history matches the reported barrier.",
+    "management": "Verify the regimen and arrange an appropriate supply or pharmacy coordination; prioritise medicines where interruption is hazardous.",
+    "disposition": "Arrange a timely GP review; provide a short bridging supply only when clinically appropriate and lawful."
+   },
+   {
+    "tier": "common",
+    "condition": "Poorly controlled asthma",
+    "features": "Frequent reliever requests, night waking or activity limitation.",
+    "discriminator": "Reliever use and symptoms suggest inadequate control rather than a routine refill.",
+    "tests": "Inhaler technique assessment and spirometry when appropriate.",
+    "expected": "Incorrect technique may be observed; spirometry may show reversible airflow obstruction.",
+    "management": "Review adherence, technique and the inhaled corticosteroid-containing treatment plan. For symptom relief, salbutamol 100 micrograms per puff, 1–2 puffs inhaled as needed.",
+    "disposition": "GP review within days if control is poor; ED or call 000 for severe breathlessness or poor response to reliever."
+   },
+   {
+    "tier": "common",
+    "condition": "ACE inhibitor-associated cough",
+    "features": "Persistent dry cough beginning after an ACE inhibitor was started or increased.",
+    "discriminator": "Dry cough with a plausible temporal relationship; alternative causes still need consideration.",
+    "tests": "Clinical diagnosis; no routine investigations required solely to confirm the drug reaction.",
+    "expected": "Cough improves after the ACE inhibitor is stopped, although improvement may not be immediate.",
+    "management": "Review the indication and consider stopping the ACE inhibitor and using an appropriate alternative.",
+    "disposition": "GP review within 2–4 weeks to assess cough and blood pressure; urgent assessment for lip or tongue swelling."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inadvertent duplicate dosing",
+    "features": "Two differently labelled or packaged products are taken together.",
+    "discriminator": "Both contain the same active ingredient despite different product names.",
+    "tests": "Inspect medicine containers and reconcile with pharmacy records.",
+    "expected": "The same active ingredient appears in both products.",
+    "management": "Stop the unintended duplicate, check the total dose and assess toxicity according to the medicine; update the medicine list.",
+    "disposition": "Same-day GP or Poisons Information Centre advice on 13 11 26 if excess dosing is possible; ED for significant toxicity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opioid use disorder",
+    "features": "Difficulty controlling opioid use, continued use despite harm or a pattern meeting diagnostic criteria.",
+    "discriminator": "A clinical assessment establishes a problematic pattern; an early request or dependence alone is not diagnostic.",
+    "tests": "Clinical diagnosis; no routine investigations required solely to establish the diagnosis.",
+    "expected": "Diagnostic features are elicited through a non-judgemental assessment.",
+    "management": "Discuss treatment goals and offer evidence-based opioid dependence treatment and coordinated care; do not abruptly cease a dependent patient's opioid without a safety plan.",
+    "disposition": "Arrange prompt GP and alcohol and other drug service review; ED for overdose or severe withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diversion of prescribed medication",
+    "features": "A patient reports giving or selling prescribed medicine to another person.",
+    "discriminator": "Disclosure or corroborated evidence of transfer, rather than an early request alone.",
+    "tests": "Clinical assessment and reconciliation of prescribing and dispensing records.",
+    "expected": "A supply discrepancy or disclosure consistent with transfer; records alone may not establish diversion.",
+    "management": "Discuss safety and the patient's treatment needs, coordinate with the usual prescriber and pharmacy, and document a safe prescribing plan.",
+    "disposition": "Prompt GP review; consider alcohol and other drug service support where appropriate."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pharmacy dispensing error",
+    "features": "The product, strength or directions received differ from those intended.",
+    "discriminator": "The discrepancy is confirmed by comparing the prescription, dispensed product and pharmacy record.",
+    "tests": "Inspect the product and prescription and contact the dispensing pharmacy.",
+    "expected": "A mismatch between the intended and supplied medicine, strength or directions.",
+    "management": "Prevent further incorrect dosing, assess exposure and toxicity, and arrange correction with the pharmacy.",
+    "disposition": "Same-day review if an incorrect medicine or dose has been taken; ED for significant toxicity."
+   },
+   {
+    "tier": "rare",
+    "condition": "Counterfeit medication exposure",
+    "features": "Medicine obtained from an unverified source with unexpected packaging or effect.",
+    "discriminator": "Product provenance or examination raises concern that contents are not authentic.",
+    "tests": "Inspect packaging and source information; specialist product testing if available.",
+    "expected": "Inconsistent packaging or provenance; laboratory identification may reveal unexpected contents.",
+    "management": "Advise against further use of the suspect product, assess exposure and arrange a verified supply if needed.",
+    "disposition": "Same-day clinical or Poisons Information Centre advice for possible toxicity; ED if severely unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on self",
+    "features": "Repeated presentations with evidence of falsified symptoms or medical information.",
+    "discriminator": "Intentional falsification is established clinically, without an evident external reward; unexplained requests alone are insufficient.",
+    "tests": "Clinical psychiatric assessment and careful review of records; no routine investigation confirms the diagnosis.",
+    "expected": "Corroborated evidence of falsification after reasonable assessment.",
+    "management": "Use a consistent, non-confrontational care plan and avoid unnecessary investigations or prescribing.",
+    "disposition": "GP coordination and mental health referral; urgent assessment if immediate safety concerns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Medication stockpiling with suicidal intent",
+    "features": "Accumulated medicines accompanied by thoughts or plans to overdose.",
+    "discriminator": "Current intent, access and a feasible plan indicate immediate risk.",
+    "tests": "Immediate clinical suicide-risk and overdose assessment; targeted toxicology investigations if ingestion is suspected.",
+    "expected": "Disclosure or evidence of intent, access or ingestion; test findings depend on the substance.",
+    "management": "Do not leave the person alone; restrict access to medicines where safe and arrange emergency help.",
+    "disposition": "Call 000 or arrange immediate ED assessment for imminent risk or suspected overdose."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute kidney injury from ACE inhibitor, diuretic and NSAID combination",
+    "features": "Recent NSAID use with an ACE inhibitor and diuretic, especially during dehydration or acute illness.",
+    "discriminator": "A creatinine rise after the combination or volume depletion supports acute kidney injury.",
+    "tests": "Creatinine, eGFR and electrolytes; assess volume status.",
+    "expected": "Creatinine increased from baseline, sometimes with hyperkalaemia.",
+    "management": "Stop the NSAID, assess hydration and review temporary withholding of other contributing medicines according to the clinical situation.",
+    "disposition": "Same-day assessment and repeat testing plan; ED for severe kidney injury, significant hyperkalaemia or clinical instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per puff; 1–2 puffs as needed",
+    "route": "inhaled",
+    "frequency": "as needed for symptoms",
+    "duration": "according to the asthma action plan",
+    "adverse": "Tremor and palpitations",
+    "contraindications": "Hypersensitivity; do not withhold emergency treatment for a relative precaution.",
+    "monitoring": "Reliever frequency, symptom control and inhaler technique",
+    "source": "Australian Medicines Handbook, salbutamol monograph"
+   },
+   {
+    "drug": "ramipril",
+    "dose": "Continue the verified individual dose when appropriate; do not assume a repeat dose from the product strength.",
+    "route": "oral",
+    "frequency": "according to the established regimen",
+    "duration": "according to indication and review",
+    "adverse": "Dry cough, hypotension, hyperkalaemia and rare angioedema",
+    "contraindications": "Pregnancy and previous ACE inhibitor-associated angioedema",
+    "monitoring": "Blood pressure, kidney function and potassium, including after initiation or dose changes",
+    "source": "Australian Medicines Handbook, ramipril monograph"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised according to INR and indication",
+    "route": "oral",
+    "frequency": "according to the current dosing plan",
+    "duration": "according to indication",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding; generally contraindicated in pregnancy",
+    "monitoring": "INR, bleeding and interacting medicines",
+    "source": "Australian Medicines Handbook, warfarin monograph"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected overdose with reduced consciousness or slow breathing, severe asthma, chest pain, anaphylaxis, or seizures or delirium during withdrawal.",
+    "Arrange immediate emergency assessment for major bleeding, suspected serious overdose or imminent self-harm risk."
+   ],
+   "amber": [
+    "Seek same-day advice for a possible dosing error, new significant adverse effect, suspected withdrawal or imminent interruption of an essential medicine.",
+    "Contact the Poisons Information Centre on 13 11 26 for suspected poisoning or uncertain excess dosing.",
+    "Book an earlier review for worsening disease control, an early repeat request or overdue high-risk monitoring."
+   ],
+   "green": [
+    "Keep an up-to-date medicine list and bring containers to reviews.",
+    "Plan repeat requests ahead and follow the agreed monitoring schedule.",
+    "Do not stop long-term medicines abruptly without advice; store medicines securely and return unwanted medicines to a pharmacy."
+   ]
+  },
+  "pearls": [
+   "A repeat request is a prescribing consultation: confirm identity, indication, product, dose, benefit, harms and monitoring.",
+   "Use real-time prescription monitoring as required by local law; a flag is a prompt for discussion, not a diagnosis.",
+   "Reconcile products from all prescribers and pharmacies, including non-prescription and overseas medicines.",
+   "Avoid gaps in essential treatment while arranging appropriate verification, monitoring and follow-up.",
+   "Consider a Home Medicines Review when complexity or safety concerns warrant pharmacist input.",
+   "Document the rationale, quantity supplied, monitoring plan and review date."
+  ]
+ }
 }

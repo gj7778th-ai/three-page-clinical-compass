@@ -556,5 +556,410 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Hypovolaemic shock from dehydration or gastrointestinal fluid loss, Septic shock",
+   "clue": "Tachycardia and poor perfusion can precede hypotension; use weight-based treatment and seek paediatric retrieval advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Haemorrhagic shock, Septic shock, Pulmonary embolism causing obstructive shock",
+   "clue": "Ask about pregnancy or recent birth and vaginal bleeding; consider ectopic pregnancy or postpartum haemorrhage without delaying transfer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Septic shock, Cardiogenic shock, Haemorrhagic shock",
+   "clue": "Confusion or falls may be prominent without fever or marked tachycardia; assess anticoagulant use and fluid-overload risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Haemorrhagic shock, Septic shock",
+   "clue": "Activate retrieval support early when transfer times are prolonged.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there bleeding, trauma, black stool or heavy vaginal bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Haemorrhagic shock",
+      "why": "Blood loss may be visible or concealed."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent food, medicine or sting exposure followed by breathing difficulty or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylactic shock",
+      "why": "Anaphylaxis can occur without skin signs."
+     }
+    ]
+   },
+   {
+    "q": "Are there fever, rigors or symptoms of infection?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Septic shock",
+      "why": "Infection with impaired perfusion suggests sepsis."
+     }
+    ]
+   },
+   {
+    "q": "Was there sudden breathlessness, pleuritic pain or chest injury?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism or intrathoracic obstructive shock",
+      "why": "These can abruptly impair circulation."
+     }
+    ]
+   },
+   {
+    "q": "Did the faint follow prolonged standing or distress, with rapid complete recovery when supine?",
+    "answers": [
+     {
+      "answer": "Yes, with normal observations after recovery",
+      "pointsTo": "Vasovagal syncope",
+      "why": "A typical prodrome and complete recovery support a reflex faint; persistent abnormal observations do not."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Bedside glucose",
+    "why": "Rapidly identifies a treatable cause of altered consciousness or collapse.",
+    "positive": "Glucose below 4.0 mmol/L.",
+    "changes": "Treat hypoglycaemia promptly and repeat glucose; assess for recurrence."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Identifies infarction or a significant arrhythmia if obtainable without delaying transfer.",
+    "positive": "Acute ischaemic changes or a haemodynamically significant arrhythmia.",
+    "changes": "Communicate findings to ambulance and ED; a normal ECG does not exclude acute coronary syndrome or pulmonary embolism."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Supports recognition of pregnancy-related causes of haemorrhage.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Alert the receiving team to possible ectopic pregnancy; do not delay transfer for testing."
+   },
+   {
+    "test": "FBC, blood gas, lactate, coagulation studies and group and screen or crossmatch",
+    "why": "Hospital assessment of perfusion, bleeding and transfusion requirements.",
+    "positive": "Raised lactate, acidosis, anaemia or coagulopathy may be present.",
+    "changes": "Guides hospital resuscitation; normal early haemoglobin or lactate does not exclude shock or haemorrhage."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Identify a bloodstream pathogen in suspected sepsis.",
+    "positive": "Growth of a clinically relevant pathogen.",
+    "changes": "Guides subsequent antibiotic therapy; collect before antibiotics only if this causes no meaningful delay."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hypovolaemic shock from dehydration or gastrointestinal fluid loss",
+    "features": "Profuse vomiting or diarrhoea, poor intake, thirst and reduced urine output.",
+    "discriminator": "Substantial fluid loss without a bleeding history.",
+    "tests": "Clinical assessment; electrolytes and renal function in hospital.",
+    "expected": "Signs of volume depletion; possible acute kidney injury or electrolyte disturbance.",
+    "management": "If trained and equipped, give sodium chloride 0.9% 250–500 mL IV in an adult and reassess after each bolus.",
+    "disposition": "Call 000 for suspected shock; ED transfer. GP review after discharge within 1 week or as directed."
+   },
+   {
+    "tier": "common",
+    "condition": "Septic shock",
+    "features": "Suspected infection with confusion, reduced urine output or impaired perfusion; skin may initially be warm.",
+    "discriminator": "A likely infectious source with new organ dysfunction; fever may be absent.",
+    "tests": "Lactate, blood cultures and source-directed tests in hospital; do not delay transfer.",
+    "expected": "Lactate may be elevated and cultures may identify a pathogen; normal lactate does not exclude sepsis.",
+    "management": "Call 000; give cautious IV crystalloid and early antibiotics under local sepsis guidance if promptly available. Selected adults may receive ceftriaxone 2 g IV once if appropriate to source and allergy status.",
+    "disposition": "Immediate ED transfer; communicate antibiotic dose and time. GP review after discharge within 1 week or as directed."
+   },
+   {
+    "tier": "common",
+    "condition": "Anaphylactic shock",
+    "features": "Rapid airway, breathing or circulatory compromise after a possible allergen exposure; urticaria or swelling may be absent.",
+    "discriminator": "Acute compatible deterioration after food, medicine or sting exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible acute clinical findings; do not wait for a test.",
+    "management": "Call 000; lay flat and do not allow standing or walking. Give adrenaline 0.01 mg/kg IM into the mid-outer thigh, maximum 0.5 mg, using 1 mg/mL solution; repeat after 5 minutes if needed.",
+    "disposition": "Immediate ambulance transfer to ED even if improved; allergy specialist referral after the event and GP follow-up after discharge."
+   },
+   {
+    "tier": "common",
+    "condition": "Cardiogenic shock",
+    "features": "Chest pain, palpitations or breathlessness with poor perfusion; pulmonary oedema or raised jugular venous pressure may be present.",
+    "discriminator": "Evidence of acute myocardial infarction, significant arrhythmia or acute heart failure.",
+    "tests": "ECG immediately if available; troponin and echocardiography in hospital.",
+    "expected": "ECG may show infarction or arrhythmia; echocardiography may show impaired cardiac function.",
+    "management": "Call 000, monitor ECG if available and treat the specific cause with emergency support; avoid routine large-volume fluids.",
+    "disposition": "Immediate ED transfer for emergency cardiology assessment; GP review after discharge as directed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Haemorrhagic shock",
+    "features": "Trauma, haematemesis, melaena, vaginal bleeding, abdominal or back pain with poor perfusion; bleeding may be concealed.",
+    "discriminator": "GI bleeding, ruptured ectopic pregnancy, postpartum haemorrhage or ruptured abdominal aortic aneurysm may each cause major blood loss.",
+    "tests": "Pregnancy test when relevant; FBC, crossmatch and urgent imaging in hospital.",
+    "expected": "Pregnancy test may be positive in ectopic pregnancy; imaging may identify the bleeding source. Early haemoglobin can be normal.",
+    "management": "Call 000, control external bleeding and prevent hypothermia; prioritise blood products and definitive haemorrhage control. For eligible adult traumatic bleeding, tranexamic acid 1 g IV over 10 minutes within 3 hours of injury under local protocol; postpartum dosing follows obstetric protocol.",
+    "disposition": "Immediate ED transfer with urgent surgical or obstetric involvement as indicated; GP review after discharge."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism causing obstructive shock",
+    "features": "Sudden breathlessness, pleuritic chest pain, syncope or hypoxaemia; unilateral leg swelling may be present.",
+    "discriminator": "Abrupt cardiorespiratory deterioration with thromboembolic risk factors and no clear external blood loss.",
+    "tests": "ECG and oxygen saturation if available; hospital echocardiography or CT pulmonary angiography when appropriate.",
+    "expected": "Hypoxaemia or right ventricular strain may be present; CT pulmonary angiography may show pulmonary arterial thrombus.",
+    "management": "Call 000, give oxygen for hypoxaemia or critical illness and seek emergency specialist support; definitive reperfusion is hospital-led.",
+    "disposition": "Immediate ED transfer; GP review after discharge according to the anticoagulation and specialist plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intrathoracic obstructive shock: tension pneumothorax or cardiac tamponade",
+    "features": "Severe respiratory or circulatory compromise; unilateral reduced breath sounds suggest tension pneumothorax, while raised jugular venous pressure and muffled heart sounds may suggest tamponade.",
+    "discriminator": "Unilateral chest findings after injury favour tension pneumothorax; pericardial fluid with impaired cardiac filling favours tamponade.",
+    "tests": "Clinical assessment; bedside ultrasound by a trained clinician if immediately available.",
+    "expected": "Absent lung sliding may support pneumothorax; pericardial fluid with cardiac compression supports tamponade.",
+    "management": "Call 000. Suspected tension pneumothorax requires immediate decompression by a trained clinician without waiting for imaging; tamponade requires urgent specialist drainage.",
+    "disposition": "Immediate ambulance transfer to ED; seek retrieval support early if remote."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal crisis",
+    "features": "Severe weakness, vomiting, abdominal pain and hypotension in a person with adrenal insufficiency or recent interruption of regular glucocorticoids.",
+    "discriminator": "Known adrenal insufficiency or steroid dependence, particularly during acute illness.",
+    "tests": "Electrolytes and glucose; cortisol testing in hospital if feasible without delaying treatment.",
+    "expected": "Hyponatraemia, hyperkalaemia or hypoglycaemia may be present; cortisol may be inappropriately low.",
+    "management": "Call 000; give the patient's prescribed emergency hydrocortisone according to their action plan or local emergency protocol, and IV crystalloid if trained.",
+    "disposition": "Immediate ED transfer; endocrinology follow-up and GP review after discharge."
+   },
+   {
+    "tier": "rare",
+    "condition": "Neurogenic shock",
+    "features": "Hypotension after suspected spinal cord injury, sometimes with inappropriately slow heart rate and neurological deficit.",
+    "discriminator": "Spinal injury with loss of sympathetic tone; significant haemorrhage must also be considered.",
+    "tests": "Focused neurological examination; spinal imaging in hospital.",
+    "expected": "Motor or sensory deficit and imaging evidence of spinal injury may be present.",
+    "management": "Call 000, minimise spinal movement and seek emergency support; use fluids cautiously and follow retrieval advice.",
+    "disposition": "Immediate trauma-capable ED transfer; specialist spinal assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medicine-induced or toxicological shock",
+    "features": "Collapse after a new dose, dosing error or exposure to a cardiodepressant or vasodilator medicine.",
+    "discriminator": "Timing, medication packaging and heart-rate pattern may identify the agent; beta blockers can blunt tachycardia.",
+    "tests": "Bedside glucose and ECG; agent-specific blood tests in hospital.",
+    "expected": "Bradycardia, conduction abnormality or hypoglycaemia may be present depending on the agent.",
+    "management": "Call 000, support ABCDE and obtain urgent toxicology advice; take medicine containers and exposure details to hospital.",
+    "disposition": "Immediate ED transfer for suspected toxicological shock; medication reconciliation with GP after discharge."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vasovagal syncope",
+    "features": "Brief loss of consciousness preceded by nausea, warmth or sweating, often after prolonged standing or distress.",
+    "discriminator": "Rapid, complete recovery when supine with subsequently normal observations.",
+    "tests": "Clinical diagnosis – no routine investigations required when the history is typical and assessment is reassuring.",
+    "expected": "Normal observations and neurological state after recovery.",
+    "management": "Lay supine and observe until recovered; address the trigger.",
+    "disposition": "Persistent abnormal observations, injury or recurrent symptoms require urgent assessment; otherwise arrange GP review according to clinical context."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, confusion or collapse, particularly with insulin or glucose-lowering medicines.",
+    "discriminator": "Low bedside glucose during symptoms.",
+    "tests": "Bedside glucose.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If unable to swallow safely and IV access is available, give adult glucose 10% 100–200 mL IV, titrated to response; repeat glucose and monitor for recurrence.",
+    "disposition": "Call 000 for persistent altered consciousness or suspected shock; ED assessment for recurrent or unexplained hypoglycaemia. GP medicine review after discharge."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg per dose",
+    "route": "IM, mid-outer thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Emergency treatment until response or ambulance handover",
+    "adverse": "Tremor, anxiety and palpitations",
+    "contraindications": "No absolute contraindication to IM adrenaline for anaphylaxis",
+    "monitoring": "Airway, breathing, pulse, BP and response",
+    "source": "ASCIA Guidelines – Acute Management of Anaphylaxis"
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "Adult: 250–500 mL; child: 10 mL/kg",
+    "route": "IV",
+    "frequency": "Rapid bolus, then reassess; repeat only as clinically indicated",
+    "duration": "Initial resuscitation while arranging transfer",
+    "adverse": "Fluid overload and pulmonary oedema",
+    "contraindications": "Use particular caution in heart or kidney failure, cardiogenic shock and uncontrolled haemorrhage",
+    "monitoring": "Perfusion, BP, respiratory effort and lung findings after each bolus",
+    "source": "ANZCOR Guideline 9.2.3 – Management of Shock; local emergency protocol"
+   },
+   {
+    "drug": "Glucose",
+    "dose": "Adult: glucose 10% 100–200 mL; child: glucose 10% 2 mL/kg",
+    "route": "IV",
+    "frequency": "Titrate to response and recheck glucose",
+    "duration": "Emergency correction of documented hypoglycaemia",
+    "adverse": "Extravasation injury and hyperglycaemia",
+    "contraindications": "Use a patent IV line; neonatal protocols differ",
+    "monitoring": "Repeat capillary glucose and monitor for recurrence",
+    "source": "Australian Medicines Handbook; local hypoglycaemia protocol"
+   },
+   {
+    "drug": "Tranexamic acid",
+    "dose": "Adult traumatic bleeding: 1 g over 10 minutes within 3 hours of injury; postpartum haemorrhage: 1 g over 10 minutes within 3 hours of birth",
+    "route": "IV",
+    "frequency": "Trauma: further infusion per receiving service protocol. Postpartum: a further 1 g if bleeding continues after 30 minutes or restarts within 24 hours",
+    "duration": "Emergency treatment under local protocol",
+    "adverse": "Nausea and hypotension if infused too rapidly; seizures are possible at high doses",
+    "contraindications": "Known hypersensitivity; do not delay haemorrhage control or transfer",
+    "monitoring": "Bleeding, BP and infusion rate",
+    "source": "National Blood Authority: Patient Blood Management Guideline for Adults with Critical Bleeding; Queensland Clinical Guidelines: Primary postpartum haemorrhage"
+   },
+   {
+    "drug": "Ceftriaxone",
+    "dose": "Adult: 2 g as an initial dose for selected severe infections",
+    "route": "IV",
+    "frequency": "Once initially",
+    "duration": "Further treatment according to source and hospital guidance",
+    "adverse": "Hypersensitivity and diarrhoea",
+    "contraindications": "Serious immediate beta-lactam hypersensitivity requires an alternative plan",
+    "monitoring": "Record allergy, dose and time; monitor for anaphylaxis",
+    "source": "Therapeutic Guidelines: Antibiotic; local sepsis guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for suspected shock, persistent collapse, confusion, major bleeding, severe breathlessness or anaphylaxis.",
+    "If unresponsive and not breathing normally, start CPR, use an AED and follow dispatcher instructions.",
+    "Do not let a patient with suspected anaphylaxis stand or walk."
+   ],
+   "amber": [
+    "After discharge, seek same-day medical review for worsening weakness, fever or reduced urine output."
+   ],
+   "green": [
+    "After hospital care, arrange GP review within 1 week or according to the discharge plan; reconcile medicines and review the cause."
+   ]
+  },
+  "pearls": [
+   "Normal BP does not exclude compensated shock; reassess ABCDE and perfusion repeatedly.",
+   "Do not delay 000 or transfer for investigations, IV access or a complete history.",
+   "In a mass-casualty incident, ensure scene safety, follow local incident command and retriage as conditions change.",
+   "Document observations, interventions, doses, response and times; hand over using ISBAR."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Hypovolaemic shock from dehydration or gastrointestinal fluid loss, Septic shock",
+    "clue": "Tachycardia and poor perfusion can precede hypotension; use weight-based treatment and seek paediatric retrieval advice."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Haemorrhagic shock, Septic shock, Pulmonary embolism causing obstructive shock",
+    "clue": "Ask about pregnancy or recent birth and vaginal bleeding; consider ectopic pregnancy or postpartum haemorrhage without delaying transfer."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Septic shock, Cardiogenic shock, Haemorrhagic shock",
+    "clue": "Confusion or falls may be prominent without fever or marked tachycardia; assess anticoagulant use and fluid-overload risk."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Haemorrhagic shock, Septic shock",
+    "clue": "Activate retrieval support early when transfer times are prolonged."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you become faint or unwell, and did it develop suddenly or progressively?",
+    "why": "Abrupt deterioration may suggest haemorrhage, arrhythmia or obstruction."
+   },
+   {
+    "area": "Collapse",
+    "q": "Did you lose consciousness, fall or injure yourself, and how quickly did you recover?",
+    "why": "Distinguishes a brief faint from persistent impaired perfusion and identifies injury."
+   },
+   {
+    "area": "Prodrome and triggers",
+    "q": "Before the episode, were you standing, distressed, hot, nauseated or sweating?",
+    "why": "A typical prodrome with rapid recovery supports vasovagal syncope."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had trauma, visible bleeding, vomiting blood, black or bloody stool, or heavy vaginal bleeding?",
+    "why": "Identifies potential major blood loss."
+   },
+   {
+    "area": "Fluid loss",
+    "q": "Have you had vomiting, diarrhoea, poor intake or much less urine?",
+    "why": "Suggests volume depletion and reduced perfusion."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, cough, urinary symptoms, abdominal pain, a recent procedure or an indwelling device?",
+    "why": "Identifies a possible infection source."
+   },
+   {
+    "area": "Allergen exposure",
+    "q": "Did symptoms begin after food, a medicine or a sting, and was there swelling, rash, wheeze or throat tightness?",
+    "why": "A temporal exposure with airway, breathing or circulatory symptoms suggests anaphylaxis."
+   },
+   {
+    "area": "Chest and breathing",
+    "q": "Do you have chest pressure, sudden breathlessness, pleuritic pain or new one-sided leg swelling?",
+    "why": "Screens for acute coronary syndrome and pulmonary embolism."
+   },
+   {
+    "area": "Palpitations",
+    "q": "Did a rapid, slow or irregular heartbeat precede the faintness?",
+    "why": "A preceding rhythm disturbance suggests arrhythmic shock or syncope."
+   },
+   {
+    "area": "Abdominal and back pain",
+    "q": "Is there sudden severe abdominal, pelvic or back pain, and when did it start?",
+    "why": "May identify concealed bleeding, including ectopic pregnancy or ruptured aneurysm."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, when was your last period, or have you recently given birth?",
+    "why": "Changes the urgency and likely source of haemorrhage."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take anticoagulants, insulin, blood-pressure medicines or regular steroids; were there recent changes, missed doses or possible overdoses?",
+    "why": "Identifies bleeding risk, hypoglycaemia, drug toxicity or adrenal crisis."
+   },
+   {
+    "area": "Spinal injury",
+    "q": "Was there a fall, collision or neck or back injury, followed by weakness, numbness or inability to move?",
+    "why": "Raises concern for spinal injury and neurogenic shock."
+   },
+   {
+    "area": "Baseline and collateral history",
+    "q": "What is your usual health and function, and can a witness describe the episode and any treatment already given?",
+    "why": "Establishes deterioration from baseline and supports handover when the patient cannot provide details."
+   }
+  ]
+ }
 }

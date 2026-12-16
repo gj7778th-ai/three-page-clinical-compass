@@ -626,9 +626,465 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Superficial wound; contusion; uncomplicated sprain; polypharmacy; frailty-related causes · Less common: Tendon injury; occult fracture; local wound infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Compartment syndrome; necrotising infection; intracranial bleed; neurovascular injury; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Avulsion fracture",
+   "clue": "Sudden pain at a pelvic or other apophyseal attachment during sprinting or kicking warrants an X-ray.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep vein thrombosis",
+   "clue": "New unilateral calf pain and swelling warrants urgent assessment using a pregnancy-appropriate pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or contact sport",
+   "ddx": "Stress fracture, Rhabdomyolysis, Contusion",
+   "clue": "Ask about recent training load, extreme exertion and direct impact; dark urine after exertion requires ED assessment.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there a sudden pop with immediate loss of function?",
+    "answers": [
+     {
+      "answer": "Yes, with calf pain or difficulty pushing off",
+      "pointsTo": "Achilles tendon rupture",
+      "why": "A rupture may feel like a kick to the calf."
+     },
+     {
+      "answer": "Yes, with focal muscle pain and weakness",
+      "pointsTo": "Muscle strain",
+      "why": "A substantial tear can cause an immediate functional deficit."
+     }
+    ]
+   },
+   {
+    "q": "Was there a direct blow?",
+    "answers": [
+     {
+      "answer": "Yes, followed by focal bruising",
+      "pointsTo": "Contusion",
+      "why": "Impact damages muscle without a stretch mechanism."
+     }
+    ]
+   },
+   {
+    "q": "Did pain begin after activity or gradually with repeated loading?",
+    "answers": [
+     {
+      "answer": "Diffuse soreness developed the next day after unfamiliar exercise",
+      "pointsTo": "Delayed onset muscle soreness",
+      "why": "Delayed, often bilateral soreness is typical."
+     },
+     {
+      "answer": "Gradual, focal bony pain worsens with impact",
+      "pointsTo": "Stress fracture",
+      "why": "Repetitive loading can cause a bone stress injury."
+     },
+     {
+      "answer": "Gradual tendon pain that eases as activity starts",
+      "pointsTo": "Tendinopathy",
+      "why": "Load-related tendon pain may warm up."
+     }
+    ]
+   },
+   {
+    "q": "Is the limb increasingly swollen or is pain escalating despite rest?",
+    "answers": [
+     {
+      "answer": "Severe progressive pain, especially on passive stretch",
+      "pointsTo": "Acute compartment syndrome",
+      "why": "This is a surgical emergency; pulses can remain present."
+     },
+     {
+      "answer": "Unilateral calf swelling without a convincing injury",
+      "pointsTo": "Deep vein thrombosis",
+      "why": "Whole-calf swelling warrants urgent venous assessment."
+     },
+     {
+      "answer": "Rapidly spreading pain and redness with systemic illness",
+      "pointsTo": "Necrotising fasciitis",
+      "why": "Rapid progression and toxicity require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain focal, radiating, bilateral or brought on predictably by walking?",
+    "answers": [
+     {
+      "answer": "Electric pain radiating from the back with tingling",
+      "pointsTo": "Radiculopathy",
+      "why": "A nerve-root pattern suggests referred pain."
+     },
+     {
+      "answer": "Bilateral muscle aching or weakness after starting or changing a statin",
+      "pointsTo": "Statin-associated muscle symptoms",
+      "why": "The distribution and medication timing suggest a drug effect; assess CK if symptomatic."
+     },
+     {
+      "answer": "Calf pain after a reproducible walking distance, relieved by rest",
+      "pointsTo": "Peripheral arterial disease",
+      "why": "This is a typical claudication pattern."
+     }
+    ]
+   },
+   {
+    "q": "After extreme exertion, has there been dark urine or widespread muscle pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Rhabdomyolysis",
+      "why": "Muscle breakdown can cause kidney injury and dangerous electrolyte abnormalities."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical examination of the injured muscle",
+    "why": "Most uncomplicated strains can be diagnosed without imaging.",
+    "positive": "Focal muscle tenderness and pain with resisted contraction or passive stretch after a compatible injury.",
+    "changes": "Guides provisional grading and rehabilitation; marked weakness or a defect warrants further assessment."
+   },
+   {
+    "test": "Simmonds–Thompson calf squeeze test",
+    "why": "Assess suspected Achilles rupture.",
+    "positive": "Absent or markedly reduced plantar flexion when the calf is squeezed.",
+    "changes": "Immobilise in plantar flexion and arrange urgent orthopaedic or ED assessment."
+   },
+   {
+    "test": "Plain X-ray of the symptomatic bone or attachment",
+    "why": "Assess focal bony tenderness, suspected avulsion or fracture.",
+    "positive": "Displaced bony fragment or fracture line; an early stress fracture may not be visible.",
+    "changes": "Protect from loading and arrange fracture-specific review; consider MRI if stress fracture remains suspected despite a normal X-ray."
+   },
+   {
+    "test": "Musculoskeletal ultrasound or MRI when indicated",
+    "why": "Clarify a suspected substantial tear or uncertain deep injury when the result will affect treatment.",
+    "positive": "Fibre or tendon disruption, sometimes with retraction; MRI may show oedema.",
+    "changes": "Helps direct specialist referral and rehabilitation; do not delay urgent referral for imaging."
+   },
+   {
+    "test": "D-dimer and venous duplex ultrasound",
+    "why": "Use a validated DVT pathway based on clinical probability; D-dimer is not confirmatory.",
+    "positive": "Elevated D-dimer or non-compressible vein on duplex ultrasound.",
+    "changes": "Positive D-dimer requires imaging; confirmed DVT requires anticoagulation assessment."
+   },
+   {
+    "test": "CK, creatinine, electrolytes and urinalysis",
+    "why": "Assess suspected rhabdomyolysis and its renal and electrolyte complications.",
+    "positive": "Raised CK; urine dipstick positive for blood with few or no red cells can suggest myoglobin.",
+    "changes": "Suspected rhabdomyolysis requires ED assessment, monitoring and fluid management."
+   },
+   {
+    "test": "Compartment pressure measurement",
+    "why": "May assist hospital assessment when the diagnosis is uncertain.",
+    "positive": "Raised intracompartmental pressure in the clinical context.",
+    "changes": "Urgent surgical review; do not delay transfer for measurement."
+   },
+   {
+    "test": "Ankle–brachial pressure index",
+    "why": "Assess suspected stable lower-limb claudication.",
+    "positive": "Reduced ankle–brachial pressure index supports peripheral arterial disease.",
+    "changes": "Guides vascular risk management and referral; a suddenly cold, painful limb requires emergency assessment instead."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Muscle strain",
+    "features": "Sudden focal muscle pain during acceleration, stretch or lifting; pain on resisted contraction.",
+    "discriminator": "Grade I has little strength loss; grade II has partial loss; grade III may have a palpable defect and marked loss of function.",
+    "tests": "Clinical diagnosis – no routine investigations required; ultrasound or MRI if a major tear or surgical injury is suspected.",
+    "expected": "If imaged, a partial or complete fibre disruption may be seen.",
+    "management": "Protect briefly, compress if comfortable, then progressively load and rehabilitate; paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day in a suitable adult.",
+    "disposition": "GP review in about 1 week; physiotherapy for functional deficits; urgent orthopaedic assessment for suspected complete rupture."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed onset muscle soreness",
+    "features": "Diffuse soreness developing after unfamiliar exercise, often affecting both exercised limbs.",
+    "discriminator": "Delayed onset rather than a sudden focal injury; no discrete gap.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Soreness follows unaccustomed loading and improves over several days.",
+    "management": "Reduce provoking load temporarily and resume activity gradually.",
+    "disposition": "Self-care; GP review if not improving or if weakness or dark urine develops."
+   },
+   {
+    "tier": "common",
+    "condition": "Contusion",
+    "features": "Focal muscle pain, swelling and bruising after a direct blow.",
+    "discriminator": "Impact at the tender site rather than pain beginning during a stretch or contraction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local tenderness and bruising at the impact site.",
+    "management": "Protect and compress initially, then restore movement and strength progressively.",
+    "disposition": "GP review within 1 week if function is limited or symptoms are not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "Ligament sprain",
+    "features": "Pain and swelling localised to a joint after twisting or forced joint movement.",
+    "discriminator": "Tenderness over the injured ligament rather than the muscle belly.",
+    "tests": "Clinical examination; X-ray when indicated by site-specific fracture assessment.",
+    "expected": "Ligament tenderness and sometimes laxity; X-ray may exclude an associated fracture.",
+    "management": "Protect or support the joint, then progressively restore range, balance and strength.",
+    "disposition": "GP or physiotherapy review within 1 week; urgent assessment for deformity or major instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Tendinopathy",
+    "features": "Gradual, localised tendon pain related to repetitive loading.",
+    "discriminator": "Pain may ease during warm-up and recur after activity; tenderness is over the tendon.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Focal tendon pain with relevant loading.",
+    "management": "Modify provoking load and commence a progressive tendon-strengthening program.",
+    "disposition": "GP or physiotherapy review in 2–4 weeks if not improving."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Avulsion fracture",
+    "features": "Sudden pain at a tendon attachment during sprinting or kicking, particularly in adolescents.",
+    "discriminator": "Pinpoint bony tenderness at an apophysis after a forceful contraction.",
+    "tests": "X-ray of the affected attachment.",
+    "expected": "A bony fragment displaced from its attachment may be visible.",
+    "management": "Protect from loading and provide crutches if needed; avoid stretching the injured attachment.",
+    "disposition": "Prompt fracture clinic or orthopaedic review; ED for severe displacement, inability to mobilise or neurovascular compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stress fracture",
+    "features": "Gradually increasing focal bone pain with repetitive impact, initially during activity.",
+    "discriminator": "Point tenderness over bone rather than diffuse muscle tenderness.",
+    "tests": "Plain X-ray initially; MRI if suspicion persists or a high-risk site is involved.",
+    "expected": "MRI shows bone marrow oedema and sometimes a fracture line; early X-ray may be normal.",
+    "management": "Stop impact loading and protect weight bearing according to the site and severity.",
+    "disposition": "Prompt GP or sports medicine review; urgent orthopaedic advice for a suspected high-risk fracture such as femoral neck stress injury."
+   },
+   {
+    "tier": "rare",
+    "condition": "Myositis ossificans",
+    "features": "Persistent focal pain, stiffness or a firm mass weeks after a substantial muscle contusion.",
+    "discriminator": "A hardening mass develops after the initial injury rather than immediately.",
+    "tests": "Plain X-ray if suspected; early imaging can be normal.",
+    "expected": "Maturing peripheral calcification or ossification in the soft tissue.",
+    "management": "Avoid repeated trauma and aggressive massage; use guided rehabilitation.",
+    "disposition": "GP or sports medicine review; refer an enlarging or diagnostically uncertain mass for specialist assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rhabdomyolysis",
+    "features": "Severe muscle pain or weakness after extreme exertion, sometimes with dark urine.",
+    "discriminator": "Widespread symptoms and dark urine suggest muscle breakdown rather than an isolated strain.",
+    "tests": "CK, creatinine, electrolytes and urinalysis.",
+    "expected": "Elevated CK; dipstick blood with few or no red cells may indicate myoglobin.",
+    "management": "Stop exertion and arrange emergency assessment for fluids and electrolyte monitoring.",
+    "disposition": "ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute compartment syndrome",
+    "features": "Rapidly escalating pain, tense swelling and pain with passive stretch after injury.",
+    "discriminator": "Pain out of proportion is an early clue; normal pulses do not exclude it.",
+    "tests": "Urgent clinical diagnosis; hospital compartment pressure measurement if the diagnosis is uncertain.",
+    "expected": "Severe pain on passive stretch and potentially raised compartment pressure.",
+    "management": "Remove constrictive dressings, keep the limb at heart level and arrange immediate surgical assessment.",
+    "disposition": "Call 000 for urgent ED transfer; do not wait for imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe limb pain with swelling, erythema or systemic toxicity.",
+    "discriminator": "Pain may initially be disproportionate to visible skin changes; progression can be rapid.",
+    "tests": "Urgent clinical assessment; hospital blood cultures and imaging only if they do not delay treatment.",
+    "expected": "Rapid progression and systemic illness; imaging may show fascial abnormalities or gas, but absence of gas does not exclude it.",
+    "management": "Immediate hospital resuscitation, intravenous antibiotics and surgical assessment for debridement.",
+    "disposition": "Call 000 for emergency transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis",
+    "features": "Unilateral calf pain, swelling or pitting oedema, often without a clear injury.",
+    "discriminator": "Diffuse limb swelling and venous risk factors are less typical of a focal muscle strain.",
+    "tests": "Clinical probability assessment followed by D-dimer and/or venous duplex ultrasound according to the local pathway.",
+    "expected": "A non-compressible vein on duplex supports DVT; a positive D-dimer is not diagnostic.",
+    "management": "Arrange urgent diagnostic assessment and anticoagulation if confirmed or indicated while awaiting testing.",
+    "disposition": "Same-day assessment; call 000 for chest pain, breathlessness, collapse or suspected pulmonary embolism."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Achilles tendon rupture",
+    "features": "Sudden posterior ankle or calf pain with a pop and difficulty pushing off.",
+    "discriminator": "Reduced plantar flexion on Simmonds–Thompson testing; a tendon gap may be palpable.",
+    "tests": "Simmonds–Thompson test; ultrasound if diagnosis is uncertain and it will not delay referral.",
+    "expected": "Absent or reduced plantar flexion on calf squeeze; ultrasound may show tendon discontinuity.",
+    "management": "Immobilise the ankle in plantar flexion and keep non-weight bearing pending specialist advice.",
+    "disposition": "Urgent same-day ED or orthopaedic assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Radiculopathy",
+    "features": "Radiating limb pain with paraesthesia or weakness, sometimes associated with back pain.",
+    "discriminator": "Dermatomal symptoms or neurological deficits rather than a focal muscle injury.",
+    "tests": "Neurological examination and straight-leg raise when appropriate.",
+    "expected": "Reproduction of radiating pain and/or a corresponding sensory, motor or reflex deficit.",
+    "management": "Maintain tolerable activity and provide targeted physiotherapy and analgesia as appropriate.",
+    "disposition": "GP review within 1–2 weeks; ED immediately for new bladder or bowel dysfunction, saddle sensory loss or progressive major weakness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Peripheral arterial disease",
+    "features": "Calf muscle pain brought on by walking and relieved by rest.",
+    "discriminator": "Reproducible exertional distance with reduced foot pulses suggests claudication.",
+    "tests": "Pulse examination and ankle–brachial pressure index.",
+    "expected": "Diminished pulses and a reduced ankle–brachial pressure index.",
+    "management": "Address smoking and cardiovascular risk and offer a structured walking program.",
+    "disposition": "GP review for vascular risk assessment and referral; sudden severe pain with a cold or pale limb requires immediate ED transfer."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for a suitable adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review if pain persists",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or heavy alcohol use.",
+    "monitoring": "Check total paracetamol from all products and response.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for rapidly worsening severe pain with a tense limb, pain on passive stretch, new numbness or a cold or pale limb; do not wait for absent pulses.",
+    "Call 000 for chest pain, breathlessness or collapse with suspected DVT.",
+    "Attend ED immediately for dark urine with severe muscle pain or weakness, rapidly spreading painful redness with fever, or new bladder or bowel dysfunction or saddle numbness."
+   ],
+   "amber": [
+    "Seek same-day assessment for new unilateral calf swelling, a suspected Achilles rupture, marked weakness or an inability to mobilise.",
+    "Arrange review if pain, swelling or bruising worsens, or function is not improving as expected."
+   ],
+   "green": [
+    "For an uncomplicated strain, protect briefly, then gradually restore comfortable movement and loading.",
+    "Return to sport or work progressively once strength, movement and task-specific function have recovered."
+   ]
+  },
+  "pearls": [
+   "A muscle strain is usually a clinical diagnosis; a palpable defect or major strength loss warrants assessment for a complete tear.",
+   "PEACE and LOVE supports protection followed by progressive loading; avoid prolonged immobilisation unless a specific injury requires it.",
+   "Simmonds and Thompson refer to the same calf-squeeze test.",
+   "Avoid relying on a normal pulse to exclude compartment syndrome.",
+   "Bilateral muscle symptoms after a statin change may be medication-related; review the medicine and consider CK rather than assuming a focal strain.",
+   "Return-to-play decisions depend on functional recovery, not imaging alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Avulsion fracture",
+    "clue": "Sudden pain at a pelvic or other apophyseal attachment during sprinting or kicking warrants an X-ray."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Deep vein thrombosis",
+    "clue": "New unilateral calf pain and swelling warrants urgent assessment using a pregnancy-appropriate pathway."
+   },
+   {
+    "variant": "Endurance or contact sport",
+    "ddx": "Stress fracture, Rhabdomyolysis, Contusion",
+    "clue": "Ask about recent training load, extreme exertion and direct impact; dark urine after exertion requires ED assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and mechanism",
+    "q": "Exactly when did the pain start, and what movement, load or impact were you experiencing?",
+    "why": "Distinguishes sudden strain, direct contusion and gradual overload."
+   },
+   {
+    "area": "Pop and function",
+    "q": "Did you feel or hear a pop, snap or kick-like sensation, and could you continue the activity?",
+    "why": "Immediate loss of function can suggest a major muscle or tendon tear."
+   },
+   {
+    "area": "Site and character",
+    "q": "Can you point to the worst pain: muscle belly, tendon, joint or bone? Is it sharp, aching or burning?",
+    "why": "Localisation helps distinguish muscle, tendon, ligament, bone and nerve causes."
+   },
+   {
+    "area": "Course",
+    "q": "Has pain or swelling improved, remained stable or escalated since it began? When did bruising appear?",
+    "why": "Progressive pain or swelling may signal a complication."
+   },
+   {
+    "area": "Provocation",
+    "q": "Does resisted movement, stretching, walking or a particular distance of exertion reproduce the pain, and does rest relieve it?",
+    "why": "Differentiates muscle loading pain from claudication and other causes."
+   },
+   {
+    "area": "Impact",
+    "q": "Can you weight bear, climb stairs, push off or perform your usual work and sport tasks?",
+    "why": "Establishes functional loss and immediate support needs."
+   },
+   {
+    "area": "Compartment warning signs",
+    "q": "Is the pain rapidly worsening or unusually severe, especially when the limb or digits are moved, and does the limb feel tight?",
+    "why": "Identifies possible acute compartment syndrome."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Does pain travel from your back into the limb, or have you noticed tingling, numbness or weakness?",
+    "why": "Assesses radiculopathy and neurovascular compromise."
+   },
+   {
+    "area": "Cauda equina symptoms",
+    "q": "Have you developed difficulty passing urine, loss of bladder or bowel control, or numbness around the saddle area?",
+    "why": "Identifies a spinal emergency."
+   },
+   {
+    "area": "Venous thrombosis",
+    "q": "Is one calf or leg swollen beyond the painful spot? Have you had recent surgery, immobility, pregnancy or a previous clot?",
+    "why": "Identifies possible DVT and relevant risk factors."
+   },
+   {
+    "area": "Pulmonary embolism",
+    "q": "Have you had new breathlessness, chest pain, coughing blood or collapse?",
+    "why": "Identifies a possible pulmonary embolism requiring emergency care."
+   },
+   {
+    "area": "Rhabdomyolysis",
+    "q": "After strenuous exercise or prolonged compression, have you had widespread muscle pain or weakness, dark urine or reduced urine output?",
+    "why": "Identifies possible muscle breakdown and kidney injury."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rapidly spreading redness, a wound or pain worsening much faster than the skin changes?",
+    "why": "Screens for serious soft-tissue infection."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you recently started or changed a statin, fluoroquinolone or corticosteroid, or used anabolic steroids or performance supplements?",
+    "why": "These exposures can contribute to muscle symptoms or tendon injury."
+   },
+   {
+    "area": "Previous injury and training",
+    "q": "Have you injured this area before, and has your exercise, workload or equipment recently changed?",
+    "why": "Prior injury and load changes inform rehabilitation and recurrence prevention."
+   },
+   {
+    "area": "Recovery context",
+    "q": "What have you tried for relief, and what work, sport or caregiving demands could affect your recovery?",
+    "why": "Helps tailor analgesia, modified duties and rehabilitation."
+   }
+  ]
+ }
 }

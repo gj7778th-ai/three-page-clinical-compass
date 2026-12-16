@@ -699,9 +699,403 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Common viral illness; uncomplicated bacterial infection; polypharmacy; frailty-related causes · Less common: Tuberculosis; infectious mononucleosis; travel-acquired infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Sepsis; malaria; meningococcaemia; invasive fungal infection; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant or child under 5 years",
+   "ddx": "Latent TB Infection, Active Pulmonary TB, Miliary Tuberculosis, Extrapulmonary TB",
+   "clue": "Higher risk of rapid progression and TB meningitis; arrange urgent specialist assessment and consider preventive treatment after active TB is excluded.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Active Pulmonary TB, Lung Cancer, Atypical Mycobacterial Infection",
+   "clue": "TB may present atypically; assess symptoms and obtain a CXR when active disease is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a high-TB-prevalence country",
+   "ddx": "Latent TB Infection, Active Pulmonary TB, Extrapulmonary TB",
+   "clue": "Ask about prior TB, treatment and BCG vaccination; IGRA is generally preferred in BCG-vaccinated people.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Active Pulmonary TB, Histoplasmosis",
+   "clue": "Ask about TB contacts and travel to the Ohio or Mississippi River valleys or bat-guano exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote northern Australia",
+   "ddx": "Melioidosis, Active Pulmonary TB",
+   "clue": "Consider melioidosis with wet-season soil or water exposure, particularly in a person with diabetes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Mining or other silica-dust exposure",
+   "ddx": "Silicosis, Active Pulmonary TB",
+   "clue": "Ask about respirable silica exposure; silicosis increases TB risk and warrants occupational assessment and CXR.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "Who had TB, and was it confirmed in their lungs or throat?",
+    "why": "Infectiousness depends on the source case and site of disease."
+   },
+   {
+    "area": "Contact intensity",
+    "q": "How often and for how long were you together, and was the space enclosed or poorly ventilated?",
+    "why": "Close, prolonged indoor contact increases exposure risk."
+   },
+   {
+    "area": "Timing",
+    "q": "When was your last contact, and is contact still ongoing?",
+    "why": "Determines when repeat testing is due."
+   },
+   {
+    "area": "Source treatment",
+    "q": "Do you know whether the source case has started treatment or has drug-resistant TB?",
+    "why": "The TB service can verify infectiousness and guide prevention."
+   },
+   {
+    "area": "Cough",
+    "q": "Have you developed a cough? When did it start, is it changing, and are you producing sputum?",
+    "why": "Persistent or progressive cough can indicate pulmonary TB."
+   },
+   {
+    "area": "Urgent respiratory symptoms",
+    "q": "Have you coughed up blood, become breathless or developed chest pain?",
+    "why": "Haemoptysis or respiratory compromise requires prompt assessment."
+   },
+   {
+    "area": "Constitutional symptoms",
+    "q": "Have you had fever, drenching night sweats, reduced appetite or unintentional weight loss?",
+    "why": "These can accompany active TB."
+   },
+   {
+    "area": "Extrapulmonary symptoms",
+    "q": "Have you noticed persistent swollen glands, back pain, headache, neck stiffness or confusion?",
+    "why": "May indicate lymph-node, spinal or meningeal TB."
+   },
+   {
+    "area": "Prior TB",
+    "q": "Have you ever had TB, a positive skin or blood test, or treatment for TB? Can we obtain the records?",
+    "why": "Previous results and treatment affect interpretation and management."
+   },
+   {
+    "area": "Vaccination",
+    "q": "Have you received BCG vaccination, and approximately when?",
+    "why": "BCG can affect TST interpretation; IGRA is often preferred."
+   },
+   {
+    "area": "Vulnerability",
+    "q": "Do you have HIV, diabetes, kidney or liver disease, or take steroids, biologics or other immune-suppressing medicines?",
+    "why": "Some conditions and medicines increase progression risk or affect treatment."
+   },
+   {
+    "area": "Pregnancy and age",
+    "q": "Are you pregnant or breastfeeding, or is an infant or young child among the contacts?",
+    "why": "Young children and some pregnant contacts need expedited specialist assessment."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Have you lived or worked in a high-TB-prevalence setting, healthcare, a prison, or a crowded household, or had relevant travel or dust exposure?",
+    "why": "Helps assess previous TB exposure and alternative diagnoses."
+   },
+   {
+    "area": "Medicines and impact",
+    "q": "What medicines, contraception and alcohol do you use, and is this exposure affecting your work, sleep or ability to attend testing?",
+    "why": "Identifies interactions, liver risk and barriers to follow-up."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was the last exposure less than 8 weeks ago?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Recent exposure or window period",
+      "why": "An initial negative TST or IGRA may precede test conversion; arrange repeat testing 8–12 weeks after last exposure with the TB service."
+     }
+    ]
+   },
+   {
+    "q": "Is there cough, fever, weight loss, night sweats or haemoptysis?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible active pulmonary TB",
+      "why": "Arrange urgent assessment, infection control, chest imaging and sputum testing; do not rely on IGRA or TST to exclude active disease."
+     }
+    ]
+   },
+   {
+    "q": "Is the contact an infant, a child under 5 years, or immunocompromised?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "High-risk contact",
+      "why": "Discuss urgently with a TB service; a negative initial test does not exclude infection and preventive treatment may be needed during the window period."
+     }
+    ]
+   },
+   {
+    "q": "Was BCG vaccination received?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "IGRA often preferred",
+      "why": "IGRA is less affected by BCG; test selection in young children should follow specialist or local guidance."
+     }
+    ]
+   },
+   {
+    "q": "Is there a positive TST or IGRA without symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible latent TB infection",
+      "why": "Assess clinically and obtain a chest X-ray to exclude active disease before preventive treatment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "IGRA",
+    "why": "Detects TB immune sensitisation and is generally preferred after BCG vaccination.",
+    "positive": "Positive according to the laboratory assay.",
+    "changes": "Assess for active disease and arrange chest X-ray; neither a positive nor negative result distinguishes latent from active TB."
+   },
+   {
+    "test": "TST",
+    "why": "Alternative contact-screening test; interpretation depends on exposure, risk and BCG history.",
+    "positive": "Induration measured at 48–72 hours meets the applicable local risk-based threshold.",
+    "changes": "Assess for active disease and arrange chest X-ray. Repeat after the window period if initially negative and indicated."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess symptomatic contacts or those with a positive infection test for pulmonary disease.",
+    "positive": "Infiltrate, cavitation, adenopathy or another abnormality compatible with TB.",
+    "changes": "Urgent TB-service assessment and respiratory sampling if active disease is suspected; a normal film does not exclude all active TB."
+   },
+   {
+    "test": "Sputum AFB smear, mycobacterial culture and TB nucleic acid amplification",
+    "why": "Investigate suspected pulmonary TB; collect specimens according to local TB-service advice.",
+    "positive": "TB nucleic acid detected or Mycobacterium tuberculosis complex cultured; AFB may be seen on smear.",
+    "changes": "Urgent TB-service treatment and public health action; culture permits drug-susceptibility testing. Negative initial tests do not exclude TB."
+   },
+   {
+    "test": "HIV antigen/antibody test, with consent",
+    "why": "HIV increases TB progression risk and affects investigation and treatment.",
+    "positive": "Reactive screening test with confirmatory testing.",
+    "changes": "Urgent HIV and TB specialist coordination, including interaction checks."
+   },
+   {
+    "test": "Baseline liver function tests",
+    "why": "Assess liver risk before preventive therapy.",
+    "positive": "Elevated aminotransferases or bilirubin.",
+    "changes": "Investigate abnormalities and discuss regimen and monitoring with the TB service."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Latent TB infection",
+    "features": "Well, without symptoms attributable to TB, after possible exposure.",
+    "discriminator": "Infection is present without evidence of active disease; latent TB is not infectious.",
+    "tests": "IGRA or TST and chest X-ray.",
+    "expected": "Positive IGRA or risk-based TST; no radiographic evidence of active TB.",
+    "management": "After active TB is excluded, discuss preventive treatment with the TB service; one adult option is isoniazid 300 mg orally daily with pyridoxine 25 mg orally daily for 6–9 months.",
+    "disposition": "TB clinic assessment; GP review at least monthly during treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Community-acquired bacterial pneumonia",
+    "features": "Acute fever, productive cough and focal chest findings.",
+    "discriminator": "Rapid onset with focal consolidation favours acute pneumonia.",
+    "tests": "Chest X-ray if indicated.",
+    "expected": "New focal air-space consolidation.",
+    "management": "For suitable non-severe adult cases, amoxicillin 1 g orally three times daily for 5 days, subject to allergy and local guidance.",
+    "disposition": "GP review within 48 hours if not improving; ED for hypoxaemia or clinical instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Nontuberculous mycobacterial pulmonary disease",
+    "features": "Chronic cough and sputum, often with bronchiectasis or underlying lung disease.",
+    "discriminator": "Compatible imaging plus repeated respiratory cultures identifying a nontuberculous mycobacterium supports disease rather than contamination.",
+    "tests": "Chest CT and repeated sputum mycobacterial cultures.",
+    "expected": "Bronchiectasis with nodules or cavities; repeated cultures grow a relevant nontuberculous species.",
+    "management": "Respiratory specialist to determine whether multidrug treatment is indicated based on species and susceptibility.",
+    "disposition": "Refer to respiratory or infectious diseases clinic; urgency depends on severity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphoma",
+    "features": "Persistent enlarged lymph nodes, drenching sweats or weight loss.",
+    "discriminator": "Persistent, often painless adenopathy and tissue histology distinguish lymphoma.",
+    "tests": "Lymph-node biopsy.",
+    "expected": "Histology and immunophenotyping diagnostic of lymphoma.",
+    "management": "Haematology-directed treatment according to subtype and stage.",
+    "disposition": "Urgent haematology referral; ED for airway compromise or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Silicosis",
+    "features": "Breathlessness or cough after respirable crystalline silica exposure, including engineered-stone work.",
+    "discriminator": "A relevant occupational exposure and characteristic upper-lung nodules support the diagnosis.",
+    "tests": "Chest X-ray or high-resolution CT.",
+    "expected": "Upper-lobe nodules, sometimes with calcified hilar lymph nodes.",
+    "management": "Stop further silica exposure and arrange occupational and respiratory assessment.",
+    "disposition": "Refer to respiratory and occupational medicine; assess TB risk with the TB service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Melioidosis",
+    "features": "Fever and pneumonia or abscesses after wet-season soil or surface-water exposure in tropical northern Australia.",
+    "discriminator": "Diabetes and tropical environmental exposure are important clues; culture identifies the organism.",
+    "tests": "Blood cultures and culture of sputum or abscess material.",
+    "expected": "Burkholderia pseudomallei isolated.",
+    "management": "Urgent hospital-directed intravenous antimicrobial treatment followed by eradication therapy.",
+    "disposition": "ED for suspected acute disease; infectious diseases consultation."
+   },
+   {
+    "tier": "rare",
+    "condition": "Miliary tuberculosis",
+    "features": "Fever, weight loss and systemic illness from disseminated TB.",
+    "discriminator": "Diffuse fine nodules suggest haematogenous dissemination; imaging can initially be normal.",
+    "tests": "Chest X-ray or CT and mycobacterial sampling from involved sites.",
+    "expected": "Diffuse micronodules; TB detected by nucleic acid amplification or culture when obtainable.",
+    "management": "Urgent specialist-directed multidrug TB treatment after appropriate specimens are collected.",
+    "disposition": "Urgent hospital assessment; ED if unwell or unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Histoplasmosis",
+    "features": "Pulmonary or disseminated illness after exposure to bird or bat droppings in an endemic region.",
+    "discriminator": "Cave or guano exposure in an endemic area supports consideration.",
+    "tests": "Fungal antigen testing and fungal culture of relevant specimens.",
+    "expected": "Histoplasma antigen detected or organism grown.",
+    "management": "Infectious diseases specialist to select antifungal treatment according to severity.",
+    "disposition": "Prompt infectious diseases referral; ED if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active pulmonary tuberculosis",
+    "features": "Persistent cough, fever, night sweats, weight loss or haemoptysis.",
+    "discriminator": "Respiratory specimens positive for M. tuberculosis complex establish the diagnosis.",
+    "tests": "Chest X-ray and sputum AFB smear, TB nucleic acid amplification and mycobacterial culture.",
+    "expected": "Compatible infiltrates or cavities; TB nucleic acid or culture may be positive.",
+    "management": "Mask the patient, separate from others, use appropriate respirator precautions and urgently contact the TB service; specialist-directed multidrug treatment.",
+    "disposition": "Same-day TB-service assessment and public health notification as locally required; ED if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Extrapulmonary tuberculosis, including TB meningitis",
+    "features": "Persistent lymph-node enlargement, focal back pain or, with meningitis, headache, fever, neck stiffness or altered mental state.",
+    "discriminator": "Site-specific tissue or fluid testing identifies TB; meningitis may progress subacutely.",
+    "tests": "Site-specific imaging and specimen for TB nucleic acid amplification and culture; hospital lumbar puncture when safe for suspected meningitis.",
+    "expected": "TB detected in tissue or fluid; CSF in TB meningitis often shows lymphocytic pleocytosis, raised protein and low glucose.",
+    "management": "Urgent specialist-directed multidrug treatment; hospital team considers adjunctive corticosteroid for TB meningitis.",
+    "disposition": "Suspected meningitis: immediate ED transfer, call 000 if severely unwell. Other suspected extrapulmonary TB: urgent TB-service referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Sarcoidosis",
+    "features": "Dry cough, breathlessness or incidental bilateral hilar lymphadenopathy.",
+    "discriminator": "Compatible multisystem findings and non-caseating granulomas after exclusion of infections support sarcoidosis.",
+    "tests": "Chest imaging and biopsy when indicated, with mycobacterial testing.",
+    "expected": "Bilateral hilar lymphadenopathy and non-caseating granulomas without evidence of infection.",
+    "management": "Respiratory specialist assessment; avoid starting immunosuppression until relevant infection has been assessed.",
+    "disposition": "Refer to respiratory medicine; urgency according to organ involvement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lung cancer",
+    "features": "Persistent cough, haemoptysis or weight loss, especially with smoking exposure.",
+    "discriminator": "A suspicious lung mass or nodule with malignant tissue histology distinguishes cancer.",
+    "tests": "Chest imaging, followed by CT and tissue sampling.",
+    "expected": "Suspicious lesion on CT and malignant cells on biopsy.",
+    "management": "Specialist staging and treatment according to histology and stage.",
+    "disposition": "Urgent respiratory or lung cancer service referral; ED for significant haemoptysis or respiratory compromise."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "isoniazid",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "6–9 months for an adult latent-TB regimen",
+    "adverse": "Hepatitis, peripheral neuropathy, rash",
+    "contraindications": "Acute liver disease or previous severe isoniazid reaction",
+    "monitoring": "Baseline liver tests and at least monthly clinical review; repeat liver tests when indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "pyridoxine",
+    "dose": "25 mg",
+    "route": "oral",
+    "frequency": "daily with isoniazid",
+    "duration": "For the duration of isoniazid treatment",
+    "adverse": "Sensory neuropathy with prolonged excessive doses",
+    "monitoring": "Ask about numbness or tingling.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "rifampicin",
+    "dose": "600 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "4 months for an adult latent-TB regimen",
+    "adverse": "Orange body fluids, gastrointestinal symptoms, hepatotoxicity",
+    "contraindications": "Rifamycin hypersensitivity; important interacting medicines may preclude use.",
+    "monitoring": "Check interactions and baseline liver tests; review monthly and repeat liver tests when indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "amoxicillin",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "5 days for suitable non-severe adult community-acquired pneumonia",
+    "adverse": "Rash, diarrhoea, hypersensitivity",
+    "contraindications": "Serious immediate penicillin hypersensitivity",
+    "monitoring": "Review clinical response and adverse effects.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, substantial or ongoing haemoptysis, collapse, or severe headache with confusion or neck stiffness.",
+    "If active pulmonary TB is suspected, mask and separate the patient, arrange urgent assessment and follow TB-service advice on isolation; clearance is individualised."
+   ],
+   "amber": [
+    "Seek same-day assessment for new cough, fever, night sweats, weight loss or any blood in sputum after exposure.",
+    "Infants, young children and immunocompromised contacts require urgent TB-service advice even if an initial test is negative.",
+    "During preventive treatment, stop the medicine and seek urgent medical advice for jaundice, dark urine, persistent vomiting or severe rash."
+   ],
+   "green": [
+    "Latent TB is not contagious and does not require isolation.",
+    "If the initial test is negative soon after exposure, arrange repeat testing 8–12 weeks after the last exposure as directed by the TB service.",
+    "Keep the TB clinic and GP appointments and record treatment completion."
+   ]
+  },
+  "pearls": [
+   "A positive IGRA or TST indicates immune sensitisation, not whether TB is active; a negative result does not exclude active disease.",
+   "Exclude active TB before starting preventive therapy; do not treat suspected active TB with a latent-TB regimen.",
+   "Confirm exposure and source drug susceptibility with the jurisdictional TB service. Notify suspected or confirmed active TB according to local requirements; contact management is coordinated with public health.",
+   "Do not use a fixed two-week isolation rule: the TB service determines when precautions can end.",
+   "Check rifampicin interactions, including hormonal contraception, anticoagulants and antiretrovirals, before prescribing.",
+   "A positive test after recent exposure can also reflect an older infection; interpret with previous results and exposure history.",
+   "The existing sheet contains unverified diagnostic accuracy figures and a rifapentine combination dose that require checking against current Australian guidance before use."
+  ]
+ }
 }

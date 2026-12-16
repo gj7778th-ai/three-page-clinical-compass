@@ -724,5 +724,444 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Sepsis or severe infection, Hypoglycaemia",
+   "clue": "Unexplained lethargy or poor feeding warrants immediate glucose, temperature protection and early paediatric retrieval.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Acute severe asthma, Sepsis or severe infection",
+   "clue": "Use weight-based equipment and dosing; hypotension may be a late sign of shock.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Ruptured ectopic pregnancy, Pulmonary embolism",
+   "clue": "Ask about pregnancy, recent birth and bleeding; offer hCG when appropriate and involve obstetrics early.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis or severe infection, Acute coronary syndrome",
+   "clue": "New confusion or functional decline may be the presenting feature; compare with baseline and obtain an ECG when indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Snakebite envenomation",
+   "clue": "Ask about local snake exposure; keep the patient still and contact toxicology and retrieval.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How have observations changed, and when is retrieval expected?",
+    "answers": [
+     {
+      "answer": "Increasing oxygen requirement, falling blood pressure or consciousness",
+      "pointsTo": "Active deterioration",
+      "why": "Repeat ABCDE, call for help and update retrieval immediately."
+     },
+     {
+      "answer": "Stable now but retrieval is delayed",
+      "pointsTo": "Prolonged supervised hold",
+      "why": "Agree monitoring, contingency actions and resource reserves with retrieval."
+     }
+    ]
+   },
+   {
+    "q": "What is the likely next deterioration and who can respond?",
+    "answers": [
+     {
+      "answer": "Threatened airway or inadequate ventilation",
+      "pointsTo": "Airway contingency",
+      "why": "Prepare suction, adjuncts and bag-mask ventilation; seek skilled help."
+     },
+     {
+      "answer": "Ongoing bleeding or worsening perfusion",
+      "pointsTo": "Haemorrhage contingency",
+      "why": "Control bleeding, prepare blood if available and update retrieval."
+     }
+    ]
+   },
+   {
+    "q": "Are oxygen, power, staff and communications sufficient for the hold and transfer?",
+    "answers": [
+     {
+      "answer": "Any resource may run out before arrival",
+      "pointsTo": "Resource failure",
+      "why": "Notify retrieval now and agree a backup supply or evacuation plan."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial observations and bedside glucose",
+    "why": "Detect deterioration and a reversible cause of altered consciousness.",
+    "positive": "Falling blood pressure, rising oxygen requirement, falling GCS or glucose below 4 mmol/L.",
+    "changes": "Repeat ABCDE, treat abnormalities and immediately update retrieval."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess suspected coronary occlusion, arrhythmia or hyperkalaemia.",
+    "positive": "Compatible ST elevation, dangerous rhythm or peaked T waves.",
+    "changes": "Transmit ECG and obtain urgent condition-specific advice."
+   },
+   {
+    "test": "Blood gas, electrolytes and lactate",
+    "why": "Assess ventilation, acidosis, potassium and perfusion when available.",
+    "positive": "Acidosis, abnormal potassium or elevated lactate.",
+    "changes": "Guide resuscitation and serial reassessment; normal lactate does not exclude shock."
+   },
+   {
+    "test": "FBC, coagulation and group and screen or crossmatch",
+    "why": "Assess suspected bleeding and prepare blood.",
+    "positive": "Anaemia, coagulopathy or blood available for transfusion.",
+    "changes": "Guide blood product planning; an early normal haemoglobin does not exclude major haemorrhage."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Identify a pathogen in suspected sepsis.",
+    "positive": "Growth of a clinically relevant organism.",
+    "changes": "Guide later antibiotic adjustment; do not meaningfully delay antibiotics."
+   },
+   {
+    "test": "Urine or blood hCG",
+    "why": "Identify pregnancy when ectopic pregnancy or obstetric causes are possible.",
+    "positive": "Positive hCG.",
+    "changes": "Prompt obstetric discussion and assessment for pregnancy-related emergencies without delaying resuscitation."
+   },
+   {
+    "test": "Focused ultrasound or chest X-ray when available",
+    "why": "Investigate a suspected source of shock or respiratory failure.",
+    "positive": "Free intraperitoneal fluid or pneumothorax.",
+    "changes": "Inform surgical or chest-drain planning; do not delay treatment of suspected tension pneumothorax or retrieval."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Sepsis or severe infection",
+    "features": "Suspected infection with new confusion, reduced urine output or poor perfusion.",
+    "discriminator": "Acute organ dysfunction in the setting of a plausible infection source; fever may be absent.",
+    "tests": "Cultures, lactate and source-directed tests if available without delaying antibiotics.",
+    "expected": "Cultures may grow a pathogen; lactate may be elevated.",
+    "management": "Give prompt IV antibiotics according to source and local guidance; sodium chloride 0.9% 250–500 mL IV in an adult, then reassess. Discuss persistent shock and noradrenaline with retrieval.",
+    "disposition": "Activate retrieval immediately; reassess continuously if unstable and update retrieval after deterioration or intervention."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypovolaemia from dehydration or gastrointestinal loss",
+    "features": "Vomiting or diarrhoea, thirst, reduced urine and postural or persistent hypotension.",
+    "discriminator": "A substantial non-bloody fluid-loss history with signs of volume depletion.",
+    "tests": "Electrolytes, creatinine and serial observations.",
+    "expected": "Creatinine may rise and electrolytes may be abnormal.",
+    "management": "Give sodium chloride 0.9% 250–500 mL IV in an adult and reassess perfusion and lungs; replace ongoing losses with retrieval advice.",
+    "disposition": "Arrange urgent retrieval if shock persists or local treatment is insufficient; repeat observations at least every 15 minutes initially."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute severe asthma",
+    "features": "Wheeze, difficulty speaking, increased work of breathing or exhaustion.",
+    "discriminator": "Expiratory airflow limitation with a history of asthma or a typical trigger; a quiet chest is concerning.",
+    "tests": "Clinical assessment, SpO2 and peak expiratory flow if feasible without delaying treatment.",
+    "expected": "Reduced peak flow or oxygen saturation; wheeze can be absent with severe obstruction.",
+    "management": "Give oxygen as indicated and adult salbutamol 5 mg by oxygen-driven nebuliser; repeat and add further treatment under local acute asthma protocol.",
+    "disposition": "Immediate retrieval and senior support for severe symptoms; continuously reassess ventilation and response."
+   },
+   {
+    "tier": "common",
+    "condition": "Major trauma with haemorrhage",
+    "features": "Injury with external bleeding, pelvic or abdominal injury, poor perfusion or falling blood pressure.",
+    "discriminator": "A compatible injury mechanism with visible or suspected concealed blood loss.",
+    "tests": "Clinical examination, group and crossmatch, and focused ultrasound if immediately available.",
+    "expected": "Visible haemorrhage or free abdominal fluid; a negative ultrasound does not exclude bleeding.",
+    "management": "Control external bleeding, prevent hypothermia and activate the major haemorrhage protocol. For eligible adult trauma, give tranexamic acid 1 g IV over 10 minutes within 3 hours of injury, followed by 1 g IV over 8 hours per protocol.",
+    "disposition": "Immediate trauma retrieval and receiving surgical team notification; reassess bleeding and perfusion continuously."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, syncope or shock.",
+    "discriminator": "Acute unexplained hypoxaemia with thromboembolic risk or signs of deep vein thrombosis.",
+    "tests": "ECG and imaging when feasible; CT pulmonary angiography is definitive when available.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography; ECG may show sinus tachycardia.",
+    "management": "Support oxygenation and circulation; discuss anticoagulation or reperfusion urgently with retrieval, considering bleeding risk.",
+    "disposition": "Immediate retrieval for suspected high-risk pulmonary embolism or shock; do not delay transfer for imaging."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and deep rapid breathing.",
+    "discriminator": "Diabetes or marked hyperglycaemia with ketonaemia and metabolic acidosis.",
+    "tests": "Bedside glucose and ketones, blood gas and electrolytes.",
+    "expected": "Elevated ketones and metabolic acidosis, usually with elevated glucose.",
+    "management": "Begin IV sodium chloride 0.9% with reassessment; use the local diabetic ketoacidosis protocol for insulin and potassium with retrieval advice.",
+    "disposition": "Urgent retrieval to a service able to manage diabetic ketoacidosis; monitor glucose, potassium and fluid balance according to protocol."
+   },
+   {
+    "tier": "rare",
+    "condition": "Snakebite envenomation",
+    "features": "Possible snake exposure followed by collapse, bleeding, weakness or local bite marks.",
+    "discriminator": "Compatible exposure in an endemic area; systemic effects may occur without prominent local signs.",
+    "tests": "Serial coagulation studies, blood count, creatinine and urine testing under the local snakebite pathway.",
+    "expected": "Coagulopathy, thrombocytopenia, kidney injury or myoglobinuria may be present, depending on species.",
+    "management": "Keep the patient still and apply pressure immobilisation to a bitten limb; discuss antivenom and removal of the bandage with toxicology and retrieval.",
+    "disposition": "Immediate retrieval and toxicology advice; monitor closely for collapse, bleeding and respiratory weakness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tension pneumothorax",
+    "features": "Severe respiratory compromise and shock with reduced breath sounds on one side.",
+    "discriminator": "Rapid deterioration after chest injury or during positive-pressure ventilation with suggestive unilateral findings.",
+    "tests": "Clinical diagnosis; bedside ultrasound may assist if immediately available but must not delay treatment.",
+    "expected": "Unilateral reduced breath sounds; ultrasound may show absent lung sliding.",
+    "management": "Give oxygen and perform urgent chest decompression by a trained clinician under local protocol, followed by definitive drainage.",
+    "disposition": "Activate emergency response and retrieval immediately; reassess breathing and circulation after decompression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Sudden airway swelling, wheeze or hypotension, often with urticaria after an exposure.",
+    "discriminator": "Rapid airway, breathing or circulatory compromise after a plausible allergen; skin signs may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical improvement after appropriate adrenaline supports the diagnosis but does not remove the need for monitoring.",
+    "management": "Lay the patient flat or position appropriately for breathing; give adult adrenaline 0.5 mg IM of 1 mg/mL into the outer mid-thigh, repeating after 5 minutes if needed. Give IV fluid for hypotension.",
+    "disposition": "Immediate emergency response and retrieval, even if symptoms improve; continuously monitor and prepare for recurrence."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ruptured ectopic pregnancy",
+    "features": "Abdominal or pelvic pain, vaginal bleeding, syncope or shock when pregnancy is possible.",
+    "discriminator": "Positive pregnancy test with pain or bleeding and possible intra-abdominal haemorrhage.",
+    "tests": "Urine or blood hCG, group and crossmatch, and pelvic or focused ultrasound if immediately available.",
+    "expected": "Positive hCG; ultrasound may show free pelvic fluid or an extrauterine pregnancy.",
+    "management": "Treat haemorrhagic shock, arrange blood under the local protocol and seek urgent gynaecological advice; do not delay transfer for imaging.",
+    "disposition": "Immediate retrieval to a facility with emergency gynaecological surgery; continuously reassess perfusion."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Confusion, seizure, collapse or focal neurological deficit.",
+    "discriminator": "Bedside glucose below 4 mmol/L; may mimic stroke or intoxication.",
+    "tests": "Immediate bedside glucose and repeat after treatment.",
+    "expected": "Low glucose with improvement after correction.",
+    "management": "If safely swallowing, give 15–20 g oral glucose; otherwise give adult glucose 10% 100–200 mL IV under local protocol. Recheck glucose in 10–15 minutes.",
+    "disposition": "Continue supervised monitoring for recurrence and update retrieval; investigate the cause, especially insulin or sulfonylurea exposure."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome",
+    "features": "Breathlessness, diaphoresis, weakness or epigastric discomfort, sometimes without chest pain.",
+    "discriminator": "Ischaemic symptoms or ECG changes despite an atypical presentation.",
+    "tests": "Serial 12-lead ECGs and troponin when available.",
+    "expected": "New ischaemic ECG changes or a rise and fall in troponin; early results may be normal.",
+    "management": "Give aspirin 300 mg orally, chewed, unless contraindicated; transmit ECG and discuss reperfusion and further treatment with retrieval or cardiology.",
+    "disposition": "Immediate retrieval and cardiology advice for suspected coronary occlusion or instability; repeat ECG if symptoms change."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.5 mg of 1 mg/mL for an adult with anaphylaxis",
+    "route": "IM into outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Until response or escalation to specialist-directed treatment",
+    "adverse": "Palpitations, tremor and arrhythmia.",
+    "contraindications": "No absolute contraindication to IM adrenaline for anaphylaxis.",
+    "monitoring": "Airway, breathing, blood pressure and response.",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   },
+   {
+    "drug": "Glucose",
+    "dose": "Adult: 15–20 g orally if able to swallow; otherwise glucose 10% 100–200 mL IV under local protocol",
+    "route": "Oral or IV",
+    "frequency": "Recheck and repeat if still low under local protocol",
+    "duration": "Until hypoglycaemia is corrected; continue monitoring for recurrence",
+    "adverse": "Aspiration with unsafe oral administration; IV extravasation.",
+    "contraindications": "Do not give orally if swallowing is unsafe.",
+    "monitoring": "Glucose and neurological response at 10–15 minutes; IV site.",
+    "source": "Australian Medicines Handbook; local hypoglycaemia protocol"
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "dose": "Adult: 250–500 mL, then reassess",
+    "route": "IV",
+    "frequency": "Repeat according to cause and response",
+    "duration": "As clinically indicated",
+    "adverse": "Fluid overload and hyperchloraemic acidosis with large volumes.",
+    "contraindications": "Use caution with pulmonary oedema or significant cardiac or renal dysfunction.",
+    "monitoring": "Perfusion, blood pressure, respiratory status and total fluid administered.",
+    "source": "Australian Medicines Handbook; local resuscitation protocol"
+   },
+   {
+    "drug": "Tranexamic acid",
+    "dose": "Eligible adult trauma: 1 g over 10 minutes, then 1 g over 8 hours",
+    "route": "IV",
+    "frequency": "Initial dose as soon as possible and within 3 hours of injury, followed by infusion",
+    "duration": "Per major haemorrhage protocol",
+    "adverse": "Hypotension with rapid administration; rare seizures.",
+    "contraindications": "Use according to indication and timing; avoid inadvertent intrathecal administration.",
+    "monitoring": "Bleeding, blood pressure, timing and infusion route.",
+    "source": "National Blood Authority patient blood management guidelines; local trauma protocol"
+   },
+   {
+    "drug": "Salbutamol",
+    "dose": "Adult: 5 mg for acute severe asthma",
+    "route": "Oxygen-driven nebuliser",
+    "frequency": "Repeat according to response and local acute asthma protocol",
+    "duration": "During acute treatment",
+    "adverse": "Tremor, tachycardia and hypokalaemia.",
+    "contraindications": "Use caution with significant tachyarrhythmia; do not withhold necessary emergency treatment.",
+    "monitoring": "Work of breathing, SpO2, pulse and response.",
+    "source": "Australian Medicines Handbook; local acute asthma protocol"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg for an adult with suspected acute coronary syndrome",
+    "route": "Oral, chewed",
+    "frequency": "Once",
+    "duration": "Initial emergency dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Known serious aspirin hypersensitivity or active major bleeding.",
+    "monitoring": "Bleeding and clinical response; record administration.",
+    "source": "Australian Medicines Handbook; local acute coronary syndrome protocol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call the local emergency response or 000 and retrieval immediately for airway obstruction, worsening breathing, shock, uncontrolled bleeding, seizure or falling consciousness.",
+    "Repeat ABCDE after every intervention; remain with or continuously observe an unstable patient.",
+    "Treat suspected tension pneumothorax clinically without waiting for imaging."
+   ],
+   "amber": [
+    "Call retrieval again for repeated interventions, a changed diagnosis, delayed arrival or threatened oxygen, power, blood, staffing or communications.",
+    "Agree and document an immediate fallback destination and transport plan if retrieval is delayed or cancelled.",
+    "Initially reassess at least every 15 minutes if stable; use more frequent or continuous observation if unstable."
+   ],
+   "green": [
+    "Document the responsible clinician, if–then actions, observation frequency, next retrieval contact and handover details.",
+    "After transfer, confirm receipt of outstanding results and arrange receiving-service and usual-GP follow-up."
+   ]
+  },
+  "pearls": [
+   "Activate retrieval early; a booking is not a deterioration plan.",
+   "Agree explicit triggers, actions and roles for airway failure, hypoxaemia, shock, seizure and arrest.",
+   "Prepare oxygen, power, medicines and equipment for the journey plus an agreed delay reserve.",
+   "Use advanced airway procedures only with appropriate expertise and equipment; maintain basic oxygenation and ventilation while seeking help.",
+   "Routine bilateral thoracostomies are not indicated in every ventilated trauma patient.",
+   "A normal lactate, early haemoglobin or negative focused ultrasound does not exclude serious illness or bleeding."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Sepsis or severe infection, Hypoglycaemia",
+    "clue": "Unexplained lethargy or poor feeding warrants immediate glucose, temperature protection and early paediatric retrieval."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Acute severe asthma, Sepsis or severe infection",
+    "clue": "Use weight-based equipment and dosing; hypotension may be a late sign of shock."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Ruptured ectopic pregnancy, Pulmonary embolism",
+    "clue": "Ask about pregnancy, recent birth and bleeding; offer hCG when appropriate and involve obstetrics early."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis or severe infection, Acute coronary syndrome",
+    "clue": "New confusion or functional decline may be the presenting feature; compare with baseline and obtain an ECG when indicated."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Snakebite envenomation",
+    "clue": "Ask about local snake exposure; keep the patient still and contact toxicology and retrieval."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Trajectory",
+    "q": "When was the patient last at their usual baseline, and how quickly have observations or symptoms changed?",
+    "why": "Establishes deterioration rate and urgency."
+   },
+   {
+    "area": "Current symptom",
+    "q": "What is the main symptom, where is it, and is it different from previous episodes?",
+    "why": "Directs focused assessment without delaying resuscitation."
+   },
+   {
+    "area": "Breathing",
+    "q": "Is there breathlessness, chest pain, wheeze, cough or difficulty speaking, and has oxygen need increased?",
+    "why": "Identifies respiratory failure and possible pulmonary causes."
+   },
+   {
+    "area": "Circulation",
+    "q": "Has there been collapse, chest discomfort, palpitations, cold skin or a fall in urine output?",
+    "why": "Identifies poor perfusion or cardiac deterioration."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Is there visible bleeding, black or bloody stool, vomiting blood, vaginal bleeding or a recent injury?",
+    "why": "Finds external or concealed haemorrhage."
+   },
+   {
+    "area": "Infection",
+    "q": "Has there been fever, rigors, cough, urinary symptoms, abdominal pain, a wound or recent procedure?",
+    "why": "Identifies a possible infection source."
+   },
+   {
+    "area": "Neurology",
+    "q": "When was the patient last known well, and is there new confusion, weakness, severe headache or seizure?",
+    "why": "Supports time-critical neurological assessment."
+   },
+   {
+    "area": "Fluid losses",
+    "q": "How much vomiting or diarrhoea has occurred, and when were the last drink and urine output?",
+    "why": "Estimates fluid loss and perfusion."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Which medicines or substances were taken and when, especially insulin, sulfonylureas, anticoagulants, opioids or sedatives?",
+    "why": "Identifies reversible toxicity, recurrent hypoglycaemia and bleeding risk."
+   },
+   {
+    "area": "Allergies",
+    "q": "Are there medicine or other allergies, and what reaction occurred?",
+    "why": "Guides urgent treatment and assessment for anaphylaxis."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could pregnancy be possible, or has there been a recent birth, abdominal pain or vaginal bleeding?",
+    "why": "Identifies ectopic pregnancy and obstetric emergencies."
+   },
+   {
+    "area": "Exposure and mechanism",
+    "q": "Was there trauma, a bite or sting, smoke, chemicals, heat, cold or a relevant travel exposure?",
+    "why": "Identifies injury, envenomation or environmental causes."
+   },
+   {
+    "area": "Treatment response",
+    "q": "What oxygen, fluids, medicines or procedures have already been given, when, and with what response?",
+    "why": "Prevents duplication and informs the next intervention."
+   },
+   {
+    "area": "Baseline and preferences",
+    "q": "What are the patient's usual function, major illnesses, difficult airway history and documented goals of care?",
+    "why": "Interprets change and supports proportionate treatment."
+   },
+   {
+    "area": "Retrieval and resources",
+    "q": "What is the estimated retrieval arrival time, who is available, and how long will oxygen, power, medicines and communications last?",
+    "why": "Identifies gaps requiring an immediate contingency."
+   }
+  ]
+ }
 }

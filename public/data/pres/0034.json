@@ -43,7 +43,7 @@
    "Systolic BP < 90 mmHg with signs of end-organ hypoperfusion (confusion, oliguria, cold mottled peripheries, chest pain)",
    "Suspected anaphylaxis (hypotension with bronchospasm, stridor, angioedema, or urticaria)",
    "Suspected acute internal haemorrhage (ruptured AAA, ectopic pregnancy, massive gastrointestinal bleed)",
-   "Suspected septic shock (hypotension refractory to oral fluids, qSOFA >= 2, rigors, high lactate)",
+   "Suspected sepsis with hypotension or other evidence of hypoperfusion or organ dysfunction: call 000 promptly. Do not wait for an oral fluid trial, fever, lactate result or qSOFA threshold.",
    "Acute adrenal crisis (hypotension, vomiting, abdominal pain, severe hyponatraemia/hyperkalaemia)"
   ]
  },
@@ -293,7 +293,7 @@
    "drug": "Hydrocortisone",
    "class": "Glucocorticoid",
    "indication": "Acute adrenal crisis, maintenance therapy for primary or secondary adrenal insufficiency",
-   "dose": "Crisis: 100 mg IV/IM statim, then 100 mg q6-8h. Maintenance: 15-25 mg PO daily in 2-3 divided doses (e.g. 10 mg AM, 5 mg midday, 2.5 mg late afternoon). Paediatric crisis: 2 mg/kg IV/IM statim.",
+   "dose": "Suspected adult adrenal crisis: hydrocortisone 100 mg IV or IM immediately and emergency transfer; ongoing dosing under hospital protocol. Maintenance replacement is individualised by endocrinology, commonly 15–25 mg daily in divided doses. Children: use the individual emergency plan or RCH age-specific emergency dosing table; do not extrapolate the adult regimen.",
    "sideEffects": "Insomnia, mood changes, dyspepsia, fluid retention, hypertension, hyperglycaemia.",
    "contraindications": "Systemic untreated infection (except in acute life-threatening crisis where no contraindications apply).",
    "interactions": "Enzyme inducers (phenytoin, rifampicin reduce hydrocortisone levels), antidiabetic agents (decreased hypoglycaemic efficacy).",
@@ -430,7 +430,10 @@
   "Australian Medicines Handbook (AMH): Midodrine, Fludrocortisone, Hydrocortisone monographs, 2024",
   "National Heart Foundation of Australia: Guideline for the diagnosis and management of hypertension in adults, 2022",
   "Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome, Auton Neurosci, 2011",
-  "Endocrine Society Clinical Practice Guideline: Diagnosis and treatment of primary adrenal insufficiency, J Clin Endocrinol Metab, 2016"
+  "Endocrine Society Clinical Practice Guideline: Diagnosis and treatment of primary adrenal insufficiency, J Clin Endocrinol Metab, 2016",
+  "ACSQHC Sepsis Clinical Care Standard (2022). https://www.safetyandquality.gov.au/clinical-care-standards/sepsis",
+  "NSW ACI Adult ECAT: Adrenal insufficiency. https://aci.health.nsw.gov.au/ecat/adult/adrenal-insufficiency",
+  "RCH Adrenal crisis and acute adrenal insufficiency. https://www.rch.org.au/clinicalguide/guideline_index/Adrenal_crisis_and_acute_adrenal_insufficiency/"
  ],
  "presentation": "Doctor, my blood pressure is low.",
  "discriminators": [
@@ -681,6 +684,479 @@
  ],
  "n": 34,
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and measurements",
+    "q": "When was the low blood pressure first noticed, what were the readings and positions, and what is your usual blood pressure?",
+    "why": "Distinguishes a new change from a stable baseline."
+   },
+   {
+    "area": "Symptom character",
+    "q": "Do you feel lightheaded, weak, visually dimmed or unsteady, or do you feel entirely well?",
+    "why": "Distinguishes symptomatic hypotension from an incidental reading."
+   },
+   {
+    "area": "Posture and timing",
+    "q": "Does it begin immediately or several minutes after standing, and improve when you sit or lie down?",
+    "why": "Identifies orthostatic symptoms."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does it follow meals, heat, alcohol, exertion, prolonged standing or a hot shower?",
+    "why": "Identifies situational and postprandial patterns."
+   },
+   {
+    "area": "Syncope",
+    "q": "Have you fainted or fallen? Was there warning, how quickly did you recover, and were you injured?",
+    "why": "Assesses severity and possible cardiac or reflex syncope."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Have you had chest pain, breathlessness or palpitations, especially with exertion or before fainting?",
+    "why": "Identifies possible cardiac or pulmonary emergencies."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, confusion, cough, urinary symptoms or another suspected infection?",
+    "why": "Looks for sepsis or a source of infection."
+   },
+   {
+    "area": "Fluid losses",
+    "q": "Have you had vomiting, diarrhoea, heavy sweating, excessive urination or difficulty drinking?",
+    "why": "Identifies volume depletion."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you noticed black stools, blood in vomit or stool, heavy periods or recent injury?",
+    "why": "Identifies possible blood loss."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, and have you had pelvic pain, shoulder-tip pain or vaginal bleeding?",
+    "why": "Assesses for ectopic pregnancy where relevant."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have medicines been started, increased or taken twice, including blood pressure medicines, diuretics, prostate medicines, nitrates or erectile dysfunction medicines?",
+    "why": "Identifies reversible causes and dangerous interactions."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Do you use alcohol, recreational drugs, over-the-counter products or complementary medicines?",
+    "why": "Identifies additional contributors."
+   },
+   {
+    "area": "Autonomic and endocrine history",
+    "q": "Do you have diabetes, Parkinson's disease or adrenal disease, or have you used long-term corticosteroids? Any weight loss, salt craving or skin darkening?",
+    "why": "Identifies autonomic dysfunction and adrenal insufficiency."
+   },
+   {
+    "area": "Function and safety",
+    "q": "How often do symptoms affect walking, showering, work or driving, and have you needed help at home?",
+    "why": "Assesses impact, falls risk and support needs."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Does dizziness begin on standing and improve on lying down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Orthostatic hypotension or another orthostatic intolerance",
+      "why": "A postural pattern warrants lying and standing blood pressure and pulse measurements."
+     },
+     {
+      "answer": "No symptoms and the reading is usual",
+      "pointsTo": "Physiological low blood pressure",
+      "why": "A stable asymptomatic baseline can be normal."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms follow a medicine change or fluid loss?",
+    "answers": [
+     {
+      "answer": "After a medicine change",
+      "pointsTo": "Medication-related hypotension",
+      "why": "A temporal relationship identifies a potentially reversible contributor."
+     },
+     {
+      "answer": "After vomiting, diarrhoea or poor intake",
+      "pointsTo": "Volume depletion",
+      "why": "Fluid losses can reduce circulating volume."
+     }
+    ]
+   },
+   {
+    "q": "Was fainting accompanied by chest pain, breathlessness or palpitations?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Arrhythmia, acute coronary syndrome or pulmonary embolism",
+      "why": "These can cause sudden cardiovascular compromise."
+     }
+    ]
+   },
+   {
+    "q": "Is there black stool, vomiting blood or other substantial bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastrointestinal haemorrhage",
+      "why": "Blood loss can cause shock before haemoglobin falls."
+     }
+    ]
+   },
+   {
+    "q": "Is there infection, rigors or new confusion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Sepsis",
+      "why": "Infection with hypotension or altered mental state needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Could pregnancy be involved, particularly with pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Rupture can cause life-threatening internal bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Are there weight loss, salt craving, skin darkening or known adrenal insufficiency?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Primary adrenal insufficiency",
+      "why": "Acute deterioration can represent adrenal crisis."
+     }
+    ]
+   },
+   {
+    "q": "Has there been sudden abdominal or back pain with collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ruptured abdominal aortic aneurysm",
+      "why": "Internal haemorrhage requires immediate ambulance transfer."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms start rapidly after a food, medicine or sting, with breathing difficulty or throat swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Hypotension with airway or breathing involvement is an emergency, even without a rash."
+     }
+    ]
+   },
+   {
+    "q": "Are there progressive cold intolerance, constipation, slowed thinking or marked fatigue?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothyroidism",
+      "why": "Consider thyroid testing; hypothermia, altered consciousness and hypotension warrant emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Lying and standing blood pressure and heart rate",
+    "why": "Confirm a postural fall and document symptoms and pulse response.",
+    "positive": "A systolic fall of at least 20 mmHg or diastolic fall of at least 10 mmHg within 3 minutes of standing supports orthostatic hypotension.",
+    "changes": "Review medicines and volume status; a blunted pulse response may prompt autonomic assessment but is not diagnostic alone."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess symptomatic hypotension or syncope for arrhythmia, conduction disease and ischaemia.",
+    "positive": "A significant conduction abnormality, arrhythmia or acute ischaemic change.",
+    "changes": "Arrange emergency transfer for an unstable rhythm or suspected acute ischaemia."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess for anaemia when bleeding or chronic fatigue is suspected.",
+    "positive": "Low haemoglobin supports anaemia but does not establish its cause.",
+    "changes": "Investigate the cause; do not delay transfer for suspected major bleeding while awaiting results."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess kidney function and electrolytes with fluid loss, illness or suspected adrenal insufficiency.",
+    "positive": "Acute kidney injury or electrolyte abnormalities; hyponatraemia and hyperkalaemia may suggest primary adrenal insufficiency.",
+    "changes": "Guide fluid and medicine decisions; normal electrolytes do not exclude adrenal insufficiency."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Assess possible pregnancy in a person of reproductive potential with unexplained hypotension, pain or bleeding.",
+    "positive": "A positive test establishes pregnancy but does not determine its location.",
+    "changes": "Arrange urgent assessment for suspected ectopic pregnancy; do not delay transfer for testing."
+   },
+   {
+    "test": "Morning cortisol and ACTH",
+    "why": "Investigate suspected adrenal insufficiency in a stable patient.",
+    "positive": "Low cortisol with an abnormal ACTH pattern supports adrenal insufficiency.",
+    "changes": "Interpret with assay-specific guidance and specialist input; treat suspected crisis immediately without waiting for results."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess suspected structural heart disease when symptoms, murmur or ECG findings warrant it.",
+    "positive": "Significant valve disease, ventricular dysfunction or pericardial effusion.",
+    "changes": "Guide cardiology referral; unstable cardiac disease requires emergency transfer."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medication-related hypotension",
+    "features": "Postural dizziness or falls after a new medicine or dose increase.",
+    "discriminator": "Temporal relationship to a vasodilator, diuretic or other contributory medicine.",
+    "tests": "Lying and standing blood pressure and pulse; medication reconciliation.",
+    "expected": "A postural blood pressure fall and a plausible medicine exposure.",
+    "management": "Review necessity and reduce or withhold the culprit when appropriate; taper medicines that must not be stopped abruptly.",
+    "disposition": "GP review of symptoms and orthostatic observations within 1–2 weeks after adjustment; ED if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Volume depletion",
+    "features": "Thirst, reduced intake or urine output after fluid losses.",
+    "discriminator": "Vomiting, diarrhoea, heat exposure or inadequate intake precedes symptoms.",
+    "tests": "Perfusion assessment; electrolytes and creatinine when indicated.",
+    "expected": "Clinical evidence of fluid loss, sometimes with acute kidney injury.",
+    "management": "Give oral rehydration solution if the patient can drink safely; individualise fluids for heart or kidney disease.",
+    "disposition": "GP review within 24–48 hours if mild and improving; ED for shock, worsening symptoms or inability to maintain intake."
+   },
+   {
+    "tier": "common",
+    "condition": "Physiological constitutional low blood pressure",
+    "features": "Stable low readings without dizziness, syncope or impaired function.",
+    "discriminator": "Consistent with the person's usual readings and normal perfusion.",
+    "tests": "Repeat blood pressure with a correctly sized cuff and assess symptoms.",
+    "expected": "Persistently low but stable readings without symptoms or evidence of illness.",
+    "management": "Reassure; do not prescribe treatment solely to raise an asymptomatic baseline reading.",
+    "disposition": "Routine GP review if the baseline changes or symptoms develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope",
+    "features": "Transient loss of consciousness preceded by warmth, nausea or sweating, with rapid recovery.",
+    "discriminator": "Typical prodrome after pain, heat or prolonged standing.",
+    "tests": "History, examination, orthostatic observations and ECG.",
+    "expected": "Typical history with no high-risk examination or ECG finding.",
+    "management": "Recognise the prodrome, lie down and avoid identified triggers.",
+    "disposition": "GP review within 1–2 weeks after a typical episode; ED for exertional syncope, chest pain, injury or delayed recovery."
+   },
+   {
+    "tier": "common",
+    "condition": "Postprandial hypotension",
+    "features": "Lightheadedness or falls after meals, particularly large carbohydrate-rich meals.",
+    "discriminator": "Symptoms and a blood pressure fall reproducibly follow eating.",
+    "tests": "Blood pressure before and after a usual meal, with symptom recording.",
+    "expected": "A reproducible post-meal blood pressure fall associated with symptoms.",
+    "management": "Try smaller, more frequent meals and review contributing medicines.",
+    "disposition": "GP review within 1–2 weeks; assess urgently if syncope or injury occurs."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diabetic autonomic neuropathy",
+    "features": "Persistent postural symptoms in diabetes, sometimes with abnormal sweating, bowel or bladder function.",
+    "discriminator": "Orthostatic hypotension with a relatively blunted heart rate response, after considering medicines and rhythm.",
+    "tests": "Lying and standing blood pressure and pulse; specialist autonomic testing if needed.",
+    "expected": "An orthostatic blood pressure fall with a relatively small pulse rise.",
+    "management": "Review contributing medicines, use counter-manoeuvres and consider an abdominal binder; specialist-guided therapy if persistent.",
+    "disposition": "GP review within 1–2 weeks; refer to an autonomic specialist for persistent or disabling symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinson's disease or Lewy body dementia with neurogenic orthostatic hypotension",
+    "features": "Postural lightheadedness with established parkinsonism or Lewy body dementia.",
+    "discriminator": "Orthostatic hypotension with a relatively blunted pulse response in the setting of autonomic disease.",
+    "tests": "Lying and standing blood pressure and pulse; medication review.",
+    "expected": "A postural blood pressure fall, often with a relatively small pulse rise.",
+    "management": "Review contributing medicines and use physical counter-manoeuvres or an abdominal binder; consider specialist-guided treatment.",
+    "disposition": "GP review within 1–2 weeks; refer to neurology or an autonomic specialist if persistent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe aortic stenosis or hypertrophic cardiomyopathy",
+    "features": "Exertional syncope, chest pain or breathlessness, often with a systolic murmur.",
+    "discriminator": "Aortic stenosis may produce a carotid-radiating murmur; hypertrophic cardiomyopathy may have a family history of sudden death.",
+    "tests": "ECG and transthoracic echocardiography.",
+    "expected": "Echocardiography shows significant aortic valve narrowing or characteristic ventricular hypertrophy.",
+    "management": "Avoid exertion pending assessment; arrange specialist evaluation of the identified structural disease.",
+    "disposition": "Urgent cardiology referral for symptomatic disease; call 000 if unstable or after collapse with concerning symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Multiple system atrophy or pure autonomic failure",
+    "features": "Progressive autonomic symptoms with marked orthostatic hypotension.",
+    "discriminator": "Multiple system atrophy additionally causes progressive parkinsonian or cerebellar signs; pure autonomic failure lacks those features initially.",
+    "tests": "Lying and standing blood pressure and pulse; neurological and autonomic specialist assessment.",
+    "expected": "Orthostatic hypotension with a blunted pulse response and, in multiple system atrophy, characteristic neurological findings.",
+    "management": "Use physical measures and address falls risk; consider specialist-guided treatment for neurogenic hypotension.",
+    "disposition": "Refer to neurology or an autonomic specialist; GP review within 1–2 weeks if symptomatic."
+   },
+   {
+    "tier": "rare",
+    "condition": "Carcinoid syndrome or systemic mastocytosis",
+    "features": "Recurrent flushing with episodes of hypotension.",
+    "discriminator": "Carcinoid syndrome commonly has diarrhoea; mast-cell disease may have itching, urticaria or anaphylaxis.",
+    "tests": "Specialist-directed urine 5-HIAA for suspected carcinoid syndrome; serum tryptase and specialist assessment for suspected mast-cell disease.",
+    "expected": "Elevated urine 5-HIAA may support carcinoid syndrome; elevated tryptase may support mast-cell disease.",
+    "management": "Refer for diagnosis and cause-specific treatment; treat suspected anaphylaxis immediately.",
+    "disposition": "Prompt specialist referral; call 000 for hypotension with airway or breathing symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cardiac amyloidosis with autonomic involvement",
+    "features": "Postural hypotension alongside heart failure symptoms, neuropathy or bilateral carpal tunnel syndrome.",
+    "discriminator": "Increased ventricular wall thickness with suggestive cardiac or systemic features.",
+    "tests": "ECG and echocardiography; specialist-directed amyloid testing.",
+    "expected": "Echocardiography may show increased ventricular wall thickness; further testing identifies amyloid type.",
+    "management": "Manage congestion and postural symptoms cautiously; arrange amyloid typing before disease-specific treatment.",
+    "disposition": "Prompt cardiology referral; ED for acute heart failure, syncope with concerning symptoms or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with hypotension, confusion or poor perfusion; fever may be absent.",
+    "discriminator": "Acute deterioration with a suspected infective source.",
+    "tests": "Vital signs and glucose; hospital cultures and lactate as indicated.",
+    "expected": "Clinical evidence of infection and organ dysfunction; lactate may be elevated.",
+    "management": "Call 000 for suspected shock or serious deterioration; hospital treatment includes prompt antimicrobials and resuscitation.",
+    "disposition": "Immediate ED transfer; do not wait for test results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ruptured ectopic pregnancy",
+    "features": "Pelvic or abdominal pain, vaginal bleeding, dizziness or collapse.",
+    "discriminator": "Possible pregnancy with pain or bleeding and haemodynamic compromise.",
+    "tests": "Pregnancy test and urgent hospital ultrasound.",
+    "expected": "A positive pregnancy test with no confirmed intrauterine pregnancy or ultrasound evidence of ectopic pregnancy or free fluid.",
+    "management": "Call 000 and arrange urgent gynaecological assessment; do not delay transfer for testing.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Occult gastrointestinal bleeding with iron deficiency anaemia",
+    "features": "Progressive fatigue, pallor or postural dizziness, sometimes without visible bleeding.",
+    "discriminator": "Iron deficiency in a person without an obvious alternative source of blood loss.",
+    "tests": "Full blood count and ferritin; gastrointestinal investigation as indicated.",
+    "expected": "Low haemoglobin and ferritin; endoscopy may identify a bleeding lesion.",
+    "management": "Investigate and treat the bleeding source and replace iron as appropriate.",
+    "disposition": "Prompt GP review and referral for gastrointestinal investigation; ED for melaena with collapse, shock or significant ongoing bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary adrenal insufficiency and adrenal crisis",
+    "features": "Chronic fatigue, weight loss, salt craving and hyperpigmentation; crisis may cause vomiting, abdominal pain and shock.",
+    "discriminator": "Hyperpigmentation and salt craving suggest primary adrenal insufficiency; acute deterioration may be the first presentation.",
+    "tests": "In a stable patient, morning cortisol, ACTH and electrolytes; in crisis, sample only if immediately available without delaying treatment.",
+    "expected": "Low cortisol with elevated ACTH; hyponatraemia or hyperkalaemia may occur but can be absent.",
+    "management": "For suspected adult crisis, give hydrocortisone 100 mg IV or IM immediately and call 000; give supportive treatment while awaiting ambulance.",
+    "disposition": "Immediate ED transfer for suspected crisis; urgent endocrinology assessment for suspected stable adrenal insufficiency."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "midodrine",
+    "dose": "2.5 mg initially",
+    "route": "oral",
+    "frequency": "three times daily during waking hours; last dose at least 4 hours before bedtime",
+    "duration": "Specialist-guided; reassess benefit and tolerance",
+    "adverse": "Supine hypertension, scalp itching, piloerection and urinary retention.",
+    "contraindications": "Persistent supine hypertension, urinary retention, acute renal disease or severe organic heart disease.",
+    "monitoring": "Supine and standing blood pressure, symptoms and urinary function.",
+    "source": "Australian Medicines Handbook: midodrine"
+   },
+   {
+    "drug": "fludrocortisone",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Specialist-guided; reassess benefit and tolerance",
+    "adverse": "Supine hypertension, fluid retention and hypokalaemia.",
+    "contraindications": "Avoid or use specialist caution with heart failure, significant fluid overload or supine hypertension.",
+    "monitoring": "Supine and standing blood pressure, weight, oedema, electrolytes and renal function.",
+    "source": "Australian Medicines Handbook: fludrocortisone"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg immediately for an adult with suspected adrenal crisis",
+    "route": "intravenous or intramuscular",
+    "frequency": "Immediate initial dose; further treatment in hospital",
+    "duration": "Emergency treatment pending hospital management",
+    "adverse": "Hyperglycaemia and fluid retention.",
+    "contraindications": "Do not withhold in a suspected life-threatening adrenal crisis.",
+    "monitoring": "Perfusion, blood pressure, glucose and electrolytes; urgent ambulance transfer.",
+    "source": "Therapeutic Guidelines: adrenal crisis; Australian Medicines Handbook: hydrocortisone"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse with poor recovery, confusion, chest pain, severe breathlessness or signs of shock.",
+    "Call 000 for suspected anaphylaxis, significant ongoing bleeding, severe abdominal or back pain with collapse, or suspected adrenal crisis.",
+    "While awaiting help, lie down; use a lateral position if pregnant or vomiting, and do not stand or walk."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for new fainting, recurrent presyncope or falls, possible pregnancy with pain or bleeding, black stools, or inability to keep fluids down.",
+    "Arrange prompt review for persistent postural symptoms or a suspected medicine adverse effect; do not independently stop essential medicines."
+   ],
+   "green": [
+    "If symptoms start, sit or lie down immediately; rise slowly once recovered.",
+    "Keep a symptom and blood pressure diary and attend the agreed review, usually within 1–2 weeks after a medicine adjustment.",
+    "Discuss fluid, salt and compression strategies with the clinician, especially if you have heart or kidney disease."
+   ]
+  },
+  "pearls": [
+   "Measure blood pressure and heart rate after 5 minutes supine and at 1 and 3 minutes standing; a negative bedside test does not exclude intermittent or delayed orthostatic hypotension.",
+   "A blunted heart rate response can suggest autonomic dysfunction but may also reflect medicines or conduction disease.",
+   "Normal haemoglobin early in bleeding, normal electrolytes in adrenal insufficiency or a low sepsis score do not exclude serious disease.",
+   "Do not delay emergency transfer or adrenal crisis treatment for cortisol testing; avoid using a single cortisol threshold to rule out crisis.",
+   "An isolated low reading in a well person does not automatically require treatment. Individualise fluid and salt advice."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Volume depletion / Dehydration, Sepsis / Sepsis-induced vasodilation",
+   "clue": "Hypotension can be a late sign of shock; assess perfusion and hydration urgently.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman of reproductive potential",
+   "ddx": "Ruptured Ectopic Pregnancy, Physiological constitutional low blood pressure",
+   "clue": "Check pregnancy status and test for pregnancy if relevant; collapse or abdominal pain requires urgent emergency assessment. Low BP may be physiological in a young, fit, asymptomatic woman.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Iatrogenic / Medication-induced hypotension, Postprandial hypotension, Parkinson's disease / Lewy body dementia associated neurogenic OH, Severe aortic valve stenosis or hypertrophic cardiomyopathy",
+   "clue": "Review medications and measure lying and standing BP; ask about symptoms after meals. Syncope or a cardiac murmur warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult man",
+   "ddx": "Ruptured Abdominal Aortic Aneurysm (AAA)",
+   "clue": "Low BP with new abdominal or back pain or collapse requires emergency assessment; absence of a palpable mass does not exclude rupture.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Outdoor work or endurance activity in heat",
+   "ddx": "Volume depletion / Dehydration, Vasovagal syncope",
+   "clue": "Ask about heat exposure, exertion, fluid intake and prolonged standing; assess hydration and temperature.",
+   "kind": "age-sex"
+  }
  ]
 }

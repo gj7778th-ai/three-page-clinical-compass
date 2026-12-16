@@ -736,5 +736,441 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Hepatitis C virus infection, including reinfection, Hepatitis B virus infection, Opioid use disorder",
+   "clue": "Offer antenatal BBV testing and coordinate opioid treatment and infection care with obstetric and addiction services.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People recently released from prison or discharged after a period of abstinence",
+   "ddx": "Opioid overdose",
+   "clue": "Reduced tolerance increases overdose risk; arrange naloxone and treatment continuity before discharge where possible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Acute HIV seroconversion",
+   "clue": "Ask about sexual as well as injecting exposures without assumptions; assess recent significant exposure immediately for PEP.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would you most like checked today, and is anything worrying you now?",
+    "answers": [
+     {
+      "answer": "No symptoms; requesting a check",
+      "pointsTo": "Preventive care",
+      "why": "Agree on voluntary testing and the patient's priorities."
+     },
+     {
+      "answer": "Severe breathlessness, collapse or confusion",
+      "pointsTo": "Acute emergency",
+      "why": "Assess airway and breathing and call 000."
+     }
+    ]
+   },
+   {
+    "q": "What substances have you used, when, and have you had an overdose?",
+    "answers": [
+     {
+      "answer": "Opioids with reduced consciousness or slow breathing",
+      "pointsTo": "Opioid overdose",
+      "why": "Give naloxone and call 000 without waiting for tests."
+     },
+     {
+      "answer": "Opioids with withdrawal or difficulty controlling use",
+      "pointsTo": "Opioid use disorder",
+      "why": "Offer assessment and treatment according to the patient's goals."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever or rigors, chest pain or breathlessness after injecting?",
+    "answers": [
+     {
+      "answer": "Fever or rigors, especially with chest symptoms",
+      "pointsTo": "Infective endocarditis or septic pulmonary emboli",
+      "why": "These require urgent hospital assessment even if cardiac examination is normal."
+     }
+    ]
+   },
+   {
+    "q": "Is there a painful, spreading, draining or pulsating swelling where you inject?",
+    "answers": [
+     {
+      "answer": "Warm spreading redness",
+      "pointsTo": "Cellulitis",
+      "why": "Examine for severity and a drainable collection."
+     },
+     {
+      "answer": "Pulsating or enlarging groin lump",
+      "pointsTo": "Femoral artery pseudoaneurysm",
+      "why": "Do not puncture or incise; arrange emergency vascular assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you shared needles, syringes or preparation equipment, and when was the last exposure?",
+    "answers": [
+     {
+      "answer": "Significant possible HIV exposure within 72 hours",
+      "pointsTo": "Time-critical HIV post-exposure prophylaxis assessment",
+      "why": "PEP should start as soon as possible when indicated."
+     },
+     {
+      "answer": "Ongoing or previous exposure",
+      "pointsTo": "HCV, HBV and HIV testing",
+      "why": "Offer consent-based testing and discuss test windows."
+     }
+    ]
+   },
+   {
+    "q": "Have you ever had hepatitis C treatment or been told you cleared it?",
+    "answers": [
+     {
+      "answer": "Yes, with possible new exposure",
+      "pointsTo": "HCV reinfection",
+      "why": "HCV antibody can remain positive after cure; use HCV RNA."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "HCV antibody, followed by HCV RNA if antibody positive; RNA directly after previous clearance",
+    "why": "Identify current infection or reinfection.",
+    "positive": "HCV RNA detected.",
+    "changes": "Assess liver fibrosis, HBV status and interactions; offer treatment or referral."
+   },
+   {
+    "test": "HBsAg, anti-HBs and total anti-HBc",
+    "why": "Distinguish current infection, prior exposure and susceptibility.",
+    "positive": "HBsAg positive indicates current HBV infection.",
+    "changes": "Arrange HBV assessment and ongoing care; offer vaccination if susceptible."
+   },
+   {
+    "test": "Laboratory fourth-generation HIV antigen/antibody",
+    "why": "Screen with consent and consider the exposure window.",
+    "positive": "Reactive screening result requiring confirmatory testing.",
+    "changes": "Arrange confirmatory testing and prompt HIV service linkage; assess recent exposure for PEP immediately."
+   },
+   {
+    "test": "Blood cultures before antibiotics when feasible",
+    "why": "Identify bacteraemia in suspected endocarditis or sepsis.",
+    "positive": "Growth of a causative organism.",
+    "changes": "Guides hospital antimicrobial treatment; do not delay emergency treatment."
+   },
+   {
+    "test": "Urgent vascular duplex ultrasound or CT angiography",
+    "why": "Assess suspected femoral pseudoaneurysm.",
+    "positive": "Arterial flow within a communicating vascular sac.",
+    "changes": "Emergency vascular management; do not puncture the mass."
+   },
+   {
+    "test": "Venous duplex ultrasound",
+    "why": "Assess suspected deep vein thrombosis.",
+    "positive": "Non-compressible vein containing thrombus.",
+    "changes": "Urgent anticoagulation assessment; fever or bacteraemia also warrants assessment for septic thrombophlebitis."
+   },
+   {
+    "test": "Syphilis serology and site-specific gonorrhoea/chlamydia NAAT",
+    "why": "Offer according to sexual exposure and consent.",
+    "positive": "Reactive syphilis serology requiring interpretation or organism detected by NAAT.",
+    "changes": "Arrange organism-specific treatment and partner management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "No symptomatic disease; request for preventive care",
+    "features": "Well person requesting a confidential health check.",
+    "discriminator": "No current symptoms or acute examination concern.",
+    "tests": "Clinical assessment; offer voluntary HCV, HBV and HIV screening according to exposure.",
+    "expected": "No abnormal clinical findings; screening may nevertheless detect asymptomatic infection.",
+    "management": "Offer sterile equipment, take-home naloxone, vaccination and patient-directed support without requiring abstinence.",
+    "disposition": "Agree on a safe contact method and review results in 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Tender, warm, expanding erythema around an injection site.",
+    "discriminator": "Diffuse spreading skin inflammation rather than an isolated fluctuant collection.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated cellulitis.",
+    "expected": "Clinical evidence of local skin infection.",
+    "management": "For suitable uncomplicated adult cases, flucloxacillin 500 mg orally four times daily for 5 days; reassess if an abscess is suspected.",
+    "disposition": "GP review within 24–48 hours; ED for systemic illness, rapid progression or severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Hepatitis C virus infection, including reinfection",
+    "features": "Often asymptomatic; may have fatigue or liver disease.",
+    "discriminator": "Previous cure does not prevent reinfection and antibody may remain positive.",
+    "tests": "HCV antibody followed by RNA; use RNA directly after prior clearance.",
+    "expected": "HCV RNA detected.",
+    "management": "After eligibility and interaction assessment, sofosbuvir 400 mg with velpatasvir 100 mg orally daily for 12 weeks is an option for many adults without decompensated cirrhosis.",
+    "disposition": "Arrange prompt treatment assessment with an experienced GP or hepatitis service; check RNA at least 12 weeks after treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Opioid use disorder",
+    "features": "Loss of control over opioid use, continued use despite harm, or withdrawal.",
+    "discriminator": "A clinical pattern of impaired control and harm, not injecting alone.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "History supports diagnostic criteria for opioid use disorder.",
+    "management": "Offer opioid agonist treatment. If appropriate, buprenorphine sublingual induction commonly starts at 2–4 mg when objective withdrawal is present, with protocol-based titration.",
+    "disposition": "Arrange prompt review with an authorised prescriber or alcohol and other drug service; provide naloxone and overdose training."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis B virus infection",
+    "features": "Often asymptomatic; acute infection may cause jaundice and dark urine.",
+    "discriminator": "HBsAg identifies current infection, which requires further staging.",
+    "tests": "HBsAg, anti-HBs and total anti-HBc; assess liver function and HBV DNA if HBsAg positive.",
+    "expected": "HBsAg positive, with HBV DNA detectable in active viraemia.",
+    "management": "Assess liver disease and treatment eligibility; antiviral treatment is not required for every person.",
+    "disposition": "Review results within 1–2 weeks and link to an experienced GP or hepatitis service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep vein thrombosis",
+    "features": "Unilateral limb swelling and pain, potentially after femoral injecting.",
+    "discriminator": "Swelling follows a deep venous distribution and may occur without skin infection.",
+    "tests": "Urgent venous duplex ultrasound.",
+    "expected": "Non-compressible vein containing thrombus.",
+    "management": "Arrange anticoagulation assessment after confirmation; select treatment according to bleeding risk and clinical circumstances.",
+    "disposition": "Same-day hospital or acute assessment; ED immediately for chest pain, breathlessness or limb compromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Necrotising soft-tissue infection",
+    "features": "Rapidly progressive severe pain and swelling, sometimes with skin discolouration or systemic toxicity.",
+    "discriminator": "Pain may be disproportionate to early visible skin changes.",
+    "tests": "Urgent surgical assessment; blood cultures when feasible without delaying treatment.",
+    "expected": "Surgical exploration may reveal necrotic fascia; cultures may identify organisms.",
+    "management": "Immediate hospital intravenous antibiotics and urgent surgical debridement.",
+    "disposition": "Call 000 or transfer immediately to ED; do not wait for imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid overdose",
+    "features": "Reduced consciousness and slow or absent breathing after possible opioid exposure.",
+    "discriminator": "Respiratory depression is the immediate treatment target.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Reduced respiratory rate or absent normal breathing.",
+    "management": "Call 000, support breathing and start CPR if not breathing normally. Give naloxone 1.8 mg intranasally; repeat with a new device every 2–3 minutes if no response or breathing deteriorates.",
+    "disposition": "Ambulance and ED assessment even after waking because toxicity can recur."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever or rigors, sometimes with a new murmur or embolic symptoms.",
+    "discriminator": "A normal cardiac examination does not exclude endocarditis.",
+    "tests": "Blood cultures and echocardiography in hospital.",
+    "expected": "Positive blood cultures and/or valvular vegetation.",
+    "management": "Urgent hospital-directed intravenous antibiotics after cultures when feasible, without delaying emergency treatment.",
+    "disposition": "Immediate ED assessment; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Femoral artery pseudoaneurysm",
+    "features": "Groin swelling after injection, possibly pulsatile, painful or enlarging.",
+    "discriminator": "Pulsation or bruit suggests arterial communication; absence of pulsation does not exclude it.",
+    "tests": "Urgent vascular duplex ultrasound or CT angiography.",
+    "expected": "A vascular sac communicating with the artery.",
+    "management": "Do not puncture or incise; arrange emergency vascular management.",
+    "disposition": "Immediate ED transfer; call 000 for bleeding, rapid expansion or circulatory compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute HIV seroconversion",
+    "features": "Fever, rash, sore throat or lymphadenopathy after recent exposure.",
+    "discriminator": "May resemble a nonspecific viral illness during the HIV test window.",
+    "tests": "Fourth-generation HIV antigen/antibody test; arrange HIV RNA testing if acute infection is suspected and discuss confirmatory testing.",
+    "expected": "Reactive antigen/antibody test or detectable HIV RNA; early screening can initially be negative.",
+    "management": "Arrange confirmatory testing and prompt HIV specialist linkage for antiretroviral treatment.",
+    "disposition": "Urgent sexual health or HIV service assessment; repeat testing according to exposure timing and specialist advice."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Septic pulmonary emboli",
+    "features": "Fever, pleuritic chest pain, cough or haemoptysis.",
+    "discriminator": "May resemble pneumonia but can arise from right-sided endocarditis.",
+    "tests": "Hospital blood cultures and chest CT; echocardiography to assess a cardiac source.",
+    "expected": "Peripheral pulmonary nodules, sometimes cavitating; cultures may grow bacteria.",
+    "management": "Hospital-directed intravenous antibiotics and treatment of the infection source.",
+    "disposition": "Immediate ED assessment; call 000 for severe breathlessness or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg; repeat with a new device every 2–3 minutes if no response or breathing deteriorates",
+    "route": "Intranasal",
+    "frequency": "As needed for suspected opioid overdose",
+    "duration": "Until ambulance care takes over",
+    "adverse": "May precipitate acute opioid withdrawal, agitation or vomiting.",
+    "contraindications": "No absolute contraindication in suspected life-threatening opioid overdose.",
+    "monitoring": "Observe breathing continuously; recurrent toxicity can occur.",
+    "source": "Australian Government Take Home Naloxone program"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days for suitable uncomplicated adult cellulitis",
+    "adverse": "Gastrointestinal upset, rash and uncommon liver injury.",
+    "contraindications": "Serious immediate penicillin hypersensitivity or previous flucloxacillin-associated liver injury.",
+    "monitoring": "Review clinical response within 24–48 hours.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Buprenorphine",
+    "dose": "Commonly 2–4 mg initially, then individualised protocol-based titration",
+    "route": "Sublingual",
+    "frequency": "As directed during supervised induction",
+    "duration": "Individualised maintenance",
+    "adverse": "Precipitated withdrawal, constipation and sedation.",
+    "contraindications": "Do not routinely initiate during acute intoxication or significant respiratory depression.",
+    "monitoring": "Assess objective withdrawal before induction, then review sedation and withdrawal.",
+    "source": "National Guidelines for Medication-Assisted Treatment of Opioid Dependence"
+   },
+   {
+    "drug": "Sofosbuvir with velpatasvir",
+    "dose": "400 mg/100 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "12 weeks for many eligible adults",
+    "adverse": "Headache, fatigue and nausea.",
+    "contraindications": "Check regimen suitability, including interactions and decompensated liver disease.",
+    "monitoring": "Assess liver and renal function, HBV status and interactions; check HCV RNA at least 12 weeks after treatment.",
+    "source": "Australian recommendations for the management of hepatitis C virus infection"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, slow or absent breathing, collapse or seizure; give naloxone if opioid overdose is possible and start CPR if not breathing normally.",
+    "Go to ED immediately for a pulsatile or rapidly enlarging groin swelling, major bleeding, a cold or pale limb, severe chest pain, severe breathlessness or confusion.",
+    "Suspected sepsis, endocarditis or necrotising infection requires immediate hospital assessment."
+   ],
+   "amber": [
+    "Seek assessment today for fever or rigors after injecting, rapidly spreading redness, severe pain or new painful swelling.",
+    "After a significant possible HIV exposure, seek PEP assessment immediately; treatment is time-critical and generally must start within 72 hours.",
+    "Return within 24 hours if a wound worsens, fever develops or prescribed treatment cannot be taken."
+   ],
+   "green": [
+    "Agree on a confidential results contact method and review routine results within 1–2 weeks.",
+    "Use sterile single-use equipment and keep naloxone accessible; seek help with supplies or treatment whenever wanted.",
+    "Repeat BBV testing according to exposure and shared decision-making, often every 6–12 months with ongoing risk."
+   ]
+  },
+  "pearls": [
+   "Testing and treatment are voluntary; explain confidentiality and its limits and do not require abstinence.",
+   "Prior HCV cure does not prevent reinfection; use HCV RNA rather than antibody to identify reinfection.",
+   "Fever with severe back pain or neurological symptoms can indicate spinal epidural abscess or vertebral osteomyelitis and warrants emergency assessment.",
+   "Descending weakness or difficulty swallowing after wound infection may indicate wound botulism and requires emergency assessment.",
+   "Ask directly about suicide and psychosis when indicated; immediate danger requires emergency mental health assessment.",
+   "Offer HBV and HAV vaccination according to susceptibility and Australian Immunisation Handbook guidance."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Hepatitis C virus infection, including reinfection, Hepatitis B virus infection, Opioid use disorder",
+    "clue": "Offer antenatal BBV testing and coordinate opioid treatment and infection care with obstetric and addiction services."
+   },
+   {
+    "variant": "People recently released from prison or discharged after a period of abstinence",
+    "ddx": "Opioid overdose",
+    "clue": "Reduced tolerance increases overdose risk; arrange naloxone and treatment continuity before discharge where possible."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Acute HIV seroconversion",
+    "clue": "Ask about sexual as well as injecting exposures without assumptions; assess recent significant exposure immediately for PEP."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "What would you most like checked today, and are there any symptoms or urgent concerns?",
+    "why": "Sets a patient-directed agenda and identifies immediate danger."
+   },
+   {
+    "area": "Substances and timing",
+    "q": "With your permission, what substances do you use, how do you take them, how often, and when did you last use?",
+    "why": "Identifies intoxication, withdrawal and relevant treatment options."
+   },
+   {
+    "area": "Overdose",
+    "q": "Have you had an overdose or needed help breathing, and have you recently had a period without opioids?",
+    "why": "Identifies previous overdose and reduced tolerance."
+   },
+   {
+    "area": "Co-use and injecting circumstances",
+    "q": "Do you use alcohol, benzodiazepines or other sedatives with opioids, or inject when alone?",
+    "why": "Identifies modifiable overdose risks."
+   },
+   {
+    "area": "Injecting access",
+    "q": "Can you obtain sterile equipment each time, and has any needle, syringe, water or preparation equipment been shared?",
+    "why": "Guides harm reduction and BBV testing."
+   },
+   {
+    "area": "Injection sites and course",
+    "q": "Where have you injected, including the groin if you are comfortable discussing it, and is there new pain, redness, swelling or discharge?",
+    "why": "Identifies local infection and vascular injury."
+   },
+   {
+    "area": "Vascular symptoms",
+    "q": "Is any swelling pulsating or enlarging, or is the limb cold, pale, numb or weak?",
+    "why": "Identifies possible pseudoaneurysm or limb ischaemia."
+   },
+   {
+    "area": "Systemic and cardiac symptoms",
+    "q": "Have you had fever, rigors, night sweats, weight loss, chest pain or breathlessness, and when did these begin?",
+    "why": "Identifies possible sepsis, endocarditis or pulmonary complications."
+   },
+   {
+    "area": "Neurological and back symptoms",
+    "q": "Have you developed severe back pain, weakness, numbness, bladder changes or confusion?",
+    "why": "Identifies possible spinal infection or other neurological emergency."
+   },
+   {
+    "area": "BBV exposure and testing",
+    "q": "When was your last possible BBV exposure, and what were your previous HIV, hepatitis B and hepatitis C results?",
+    "why": "Guides test selection, window-period follow-up and time-critical PEP."
+   },
+   {
+    "area": "HCV treatment and vaccination",
+    "q": "Have you had hepatitis C treatment or been told it cleared, and have you received hepatitis A or B vaccines?",
+    "why": "Guides RNA testing for reinfection and vaccination review."
+   },
+   {
+    "area": "Sexual health and pregnancy",
+    "q": "Would you like to discuss sexual exposures, STI testing, contraception or the possibility of pregnancy?",
+    "why": "Offers relevant testing and prevention without assumptions."
+   },
+   {
+    "area": "Mental health and safety",
+    "q": "How have your mood and sleep been, and have you felt unsafe, heard or seen things others do not, or had thoughts of suicide?",
+    "why": "Identifies mental health needs and immediate risk."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How are substance use or symptoms affecting daily life, housing and relationships, and what support or treatment would you like?",
+    "why": "Identifies practical barriers and patient-selected goals."
+   },
+   {
+    "area": "Confidential follow-up",
+    "q": "How can we safely contact you about results, and is there anyone you do or do not want involved?",
+    "why": "Supports confidential results delivery and continuity."
+   }
+  ]
+ }
 }

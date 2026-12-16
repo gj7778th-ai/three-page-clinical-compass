@@ -272,6 +272,30 @@
    "variant": "Post-Acute Sequelae of COVID-19 (Long COVID Respiratory)",
    "rule": "Persistent exertional breathlessness, fatigue, and functional decline >12 weeks post-SARS-CoV-2 infection with or without CT ground-glass changes.",
    "differentiatingFeatures": "Prominent post-exertional symptom exacerbation (PESE), autonomic instability, dysautonomia; requires pacing and cautious symptom-titrated rehabilitation."
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heart failure with preserved ejection fraction, severe symptomatic aortic stenosis, lung cancer",
+   "clue": "Ask about orthopnoea, exertional chest pain or syncope and new haemoptysis; examine for a murmur and congestion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Non-cystic fibrosis bronchiectasis, chronic obstructive pulmonary disease (COPD)",
+   "clue": "Ask about recurrent infections and chronic sputum; offer culturally safe, locally accessible assessment and rehabilitation without assuming a diagnosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee with relevant prior tuberculosis exposure",
+   "ddx": "Non-cystic fibrosis bronchiectasis",
+   "clue": "Ask about prior tuberculosis and treatment; use a qualified interpreter and investigate chronic sputum or haemoptysis as indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation involving silica, asbestos or other respirable dust",
+   "ddx": "Idiopathic pulmonary fibrosis and other interstitial lung diseases, lung cancer",
+   "clue": "Document the substance, duration and protective measures; investigate progressive dyspnoea or alarm symptoms.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -808,6 +832,436 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed in your breathing or exercise tolerance, and over what time?",
+    "answers": [
+     {
+      "answer": "Slowly progressive breathlessness with dry cough",
+      "pointsTo": "Idiopathic pulmonary fibrosis and other interstitial lung diseases",
+      "why": "A fibrotic lung disorder may cause progressive exertional limitation."
+     },
+     {
+      "answer": "Sudden worsening or breathlessness at rest",
+      "pointsTo": "Acute deterioration",
+      "why": "Requires urgent assessment rather than routine exercise testing."
+     }
+    ]
+   },
+   {
+    "q": "Do you bring up sputum every day or have repeated chest infections?",
+    "answers": [
+     {
+      "answer": "Daily purulent sputum and recurrent infections",
+      "pointsTo": "Non-cystic fibrosis bronchiectasis",
+      "why": "Suggests retained secretions and recurrent airway infection."
+     }
+    ]
+   },
+   {
+    "q": "Have you had chest pressure, fainting or near-fainting during activity?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome or severe symptomatic aortic stenosis",
+      "why": "Potentially unsafe for exercise; urgent assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Do activity or exercise cause a delayed worsening that lasts hours or days?",
+    "answers": [
+     {
+      "answer": "Yes, particularly since COVID-19",
+      "pointsTo": "Post-COVID-19 pulmonary syndrome",
+      "why": "Post-exertional symptom exacerbation calls for pacing rather than forced exercise progression."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a blood clot in your leg or lung, or unexplained exertional faintness?",
+    "answers": [
+     {
+      "answer": "Previous clot with progressive breathlessness",
+      "pointsTo": "Chronic thromboembolic pulmonary hypertension",
+      "why": "Persistent pulmonary vascular obstruction can follow pulmonary embolism."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Quality-assured pre- and post-bronchodilator spirometry",
+    "why": "Confirm suspected airflow obstruction and assess reversibility when the diagnosis is uncertain.",
+    "positive": "Post-bronchodilator FEV1/FVC below 0.70 supports persistent obstruction; variable airflow limitation supports asthma.",
+    "changes": "Guides diagnosis and inhaled treatment; does not by itself establish exercise safety."
+   },
+   {
+    "test": "Supervised functional exercise assessment with oximetry",
+    "why": "Measure baseline function and exertional desaturation when clinically safe.",
+    "positive": "A reproducible fall in SpO2 or markedly limited walking distance identifies a potential exercise or oxygen-assessment need.",
+    "changes": "Tailors supervised training and prompts assessment of significant desaturation; a walk test alone does not prescribe oxygen."
+   },
+   {
+    "test": "High-resolution chest CT",
+    "why": "Investigate suspected bronchiectasis or fibrotic interstitial lung disease.",
+    "positive": "Bronchial dilatation and lack of tapering support bronchiectasis; subpleural basal reticulation and honeycombing support a usual interstitial pneumonia pattern.",
+    "changes": "Directs airway-clearance treatment or respiratory multidisciplinary assessment."
+   },
+   {
+    "test": "Sputum microscopy and culture, including mycobacterial culture when indicated",
+    "why": "Identify pathogens in bronchiectasis and assess for non-tuberculous mycobacteria before long-term macrolide therapy.",
+    "positive": "Growth of a respiratory pathogen or non-tuberculous mycobacterium.",
+    "changes": "Guides antimicrobial treatment and specialist review; avoid macrolide monotherapy if mycobacterial infection is present."
+   },
+   {
+    "test": "ECG and echocardiography when clinically indicated",
+    "why": "Investigate exertional chest symptoms, syncope, a concerning murmur or suspected cardiac failure or pulmonary hypertension.",
+    "positive": "Ischaemic ECG changes, severe aortic valve stenosis, ventricular dysfunction or right ventricular enlargement.",
+    "changes": "Pause exercise testing and arrange urgent cardiac assessment according to symptoms; normal resting ECG does not exclude coronary disease."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Identify anaemia contributing to disproportionate exertional fatigue.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat iron deficiency and investigate its cause."
+   },
+   {
+    "test": "Arterial blood gas on room air when stable, if indicated",
+    "why": "Assess persistent resting hypoxaemia or suspected chronic ventilatory failure.",
+    "positive": "Low PaO2 or elevated PaCO2.",
+    "changes": "Guides specialist assessment for long-term oxygen or ventilatory support; do not prescribe oxygen solely from an exercise saturation reading."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chronic obstructive pulmonary disease (COPD)",
+    "features": "Progressive exertional breathlessness, chronic cough and smoking or biomass exposure.",
+    "discriminator": "Persistent post-bronchodilator airflow obstruction.",
+    "tests": "Post-bronchodilator spirometry.",
+    "expected": "FEV1/FVC below 0.70.",
+    "management": "Optimise inhaler technique and smoking cessation; for symptomatic COPD, consider umeclidinium 62.5 micrograms/vilanterol 25 micrograms inhaled once daily and refer for pulmonary rehabilitation.",
+    "disposition": "GP review in 4 weeks; respiratory referral for diagnostic uncertainty, severe disease or recurrent exacerbations."
+   },
+   {
+    "tier": "common",
+    "condition": "Non-cystic fibrosis bronchiectasis",
+    "features": "Daily sputum, recurrent chest infections and sometimes haemoptysis.",
+    "discriminator": "Chronic productive cough with bronchial dilatation on CT.",
+    "tests": "High-resolution chest CT and sputum culture.",
+    "expected": "Dilated, non-tapering bronchi; sputum may grow a respiratory pathogen.",
+    "management": "Teach daily airway clearance and refer for rehabilitation. For frequent exacerbations, a specialist may consider azithromycin 250 mg orally three times weekly after mycobacterial and cardiac assessment.",
+    "disposition": "GP review in 2–4 weeks; respiratory referral for recurrent exacerbations, resistant organisms or diagnostic assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Idiopathic pulmonary fibrosis and other interstitial lung diseases",
+    "features": "Progressive exertional breathlessness, dry cough and fine basal inspiratory crackles.",
+    "discriminator": "Fibrotic CT pattern with reduced gas transfer; clubbing may be present.",
+    "tests": "High-resolution CT and full lung function including diffusing capacity.",
+    "expected": "Fibrotic changes on CT and reduced diffusing capacity, often with restriction.",
+    "management": "Refer for supervised pulmonary rehabilitation; for confirmed idiopathic pulmonary fibrosis, a specialist may prescribe nintedanib 150 mg orally twice daily when appropriate.",
+    "disposition": "Prompt respiratory referral; urgent assessment for rapid deterioration or significant hypoxaemia."
+   },
+   {
+    "tier": "common",
+    "condition": "Severe persistent asthma with fixed airflow limitation",
+    "features": "Longstanding variable wheeze, nocturnal symptoms and triggers, with persistent obstruction.",
+    "discriminator": "Documented variability or bronchodilator responsiveness despite persistent airflow limitation.",
+    "tests": "Spirometry with bronchodilator response and serial peak flow when indicated.",
+    "expected": "Variable airflow limitation or a significant bronchodilator response, although fixed obstruction may coexist.",
+    "management": "Check adherence and technique; an appropriate maintenance option is budesonide/formoterol 400/12 micrograms, one inhalation twice daily, with reliever according to the prescribed asthma plan.",
+    "disposition": "GP review within 2–4 weeks; respiratory referral for uncontrolled severe asthma. ED for a severe attack."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-COVID-19 pulmonary syndrome",
+    "features": "Persistent breathlessness and fatigue after COVID-19, sometimes with cognitive symptoms or palpitations.",
+    "discriminator": "Delayed and prolonged symptom worsening after exertion may indicate post-exertional symptom exacerbation.",
+    "tests": "Clinical diagnosis – no routine investigations required; investigate selected symptoms or abnormal findings.",
+    "expected": "A compatible post-infection course after alternative causes have been assessed.",
+    "management": "Use pacing and individualised, symptom-titrated rehabilitation; do not impose graded exercise progression when post-exertional symptom exacerbation is present.",
+    "disposition": "GP review in 4–6 weeks; refer to respiratory or multidisciplinary post-COVID care for persistent impairment or abnormal findings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obesity hypoventilation syndrome",
+    "features": "Obesity with daytime sleepiness, morning headache and sleep-disordered breathing.",
+    "discriminator": "Awake hypercapnia after other causes of hypoventilation are excluded.",
+    "tests": "Arterial blood gas and sleep assessment.",
+    "expected": "Elevated awake PaCO2 and often obstructive sleep apnoea.",
+    "management": "Arrange specialist positive airway pressure assessment and supported weight management; oxygen alone does not treat hypoventilation.",
+    "disposition": "Respiratory or sleep specialist referral; ED for somnolence, confusion or acute respiratory deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Group 1 pulmonary arterial hypertension",
+    "features": "Progressive exertional breathlessness, fatigue, presyncope and sometimes ankle swelling.",
+    "discriminator": "Right ventricular enlargement with pulmonary hypertension confirmed by right heart catheterisation.",
+    "tests": "Echocardiography followed by specialist right heart catheterisation.",
+    "expected": "Right ventricular abnormalities and elevated pulmonary arterial pressure with a precapillary haemodynamic pattern.",
+    "management": "Pulmonary hypertension centre directs disease-specific treatment and any closely supervised exercise program.",
+    "disposition": "Urgent pulmonary hypertension specialist referral; ED for exertional syncope or acute right heart failure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alpha-1 antitrypsin deficiency",
+    "features": "Emphysema at a relatively young age or with little smoking exposure; possible family history or liver disease.",
+    "discriminator": "Low alpha-1 antitrypsin level with a disease-associated genotype.",
+    "tests": "Serum alpha-1 antitrypsin level and confirmatory genotype or phenotype.",
+    "expected": "Reduced protein level and a pathogenic genotype or phenotype.",
+    "management": "Avoid smoking and occupational irritants; provide COPD treatment and pulmonary rehabilitation according to impairment.",
+    "disposition": "Respiratory referral for confirmation and family counselling; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chronic thromboembolic pulmonary hypertension",
+    "features": "Progressive exertional breathlessness, sometimes after pulmonary embolism, with presyncope or right heart failure.",
+    "discriminator": "Persistent mismatched perfusion defects on ventilation–perfusion scanning.",
+    "tests": "Echocardiography and ventilation–perfusion scan, followed by specialist assessment.",
+    "expected": "Signs of pulmonary hypertension and mismatched segmental perfusion defects.",
+    "management": "Specialist-directed anticoagulation and assessment for pulmonary endarterectomy or other intervention; avoid unsupervised strenuous exercise while unstable.",
+    "disposition": "Urgent referral to a pulmonary hypertension or chronic thromboembolic disease centre; ED for syncope or acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe symptomatic aortic stenosis",
+    "features": "Exertional syncope, angina or breathlessness with a harsh systolic murmur.",
+    "discriminator": "Delayed carotid upstroke and severe valve obstruction on echocardiography.",
+    "tests": "Transthoracic echocardiography.",
+    "expected": "Severely narrowed aortic valve with severe stenosis on Doppler assessment.",
+    "management": "Withhold exercise testing and strenuous training; cardiology assessment for valve intervention.",
+    "disposition": "Urgent cardiology referral; ED for current chest pain, syncope or acute heart failure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New or worsening central pressure or tightness, possibly radiating to the arm or jaw, with sweating or nausea.",
+    "discriminator": "Prolonged or crescendo chest discomfort at rest or with minimal exertion.",
+    "tests": "Serial ECGs and cardiac troponins in hospital.",
+    "expected": "Dynamic ischaemic ECG changes and/or a rise or fall in cardiac troponin.",
+    "management": "Stop activity, call 000 and give aspirin 300 mg orally to chew once if not allergic and without active bleeding, following emergency advice.",
+    "disposition": "Immediate ambulance transfer to ED; a normal initial ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "New haemoptysis, unexplained weight loss, persistent focal chest pain or a changing cough.",
+    "discriminator": "A suspicious focal pulmonary lesion or persistent unexplained haemoptysis.",
+    "tests": "Chest imaging, usually starting with chest radiography and progressing to CT when indicated.",
+    "expected": "Suspicious lung mass, nodule or persistent focal abnormality.",
+    "management": "Arrange diagnostic imaging and specialist investigation; do not attribute new alarm symptoms automatically to chronic lung disease.",
+    "disposition": "Urgent respiratory referral for suspected cancer; ED for substantial or ongoing haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Heart failure with preserved ejection fraction",
+    "features": "Exertional breathlessness with orthopnoea, oedema or hypertension.",
+    "discriminator": "Preserved left ventricular ejection fraction with evidence of elevated filling pressures.",
+    "tests": "BNP or NT-proBNP and echocardiography.",
+    "expected": "Natriuretic peptide may be elevated; echo may show diastolic dysfunction or raised filling pressures.",
+    "management": "Treat congestion and contributing hypertension; consider furosemide 20–40 mg orally once daily for fluid overload, adjusted to response and renal function.",
+    "disposition": "GP review within 1–2 weeks after treatment change; cardiology referral if uncertain or symptomatic. ED for acute pulmonary oedema."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Exertional fatigue, reduced exercise tolerance, pallor or tachycardia disproportionate to lung impairment.",
+    "discriminator": "Anaemia with depleted iron stores.",
+    "tests": "Full blood count and iron studies.",
+    "expected": "Low haemoglobin and low ferritin, often with microcytosis.",
+    "management": "Replace iron and investigate the cause, including gastrointestinal blood loss when appropriate.",
+    "disposition": "GP review within 2–4 weeks; urgent assessment for severe symptomatic anaemia or active bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Neuromuscular respiratory weakness",
+    "features": "Orthopnoea, weak cough, morning headache and limb or bulbar weakness.",
+    "discriminator": "Vital capacity falls when supine and inspiratory muscle strength is reduced.",
+    "tests": "Sitting and supine vital capacity, respiratory muscle pressures and blood gas when indicated.",
+    "expected": "A substantial supine fall in vital capacity, reduced respiratory muscle pressures or hypercapnia.",
+    "management": "Arrange respiratory muscle assessment, cough-assistance strategies and specialist assessment for ventilatory support.",
+    "disposition": "Prompt respiratory and neurology referral; ED for rapidly worsening weakness, inability to clear secretions or respiratory distress."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Umeclidinium/vilanterol",
+    "dose": "62.5/25 micrograms, one inhalation",
+    "route": "Inhaled",
+    "frequency": "Once daily",
+    "duration": "Ongoing, with review",
+    "adverse": "Dry mouth, palpitations and urinary retention.",
+    "contraindications": "Hypersensitivity; do not use without inhaled corticosteroid treatment for asthma.",
+    "monitoring": "Inhaler technique, symptoms, exacerbations and cardiovascular or urinary adverse effects.",
+    "source": "COPD-X Plan; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Budesonide/formoterol",
+    "dose": "400/12 micrograms, one inhalation",
+    "route": "Inhaled",
+    "frequency": "Twice daily",
+    "duration": "Ongoing, with review",
+    "adverse": "Oral candidiasis, dysphonia, tremor and palpitations.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Asthma control, inhaler technique and adherence; rinse mouth after use.",
+    "source": "Australian Asthma Handbook; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Azithromycin",
+    "dose": "250 mg",
+    "route": "Oral",
+    "frequency": "Three times weekly",
+    "duration": "Specialist-directed preventive treatment, reviewed regularly",
+    "adverse": "Gastrointestinal upset, hearing disturbance, QT prolongation and antimicrobial resistance.",
+    "contraindications": "Hypersensitivity, significant QT prolongation or untreated non-tuberculous mycobacterial infection.",
+    "monitoring": "Sputum including mycobacterial culture before treatment, ECG, hearing symptoms, liver function and exacerbation frequency.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Nintedanib",
+    "dose": "150 mg",
+    "route": "Oral with food",
+    "frequency": "Twice daily",
+    "duration": "Specialist-directed ongoing treatment",
+    "adverse": "Diarrhoea, nausea, liver enzyme elevation and bleeding.",
+    "contraindications": "Pregnancy and hypersensitivity; specialist assessment is needed for hepatic impairment and bleeding risk.",
+    "monitoring": "Liver function, weight, diarrhoea and tolerability.",
+    "source": "Australian Medicines Handbook; Australian product information"
+   },
+   {
+    "drug": "Furosemide",
+    "dose": "20–40 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Individualised according to congestion",
+    "adverse": "Dehydration, hypotension and electrolyte disturbance.",
+    "contraindications": "Anuria, severe electrolyte depletion or hypersensitivity.",
+    "monitoring": "Weight, blood pressure, renal function and electrolytes after initiation or dose change.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing distress, new confusion or drowsiness, collapse, or chest pain suggestive of a heart attack.",
+    "Stop exercise and seek emergency assessment for exertional syncope, persistent chest pain or substantial haemoptysis."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening breathlessness, fever with increased or purulent sputum, new oedema, or a sustained oxygen saturation below the patient's usual range.",
+    "Pause exercise testing and seek urgent assessment for new exertional presyncope, angina or rapid functional decline."
+   ],
+   "green": [
+    "Attend the individualised rehabilitation program and review progress with the GP after commencement and at completion.",
+    "Use the agreed written action plan, practise inhaler technique and continue an achievable maintenance activity plan."
+   ]
+  },
+  "pearls": [
+   "Pulmonary rehabilitation is appropriate for functional impairment across several chronic respiratory diseases; an mMRC threshold is not the sole referral criterion.",
+   "Screen for unstable cardiac disease and acute illness before exercise testing. Routine ECG or specialist clearance is not mandatory for every referral.",
+   "Exertional desaturation warrants assessment but does not automatically establish eligibility for ambulatory oxygen.",
+   "For post-exertional symptom exacerbation, prioritise pacing rather than fixed exercise escalation.",
+   "Use current Services Australia guidance for chronic condition management and allied health item numbers; older GPMP and TCA pathways have changed.",
+   "Arrange vaccinations according to the current Australian Immunisation Handbook and individual eligibility."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Heart failure with preserved ejection fraction, severe symptomatic aortic stenosis, lung cancer",
+    "clue": "Ask about orthopnoea, exertional chest pain or syncope and new haemoptysis; examine for a murmur and congestion."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Non-cystic fibrosis bronchiectasis, chronic obstructive pulmonary disease (COPD)",
+    "clue": "Ask about recurrent infections and chronic sputum; offer culturally safe, locally accessible assessment and rehabilitation without assuming a diagnosis."
+   },
+   {
+    "variant": "Migrant or refugee with relevant prior tuberculosis exposure",
+    "ddx": "Non-cystic fibrosis bronchiectasis",
+    "clue": "Ask about prior tuberculosis and treatment; use a qualified interpreter and investigate chronic sputum or haemoptysis as indicated."
+   },
+   {
+    "variant": "Occupation involving silica, asbestos or other respirable dust",
+    "ddx": "Idiopathic pulmonary fibrosis and other interstitial lung diseases, lung cancer",
+    "clue": "Document the substance, duration and protective measures; investigate progressive dyspnoea or alarm symptoms."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did your breathing difficulty begin, and has it changed gradually, suddenly or after an infection?",
+    "why": "Distinguishes stable chronic limitation from acute deterioration."
+   },
+   {
+    "area": "Breathlessness and function",
+    "q": "How far can you walk on level ground, and what happens on stairs, dressing or showering?",
+    "why": "Establishes baseline function and rehabilitation goals."
+   },
+   {
+    "area": "Cough and secretions",
+    "q": "Do you cough or bring up sputum daily? Has its volume, colour or ease of clearance changed?",
+    "why": "Identifies secretion burden and possible bronchiectasis or exacerbation."
+   },
+   {
+    "area": "Haemoptysis",
+    "q": "Have you coughed up blood, and if so how much and when?",
+    "why": "Helps triage bleeding and investigate malignancy or bronchiectasis."
+   },
+   {
+    "area": "Recent exacerbations",
+    "q": "How many flare-ups, steroid or antibiotic courses, ED visits or admissions have you had in the past year?",
+    "why": "Assesses stability and prioritises post-exacerbation rehabilitation."
+   },
+   {
+    "area": "Exercise cardiac symptoms",
+    "q": "With activity, do you get chest pressure, palpitations, dizziness, near-blackouts or blackouts?",
+    "why": "Identifies possible exercise contraindications requiring urgent assessment."
+   },
+   {
+    "area": "Cardiac and sleep symptoms",
+    "q": "Do you need extra pillows, wake breathless, develop ankle swelling, snore or wake with headaches?",
+    "why": "Screens for heart failure and sleep-related hypoventilation."
+   },
+   {
+    "area": "Delayed exertional symptoms",
+    "q": "Does physical or mental activity make symptoms worse later that day or the next day, and how long does recovery take?",
+    "why": "Identifies post-exertional symptom exacerbation and informs pacing."
+   },
+   {
+    "area": "Thromboembolism",
+    "q": "Have you ever had a clot in your leg or lung, or unexplained leg swelling?",
+    "why": "Raises suspicion of chronic thromboembolic pulmonary hypertension."
+   },
+   {
+    "area": "Exposures",
+    "q": "What tobacco, vaping, biomass smoke, silica, asbestos or other dust exposures have you had, and for how long?",
+    "why": "Identifies potentially causal or ongoing exposures."
+   },
+   {
+    "area": "Treatment and oxygen",
+    "q": "Which inhalers, medicines or oxygen do you use, and can you show me how you use the inhaler?",
+    "why": "Identifies technique problems, treatment burden and oxygen safety needs."
+   },
+   {
+    "area": "Mobility and falls",
+    "q": "Are walking or exercise limited by leg weakness, joint pain, balance problems or falls?",
+    "why": "Helps adapt the exercise assessment and program."
+   },
+   {
+    "area": "Nutrition and systemic symptoms",
+    "q": "Have you lost weight without trying, had a poor appetite, fever or a changing cough?",
+    "why": "Identifies malnutrition and possible infection or malignancy."
+   },
+   {
+    "area": "Goals and access",
+    "q": "What activity would you most like to regain, and are transport, cost, language or caring responsibilities barriers to attending?",
+    "why": "Supports a practical, accessible rehabilitation referral."
+   }
+  ]
+ }
 }

@@ -6,9 +6,17 @@
 export type Archetype =
   | "request" | "pain" | "foreignBody" | "eye" | "rash" | "lump" | "bleeding" | "discharge"
   | "fever" | "dizziness" | "collapse" | "neuro" | "cardioResp" | "mental" | "sexual"
-  | "child" | "chronicReview" | "toxin" | "genetic" | "general";
+  | "child" | "chronicReview" | "toxin" | "genetic" | "general" | "trauma" | "allergy";
 
 export const OPENING = "What brings you in to see us today?";
+/** Owner template (13 Dec 2026) 2.1: open, patient-centred adaptive questions asked before any framework. */
+export const ADAPTIVE: [string, string][] = [
+  ["Story", "Can you tell me more about what has been happening?"],
+  ["Concern", "What concerns you most about it?"],
+  ["Impact", "How is it affecting your everyday life?"],
+  ["Ideas", "What do you think may be causing it?"],
+  ["Hopes", "What were you hoping we could achieve today?"],
+];
 
 const REQUEST = /\b(request|wants?|asking for|would like)\b.*\b(test|blood|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|script|repeat)\b|\b(certificate|cert|centrelink|workcover|insurance|form|report|letter|referral|clearance|medicolegal|court|ndis|disability support|fitness to|licen[cs]e|pre-employment|assessment for (?!delayed))\b/i;
 const RULES: [Archetype, RegExp][] = [
@@ -45,6 +53,8 @@ export function archetypeFor(title: string, request = false, chapter = ""): Arch
   if (/men's|women's|gynaec|urogenital/i.test(chapter) && /itch|rash|spots|lumps?|sore|vulv|scrot|penis/i.test(title)) return "sexual";
   if (/skin cancer|melanoma/i.test(title) || /\bulcer|dressing|delayed healing/i.test(title)) return "chronicReview";
   if (/\bbite\b/i.test(title) && /wound/i.test(title)) return "general";
+  if (/allerg|anaphyla|reaction to|swollen (lips|tongue|face)/i.test(title)) return "allergy";
+  if (/(?<!non-)\b(injur|fell\b|a fall|trauma|accident|fractur|sprain|dislocat|knocked)/i.test(title)) return "trauma";
   if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
   const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];
   if (byChapter) return byChapter;
@@ -59,7 +69,16 @@ export function chronologyQuestion(title: string): string {
 }
 
 const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
-  request: { name: "Reason for the request + ICE", q: [
+  trauma: { name: "Mechanism-based trauma history", q: [["Mechanism", "Exactly how did it happen – fall height, speed, twist, direct blow?"], ["Timing", "When did it happen and what have you done since?"], ["Force", "Could you carry on? Did you hear a pop or crack?"], ["Site", "Where exactly is the injury – does anywhere else hurt?"], ["Function lost", "Can you bear weight, use the limb, move normally?"], ["Neurovascular", "Any numbness, tingling, coldness, colour change or weakness beyond the injury?"], ["Head / spine", "Did you hit your head, black out, get neck pain? On blood thinners?"]] },
+  allergy: { name: "SAMPLE + exposure", q: [["Signs / symptoms", "What happened – rash, lip or tongue swelling, wheeze, faintness, vomiting?"], ["Allergies", "Known allergies and previous reactions – how severe?"], ["Medicines", "New medicines? Adrenaline autoinjector or antihistamine used?"], ["Past history", "Asthma, eczema, previous anaphylaxis?"], ["Last intake", "What did you last eat or drink, and when?"], ["Events / exposure", "What were you exposed to – food, sting, latex, drug – and how soon did symptoms start?"]] },
+  request: { name: "CONTEXT (non-clinical / request)", q: [
+    ["Concern", "What is the main issue concerning you today?"],
+    ["Origin", "How did this situation arise – who asked for it and why now?"],
+    ["Needs", "What help, document or support do you need from me?"],
+    ["Timeline", "How long has this been happening – is there a deadline?"],
+    ["Effect", "How is this affecting your life, work or family?"],
+    ["eXpectations", "What outcome are you hoping for?"],
+    ["Tasks", "What needs to happen next – forms, evidence, referrals?"],
     ["Reason", "What made you want this today – who suggested it and why now?"],
     ["Recipient", "Who is it for (employer, insurer, Centrelink, court, specialist) and is there a deadline or form?"],
     ["Known condition", "What condition is it about, who diagnosed it, and is it stable or changed recently?"],

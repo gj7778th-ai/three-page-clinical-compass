@@ -676,6 +676,367 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "True-positive result needing confirmatory testing, False-positive screening result",
+   "clue": "An out-of-range newborn bloodspot result is not a diagnosis, but follow the newborn screening service's urgency and confirmatory plan immediately.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Overdiagnosis of indolent lesion, Incidental benign finding on imaging or pathology",
+   "clue": "Consider frailty, life expectancy and the burden of follow-up when discussing screening and surveillance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Transient abnormality due to infection, inflammation, hormonal variation, or medication effect, True-positive result needing confirmatory testing",
+   "clue": "Interpret the specific result using pregnancy-related reference ranges and follow the relevant pregnancy pathway.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the test performed when you were well, or to investigate a symptom?",
+    "answers": [
+     {
+      "answer": "I was well and it was a routine screen.",
+      "pointsTo": "False-positive screening result",
+      "why": "A screening result estimates risk and is not itself a diagnosis."
+     },
+     {
+      "answer": "It was ordered because of a symptom.",
+      "pointsTo": "True-positive result needing confirmatory testing",
+      "why": "Symptoms require diagnostic assessment rather than screening-based reassurance."
+     }
+    ]
+   },
+   {
+    "q": "What exactly did the report say, and what follow-up was recommended?",
+    "answers": [
+     {
+      "answer": "Positive screen with diagnostic assessment recommended.",
+      "pointsTo": "True-positive result needing confirmatory testing",
+      "why": "The recommended pathway should be completed even if the person feels well."
+     },
+     {
+      "answer": "Borderline or indeterminate result.",
+      "pointsTo": "Borderline abnormality of uncertain clinical significance",
+      "why": "Interpretation and recall depend on the test and its reporting category."
+     }
+    ]
+   },
+   {
+    "q": "Was the finding discovered while investigating something else?",
+    "answers": [
+     {
+      "answer": "Yes, it was unexpected and unrelated.",
+      "pointsTo": "Incidental benign finding on imaging or pathology",
+      "why": "Compare the report and prior studies before deciding whether further testing is useful."
+     }
+    ]
+   },
+   {
+    "q": "Has a biopsy or other procedure already been performed, and have you become unwell since?",
+    "answers": [
+     {
+      "answer": "I have severe pain, fever, heavy bleeding, breathlessness or feel faint.",
+      "pointsTo": "Post-procedure complication after investigation or biopsy",
+      "why": "A complication needs urgent assessment regardless of the original screening result."
+     }
+    ]
+   },
+   {
+    "q": "How has the result affected your sleep, daily life and sense of safety?",
+    "answers": [
+     {
+      "answer": "I cannot function, or I am thinking of harming myself.",
+      "pointsTo": "Health anxiety triggered by screening",
+      "why": "Assess distress and suicide risk directly; urgent support may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Are there several relatives with related cancers, cancer at a young age, or a known familial genetic variant?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Unrecognised hereditary cancer syndrome or high-risk condition where screening is appropriate and abnormality is real",
+      "why": "The family pattern may change baseline risk and the appropriate assessment pathway."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Test context",
+    "q": "Which test was done, when and where, and was it a population screen or ordered for a particular concern?",
+    "why": "Identifies the pathway and whether the test was screening or diagnostic."
+   },
+   {
+    "area": "Result",
+    "q": "Can we review the original report, including the exact result, category, date and recommended next step?",
+    "why": "Avoids relying on a paraphrased or incomplete result."
+   },
+   {
+    "area": "Course",
+    "q": "When did you learn of the result, and have you had any repeat tests, imaging or procedures since?",
+    "why": "Establishes the sequence and whether follow-up is already underway."
+   },
+   {
+    "area": "Prior results",
+    "q": "Have you had the same test before, and were previous results normal, abnormal or difficult to interpret?",
+    "why": "Prior results may clarify change and the appropriate recall interval."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you noticed a new lump, bleeding, bowel change, persistent cough, unexplained weight loss or another symptom relevant to this test?",
+    "why": "Symptoms may require a diagnostic pathway even if screening follow-up is pending."
+   },
+   {
+    "area": "Procedure complications",
+    "q": "After any biopsy, endoscopy or imaging, have you had fever, worsening pain, heavy bleeding, fainting, chest pain or breathlessness?",
+    "why": "Identifies complications needing urgent assessment."
+   },
+   {
+    "area": "Risk",
+    "q": "What is your relevant personal medical history, smoking history and exposure history for the condition being screened?",
+    "why": "Helps estimate risk before interpreting the result."
+   },
+   {
+    "area": "Family history",
+    "q": "Which relatives have had related conditions or cancers, at what ages, and is there a known familial genetic variant?",
+    "why": "Identifies patterns that may warrant a genetics assessment."
+   },
+   {
+    "area": "Test quality",
+    "q": "Was the sample collected under the requested conditions, and was it affected by illness, medicines, timing or a collection problem?",
+    "why": "Some test-specific factors can produce misleading results."
+   },
+   {
+    "area": "Screening frequency",
+    "q": "How often have you had this test, who recommended it, and were you told when the next one was due?",
+    "why": "Identifies screening outside an indicated interval."
+   },
+   {
+    "area": "Understanding",
+    "q": "What were you told the result means, and what worries you most about it?",
+    "why": "Clarifies understanding and supports a shared explanation of uncertainty."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How is the result affecting sleep, work and daily activities? Have you felt hopeless or had thoughts of harming yourself?",
+    "why": "Assesses functional impact and immediate mental health risk."
+   },
+   {
+    "area": "Preferences",
+    "q": "What matters most to you when balancing the chance of finding disease against further tests or treatment?",
+    "why": "Makes the follow-up plan responsive to the person's values."
+   },
+   {
+    "area": "Follow-up access",
+    "q": "What follow-up has been booked, when will you receive the result, and are cost, travel, language or other barriers likely to prevent attendance?",
+    "why": "Supports a closed-loop, achievable follow-up plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original screening report and previous results",
+    "why": "Verify the test, category, prior trend and recommended pathway.",
+    "positive": "A documented abnormal category or significant change from prior results.",
+    "changes": "Determines whether guideline-based recall or diagnostic assessment is needed."
+   },
+   {
+    "test": "Test-specific confirmatory assessment",
+    "why": "A positive screen alone does not establish disease.",
+    "positive": "Disease-specific diagnostic findings, such as a lesion with relevant histology on colonoscopy.",
+    "changes": "A positive result directs disease-specific care; a negative result is interpreted using the relevant pathway."
+   },
+   {
+    "test": "Pre-analytical and medication review",
+    "why": "Check for collection or contextual factors known to affect the particular test.",
+    "positive": "A documented collection error or relevant interfering factor.",
+    "changes": "Repeat sampling only if the test-specific guideline or laboratory recommends it."
+   },
+   {
+    "test": "Structured anxiety or depression assessment when clinically indicated",
+    "why": "Assess persistent distress and functional impairment, alongside direct suicide-risk assessment.",
+    "positive": "Clinically significant symptoms or impairment on interview, with a supportive GAD-7 or PHQ-9 result where appropriate.",
+    "changes": "Guides psychological care and urgency of mental health review; a questionnaire alone does not establish diagnosis."
+   },
+   {
+    "test": "Detailed family history and genetics assessment when indicated",
+    "why": "Identify a pattern suggesting inherited cancer susceptibility.",
+    "positive": "A pathogenic familial variant or a pedigree meeting specialist assessment criteria.",
+    "changes": "May change surveillance and guide testing of relatives."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "False-positive screening result",
+    "features": "An abnormal screening result is not confirmed on the appropriate diagnostic assessment.",
+    "discriminator": "The screened-for condition is not present; low baseline risk alone cannot establish a false positive.",
+    "tests": "Use the test-specific diagnostic pathway; for a positive bowel screening test, arrange colonoscopy rather than repeating the stool test.",
+    "expected": "A negative appropriate diagnostic assessment, interpreted within that pathway.",
+    "management": "Explain the result and residual uncertainty; no medicine is needed for the false-positive result.",
+    "disposition": "GP review when the diagnostic result is available; document the appropriate future recall."
+   },
+   {
+    "tier": "common",
+    "condition": "Borderline abnormality of uncertain clinical significance",
+    "features": "A result is near a decision threshold or reported as indeterminate.",
+    "discriminator": "The report does not establish either normality or a specific diagnosis.",
+    "tests": "Review the exact result, reference range, prior results and relevant guideline; repeat or investigate only as recommended for that test.",
+    "expected": "A borderline or indeterminate category, possibly unchanged on an indicated repeat.",
+    "management": "Explain uncertainty and agree on a specific follow-up plan; no medicine for the result alone.",
+    "disposition": "GP review at the test-specific recommended interval; earlier if relevant symptoms develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Health anxiety triggered by screening",
+    "features": "Persistent fear of serious disease, repeated checking or reassurance-seeking, and impaired sleep or function after the result.",
+    "discriminator": "The worry and behaviours persist beyond the information available and interfere with daily life.",
+    "tests": "Clinical mental health and suicide-risk assessment; GAD-7 or PHQ-9 if useful.",
+    "expected": "Significant anxiety or impairment on interview; questionnaire scores may support assessment.",
+    "management": "Validate concerns, explain the agreed medical plan and offer psychological therapy; do not routinely prescribe sedatives.",
+    "disposition": "GP review within 1–2 weeks if distress persists; urgent same-day mental health assessment for suicidal thoughts, and ED or 000 if unable to stay safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Incidental benign finding on imaging or pathology",
+    "features": "An unexpected finding unrelated to the reason for testing has characteristic benign features.",
+    "discriminator": "The report and, where available, prior studies support a benign finding.",
+    "tests": "Review the report and previous studies; discuss uncertain features with the reporting specialist.",
+    "expected": "A documented benign pattern or stability where stability is relevant to that finding.",
+    "management": "Explain the finding and avoid further testing when the applicable guidance recommends none.",
+    "disposition": "GP review after report clarification; arrange follow-up only if recommended for the specific finding."
+   },
+   {
+    "tier": "common",
+    "condition": "Inappropriately frequent or low-value screening",
+    "features": "Testing is repeated sooner than recommended or without a relevant indication.",
+    "discriminator": "The test or interval does not match the person's risk and current guidance.",
+    "tests": "Review screening history, eligibility, risk and prior results.",
+    "expected": "A documented test or interval outside the applicable recommendation.",
+    "management": "Discuss benefits and harms and agree on an evidence-based future schedule; do not disregard an existing abnormal result.",
+    "disposition": "GP review at the next preventive care visit; complete any required abnormal-result follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Overdiagnosis of indolent lesion",
+    "features": "A screen detects a real lesion that would not have caused symptoms or death during the person's lifetime.",
+    "discriminator": "The lesion is real, unlike a false positive; overdiagnosis generally cannot be proven for an individual at diagnosis.",
+    "tests": "Review pathology, disease-specific risk classification and specialist assessment.",
+    "expected": "A confirmed lesion with features associated with low risk, not proof that it would never progress.",
+    "management": "Discuss disease-specific active surveillance versus treatment and their harms; avoid assuming every low-grade lesion is harmless.",
+    "disposition": "Refer to the relevant specialist for shared treatment or surveillance planning; follow the agreed recall schedule."
+   },
+   {
+    "tier": "rare",
+    "condition": "Unrecognised hereditary cancer syndrome or high-risk condition where screening is appropriate and abnormality is real",
+    "features": "Several related cancers in a family, young age at diagnosis or a known familial pathogenic variant.",
+    "discriminator": "A suggestive pedigree or known variant changes baseline risk and may change screening recommendations.",
+    "tests": "Construct a family pedigree and refer for genetics assessment; genetic testing if indicated.",
+    "expected": "A pedigree meeting assessment criteria or identification of a pathogenic variant.",
+    "management": "Explain possible implications for the person and relatives; use syndrome-specific surveillance if confirmed.",
+    "disposition": "Refer to a familial cancer or clinical genetics service; expedite assessment if an active abnormal result also needs evaluation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "True-positive result needing confirmatory testing",
+    "features": "A positive screen may represent genuine disease even in someone without symptoms.",
+    "discriminator": "The recommended diagnostic assessment identifies the target disease.",
+    "tests": "Arrange the result-specific diagnostic test; for a positive bowel screening test, colonoscopy is the usual next step.",
+    "expected": "Diagnostic evidence of the target condition, such as a lesion with relevant histology.",
+    "management": "Explain that the screen is not yet a diagnosis, but do not delay indicated assessment solely because false positivity is possible.",
+    "disposition": "Arrange the recommended diagnostic service promptly and track completion; GP review when results are available."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Post-procedure complication after investigation or biopsy",
+    "features": "New or worsening pain, fever, bleeding, syncope or breathlessness after a procedure.",
+    "discriminator": "Symptoms occur after the intervention and may indicate bleeding, infection or organ injury.",
+    "tests": "Urgent clinical assessment; procedure-specific blood tests or imaging when indicated.",
+    "expected": "Findings may include haemodynamic instability, falling haemoglobin, infection or imaging evidence of injury.",
+    "management": "Assess ABCDE, arrange emergency transfer and alert the treating service; do not reassure without assessment.",
+    "disposition": "ED immediately for severe pain, fever with systemic illness, significant bleeding, syncope or breathlessness; call 000 for collapse or haemodynamic instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Transient abnormality due to infection, inflammation, hormonal variation, or medication effect",
+    "features": "A test-specific abnormality occurs in the context of an acute illness, physiological variation or an interfering medicine.",
+    "discriminator": "The timing or known effect is relevant to that particular assay; association alone does not prove causation.",
+    "tests": "Review illness, collection conditions and medicines; repeat the test only when its guideline recommends it.",
+    "expected": "An identified relevant factor and, if an indicated repeat is performed, possible resolution.",
+    "management": "Address the underlying factor where appropriate; preserve any required diagnostic follow-up.",
+    "disposition": "GP review at the test-specific repeat or assessment interval."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lead-time bias being mistaken for improved survival",
+    "features": "Diagnosis occurs earlier, increasing measured time from diagnosis to death even if death is not delayed.",
+    "discriminator": "Longer post-diagnosis survival alone does not establish reduced mortality.",
+    "tests": "Review screening evidence for disease-specific or all-cause mortality and quality-of-life outcomes.",
+    "expected": "Earlier diagnosis without a demonstrated improvement in the relevant outcome.",
+    "management": "Explain the distinction between earlier detection and living longer or better; use absolute benefits and harms where available.",
+    "disposition": "Discuss at the screening decision or GP results review; no separate clinical referral is required."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Length bias from detecting slower-growing disease",
+    "features": "Screening preferentially detects slower-growing conditions because they remain detectable for longer before symptoms.",
+    "discriminator": "Better outcomes in screen-detected cases may partly reflect tumour behaviour rather than a screening benefit.",
+    "tests": "Review comparative screening evidence rather than relying on outcomes of screen-detected cases alone.",
+    "expected": "An excess of slower-growing cases among screen-detected disease.",
+    "management": "Explain the bias when discussing screening outcomes and avoid using case survival alone to estimate benefit.",
+    "disposition": "Discuss at the screening decision or GP results review; no separate clinical referral is required."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, massive bleeding or inability to remain safe from imminent self-harm.",
+    "Attend ED urgently for severe or worsening pain, significant bleeding, fever with systemic illness, syncope or breathlessness after a procedure."
+   ],
+   "amber": [
+    "Arrange prompt GP review for new symptoms relevant to the screen, escalating distress or a follow-up appointment that has not been arranged.",
+    "Seek urgent same-day mental health assessment for suicidal thoughts or an inability to manage distress."
+   ],
+   "green": [
+    "Keep the report and the written follow-up plan, including who will contact you and when.",
+    "If the expected result or appointment does not arrive, contact the GP or screening service rather than assuming it was normal."
+   ]
+  },
+  "pearls": [
+   "A false positive means the screened-for disease is absent; overdiagnosis means a real condition is detected that would never have caused harm during the person's lifetime.",
+   "Low baseline risk lowers positive predictive value but does not prove that an individual positive result is false.",
+   "Do not repeat a positive bowel screening stool test to exclude disease; arrange the recommended colonoscopy pathway.",
+   "Lead-time and length bias are properties of screening interpretation, not diagnoses established by an individual test.",
+   "Use current RACGP Red Book and Australian national screening-program guidance for eligibility, intervals and result-specific follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "True-positive result needing confirmatory testing, False-positive screening result",
+    "clue": "An out-of-range newborn bloodspot result is not a diagnosis, but follow the newborn screening service's urgency and confirmatory plan immediately."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Overdiagnosis of indolent lesion, Incidental benign finding on imaging or pathology",
+    "clue": "Consider frailty, life expectancy and the burden of follow-up when discussing screening and surveillance."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Transient abnormality due to infection, inflammation, hormonal variation, or medication effect, True-positive result needing confirmatory testing",
+    "clue": "Interpret the specific result using pregnancy-related reference ranges and follow the relevant pregnancy pathway."
+   }
+  ]
+ }
 }

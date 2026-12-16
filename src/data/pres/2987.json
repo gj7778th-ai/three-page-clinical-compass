@@ -465,5 +465,387 @@
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
   "*"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Hypoxic arrest from respiratory failure, airway obstruction or aspiration",
+   "clue": "Respiratory causes are prominent; provide effective breaths and use paediatric compression technique and AED mode if available.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent or young adult",
+   "ddx": "Inherited arrhythmia syndrome, Severe underlying structural heart disease or cardiomyopathy",
+   "clue": "Ask about exertional collapse, previous syncope and family sudden death; preserve rhythm recordings.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Amniotic fluid embolism, Pulmonary embolism, Hypovolaemia, including major haemorrhage",
+   "clue": "Alert obstetric and ambulance teams; if the uterus is at or above the umbilicus, use manual left uterine displacement during supine CPR.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the person unresponsive and not breathing normally?",
+    "answers": [
+     {
+      "answer": "Yes, including occasional gasps",
+      "pointsTo": "Cardiac arrest",
+      "why": "Call 000, start CPR and attach an AED immediately."
+     }
+    ]
+   },
+   {
+    "q": "Was there choking or respiratory distress before collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypoxic arrest from respiratory failure, airway obstruction or aspiration",
+      "why": "Prioritise ventilation and remove visible obstruction when opening the airway."
+     }
+    ]
+   },
+   {
+    "q": "Was there chest pain before collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome or myocardial infarction",
+      "why": "May indicate coronary occlusion; do not delay AED use."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent medicine or recreational drug exposure?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with slow breathing",
+      "pointsTo": "Drug toxicity or poisoning",
+      "why": "An opioid exposure may respond to naloxone, but CPR and ventilation remain priorities."
+     }
+    ]
+   },
+   {
+    "q": "Did collapse occur during exercise or fright, or is there a family history of sudden death?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inherited arrhythmia syndrome",
+      "why": "An inherited electrical disorder may present as sudden arrest."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "AED or cardiac monitor",
+    "why": "Determine whether the arrest rhythm is shockable.",
+    "positive": "Ventricular fibrillation or pulseless ventricular tachycardia.",
+    "changes": "Defibrillate promptly and resume CPR immediately; asystole and pulseless electrical activity are not shockable."
+   },
+   {
+    "test": "Point-of-care glucose",
+    "why": "Identify a treatable metabolic abnormality without interrupting CPR.",
+    "positive": "Blood glucose below 4.0 mmol/L.",
+    "changes": "Correct hypoglycaemia according to local protocol while continuing resuscitation."
+   },
+   {
+    "test": "Waveform capnography with an advanced airway",
+    "why": "Confirm ongoing tracheal tube placement and monitor ventilation during CPR.",
+    "positive": "Persistent exhaled CO2 waveform; a sustained rise may suggest return of circulation.",
+    "changes": "Absent waveform prompts immediate airway assessment. A rise alone does not confirm return of circulation."
+   },
+   {
+    "test": "12-lead ECG after return of spontaneous circulation",
+    "why": "Look for acute coronary occlusion or an electrical disorder.",
+    "positive": "ST elevation or a relevant conduction or rhythm abnormality.",
+    "changes": "Communicate findings to the receiving team; a nondiagnostic ECG does not exclude acute coronary disease."
+   },
+   {
+    "test": "Blood gas and electrolytes",
+    "why": "Identify severe electrolyte or acid–base disturbance when available without interrupting CPR.",
+    "positive": "Markedly raised potassium in hyperkalaemia.",
+    "changes": "Treat suspected hyperkalaemia under the local advanced life support protocol."
+   },
+   {
+    "test": "Focused cardiac ultrasound",
+    "why": "Seek a reversible structural cause when an experienced operator can scan without prolonging pauses.",
+    "positive": "Pericardial fluid with cardiac compression suggests tamponade.",
+    "changes": "Prompt specialist decompression; do not delay CPR or transfer for ultrasound."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute coronary syndrome or myocardial infarction",
+    "features": "Preceding chest pressure, diaphoresis or known coronary disease; may present without warning.",
+    "discriminator": "Chest pain followed by a shockable arrest rhythm suggests an acute coronary event.",
+    "tests": "AED or monitor during arrest; 12-lead ECG after return of circulation.",
+    "expected": "Ventricular fibrillation or pulseless ventricular tachycardia may occur; post-arrest ECG may show ST elevation.",
+    "management": "Defibrillate a shockable rhythm; arrange urgent assessment for coronary reperfusion after circulation returns.",
+    "disposition": "000 and immediate ED transfer; urgent cardiology assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypoxic arrest from respiratory failure, airway obstruction or aspiration",
+    "features": "Witnessed choking, aspiration, progressive breathlessness or cyanosis before collapse.",
+    "discriminator": "Choking immediately before collapse points to airway obstruction.",
+    "tests": "Direct airway inspection during CPR.",
+    "expected": "Visible obstructing material may be present; absence of visible material does not exclude obstruction.",
+    "management": "Give compressions and breaths; remove visible material when opening the airway. Do not perform blind finger sweeps.",
+    "disposition": "000 and immediate ED transfer if circulation returns."
+   },
+   {
+    "tier": "common",
+    "condition": "Severe underlying structural heart disease or cardiomyopathy",
+    "features": "Known cardiomyopathy, heart failure, prior ventricular arrhythmia or an implanted defibrillator.",
+    "discriminator": "Known ventricular dysfunction or previous arrhythmia increases suspicion of a cardiac cause.",
+    "tests": "AED or monitor; echocardiography after return of circulation.",
+    "expected": "A shockable rhythm may be present; echocardiography may show impaired ventricular function.",
+    "management": "Defibrillate a shockable rhythm and provide post-arrest support.",
+    "disposition": "000 and immediate ED transfer; urgent cardiology assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypovolaemia, including major haemorrhage",
+    "features": "Major external bleeding, trauma, gastrointestinal bleeding or profound fluid loss before collapse.",
+    "discriminator": "Visible uncontrolled haemorrhage or a clear history of major blood loss.",
+    "tests": "Rapid exposure and examination; haemoglobin and focused imaging when available.",
+    "expected": "An external bleeding source or evidence of internal bleeding may be found; early haemoglobin can be misleading.",
+    "management": "Control external haemorrhage immediately; give IV or IO fluids and arrange blood products and definitive haemorrhage control through emergency services.",
+    "disposition": "000 and immediate ED transfer; urgent trauma or surgical team."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug toxicity or poisoning",
+    "features": "Available drug packaging, witnessed ingestion or preceding sedation and slow breathing.",
+    "discriminator": "Opioid exposure with respiratory depression suggests opioid toxicity.",
+    "tests": "Exposure history and examination; toxicology testing in hospital where indicated.",
+    "expected": "A credible exposure history or characteristic toxidrome may be present; testing may not be immediately diagnostic.",
+    "management": "Prioritise CPR and ventilation; give naloxone if opioid toxicity is suspected and it is available, without delaying resuscitation.",
+    "disposition": "000 and immediate ED transfer; consult the Poisons Information Centre on 13 11 26 when feasible."
+   },
+   {
+    "tier": "rare",
+    "condition": "Amniotic fluid embolism",
+    "features": "Sudden collapse during labour, delivery or shortly postpartum, sometimes with bleeding.",
+    "discriminator": "Abrupt cardiovascular and respiratory collapse in the peripartum period.",
+    "tests": "Clinical diagnosis supported by hospital assessment for coagulopathy and other causes.",
+    "expected": "Severe coagulopathy may develop; no single routine test confirms the diagnosis.",
+    "management": "Start CPR, alert obstetric and anaesthetic teams, and prepare for resuscitative delivery if indicated under the local protocol.",
+    "disposition": "000 and immediate transfer with urgent obstetric and critical care involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain or collapse, particularly with recent immobilisation or venous thromboembolism.",
+    "discriminator": "Abrupt respiratory symptoms with thromboembolic risk before arrest.",
+    "tests": "Hospital CT pulmonary angiography after stabilisation; focused cardiac ultrasound if immediately available.",
+    "expected": "CT may show pulmonary arterial thrombus; ultrasound may show right ventricular strain, which is not specific.",
+    "management": "Continue CPR and seek urgent specialist advice about reperfusion treatment when pulmonary embolism is strongly suspected.",
+    "disposition": "000 and immediate ED transfer; urgent emergency and critical care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardiac tamponade",
+    "features": "Collapse after penetrating chest trauma or in a person with known pericardial disease.",
+    "discriminator": "Pericardial fluid with cardiac compression on focused ultrasound supports tamponade.",
+    "tests": "Focused cardiac ultrasound by a trained operator without prolonging CPR pauses.",
+    "expected": "Pericardial fluid with signs of cardiac compression.",
+    "management": "Continue CPR and arrange urgent expert pericardial decompression when indicated.",
+    "disposition": "000 and immediate ED transfer; urgent emergency, cardiology or surgical team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tension pneumothorax",
+    "features": "Sudden deterioration after chest trauma or positive-pressure ventilation, with unilateral reduced breath sounds.",
+    "discriminator": "A compatible setting and marked unilateral loss of breath sounds support clinical suspicion.",
+    "tests": "Clinical diagnosis; bedside ultrasound may show absent lung sliding if available without delaying treatment.",
+    "expected": "Unilateral reduced breath sounds; absent lung sliding is supportive but not specific.",
+    "management": "Perform immediate chest decompression if strongly suspected and trained to do so; do not wait for imaging.",
+    "disposition": "000 and immediate ED transfer; urgent emergency or trauma team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Electrolyte or metabolic disturbance, including hyperkalaemia",
+    "features": "Advanced kidney disease, missed dialysis or medicines that raise potassium.",
+    "discriminator": "Missed dialysis or known severe hyperkalaemia before collapse.",
+    "tests": "Point-of-care potassium or blood gas if available; ECG where feasible.",
+    "expected": "Markedly raised potassium; ECG may show peaked T waves or QRS widening.",
+    "management": "Treat suspected hyperkalaemia with IV calcium and potassium-lowering treatment under the local advanced life support protocol.",
+    "disposition": "000 and immediate ED transfer; urgent critical care and renal assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid collapse after a likely allergen exposure, with preceding breathing difficulty, swelling or widespread rash.",
+    "discriminator": "Acute deterioration shortly after exposure to a food, medicine or insect sting.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Rapid onset after exposure with respiratory or cardiovascular compromise; skin signs may be absent.",
+    "management": "Begin CPR for arrest and follow the cardiac arrest adrenaline protocol. If severe anaphylaxis is recognised before arrest, give adult adrenaline 0.5 mg IM into the outer mid-thigh.",
+    "disposition": "000 and immediate ED transfer; specialist allergy assessment after recovery."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inherited arrhythmia syndrome",
+    "features": "Sudden collapse during exercise, fright or sleep; prior unexplained syncope or family history of sudden death.",
+    "discriminator": "Exercise- or emotion-triggered collapse in a young person or a family history of sudden unexplained death.",
+    "tests": "AED or monitor during arrest; 12-lead ECG and specialist inherited-arrhythmia assessment after return of circulation.",
+    "expected": "A ventricular arrhythmia may be recorded; ECG may show QT prolongation or a Brugada pattern, but can be normal.",
+    "management": "Defibrillate a shockable rhythm and preserve rhythm recordings for specialist assessment.",
+    "disposition": "000 and immediate ED transfer; urgent cardiology assessment and later family evaluation."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Cardiac arrest: adult 1 mg; child 10 micrograms/kg, maximum 1 mg per dose.",
+    "route": "IV or IO",
+    "frequency": "Every 3–5 minutes during arrest, with timing according to the rhythm-specific algorithm.",
+    "duration": "During advanced life support.",
+    "adverse": "Tachyarrhythmia, hypertension and myocardial ischaemia after circulation returns.",
+    "contraindications": "No absolute contraindication in cardiac arrest.",
+    "monitoring": "Check concentration and dose; monitor rhythm and signs of return of circulation.",
+    "source": "ANZCOR Guidelines 11.2, 11.5 and 12.5; check current local algorithm."
+   },
+   {
+    "drug": "Amiodarone",
+    "dose": "Adult 300 mg after the third shock; a further 150 mg may be given after the fifth shock.",
+    "route": "IV or IO",
+    "frequency": "As directed by the refractory shockable-rhythm algorithm.",
+    "duration": "During cardiac arrest with refractory ventricular fibrillation or pulseless ventricular tachycardia.",
+    "adverse": "Hypotension and bradycardia, especially after circulation returns.",
+    "contraindications": "In arrest, follow the refractory shockable-rhythm protocol.",
+    "monitoring": "Rhythm during resuscitation; blood pressure and rhythm after circulation returns.",
+    "source": "ANZCOR Guidelines 11.2 and 11.5; check current local algorithm."
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult 0.5 mg of 1 mg/mL solution for severe anaphylaxis before cardiac arrest.",
+    "route": "IM into the outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis is not responding.",
+    "duration": "Until response or escalation to emergency care.",
+    "adverse": "Tremor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication for anaphylaxis.",
+    "monitoring": "Breathing, consciousness and circulation; start CPR if arrest occurs.",
+    "source": "ANZCOR Guideline 9.2.7; check current local anaphylaxis protocol."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Unresponsive and not breathing normally, including gasping: call 000, start CPR and attach an AED.",
+    "If breathing or circulation is lost again after apparent recovery, restart CPR immediately.",
+    "After return of circulation, arrange immediate ambulance transfer and continuous observation."
+   ],
+   "amber": [
+    "After handover, contact distressed family or witnesses within 24–48 hours when practicable.",
+    "Seek urgent mental health assessment for imminent risk of self-harm."
+   ],
+   "green": [
+    "After hospital discharge, arrange GP review to reconcile medicines and coordinate rehabilitation and psychological support.",
+    "Offer family CPR and AED training when they are ready."
+   ]
+  },
+  "pearls": [
+   "Collateral history and cause-finding must not delay 000, CPR or defibrillation.",
+   "Give 30 compressions to 2 breaths at 100–120 compressions per minute; if unable to give breaths, provide continuous compressions.",
+   "Follow AED prompts and resume CPR immediately after a shock. Do not shock asystole or pulseless electrical activity.",
+   "Also consider hypothermia, aortic dissection or rupture, intracranial haemorrhage, electrical injury and other causes already recorded on the sheet.",
+   "Brief seizure-like movements and agonal gasps can occur at arrest onset; assess responsiveness and breathing rather than assuming a seizure.",
+   "After circulation returns, support airway, breathing and circulation; do not delay transfer for investigations."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Hypoxic arrest from respiratory failure, airway obstruction or aspiration",
+    "clue": "Respiratory causes are prominent; provide effective breaths and use paediatric compression technique and AED mode if available."
+   },
+   {
+    "variant": "Adolescent or young adult",
+    "ddx": "Inherited arrhythmia syndrome, Severe underlying structural heart disease or cardiomyopathy",
+    "clue": "Ask about exertional collapse, previous syncope and family sudden death; preserve rhythm recordings."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Amniotic fluid embolism, Pulmonary embolism, Hypovolaemia, including major haemorrhage",
+    "clue": "Alert obstetric and ambulance teams; if the uterus is at or above the umbilicus, use manual left uterine displacement during supine CPR."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Location and immediate response",
+    "q": "Where is the person, and has someone called 000 and brought an AED?",
+    "why": "Activate emergency help without delay."
+   },
+   {
+    "area": "Responsiveness and breathing",
+    "q": "Are they responding, and are they breathing normally or only gasping?",
+    "why": "Recognise arrest and begin CPR."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When were they last seen well, and was the collapse witnessed?",
+    "why": "Establish the timeline for the receiving team."
+   },
+   {
+    "area": "Resuscitation so far",
+    "q": "When did CPR start, and has an AED advised or delivered a shock?",
+    "why": "Guide handover and avoid duplicated or missed steps."
+   },
+   {
+    "area": "Preceding cardiac symptoms",
+    "q": "Was there chest pressure, palpitations or fainting before collapse?",
+    "why": "Identify a possible coronary event or arrhythmia."
+   },
+   {
+    "area": "Breathing and airway",
+    "q": "Was there choking, aspiration, severe breathlessness or drowning?",
+    "why": "Identify hypoxia and emphasise ventilation."
+   },
+   {
+    "area": "Bleeding and trauma",
+    "q": "Was there an injury, major bleeding, vomiting blood or black stools?",
+    "why": "Identify haemorrhage needing urgent control."
+   },
+   {
+    "area": "Thromboembolic clues",
+    "q": "Was there sudden pleuritic pain or breathlessness, recent immobilisation, or a known clot?",
+    "why": "Raise suspicion of pulmonary embolism."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Could they have taken prescribed medicines, opioids, recreational drugs or another poison?",
+    "why": "Identify a possible treatable exposure and preserve packaging for handover."
+   },
+   {
+    "area": "Allergy",
+    "q": "Did collapse follow food, a medicine or an insect sting, with swelling, rash or wheeze?",
+    "why": "Identify possible anaphylaxis."
+   },
+   {
+    "area": "Medical background",
+    "q": "Do they have heart disease, kidney failure, missed dialysis or an implanted defibrillator?",
+    "why": "Identify cardiac disease or possible hyperkalaemia."
+   },
+   {
+    "area": "Family and triggers",
+    "q": "Did collapse occur during exercise or fright, or has a relative died suddenly or fainted unexplained?",
+    "why": "Suggest an inherited arrhythmia."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Is the person pregnant, in labour or recently postpartum?",
+    "why": "Activate obstetric support and pregnancy-specific resuscitation measures."
+   },
+   {
+    "area": "Environment and directives",
+    "q": "Was there cold-water exposure or electrical injury, and is a resuscitation plan immediately available?",
+    "why": "Identify special circumstances and applicable documented wishes without delaying CPR."
+   }
+  ]
+ }
 }

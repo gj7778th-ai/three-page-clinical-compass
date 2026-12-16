@@ -534,5 +534,389 @@
  "aiDrafted": [
   "*"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Inherited long QT syndrome, Supraventricular tachycardia",
+   "clue": "Use age-specific ECG interpretation; exertional syncope or sudden family death warrants urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome, Atrial fibrillation",
+   "clue": "Acute coronary syndrome may present with breathlessness, weakness or syncope rather than typical chest pain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Pulmonary embolism, Acute coronary syndrome",
+   "clue": "New concerning chest pain or breathlessness needs urgent assessment; tell the receiving team about pregnancy or recent birth.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you having chest discomfort, breathlessness, sweating or nausea now?",
+    "answers": [
+     {
+      "answer": "Yes, with recent onset or concerning ECG changes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Compatible symptoms and new ischaemic changes require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did the palpitations start suddenly, and was the pulse regular?",
+    "answers": [
+     {
+      "answer": "Sudden onset with a regular rapid pulse",
+      "pointsTo": "Supraventricular tachycardia",
+      "why": "Abrupt onset and termination suggest a re-entry rhythm."
+     },
+     {
+      "answer": "Irregular pulse",
+      "pointsTo": "Atrial fibrillation",
+      "why": "Atrial fibrillation typically produces an irregularly irregular rhythm."
+     }
+    ]
+   },
+   {
+    "q": "Have you fainted, especially during exercise, or has a relative died suddenly?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inherited long QT syndrome or another dangerous arrhythmia",
+      "why": "Exertional syncope and family sudden death raise concern for an inherited cardiac cause."
+     }
+    ]
+   },
+   {
+    "q": "Do you have kidney disease, vomiting or a recent medicine change?",
+    "answers": [
+     {
+      "answer": "Yes, especially with potassium-affecting medicines",
+      "pointsTo": "Hyperkalaemia or another electrolyte disturbance",
+      "why": "Renal impairment and medicines can cause dangerous potassium abnormalities."
+     }
+    ]
+   },
+   {
+    "q": "Is the chest pain sharp and worse when lying flat or breathing in?",
+    "answers": [
+     {
+      "answer": "Yes, and it improves leaning forward",
+      "pointsTo": "Acute pericarditis",
+      "why": "Positional pleuritic pain is characteristic."
+     },
+     {
+      "answer": "Pleuritic pain with sudden breathlessness, leg swelling or recent immobility",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Thromboembolic symptoms and exposures warrant urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there an older ECG, and has the tracing been checked for lead placement?",
+    "answers": [
+     {
+      "answer": "The finding disappears after correct lead placement",
+      "pointsTo": "ECG lead misplacement or artefact",
+      "why": "A technical error can mimic cardiac disease."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG and comparison with previous tracing",
+    "why": "Confirm the pattern, rhythm, intervals and whether changes are new.",
+    "positive": "For example, new contiguous ST elevation, a broad-complex tachycardia or high-grade atrioventricular block.",
+    "changes": "A time-critical pattern prompts monitored emergency transfer; repeat for suspected technical error only if transfer is not delayed."
+   },
+   {
+    "test": "Serial ECGs and high-sensitivity troponin in hospital",
+    "why": "Assess suspected acute coronary syndrome or myocardial injury.",
+    "positive": "Dynamic ischaemic ECG changes and/or troponin above the assay-specific 99th percentile with a rise or fall.",
+    "changes": "Supports myocardial injury and guides hospital assessment; one early normal troponin does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Potassium, creatinine and magnesium",
+    "why": "Assess suspected electrolyte-related arrhythmia and renal impairment.",
+    "positive": "Potassium at least 6.5 mmol/L, or an abnormal potassium or magnesium level consistent with the ECG.",
+    "changes": "Severe hyperkalaemia or concerning ECG changes require emergency treatment; do not wait for results before transfer."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess suspected structural heart disease, cardiomyopathy or heart failure after initial stabilisation.",
+    "positive": "Reduced ventricular function, ventricular hypertrophy or another structural abnormality.",
+    "changes": "Guides cardiology investigation and treatment."
+   },
+   {
+    "test": "Ambulatory ECG monitoring",
+    "why": "Correlate intermittent palpitations or ectopic symptoms with rhythm.",
+    "positive": "Symptom-correlated ectopy or documented intermittent arrhythmia.",
+    "changes": "Guides rhythm-specific follow-up; does not replace emergency assessment for syncope or instability."
+   },
+   {
+    "test": "Hospital pulmonary embolism assessment",
+    "why": "Investigate compatible sudden breathlessness or pleuritic pain with thromboembolic risk.",
+    "positive": "Pulmonary embolus demonstrated on appropriate imaging.",
+    "changes": "Confirms pulmonary embolism and guides hospital anticoagulation; ECG alone cannot exclude it."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Sinus tachycardia or sinus bradycardia, including physiological variation",
+    "features": "Gradual rate change; bradycardia may occur at rest in a well-trained person.",
+    "discriminator": "Sinus P wave before each QRS with a consistent PR interval.",
+    "tests": "12-lead ECG; targeted tests if a secondary cause is suspected.",
+    "expected": "Sinus rhythm with an age- and context-inappropriate fast or slow rate.",
+    "management": "Treat an identified precipitant; no rhythm medicine is routinely needed for asymptomatic physiological variation.",
+    "disposition": "If stable and physiological, GP review within 1–2 weeks; ambulance to ED for syncope, shock or other instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Atrial fibrillation",
+    "features": "Irregular pulse, palpitations, fatigue or breathlessness; may be asymptomatic.",
+    "discriminator": "Irregularly irregular rhythm without organised P waves.",
+    "tests": "12-lead ECG.",
+    "expected": "Irregular ventricular rhythm with absent discrete P waves.",
+    "management": "Assess stability and stroke and bleeding risk; arrange a plan for rate control and anticoagulation according to individual risk.",
+    "disposition": "Call 000 if unstable; for a stable new diagnosis, arrange same-day clinical assessment and agree cardiology urgency."
+   },
+   {
+    "tier": "common",
+    "condition": "Atrial or ventricular ectopic beats",
+    "features": "Brief skipped or extra beats, often at rest.",
+    "discriminator": "Isolated premature beats rather than a sustained rhythm.",
+    "tests": "12-lead ECG or ambulatory ECG if intermittent.",
+    "expected": "Premature atrial or ventricular complexes, ideally correlating with symptoms.",
+    "management": "Review stimulants and medicines; no antiarrhythmic medicine is routinely required for isolated asymptomatic ectopy.",
+    "disposition": "If stable without high-risk features, GP review within 1–2 weeks; urgent assessment for syncope or sustained palpitations."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Supraventricular tachycardia",
+    "features": "Abrupt onset and termination of rapid regular palpitations.",
+    "discriminator": "Usually a regular narrow-complex tachycardia; P waves may be obscured.",
+    "tests": "12-lead ECG during symptoms if feasible.",
+    "expected": "Regular narrow-complex tachycardia.",
+    "management": "If stable, consider a vagal manoeuvre with monitoring and appropriate expertise; unstable patients require emergency resuscitation.",
+    "disposition": "Call 000 if unstable, with chest pain, syncope or persistent severe symptoms; otherwise arrange same-day assessment for a sustained episode."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute pericarditis",
+    "features": "Sharp chest pain worse with inspiration or lying flat and relieved by leaning forward.",
+    "discriminator": "Positional pleuritic pain, sometimes with a pericardial friction rub.",
+    "tests": "ECG and hospital assessment including troponin and echocardiography when indicated.",
+    "expected": "Typical ECG may show widespread concave ST elevation and PR depression; echocardiography may show an effusion.",
+    "management": "Arrange assessment to exclude acute coronary syndrome and complications; anti-inflammatory treatment is guided by the confirmed diagnosis and contraindications.",
+    "disposition": "Emergency assessment for new concerning chest pain, instability or suspected effusion; otherwise discuss same-day assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Inherited long QT syndrome",
+    "features": "Unexplained syncope, seizures or family history of sudden death, sometimes triggered by exertion or startle.",
+    "discriminator": "Persistent prolonged QTc or characteristic family history without an acquired explanation.",
+    "tests": "12-lead ECG with manual QTc assessment; specialist evaluation.",
+    "expected": "Prolonged QTc, although an interval ECG may be normal.",
+    "management": "Avoid QT-prolonging medicines and arrange specialist assessment; treatment is individualised.",
+    "disposition": "Call 000 for syncope or unstable arrhythmia; otherwise arrange urgent cardiology or inherited arrhythmia clinic review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Recent or ongoing chest pressure, breathlessness, diaphoresis or nausea; symptoms may be atypical.",
+    "discriminator": "Compatible symptoms with new ischaemic ECG changes or a dynamic troponin pattern.",
+    "tests": "Serial ECGs and high-sensitivity troponin in hospital.",
+    "expected": "Dynamic ST–T changes and/or a rise or fall in troponin; early results may be normal.",
+    "management": "Call 000; give aspirin 150–300 mg orally, chewed once, if no contraindication. Monitor and hand over symptom onset and ECG.",
+    "disposition": "Ambulance to ED immediately; do not delay transfer for repeat ECG or blood results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ventricular tachycardia",
+    "features": "Rapid palpitations, presyncope, syncope or shock; may initially appear tolerated.",
+    "discriminator": "Sustained broad-complex tachycardia should be treated as ventricular tachycardia until assessed.",
+    "tests": "12-lead ECG and cardiac monitoring if they do not delay transfer.",
+    "expected": "Regular broad-complex tachycardia; atrioventricular dissociation may be present.",
+    "management": "Call 000, monitor and follow resuscitation protocols; start CPR and use an AED if pulseless and not breathing normally.",
+    "disposition": "Immediate ambulance transfer to ED, including if apparently stable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Second-degree or complete atrioventricular block",
+    "features": "Bradycardia with dizziness, syncope or poor perfusion.",
+    "discriminator": "Dropped ventricular beats or atrioventricular dissociation; high-grade block can progress to arrest.",
+    "tests": "12-lead ECG and cardiac monitoring.",
+    "expected": "Non-conducted P waves in second-degree block, or independent P waves and QRS complexes in complete block.",
+    "management": "Call 000 for suspected high-grade block; monitor and follow bradycardia resuscitation protocols if unstable.",
+    "disposition": "Immediate ambulance transfer to ED for suspected high-grade or complete block."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hyperkalaemia",
+    "features": "Kidney dysfunction, potassium-affecting medicines or weakness; may be asymptomatic.",
+    "discriminator": "Peaked T waves, QRS widening or bradyarrhythmia in a compatible context.",
+    "tests": "Urgent potassium and creatinine; ECG.",
+    "expected": "Potassium at least 6.5 mmol/L is severe; ECG may show peaked T waves or QRS widening but can be non-diagnostic.",
+    "management": "Call 000 for concerning ECG changes or suspected severe hyperkalaemia; monitor and alert the receiving team.",
+    "disposition": "Immediate ambulance transfer when severe or associated with concerning ECG changes; do not wait for blood results."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "ECG artefact or lead misplacement",
+    "features": "Unexpected axis, unusual morphology or baseline interference inconsistent with the clinical picture.",
+    "discriminator": "The abnormality resolves after correcting placement or reducing movement.",
+    "tests": "Repeat 12-lead ECG with verified identity and lead placement, if safe.",
+    "expected": "Previously observed abnormality disappears or changes substantially.",
+    "management": "Correct the technical problem and document both tracings; do not dismiss genuine symptoms.",
+    "disposition": "If well and the repeat tracing is reassuring, GP review within 1–2 weeks; do not delay emergency transfer to repeat an ECG."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Early repolarisation",
+    "features": "Often an incidental ST-elevation pattern in an otherwise well person.",
+    "discriminator": "Stable J-point elevation on previous tracings without a compatible acute ischaemic syndrome; expert interpretation may be needed.",
+    "tests": "12-lead ECG and comparison with prior tracings.",
+    "expected": "A stable early-repolarisation pattern without dynamic ischaemic changes.",
+    "management": "No medicine is routinely required for an established benign pattern; do not label new chest pain benign without assessment.",
+    "disposition": "If confidently established and asymptomatic, GP review within 1–2 weeks; emergency assessment if acute ischaemia is suspected."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "aspirin",
+    "dose": "150–300 mg, chewed once",
+    "route": "oral",
+    "frequency": "single initial dose",
+    "duration": "once before transfer for suspected acute coronary syndrome",
+    "adverse": "Bleeding, gastrointestinal irritation, hypersensitivity or bronchospasm.",
+    "contraindications": "Active major bleeding or serious aspirin hypersensitivity.",
+    "monitoring": "Record dose and time; observe for bleeding or hypersensitivity and communicate administration to the receiving team.",
+    "source": "Australian Commission on Safety and Quality in Health Care: Acute Coronary Syndromes Clinical Care Standard; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest discomfort, severe breathlessness, collapse, new confusion, or sustained palpitations with dizziness or faintness.",
+    "If unresponsive and not breathing normally, start CPR and follow AED prompts.",
+    "Do not drive yourself when emergency transfer is advised."
+   ],
+   "amber": [
+    "Seek same-day emergency assessment for recurrent or worsening symptoms, even if a repeat ECG appears normal.",
+    "If a new high-risk ECG finding is uncertain, discuss it the same day with ED or cardiology and agree on the destination."
+   ],
+   "green": [
+    "For a genuinely low-risk finding, agree on a specific review date and a named clinician responsible for outstanding results.",
+    "Attend the agreed follow-up and explain the plan back to the clinician."
+   ]
+  },
+  "pearls": [
+   "Assess the patient before interpreting the tracing; do not let an automated report or a normal early troponin override concerning symptoms.",
+   "Atrial flutter may show regular sawtooth flutter waves; assess stability and arrange rhythm-specific care.",
+   "Bundle branch block, first-degree atrioventricular block and non-specific ST–T changes require comparison with prior ECGs and interpretation in clinical context; new bundle branch block alone does not establish STEMI.",
+   "Hypokalaemia and medicine-induced QT prolongation can precipitate ventricular arrhythmia; review potassium, magnesium and QT-prolonging medicines.",
+   "Myocarditis, pulmonary embolism and cardiomyopathy can cause non-specific ECG changes; investigate according to symptoms and examination rather than the ECG alone.",
+   "Ventricular pre-excitation may show a short PR interval and delta wave; arrange cardiology review, urgently if symptomatic.",
+   "Brugada syndrome, short QT syndrome and arrhythmogenic cardiomyopathy warrant specialist assessment when their characteristic pattern or a concerning personal or family history is present.",
+   "In a patient with a pacemaker or defibrillator, symptoms, unexpected pacing behaviour or shocks warrant urgent device-service assessment.",
+   "Intracranial catastrophe can produce secondary ECG changes; sudden severe headache or a new neurological deficit requires emergency assessment.",
+   "For suspected acute coronary syndrome in pregnancy, arrange emergency transfer and discuss aspirin promptly with the receiving specialist without delaying transfer."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Inherited long QT syndrome, Supraventricular tachycardia",
+    "clue": "Use age-specific ECG interpretation; exertional syncope or sudden family death warrants urgent paediatric assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome, Atrial fibrillation",
+    "clue": "Acute coronary syndrome may present with breathlessness, weakness or syncope rather than typical chest pain."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Pulmonary embolism, Acute coronary syndrome",
+    "clue": "New concerning chest pain or breathlessness needs urgent assessment; tell the receiving team about pregnancy or recent birth."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for ECG",
+    "q": "Why was the ECG recorded, when was it done, and how are you feeling now?",
+    "why": "Establishes the indication, timing and immediate stability."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When were you last well, when did symptoms begin, and are they ongoing, intermittent or worsening?",
+    "why": "Identifies time-critical symptoms and supports handover."
+   },
+   {
+    "area": "Chest discomfort",
+    "q": "Where is the discomfort, what does it feel like, does it spread, and how severe is it?",
+    "why": "Characterises possible ischaemic or alternative chest pain."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "Does exertion, breathing in, lying flat or leaning forward change the discomfort?",
+    "why": "Distinguishes exertional and positional or pleuritic patterns."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had breathlessness, sweating, nausea, unusual fatigue or reduced exercise tolerance?",
+    "why": "Identifies acute coronary syndrome equivalents and heart failure symptoms."
+   },
+   {
+    "area": "Palpitations",
+    "q": "Did the heartbeat start and stop suddenly, how long did it last, and did it feel regular or irregular?",
+    "why": "Helps distinguish sustained re-entry rhythms, atrial fibrillation and ectopy."
+   },
+   {
+    "area": "Syncope",
+    "q": "Have you fainted or nearly fainted, particularly during exercise or without warning?",
+    "why": "Identifies a potentially dangerous arrhythmia or inherited disorder."
+   },
+   {
+    "area": "Heart failure symptoms",
+    "q": "Have you developed ankle swelling, difficulty breathing flat or waking breathless at night?",
+    "why": "Suggests ventricular dysfunction or decompensation."
+   },
+   {
+    "area": "Thromboembolic exposure",
+    "q": "Was there sudden pleuritic pain or breathlessness, leg swelling, recent immobility, surgery or travel?",
+    "why": "Identifies possible pulmonary embolism."
+   },
+   {
+    "area": "Medical and device history",
+    "q": "Have you had coronary disease, cardiomyopathy, kidney disease, an arrhythmia, a pacemaker or defibrillator, or a similar ECG before?",
+    "why": "Changes the interpretation and risk of the abnormal tracing."
+   },
+   {
+    "area": "Family history",
+    "q": "Has a close relative had an inherited rhythm condition, unexplained drowning or sudden unexplained death?",
+    "why": "Raises suspicion of an inherited arrhythmia or cardiomyopathy."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, over-the-counter products, supplements or stimulants do you use, and have any doses recently changed?",
+    "why": "Identifies QT-prolonging, rate-limiting, potassium-affecting or toxic exposures."
+   },
+   {
+    "area": "Fluid loss and infection",
+    "q": "Have you had fever, a recent viral illness, vomiting or diarrhoea?",
+    "why": "Suggests myocarditis, dehydration or electrolyte disturbance."
+   },
+   {
+    "area": "Pregnancy and bleeding",
+    "q": "Where relevant, could you be pregnant or have you recently given birth? Have you had significant bleeding or a serious aspirin reaction?",
+    "why": "Informs emergency handover and aspirin safety."
+   }
+  ]
+ }
 }

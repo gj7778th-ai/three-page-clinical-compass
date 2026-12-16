@@ -800,5 +800,440 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Iatrogenic septic arthritis",
+   "clue": "A painful hot joint or refusal to use a limb warrants a low threshold for emergency paediatric assessment; fever can be absent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Iatrogenic septic arthritis, Haematoma or haemarthrosis",
+   "clue": "Infection may present subtly; review anticoagulants and promptly assess expanding swelling and function.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Iatrogenic septic arthritis, Acute compartment syndrome",
+   "clue": "Arrange early transfer or retrieval when emergency assessment or surgery is not locally available.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the joint pain and swelling improving or progressively worsening?",
+    "answers": [
+     {
+      "answer": "Mild and clearly improving",
+      "pointsTo": "Post-injection corticosteroid flare",
+      "why": "A reassuring trajectory supports a provisional diagnosis, but timing alone cannot exclude infection."
+     },
+     {
+      "answer": "Worsening, with a hot joint or restricted movement",
+      "pointsTo": "Iatrogenic septic arthritis",
+      "why": "A progressively painful joint requires immediate emergency assessment, even without fever."
+     }
+    ]
+   },
+   {
+    "q": "Did you feel a pop or suddenly lose a particular movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tendon rupture",
+      "why": "A sudden functional deficit or palpable gap suggests structural tendon injury."
+     }
+    ]
+   },
+   {
+    "q": "Is swelling rapidly increasing, with severe pain or new numbness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Haematoma or haemarthrosis; acute compartment syndrome",
+      "why": "Expanding bleeding can threaten circulation or increase compartment pressure."
+     }
+    ]
+   },
+   {
+    "q": "Did breathing difficulty, throat swelling or collapse occur after exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway, breathing or persistent circulatory symptoms require immediate treatment, even without rash."
+     },
+     {
+      "answer": "Brief faintness with rapid recovery lying flat",
+      "pointsTo": "Vasovagal syncope",
+      "why": "Pallor and bradycardia with prompt recovery favour a vasovagal episode."
+     }
+    ]
+   },
+   {
+    "q": "During or soon after local anaesthetic, was there tinnitus, perioral tingling, confusion or seizure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Local anaesthetic systemic toxicity",
+      "why": "These can be early neurological manifestations of systemic toxicity."
+     }
+    ]
+   },
+   {
+    "q": "Did chest pain or breathlessness develop after upper-back or thoracic needling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Iatrogenic pneumothorax",
+      "why": "Needling near the pleura can cause pneumothorax."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urgent synovial fluid cell count, Gram stain, culture and crystal analysis",
+    "why": "Assess a suspected infected joint and identify crystals or an organism.",
+    "positive": "Pathogenic growth supports septic arthritis; monosodium urate or calcium pyrophosphate crystals support crystal arthritis.",
+    "changes": "Send immediately to ED for aspiration and specialist management. Crystals or a negative Gram stain do not exclude infection; obtain cultures before antibiotics only if this causes no meaningful delay."
+   },
+   {
+    "test": "FBC, CRP and blood cultures when infection is suspected",
+    "why": "Support assessment of inflammation and bacteraemia.",
+    "positive": "Raised inflammatory markers or blood-culture growth.",
+    "changes": "Culture results guide antibiotics; normal early markers do not exclude septic arthritis or justify delayed transfer."
+   },
+   {
+    "test": "Ultrasound of the affected joint, tendon or soft tissue",
+    "why": "Assess a clinically suspected effusion, collection, haematoma or tendon injury.",
+    "positive": "Fluid collection or tendon discontinuity.",
+    "changes": "Guides aspiration or specialist treatment; do not delay emergency transfer for imaging."
+   },
+   {
+    "test": "Chest X-ray or point-of-care ultrasound",
+    "why": "Assess suspected pneumothorax after needling near the thorax.",
+    "positive": "Pleural line and pleural air on X-ray, or ultrasound findings consistent with pneumothorax.",
+    "changes": "Determines emergency management; an unstable patient needs treatment without waiting for imaging."
+   },
+   {
+    "test": "ECG and continuous cardiac monitoring",
+    "why": "Assess suspected systemic local anaesthetic toxicity.",
+    "positive": "QRS widening, conduction disturbance or ventricular arrhythmia.",
+    "changes": "Supports emergency resuscitation; a normal ECG does not exclude early toxicity."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Assess symptoms after corticosteroid exposure in a person with diabetes.",
+    "positive": "Glucose above the person's agreed target.",
+    "changes": "Follow the individual diabetes plan and assess urgently if markedly unwell or ketones are present."
+   },
+   {
+    "test": "FBC, renal function and relevant coagulation tests",
+    "why": "Assess substantial bleeding and inform emergency treatment.",
+    "positive": "Falling haemoglobin, thrombocytopenia or elevated INR in a person taking warfarin.",
+    "changes": "Guides hospital treatment; INR does not reliably measure direct oral anticoagulant effect."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-injection corticosteroid flare",
+    "features": "Local joint pain after corticosteroid injection in an otherwise well patient.",
+    "discriminator": "Mild symptoms are already improving and examination is reassuring; timing alone is not diagnostic.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Improvement on planned reassessment.",
+    "management": "Relative rest, wrapped cold packs and, if appropriate, paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g/day in a standard adult.",
+    "disposition": "GP review within 24 hours; immediate ED assessment if pain, swelling or function worsens."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope",
+    "features": "Transient faintness or loss of consciousness during or shortly after needling, often with pallor and sweating.",
+    "discriminator": "Bradycardia and rapid recovery when supine are characteristic.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Prompt recovery of consciousness and vital signs when lying flat.",
+    "management": "Stop the procedure, lay the patient flat, elevate the legs if tolerated and monitor observations.",
+    "disposition": "Observe until fully recovered; call 000 for persistent collapse, abnormal observations or failure to recover promptly."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Haematoma or haemarthrosis",
+    "features": "Bruising, localised swelling or a painful joint effusion after needling, particularly with bleeding risk.",
+    "discriminator": "Rapidly expanding swelling or a falling haemoglobin suggests significant bleeding.",
+    "tests": "FBC and relevant coagulation tests; ultrasound when appropriate.",
+    "expected": "Localised blood collection or falling haemoglobin with substantial bleeding.",
+    "management": "Apply pressure to an accessible bleeding site, protect the limb and reassess distal neurovascular status; do not independently stop or reverse anticoagulation without an individual plan.",
+    "disposition": "Immediate ED assessment for expanding swelling, significant haemarthrosis or neurovascular symptoms; call 000 if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tendon rupture",
+    "features": "Sudden pop, focal tendon pain and loss of the tendon-dependent movement.",
+    "discriminator": "A palpable tendon gap or marked loss of function supports rupture.",
+    "tests": "Ultrasound or MRI when directed by the assessing service.",
+    "expected": "Tendon discontinuity.",
+    "management": "Protect and immobilise appropriately; avoid forceful testing and further injection.",
+    "disposition": "Same-day urgent orthopaedic or sports medicine assessment; document distal neurovascular status."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Corticosteroid-induced skin hypopigmentation or fat atrophy",
+    "features": "Delayed focal skin lightening or a depressed area at the injection site.",
+    "discriminator": "Localised skin or subcutaneous change without progressive pain or systemic illness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Focal pigment loss or subcutaneous depression.",
+    "management": "Explain that recovery can be slow or incomplete; avoid further superficial steroid injection at the site.",
+    "disposition": "GP review over weeks to months; non-urgent dermatology advice if persistent or distressing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Corticosteroid-associated hyperglycaemia",
+    "features": "Elevated glucose after corticosteroid injection, particularly in a person with diabetes.",
+    "discriminator": "Glucose rises above the person's usual range after exposure.",
+    "tests": "Capillary glucose; ketones when indicated by the diabetes sick-day plan.",
+    "expected": "Glucose above the person's agreed target; ketones may be present if significantly unwell.",
+    "management": "Follow the individual glucose monitoring and sick-day plan; seek diabetes-team advice about medicine adjustment.",
+    "disposition": "Same-day clinical advice for persistent high readings; ED for significant illness, vomiting or concerning ketones."
+   },
+   {
+    "tier": "rare",
+    "condition": "Local anaesthetic systemic toxicity",
+    "features": "Perioral tingling, tinnitus, metallic taste, confusion, seizure or cardiovascular instability during or after local anaesthetic.",
+    "discriminator": "Neurological or cardiovascular symptoms follow local anaesthetic exposure.",
+    "tests": "ECG and continuous monitoring; treatment is clinical and must not wait for tests.",
+    "expected": "QRS widening, conduction disturbance or ventricular arrhythmia may occur.",
+    "management": "Stop injection, call 000, support airway and circulation, and arrange 20% intravenous lipid emulsion under the current emergency protocol.",
+    "disposition": "Immediate ambulance transfer to ED with continuous monitoring."
+   },
+   {
+    "tier": "rare",
+    "condition": "Iatrogenic pneumothorax",
+    "features": "New pleuritic chest pain or breathlessness after needling near the thorax.",
+    "discriminator": "Symptoms follow a procedure close to the pleura.",
+    "tests": "Urgent chest X-ray or point-of-care ultrasound if stable.",
+    "expected": "Pleural air and a visible pleural line on X-ray, or ultrasound findings consistent with pneumothorax.",
+    "management": "Stop the procedure and arrange emergency assessment; unstable patients require immediate emergency treatment without waiting for imaging.",
+    "disposition": "Immediate ED assessment; call 000 for significant breathlessness, chest pain or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Iatrogenic septic arthritis",
+    "features": "Progressively painful, swollen joint with painful restriction of passive movement; fever may be absent.",
+    "discriminator": "A worsening hot effusion or inability to use the joint requires urgent assessment regardless of injection timing.",
+    "tests": "Urgent joint aspiration for cell count, Gram stain, culture and crystals; blood cultures, FBC and CRP.",
+    "expected": "Synovial inflammation or pathogenic growth; a negative Gram stain or normal early blood markers do not exclude infection.",
+    "management": "Immediate ED transfer for aspiration, hospital-directed intravenous antibiotics and urgent orthopaedic assessment for drainage. Obtain cultures first only if this causes no meaningful delay.",
+    "disposition": "Immediate ED and orthopaedic assessment; call 000 if unstable or septic."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway or breathing symptoms, or persistent circulatory compromise after exposure; rash may be absent.",
+    "discriminator": "Throat swelling, wheeze or persistent collapse after a medicine, antiseptic or latex exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical airway, breathing or circulatory compromise.",
+    "management": "Stop exposure, call 000, lay flat or position appropriately for breathing, and give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg; repeat every 5 minutes if needed.",
+    "disposition": "Ambulance transfer to ED even if improved; arrange allergy assessment after emergency care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute compartment syndrome",
+    "features": "Severe pain with tense swelling, pain on passive stretch and possible sensory change.",
+    "discriminator": "Pain is disproportionate or progressive; palpable pulses do not exclude the diagnosis.",
+    "tests": "Urgent clinical assessment; compartment pressure measurement if directed by the surgical team.",
+    "expected": "Tense compartment and, when measured, elevated compartment pressure.",
+    "management": "Remove constrictive dressings, protect the limb and arrange immediate surgical assessment.",
+    "disposition": "Immediate ED transfer for urgent surgical assessment; call 000 for rapid progression or neurovascular compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising soft tissue infection",
+    "features": "Rapidly progressive severe pain and swelling, potentially with systemic toxicity or skin discolouration.",
+    "discriminator": "Pain out of proportion and rapid progression raise concern even when early skin changes are subtle.",
+    "tests": "Blood cultures, FBC, CRP and lactate in hospital; do not delay surgical assessment for tests or imaging.",
+    "expected": "Inflammatory abnormalities or elevated lactate may occur; normal early results do not exclude disease.",
+    "management": "Immediate emergency transfer for resuscitation, hospital-directed intravenous antibiotics and urgent surgical debridement assessment.",
+    "disposition": "Call 000 for rapid progression, systemic illness or instability; urgent surgical team involvement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute crystal arthritis",
+    "features": "Acute painful, swollen joint caused by gout or calcium pyrophosphate crystal inflammation.",
+    "discriminator": "Characteristic crystals on synovial microscopy support the diagnosis; crystals do not exclude concurrent infection.",
+    "tests": "Synovial fluid crystal analysis, Gram stain and culture when infection is possible.",
+    "expected": "Monosodium urate or calcium pyrophosphate crystals.",
+    "management": "Treat with an appropriate anti-inflammatory regimen after infection has been assessed; choice depends on renal function, bleeding risk and other medicines.",
+    "disposition": "Immediate ED assessment if septic arthritis is possible; otherwise arrange GP review within 24 hours if symptoms are significant."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cervical or lumbar radiculopathy",
+    "features": "Radiating limb pain or sensory symptoms in a nerve-root distribution, sometimes with neck or back pain.",
+    "discriminator": "Dermatomal symptoms or provocation by spinal movement point away from a purely local procedure-site reaction.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Corresponding sensory, reflex or motor findings may be present.",
+    "management": "Document neurological findings, encourage activity as tolerated and provide appropriate analgesia.",
+    "disposition": "GP review within 1 week; immediate ED assessment for rapidly progressive weakness or new bladder, bowel or saddle sensory symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Deep vein thrombosis",
+    "features": "Unilateral limb swelling and tenderness that may be attributed to the recent procedure.",
+    "discriminator": "Swelling extends beyond the procedure site or involves the calf or whole limb.",
+    "tests": "Compression venous ultrasound, with D-dimer according to clinical probability and the local pathway.",
+    "expected": "Non-compressible vein or visible thrombus on ultrasound.",
+    "management": "Arrange urgent diagnostic assessment and anticoagulation according to the local pathway after assessing bleeding risk.",
+    "disposition": "Same-day assessment; call 000 for collapse or significant breathlessness or chest pain."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 500 mg–1 g; maximum 4 g in 24 hours.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek advice on a reduced maximum with significant liver disease, low body weight or malnutrition.",
+    "monitoring": "Total daily dose, duplicate products and pain; consider INR monitoring with sustained regular use in a person taking warfarin.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg per dose.",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if anaphylaxis persists",
+    "duration": "Emergency treatment until response and handover",
+    "adverse": "Transient palpitations, tremor and anxiety.",
+    "contraindications": "No absolute contraindication to intramuscular adrenaline for anaphylaxis.",
+    "monitoring": "Continuous airway, breathing and circulation assessment; do not allow the patient to stand or walk.",
+    "source": "ASCIA Guidelines for the Acute Management of Anaphylaxis"
+   },
+   {
+    "drug": "Lipid emulsion",
+    "dose": "20% intravenous lipid emulsion under the current local severe local anaesthetic toxicity protocol.",
+    "route": "Intravenous",
+    "frequency": "According to emergency protocol",
+    "duration": "According to emergency protocol",
+    "adverse": "Infusion reactions and interference with laboratory tests.",
+    "contraindications": "Consider formulation-specific allergy while treating life-threatening toxicity.",
+    "monitoring": "Continuous ECG and resuscitation monitoring; advise the receiving team that lipid was given.",
+    "source": "ANZCA: Management of Severe Local Anaesthetic Toxicity"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for throat or tongue swelling, breathing difficulty, collapse, seizure, significant chest pain, or a cold, profoundly weak or pulseless limb.",
+    "Go immediately to ED for a progressively painful hot swollen joint, inability to use the limb, rapidly spreading infection or severe tense swelling."
+   ],
+   "amber": [
+    "Seek same-day urgent assessment for a new pop, deformity, loss of tendon function, spreading numbness or increasing bruising.",
+    "Contact the practice within 24 hours if local pain, redness or swelling is not clearly improving, even without fever."
+   ],
+   "green": [
+    "For a reassuring, improving flare, use a wrapped cold pack and relative rest, and attend the planned review within 24 hours.",
+    "Follow the agreed glucose monitoring plan after corticosteroid injection if you have diabetes."
+   ]
+  },
+  "pearls": [
+   "Timing alone cannot reliably distinguish steroid flare from septic arthritis.",
+   "Crystals and a negative synovial Gram stain do not exclude joint infection.",
+   "Do not delay emergency transfer for outpatient blood tests or imaging.",
+   "Document the procedure, products and doses, findings, escalation, open disclosure and follow-up; close the loop on results and referrals."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Iatrogenic septic arthritis",
+    "clue": "A painful hot joint or refusal to use a limb warrants a low threshold for emergency paediatric assessment; fever can be absent."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Iatrogenic septic arthritis, Haematoma or haemarthrosis",
+    "clue": "Infection may present subtly; review anticoagulants and promptly assess expanding swelling and function."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Iatrogenic septic arthritis, Acute compartment syndrome",
+    "clue": "Arrange early transfer or retrieval when emergency assessment or surgery is not locally available."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Procedure",
+    "q": "What was aspirated or injected, at which site and when? Was imaging guidance used?",
+    "why": "Identifies the exposed structure and relevant complications."
+   },
+   {
+    "area": "Products",
+    "q": "Which corticosteroid, local anaesthetic, antiseptic and dressing were used? Can we obtain the procedure record and doses?",
+    "why": "Identifies potential toxic or allergic exposures."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms start relative to the procedure, and are they improving, stable or worsening?",
+    "why": "Trajectory helps determine urgency, although timing alone cannot exclude infection."
+   },
+   {
+    "area": "Pain character",
+    "q": "Where is the pain, and is it aching, sharp, burning, electric or a feeling of pressure?",
+    "why": "Helps localise joint, nerve or pressure-related symptoms."
+   },
+   {
+    "area": "Movement and impact",
+    "q": "Can you move the joint, bear weight and perform your usual activities? Is passive movement especially painful?",
+    "why": "Identifies functional loss and possible intra-articular pathology."
+   },
+   {
+    "area": "Infection",
+    "q": "Has the area become hotter, more swollen or red, or is there discharge, fever, rigors or feeling generally unwell?",
+    "why": "Identifies possible local or systemic infection."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Is bruising or swelling spreading rapidly, and do you take anticoagulants or have a bleeding disorder?",
+    "why": "Assesses for significant haematoma or haemarthrosis."
+   },
+   {
+    "area": "Tendon",
+    "q": "Did you feel a snap or pop, notice a new deformity, or suddenly lose a specific movement?",
+    "why": "Suggests tendon rupture."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Is there new numbness, tingling or weakness? Does it follow the limb or change with neck or back movement?",
+    "why": "Distinguishes local injury from possible radiculopathy and identifies progressive deficit."
+   },
+   {
+    "area": "Immediate systemic reaction",
+    "q": "Did you develop a rash, throat swelling, wheeze, dizziness or collapse during or after the procedure?",
+    "why": "Identifies possible anaphylaxis or a vasovagal episode."
+   },
+   {
+    "area": "Local anaesthetic toxicity",
+    "q": "During or soon after injection, did you notice a metallic taste, ringing in the ears, tingling around the mouth, confusion or seizure?",
+    "why": "Identifies symptoms of systemic local anaesthetic toxicity."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "After needling near the chest, shoulder or upper back, did you develop pleuritic chest pain or breathlessness?",
+    "why": "Identifies possible pneumothorax."
+   },
+   {
+    "area": "Background and medicines",
+    "q": "Do you have diabetes, immunosuppression, a prosthetic joint or prior joint infection? What medicines and allergies do you have?",
+    "why": "Changes infection risk, interpretation and treatment."
+   },
+   {
+    "area": "Follow-up context",
+    "q": "What worries you most, and can you access transport, emergency care and a review within 24 hours?",
+    "why": "Supports shared decisions and a reliable safety plan."
+   }
+  ]
+ }
 }

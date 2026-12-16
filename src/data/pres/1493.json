@@ -759,6 +759,356 @@
   "reviewed": false
  },
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication adverse effect needing vital signs or inspection",
+   "clue": "Polypharmacy, falls or new dizziness warrant medicine reconciliation and consideration of in-person observations, including postural blood pressure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Early infection needing observation or swab",
+   "clue": "Feeding difficulty, lethargy or breathing difficulty lowers the threshold for urgent in-person assessment; a very unwell infant needs emergency care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you having severe chest pain, severe breathing difficulty, collapse, new weakness or trouble speaking?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible emergency",
+      "why": "Call 000; remote assessment must not delay emergency care."
+     }
+    ]
+   },
+   {
+    "q": "Is this a previously assessed problem that is stable, or a new or worsening problem?",
+    "answers": [
+     {
+      "answer": "Known and stable",
+      "pointsTo": "Stable chronic disease follow-up",
+      "why": "Remote review may be sufficient if monitoring and follow-up are accessible."
+     },
+     {
+      "answer": "New or worsening",
+      "pointsTo": "Problem requiring focused physical examination",
+      "why": "Observations or examination may be needed to make a safe decision."
+     }
+    ]
+   },
+   {
+    "q": "Can you speak privately and freely?",
+    "answers": [
+     {
+      "answer": "No, or someone is controlling the call",
+      "pointsTo": "Coercive control or family violence",
+      "why": "Disclosure and safety planning may be unsafe without privacy."
+     }
+    ]
+   },
+   {
+    "q": "Is this a repeat prescription, and have there been any side effects or monitoring changes?",
+    "answers": [
+     {
+      "answer": "Established medicine, stable and monitoring current",
+      "pointsTo": "Simple prescription repeat after appropriate review",
+      "why": "A repeat may be appropriate after identity, records and risks are checked."
+     },
+     {
+      "answer": "New symptoms after a medicine change",
+      "pointsTo": "Medication adverse effect needing vital signs or inspection",
+      "why": "The medicine and the severity of its effects need assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you thinking of ending your life, and do you have a plan or means available?",
+    "answers": [
+     {
+      "answer": "Immediate intent, plan or inability to stay safe",
+      "pointsTo": "Worsening mental health where risk assessment is incomplete",
+      "why": "Arrange immediate emergency assistance and do not leave the patient without support."
+     }
+    ]
+   },
+   {
+    "q": "Can you hear and understand the discussion, and can we reconnect if the call drops?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Severe communication barrier leading to unsafe misunderstanding",
+      "why": "Use an interpreter or accessible alternative; arrange in-person care if assessment remains inadequate."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Relevant home observations using an available, suitable device",
+    "why": "Objective measurements can support assessment of the specific problem but do not replace an essential examination.",
+    "positive": "A concerning or deteriorating measurement compared with the patient's usual baseline.",
+    "changes": "Arrange urgent in-person assessment according to the clinical picture; do not delay escalation while obtaining a reading."
+   },
+   {
+    "test": "Review of previous results, medication list and discharge summary",
+    "why": "Checks whether a requested review or repeat prescription is genuinely routine.",
+    "positive": "An unresolved result, medication discrepancy or overdue required monitoring.",
+    "changes": "Reconcile the discrepancy, arrange indicated monitoring and decide whether face-to-face review is needed."
+   },
+   {
+    "test": "12-lead ECG and serial cardiac troponin in emergency care",
+    "why": "Assess suspected acute coronary syndrome.",
+    "positive": "Ischaemic ECG changes and/or a rise or fall in troponin with a value above the assay's upper reference limit.",
+    "changes": "Urgent emergency and cardiology management; an initially normal result does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "CT aortography in emergency care",
+    "why": "Investigate suspected acute aortic dissection in a suitable patient.",
+    "positive": "Aortic intimal flap or other evidence of dissection.",
+    "changes": "Immediate specialist-directed management and assessment for intervention."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable chronic disease follow-up",
+    "features": "Known condition, unchanged symptoms and established treatment.",
+    "discriminator": "The current decision does not depend on a new physical examination.",
+    "tests": "Review condition-specific monitoring and available home observations.",
+    "expected": "Results are current and within the patient's agreed targets.",
+    "management": "Reconcile medicines, adherence and monitoring; continue the established plan if appropriate.",
+    "disposition": "GP review at the condition-specific agreed interval; arrange in-person review if control or examination is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple prescription repeat after appropriate review",
+    "features": "Established medicine, known indication and no reported new adverse effects.",
+    "discriminator": "Identity, dose, benefit and required monitoring can be verified.",
+    "tests": "Review medication records and medicine-specific monitoring.",
+    "expected": "Dose and indication match the record and required monitoring is current.",
+    "management": "Renew the verified medicine only if prescribing is clinically safe and lawful.",
+    "disposition": "Routine GP review when the next medicine or monitoring review is due; arrange earlier assessment for new adverse effects."
+   },
+   {
+    "tier": "common",
+    "condition": "Results discussion",
+    "features": "A completed test is available for discussion and the patient is clinically stable.",
+    "discriminator": "The result can be interpreted with the original clinical context and records.",
+    "tests": "Review the actual report and relevant previous results.",
+    "expected": "The report is available and its significance can be established.",
+    "management": "Explain the result, agree on any further testing and document responsibility for follow-up.",
+    "disposition": "GP follow-up according to the result; urgent abnormal results require escalation appropriate to the finding."
+   },
+   {
+    "tier": "common",
+    "condition": "Minor self-limiting symptom where remote advice is enough",
+    "features": "Mild symptom with an improving course and no concerning associated features.",
+    "discriminator": "A safe assessment does not depend on palpation, auscultation or other unavailable examination.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Provide symptom-specific self-care advice and explain the expected course.",
+    "disposition": "GP review if not improving as expected or sooner if worsening; specify the interval for the particular symptom."
+   },
+   {
+    "tier": "common",
+    "condition": "Counselling or care coordination",
+    "features": "Discussion of an established plan or support need without a new acute symptom.",
+    "discriminator": "The patient can participate privately and understands the agreed plan.",
+    "tests": "Clinical assessment – no routine investigations required for counselling alone.",
+    "expected": "Not applicable.",
+    "management": "Agree on goals, services, responsibilities and a safe method of contact.",
+    "disposition": "GP or relevant support-service follow-up at the interval agreed with the patient."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Problem requiring focused physical examination",
+    "features": "A clinical decision depends on findings such as abdominal tenderness, joint movement or wound depth.",
+    "discriminator": "The needed finding cannot be assessed adequately by phone or video.",
+    "tests": "In-person observations and focused examination directed by the symptom.",
+    "expected": "A condition-specific finding, such as localised tenderness, may be elicited; a normal examination is also possible.",
+    "management": "Arrange the examination rather than making an unsupported remote diagnosis.",
+    "disposition": "Same-day face-to-face review for significant or worsening symptoms; ED or 000 if emergency features are present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication adverse effect needing vital signs or inspection",
+    "features": "New dizziness, rash, bleeding or other symptom after starting or changing a medicine.",
+    "discriminator": "Timing, dose and the medicine's known effects support a possible relationship.",
+    "tests": "Medication reconciliation and symptom-directed examination and observations.",
+    "expected": "A compatible finding, such as postural blood pressure drop with symptomatic dizziness, may be present.",
+    "management": "Assess severity and the suspect medicine; modify or withhold it when clinically indicated, considering withdrawal risks.",
+    "disposition": "Same-day face-to-face review for significant symptoms; call 000 for anaphylaxis, collapse or major bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early infection needing observation or swab",
+    "features": "New localised infectious symptoms, such as sore throat or a worsening wound.",
+    "discriminator": "Examination or a specimen is needed to identify the site, severity or treatment.",
+    "tests": "Site-specific examination and swab only when clinically indicated.",
+    "expected": "Local inflammatory signs or a pathogen identified on the appropriate specimen.",
+    "management": "Arrange assessment and use pathogen- and site-specific treatment only when indicated.",
+    "disposition": "Same-day GP review if worsening or clinically concerning; 000 for severe illness with confusion, collapse or major breathing difficulty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Worsening mental health where risk assessment is incomplete",
+    "features": "Increasing distress, hopelessness or impaired functioning with an incomplete assessment of safety.",
+    "discriminator": "Intent, plan, means, supports or ability to remain safe cannot be established.",
+    "tests": "Clinical mental health and suicide risk assessment – no routine investigations required.",
+    "expected": "The assessment may identify suicidal intent, a plan, access to means or inadequate immediate support.",
+    "management": "Establish location, assess immediate safety and involve a crisis service or trusted support with consent where possible.",
+    "disposition": "Same-day mental health crisis or in-person assessment if risk remains uncertain; call 000 for immediate danger or inability to ensure safety."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute aortic dissection",
+    "features": "Abrupt severe chest, back or abdominal pain, sometimes with collapse or a neurological deficit.",
+    "discriminator": "Pain is typically sudden and maximal at onset; absence of a classic description does not exclude it.",
+    "tests": "Emergency observations and CT aortography when appropriate.",
+    "expected": "CT may show an aortic intimal flap or other evidence of dissection.",
+    "management": "Call 000; emergency clinicians arrange specialist-directed blood pressure and pain management.",
+    "disposition": "Immediate ambulance transfer to ED and urgent vascular or cardiothoracic assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest pressure or discomfort, potentially with sweating, nausea or breathlessness.",
+    "discriminator": "New prolonged or recurrent symptoms suggestive of cardiac ischaemia cannot be excluded remotely.",
+    "tests": "Emergency 12-lead ECG and serial cardiac troponin.",
+    "expected": "Ischaemic ECG changes and/or a significant troponin rise or fall; initial tests can be normal.",
+    "management": "Call 000 and follow ambulance clinician instructions; do not delay transfer for remote testing.",
+    "disposition": "Immediate ambulance transfer to ED for serial assessment and cardiology review as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coercive control or family violence masking the real problem",
+    "features": "Another person controls the call, answers for the patient or prevents private conversation.",
+    "discriminator": "The patient cannot safely describe their concern or agree to contact arrangements freely.",
+    "tests": "Clinical assessment in a private, safe setting – no routine investigations required.",
+    "expected": "The patient may disclose control, threats or violence when able to speak safely.",
+    "management": "Ask how it is safe to communicate; do not confront the other person. Offer confidential specialist support and a patient-led safety plan.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange a safe follow-up and offer referral to local family violence services or 1800RESPECT."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected cardiac chest pain, severe breathing difficulty, collapse, stroke symptoms, major bleeding, anaphylaxis or immediate danger of self-harm.",
+    "Call 000 for sudden severe chest or back pain, or if the person is acutely confused, severely unwell or rapidly deteriorating."
+   ],
+   "amber": [
+    "Arrange same-day in-person assessment for significant worsening symptoms, a required examination or observations, or an incomplete mental health risk assessment.",
+    "If privacy, communication or connection is inadequate, agree on a safe alternative; do not assume the problem is benign.",
+    "If the call drops, use the agreed callback plan; seek urgent help rather than waiting if symptoms are serious."
+   ],
+   "green": [
+    "Proceed remotely when the problem is suitable, communication is reliable and a follow-up plan is agreed.",
+    "Confirm who will review results, when the next review is due and how to contact the practice if the plan is not working."
+   ]
+  },
+  "pearls": [
+   "Confirm identity, current location and callback number before assessment.",
+   "Video can help inspection but cannot replace palpation, auscultation or a required physical examination.",
+   "A normal-looking video assessment or a single home observation cannot rule out serious illness.",
+   "Use a qualified interpreter or accessible communication support when needed; obtain consent before including a support person.",
+   "Document the reason telehealth was suitable or insufficient, its limitations, escalation and follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication adverse effect needing vital signs or inspection",
+    "clue": "Polypharmacy, falls or new dizziness warrant medicine reconciliation and consideration of in-person observations, including postural blood pressure."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Early infection needing observation or swab",
+    "clue": "Feeding difficulty, lethargy or breathing difficulty lowers the threshold for urgent in-person assessment; a very unwell infant needs emergency care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What problem or request would you like help with today, and what outcome are you hoping for?",
+    "why": "Distinguishes symptom assessment from review, counselling or a prescription request."
+   },
+   {
+    "area": "Location and callback",
+    "q": "Where are you right now, what number can I call back, and is someone with you if you need help?",
+    "why": "Allows reconnection and emergency assistance to be directed to the correct location."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the problem start, and is it improving, stable, recurring or getting worse?",
+    "why": "New or progressive problems may need in-person assessment."
+   },
+   {
+    "area": "Character and severity",
+    "q": "What does the problem feel or look like, where is it, and how severe is it compared with usual?",
+    "why": "Clarifies the complaint and whether remote assessment can answer the clinical question."
+   },
+   {
+    "area": "Triggers and context",
+    "q": "Did anything trigger it, such as exertion, an injury, a new medicine or a recent procedure?",
+    "why": "Identifies exposures and changes that may require examination or urgent escalation."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "What else has happened with it, such as fever, vomiting, a rash, breathlessness or dizziness?",
+    "why": "Associated features may change urgency and the need for observations."
+   },
+   {
+    "area": "Emergency features",
+    "q": "Do you have severe chest pain, severe breathing difficulty, fainting, new weakness or speech trouble, heavy bleeding, or rapidly worsening symptoms?",
+    "why": "Identifies time-critical problems requiring emergency care."
+   },
+   {
+    "area": "Mental health safety",
+    "q": "Are you feeling unsafe or thinking of harming yourself, and if so do you have a plan or access to means?",
+    "why": "Determines the urgency of safety support and crisis assessment."
+   },
+   {
+    "area": "Impact",
+    "q": "Can you drink, eat, move around and manage your usual activities safely?",
+    "why": "Functional impairment can reveal illness severity or inadequate support at home."
+   },
+   {
+    "area": "Prior care",
+    "q": "Has this problem been assessed before, or have you recently been discharged, tested or started a treatment?",
+    "why": "Establishes continuity and whether records or unresolved results are needed."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and doses are you taking, have any changed, and are any monitoring tests overdue?",
+    "why": "Identifies adverse effects, discrepancies and unsafe repeat prescribing."
+   },
+   {
+    "area": "Examination and observations",
+    "q": "Is there something that needs to be felt, listened to or examined, and do you have any relevant recent home observations?",
+    "why": "Determines whether remote information is sufficient without delaying necessary examination."
+   },
+   {
+    "area": "Communication and technology",
+    "q": "Can you hear and understand me clearly, would you prefer an interpreter or other support, and is your connection reliable?",
+    "why": "Finds remediable barriers to informed, safe assessment."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Can you speak freely and privately, and is it safe for us to call or message you?",
+    "why": "Supports confidential discussion and safe follow-up where coercion or violence is possible."
+   },
+   {
+    "area": "Access and follow-up",
+    "q": "If you need an examination or tests, can you get to a local service safely, and what barriers might make that difficult?",
+    "why": "Makes the escalation plan practical, including for remote locations or limited transport."
+   }
+  ]
+ }
 }

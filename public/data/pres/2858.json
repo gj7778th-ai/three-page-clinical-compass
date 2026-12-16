@@ -791,10 +791,440 @@
    "variant": "Older, frail or immunocompromised adult",
    "ddx": "Malignancy, occult/opportunistic infection, TB, medication effects or systemic inflammatory disease.",
    "clue": "Fever may be muted; new confusion, anorexia or loss of function may be the major sign of serious illness. Use a lower admission threshold."
+  },
+  {
+   "variant": "Perimenopause or post-menopause",
+   "ddx": "Menopausal vasomotor symptoms",
+   "clue": "Brief hot flushes are typical; persistent measured fever or progressive weight loss needs a separate assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Giant cell arteritis, Hodgkin or non-Hodgkin lymphoma",
+   "clue": "Ask about new headache, jaw claudication and visual symptoms; serious illness may occur without fever.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee with relevant exposure",
+   "ddx": "Tuberculosis",
+   "clue": "Ask about countries lived in and TB contact; use an accredited interpreter and arrange organism testing if active TB is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller from a malaria-endemic area",
+   "ddx": "Malaria",
+   "clue": "Fever requires urgent malaria blood testing, even if travel was not recent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Infective endocarditis, HIV infection",
+   "clue": "Ask sensitively about injecting exposure; persistent fever warrants urgent assessment for endocarditis and blood cultures.",
+   "kind": "age-sex"
   }
  ],
  "n": 2858,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are the sweats drenching, and have you measured fever or unintentional weight loss?",
+    "answers": [
+     {
+      "answer": "Sheets or clothes need changing, temperature is above 38°C, or weight has fallen progressively",
+      "pointsTo": "Objective constitutional symptoms, including possible lymphoma",
+      "why": "The symptoms warrant investigation but are not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Have you had chemotherapy, or do you know that your neutrophil count is low?",
+    "answers": [
+     {
+      "answer": "Yes, with fever or feeling acutely unwell",
+      "pointsTo": "Possible febrile neutropenia",
+      "why": "Immediate hospital assessment is needed without waiting for another blood count."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed enlarging lumps, bruising, bleeding or bone pain?",
+    "answers": [
+     {
+      "answer": "Painless enlarging nodes",
+      "pointsTo": "Lymphoma",
+      "why": "Progressive nodes require expedited tissue diagnosis."
+     },
+     {
+      "answer": "Bruising, infections or bone pain",
+      "pointsTo": "Acute leukaemia",
+      "why": "These can indicate marrow failure and require an urgent blood count and film."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a prolonged cough, TB contact or time in a high-incidence country?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with cough or haemoptysis",
+      "pointsTo": "Tuberculosis",
+      "why": "Arrange respiratory precautions and organism testing through the TB service."
+     }
+    ]
+   },
+   {
+    "q": "Have you been in a malaria-endemic area?",
+    "answers": [
+     {
+      "answer": "Yes, with current or recent fever",
+      "pointsTo": "Malaria",
+      "why": "Urgent malaria testing is required, even if travel was not recent."
+     }
+    ]
+   },
+   {
+    "q": "Do sweating episodes coincide with flushing, a medicine change or low glucose?",
+    "answers": [
+     {
+      "answer": "Brief flushing with menstrual transition",
+      "pointsTo": "Menopausal vasomotor symptoms",
+      "why": "A characteristic episode pattern may explain sweating but not persistent objective fever."
+     },
+     {
+      "answer": "Sweating after a medicine change or during suspected hypoglycaemia",
+      "pointsTo": "Medication-related sweating or nocturnal hypoglycaemia",
+      "why": "Review timing and medicines; check glucose during symptoms when appropriate."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, differential and blood film",
+    "why": "Assess for marrow disease, cytopenias or abnormal circulating cells.",
+    "positive": "Blasts, significant cytopenias or a leukoerythroblastic film.",
+    "changes": "Discuss blasts or concerning cytopenias with haematology the same day; a normal count does not exclude lymphoma."
+   },
+   {
+    "test": "UEC/eGFR, liver function, calcium, LDH and CRP",
+    "why": "Assess organ involvement, inflammation and possible high cell turnover.",
+    "positive": "Renal impairment, abnormal liver enzymes, elevated calcium or LDH, or raised CRP.",
+    "changes": "Interpret in context; severe abnormalities or suspected tumour lysis require urgent hospital assessment."
+   },
+   {
+    "test": "Representative lymph node biopsy",
+    "why": "Establish and classify suspected lymphoma.",
+    "positive": "Histology and immunophenotyping showing lymphoma.",
+    "changes": "Coordinate excision or core biopsy and tissue handling with haematology and pathology; FNA alone may not classify lymphoma."
+   },
+   {
+    "test": "Chest X-ray and sputum TB NAAT, smear and culture when pulmonary TB is suspected",
+    "why": "Identify thoracic disease and detect the organism.",
+    "positive": "Compatible chest imaging and Mycobacterium tuberculosis detected on NAAT or culture.",
+    "changes": "Mask and separate the patient and contact the local TB service; a negative IGRA does not exclude active TB."
+   },
+   {
+    "test": "Blood cultures and echocardiography when endocarditis is suspected",
+    "why": "Identify bloodstream infection and valve involvement.",
+    "positive": "Blood cultures growing a compatible organism or echocardiographic vegetation.",
+    "changes": "Arrange urgent hospital assessment; obtain cultures before antibiotics when feasible without delaying sepsis treatment."
+   },
+   {
+    "test": "HIV antigen/antibody test, with RNA testing when indicated",
+    "why": "Assess compatible illness or relevant exposure with informed consent.",
+    "positive": "Reactive screening test confirmed by the laboratory algorithm, or detectable HIV RNA.",
+    "changes": "Arrange specialist care; repeat testing according to the exposure window when indicated."
+   },
+   {
+    "test": "Malaria blood films and rapid diagnostic test",
+    "why": "Investigate fever after exposure in a malaria-endemic area.",
+    "positive": "Malaria parasites on blood film or a positive rapid test.",
+    "changes": "Arrange urgent hospital treatment; repeat testing if suspicion persists after an initial negative result."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess sweating and weight loss with tremor, tachycardia or heat intolerance.",
+    "positive": "Suppressed TSH with raised free T4.",
+    "changes": "Assess severity and arrange treatment and endocrine follow-up."
+   },
+   {
+    "test": "Ferritin and triglycerides when HLH is suspected",
+    "why": "Investigate fever with cytopenias, splenomegaly or organ dysfunction.",
+    "positive": "Markedly elevated ferritin and elevated triglycerides can support suspicion.",
+    "changes": "Arrange urgent hospital specialist assessment; ferritin alone neither confirms nor excludes HLH."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute viral infection",
+    "features": "Short illness with respiratory symptoms and an improving course.",
+    "discriminator": "A clear self-limited trajectory is more reassuring than progressive symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Improving symptoms without persistent objective fever or progressive weight loss.",
+    "management": "Supportive fluids and rest; paracetamol for discomfort if appropriate.",
+    "disposition": "GP review within 1–2 weeks if not resolving; earlier if deteriorating."
+   },
+   {
+    "tier": "common",
+    "condition": "Hyperthyroidism",
+    "features": "Weight loss with heat intolerance, tremor, palpitations and frequent bowel motions.",
+    "discriminator": "Persistent tachycardia and fine tremor suggest thyrotoxicosis.",
+    "tests": "TSH and free T4; free T3 if indicated.",
+    "expected": "Suppressed TSH with raised free thyroid hormone.",
+    "management": "Assess severity and arrange cause-specific treatment; consider beta blockade where appropriate.",
+    "disposition": "Prompt GP review and endocrine referral; ED for severe systemic illness or suspected thyroid storm."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hodgkin or non-Hodgkin lymphoma",
+    "features": "Progressive painless nodes, drenching sweats, fever, weight loss, pruritus or splenomegaly.",
+    "discriminator": "Persistent progressive or supraclavicular nodes warrant tissue assessment even with a normal FBC.",
+    "tests": "FBC and film, LDH and coordinated representative node biopsy.",
+    "expected": "Biopsy shows lymphoma on histology and immunophenotyping; FBC and LDH may be normal.",
+    "management": "Coordinate tissue diagnosis; avoid empirical corticosteroids before biopsy when safe.",
+    "disposition": "Discuss expedited haematology referral within days; ED for airway, venous or other acute compression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tuberculosis",
+    "features": "Prolonged cough, fever, night sweats and weight loss, sometimes with haemoptysis or TB exposure.",
+    "discriminator": "Pulmonary or extrapulmonary disease may occur after residence in or contact with a high-incidence setting.",
+    "tests": "Chest X-ray and sputum mycobacterial NAAT, smear and culture for suspected pulmonary disease.",
+    "expected": "Compatible imaging and M. tuberculosis detected in an appropriate specimen.",
+    "management": "Mask and separate if pulmonary TB is suspected; coordinate multidrug treatment and public health action with the TB service.",
+    "disposition": "Prompt TB service discussion; hospital assessment if significantly unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "HIV infection",
+    "features": "Acute fever, rash, sore throat and lymphadenopathy, or later persistent systemic symptoms.",
+    "discriminator": "Compatible illness after sexual or blood exposure warrants testing regardless of identity.",
+    "tests": "HIV antigen/antibody test with consent; HIV RNA when recent infection is suspected.",
+    "expected": "Confirmed reactive HIV test or detectable HIV RNA.",
+    "management": "Arrange HIV specialist assessment and antiretroviral treatment; assess for concurrent infections.",
+    "disposition": "Prompt specialist referral; ED if severely unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myelofibrosis",
+    "features": "Early satiety, left abdominal fullness, weight loss and constitutional symptoms.",
+    "discriminator": "Splenomegaly with a leukoerythroblastic blood film suggests marrow fibrosis.",
+    "tests": "FBC and film; haematology-directed molecular testing and marrow biopsy.",
+    "expected": "Film may show immature myeloid cells, nucleated red cells and teardrop cells; marrow shows fibrosis.",
+    "management": "Avoid abdominal trauma and arrange haematology-directed treatment.",
+    "disposition": "Prompt haematology referral; ED for severe left upper abdominal pain, shoulder-tip pain or collapse."
+   },
+   {
+    "tier": "rare",
+    "condition": "Haemophagocytic lymphohistiocytosis",
+    "features": "Persistent fever, splenomegaly, cytopenias, hepatitis and systemic deterioration.",
+    "discriminator": "Marked hyperferritinaemia with cytopenias and organ dysfunction raises suspicion but is not diagnostic.",
+    "tests": "FBC, ferritin, liver function, triglycerides and specialist-directed assessment.",
+    "expected": "Cytopenias and markedly elevated ferritin, with possible hypertriglyceridaemia and hepatitis.",
+    "management": "Urgent hospital investigation and specialist-directed treatment of HLH and its trigger.",
+    "disposition": "Same-day ED or acute specialist assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malaria",
+    "features": "Fever, sweats and systemic illness after exposure in a malaria-endemic area.",
+    "discriminator": "Fever after relevant travel requires urgent testing even when another diagnosis seems plausible.",
+    "tests": "Urgent malaria blood films and rapid diagnostic test.",
+    "expected": "Parasites seen on film or a positive rapid test.",
+    "management": "Hospital-directed antimalarial treatment according to species, severity and local guidance.",
+    "disposition": "Immediate hospital assessment; repeat testing if initial tests are negative but suspicion persists."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "Fatigue, recurrent infection, bruising, mucosal bleeding or bone pain with constitutional symptoms.",
+    "discriminator": "Blasts or significant unexplained cytopenias require immediate action.",
+    "tests": "Urgent FBC with differential and blood film.",
+    "expected": "Circulating blasts or cytopenias; the initial count may occasionally be non-diagnostic.",
+    "management": "Discuss immediately with haematology; avoid delaying assessment for outpatient imaging.",
+    "disposition": "Same-day haematology or hospital assessment; ED immediately for fever, bleeding or clinical instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever or rigors with valve disease, a cardiac device, injecting exposure, murmur or embolic signs.",
+    "discriminator": "Fever with a prosthetic valve or peripheral embolic findings is particularly concerning.",
+    "tests": "Blood cultures and echocardiography.",
+    "expected": "Compatible organism in blood cultures or a valvular vegetation on echocardiography.",
+    "management": "Obtain cultures before antibiotics when feasible without delaying sepsis treatment; hospital-directed intravenous antibiotics.",
+    "disposition": "Urgent hospital assessment, same day when suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "Age over 50 with new headache, scalp tenderness, jaw claudication or visual symptoms, sometimes with fever and weight loss.",
+    "discriminator": "Visual symptoms or jaw claudication suggest imminent or established ischaemic complications.",
+    "tests": "ESR and CRP; urgent temporal artery imaging or biopsy through the specialist pathway.",
+    "expected": "Raised inflammatory markers or characteristic arterial inflammation on imaging or biopsy.",
+    "management": "Start urgent corticosteroid treatment when strongly suspected; do not delay treatment for biopsy or specialist assessment.",
+    "disposition": "Same-day specialist assessment; immediate ED or ophthalmology assessment for visual symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Menopausal vasomotor symptoms",
+    "features": "Brief episodes of flushing and sweating associated with menstrual transition.",
+    "discriminator": "Characteristic hot flushes do not explain persistent measured fever, pathological nodes or progressive major weight loss.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical episodic flushing in the appropriate life stage without unexplained red flags.",
+    "management": "Discuss cooling measures and individualised menopausal treatment where appropriate.",
+    "disposition": "GP review within 1–2 weeks if symptoms or the diagnosis are uncertain; investigate persistent objective fever or weight loss."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults 500–1000 mg; maximum 4 g in 24 hours in a healthy adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while the cause is assessed",
+    "adverse": "Dose-related liver injury; rare serious skin reactions.",
+    "contraindications": "Hypersensitivity; significant liver disease requires individualised advice.",
+    "monitoring": "Check total intake from all products; individualise the maximum dose for low weight, frailty, malnutrition or liver risk.",
+    "source": "Australian Medicines Handbook, current paracetamol monograph."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, confusion, severe breathing difficulty, major bleeding, severe chest pain or new neurological deficits.",
+    "Fever or acute illness during chemotherapy or known neutropenia requires immediate hospital assessment; do not wait for a blood count.",
+    "Seek emergency assessment for stridor, inability to swallow secretions, or facial swelling with breathing or neurological symptoms.",
+    "Severe left upper abdominal or shoulder-tip pain with dizziness or collapse requires emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day advice for rapidly enlarging nodes, increasing bruising, inability to drink or reduced urine output.",
+    "Fever after malaria-endemic travel requires urgent hospital testing.",
+    "New headache, jaw pain or visual symptoms in a person over 50 require urgent assessment."
+   ],
+   "green": [
+    "Record temperatures, drenching sweats and weekly weight while investigations proceed.",
+    "Review initial results and progress within one week, sooner if unwell or results are concerning.",
+    "Return earlier for persistent fever, continued weight loss or new symptoms, even if initial blood tests are normal."
+   ]
+  },
+  "pearls": [
+   "Lymphoma B symptoms include unexplained fever above 38°C, drenching night sweats or more than 10% unintentional weight loss over 6 months; all three are not required.",
+   "Normal FBC, LDH or node ultrasound does not exclude lymphoma.",
+   "Avoid pre-biopsy corticosteroids when safe, but do not delay treatment for an emergency such as suspected giant cell arteritis.",
+   "Track biopsy, imaging and referral results to completion."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Acute viral infection, acute leukaemia, Hodgkin or non-Hodgkin lymphoma",
+    "clue": "Persistent fever with bone pain, bruising, functional decline or hepatosplenomegaly warrants prompt paediatric assessment."
+   },
+   {
+    "variant": "Perimenopause or post-menopause",
+    "ddx": "Menopausal vasomotor symptoms",
+    "clue": "Brief hot flushes are typical; persistent measured fever or progressive weight loss needs a separate assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Giant cell arteritis, Hodgkin or non-Hodgkin lymphoma",
+    "clue": "Ask about new headache, jaw claudication and visual symptoms; serious illness may occur without fever."
+   },
+   {
+    "variant": "Migrant or refugee with relevant exposure",
+    "ddx": "Tuberculosis",
+    "clue": "Ask about countries lived in and TB contact; use an accredited interpreter and arrange organism testing if active TB is suspected."
+   },
+   {
+    "variant": "Returned traveller from a malaria-endemic area",
+    "ddx": "Malaria",
+    "clue": "Fever requires urgent malaria blood testing, even if travel was not recent."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Infective endocarditis, HIV infection",
+    "clue": "Ask sensitively about injecting exposure; persistent fever warrants urgent assessment for endocarditis and blood cultures."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fever, sweating and weight loss begin, and are they continuous, recurrent or improving?",
+    "why": "Distinguishes a resolving illness from a persistent or progressive syndrome."
+   },
+   {
+    "area": "Fever",
+    "q": "What temperatures have you measured, how often, and have you had shaking chills?",
+    "why": "Confirms objective fever and identifies possible bacteraemia."
+   },
+   {
+    "area": "Night sweats",
+    "q": "Do sweats soak your clothes or bedding and require a change, despite a cool room?",
+    "why": "Characterises drenching sweats rather than mild heat-related sweating."
+   },
+   {
+    "area": "Weight and nutrition",
+    "q": "What did you weigh six months ago and now, was the loss intentional, and has your appetite or intake changed?",
+    "why": "Quantifies weight loss and identifies nutritional risk."
+   },
+   {
+    "area": "Nodes and spleen",
+    "q": "Have you noticed enlarging lumps, itching, left abdominal fullness or feeling full after a few mouthfuls?",
+    "why": "Identifies nodal or splenic clues."
+   },
+   {
+    "area": "Marrow failure",
+    "q": "Have you had unusual bruising, gum bleeding, frequent infections, bone pain or breathlessness?",
+    "why": "Screens for cytopenias and marrow disease."
+   },
+   {
+    "area": "Compression",
+    "q": "Any facial or neck swelling, voice change, difficulty swallowing, stridor or breathlessness when lying flat?",
+    "why": "Identifies possible airway or mediastinal compression."
+   },
+   {
+    "area": "Immune status",
+    "q": "Have you recently had chemotherapy, biologics or other immune-suppressing treatment, or been told you have neutropenia or no functioning spleen?",
+    "why": "Identifies patients needing urgent infection assessment."
+   },
+   {
+    "area": "Respiratory and TB exposure",
+    "q": "Have you had a prolonged cough or blood in sputum, contact with TB, or lived in a country where TB is common?",
+    "why": "Directs TB precautions and specimen testing."
+   },
+   {
+    "area": "Travel and occupation",
+    "q": "Where and when have you travelled or lived, including malaria-endemic areas, and have you worked with livestock or animal products?",
+    "why": "Targets malaria, Q fever, brucellosis and other exposure-related infections."
+   },
+   {
+    "area": "Bloodstream infection",
+    "q": "Do you have a heart valve replacement or device, dental infection, recent procedure, or injecting exposure?",
+    "why": "Identifies endocarditis risk."
+   },
+   {
+    "area": "Sexual and blood exposure",
+    "q": "Would it be okay to ask about recent sexual partners, condom use, shared injecting equipment and previous HIV testing?",
+    "why": "Guides confidential HIV and hepatitis testing and window-period follow-up."
+   },
+   {
+    "area": "Endocrine and inflammatory features",
+    "q": "Have you had tremor, palpitations, heat intolerance, diarrhoea, joint swelling, rash, new headache, jaw pain or visual change?",
+    "why": "Looks for thyroid disease, inflammatory disease and giant cell arteritis."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, supplements, alcohol or other substances do you use, and what has recently started, stopped or changed?",
+    "why": "Identifies sweating adverse effects, withdrawal and immunosuppression."
+   },
+   {
+    "area": "Function and support",
+    "q": "Are you managing meals, fluids and daily activities, and can you attend urgent tests and be contacted about results?",
+    "why": "Identifies deterioration and barriers to completing care."
+   }
+  ]
+ }
 }

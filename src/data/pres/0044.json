@@ -40,7 +40,7 @@
    }
   ],
   "call000": [
-   "Recurrent, worsening, or rest ischemic chest discomfort unimproved 5 minutes after 1 dose of sublingual GTN (or persistent at 10 minutes)",
+   "Recurrent suspected acute ischaemia, worsening or new rest chest discomfort: call 000 immediately without waiting for GTN response.",
    "Acute dyspnoea, tachypnoea, diaphoresis, and pink frothy sputum indicative of acute cardiogenic pulmonary oedema",
    "Symptomatic hypotension (SBP < 90 mmHg), cool peripheries, altered mentation indicating cardiogenic shock",
    "Syncope or pre-syncope with documented or suspected ventricular tachyarrhythmia or high-degree AV block",
@@ -377,7 +377,7 @@
    "drug": "Glyceryl Trinitrate (glyceryl trinitrate / glyceryl trinitrate)",
    "class": "Organic Nitrate / Vasodilator",
    "indication": "Immediate relief of breakthrough acute angina symptoms",
-   "dose": "Sublingual spray (400 mcg/actuation) or tablet (600 mcg sublingual): 1 spray/tablet under tongue at onset of pain, repeat after 5 mins if unresolved; call 000 if pain persists at 10 mins.",
+   "dose": "Sublingual spray (400 mcg/actuation) or tablet (600 mcg sublingual): 1 spray/tablet under tongue at onset of pain, repeat after 5 mins if unresolved; call 000 immediately for suspected ACS, severe or worsening symptoms; for familiar stable angina call 000 if unresolved at 10 minutes.",
    "sideEffects": "Throbbing headache, flushing, postural hypotension, syncope, reflex tachycardia.",
    "contraindications": "Concurrent use of Phosphodiesterase Type 5 (PDE5) inhibitors (Sildenafil/Vardenafil within 24h, Tadalafil within 48h - fatal hypotension risk); severe aortic stenosis.",
    "interactions": "PDE5 inhibitors cause profound cardiovascular collapse; additive hypotension with alcohol and antihypertensives.",
@@ -439,7 +439,7 @@
   }
  ],
  "patientEducation": [
-  "Action Plan for Chest Pain: Sit down immediately. Take 1 spray of GTN under the tongue. Wait 5 minutes. If pain continues, take a second spray. If pain is still present 5 minutes after the second spray (total 10 minutes), call Triple Zero (000) immediately for an ambulance. Never drive yourself to hospital.",
+  "Chest pain action plan: rest and call 000 immediately for suspected recurrent ACS or severe, worsening or new rest symptoms. Use prescribed GTN if safe while awaiting help. For familiar stable angina follow the written plan and call 000 if unresolved at 10 minutes. Never drive yourself.",
   "Do Not Stop Your Blood Thinners: Stopping your P2Y12 inhibitor (Ticagrelor, Clopidogrel, or Prasugrel) even for a few days can cause a blood clot inside your new stent ('stent thrombosis'), resulting in an immediate massive heart attack or death. Always contact your GP or cardiologist before stopping for any dental work or procedure.",
   "Cardiac Rehabilitation: Joining a cardiac rehab program is just as effective as your medications in preventing another heart attack and helping you regain confidence, stamina, and psychological strength.",
   "Driving and Working: You must not drive for at least 2 weeks (private car) post-stenting. Driving too early invalidates your motor vehicle insurance under national Austroads laws.",
@@ -479,7 +479,7 @@
   "Never combine PDE5 inhibitors (sildenafil/tadalafil) with nitrates (GTN) due to the risk of fatal, irreversible cardiovascular collapse."
  ],
  "safetyNet": [
-  "Instruct patient and household members to call 000 immediately if chest pain recurs and persists 5 minutes after a second dose of GTN.",
+  "Instruct patient and household members to call 000 immediately for suspected recurrent ACS, severe or worsening symptoms; do not wait for GTN response.",
   "Advise immediate presentation to emergency department if patient experiences black tarry stools, coffee-ground vomiting, or large expanding bruises/haematomas.",
   "Instruct patient to report progressive breathlessness on exertion, inability to lie flat at night, or rapidly swelling ankles (signs of developing congestive heart failure).",
   "Ensure patient carries their current medication card and GTN spray on their person at all times."
@@ -490,7 +490,8 @@
   "Australian Medicines Handbook (AMH): Post-myocardial infarction and antiplatelet therapy monographs (2024)",
   "Austroads and National Transport Commission: Assessing Fitness to Drive for commercial and private vehicle drivers (2022 edition)",
   "RACGP: Guidelines for preventive activities in general practice (Red Book), 10th edition (2024 update)",
-  "CSANZ Consensus Statement on Lipid Management for Secondary Prevention of Cardiovascular Disease (2021 update)"
+  "CSANZ Consensus Statement on Lipid Management for Secondary Prevention of Cardiovascular Disease (2021 update)",
+  "Heart Foundation. Heart attack warning signs. https://www.heartfoundation.au/your-heart/heart-attack-warning-signs (accessed 2026-12-15)."
  ],
  "presentation": "I have had a heart attack.",
  "discriminators": [
@@ -498,7 +499,7 @@
    "cause": "Recurrent Myocardial Ischaemia / Stent Thrombosis",
    "question": "Are you getting that same tight, heavy, or squeezing chest discomfort that brought you into hospital originally?",
    "positive": "Yes - exertional or rest retrosternal heaviness radiating to jaw/left arm",
-   "followUp": "Perform immediate 12-lead ECG; administer GTN; activate 000 ambulance transfer if pain persists."
+   "followUp": "Perform immediate 12-lead ECG; administer GTN; activate 000 ambulance transfer promptly for suspected ACS without awaiting pain resolution."
   },
   {
    "cause": "Congestive Heart Failure / LV Dysfunction",
@@ -744,6 +745,421 @@
  ],
  "n": 44,
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Index event",
+    "q": "When was your heart attack, what treatment did you receive, and were stents or bypass grafts placed?",
+    "why": "Establishes the event and procedure-related risks."
+   },
+   {
+    "area": "Hospital findings",
+    "q": "What were you told about your heart’s pumping function and any remaining blocked arteries?",
+    "why": "Guides surveillance and treatment."
+   },
+   {
+    "area": "Chest discomfort",
+    "q": "Have you had chest, jaw, back or arm discomfort since discharge? When did it start, how long does it last, and is it like your heart attack pain?",
+    "why": "Identifies possible recurrent ischaemia."
+   },
+   {
+    "area": "Pain character",
+    "q": "Is the discomfort brought on by exertion, breathing, lying flat or movement? Does rest or glyceryl trinitrate help?",
+    "why": "Character and triggers help distinguish potential causes."
+   },
+   {
+    "area": "Breathing and fluid",
+    "q": "Are you more breathless walking or lying flat, waking up gasping, or noticing ankle swelling or rapid weight gain?",
+    "why": "Screens for congestion."
+   },
+   {
+    "area": "Rhythm",
+    "q": "Have you had a racing or irregular heartbeat, dizziness, near-blackouts or blackouts?",
+    "why": "Identifies possible arrhythmia or hypotension."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you passed black sticky stools, vomited blood, had prolonged nosebleeds or noticed unusually large bruises?",
+    "why": "Detects bleeding during antithrombotic treatment."
+   },
+   {
+    "area": "Procedure sites",
+    "q": "Has your wrist, groin or surgical wound developed increasing pain, swelling, redness, discharge or bleeding?",
+    "why": "Screens for access-site and surgical complications."
+   },
+   {
+    "area": "Medicine use",
+    "q": "Can we compare your discharge list with everything you take, including missed doses, pharmacy medicines and supplements?",
+    "why": "Identifies reconciliation errors, interactions and adherence barriers."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have you noticed cough, muscle pain or weakness, troublesome breathlessness, fatigue or dizziness on standing since starting treatment?",
+    "why": "Identifies possible adverse effects while considering cardiac causes."
+   },
+   {
+    "area": "Function and rehabilitation",
+    "q": "What can you comfortably do now compared with before the heart attack, and have you been contacted by cardiac rehabilitation?",
+    "why": "Assesses recovery and rehabilitation access."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do you smoke or vape, drink alcohol, or use stimulants such as cocaine or methamphetamine?",
+    "why": "Identifies modifiable risks and support needs."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "How have your mood, sleep and confidence been? Do you snore or feel very sleepy during the day, and have you had thoughts of harming yourself?",
+    "why": "Screens for depression, anxiety, sleep apnoea and immediate safety needs."
+   },
+   {
+    "area": "Return to life",
+    "q": "What concerns do you have about driving, work or sex, and do you use sildenafil, tadalafil or similar medicines?",
+    "why": "Supports recovery and identifies the nitrate interaction."
+   },
+   {
+    "area": "Practical support",
+    "q": "Can you obtain your medicines, attend appointments and understand your emergency plan? Would an interpreter or support person help?",
+    "why": "Identifies barriers to safe ongoing care."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is your current discomfort like the pain of your heart attack?",
+    "answers": [
+     {
+      "answer": "Yes, especially at rest or with sweating or breathlessness",
+      "pointsTo": "Recurrent acute coronary syndrome",
+      "why": "A recurrent ischaemic syndrome requires emergency assessment."
+     },
+     {
+      "answer": "Sharp, worse lying flat or breathing in, and better leaning forward",
+      "pointsTo": "Post-infarction pericarditis",
+      "why": "A positional pleuritic pattern is suggestive but does not exclude acute coronary syndrome."
+     }
+    ]
+   },
+   {
+    "q": "Do you need extra pillows or wake up gasping?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with worsening swelling",
+      "pointsTo": "Heart failure",
+      "why": "Orthopnoea and paroxysmal nocturnal dyspnoea suggest congestion."
+     }
+    ]
+   },
+   {
+    "q": "Have you passed black tarry stools or vomited blood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastrointestinal bleeding",
+      "why": "Antithrombotic medicines increase the risk of clinically important bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed or stopped an antiplatelet medicine?",
+    "answers": [
+     {
+      "answer": "Yes, particularly soon after stenting",
+      "pointsTo": "Increased stent thrombosis risk",
+      "why": "Prompt advice from the treating cardiology team is needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Assess recurrent symptoms or rhythm disturbance and compare with the discharge tracing.",
+    "positive": "New ischaemic changes or a significant arrhythmia.",
+    "changes": "Arrange emergency transfer for suspected acute coronary syndrome or unstable arrhythmia; do not delay transfer for an ECG."
+   },
+   {
+    "test": "High-sensitivity troponin",
+    "why": "Serial hospital testing helps assess suspected recurrent myocardial injury.",
+    "positive": "A clinically significant rise or fall, interpreted with symptoms, ECG and the recent infarction.",
+    "changes": "Supports hospital assessment; an isolated elevation soon after MI is not proof of reinfarction."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Check renal function and potassium after starting or changing an ACE inhibitor, ARB or mineralocorticoid receptor antagonist.",
+    "positive": "A substantial creatinine rise or hyperkalaemia.",
+    "changes": "Review volume status, interacting medicines and treatment urgently according to severity."
+   },
+   {
+    "test": "Lipid profile",
+    "why": "Assess response to lipid-lowering treatment, typically 6–8 weeks after initiation or change.",
+    "positive": "LDL-C remains above the agreed secondary-prevention target.",
+    "changes": "Check adherence and tolerance, then consider intensifying therapy."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess suspected bleeding, anaemia or platelet abnormalities during antithrombotic treatment.",
+    "positive": "A falling haemoglobin or significant thrombocytopenia.",
+    "changes": "Investigate the cause; suspected major bleeding requires emergency assessment."
+   },
+   {
+    "test": "Transthoracic echocardiogram",
+    "why": "Review ventricular function and investigate suspected heart failure, mechanical complications or thrombus.",
+    "positive": "Reduced ejection fraction, new valve dysfunction, septal defect or ventricular thrombus.",
+    "changes": "Guide treatment and cardiology referral; acute instability requires emergency assessment."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Assess diabetes status or longer-term glycaemic control after admission.",
+    "positive": "A result in the diabetic range, interpreted in context and confirmed when required.",
+    "changes": "Individualise diabetes management; the result alone does not mandate a particular drug combination."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Recurrent coronary ischaemia, including in-stent restenosis or thrombosis",
+    "features": "Pressure or heaviness resembling the index event; restenosis often causes recurrent exertional symptoms, while thrombosis may cause sudden rest pain.",
+    "discriminator": "Recent stent and interrupted antiplatelet treatment increase suspicion of thrombosis; adherence does not exclude it.",
+    "tests": "ECG and serial hospital troponins; coronary angiography when indicated.",
+    "expected": "New ischaemic ECG changes or a troponin rise or fall; angiography may show restenosis or thrombotic occlusion.",
+    "management": "Call 000 for ongoing or severe symptoms; hospital assessment for urgent reperfusion when indicated. Continue the prescribed antiplatelet plan unless the treating team directs otherwise.",
+    "disposition": "ED by ambulance for suspected acute coronary syndrome; prompt cardiology review for new stable exertional symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-MI heart failure",
+    "features": "Progressive exertional breathlessness, orthopnoea, waking gasping or dependent oedema.",
+    "discriminator": "Elevated jugular venous pressure and pulmonary crackles support congestion.",
+    "tests": "Echocardiogram and, when appropriate, natriuretic peptide.",
+    "expected": "Reduced ventricular function or other structural abnormality on echocardiogram; elevated natriuretic peptide supports heart failure.",
+    "management": "For clinically stable fluid overload, consider furosemide 20–40 mg orally daily and adjust to response and renal function; optimise indicated heart failure therapy.",
+    "disposition": "ED by ambulance for severe breathlessness or instability; otherwise same-day assessment and early cardiology follow-up."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal chest wall or post-sternotomy pain",
+    "features": "Localised pain at a sternotomy, compression injury or costochondral junction, aggravated by movement.",
+    "discriminator": "Reproduction by palpation supports a chest wall source but does not exclude ischaemia.",
+    "tests": "Clinical diagnosis – no routine investigations required once the history and examination support the diagnosis.",
+    "expected": "Focal reproducible tenderness over the affected area.",
+    "management": "Paracetamol 500–1000 mg orally up to four times daily as needed, maximum 4 g daily in adults; use a lower maximum when clinically indicated. Avoid routine NSAIDs after MI.",
+    "disposition": "GP review within 1–2 weeks if persistent; urgent assessment if the pain pattern changes or is concerning."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-MI anxiety or depression",
+    "features": "Fear of recurrence, panic episodes, low mood, loss of motivation or avoidance of rehabilitation.",
+    "discriminator": "Persistent worry or low mood with functional impairment after appropriate assessment of physical symptoms.",
+    "tests": "Clinical mental health and suicide risk assessment; PHQ-9 or GAD-7 may assist.",
+    "expected": "Symptoms and functional impact consistent with anxiety or depression on clinical assessment.",
+    "management": "Offer psychological therapy and cardiac rehabilitation; consider an antidepressant when indicated after discussing benefits and risks.",
+    "disposition": "GP review within 1–2 weeks; same-day mental health assessment for immediate safety concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-infarction pericarditis, including post-cardiac injury syndrome",
+    "features": "Pleuritic pain worse supine and improved leaning forward, sometimes with fever or a friction rub.",
+    "discriminator": "Positional pleuritic pain with a rub or inflammatory findings supports pericarditis.",
+    "tests": "ECG, C-reactive protein and echocardiography.",
+    "expected": "Possible diffuse ST elevation or PR depression, raised inflammatory markers or pericardial effusion.",
+    "management": "Exclude recurrent infarction and assess for effusion; cardiology should guide anti-inflammatory treatment in the setting of recent MI and antithrombotics.",
+    "disposition": "Same-day hospital assessment for new concerning chest pain, haemodynamic compromise or suspected significant effusion; otherwise prompt cardiology review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness or pleuritic pain, sometimes with haemoptysis or unilateral leg swelling after reduced mobility.",
+    "discriminator": "Abrupt respiratory symptoms with a swollen painful calf suggest venous thromboembolism.",
+    "tests": "Hospital assessment and CT pulmonary angiography when appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Hospital anticoagulation when confirmed and safe, with the antithrombotic regimen coordinated with cardiology because of bleeding risk.",
+    "disposition": "ED immediately; call 000 for severe breathlessness, syncope or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ventricular tachyarrhythmia",
+    "features": "Sudden sustained palpitations, presyncope, syncope or collapse after MI.",
+    "discriminator": "A wide-complex tachycardia captured during symptoms supports ventricular tachycardia.",
+    "tests": "12-lead ECG and cardiac monitoring; ambulatory monitoring for selected stable intermittent symptoms.",
+    "expected": "Ventricular tachycardia or ventricular fibrillation recorded during the event.",
+    "management": "For collapse, commence CPR and use an available defibrillator; unstable sustained tachycardia requires emergency resuscitation.",
+    "disposition": "Call 000 for syncope, collapse or instability; urgent cardiology review for suspected sustained arrhythmia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Left ventricular free-wall rupture",
+    "features": "Sudden collapse or shock, usually early after infarction, sometimes with electromechanical dissociation.",
+    "discriminator": "Acute tamponade with haemopericardium after a recent MI is highly concerning.",
+    "tests": "Emergency bedside echocardiography.",
+    "expected": "Pericardial effusion with tamponade physiology; a rupture may be visible.",
+    "management": "Immediate resuscitation and emergency cardiothoracic intervention.",
+    "disposition": "Call 000; emergency hospital and cardiothoracic transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Post-infarction ventricular septal rupture",
+    "features": "Sudden deterioration with breathlessness, shock and a new harsh systolic murmur.",
+    "discriminator": "A new septal defect with left-to-right shunting distinguishes it from other post-MI complications.",
+    "tests": "Urgent echocardiography with Doppler.",
+    "expected": "Ventricular septal defect with shunting.",
+    "management": "Emergency haemodynamic support and cardiothoracic assessment for repair.",
+    "disposition": "Call 000; emergency hospital and cardiothoracic transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Papillary muscle rupture",
+    "features": "Abrupt pulmonary oedema and shock after MI, sometimes with a new systolic murmur.",
+    "discriminator": "Acute severe mitral regurgitation from a flail leaflet or ruptured papillary muscle.",
+    "tests": "Urgent echocardiography with Doppler.",
+    "expected": "Severe mitral regurgitation and abnormal mitral valve apparatus.",
+    "management": "Emergency respiratory and haemodynamic support and cardiothoracic assessment.",
+    "disposition": "Call 000; emergency hospital and cardiothoracic transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Left ventricular mural thrombus with systemic embolism",
+    "features": "Stroke symptoms or sudden painful, pale, pulseless limb after a large anterior or apical MI.",
+    "discriminator": "Apical ventricular dysfunction with a thrombus provides a potential embolic source.",
+    "tests": "Echocardiography, with contrast or cardiac MRI if needed; emergency imaging of the affected vascular territory.",
+    "expected": "Left ventricular thrombus and, if embolism has occurred, an arterial occlusion or infarct.",
+    "management": "Hospital anticoagulation and embolism treatment as appropriate; coordinate with cardiology because antiplatelet therapy also affects bleeding risk.",
+    "disposition": "Call 000 for acute stroke or limb ischaemia; urgent cardiology assessment for newly identified thrombus."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gastro-oesophageal reflux or peptic ulcer disease",
+    "features": "Retrosternal or epigastric burning, sometimes after meals or when lying down; ulcer disease may cause melaena.",
+    "discriminator": "Meal-related burning or acid regurgitation suggests reflux; symptoms alone cannot exclude cardiac ischaemia.",
+    "tests": "Clinical assessment; endoscopy when indicated.",
+    "expected": "Endoscopy may show reflux oesophagitis or a peptic ulcer.",
+    "management": "After cardiac causes are assessed, consider pantoprazole 40 mg orally daily for an initial 4–8 weeks; investigate suspected ulcer or bleeding.",
+    "disposition": "GP review within 2–4 weeks if stable; ED for haematemesis, melaena with weakness, syncope or other suspected major bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "aspirin",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term if appropriate; the plan may differ when anticoagulation is needed.",
+    "adverse": "Bleeding, dyspepsia.",
+    "contraindications": "Active major bleeding, serious aspirin hypersensitivity.",
+    "monitoring": "Bleeding symptoms and full blood count when indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ticagrelor",
+    "dose": "90 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Commonly 12 months after ACS with aspirin; individualise with cardiology.",
+    "adverse": "Bleeding, breathlessness.",
+    "contraindications": "Active pathological bleeding, prior intracranial haemorrhage, severe hepatic impairment.",
+    "monitoring": "Bleeding, adherence and new breathlessness; assess breathlessness for cardiac causes.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "clopidogrel",
+    "dose": "75 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "According to the discharge antithrombotic plan and bleeding risk.",
+    "adverse": "Bleeding, bruising, rash.",
+    "contraindications": "Active pathological bleeding, severe hepatic impairment.",
+    "monitoring": "Bleeding, adherence and interacting medicines.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "atorvastatin",
+    "dose": "40–80 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term at the maximum tolerated intensity.",
+    "adverse": "Muscle symptoms, elevated liver enzymes; rarely rhabdomyolysis.",
+    "contraindications": "Active liver disease; avoid during pregnancy and breastfeeding.",
+    "monitoring": "Lipids and liver function; check creatine kinase for significant muscle symptoms.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ezetimibe",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term if needed and tolerated.",
+    "adverse": "Gastrointestinal symptoms, occasionally muscle symptoms.",
+    "contraindications": "When combined with a statin, the statin contraindications also apply.",
+    "monitoring": "Lipid response and tolerance.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "eplerenone",
+    "dose": "25 mg initially; titrate to 50 mg if appropriate and tolerated",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long-term when indicated after MI with reduced ejection fraction and heart failure or diabetes.",
+    "adverse": "Hyperkalaemia, renal impairment, hypotension.",
+    "contraindications": "Significant hyperkalaemia, severe renal impairment or strong CYP3A4 inhibitor use.",
+    "monitoring": "Potassium and renal function before and shortly after initiation or dose changes, then periodically.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "glyceryl trinitrate",
+    "dose": "One spray under the tongue when prescribed for angina",
+    "route": "sublingual",
+    "frequency": "As needed",
+    "duration": "As directed in the individual chest pain action plan.",
+    "adverse": "Headache, dizziness, hypotension.",
+    "contraindications": "Recent phosphodiesterase-5 inhibitor use, significant hypotension.",
+    "monitoring": "Symptom response, dizziness and product expiry.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for severe or worsening chest discomfort, collapse, severe breathlessness, stroke symptoms or rapidly expanding access-site bleeding. Do not drive.",
+    "For suspected heart attack symptoms that are not severe, stop and rest, follow the prescribed glyceryl trinitrate plan if safe, and call 000 if symptoms persist for 10 minutes; call sooner if worsening.",
+    "Vomiting blood, black tarry stool with weakness or fainting, or other major bleeding requires emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for new or worsening exertional chest discomfort, increasing breathlessness, swelling, palpitations or wound redness or discharge.",
+    "Contact the treating cardiology team promptly about missed antiplatelet doses, planned procedures or troublesome adverse effects; do not stop treatment without advice.",
+    "Arrange prompt review of abnormal potassium, renal function or a falling haemoglobin according to severity."
+   ],
+   "green": [
+    "Attend early GP and cardiology follow-up and participate in cardiac rehabilitation.",
+    "Keep an up-to-date medicine list and an accessible, personalised chest pain action plan.",
+    "Discuss gradual return to activity, work, sex and driving at follow-up."
+   ]
+  },
+  "pearls": [
+   "Reconcile treatment against the discharge summary, including the antiplatelet regimen and duration. Anticoagulation plus antiplatelet treatment requires an individualised specialist plan.",
+   "ACE inhibitor or ARB, beta-blocker and mineralocorticoid receptor antagonist use depends on ventricular function, comorbidities and tolerance; do not force a universal heart-rate target.",
+   "A normal ECG or a single troponin result does not exclude acute coronary syndrome. Recent MI also complicates troponin interpretation.",
+   "Aim for LDL-C below 1.4 mmol/L and at least a 50% reduction from baseline where appropriate; assess adherence, tolerability and eligibility before escalating treatment.",
+   "A painful pulsatile groin swelling after femoral access suggests pseudoaneurysm: arrange urgent duplex ultrasound and vascular assessment; rapidly expanding bleeding requires emergency transfer.",
+   "Consider obstructive sleep apnoea when snoring, witnessed apnoeas and daytime sleepiness persist; arrange GP assessment and sleep study when indicated.",
+   "Do not combine nitrates with phosphodiesterase-5 inhibitors. Ask about their use before advising glyceryl trinitrate.",
+   "Check current Austroads Assessing Fitness to Drive standards for the specific event, treatment, recovery and licence class.",
+   "Offer culturally safe rehabilitation, interpreter support and help with medicine access according to the person’s needs."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heart Failure Decompensation (LV systolic dysfunction leading to orthopnoea, pulmonary venous congestion, peripheral oedema), Left Ventricular Free Wall Rupture (sudden electromechanical dissociation and cardiac tamponade; typically days 1-14), Ventricular Septal Rupture (sudden haemodynamic collapse with new harsh holosystolic thrill/murmur at lower left sternal edge)",
+   "clue": "New breathlessness or haemodynamic deterioration after MI warrants urgent assessment; sudden collapse or a new murmur requires emergency echocardiography.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism (venous thromboembolism secondary to post-infarct immobility or concurrent prothrombotic state)",
+   "clue": "Pregnancy and especially the postpartum period increase thromboembolic risk. Sudden dyspnoea, pleuritic pain or hypoxia warrants emergency assessment for PE.",
+   "kind": "age-sex"
+  }
  ]
 }

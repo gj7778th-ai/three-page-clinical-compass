@@ -349,6 +349,30 @@
     "Pulmonary infarction / pulmonary embolism",
     "Wegener's granulomatosis (GPA)"
    ]
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "HIV infection or significant exposure, Hepatitis B infection or exposure, Syphilis, Chlamydia",
+   "clue": "Offer pregnancy testing when relevant; urgent PEP and syphilis management can prevent maternal and infant infection, and antibiotic choice may change.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Hepatitis C infection, HIV infection or significant exposure, Bacterial skin abscess, Infective endocarditis",
+   "clue": "Ask about shared equipment and fever or injection-site infection; obtain urgent blood cultures and hospital assessment if endocarditis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a high-TB or high-HBV prevalence setting",
+   "ddx": "Tuberculosis infection, Hepatitis B infection or exposure",
+   "clue": "Use an interpreter if needed and assess individual country, exposure and prior-screening history; targeted TB and HBV testing may be appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Gonorrhoea, including disseminated infection, Syphilis, HIV infection or significant exposure, Mpox",
+   "clue": "Ask about actual sexual sites and close contacts without assumptions; offer site-specific swabs and time-critical prevention when indicated.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -943,6 +967,479 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the exposure occur, and did blood enter through a puncture, broken skin or a mucous membrane?",
+    "answers": [
+     {
+      "answer": "Potentially significant exposure within 72 hours",
+      "pointsTo": "HIV and hepatitis B exposure",
+      "why": "Immediate individual risk assessment may lead to HIV PEP and hepatitis B post-exposure prophylaxis."
+     },
+     {
+      "answer": "Contact with intact skin only",
+      "pointsTo": "No blood-borne virus transmission through that contact",
+      "why": "Intact skin is an effective barrier."
+     }
+    ]
+   },
+   {
+    "q": "Was there sexual contact, and which body sites were exposed?",
+    "answers": [
+     {
+      "answer": "Anal, vaginal or oral contact",
+      "pointsTo": "Syphilis, chlamydia, gonorrhoea, HIV and HSV",
+      "why": "The sites exposed determine testing and time-critical prevention."
+     }
+    ]
+   },
+   {
+    "q": "Was there a bite or a cut over a knuckle after punching someone?",
+    "answers": [
+     {
+      "answer": "Yes, especially over a knuckle",
+      "pointsTo": "Human fight-bite infection",
+      "why": "A small wound may penetrate a joint or tendon sheath."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a persistent cough, night sweats, weight loss or close contact with someone with infectious TB?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Active tuberculosis",
+      "why": "Possible pulmonary TB needs airborne precautions and urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is itching worse at night, with bumps or burrows between the fingers, and are close contacts itchy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Scabies",
+      "why": "Nocturnal itch, characteristic sites and affected contacts support the diagnosis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "HIV antigen/antibody assay",
+    "why": "Establish baseline status after a relevant exposure; an early negative test does not exclude new infection.",
+    "positive": "Reactive screening assay requires laboratory confirmation, potentially including HIV RNA.",
+    "changes": "Do not delay indicated PEP for the result; confirmed infection requires HIV specialist care."
+   },
+   {
+    "test": "HCV antibody with reflex HCV RNA, and follow-up HCV RNA",
+    "why": "Identify existing infection and detect infection before antibody seroconversion.",
+    "positive": "Detectable HCV RNA indicates current infection.",
+    "changes": "Arrange antiviral treatment assessment; repeat testing after exposure according to local protocol."
+   },
+   {
+    "test": "HBsAg, anti-HBs and anti-HBc",
+    "why": "Determine current infection, prior infection and vaccine response.",
+    "positive": "HBsAg indicates current HBV infection; documented anti-HBs at least 10 mIU/mL after vaccination indicates a protective response.",
+    "changes": "Guide vaccination, need for immunoglobulin and HBV follow-up; do not delay indicated prophylaxis while awaiting results."
+   },
+   {
+    "test": "Syphilis treponemal serology and quantitative RPR",
+    "why": "Assess suspected syphilis and establish a baseline titre.",
+    "positive": "Reactive treponemal serology with an RPR titre supports infection but must be interpreted alongside prior treatment and clinical history.",
+    "changes": "Stage and treat appropriately; use serial RPR titres to assess response."
+   },
+   {
+    "test": "Chlamydia and gonorrhoea NAAT at exposed sites",
+    "why": "Urine or genital, rectal and pharyngeal sampling is selected by anatomy and exposure.",
+    "positive": "Organism-specific NAAT detected at the sampled site.",
+    "changes": "Treat the detected infection, arrange contact management and gonorrhoea culture where feasible."
+   },
+   {
+    "test": "Chest X-ray and sputum TB PCR and mycobacterial culture",
+    "why": "Investigate suspected pulmonary TB while using airborne precautions.",
+    "positive": "TB PCR detects Mycobacterium tuberculosis complex; culture confirms viable organisms and enables susceptibility testing.",
+    "changes": "Urgent TB service management and public health notification; negative early tests do not alone exclude active TB."
+   },
+   {
+    "test": "IGRA or tuberculin skin test",
+    "why": "Assess TB infection after a relevant exposure or when targeted screening is indicated.",
+    "positive": "Positive IGRA or tuberculin skin test indicates TB infection but cannot distinguish latent from active disease.",
+    "changes": "Exclude active TB before considering latent TB treatment; repeat after the window period if advised by the TB service."
+   },
+   {
+    "test": "Purulent wound culture",
+    "why": "Guide treatment of an abscess or infected wound.",
+    "positive": "Growth of a pathogen, such as Staphylococcus aureus, with susceptibility results.",
+    "changes": "Adjust antibiotics to the organism and clinical response; drain a suitable abscess."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hepatitis C infection",
+    "features": "Often asymptomatic after shared injecting or tattooing equipment; acute infection may cause fatigue or jaundice.",
+    "discriminator": "Detectable HCV RNA distinguishes current infection from antibody positivity after clearance.",
+    "tests": "HCV antibody with reflex RNA; liver function and fibrosis assessment.",
+    "expected": "HCV RNA detectable in current infection.",
+    "management": "For eligible uncomplicated infection, sofosbuvir 400 mg plus velpatasvir 100 mg orally daily for 12 weeks after interaction and HBV assessment.",
+    "disposition": "GP or hepatitis service review within 1–2 weeks; test HCV RNA 12 weeks after treatment completion."
+   },
+   {
+    "tier": "common",
+    "condition": "Chlamydia",
+    "features": "Frequently asymptomatic; may cause urethral discharge, dysuria or rectal symptoms.",
+    "discriminator": "Site-specific NAAT identifies chlamydia, including asymptomatic rectal infection.",
+    "tests": "Chlamydia NAAT on first-catch urine or genital, rectal or pharyngeal specimens according to exposure.",
+    "expected": "Chlamydia trachomatis detected.",
+    "management": "For uncomplicated infection in non-pregnant adults, doxycycline 100 mg orally twice daily for 7 days; arrange partner notification.",
+    "disposition": "GP or sexual health review of results within 1 week; retest for reinfection as recommended by local STI guidance."
+   },
+   {
+    "tier": "common",
+    "condition": "Bacterial skin abscess",
+    "features": "Tender fluctuant swelling and purulent drainage at an injection or tattoo site.",
+    "discriminator": "A localised pus collection needs drainage; surrounding redness alone does not establish an abscess.",
+    "tests": "Culture purulent material; ultrasound if the presence of a collection is uncertain.",
+    "expected": "Pus culture may grow Staphylococcus aureus, including MRSA; ultrasound may show a fluid collection.",
+    "management": "Incision and drainage when appropriate; select antibiotics for systemic illness or significant surrounding infection using local guidance and susceptibility.",
+    "disposition": "GP wound review within 24–48 hours; ED for sepsis, rapidly progressive infection or a deep-space lesion."
+   },
+   {
+    "tier": "common",
+    "condition": "Scabies",
+    "features": "Intense nocturnal itch, papules and burrows in finger webs, wrists or groin; close contacts may also itch.",
+    "discriminator": "Burrows and simultaneous itching in close contacts support classic scabies.",
+    "tests": "Clinical diagnosis – no routine investigations required; skin scraping if confirmation is needed.",
+    "expected": "If scraped, mites, eggs or faecal pellets may be seen.",
+    "management": "Permethrin 5% cream to the indicated skin areas for 8–14 hours, repeated after 7 days; coordinate treatment of close contacts and linen measures.",
+    "disposition": "GP review in 1–2 weeks; involve infection control for an institutional outbreak."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis B infection or exposure",
+    "features": "Often silent; acute infection can cause dark urine, jaundice and fatigue after blood or sexual exposure.",
+    "discriminator": "Vaccination and serology distinguish a susceptible person from one with current or past infection.",
+    "tests": "HBsAg, anti-HBs, anti-HBc and liver function tests.",
+    "expected": "HBsAg indicates current infection; serology identifies susceptibility or prior immunity.",
+    "management": "For a susceptible exposed person, give hepatitis B vaccine promptly and assess the indication for hepatitis B immunoglobulin using the Australian Immunisation Handbook; HBIG need is not automatic for every exposure.",
+    "disposition": "Same-day prophylaxis assessment; GP or hepatitis service review results within 1 week; ED for jaundice with confusion or bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Herpes simplex genital or perianal infection",
+    "features": "Painful grouped vesicles or shallow ulcers, sometimes with dysuria and tender nodes.",
+    "discriminator": "Vesicular evolution and lesion HSV PCR distinguish it from many other causes of genital ulceration.",
+    "tests": "HSV PCR from a fresh lesion; test for syphilis when indicated.",
+    "expected": "HSV-1 or HSV-2 DNA detected in the lesion.",
+    "management": "For a first episode, valaciclovir 500 mg orally twice daily for 5–10 days; provide analgesia.",
+    "disposition": "GP or sexual health review within 1 week; urgent assessment for urinary retention or severe illness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mpox",
+    "features": "Deep-seated vesiculopustular lesions, sometimes genital or perianal, with lymphadenopathy and proctitis.",
+    "discriminator": "Compatible lesions and a relevant close-contact exposure warrant lesion PCR and infection-control assessment.",
+    "tests": "Mpox PCR from lesion swabs using local specimen and infection-control procedures.",
+    "expected": "Mpox viral DNA detected.",
+    "management": "Provide analgesia and lesion care; isolate and seek public health and infectious diseases advice.",
+    "disposition": "Same-day sexual health or infectious diseases assessment; ED for severe pain, systemic illness or complications."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Trismus, painful muscle rigidity and spasms after a contaminated wound, particularly with incomplete immunisation.",
+    "discriminator": "Generalised rigidity and stimulus-triggered spasms are characteristic; the wound may appear minor.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible clinical syndrome; a negative wound culture does not exclude tetanus.",
+    "management": "Emergency supportive care, wound management and tetanus immunoglobulin under hospital specialist direction; assess vaccination.",
+    "disposition": "Immediate ambulance transfer to ED and intensive care assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hepatitis D infection",
+    "features": "Can cause severe or progressive hepatitis in a person with hepatitis B.",
+    "discriminator": "HDV requires HBV infection; consider it with HBsAg positivity and epidemiological risk or unexpectedly severe liver disease.",
+    "tests": "HDV antibody with HDV RNA if antibody positive, alongside HBV and liver assessment.",
+    "expected": "Detectable HDV RNA indicates current HDV infection.",
+    "management": "Refer for specialist liver assessment and treatment selection; ensure HBV household and sexual contacts are assessed for vaccination.",
+    "disposition": "Hepatology referral; urgent ED assessment for encephalopathy, bleeding or other liver failure features."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "HIV infection or significant exposure",
+    "features": "Exposure may be asymptomatic; acute infection can cause fever, rash, pharyngitis and oral ulcers.",
+    "discriminator": "A significant exposure within 72 hours requires immediate PEP assessment, irrespective of baseline symptoms.",
+    "tests": "Baseline HIV antigen/antibody assay; HIV RNA and confirmatory testing if acute infection is suspected or screening is reactive.",
+    "expected": "Confirmed reactive HIV testing or detectable HIV RNA indicates infection; baseline tests may be negative soon after exposure.",
+    "management": "If indicated, start tenofovir disoproxil 300 mg plus emtricitabine 200 mg and dolutegravir 50 mg orally daily for 28 days, as soon as possible and within 72 hours; obtain specialist advice for renal impairment or interactions.",
+    "disposition": "Same-day PEP service or ED if treatment cannot be started promptly; review within 48–72 hours and arrange HIV testing after PEP according to current guidance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tuberculosis infection",
+    "features": "Active pulmonary disease may cause persistent cough, haemoptysis, weight loss and night sweats; latent infection has no symptoms.",
+    "discriminator": "IGRA cannot distinguish latent from active TB; symptoms, imaging and microbiology assess active disease.",
+    "tests": "For suspected active pulmonary TB, chest X-ray and sputum TB PCR and cultures; IGRA or tuberculin skin test for targeted assessment of TB infection.",
+    "expected": "TB PCR or culture may detect Mycobacterium tuberculosis in active disease; IGRA may be positive in latent or active infection.",
+    "management": "Use airborne precautions for suspected infectious pulmonary TB and seek urgent TB service advice. Exclude active disease before starting specialist-directed latent TB treatment.",
+    "disposition": "Same-day TB service assessment for suspected active disease; ED if severely unwell. Refer positive latent screening to the TB service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Human fight-bite infection",
+    "features": "Small dorsal knuckle wound after punching teeth, with swelling or pain on finger movement.",
+    "discriminator": "An apparently minor wound over a metacarpophalangeal joint can inoculate the joint or extensor tendon.",
+    "tests": "Hand X-ray for fracture or tooth fragment; deep tissue culture if explored.",
+    "expected": "X-ray may show a foreign body or fracture; culture may grow oral flora including Eikenella.",
+    "management": "Irrigate and assess tetanus and blood-borne virus exposure; for a suitable uncomplicated infected bite, amoxicillin 875 mg plus clavulanic acid 125 mg orally twice daily for 7 days while arranging assessment.",
+    "disposition": "Same-day ED and hand surgical assessment for fight bites, joint involvement or tendon concerns; review other bites within 24 hours."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever after injecting, sometimes with pleuritic pain or a new murmur.",
+    "discriminator": "Right-sided infection can produce septic pulmonary emboli and cavitating lung lesions.",
+    "tests": "Multiple blood culture sets before antibiotics if this will not delay treatment, and echocardiography.",
+    "expected": "Repeated blood cultures may grow Staphylococcus aureus; echocardiography may show a vegetation.",
+    "management": "Urgent hospital-directed intravenous antibiotics after cultures when feasible; do not delay resuscitation or antibiotics in sepsis.",
+    "disposition": "Immediate ED transfer for suspected endocarditis, particularly with sepsis or embolic symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Gonorrhoea, including disseminated infection",
+    "features": "Urethral or rectal discharge may be absent; dissemination can cause migratory joint pain, tenosynovitis and pustular skin lesions.",
+    "discriminator": "Tenosynovitis or an acutely swollen joint following sexual exposure raises concern for dissemination.",
+    "tests": "Gonorrhoea NAAT and culture at exposed mucosal sites; blood cultures and joint aspirate when dissemination is suspected.",
+    "expected": "Neisseria gonorrhoeae detected by NAAT or culture; joint or blood cultures can be negative.",
+    "management": "For uncomplicated infection, use ceftriaxone according to current Australian STI guidance and local resistance advice; suspected dissemination requires hospital-directed parenteral treatment.",
+    "disposition": "Sexual health review within 1 week for uncomplicated infection; same-day ED for suspected septic arthritis or disseminated infection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Syphilis",
+    "features": "A painless indurated ulcer may be followed by a non-itchy rash involving palms and soles, mucosal patches or generalised lymphadenopathy.",
+    "discriminator": "Secondary syphilis can resemble dermatitis or a viral illness; prior treatment changes serology interpretation.",
+    "tests": "Treponemal serology and quantitative RPR; lesion PCR where available.",
+    "expected": "Reactive treponemal test, with or without reactive RPR in early disease; lesion PCR may detect Treponema pallidum.",
+    "management": "For confirmed or clinically suspected early syphilis, benzathine benzylpenicillin 2.4 million units intramuscularly once; stage disease and arrange contact management.",
+    "disposition": "Prompt sexual health or GP treatment and follow-up with serial RPR; urgent specialist assessment for ocular, neurological or otic symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Tenofovir disoproxil + emtricitabine",
+    "dose": "300 mg + 200 mg",
+    "route": "oral",
+    "frequency": "once daily with dolutegravir for HIV PEP",
+    "duration": "28 days",
+    "adverse": "Nausea; renal toxicity is uncommon.",
+    "contraindications": "Hypersensitivity; seek specialist advice for significant renal impairment.",
+    "monitoring": "Baseline HIV, renal function and hepatitis B testing; review tolerability and repeat tests as indicated.",
+    "source": "ASHM Australian PEP Guidelines"
+   },
+   {
+    "drug": "Dolutegravir",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily with tenofovir disoproxil and emtricitabine for HIV PEP",
+    "duration": "28 days",
+    "adverse": "Headache, insomnia and nausea.",
+    "contraindications": "Hypersensitivity; check interactions, including dofetilide.",
+    "monitoring": "Review adherence and interactions, including antacids and mineral supplements.",
+    "source": "ASHM Australian PEP Guidelines"
+   },
+   {
+    "drug": "Sofosbuvir + velpatasvir",
+    "dose": "400 mg + 100 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "12 weeks for eligible HCV infection",
+    "adverse": "Headache, fatigue and nausea.",
+    "contraindications": "Check major interactions, including amiodarone and potent enzyme inducers.",
+    "monitoring": "Assess liver disease, HBV status and interactions before treatment; HCV RNA 12 weeks after completion.",
+    "source": "Australian HCV Guidelines"
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia in non-pregnant adults",
+    "adverse": "Nausea, oesophageal irritation and photosensitivity.",
+    "contraindications": "Pregnancy; tetracycline hypersensitivity.",
+    "monitoring": "Review symptoms and adherence; separate from interacting mineral supplements.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "Benzathine benzylpenicillin",
+    "dose": "2.4 million units",
+    "route": "intramuscular only",
+    "frequency": "once for early syphilis",
+    "duration": "single dose",
+    "adverse": "Injection pain, allergy and Jarisch–Herxheimer reaction.",
+    "contraindications": "Severe immediate penicillin hypersensitivity; never administer intravenously.",
+    "monitoring": "Check quantitative RPR at treatment and repeat according to syphilis follow-up guidance.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "Permethrin",
+    "dose": "5% cream applied to the indicated skin areas for 8–14 hours",
+    "route": "topical",
+    "frequency": "once, then repeat after 7 days",
+    "duration": "two applications",
+    "adverse": "Local irritation and transient worsening of itch.",
+    "contraindications": "Hypersensitivity to the product.",
+    "monitoring": "Check correct application, simultaneous contact treatment and new burrows.",
+    "source": "CDNA scabies guidelines"
+   },
+   {
+    "drug": "Amoxicillin + clavulanic acid",
+    "dose": "875 mg + 125 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for a suitable uncomplicated infected human bite",
+    "adverse": "Diarrhoea, rash and uncommon liver injury.",
+    "contraindications": "Immediate penicillin hypersensitivity or previous amoxicillin-clavulanic acid liver injury.",
+    "monitoring": "Review wound within 24 hours; adjust treatment to clinical response and culture.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Valaciclovir",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5–10 days for a first genital herpes episode",
+    "adverse": "Headache and nausea.",
+    "contraindications": "Hypersensitivity; dose adjustment may be needed in renal impairment.",
+    "monitoring": "Review lesion healing and renal function when clinically indicated.",
+    "source": "Australian STI Management Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call the emergency response or arrange immediate ED transfer for collapse, severe breathing difficulty, confusion, seizures or signs of sepsis.",
+    "Urgent ED assessment for coughing blood, severe breathlessness, rapidly spreading skin infection, or a painful swollen joint.",
+    "Immediately report lockjaw or spasms, jaundice with confusion or bleeding, or a severe drug reaction with facial swelling, wheeze or blistering."
+   ],
+   "amber": [
+    "Request assessment immediately after a new blood or sexual exposure: HIV PEP is time-critical and must be started within 72 hours when indicated.",
+    "Seek same-day review for a fight-bite, persistent cough with TB symptoms, new genital ulcer, fever during PEP, or worsening wound.",
+    "Contact the clinic promptly if a PEP dose is missed, medication cannot be tolerated, or transfer or release may interrupt treatment."
+   ],
+   "green": [
+    "Attend the agreed results, treatment and repeat-testing appointments; early negative tests may not exclude recent infection.",
+    "Avoid sharing injecting or tattooing equipment and personal items contaminated with blood; use available barriers during sexual contact.",
+    "Before transfer or release, agree on a confidential results plan, medication supply and a named community service."
+   ]
+  },
+  "pearls": [
+   "Exposure does not automatically require HIV PEP or HBIG: assess the route, timing, source information and recipient immunity individually.",
+   "Clean the wound or flush exposed mucosa promptly; do not squeeze wounds or use caustic agents.",
+   "After sexual assault, offer trauma-informed care, a forensic and sexual assault service, and pregnancy prevention when relevant; do not require a police report as a condition of care.",
+   "HCV has no recommended post-exposure prophylaxis; arrange follow-up testing and treatment if infection develops.",
+   "A positive TB smear alone does not prove tuberculosis, and negative initial tests do not reliably exclude it.",
+   "Confidentiality has legal and public health exceptions; explain these rather than promising absolute secrecy.",
+   "Do not use invented examination sensitivity or likelihood-ratio estimates to rule infections in or out."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "HIV infection or significant exposure, Hepatitis B infection or exposure, Syphilis, Chlamydia",
+    "clue": "Offer pregnancy testing when relevant; urgent PEP and syphilis management can prevent maternal and infant infection, and antibiotic choice may change."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Hepatitis C infection, HIV infection or significant exposure, Bacterial skin abscess, Infective endocarditis",
+    "clue": "Ask about shared equipment and fever or injection-site infection; obtain urgent blood cultures and hospital assessment if endocarditis is suspected."
+   },
+   {
+    "variant": "Migrant or refugee from a high-TB or high-HBV prevalence setting",
+    "ddx": "Tuberculosis infection, Hepatitis B infection or exposure",
+    "clue": "Use an interpreter if needed and assess individual country, exposure and prior-screening history; targeted TB and HBV testing may be appropriate."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Gonorrhoea, including disseminated infection, Syphilis, HIV infection or significant exposure, Mpox",
+    "clue": "Ask about actual sexual sites and close contacts without assumptions; offer site-specific swabs and time-critical prevention when indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "Exactly when did the exposure happen, and was there more than one episode?",
+    "why": "Determines prophylaxis eligibility and repeat-testing dates."
+   },
+   {
+    "area": "Blood contact",
+    "q": "Did a needle or sharp puncture you, or did blood contact your eyes, mouth, broken skin or intact skin?",
+    "why": "Distinguishes meaningful blood exposure from contact through intact skin."
+   },
+   {
+    "area": "Equipment",
+    "q": "Were needles, syringes, rinse water, filters, tattoo needles or ink shared, and had they already been used?",
+    "why": "Clarifies blood-borne virus exposure."
+   },
+   {
+    "area": "Source",
+    "q": "Is the source person known, and is there reliable information about their HIV, hepatitis B or hepatitis C status?",
+    "why": "Informs prophylaxis without assuming infection from custodial status."
+   },
+   {
+    "area": "Sexual exposure",
+    "q": "Was there oral, vaginal or anal contact, which sites were involved, and were barriers used throughout?",
+    "why": "Determines PEP assessment and anatomical sites for STI testing."
+   },
+   {
+    "area": "Consent and safety",
+    "q": "Was the contact wanted and safe, and would you like confidential sexual assault support or a forensic assessment?",
+    "why": "Supports trauma-informed care and immediate safeguarding."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could pregnancy be possible from this exposure, and when was your last menstrual period?",
+    "why": "Guides pregnancy testing, emergency contraception and medicine selection."
+   },
+   {
+    "area": "Bites and injuries",
+    "q": "Was there a bite, a punch to someone's mouth, a wound over a knuckle or a blood splash?",
+    "why": "Identifies deep hand infection and relevant blood exposure."
+   },
+   {
+    "area": "Respiratory exposure",
+    "q": "Have you shared air or a cell with someone known to have TB, and for how long?",
+    "why": "Helps assess exposure intensity and timing of TB testing."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Have you had a persistent cough, blood in sputum, fever, night sweats or weight loss?",
+    "why": "Identifies possible active TB and the need for airborne precautions."
+   },
+   {
+    "area": "Skin symptoms",
+    "q": "Where is the itch or rash, is it worse at night, and do close contacts have similar symptoms?",
+    "why": "Distinguishes scabies patterns and possible institutional transmission."
+   },
+   {
+    "area": "Genital and systemic symptoms",
+    "q": "Have you noticed genital or anal sores, discharge, dysuria, joint pain, a new rash or swollen glands?",
+    "why": "Identifies symptomatic STI and possible dissemination."
+   },
+   {
+    "area": "Vaccination and prior infection",
+    "q": "Have you completed hepatitis B or tetanus vaccination, and have you previously tested positive or been treated for HIV, hepatitis or syphilis?",
+    "why": "Guides prophylaxis and interpretation of baseline tests."
+   },
+   {
+    "area": "Medicines and follow-up",
+    "q": "What medicines, allergies, kidney or liver problems do you have, and are transfer or release likely before follow-up?",
+    "why": "Checks treatment safety and prevents interruption of care."
+   }
+  ]
+ }
 }

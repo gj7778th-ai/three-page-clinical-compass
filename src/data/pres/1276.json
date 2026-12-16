@@ -782,6 +782,432 @@
  },
  "presentation": "I am considering in vitro fertilisation (IVF).",
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult woman aged 35 or older",
+   "ddx": "Age-related reduced fertility",
+   "clue": "Time-sensitive discussion and earlier fertility assessment are appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man or other sperm provider",
+   "ddx": "Male factor infertility",
+   "clue": "Arrange semen analysis and ask about testosterone, testicular history and prior fertility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy after fertility treatment",
+   "ddx": "Ectopic pregnancy",
+   "clue": "Pain or bleeding with a positive test requires urgent assessment of pregnancy location.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport or restrictive energy intake",
+   "ddx": "Hypothalamic amenorrhoea",
+   "clue": "Ask about training, weight change and food intake in a patient with absent periods.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How long have you been trying, and are sperm and eggs available for conception?",
+    "answers": [
+     {
+      "answer": "No pregnancy after regular unprotected intercourse",
+      "pointsTo": "Infertility assessment",
+      "why": "Duration and age help determine urgency."
+     },
+     {
+      "answer": "Donor gametes or a surrogate may be needed",
+      "pointsTo": "Third-party reproduction",
+      "why": "Referral can be appropriate without a diagnosis of infertility."
+     }
+    ]
+   },
+   {
+    "q": "Are periods regular, absent or more than 35 days apart?",
+    "answers": [
+     {
+      "answer": "Infrequent periods with acne or excess facial hair",
+      "pointsTo": "Infertility due to ovulatory dysfunction (often PCOS)",
+      "why": "Suggests anovulation with androgen excess."
+     },
+     {
+      "answer": "Periods stopped after weight loss or intensive exercise",
+      "pointsTo": "Hypothalamic amenorrhoea",
+      "why": "Low energy availability can suppress ovulation."
+     }
+    ]
+   },
+   {
+    "q": "Has a semen analysis been performed?",
+    "answers": [
+     {
+      "answer": "Low sperm count or motility",
+      "pointsTo": "Male factor infertility",
+      "why": "An abnormal result warrants confirmation and assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had pelvic infection, an ectopic pregnancy or pelvic surgery?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tubal factor infertility",
+      "why": "These can cause tubal damage."
+     }
+    ]
+   },
+   {
+    "q": "Have you had severe period pain, deep pain with sex or cyclical bowel pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Endometriosis-related infertility",
+      "why": "Cyclical pain is a discriminating clue."
+     }
+    ]
+   },
+   {
+    "q": "Is there a positive pregnancy test with pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Pregnancy location must be assessed urgently."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Semen analysis",
+    "why": "Assess sperm contribution when relevant.",
+    "positive": "Low concentration, motility or morphology; azoospermia is especially important.",
+    "changes": "Repeat an abnormal result and consider andrology referral or assisted fertilisation."
+   },
+   {
+    "test": "Mid-luteal serum progesterone",
+    "why": "Assess ovulation when cycle history is unclear; sample approximately 7 days before the expected period.",
+    "positive": "A progesterone rise supports recent ovulation; a low result may reflect anovulation or incorrect timing.",
+    "changes": "Repeat at the correct time or investigate ovulatory dysfunction."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Exclude pregnancy with amenorrhoea or before ovulation induction; assess urgently with pain or bleeding.",
+    "positive": "Detectable hCG indicates pregnancy but does not establish its location.",
+    "changes": "Arrange urgent assessment if ectopic pregnancy is possible."
+   },
+   {
+    "test": "TSH and prolactin",
+    "why": "Assess selected patients with irregular or absent cycles, thyroid symptoms or galactorrhoea.",
+    "positive": "Elevated prolactin or abnormal TSH suggests a potentially treatable endocrine cause.",
+    "changes": "Confirm and investigate the abnormality before choosing treatment."
+   },
+   {
+    "test": "Pelvic ultrasound and tubal patency assessment",
+    "why": "Assess uterine or ovarian pathology and, when appropriate, tubal patency.",
+    "positive": "Intracavitary lesion, endometrioma or tubal occlusion.",
+    "changes": "Guides gynaecology referral and whether IVF or another approach is appropriate."
+   },
+   {
+    "test": "AMH or antral follicle count",
+    "why": "Helps a fertility specialist anticipate ovarian response to stimulation.",
+    "positive": "Low AMH or antral follicle count suggests a reduced oocyte yield.",
+    "changes": "May alter stimulation planning; does not independently establish natural fertility or predict live birth."
+   },
+   {
+    "test": "Preconception immunity, infection and carrier screening",
+    "why": "Identify preventable pregnancy risks and inform reproductive choices; select tests through shared decision-making and clinic protocol.",
+    "positive": "Non-immunity, a relevant infection or carrier status for a heritable condition.",
+    "changes": "Offer vaccination, treatment or genetic counselling as appropriate."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Infertility due to ovulatory dysfunction (often PCOS)",
+    "features": "Infrequent or absent periods, sometimes with hirsutism or acne.",
+    "discriminator": "Irregular cycles with clinical or biochemical androgen excess support PCOS after excluding other causes.",
+    "tests": "Pregnancy test, TSH, prolactin and androgen testing as indicated.",
+    "expected": "Pregnancy excluded; testosterone may be elevated, with other causes excluded.",
+    "management": "For anovulatory PCOS without other infertility factors, consider specialist-directed letrozole 2.5 mg orally daily for 5 days early in the cycle.",
+    "disposition": "GP review in 4–8 weeks; refer to a fertility specialist for monitored ovulation induction."
+   },
+   {
+    "tier": "common",
+    "condition": "Male factor infertility",
+    "features": "Prior cryptorchidism, testicular injury, varicocele or testosterone use may be relevant.",
+    "discriminator": "Abnormal sperm concentration, motility or morphology.",
+    "tests": "Semen analysis; repeat if abnormal.",
+    "expected": "Persistently abnormal sperm parameters.",
+    "management": "Review exogenous testosterone and anabolic steroid use; specialist may discuss intrauterine insemination or IVF with intracytoplasmic sperm injection.",
+    "disposition": "GP review when results return; refer to urology or andrology for persistent abnormalities."
+   },
+   {
+    "tier": "common",
+    "condition": "Tubal factor infertility",
+    "features": "Previous pelvic inflammatory disease, ectopic pregnancy or pelvic surgery.",
+    "discriminator": "Tubal obstruction despite evidence of ovulation.",
+    "tests": "Hysterosalpingography or other specialist-directed tubal patency assessment.",
+    "expected": "Absent contrast spill from one or both tubes.",
+    "management": "Discuss IVF or selected tubal treatment with a fertility specialist.",
+    "disposition": "Refer to a fertility specialist; expedite if bilateral obstruction or hydrosalpinx is identified."
+   },
+   {
+    "tier": "common",
+    "condition": "Endometriosis-related infertility",
+    "features": "Dysmenorrhoea, deep dyspareunia or cyclical bowel or bladder pain.",
+    "discriminator": "Cyclical pelvic pain or a known endometrioma.",
+    "tests": "Transvaginal pelvic ultrasound when appropriate.",
+    "expected": "An endometrioma or deep disease may be seen; a normal scan does not exclude endometriosis.",
+    "management": "Plan pain and fertility treatment together; discuss surgery versus assisted reproduction without assuming surgery is necessary.",
+    "disposition": "Refer to gynaecology or a fertility specialist; expedite for severe symptoms or time-sensitive fertility goals."
+   },
+   {
+    "tier": "common",
+    "condition": "Age-related reduced fertility",
+    "features": "Increasing age of the person providing eggs and a longer time to conception.",
+    "discriminator": "Age is more informative for egg-related reproductive prognosis than AMH alone.",
+    "tests": "AMH or antral follicle count if useful for treatment planning.",
+    "expected": "Reserve markers may be low but can also be within the laboratory reference range.",
+    "management": "Discuss age-specific live-birth estimates and options including IVF or donor eggs.",
+    "disposition": "Arrange timely fertility referral, particularly from age 35 or when additional risk factors exist."
+   },
+   {
+    "tier": "common",
+    "condition": "Unexplained infertility",
+    "features": "No pregnancy despite appropriately timed attempts and an unrevealing standard evaluation.",
+    "discriminator": "Diagnosis follows assessment of ovulation, semen and tubal patency.",
+    "tests": "Semen analysis, ovulation assessment and tubal patency testing.",
+    "expected": "No explanatory abnormality identified.",
+    "management": "Discuss expectant management, intrauterine insemination or IVF according to age, duration and preferences.",
+    "disposition": "Review completed results with the GP and refer to a fertility specialist for shared planning."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uterine cavity abnormality (fibroid, polyp, adhesions)",
+    "features": "Heavy or intermenstrual bleeding, or prior uterine instrumentation.",
+    "discriminator": "A lesion or adhesions distort the uterine cavity.",
+    "tests": "Pelvic ultrasound; saline infusion ultrasound or hysteroscopy if indicated.",
+    "expected": "Intracavitary fibroid, polyp or adhesions.",
+    "management": "Discuss hysteroscopic assessment or treatment according to the lesion and fertility goals.",
+    "disposition": "Refer to gynaecology; review sooner for substantial or persistent abnormal bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperprolactinaemia",
+    "features": "Oligomenorrhoea or amenorrhoea, sometimes galactorrhoea.",
+    "discriminator": "Persistently elevated prolactin after excluding pregnancy and medicine-related causes.",
+    "tests": "Serum prolactin, pregnancy test and TSH; pituitary MRI if indicated.",
+    "expected": "Elevated prolactin on repeat testing; MRI may show a pituitary lesion.",
+    "management": "Review causative medicines and arrange endocrine-directed treatment of the cause.",
+    "disposition": "Refer to endocrinology for persistent unexplained elevation; urgently assess visual disturbance or severe headache."
+   },
+   {
+    "tier": "rare",
+    "condition": "Genetic syndromes causing infertility",
+    "features": "Infertility with a relevant family history, recurrent pregnancy loss or severe sperm abnormality.",
+    "discriminator": "A pathogenic chromosomal or single-gene finding can explain the reproductive problem.",
+    "tests": "Counselled karyotype or targeted genetic testing when indicated.",
+    "expected": "A clinically relevant chromosomal rearrangement or pathogenic variant.",
+    "management": "Offer genetic counselling and discuss reproductive options, including testing of embryos when appropriate.",
+    "disposition": "Refer to clinical genetics and a fertility specialist."
+   },
+   {
+    "tier": "rare",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Irregular or absent periods before age 40, sometimes with hot flushes.",
+    "discriminator": "Persistent ovarian insufficiency at an age when menopause is not expected.",
+    "tests": "Pregnancy test and FSH, with repeat testing if diagnosis is uncertain.",
+    "expected": "Pregnancy excluded and FSH elevated in the appropriate clinical context.",
+    "management": "Discuss fertility options, including donor eggs, and arrange assessment of hormonal and bone health.",
+    "disposition": "Refer promptly to reproductive endocrinology or gynaecology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Positive pregnancy test with unilateral pelvic pain, bleeding, shoulder-tip pain or syncope.",
+    "discriminator": "Pregnancy without a confirmed intrauterine location and concerning symptoms.",
+    "tests": "Quantitative serum hCG and transvaginal ultrasound.",
+    "expected": "Positive hCG with an extrauterine pregnancy or pregnancy of unknown location; free pelvic fluid may be present.",
+    "management": "Urgent emergency assessment and gynaecology management; resuscitation if unstable.",
+    "disposition": "ED immediately; call 000 for collapse, severe pain or heavy bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothalamic amenorrhoea",
+    "features": "Absent periods after substantial weight loss, restrictive eating, intensive exercise or stress.",
+    "discriminator": "Low energy availability with suppressed gonadotrophins can mimic other causes of ovarian dysfunction.",
+    "tests": "Pregnancy test, FSH, LH, oestradiol, TSH and prolactin as indicated.",
+    "expected": "Pregnancy excluded; low or normal gonadotrophins with low oestradiol.",
+    "management": "Restore adequate energy intake and address excessive exercise or eating disorder; involve a dietitian and appropriate specialist.",
+    "disposition": "GP review within 4 weeks; refer to endocrinology or fertility specialist, urgently if medically unstable from undernutrition."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "At least 1 month before conception until 12 weeks of pregnancy",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Check adherence and whether a higher dose is indicated.",
+    "source": "Australian Government Pregnancy Care Guidelines"
+   },
+   {
+    "drug": "iodine",
+    "dose": "150 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "While planning pregnancy and during pregnancy",
+    "adverse": "Excess iodine can affect thyroid function.",
+    "contraindications": "Seek specialist advice for pre-existing thyroid disease.",
+    "monitoring": "Review thyroid history and iodine in other supplements.",
+    "source": "National Health and Medical Research Council iodine supplementation advice"
+   },
+   {
+    "drug": "letrozole",
+    "dose": "2.5 mg",
+    "route": "oral",
+    "frequency": "daily for 5 days early in the cycle",
+    "duration": "One cycle; further cycles as directed by the fertility specialist",
+    "adverse": "Headache, dizziness and hot flushes; ovarian stimulation can result in multiple pregnancy.",
+    "contraindications": "Pregnancy or hypersensitivity.",
+    "monitoring": "Specialist-directed cycle and ovulation monitoring; exclude pregnancy before treatment.",
+    "source": "International evidence-based guideline for the assessment and management of polycystic ovary syndrome"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe pain or heavy bleeding after a positive pregnancy test or embryo transfer.",
+    "Call 000 for severe breathlessness, chest pain, haemoptysis or suspected anaphylaxis.",
+    "Attend ED urgently for severe abdominal pain, marked distension, vomiting or reduced urine output during stimulation or after egg collection.",
+    "Attend ED urgently for fever, rigors or worsening pelvic pain after egg collection."
+   ],
+   "amber": [
+    "Contact the fertility clinic promptly for increasing bloating, mild pain, a missed time-sensitive medicine dose or an injection reaction.",
+    "Arrange prompt GP review for abnormal results, irregular bleeding or worsening fertility-related distress."
+   ],
+   "green": [
+    "Review results and the preconception plan with the GP in 4–8 weeks, or sooner if advised.",
+    "Keep the clinic informed about medicines, new symptoms and any positive pregnancy test."
+   ]
+  },
+  "pearls": [
+   "Assess both gamete contributors when relevant; do not delay referral while repeating a complete work-up.",
+   "IVF is not the only pathway: donor conception, ovulation induction, intrauterine insemination or expectant management may better fit the circumstances.",
+   "AMH helps predict ovarian response to stimulation, not whether spontaneous pregnancy is possible.",
+   "Discuss clinic-specific live-birth estimates, costs, embryo storage, single-embryo transfer and donor or surrogacy requirements.",
+   "Update rubella and varicella immunity before pregnancy; follow the Australian Immunisation Handbook for live-vaccine timing.",
+   "Offer inclusive, private and non-coercive counselling; a professional interpreter and fertility counselling may support consent."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult woman aged 35 or older",
+    "ddx": "Age-related reduced fertility",
+    "clue": "Time-sensitive discussion and earlier fertility assessment are appropriate."
+   },
+   {
+    "variant": "Adult man or other sperm provider",
+    "ddx": "Male factor infertility",
+    "clue": "Arrange semen analysis and ask about testosterone, testicular history and prior fertility."
+   },
+   {
+    "variant": "Pregnancy after fertility treatment",
+    "ddx": "Ectopic pregnancy",
+    "clue": "Pain or bleeding with a positive test requires urgent assessment of pregnancy location."
+   },
+   {
+    "variant": "Endurance sport or restrictive energy intake",
+    "ddx": "Hypothalamic amenorrhoea",
+    "clue": "Ask about training, weight change and food intake in a patient with absent periods."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What is prompting you to consider IVF now, and what outcome and timeframe matter most?",
+    "why": "Aligns options with the patient's priorities."
+   },
+   {
+    "area": "Trying to conceive",
+    "q": "How long have you been trying, and what timing or method of conception have you used?",
+    "why": "Clarifies exposure to conception and urgency."
+   },
+   {
+    "area": "Cycle pattern",
+    "q": "How often do periods occur, and have they become absent, irregular or unusually heavy?",
+    "why": "Identifies possible ovulatory or uterine causes."
+   },
+   {
+    "area": "Pain",
+    "q": "Do you have severe period pain, deep pain with sex, or bowel or bladder pain linked to your cycle?",
+    "why": "Looks for endometriosis."
+   },
+   {
+    "area": "Reproductive history",
+    "q": "Have you or your partner had previous pregnancies, miscarriages, ectopic pregnancy or fertility treatment?",
+    "why": "Changes the assessment and referral plan."
+   },
+   {
+    "area": "Prior investigations",
+    "q": "What semen, ovulation, ultrasound, tubal or genetic tests have already been done, and what were the results?",
+    "why": "Avoids duplicate tests and identifies gaps."
+   },
+   {
+    "area": "Tubal and infection risks",
+    "q": "Have you had chlamydia, pelvic inflammatory disease, pelvic surgery or an ectopic pregnancy?",
+    "why": "Identifies possible tubal damage."
+   },
+   {
+    "area": "Sperm factors",
+    "q": "Has the sperm provider had undescended testes, testicular injury, surgery, chemotherapy or testosterone or anabolic steroid use?",
+    "why": "Identifies potentially reversible or significant sperm factors."
+   },
+   {
+    "area": "Sexual function",
+    "q": "Is intercourse painful or difficult, or are there erection or ejaculation concerns you would like help with?",
+    "why": "Sexual difficulties may affect conception and need their own care."
+   },
+   {
+    "area": "Medical and medicines",
+    "q": "What conditions, regular medicines, supplements or previous cancer treatments might affect pregnancy or fertility?",
+    "why": "Identifies pregnancy risks and medicines needing review."
+   },
+   {
+    "area": "Lifestyle and exposure",
+    "q": "Do you use nicotine, alcohol, cannabis or other drugs, or have there been major weight, eating or exercise changes?",
+    "why": "Identifies modifiable risks and possible hypothalamic suppression."
+   },
+   {
+    "area": "Genetic history",
+    "q": "Is there an inherited condition, congenital anomaly or recurrent pregnancy loss in either family?",
+    "why": "Guides carrier screening and genetic counselling."
+   },
+   {
+    "area": "Preconception preparation",
+    "q": "Are you taking folic acid or iodine, and do you know your rubella and varicella immunity or vaccination status?",
+    "why": "Identifies preventive care to complete before pregnancy."
+   },
+   {
+    "area": "Treatment preferences and support",
+    "q": "How do you feel about injections, multiple pregnancy, embryo freezing, donor gametes, cost and counselling?",
+    "why": "Supports informed and practical shared decisions."
+   },
+   {
+    "area": "Current red flags",
+    "q": "Could you be pregnant, or have you had recent fertility treatment with pelvic pain, bleeding, fever, breathlessness or reduced urine output?",
+    "why": "Identifies complications needing urgent assessment."
+   }
+  ]
+ }
 }

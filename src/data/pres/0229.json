@@ -794,9 +794,419 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Migraine; tension-type headache; benign positional vertigo; polypharmacy; frailty-related causes · Less common: Peripheral neuropathy; vestibular neuritis; medication effect; atypical infection; multimorbidity",
    "clue": "Must not miss: Stroke; intracranial haemorrhage; CNS infection; brain tumour; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Constipation (mechanical pressure), Urinary Tract Infection (UTI)",
+   "clue": "Ask about bowel habits and perform urinalysis; assess promptly if febrile or systemically unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Benign Prostatic Hyperplasia (BPH), Urethral Stricture, Prostate Cancer",
+   "clue": "Ask about weak stream and straining; assess post-void residual and consider prostate examination and PSA after informed discussion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Urinary Tract Infection (UTI), Cystocele / Pelvic Organ Prolapse, Urethral Diverticulum",
+   "clue": "Ask about a vaginal bulge or post-void dribbling; perform urinalysis and consider pelvic examination.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Urinary Tract Infection (UTI), Constipation (mechanical pressure)",
+   "clue": "Check urine and assess post-void residual, particularly after a recent delivery; inability to void requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication side effects (Anticholinergics), Constipation (mechanical pressure), Neurogenic Bladder (Diabetes, MS), Bladder Cancer",
+   "clue": "Review medicines and bowel habits, check post-void residual and renal function; visible haematuria warrants urgent investigation.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the feeling start, and was it sudden, gradual or recurrent? Is it getting worse?",
+    "why": "Distinguishes acute retention from chronic or intermittent symptoms."
+   },
+   {
+    "area": "Ability to void",
+    "q": "When did you last pass a normal amount? Can you pass urine now, or only drops? Is your lower abdomen painful or swollen?",
+    "why": "Identifies possible acute retention."
+   },
+   {
+    "area": "Character",
+    "q": "Does your bladder still feel full, do you need to go again immediately, or do you only dribble after finishing? How much comes out on a second attempt?",
+    "why": "Separates a sensation of incomplete emptying from post-void dribbling."
+   },
+   {
+    "area": "Voiding symptoms",
+    "q": "Do you wait for the stream to start, strain, stop and start, or notice a weak or spraying stream?",
+    "why": "Suggests impaired voiding or urethral narrowing."
+   },
+   {
+    "area": "Storage symptoms",
+    "q": "How often do you void by day and night? Is there urgency or leakage, and are the volumes small or large?",
+    "why": "Distinguishes urgency and frequency from polyuria or possible overflow."
+   },
+   {
+    "area": "Infection",
+    "q": "Is there burning, cloudy urine, fever, rigors, pelvic pain or pain in your back or side?",
+    "why": "Identifies infection and possible upper-tract or systemic illness."
+   },
+   {
+    "area": "Blood and cancer risk",
+    "q": "Have you seen blood or clots in your urine? Have you smoked, or had unexplained weight loss or persistent bone pain?",
+    "why": "Identifies haematuria and possible malignancy."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new back pain, leg weakness, numbness around your genitals or bottom, altered bladder sensation, or loss of bowel control?",
+    "why": "Screens for cauda equina syndrome or spinal cord compression."
+   },
+   {
+    "area": "Neurological conditions",
+    "q": "Do you have diabetes, multiple sclerosis, Parkinson disease, spinal disease or a previous spinal injury?",
+    "why": "Identifies risk of neurogenic bladder dysfunction."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you started or changed any medicines, including antihistamines, cold remedies, antidepressants, bladder medicines or opioids? How much alcohol do you drink?",
+    "why": "Identifies potentially reversible contributors to retention."
+   },
+   {
+    "area": "Bowels",
+    "q": "How often do you open your bowels? Are stools hard, difficult to pass, or associated with abdominal discomfort?",
+    "why": "Identifies constipation and possible faecal loading."
+   },
+   {
+    "area": "Anatomy and procedures",
+    "q": "Have you had a catheter, urethral injury or infection, pelvic or prostate surgery, or radiotherapy?",
+    "why": "Identifies risks for urethral stricture or postoperative obstruction."
+   },
+   {
+    "area": "Pelvic and sexual history",
+    "q": "If relevant, have you noticed a vaginal bulge, leakage with sex, discharge, pain or a need to press on the vagina to empty? Could you be pregnant?",
+    "why": "Identifies prolapse, urethral diverticulum and pregnancy-related considerations."
+   },
+   {
+    "area": "Impact and goals",
+    "q": "How does this affect sleep, work, travel or sexual function? What worries you most, and what would you like help with?",
+    "why": "Assesses bother, priorities and the need for treatment."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Can you pass urine now, and is your lower abdomen painful or swollen?",
+    "answers": [
+     {
+      "answer": "Unable to void with a painful, swollen lower abdomen",
+      "pointsTo": "Acute urinary retention",
+      "why": "Requires immediate assessment and bladder drainage."
+     },
+     {
+      "answer": "Dribbling despite persistent fullness",
+      "pointsTo": "Possible chronic retention with overflow",
+      "why": "Leakage does not exclude a full bladder."
+     }
+    ]
+   },
+   {
+    "q": "Is there new saddle numbness, leg weakness or loss of bowel control?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cauda equina syndrome or spinal cord compression",
+      "why": "New neurological symptoms with bladder dysfunction require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the stream weak or spraying, and have you had urethral injury or instrumentation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urethral stricture",
+      "why": "Trauma or instrumentation can cause urethral scarring."
+     }
+    ]
+   },
+   {
+    "q": "Is there urgency with frequent small voids, or thirst with large voids?",
+    "answers": [
+     {
+      "answer": "Urgency with small voids",
+      "pointsTo": "Overactive bladder or bladder irritation",
+      "why": "Storage symptoms do not by themselves establish retention."
+     },
+     {
+      "answer": "Thirst with large voids",
+      "pointsTo": "Possible diabetes-related polyuria",
+      "why": "Osmotic diuresis can mimic urinary frequency."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed visible blood in your urine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urinary tract pathology including bladder cancer",
+      "why": "Visible haematuria needs assessment even if infection is also suspected."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urinalysis",
+    "why": "Assess for infection, haematuria and glycosuria.",
+    "positive": "Leucocytes or nitrites, blood, or glucose, respectively.",
+    "changes": "Send urine for culture when infection is suspected; investigate haematuria and hyperglycaemia appropriately."
+   },
+   {
+    "test": "Post-void bladder scan",
+    "why": "Measure residual urine promptly after voiding; symptoms alone cannot establish retention.",
+    "positive": "A raised residual suggests incomplete emptying; interpret in context and repeat if uncertain.",
+    "changes": "A substantial residual prompts assessment of renal function, cause and need for drainage or referral. Do not delay emergency care for scanning."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Confirm infection when symptoms suggest UTI and guide antibiotic choice.",
+    "positive": "Pyuria and significant growth of a urinary pathogen.",
+    "changes": "Tailor treatment to susceptibility and clinical setting; persistent haematuria still needs assessment."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess kidney function when retention or obstruction is suspected.",
+    "positive": "Raised creatinine, reduced eGFR or electrolyte disturbance.",
+    "changes": "Acute deterioration or significant disturbance requires urgent assessment and management."
+   },
+   {
+    "test": "Renal tract ultrasound with post-void volume",
+    "why": "Assess the upper urinary tract and bladder when significant chronic retention or obstruction is suspected.",
+    "positive": "Hydronephrosis or a substantial residual.",
+    "changes": "Hydronephrosis with suspected obstruction warrants urgent specialist assessment."
+   },
+   {
+    "test": "Blood glucose or HbA1c",
+    "why": "Assess suspected diabetes when there is thirst, large-volume voiding or relevant risk.",
+    "positive": "Elevated glucose or HbA1c consistent with diabetes, confirmed as appropriate.",
+    "changes": "Assess and manage diabetes; an elevated HbA1c alone does not diagnose diabetic cystopathy."
+   },
+   {
+    "test": "PSA",
+    "why": "May help assess prostate cancer risk after informed discussion when relevant.",
+    "positive": "Elevated PSA for the clinical context.",
+    "changes": "Interpret alongside examination and confounders; arrange further assessment when indicated. A normal result does not exclude cancer."
+   },
+   {
+    "test": "Spinal MRI",
+    "why": "Urgently investigate suspected cauda equina syndrome or spinal cord compression in hospital.",
+    "positive": "Compression of the cauda equina or spinal cord.",
+    "changes": "Emergency spinal specialist assessment for decompression where indicated; do not delay transfer to arrange outpatient imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Benign prostatic enlargement",
+    "features": "Gradual hesitancy, weak stream and straining in a person with a prostate.",
+    "discriminator": "A smoothly enlarged prostate supports the diagnosis but does not prove obstruction.",
+    "tests": "Urinalysis, post-void residual and renal function; PSA after informed discussion when appropriate.",
+    "expected": "Urinalysis often normal; residual may be raised.",
+    "management": "For bothersome symptoms, consider tamsulosin 400 micrograms orally once daily; discuss dizziness and ejaculation effects.",
+    "disposition": "GP review in 2–4 weeks after starting treatment; refer to urology for complications or inadequate response."
+   },
+   {
+    "tier": "common",
+    "condition": "Overactive bladder",
+    "features": "Urgency, usually with frequency and nocturia, with or without urgency leakage.",
+    "discriminator": "Urgency is the defining symptom; the feeling of incomplete emptying does not itself prove retention.",
+    "tests": "Urinalysis and bladder diary; measure residual if impaired emptying is suspected.",
+    "expected": "No infection on urinalysis; diary may show frequent small voids.",
+    "management": "Bladder training and pelvic floor therapy; avoid starting anticholinergic treatment when significant retention is present.",
+    "disposition": "GP review in 4–6 weeks; refer to continence services or urology if persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "Recent dysuria, frequency and urgency; suprapubic discomfort may occur.",
+    "discriminator": "Acute urinary symptoms with dysuria favour infection.",
+    "tests": "Urinalysis and urine microscopy and culture when indicated.",
+    "expected": "Pyuria and growth of a urinary pathogen; nitrites may be positive.",
+    "management": "Treat symptomatic infection using an antibiotic and dose appropriate to anatomy, pregnancy status, severity and culture, guided by Australian Therapeutic Guidelines.",
+    "disposition": "GP review within 48 hours if not improving; urgent assessment for fever, flank pain or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Constipation",
+    "features": "Hard or infrequent stools, straining and a sense of incomplete bowel evacuation.",
+    "discriminator": "Faecal loading may contribute to voiding difficulty.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Hard stool or faecal loading may be found on examination.",
+    "management": "Address fluid and fibre intake where appropriate and treat faecal loading with a suitable laxative regimen.",
+    "disposition": "GP review in 1–2 weeks; urgent assessment for severe abdominal pain, vomiting or suspected obstruction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urethral stricture",
+    "features": "Weak or spraying stream, straining and progressive voiding difficulty.",
+    "discriminator": "Prior urethral injury, instrumentation or urethritis increases suspicion.",
+    "tests": "Uroflowmetry and specialist cystoscopy or urethrography.",
+    "expected": "Reduced flow and a narrowed urethral segment.",
+    "management": "Avoid repeated traumatic catheter attempts; urology determines dilation, urethrotomy or reconstruction.",
+    "disposition": "Refer to urology; ED immediately if unable to void."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelvic organ prolapse",
+    "features": "Vaginal bulge or pressure and difficulty voiding, sometimes improved by supporting the bulge.",
+    "discriminator": "A visible or palpable vaginal bulge is characteristic.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Pelvic examination shows descent of pelvic organs; residual may be elevated if voiding is impaired.",
+    "management": "Offer pelvic floor physiotherapy and discuss a pessary or surgical options according to severity and preference.",
+    "disposition": "GP review in 4–6 weeks; refer to gynaecology or urogynaecology if symptomatic or affecting emptying."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary bladder neck obstruction",
+    "features": "Hesitancy, weak stream and straining, sometimes in a younger adult.",
+    "discriminator": "Obstruction is localised to the bladder neck on specialist testing.",
+    "tests": "Specialist video-urodynamics.",
+    "expected": "High-pressure, low-flow voiding with failure of bladder neck opening.",
+    "management": "Urology-directed treatment may include an alpha blocker or bladder neck procedure.",
+    "disposition": "Refer to urology for persistent symptoms; ED if unable to void."
+   },
+   {
+    "tier": "rare",
+    "condition": "Urethral diverticulum",
+    "features": "Post-void dribbling, recurrent urinary symptoms or a tender anterior vaginal wall lump.",
+    "discriminator": "A periurethral mass or discharge expressed from the urethra is suggestive.",
+    "tests": "Pelvic MRI arranged by a specialist.",
+    "expected": "A fluid-containing sac communicating with the urethra.",
+    "management": "Specialist assessment for diverticulectomy when appropriate.",
+    "disposition": "Refer to urology or urogynaecology; expedite for recurrent infection or significant pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Detrusor-sphincter dyssynergia",
+    "features": "Voiding difficulty or intermittent stream in a person with a relevant neurological lesion.",
+    "discriminator": "The urethral sphincter contracts during a detrusor contraction.",
+    "tests": "Specialist urodynamics with sphincter assessment.",
+    "expected": "Inappropriate sphincter activity during detrusor contraction.",
+    "management": "Specialist-directed bladder drainage and treatment to protect the upper urinary tract.",
+    "disposition": "Refer to neuro-urology; expedite if recurrent infection, high residual or renal impairment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sacral nerve injury",
+    "features": "Reduced bladder sensation and difficulty initiating or completing voiding after relevant pelvic or sacral injury or surgery.",
+    "discriminator": "Sacral sensory or motor deficits in the distribution of the injury support the diagnosis.",
+    "tests": "Post-void residual and specialist neurological assessment; urodynamics when indicated.",
+    "expected": "Raised residual and, on urodynamics, impaired detrusor contraction may be found.",
+    "management": "Arrange safe bladder drainage and specialist rehabilitation; consider intermittent catheterisation if appropriate.",
+    "disposition": "Prompt neuro-urology referral; ED for new or progressive neurological deficits."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "New bladder dysfunction with saddle sensory change, leg weakness or altered bowel function, often with back pain.",
+    "discriminator": "New saddle numbness or progressive bilateral neurological symptoms are particularly concerning.",
+    "tests": "Emergency spinal MRI.",
+    "expected": "Compression of the cauda equina.",
+    "management": "Immediate ED transfer for spinal assessment and decompression when indicated.",
+    "disposition": "ED immediately; call 000 if safe transport is unavailable or the patient is severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bladder cancer",
+    "features": "Visible, often painless haematuria; urinary frequency or voiding symptoms can occur.",
+    "discriminator": "Visible haematuria, especially with a smoking history, warrants investigation.",
+    "tests": "Specialist cystoscopy and upper-tract imaging.",
+    "expected": "Bladder lesion on cystoscopy, with tissue diagnosis on biopsy.",
+    "management": "Urology-directed biopsy and treatment according to stage.",
+    "disposition": "Urgent urology referral for visible haematuria; ED for clot retention or inability to void."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Prostate cancer",
+    "features": "May be asymptomatic or present with progressive urinary symptoms; advanced disease may cause persistent bone pain.",
+    "discriminator": "A hard or nodular prostate or concerning PSA raises suspicion, but neither is diagnostic alone.",
+    "tests": "DRE and PSA after informed discussion; specialist MRI and biopsy when indicated.",
+    "expected": "Suspicious prostate lesion on MRI and malignancy on biopsy.",
+    "management": "Urology-directed investigation and treatment according to risk and patient preference.",
+    "disposition": "Refer promptly to urology for suspicious DRE or PSA; ED for new neurological deficits or acute retention."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced urinary retention",
+    "features": "New or worsening difficulty voiding after starting or increasing a medicine with anticholinergic, sympathomimetic or opioid effects.",
+    "discriminator": "A temporal relationship to the medicine and improvement after a supervised change support causation.",
+    "tests": "Medication review and post-void residual.",
+    "expected": "A relevant exposure and potentially raised residual.",
+    "management": "Review and reduce or replace the suspected medicine with the prescriber when safe; drain the bladder if acute retention occurs.",
+    "disposition": "GP review within 1–2 weeks after a medicine change; ED immediately if unable to void."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic neurogenic bladder",
+    "features": "Long-standing diabetes with reduced bladder sensation, infrequent voiding or painless incomplete emptying.",
+    "discriminator": "A large residual with reduced sensation and other diabetic neuropathy supports the diagnosis.",
+    "tests": "Post-void residual, renal function and specialist urodynamics if indicated.",
+    "expected": "Raised residual; urodynamics may show reduced sensation and detrusor underactivity.",
+    "management": "Optimise diabetes care and arrange a safe emptying plan, including intermittent catheterisation when appropriate.",
+    "disposition": "Prompt urology or continence referral if residual is substantial; urgent assessment for renal impairment or infection."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tamsulosin",
+    "dose": "400 micrograms",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if effective and tolerated",
+    "adverse": "Dizziness, postural hypotension and abnormal ejaculation; intraoperative floppy iris syndrome.",
+    "contraindications": "History of orthostatic hypotension or severe hepatic impairment.",
+    "monitoring": "Review symptoms and postural blood pressure in 2–4 weeks; advise the eye surgeon before cataract surgery.",
+    "source": "Australian Medicines Handbook: tamsulosin monograph"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Go to ED immediately if unable to pass urine, especially with a painful or swollen lower abdomen.",
+    "Go to ED immediately for new saddle numbness, leg weakness or loss of bowel control.",
+    "Seek emergency assessment for fever or rigors with flank pain, confusion, collapse or severe illness.",
+    "Seek emergency assessment for visible blood with clots and inability to void."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for visible blood in urine, recurrent infection, worsening symptoms or a substantial residual.",
+    "Seek review if dizziness or falls occur after starting a urinary medicine.",
+    "If treated for UTI, seek review within 48 hours if not improving or sooner if deteriorating."
+   ],
+   "green": [
+    "Keep a three-day bladder diary and bring a complete list of prescribed and over-the-counter medicines.",
+    "Try double voiding without straining and treat constipation.",
+    "Attend the agreed review even if symptoms improve."
+   ]
+  },
+  "pearls": [
+   "The sensation of incomplete emptying does not establish retention; measure post-void residual when indicated.",
+   "A low residual or normal anal tone does not safely exclude cauda equina syndrome when the history is concerning.",
+   "Acute painful retention needs prompt drainage; do not delay emergency assessment for outpatient imaging.",
+   "Interpret residual volume in context rather than applying a single threshold as a diagnosis.",
+   "Use the validated IPSS questions and scoring to quantify symptoms and bother; the score does not identify the cause.",
+   "Discuss PSA benefits and harms before testing; PSA may rise with benign disease or inflammation.",
+   "The existing variant differentials about headache and vertigo are unrelated to this presentation and should not guide its assessment."
+  ]
+ }
 }

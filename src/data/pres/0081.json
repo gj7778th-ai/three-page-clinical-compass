@@ -781,9 +781,435 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Constipation; gastroenteritis; dyspepsia; polypharmacy; frailty-related causes · Less common: Gallstones; peptic ulcer; renal colic; inflammatory bowel disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Appendicitis; ectopic pregnancy; mesenteric ischaemia; ruptured aneurysm; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Constipation, Gastroenteritis, Appendicitis, Diabetic Ketoacidosis",
+   "clue": "Assess hydration; migratory pain or focal RIF tenderness suggests appendicitis. Check glucose and ketones if vomiting, polyuria or polydipsia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman of reproductive potential",
+   "ddx": "Ectopic Pregnancy, PID, UTI / Pyelonephritis",
+   "clue": "Ask about pregnancy possibility, bleeding and discharge; perform urine or serum hCG when pregnancy is possible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Ectopic Pregnancy, UTI / Pyelonephritis, Appendicitis",
+   "clue": "Early pregnancy with pain or bleeding requires urgent assessment for ectopic pregnancy; use hCG and pelvic ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Abdominal Aortic Aneurysm (AAA) rupture, Mesenteric Ischaemia, Diverticulitis, Myocardial Infarction",
+   "clue": "Consider vascular causes even with atypical findings; pain out of proportion suggests mesenteric ischaemia. Obtain ECG for possible cardiac ischaemia.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupational lead exposure",
+   "ddx": "Lead poisoning or Porphyria",
+   "clue": "Ask about battery, smelting, mining or old-paint exposure; check venous blood lead for recurrent unexplained abdominal pain.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the pain begin around the navel and move to the right lower abdomen?",
+    "answers": [
+     {
+      "answer": "Yes, with worsening tenderness or loss of appetite.",
+      "pointsTo": "Appendicitis",
+      "why": "Migration is suggestive, although it may be absent."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain under the right ribs episodic, or persistent with fever?",
+    "answers": [
+     {
+      "answer": "Episodes resolve between attacks.",
+      "pointsTo": "Biliary colic",
+      "why": "Transient gallbladder obstruction can cause episodic pain."
+     },
+     {
+      "answer": "Pain persists with fever.",
+      "pointsTo": "Acute cholecystitis",
+      "why": "Persistent pain and fever suggest gallbladder inflammation."
+     }
+    ]
+   },
+   {
+    "q": "Are you vomiting, increasingly distended or unable to pass wind?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Bowel obstruction",
+      "why": "Obstruction can progress to ischaemia or perforation."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, and have you had bleeding, shoulder-tip pain or faintness?",
+    "answers": [
+     {
+      "answer": "Pregnancy is possible with pain or bleeding.",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Rupture can cause life-threatening haemorrhage."
+     }
+    ]
+   },
+   {
+    "q": "Does the pain come in waves from the flank towards the groin?",
+    "answers": [
+     {
+      "answer": "Yes, sometimes with blood in the urine.",
+      "pointsTo": "Ureteric stone",
+      "why": "Ureteric colic often causes severe intermittent pain and restlessness."
+     }
+    ]
+   },
+   {
+    "q": "Is the upper abdominal pain accompanied by sweating, breathlessness or chest discomfort?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Acute myocardial infarction",
+      "why": "Cardiac ischaemia can present as epigastric pain."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain start, was it worst immediately or gradual, and is it improving or worsening?",
+    "why": "Abrupt severe pain and progressive pain require different urgent considerations."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Where did it start, where is it worst now, and has it moved or spread to your back, shoulder, chest or groin?",
+    "why": "Location, migration and radiation guide assessment."
+   },
+   {
+    "area": "Character and severity",
+    "q": "Is it constant, burning, cramping or coming in waves? How severe is it, and have you had it before?",
+    "why": "Character and recurrence help distinguish colic, inflammation and recurrent disease."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "Does eating, movement, urination or opening your bowels change the pain? What has helped?",
+    "why": "Identifies meal-related, peritoneal, urinary and bowel patterns."
+   },
+   {
+    "area": "Vomiting and intake",
+    "q": "Have you vomited, did pain or vomiting start first, and was the vomit green or bloody? Can you keep fluids down?",
+    "why": "Assesses obstruction, bleeding and dehydration."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Any diarrhoea, constipation, black or bloody stool, bloating, or inability to pass wind?",
+    "why": "Identifies infection, bleeding and obstruction."
+   },
+   {
+    "area": "Systemic and cardiac red flags",
+    "q": "Have you had fever, shaking chills, fainting, confusion, cold sweats, chest pain or breathlessness?",
+    "why": "Detects possible sepsis, shock or cardiac disease."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Any burning, frequency, visible blood, difficulty passing urine or flank pain?",
+    "why": "Assesses infection, retention and stones."
+   },
+   {
+    "area": "Pregnancy and pelvic symptoms",
+    "q": "If pregnancy is possible, when was your last period, could you be pregnant, and is there vaginal bleeding, discharge or sudden one-sided pelvic pain?",
+    "why": "Identifies ectopic pregnancy, pelvic infection and torsion risk."
+   },
+   {
+    "area": "Relevant anatomy and sexual health",
+    "q": "If relevant, is there testicular pain or swelling, pain with sex, or a possibility of a sexually transmitted infection?",
+    "why": "Detects possible testicular torsion and pelvic infection."
+   },
+   {
+    "area": "Previous disease and procedures",
+    "q": "Have you had abdominal surgery, a hernia, ulcers, gallstones, inflammatory bowel disease, an aneurysm or an irregular heartbeat?",
+    "why": "Previous conditions and surgery alter emergency risk."
+   },
+   {
+    "area": "Medicines and alcohol",
+    "q": "What prescribed and non-prescribed medicines do you take, including anti-inflammatories, anticoagulants, opioids and diabetes medicines? How much alcohol do you drink?",
+    "why": "Identifies bleeding, constipation, metabolic and pancreatitis risks."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you travelled recently, eaten potentially contaminated food, had sick contacts or recently taken antibiotics?",
+    "why": "Guides assessment for infectious and antibiotic-associated diarrhoea."
+   },
+   {
+    "area": "Impact and chronic warning signs",
+    "q": "Is the pain affecting sleep, eating, drinking or daily activities? Have you lost weight without trying or had persistent symptoms?",
+    "why": "Assesses impact and the need to investigate chronic disease or malignancy."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine or serum hCG when pregnancy is possible",
+    "why": "Identify pregnancy in a patient with abdominal or pelvic pain.",
+    "positive": "A positive result indicates pregnancy but does not establish its location.",
+    "changes": "Pain or bleeding requires urgent assessment for ectopic pregnancy, including ultrasound and serial serum hCG as directed."
+   },
+   {
+    "test": "Urinalysis and urine culture when indicated",
+    "why": "Assess urinary symptoms or flank pain.",
+    "positive": "Blood may occur with a stone; leukocytes or nitrites may support infection.",
+    "changes": "Guide culture, treatment and imaging; urinalysis alone does not reliably exclude a stone or infection."
+   },
+   {
+    "test": "FBC, electrolytes, creatinine and CRP",
+    "why": "Assess anaemia, inflammation, dehydration and renal function when clinically indicated.",
+    "positive": "Anaemia, inflammatory changes or renal impairment may identify complications.",
+    "changes": "Guide referral, fluid management and imaging; normal results do not exclude acute surgical disease."
+   },
+   {
+    "test": "Liver tests and lipase",
+    "why": "Investigate suspected biliary disease or pancreatitis.",
+    "positive": "A cholestatic pattern suggests biliary obstruction; elevated lipase supports pancreatitis in the appropriate context.",
+    "changes": "Guide imaging and urgent hospital assessment for suspected pancreatitis or complicated biliary disease."
+   },
+   {
+    "test": "Blood glucose, ketones and venous blood gas",
+    "why": "Assess suspected diabetic ketoacidosis.",
+    "positive": "Ketonaemia and metabolic acidosis, usually with elevated glucose, support ketoacidosis.",
+    "changes": "Arrange emergency transfer; ketoacidosis can occur without marked hyperglycaemia, particularly with an SGLT2 inhibitor."
+   },
+   {
+    "test": "Lactate and blood gas",
+    "why": "Assess suspected sepsis, shock or bowel ischaemia.",
+    "positive": "Raised lactate may indicate impaired perfusion or serious illness.",
+    "changes": "Expedite resuscitation and hospital assessment; normal lactate does not exclude early mesenteric ischaemia."
+   },
+   {
+    "test": "ECG and troponin",
+    "why": "Assess possible acute coronary syndrome with epigastric pain or associated cardiac symptoms.",
+    "positive": "Ischaemic ECG changes or elevated troponin may indicate myocardial injury.",
+    "changes": "Arrange emergency cardiac assessment; a single normal test does not necessarily exclude acute coronary syndrome."
+   },
+   {
+    "test": "Targeted abdominal or pelvic ultrasound",
+    "why": "Assess suspected gallbladder disease, pelvic pathology or pregnancy of uncertain location.",
+    "positive": "May identify gallstones, gallbladder inflammation, an adnexal mass or concerning pregnancy findings.",
+    "changes": "Guide specialty assessment; an indeterminate scan does not exclude ectopic pregnancy or ovarian torsion."
+   },
+   {
+    "test": "CT abdomen and pelvis or CT angiography",
+    "why": "Hospital imaging for selected patients with suspected obstruction, perforation, appendicitis or mesenteric ischaemia.",
+    "positive": "May identify obstruction, inflammation, free gas or vascular occlusion.",
+    "changes": "Guide surgical or vascular management; do not delay transfer of an unstable patient for outpatient imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Gastroenteritis",
+    "features": "Acute cramping with diarrhoea or vomiting, sometimes after a food or contact exposure.",
+    "discriminator": "Diarrhoea with a compatible exposure and a self-limited course.",
+    "tests": "Clinical diagnosis; electrolytes and creatinine if significant dehydration or severe illness.",
+    "expected": "Dehydration may cause electrolyte abnormalities or elevated creatinine.",
+    "management": "Oral rehydration solution in small frequent sips; replace ongoing fluid losses.",
+    "disposition": "GP review within 24–48 hours if not improving; ED for severe dehydration or inability to maintain fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome",
+    "features": "Recurrent abdominal pain associated with defecation or a change in stool frequency or form.",
+    "discriminator": "Chronic recurrent pain linked to bowel habit without alarm features after appropriate assessment.",
+    "tests": "Targeted investigations, including coeliac serology when indicated.",
+    "expected": "Coeliac serology is negative in IBS; there is no positive diagnostic blood test for IBS.",
+    "management": "Discuss dietary triggers and consider dietitian-supported dietary changes; treat the predominant bowel symptom.",
+    "disposition": "GP review in 4–6 weeks; gastroenterology referral if alarm features or diagnostic uncertainty."
+   },
+   {
+    "tier": "common",
+    "condition": "Biliary colic",
+    "features": "Episodic right upper abdominal or epigastric pain, sometimes after meals, with resolution between attacks.",
+    "discriminator": "Discrete attacks with return to baseline and no persistent fever.",
+    "tests": "Right upper quadrant ultrasound and liver tests.",
+    "expected": "Ultrasound shows gallstones; liver tests may be normal between attacks.",
+    "management": "For suitable adults, paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g daily; discuss definitive gallstone treatment.",
+    "disposition": "GP review within 1 week and routine surgical referral for symptomatic gallstones; ED for persistent pain, fever or jaundice."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ureteric stone",
+    "features": "Severe intermittent flank pain radiating towards the groin, often with restlessness.",
+    "discriminator": "Loin-to-groin colic, sometimes with visible haematuria.",
+    "tests": "Urinalysis, creatinine and imaging selected for clinical circumstances, often non-contrast CT.",
+    "expected": "Urine may contain blood; CT may show a ureteric calculus and upstream dilatation.",
+    "management": "Provide analgesia; for suitable adults, paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g daily.",
+    "disposition": "Same-day assessment for severe pain; ED for fever, impaired renal function, uncontrolled pain or vomiting. GP review within 48 hours if managed at home."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute cholecystitis",
+    "features": "Persistent right upper quadrant pain with tenderness, often fever and nausea.",
+    "discriminator": "Sustained pain and a positive Murphy sign support gallbladder inflammation.",
+    "tests": "FBC, liver tests and right upper quadrant ultrasound.",
+    "expected": "Leukocytosis and ultrasound showing gallstones with gallbladder wall thickening or pericholecystic fluid.",
+    "management": "Provide analgesia, keep nil by mouth if surgery is likely, and arrange hospital-directed fluids and antibiotics.",
+    "disposition": "Same-day ED transfer for surgical assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ovarian torsion",
+    "features": "Sudden unilateral pelvic pain, often with nausea or vomiting.",
+    "discriminator": "Abrupt one-sided pain, sometimes with a known ovarian mass; pain may be intermittent.",
+    "tests": "Pregnancy test and urgent pelvic ultrasound.",
+    "expected": "Ultrasound may show an enlarged ovary or mass; preserved Doppler flow does not exclude torsion.",
+    "management": "Provide analgesia and keep nil by mouth pending urgent gynaecological assessment.",
+    "disposition": "Immediate ED and gynaecology assessment; do not delay referral for outpatient imaging."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute intermittent porphyria",
+    "features": "Recurrent severe abdominal pain with possible neuropathy, psychiatric symptoms or dark urine.",
+    "discriminator": "Neurovisceral symptoms or a relevant family history during an attack.",
+    "tests": "Urine porphobilinogen during symptoms, with specialist advice.",
+    "expected": "Urine porphobilinogen is substantially elevated during an acute attack.",
+    "management": "Review possible drug triggers and arrange specialist-directed treatment; check medicine safety before prescribing.",
+    "disposition": "Urgent ED and metabolic or specialist assessment for a suspected acute attack."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Appendicitis",
+    "features": "Progressive abdominal pain, often migrating to the right lower quadrant, with anorexia or nausea.",
+    "discriminator": "Migratory pain followed by localised progressive tenderness; migration may be absent.",
+    "tests": "FBC and CRP; ultrasound or CT as clinically indicated.",
+    "expected": "Inflammatory markers may be elevated; imaging may show an enlarged inflamed appendix.",
+    "management": "Provide analgesia and keep nil by mouth if surgery is likely; arrange surgical assessment.",
+    "disposition": "Same-day ED and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Lower abdominal pain with possible vaginal bleeding, shoulder-tip pain or collapse.",
+    "discriminator": "Pregnancy with pain or bleeding and no confirmed intrauterine pregnancy.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound; serial serum hCG when indicated.",
+    "expected": "Positive hCG with an adnexal pregnancy or pregnancy of uncertain location; free pelvic fluid may indicate bleeding.",
+    "management": "Arrange urgent gynaecological care; resuscitation and definitive treatment are hospital-directed.",
+    "disposition": "Immediate ED and gynaecology assessment; call 000 for collapse or shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ruptured abdominal aortic aneurysm",
+    "features": "Sudden abdominal or back pain, syncope or shock, particularly in an older patient.",
+    "discriminator": "Known aneurysm or severe abdominal or back pain with circulatory compromise; a pulsatile mass may be absent.",
+    "tests": "Emergency bedside ultrasound or CT angiography in hospital if stable enough.",
+    "expected": "Ultrasound may show an aneurysm; CT may show aneurysm rupture and retroperitoneal blood.",
+    "management": "Call 000, monitor circulation and arrange immediate vascular care; do not delay transfer for imaging.",
+    "disposition": "Immediate ambulance transfer to ED with vascular surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute mesenteric ischaemia",
+    "features": "Severe abdominal pain that may initially be disproportionate to examination findings.",
+    "discriminator": "Severe unexplained pain, especially with atrial fibrillation or vascular disease.",
+    "tests": "Urgent CT angiography in hospital; blood gas and lactate for severity assessment.",
+    "expected": "CT angiography may show vascular occlusion or bowel ischaemia; lactate may be normal early.",
+    "management": "Keep nil by mouth and arrange immediate hospital resuscitation and surgical assessment.",
+    "disposition": "Immediate ED transfer; call 000 if severely unwell or unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bowel obstruction",
+    "features": "Colicky pain, vomiting, distension and reduced passage of stool or flatus.",
+    "discriminator": "Progressive distension and vomiting, particularly after abdominal surgery or with a hernia.",
+    "tests": "Electrolytes and creatinine; hospital imaging, often CT.",
+    "expected": "CT may show dilated bowel and a transition point; blood tests may show dehydration or renal impairment.",
+    "management": "Keep nil by mouth; hospital-directed fluids, decompression when indicated and surgical review.",
+    "disposition": "Same-day ED and surgical assessment; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perforated peptic ulcer",
+    "features": "Sudden severe upper abdominal pain with possible generalised rigidity.",
+    "discriminator": "Abrupt pain and peritoneal signs, with possible ulcer or anti-inflammatory exposure.",
+    "tests": "Emergency imaging for free gas, often CT; erect chest X-ray may be used initially.",
+    "expected": "Free intraperitoneal gas may be visible; its absence on chest X-ray does not exclude perforation.",
+    "management": "Keep nil by mouth and arrange urgent surgical care and hospital resuscitation.",
+    "disposition": "Immediate ambulance transfer to ED and surgical assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute myocardial infarction",
+    "features": "Epigastric discomfort with possible sweating, nausea, breathlessness or chest discomfort.",
+    "discriminator": "Upper abdominal discomfort with autonomic or exertional symptoms, particularly with cardiovascular risk factors.",
+    "tests": "Urgent 12-lead ECG and serial troponin in hospital.",
+    "expected": "Ischaemic ECG changes and a rise or fall in troponin may be present.",
+    "management": "Arrange emergency cardiac assessment and monitor while awaiting ambulance; hospital-directed reperfusion or other acute coronary treatment.",
+    "disposition": "Call 000 for suspected acute myocardial infarction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Abdominal pain, vomiting, thirst, polyuria and possible deep breathing in a person with diabetes.",
+    "discriminator": "Abdominal pain with ketonaemia and metabolic acidosis; glucose may be less elevated with an SGLT2 inhibitor.",
+    "tests": "Capillary glucose and blood ketones; venous blood gas, electrolytes and creatinine.",
+    "expected": "Elevated ketones and metabolic acidosis, usually with hyperglycaemia.",
+    "management": "Arrange emergency transfer for hospital-directed intravenous fluids, insulin and electrolyte management.",
+    "disposition": "Immediate ED transfer; call 000 if severely unwell or unstable."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "Adults weighing 50 kg or more: 500 mg–1 g; maximum 4 g in 24 hours.",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while the cause is assessed",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in significant liver disease or low body weight.",
+    "monitoring": "Total daily intake from all products and response to pain.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   },
+   {
+    "drug": "oral rehydration solution",
+    "route": "oral",
+    "frequency": "Small frequent sips as tolerated",
+    "duration": "While fluid losses continue",
+    "adverse": "Vomiting may limit intake.",
+    "monitoring": "Urine output, thirst and ability to retain fluids.",
+    "source": "Royal Children's Hospital Melbourne: gastroenteritis clinical practice guideline"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, sudden severe pain, a rigid abdomen, or severe pain with pregnancy and bleeding or faintness.",
+    "Seek emergency assessment now for vomiting blood, black stools with weakness, severe pain with fever or jaundice, or a very unwell child.",
+    "Seek emergency assessment for a swollen abdomen with persistent vomiting and inability to pass wind, or sudden testicular or one-sided pelvic pain."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening or localising pain, new fever, persistent vomiting, reduced urine output or inability to maintain fluids.",
+    "If the diagnosis is unclear but home care is appropriate, book review within 24–48 hours or sooner if symptoms worsen."
+   ],
+   "green": [
+    "For mild symptoms after assessment, drink fluids as tolerated, use agreed analgesia and monitor pain and bowel habit.",
+    "Keep the planned review and seek earlier care if symptoms change or do not improve."
+   ]
+  },
+  "pearls": [
+   "Give appropriate analgesia while assessing abdominal pain; it should not delay emergency referral.",
+   "A reassuring early examination or normal inflammatory markers do not exclude evolving surgical disease.",
+   "Offer pregnancy testing based on reproductive anatomy and pregnancy possibility, not gender identity; a positive test does not establish pregnancy location.",
+   "A low appendicitis score alone should not determine discharge when clinical concern persists.",
+   "Bowel cancer screening is for eligible asymptomatic people; investigate concerning symptoms rather than relying on a screening test.",
+   "In older or frail patients, serious disease may present without typical pain, fever or peritoneal signs."
+  ]
+ }
 }

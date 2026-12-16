@@ -790,6 +790,490 @@
  "number": 951,
  "presentation": "I want a sexual health check-up.",
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Syphilis, Chlamydia, Ectopic pregnancy",
+   "clue": "Urgently coordinate suspected or confirmed syphilis in pregnancy; pain or bleeding with possible pregnancy needs urgent ectopic assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Gonorrhoea, Lymphogranuloma venereum, Acute HIV infection",
+   "clue": "Ask about exposed sites; offer rectal and pharyngeal testing as indicated and assess painful proctitis promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Acute HIV infection",
+   "clue": "Ask about shared equipment and offer HIV, hepatitis B and hepatitis C assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Syphilis",
+   "clue": "Use local outbreak guidance and arrange timely specimen transport, results and treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Genital herpes",
+   "clue": "Consider perinatal and other exposures; if abuse is suspected, arrange specialist assessment and follow local safeguarding requirements.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the most recent exposure, and what happened?",
+    "answers": [
+     {
+      "answer": "Potential substantial HIV exposure within 72 hours",
+      "pointsTo": "HIV exposure requiring PEP assessment",
+      "why": "PEP is time-critical; do not wait for test results."
+     },
+     {
+      "answer": "Pregnancy-risk intercourse within 5 days",
+      "pointsTo": "Emergency contraception",
+      "why": "Options depend on timing and eligibility."
+     }
+    ]
+   },
+   {
+    "q": "Has a partner been diagnosed with an STI?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Infection-specific contact management",
+      "why": "The organism and last contact determine testing and possible presumptive treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had pelvic pain, abnormal bleeding or a possible pregnancy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "PID or ectopic pregnancy",
+      "why": "Both require prompt assessment; ectopic pregnancy can cause life-threatening bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed sores, a rash or flu-like symptoms?",
+    "answers": [
+     {
+      "answer": "Painless ulcer or rash involving palms or soles",
+      "pointsTo": "Syphilis",
+      "why": "Early or secondary syphilis can present this way."
+     },
+     {
+      "answer": "Fever, rash and sore throat after a recent exposure",
+      "pointsTo": "HIV",
+      "why": "Acute HIV may resemble a viral illness and early testing can be negative."
+     }
+    ]
+   },
+   {
+    "q": "Have you had rectal pain, bleeding, discharge or urgency after receptive anal sex?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lymphogranuloma venereum",
+      "why": "Painful proctitis or tenesmus warrants rectal testing and assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agenda",
+    "q": "What prompted the check today, and are there specific infections or exposures you are worried about?",
+    "why": "Distinguishes routine screening from a known exposure or symptom."
+   },
+   {
+    "area": "Privacy",
+    "q": "Is it safe to discuss sexual health here, and how may we contact you with results?",
+    "why": "Supports confidentiality and reliable follow-up."
+   },
+   {
+    "area": "Timing",
+    "q": "When was your last sexual contact, last STI test and any earlier exposure you are concerned about?",
+    "why": "Identifies prevention windows and when repeat testing is needed."
+   },
+   {
+    "area": "Anatomy and practices",
+    "q": "Which body sites were involved in oral, vaginal or anal sex, and were you receptive, insertive or both? Were toys shared?",
+    "why": "Selects the sites to sample without assuming anatomy from identity."
+   },
+   {
+    "area": "Partners",
+    "q": "Have you had new or multiple partners, or has a partner been diagnosed with an STI? When did you last have contact with them?",
+    "why": "Guides contact management and testing."
+   },
+   {
+    "area": "Protection and HIV prevention",
+    "q": "Were condoms or other barriers used, did any break, and are you or your partner using PrEP or HIV treatment?",
+    "why": "Assesses exposure and the need for urgent PEP advice."
+   },
+   {
+    "area": "Discharge and urinary symptoms",
+    "q": "Any new genital discharge, odour, itch or burning when passing urine? When did it start?",
+    "why": "Distinguishes screening from urethritis, cervicitis or vaginal syndromes."
+   },
+   {
+    "area": "Skin and systemic symptoms",
+    "q": "Any genital or oral sores, blisters, lumps, rash, fever, sore throat or swollen glands since an exposure?",
+    "why": "Identifies lesions and systemic illness requiring targeted testing."
+   },
+   {
+    "area": "Pelvic and scrotal symptoms",
+    "q": "Any pelvic or lower abdominal pain, pain during sex, abnormal bleeding, or sudden or persistent testicular pain or swelling?",
+    "why": "Identifies PID, ectopic pregnancy or possible torsion."
+   },
+   {
+    "area": "Rectal symptoms",
+    "q": "Any rectal pain, bleeding, discharge or feeling of needing to open your bowels without relief?",
+    "why": "Identifies proctitis and the need for rectal assessment."
+   },
+   {
+    "area": "Pregnancy and contraception",
+    "q": "Could pregnancy occur, when was your last period, and would you like contraception or emergency contraception?",
+    "why": "Guides pregnancy testing and time-critical prevention."
+   },
+   {
+    "area": "Previous care",
+    "q": "Have you had an STI before, recent antibiotics, relevant allergies, or hepatitis B, HPV or mpox vaccination?",
+    "why": "Helps interpret results and plan treatment and prevention."
+   },
+   {
+    "area": "Blood exposure",
+    "q": "Have you shared injecting equipment or had any other blood exposure, non-sterile procedure or overseas exposure?",
+    "why": "Guides HIV and viral hepatitis testing."
+   },
+   {
+    "area": "Consent and impact",
+    "q": "Was all sexual contact wanted, do you feel safe now, and are symptoms or worries affecting sex, sleep or daily life?",
+    "why": "Identifies safeguarding needs, distress and functional impact."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Chlamydia and gonorrhoea NAAT at exposed sites",
+    "why": "Many infections are asymptomatic; urine alone does not assess rectal or pharyngeal infection.",
+    "positive": "Organism-specific NAAT detected at a sampled site.",
+    "changes": "Treat the identified infection, arrange partner management and retesting; obtain gonorrhoea culture where possible."
+   },
+   {
+    "test": "Gonorrhoea culture from affected site",
+    "why": "Supports antimicrobial susceptibility testing.",
+    "positive": "Neisseria gonorrhoeae grows in culture.",
+    "changes": "Use susceptibility and local guidance to direct treatment; do not delay necessary treatment for culture."
+   },
+   {
+    "test": "Laboratory HIV antigen/antibody test",
+    "why": "Screens for HIV after exposure, including asymptomatic infection.",
+    "positive": "Reactive screen confirmed through the laboratory algorithm.",
+    "changes": "Arrange urgent HIV specialist linkage; consider HIV RNA with specialist advice if acute infection is suspected despite an early negative test."
+   },
+   {
+    "test": "Syphilis serology with quantitative RPR",
+    "why": "Detects possible syphilis and provides a baseline for follow-up.",
+    "positive": "Reactive treponemal test with RPR interpreted alongside previous results and treatment.",
+    "changes": "Stage and treat infection, arrange partner tracing and monitor RPR; urgent specialist care in pregnancy or neurological, ocular or otic disease."
+   },
+   {
+    "test": "Lesion swab for HSV PCR and syphilis PCR where available",
+    "why": "A fresh ulcer can provide direct evidence of its cause.",
+    "positive": "HSV or Treponema pallidum DNA detected.",
+    "changes": "Directs infection-specific treatment and follow-up; negative results do not exclude every cause of an ulcer."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Pregnancy changes investigation and treatment of pelvic pain and reproductive risk.",
+    "positive": "Urine or serum hCG detected.",
+    "changes": "Assess urgently for ectopic pregnancy if pain or bleeding; a very early negative urine test is not definitive."
+   },
+   {
+    "test": "HBsAg, anti-HBs and anti-HBc; HCV antibody with reflex RNA when indicated",
+    "why": "Assesses hepatitis B status and hepatitis C after relevant sexual or blood exposures.",
+    "positive": "HBsAg indicates hepatitis B infection; HCV RNA detected indicates current hepatitis C.",
+    "changes": "Link infection to appropriate care; offer hepatitis B vaccination if susceptible."
+   },
+   {
+    "test": "Targeted vaginal testing and Mycoplasma genitalium NAAT",
+    "why": "Investigates symptoms or indicated contacts rather than adding low-value tests to every screen.",
+    "positive": "Trichomonas NAAT detected, or M. genitalium NAAT detected with resistance information where available.",
+    "changes": "Give organism-specific treatment and partner advice; use resistance-guided care for M. genitalium."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "No infection; preventive care request",
+    "features": "Well person requesting a check without symptoms or known infected contact.",
+    "discriminator": "The request is preventive; absence of symptoms does not itself exclude infection.",
+    "tests": "Exposure-based site-specific NAAT and blood tests as agreed; repeat after relevant window periods.",
+    "expected": "Selected tests are negative after appropriate window periods.",
+    "management": "No empirical antibiotics; discuss condoms, vaccination, contraception and HIV prevention as relevant.",
+    "disposition": "GP results review in about 1 week; arrange any window-period repeats."
+   },
+   {
+    "tier": "common",
+    "condition": "Chlamydia",
+    "features": "Often asymptomatic; may cause mucopurulent discharge, dysuria or postcoital bleeding.",
+    "discriminator": "A positive NAAT at an exposed site identifies infection even without symptoms.",
+    "tests": "Chlamydia NAAT from exposed vaginal, urethral, rectal or pharyngeal sites.",
+    "expected": "Chlamydia trachomatis detected.",
+    "management": "Doxycycline 100 mg orally twice daily for 7 days; in pregnancy, azithromycin 1 g orally once. Arrange partner treatment.",
+    "disposition": "Review results and treatment with GP; retest at 3 months. In pregnancy, test of cure at least 4 weeks after treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Gonorrhoea",
+    "features": "Often asymptomatic at the throat or rectum; can cause purulent urethral or cervical discharge.",
+    "discriminator": "Site-specific NAAT and culture identify infection and inform susceptibility.",
+    "tests": "Gonorrhoea NAAT at exposed sites; collect culture before treatment where possible.",
+    "expected": "Neisseria gonorrhoeae detected by NAAT or grown on culture.",
+    "management": "Ceftriaxone 500 mg IM once plus azithromycin 1 g orally once; for pharyngeal infection use azithromycin 2 g once. Check current local resistance guidance.",
+    "disposition": "GP or sexual health follow-up for site-specific test of cure at 2 weeks and retest at 3 months; manage partners."
+   },
+   {
+    "tier": "common",
+    "condition": "Genital herpes",
+    "features": "Painful grouped vesicles or shallow ulcers; a first episode may include dysuria and tender nodes.",
+    "discriminator": "Fresh vesicles or ulcers are suitable for HSV PCR.",
+    "tests": "HSV PCR swab of a fresh lesion.",
+    "expected": "HSV DNA detected.",
+    "management": "First episode: valaciclovir 500 mg orally twice daily for 5–10 days; extend if lesions have not healed.",
+    "disposition": "GP review of pain, urination and healing; same-day assessment for urinary retention or severe illness. Seek specialist advice in pregnancy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Trichomoniasis",
+    "features": "May cause vaginal discharge, irritation and dysuria; infection can be asymptomatic.",
+    "discriminator": "Consider with compatible symptoms or relevant local prevalence rather than routine universal screening.",
+    "tests": "Trichomonas vaginalis NAAT on an appropriate sample.",
+    "expected": "Trichomonas vaginalis detected.",
+    "management": "Metronidazole 400 mg orally twice daily for 7 days; arrange partner treatment and infection-specific abstinence advice.",
+    "disposition": "GP review of result and treatment; reassess persistent symptoms or possible reinfection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mycoplasma genitalium in persistent urethritis or cervicitis",
+    "features": "Persistent or recurrent urethral discharge, dysuria or cervicitis.",
+    "discriminator": "Test in an indicated persistent syndrome or relevant contact, not as routine asymptomatic screening.",
+    "tests": "M. genitalium NAAT with resistance testing where available.",
+    "expected": "M. genitalium detected, with resistance result if available.",
+    "management": "Use resistance-guided treatment under current Australian STI guidance; avoid repeated blind antibiotics.",
+    "disposition": "GP review of results and response; seek sexual health advice for resistance or persistent infection."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lymphogranuloma venereum",
+    "features": "Painful proctitis with rectal discharge, bleeding or tenesmus; may cause inguinal lymphadenopathy.",
+    "discriminator": "Severe proctitis after receptive anal exposure or a compatible rectal chlamydia result raises suspicion.",
+    "tests": "Rectal chlamydia NAAT and LGV-specific testing where available.",
+    "expected": "Chlamydia trachomatis detected, with LGV strain confirmed where testing is available.",
+    "management": "Doxycycline 100 mg orally twice daily for 21 days; arrange partner management and specialist advice.",
+    "disposition": "Prompt sexual health referral; GP review of treatment tolerance and symptom resolution."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pelvic inflammatory disease",
+    "features": "Pelvic pain, dyspareunia or abnormal bleeding with cervical motion, uterine or adnexal tenderness.",
+    "discriminator": "A clinical syndrome: negative cervical NAAT or normal ultrasound does not exclude PID.",
+    "tests": "Pregnancy test and chlamydia/gonorrhoea NAAT; pelvic ultrasound if abscess or alternative pathology is suspected.",
+    "expected": "NAAT may detect chlamydia or gonorrhoea; ultrasound may show an adnexal collection if abscess is present.",
+    "management": "For mild–moderate PID: ceftriaxone 500 mg IM once plus doxycycline 100 mg orally twice daily and metronidazole 400 mg orally twice daily, both for 14 days.",
+    "disposition": "Review within 48–72 hours; ED or hospital assessment for pregnancy, severe illness, suspected abscess, inability to tolerate treatment or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Pelvic pain or vaginal bleeding with possible pregnancy; collapse or shoulder-tip pain suggests bleeding.",
+    "discriminator": "Pregnancy risk with pain or bleeding requires urgent assessment even during an STI check.",
+    "tests": "Pregnancy test, serum hCG and urgent pelvic ultrasound as clinically indicated.",
+    "expected": "Positive hCG with an extrauterine pregnancy on ultrasound, or a pregnancy of unknown location requiring serial assessment.",
+    "management": "Urgent emergency and gynaecology assessment; resuscitate and call 000 if unstable.",
+    "disposition": "ED immediately; emergency ambulance for collapse, shock or severe bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Syphilis",
+    "features": "Painless indurated ulcer in primary infection; later rash may involve palms and soles.",
+    "discriminator": "Pregnancy or neurological, ocular or hearing symptoms make assessment especially urgent.",
+    "tests": "Treponemal serology and quantitative RPR; lesion syphilis PCR where available.",
+    "expected": "Reactive serology interpreted against past treatment and RPR titre, or T. pallidum detected from a lesion.",
+    "management": "Early syphilis without neurological, ocular or otic involvement: benzathine benzylpenicillin 2.4 million units deep IM once. Stage before treatment; seek specialist advice for pregnancy or complicated disease.",
+    "disposition": "Prompt sexual health follow-up and partner tracing; urgent obstetric/infectious diseases care in pregnancy and urgent specialist assessment for neurological, ocular or otic symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute HIV infection",
+    "features": "Fever, rash, sore throat or lymphadenopathy after a recent exposure may resemble a viral illness.",
+    "discriminator": "Recent exposure with a compatible illness warrants testing even if an early antibody-based result is negative.",
+    "tests": "Laboratory HIV antigen/antibody test; HIV RNA with specialist advice if acute infection is suspected.",
+    "expected": "Reactive Ag/Ab confirmed by the laboratory algorithm, or HIV RNA detected during early infection.",
+    "management": "Arrange urgent specialist linkage for confirmatory assessment and antiretroviral treatment; do not start PrEP alone when acute HIV is suspected.",
+    "disposition": "Same-day sexual health or infectious diseases advice when acute HIV is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bacterial vaginosis",
+    "features": "Thin vaginal discharge and fishy odour, sometimes more noticeable after sex.",
+    "discriminator": "Vaginal pH above 4.5 and clue cells support BV; it is not necessarily an STI.",
+    "tests": "Vaginal pH and microscopy when indicated.",
+    "expected": "Raised vaginal pH and clue cells on microscopy.",
+    "management": "For symptomatic BV, metronidazole 400 mg orally twice daily for 7 days.",
+    "disposition": "GP review if symptoms persist or recur."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia; 14 days as part of PID treatment; 21 days for LGV",
+    "adverse": "Nausea, oesophagitis and photosensitivity.",
+    "contraindications": "Pregnancy and tetracycline allergy.",
+    "monitoring": "Adherence and tolerance; separate from iron, calcium and antacids.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "1 g; 2 g for pharyngeal gonorrhoea with ceftriaxone",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose",
+    "adverse": "Nausea, diarrhoea and rare QT prolongation; 2 g commonly causes nausea.",
+    "contraindications": "Macrolide allergy; assess significant QT risk.",
+    "monitoring": "Vomiting after dosing and treatment response; pregnancy chlamydia test of cure.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "ceftriaxone",
+    "dose": "500 mg",
+    "route": "intramuscular",
+    "frequency": "once",
+    "duration": "single dose for uncomplicated gonorrhoea or as part of the stated PID regimen",
+    "adverse": "Injection pain, rash, diarrhoea and rare anaphylaxis.",
+    "contraindications": "Cephalosporin anaphylaxis; assess severe immediate beta-lactam allergy.",
+    "monitoring": "Allergy, gonorrhoea culture and susceptibility, and test-of-cure results.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "metronidazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "14 days as part of PID treatment; 7 days for symptomatic BV or trichomoniasis",
+    "adverse": "Metallic taste, nausea and diarrhoea.",
+    "contraindications": "Hypersensitivity; review dosing in severe hepatic impairment.",
+    "monitoring": "Adherence and tolerance; monitor INR if taking warfarin.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "valaciclovir",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5–10 days for first-episode genital herpes; extend if lesions have not healed",
+    "adverse": "Headache and nausea; uncommon renal injury or confusion.",
+    "contraindications": "Aciclovir or valaciclovir hypersensitivity; adjust dose in renal impairment.",
+    "monitoring": "Healing, urination and renal function if at risk.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "benzathine benzylpenicillin",
+    "dose": "2.4 million units",
+    "route": "deep intramuscular",
+    "frequency": "once for early syphilis; weekly for late latent syphilis or syphilis of unknown duration",
+    "duration": "one dose for early syphilis; three weekly doses for late latent or unknown duration",
+    "adverse": "Injection pain, allergy and Jarisch–Herxheimer reaction.",
+    "contraindications": "Immediate penicillin allergy requires specialist management; never give intravenously.",
+    "monitoring": "Confirm formulation and stage; monitor quantitative RPR and dose dates. Pregnancy requires urgent specialist coordination.",
+    "source": "Australian STI Management Guidelines; AMH"
+   },
+   {
+    "drug": "tenofovir disoproxil fumarate/emtricitabine",
+    "dose": "300 mg/200 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "28 days as the backbone of a PEP regimen; ongoing for daily PrEP when indicated",
+    "adverse": "Gastrointestinal upset, headache, renal toxicity and small bone-density reduction.",
+    "contraindications": "Known or suspected acute HIV for PrEP alone; standard PrEP is generally unsuitable with eGFR below 60 mL/min/1.73 m².",
+    "monitoring": "HIV, renal function and hepatitis B status; follow the relevant PEP or PrEP protocol.",
+    "source": "ASHM Australian HIV PEP and PrEP Guidelines; AMH"
+   },
+   {
+    "drug": "dolutegravir",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "28 days with tenofovir disoproxil fumarate/emtricitabine when a three-drug PEP regimen is indicated",
+    "adverse": "Headache, insomnia, nausea and a small creatinine rise without reduced filtration.",
+    "contraindications": "Dofetilide coadministration; check major interactions.",
+    "monitoring": "Adherence, interactions and protocol-directed HIV testing; separate from polyvalent-cation antacids.",
+    "source": "ASHM Australian HIV PEP Guidelines; AMH"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, severe bleeding or severe deterioration.",
+    "Attend ED immediately for sudden severe testicular pain or severe pelvic pain, especially with possible pregnancy.",
+    "Seek immediate PEP assessment after a potential substantial HIV exposure within 72 hours; do not wait for results."
+   ],
+   "amber": [
+    "Seek same-day care for fever with pelvic pain, inability to urinate, or new eye, hearing or neurological symptoms.",
+    "Seek urgent advice after a recent sexual assault or pregnancy-risk intercourse; prevention and forensic options are time-sensitive.",
+    "Return for new ulcers, rash, discharge or flu-like illness after exposure, even if an early test was negative."
+   ],
+   "green": [
+    "Agree on a safe way to receive results and contact the practice if they have not arrived by the agreed date.",
+    "Complete treatment, follow infection-specific abstinence advice and help partners access care.",
+    "Attend planned window-period repeats, test of cure or reinfection testing as advised."
+   ]
+  },
+  "pearls": [
+   "Most STIs can be asymptomatic; select tests by exposure and anatomy, not identity.",
+   "A negative early test is not a universal all-clear: explain the tests performed and their window periods.",
+   "Asymptomatic screening usually does not require a genital examination or empirical antibiotics.",
+   "Collect gonorrhoea culture before antibiotics where possible, without delaying necessary treatment.",
+   "PEP, emergency contraception and assault support should not wait for STI results.",
+   "Track results, notify according to jurisdictional law and arrange confidential partner management."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Syphilis, Chlamydia, Ectopic pregnancy",
+    "clue": "Urgently coordinate suspected or confirmed syphilis in pregnancy; pain or bleeding with possible pregnancy needs urgent ectopic assessment."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Gonorrhoea, Lymphogranuloma venereum, Acute HIV infection",
+    "clue": "Ask about exposed sites; offer rectal and pharyngeal testing as indicated and assess painful proctitis promptly."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Acute HIV infection",
+    "clue": "Ask about shared equipment and offer HIV, hepatitis B and hepatitis C assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Syphilis",
+    "clue": "Use local outbreak guidance and arrange timely specimen transport, results and treatment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Genital herpes",
+    "clue": "Consider perinatal and other exposures; if abuse is suspected, arrange specialist assessment and follow local safeguarding requirements."
+   }
+  ]
+ }
 }

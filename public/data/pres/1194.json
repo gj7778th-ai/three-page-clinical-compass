@@ -800,9 +800,426 @@
    "variant": "Person with severe persistent mental illness without depot medication",
    "presentation": "29-year-old man with schizophrenia displaced from boarding house fire; overdue for paliperidone palmitate depot injection by 2 weeks; exhibits paranoid ideation and auditory hallucinations.",
    "focus": "De-escalate in a low-stimulus room; collaborate with local Community Mental Health Crisis Team; safely administer overdue antipsychotic depot; arrange supported transitional psychiatric housing."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Acute Waterborne or Foodborne Gastroenteritis (Evacuation Centre Outbreak)",
+   "clue": "Poor feeding, lethargy or fewer wet nappies can signal dehydration; fever under 3 months needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Exacerbation of Pre-Existing Chronic Disease (Asthma / COPD / Heart Failure)",
+   "clue": "Smoke exposure and a lost spacer can precipitate asthma; assess work of breathing and restore age-appropriate inhaler access.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Domestic and Family Violence Escapement precipitated by Disaster",
+   "clue": "Ask privately about safety and provide confidential, patient-led support; arrange maternity continuity.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Environmental Immersion Foot (Trench Foot) with Secondary Necrosis, Acute Disaster Displacement with Medication Interruption",
+   "clue": "Check feet, mobility aids and the verified medicine regimen; sensory impairment may mask injury.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Systemic Zoonosis / Flood Sepsis (Leptospirosis / Aeromonas / Melioidosis)",
+   "clue": "Ask about tropical soil, freshwater and animal exposure; arrange timely testing and transfer when clinically indicated.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which essential medicines or treatments have you missed, and when was the last dose?",
+    "answers": [
+     {
+      "answer": "Insulin, an anticonvulsant, opioid agonist treatment or dialysis has been interrupted",
+      "pointsTo": "Acute Disaster Displacement with Medication Interruption",
+      "why": "Time-critical interruption requires same-day verification and a continuity plan."
+     }
+    ]
+   },
+   {
+    "q": "After a wound or floodwater exposure, is pain or redness rapidly worsening?",
+    "answers": [
+     {
+      "answer": "Severe pain, rapidly spreading swelling, purple skin or blisters",
+      "pointsTo": "Necrotising Soft Tissue Infection",
+      "why": "These features require immediate emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had vomiting or abdominal pain after missing insulin?",
+    "answers": [
+     {
+      "answer": "Yes, especially with thirst, rapid breathing or drowsiness",
+      "pointsTo": "Diabetic Ketoacidosis",
+      "why": "Check glucose and blood ketones immediately; do not assume gastroenteritis."
+     }
+    ]
+   },
+   {
+    "q": "Is itching worse at night, and is anyone sharing your sleeping space also itchy?",
+    "answers": [
+     {
+      "answer": "Yes, with finger-web or wrist lesions",
+      "pointsTo": "Shelter-Acquired Parasitic Infestation (Scabies / Pediculosis)",
+      "why": "Nocturnal itch, burrows and affected close contacts support scabies."
+     }
+    ]
+   },
+   {
+    "q": "Have you suddenly stopped or reduced regular alcohol or sedatives?",
+    "answers": [
+     {
+      "answer": "Yes, with tremor, sweating or hallucinations",
+      "pointsTo": "Substance Withdrawal Syndromes (Alcohol / Opioids / Benzodiazepines)",
+      "why": "Alcohol or benzodiazepine withdrawal can progress to seizures or delirium."
+     }
+    ]
+   },
+   {
+    "q": "Is it safe to talk privately about why you left and how we can contact you?",
+    "answers": [
+     {
+      "answer": "A partner or family member has threatened or hurt me",
+      "pointsTo": "Domestic and Family Violence Escapement precipitated by Disaster",
+      "why": "A private, patient-led safety and contact plan is needed."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Displacement and immediate safety",
+    "q": "When and how did you lose your accommodation, and are you safe where you are now?",
+    "why": "Establishes exposure, urgency and immediate danger."
+   },
+   {
+    "area": "Shelter and basic needs",
+    "q": "Where will you sleep tonight, and can you access drinking water, food, toilets, dry clothing and a safe place to wash?",
+    "why": "Identifies needs requiring same-day practical assistance."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines were lost or damaged, what doses do you usually take, and when did you last take each one?",
+    "why": "Prioritises time-critical interruptions and safe reconciliation."
+   },
+   {
+    "area": "Treatment and equipment",
+    "q": "Have you missed dialysis, injections or supervised dosing, or lost glucose-testing supplies, inhalers, a spacer, CPAP or mobility equipment?",
+    "why": "Identifies urgent treatment and equipment gaps."
+   },
+   {
+    "area": "Records and access",
+    "q": "Who is your usual GP and pharmacist, and can we contact them or check your records with your permission? Do cost, transport, identification or phone access prevent care?",
+    "why": "Helps verify treatment and remove access barriers."
+   },
+   {
+    "area": "Storage and food",
+    "q": "Can you keep medicines secure and at their recommended temperature, and do you have reliable meals?",
+    "why": "Supports safe treatment, especially for insulin users."
+   },
+   {
+    "area": "Injury and exposure",
+    "q": "Were you cut, burned, bitten, exposed to smoke or chemicals, or immersed in floodwater? When did this happen?",
+    "why": "Directs examination, wound care and exposure-specific assessment."
+   },
+   {
+    "area": "Skin and feet",
+    "q": "Have you noticed increasing wound pain, redness, swelling or blisters, or numb or painful feet after being wet for a long time?",
+    "why": "Distinguishes local infection, severe soft tissue infection and immersion injury."
+   },
+   {
+    "area": "Shelter infection",
+    "q": "Have you or close contacts developed night-time itching, vomiting or diarrhoea, and when did it start?",
+    "why": "Identifies scabies or a possible shelter outbreak."
+   },
+   {
+    "area": "Breathing and chronic disease",
+    "q": "Have smoke, mould or missed treatment caused wheeze, breathlessness or other changes from your usual health?",
+    "why": "Identifies an acute exacerbation and its trigger."
+   },
+   {
+    "area": "Diabetes red flags",
+    "q": "If you use insulin, have you had thirst, frequent urination, vomiting, abdominal pain or rapid breathing, and can you check glucose and ketones?",
+    "why": "Identifies possible ketoacidosis and access to testing."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "What alcohol, sedatives or opioids do you normally use, when did you last use them, and have you ever had withdrawal seizures or delirium?",
+    "why": "Assesses withdrawal severity and need for supervised care."
+   },
+   {
+    "area": "Distress and self-harm",
+    "q": "How are you sleeping and coping, and have you had thoughts of ending your life or harming yourself?",
+    "why": "Identifies impaired functioning and immediate safety needs."
+   },
+   {
+    "area": "Violence and safe communication",
+    "q": "When we are alone, can I ask whether anyone has threatened or hurt you, and whether calls, messages or paperwork are safe for you?",
+    "why": "Enables confidential, patient-led safety planning."
+   },
+   {
+    "area": "Dependants and supports",
+    "q": "Who depends on you, and what support, interpreter or access adjustments would help you receive care?",
+    "why": "Helps arrange accessible and coordinated support."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "For insulin interruption, vomiting, rapid breathing or altered mental state.",
+    "positive": "Elevated blood ketones, particularly with hyperglycaemia, raise concern for ketoacidosis; glucose may be normal or only mildly elevated.",
+    "changes": "Arrange immediate ED assessment if ketoacidosis is suspected; do not delay transfer for results."
+   },
+   {
+    "test": "Medication reconciliation with usual pharmacy, prescriber or My Health Record",
+    "why": "Clarifies lost medicines and last doses before re-supply.",
+    "positive": "A verified current regimen and dispensing history, or an identified time-critical gap.",
+    "changes": "Issue an appropriate prescription or coordinate lawful pharmacist supply; verify OAT dosing with the treating service."
+   },
+   {
+    "test": "Wound swab and culture",
+    "why": "Consider for a clinically infected wound, particularly after water exposure.",
+    "positive": "Growth of a plausible pathogen from wound material.",
+    "changes": "Guide antibiotics with susceptibility results and exposure-specific advice; do not delay emergency referral for severe infection."
+   },
+   {
+    "test": "Skin dermoscopy or scraping",
+    "why": "When scabies is suspected and confirmation would help.",
+    "positive": "A mite, eggs or faecal pellets.",
+    "changes": "Supports scabies treatment and coordinated treatment of close contacts; a negative result does not exclude scabies."
+   },
+   {
+    "test": "Stool PCR",
+    "why": "Consider for severe or persistent diarrhoea, blood in stool or a suspected shelter outbreak.",
+    "positive": "A detected enteric pathogen.",
+    "changes": "Guides pathogen-specific care and public health action; interpret in clinical context."
+   },
+   {
+    "test": "Leptospira PCR and serology",
+    "why": "For a compatible febrile illness after freshwater or animal-urine exposure.",
+    "positive": "Positive PCR or a diagnostic serological response, depending on timing.",
+    "changes": "Supports targeted treatment and notification; seek specialist advice and do not delay urgent treatment while awaiting results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute Disaster Displacement with Medication Interruption",
+    "features": "Essential medicine, prescription or treatment access lost during displacement.",
+    "discriminator": "The medicine and time since the last dose determine urgency.",
+    "tests": "Clinical assessment and medication reconciliation with the usual pharmacy, prescriber or available records.",
+    "expected": "A verified regimen or an identified time-critical treatment gap.",
+    "management": "Verify the regimen and arrange an appropriate prescription or lawful pharmacy supply; coordinate urgently with the treating service for insulin, dialysis or supervised medicines.",
+    "disposition": "Same-day action for time-critical gaps; arrange a safe supply and GP review within 48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Trauma-Related Acute Stress Disorder / Acute Psychological Crisis",
+    "features": "Recent traumatic event with intrusive memories, hyperarousal, distress or impaired sleep.",
+    "discriminator": "Assess timing, functional impairment and dissociation; immediate distress alone does not establish acute stress disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Trauma-linked symptoms and their effect on functioning are identified on assessment.",
+    "management": "Offer psychological first aid, practical support and a private suicide assessment; avoid compulsory debriefing and routine benzodiazepines.",
+    "disposition": "Immediate crisis or ED assessment for imminent self-harm risk; otherwise GP review within 48–72 hours and earlier if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Skin and Soft Tissue Infection (Floodwater Cellulitis / Tetanus Risk)",
+    "features": "A skin break followed by local warmth, tenderness and spreading erythema.",
+    "discriminator": "Floodwater exposure changes possible pathogens and antibiotic selection.",
+    "tests": "Clinical diagnosis; swab infected wound material for culture when appropriate.",
+    "expected": "Clinical cellulitis; culture may identify a causative organism.",
+    "management": "Clean and dress the wound; assess tetanus prophylaxis using the Australian Immunisation Handbook. For uncomplicated adult cellulitis without water exposure, flucloxacillin 500 mg orally four times daily for 5 days; obtain antimicrobial advice for floodwater-associated infection.",
+    "disposition": "Review within 24–48 hours; ED urgently for systemic illness, rapidly progressive infection or severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Exacerbation of Pre-Existing Chronic Disease (Asthma / COPD / Heart Failure)",
+    "features": "For asthma, increased wheeze, cough and chest tightness after smoke exposure or loss of inhalers.",
+    "discriminator": "A known asthma pattern with reduced air entry or wheeze and response to bronchodilator supports an asthma exacerbation.",
+    "tests": "Pulse oximetry and peak expiratory flow if feasible.",
+    "expected": "Reduced oxygen saturation or peak flow may indicate severity; normal results do not exclude an exacerbation.",
+    "management": "For an acute asthma attack, give salbutamol 100 micrograms per puff, 4 separate puffs via spacer; reassess after 4 minutes. Restore the prescribed preventer and action plan.",
+    "disposition": "Call 000 for severe symptoms or inadequate response; otherwise review the same day and again within 1–2 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Shelter-Acquired Parasitic Infestation (Scabies / Pediculosis)",
+    "features": "For scabies, intense night-time itch with finger-web, wrist or waist lesions.",
+    "discriminator": "Burrows or similarly itchy close contacts support scabies.",
+    "tests": "Usually clinical; dermoscopy or skin scraping if needed.",
+    "expected": "A mite, eggs or faecal pellets confirm scabies; negative scraping does not exclude it.",
+    "management": "Apply permethrin 5% cream thoroughly as directed, leave for 8–14 hours, wash off and repeat in 7 days. Treat close contacts simultaneously and manage clothing and bedding.",
+    "disposition": "GP review in 2–4 weeks; seek specialist and public health advice for crusted scabies or a shelter cluster."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Waterborne or Foodborne Gastroenteritis (Evacuation Centre Outbreak)",
+    "features": "Acute diarrhoea and vomiting, sometimes affecting others in the same shelter.",
+    "discriminator": "Shared onset among residents suggests an outbreak; assess for dehydration and blood in stool.",
+    "tests": "Usually clinical; stool PCR if severe, persistent, bloody or part of a suspected outbreak.",
+    "expected": "Stool PCR may detect an enteric pathogen.",
+    "management": "Give oral rehydration solution in frequent small amounts; support hand hygiene and follow shelter outbreak advice. Antibiotics are not routinely required.",
+    "disposition": "Same-day assessment for dehydration, bloody stool or inability to maintain fluids; ED for shock or severe dehydration. Notify the public health unit of a suspected outbreak."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance Withdrawal Syndromes (Alcohol / Opioids / Benzodiazepines)",
+    "features": "For alcohol withdrawal, tremor, sweating, anxiety and tachycardia after reduction or cessation.",
+    "discriminator": "Recent heavy alcohol use and prior withdrawal seizures or delirium increase the risk of severe withdrawal.",
+    "tests": "Clinical diagnosis – no routine investigations required to recognise withdrawal; check glucose and electrolytes when clinically indicated.",
+    "expected": "A time-linked withdrawal syndrome; glucose or electrolytes may reveal accompanying abnormalities.",
+    "management": "Arrange supervised withdrawal care and thiamine according to local alcohol withdrawal guidance; do not give an unsupervised sedative loading regimen.",
+    "disposition": "ED immediately for confusion, hallucinations, seizures or unstable observations; otherwise same-day assessment for appropriate withdrawal setting."
+   },
+   {
+    "tier": "rare",
+    "condition": "Environmental Immersion Foot (Trench Foot) with Secondary Necrosis",
+    "features": "Cold, numb or painful feet after prolonged wet exposure, with swelling or skin breakdown.",
+    "discriminator": "Symptoms follow sustained damp exposure without freezing.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Macerated, swollen or sensory-impaired skin consistent with immersion injury.",
+    "management": "Remove wet footwear, gently dry and gradually warm the feet; provide dry socks and protective dressings. Avoid direct heat.",
+    "disposition": "Review within 24 hours; urgent ED assessment for necrosis, marked sensory loss, impaired perfusion or severe infection."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic Zoonosis / Flood Sepsis (Leptospirosis / Aeromonas / Melioidosis)",
+    "features": "For leptospirosis, fever, severe calf or back myalgia and headache after freshwater or animal-urine exposure.",
+    "discriminator": "Conjunctival suffusion or jaundice with a compatible exposure raises suspicion.",
+    "tests": "Leptospira PCR and serology, with renal and liver function tests guided by illness.",
+    "expected": "Positive PCR or diagnostic serology; kidney or liver abnormalities may occur.",
+    "management": "Seek infectious diseases advice on testing and antibiotics; initiate urgent treatment for suspected severe disease without waiting for confirmation.",
+    "disposition": "Same-day assessment; ED immediately if jaundiced, breathless, hypotensive or otherwise systemically unwell. Notify public health as required."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic Ketoacidosis",
+    "features": "Vomiting, abdominal pain, thirst, rapid breathing or drowsiness after insulin interruption.",
+    "discriminator": "Blood ketones and metabolic acidosis distinguish ketoacidosis from uncomplicated gastroenteritis; glucose can be only mildly elevated.",
+    "tests": "Immediate capillary glucose and blood ketones; hospital venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis; glucose is often elevated but may be normal.",
+    "management": "Call 000 for suspected ketoacidosis, monitor airway and observations, and follow emergency guidance; do not delay transfer for tests.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising Soft Tissue Infection",
+    "features": "Rapidly progressive pain and swelling, systemic illness, skin discolouration or bullae after a wound.",
+    "discriminator": "Severe pain disproportionate to early visible changes is a critical clue.",
+    "tests": "Clinical emergency; hospital blood tests and imaging only if they do not delay surgical assessment.",
+    "expected": "Rapid progression or necrotic tissue; imaging may show gas, but its absence does not exclude infection.",
+    "management": "Call 000; urgent surgical assessment, resuscitation and hospital intravenous antibiotics.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Domestic and Family Violence Escapement precipitated by Disaster",
+    "features": "Accommodation loss accompanied by fear of a partner or family member, controlling behaviour or injuries.",
+    "discriminator": "A private conversation may reveal an unsafe return destination or unsafe phone access.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Disclosure or clinical concern about violence and immediate safety needs.",
+    "management": "Listen without pressure, assess immediate danger, document injuries with consent and offer confidential safety planning and 1800RESPECT.",
+    "disposition": "Same-day specialist family violence or refuge linkage if requested; call 000 for immediate danger. Agree on a safe follow-up and contact method."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for uncomplicated adult cellulitis",
+    "adverse": "Nausea, diarrhoea, rash; rarely serious allergy or liver injury.",
+    "contraindications": "Serious penicillin hypersensitivity or previous flucloxacillin-associated liver injury.",
+    "monitoring": "Review clinical response within 24–48 hours.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "permethrin",
+    "dose": "5% cream; apply thoroughly as directed",
+    "route": "topical",
+    "frequency": "Leave on for 8–14 hours, then wash off; repeat once after 7 days.",
+    "duration": "Two applications",
+    "adverse": "Transient stinging, irritation or itching.",
+    "contraindications": "Known hypersensitivity to the preparation.",
+    "monitoring": "Check application technique and simultaneous treatment of close contacts; itch may persist after successful treatment.",
+    "source": "Therapeutic Guidelines: Dermatology"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "4 separate puffs of 100 micrograms",
+    "route": "inhaled via spacer",
+    "frequency": "For acute asthma symptoms; reassess after 4 minutes.",
+    "duration": "Acute first aid pending assessment",
+    "adverse": "Tremor and palpitations.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Breathing, pulse, oxygen saturation and response; call 000 if severe or not improving.",
+    "source": "Australian Asthma Handbook: acute asthma first aid"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, chest pain, collapse, confusion, seizures or immediate danger from violence or self-harm.",
+    "Call 000 for suspected ketoacidosis, rapidly worsening severe wound pain, purple skin or systemic illness.",
+    "Do not rely on a normal glucose, absence of skin gas or a single blood result to exclude a serious diagnosis."
+   ],
+   "amber": [
+    "Arrange same-day help for missed insulin, dialysis, anticonvulsants or opioid agonist treatment, emerging withdrawal, dehydration or an unsafe place to sleep.",
+    "Seek same-day review for worsening redness, fever, persistent vomiting or inability to obtain essential medicines."
+   ],
+   "green": [
+    "Agree on a safe contact method and book GP review within 48–72 hours when clinically stable.",
+    "Contact Healthdirect on 1800 022 222 for health advice, or 1800RESPECT on 1800 737 732 when safe to do so."
+   ]
+  },
+  "pearls": [
+   "A physical Medicare card is not always needed, but eligibility, identity verification, costs and dispensing rules still apply. Help the patient contact Services Australia or an accessible local service.",
+   "Continued Dispensing, emergency supply and Regulation 49 are different arrangements with eligibility and jurisdictional requirements; none guarantees a supply without a prescription.",
+   "Verify insulin storage against the specific product instructions; do not freeze it. Help arrange suitable storage and monitoring.",
+   "Tetanus prophylaxis depends on wound type and vaccination history; immunisation does not rule out established tetanus.",
+   "Avoid forced psychological debriefing. Ask permission before contacting services or sharing information."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Acute Waterborne or Foodborne Gastroenteritis (Evacuation Centre Outbreak)",
+    "clue": "Poor feeding, lethargy or fewer wet nappies can signal dehydration; fever under 3 months needs urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Exacerbation of Pre-Existing Chronic Disease (Asthma / COPD / Heart Failure)",
+    "clue": "Smoke exposure and a lost spacer can precipitate asthma; assess work of breathing and restore age-appropriate inhaler access."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Domestic and Family Violence Escapement precipitated by Disaster",
+    "clue": "Ask privately about safety and provide confidential, patient-led support; arrange maternity continuity."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Environmental Immersion Foot (Trench Foot) with Secondary Necrosis, Acute Disaster Displacement with Medication Interruption",
+    "clue": "Check feet, mobility aids and the verified medicine regimen; sensory impairment may mask injury."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Systemic Zoonosis / Flood Sepsis (Leptospirosis / Aeromonas / Melioidosis)",
+    "clue": "Ask about tropical soil, freshwater and animal exposure; arrange timely testing and transfer when clinically indicated."
+   }
+  ]
+ }
 }

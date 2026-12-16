@@ -546,5 +546,336 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is this a new problem, ongoing care, a second opinion or a referral renewal?",
+    "answers": [
+     {
+      "answer": "New problem or changed symptoms",
+      "pointsTo": "Clinical reassessment before choosing a referral pathway",
+      "why": "The clinical question and urgency may have changed."
+     },
+     {
+      "answer": "Ongoing care with no interval change",
+      "pointsTo": "Review of the current care plan and referral validity",
+      "why": "A new referral is not automatically required."
+     }
+    ]
+   },
+   {
+    "q": "Has anything become suddenly or substantially worse while waiting?",
+    "answers": [
+     {
+      "answer": "Acute severe symptoms or immediate danger",
+      "pointsTo": "Emergency pathway",
+      "why": "A routine referral cannot provide immediate assessment."
+     },
+     {
+      "answer": "Significant non-emergency deterioration",
+      "pointsTo": "Same-day clinical assessment",
+      "why": "The referral urgency and interim management may need to change."
+     }
+    ]
+   },
+   {
+    "q": "Has the receiving service acknowledged and triaged the referral?",
+    "answers": [
+     {
+      "answer": "No acknowledgement or referral rejected",
+      "pointsTo": "Possible failed handover",
+      "why": "Sending a referral does not establish that care has been accepted."
+     }
+    ]
+   },
+   {
+    "q": "Can you access the proposed service and its expected fees?",
+    "answers": [
+     {
+      "answer": "Cost, travel, language or digital access is a barrier",
+      "pointsTo": "Alternative destination or access support",
+      "why": "An otherwise suitable referral may be impractical."
+     }
+    ]
+   },
+   {
+    "q": "Who will check the referral and contact you about outstanding results?",
+    "answers": [
+     {
+      "answer": "Responsibility is unclear",
+      "pointsTo": "Assign a named clinician and tracking action",
+      "why": "Unallocated tasks can be missed during handover."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Referral purpose",
+    "q": "What would you like the specialist to assess or help you achieve?",
+    "why": "Defines the referral question and the patient's goals."
+   },
+   {
+    "area": "Type of request",
+    "q": "Is this a new referral, ongoing care, renewal, second opinion or transfer?",
+    "why": "Determines what information and checks are needed."
+   },
+   {
+    "area": "Clinical course",
+    "q": "What has happened since the problem began or since your last specialist review?",
+    "why": "Identifies relevant changes in the clinical picture."
+   },
+   {
+    "area": "Urgency",
+    "q": "Have any symptoms, function or safety concerns changed suddenly or substantially while you have been waiting?",
+    "why": "Identifies the need for urgent clinical assessment."
+   },
+   {
+    "area": "Previous care",
+    "q": "Which clinicians have assessed you, and what treatments or advice have helped or caused problems?",
+    "why": "Supports a useful handover and avoids duplication."
+   },
+   {
+    "area": "Results",
+    "q": "Have you had any tests or been told that results are still pending or abnormal?",
+    "why": "Identifies results requiring review or action."
+   },
+   {
+    "area": "Existing referral",
+    "q": "Where and when was the referral sent, and has the service confirmed receipt, triage or an appointment?",
+    "why": "Detects a failed or delayed handover."
+   },
+   {
+    "area": "Referral validity",
+    "q": "When did you first see the specialist under the current referral, and is this for the same course of care?",
+    "why": "Helps check whether a new referral is needed under current Medicare rules."
+   },
+   {
+    "area": "Service preference",
+    "q": "Do you have a preferred specialist or public service, and would you consider another destination if the wait is long?",
+    "why": "Supports shared choice and an acceptable alternative."
+   },
+   {
+    "area": "Access",
+    "q": "Can you manage the likely wait, travel, telehealth requirements and any consultation or investigation fees?",
+    "why": "Identifies practical and financial barriers."
+   },
+   {
+    "area": "Communication support",
+    "q": "Would you like an interpreter, accessible information, an Aboriginal health worker or another support person involved?",
+    "why": "Supports culturally safe and accessible communication."
+   },
+   {
+    "area": "Consent and privacy",
+    "q": "Are you comfortable with the proposed service receiving your relevant history and results, and is it private for us to discuss them now?",
+    "why": "Checks consent and the consultation setting."
+   },
+   {
+    "area": "Medicines and allergies",
+    "q": "What medicines and supplements are you taking now, and have you had any medicine allergies or reactions?",
+    "why": "Enables accurate medication reconciliation and handover."
+   },
+   {
+    "area": "Interim care and tracking",
+    "q": "Who is managing your care and results while you wait, and how should we contact you if the referral is delayed?",
+    "why": "Clarifies responsibility and a reliable follow-up route."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Existing pathology and imaging reports",
+    "why": "Identify results relevant to the referral and any result not yet actioned.",
+    "positive": "A relevant abnormal or outstanding result is identified.",
+    "changes": "Assign a clinician to review and act; communicate urgent findings directly and include relevant reports."
+   },
+   {
+    "test": "Receiving-service referral status",
+    "why": "Confirm that the handover reached the intended service.",
+    "positive": "The service confirms receipt, triage and, where available, an appointment.",
+    "changes": "If absent or rejected, correct the referral, contact the service and track the next response."
+   },
+   {
+    "test": "Service-specific prerequisites",
+    "why": "Identify investigations genuinely needed for the clinical question or service pathway.",
+    "positive": "A required, relevant investigation has not been completed.",
+    "changes": "Arrange it when clinically appropriate; do not delay an urgent referral for nonessential prerequisites."
+   },
+   {
+    "test": "Current referral and first-attendance details",
+    "why": "Check referral validity for the relevant course of care.",
+    "positive": "The referral details and first attendance can be verified.",
+    "changes": "Apply current Medicare rules before deciding whether a new referral is required."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "New specialist opinion for an unresolved problem",
+    "features": "A new or unresolved clinical question needs specialist assessment.",
+    "discriminator": "The requested opinion has not yet addressed the current question.",
+    "tests": "Review relevant existing results; order further tests only if clinically indicated.",
+    "expected": "Results may clarify the question or identify an abnormality requiring action.",
+    "management": "Agree on the specialty, question, urgency and interim care; send relevant history and results securely.",
+    "disposition": "Refer to the selected specialty with clinically appropriate urgency; set a GP review date and track acknowledgement."
+   },
+   {
+    "tier": "common",
+    "condition": "Ongoing specialist management or surveillance",
+    "features": "An established condition requires continued specialist input or shared care.",
+    "discriminator": "There is an existing specialist plan or surveillance schedule.",
+    "tests": "Review the current specialist plan and condition-specific monitoring results.",
+    "expected": "The plan identifies the intended surveillance and outstanding monitoring.",
+    "management": "Reconcile medicines and agree who prescribes, orders tests and reviews results.",
+    "disposition": "Continue GP and specialist follow-up at the intervals appropriate to the condition; confirm responsibility for appointments."
+   },
+   {
+    "tier": "common",
+    "condition": "Referral renewal or replacement",
+    "features": "The patient or service requests updated referral documentation.",
+    "discriminator": "The request concerns an existing specialist relationship or referral.",
+    "tests": "Check the referral, first specialist attendance and relevant course of care against current Medicare rules.",
+    "expected": "Details establish whether the existing referral can be relied on.",
+    "management": "Reassess clinical need and issue a dated, signed referral if needed; do not backdate.",
+    "disposition": "Return to the established specialist as appropriate; GP review by the agreed date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Second specialist opinion",
+    "features": "The patient seeks another assessment of an existing diagnosis or plan.",
+    "discriminator": "The purpose is an independent opinion rather than routine continuation.",
+    "tests": "Review prior specialist correspondence and relevant investigations.",
+    "expected": "Prior findings and the specific area of uncertainty are documented.",
+    "management": "Agree on the question and send relevant records with consent; discuss possible fees and waits.",
+    "disposition": "Refer to the chosen specialty; arrange GP review after the opinion or sooner if the condition changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Transfer of specialist care",
+    "features": "Care is moving to another clinician or service.",
+    "discriminator": "A receiving clinician must assume ongoing care from an existing provider.",
+    "tests": "Review the current treatment plan, monitoring and pending results.",
+    "expected": "The active care plan and responsibilities are identifiable.",
+    "management": "Send a consented handover and explicitly agree who manages prescribing and results during transition.",
+    "disposition": "Confirm acceptance by the receiving specialist; GP review by the agreed transition date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rejected referral or wrong service",
+    "features": "The service declines the referral or identifies missing criteria or a catchment issue.",
+    "discriminator": "The receiving service has communicated a rejection or correction request.",
+    "tests": "Review the rejection reason and current service criteria.",
+    "expected": "The reason for non-acceptance is identified.",
+    "management": "Correct the referral or choose an appropriate alternative; maintain interim care.",
+    "disposition": "Contact the service promptly for urgent referrals; otherwise arrange GP follow-up by an agreed date and track resubmission."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Clinical deterioration during the wait",
+    "features": "Symptoms or function have significantly worsened since referral.",
+    "discriminator": "The current clinical state differs materially from the information sent.",
+    "tests": "Perform a clinical assessment and condition-specific investigations as indicated.",
+    "expected": "Assessment establishes the nature and urgency of deterioration.",
+    "management": "Update interim treatment after assessment and contact the service to request reprioritisation if appropriate.",
+    "disposition": "Arrange same-day assessment for significant deterioration; use ED or 000 if emergency features are present."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wrong-patient or wrong-recipient disclosure",
+    "features": "Referral information is sent under the wrong identity or to an unintended recipient.",
+    "discriminator": "Patient identifiers or destination do not match the intended handover.",
+    "tests": "Check identifiers, transmission records and the recipient.",
+    "expected": "The affected information and destination are identified.",
+    "management": "Contain the disclosure, correct the referral and follow practice privacy-breach procedures and applicable law.",
+    "disposition": "Notify the practice privacy lead promptly; arrange patient communication and reporting as required."
+   },
+   {
+    "tier": "rare",
+    "condition": "Coercion or disputed substitute decision-making",
+    "features": "A third party directs the referral or disclosure against the patient's expressed wishes, or their authority is unclear.",
+    "discriminator": "The patient's own choice or the substitute decision-maker's authority cannot be established.",
+    "tests": "Assess decision-making capacity for this decision and verify any claimed legal authority.",
+    "expected": "The patient's decision-making ability and any lawful representative are clarified.",
+    "management": "Speak privately where safe, support the patient's decision-making and seek legal or safeguarding advice when needed.",
+    "disposition": "Arrange prompt GP follow-up; escalate immediately to emergency or safeguarding services if there is imminent danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate clinical emergency",
+    "features": "Current severe chest pain, severe breathlessness, stroke symptoms, collapse or immediate suicidal danger.",
+    "discriminator": "An immediate threat is present now rather than a stable outpatient concern.",
+    "tests": "Immediate clinical triage; do not delay emergency care for routine investigations.",
+    "expected": "Emergency features are identified from the current history or observation.",
+    "management": "Confirm location and callback number; call 000 or arrange immediate emergency assistance.",
+    "disposition": "ED by ambulance or other emergency pathway as clinically appropriate; remain connected or arrange local assistance if safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unreviewed significant result",
+    "features": "An abnormal or time-critical result is pending action during the referral process.",
+    "discriminator": "No clinician can confirm that the result has been reviewed and acted on.",
+    "tests": "Obtain the actual report and identify the ordering and responsible clinicians.",
+    "expected": "A significant abnormality or outstanding report requiring action is confirmed.",
+    "management": "Review promptly, contact the patient and relevant clinician, and arrange condition-specific action rather than relying on the referral.",
+    "disposition": "Urgent clinical review or ED according to the result and patient's condition; document a named follow-up clinician."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unacknowledged referral or unsafe delay",
+    "features": "The expected acknowledgement or appointment has not arrived.",
+    "discriminator": "Receipt, triage or ongoing responsibility cannot be confirmed.",
+    "tests": "Check transmission details directly with the receiving service.",
+    "expected": "The referral is unreceived, untriaged or delayed beyond the agreed response date.",
+    "management": "Confirm destination, resend or escalate as needed, reassess the patient and agree on an alternative pathway.",
+    "disposition": "Contact the service promptly for urgent referrals; otherwise review by the agreed GP date, sooner if symptoms worsen."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Administrative request masking new clinical symptoms",
+    "features": "A paperwork request is accompanied by new symptoms, functional loss or a concerning result.",
+    "discriminator": "The request appears administrative but the clinical state has changed.",
+    "tests": "Clinical reassessment and condition-specific investigations if indicated.",
+    "expected": "A clinically relevant interval change or unattended result is identified.",
+    "management": "Assess the underlying problem and update the referral and interim plan rather than automatically renewing paperwork.",
+    "disposition": "Same-day assessment for significant deterioration; ED or 000 for emergency features."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparent referral expiry",
+    "features": "A referral is assumed to be invalid based on its issue date alone.",
+    "discriminator": "The first specialist attendance and relevant course of care have not been checked.",
+    "tests": "Verify the referral, first-attendance date and current Medicare requirements.",
+    "expected": "The relevant validity period and course of care can be established.",
+    "management": "Clarify validity with the specialist or Services Australia as needed; issue a new referral only when appropriate.",
+    "disposition": "Continue or arrange specialist care as appropriate; GP follow-up by the agreed date."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, stroke symptoms, collapse or immediate suicidal danger.",
+    "A routine referral is not an emergency pathway; arrange immediate emergency assessment when indicated."
+   ],
+   "amber": [
+    "Arrange same-day clinical assessment for significant new or rapidly worsening symptoms.",
+    "Contact the receiving service promptly if an urgent referral is rejected, unacknowledged or cannot be accessed.",
+    "A clinician must promptly review and act on a significant outstanding result."
+   ],
+   "green": [
+    "Contact the practice by the agreed date if acknowledgement or appointment information has not arrived.",
+    "Keep the referral, medicines list and agreed contact and follow-up plan accessible."
+   ]
+  },
+  "pearls": [
+   "A referral is a tracked clinical handover, not just a letter: document receipt, triage and who is responsible for follow-up.",
+   "Confirm identity, location, callback number, telehealth suitability, privacy and consent before discussing or sharing information.",
+   "Include the clinical question, urgency, relevant history, medicines, allergy reactions and pertinent results; transmit to a verified recipient securely.",
+   "Check current Services Australia and MBS rules for referral validity and telehealth eligibility; do not backdate a referral.",
+   "Local outpatient categories and targets vary, are determined by the receiving service and do not guarantee an appointment.",
+   "No medicine is indicated solely for referral coordination; treat the underlying condition only after appropriate assessment.",
+   "Use teach-back to confirm the destination, review date and escalation plan."
+  ]
+ },
+ "variantDdx": []
 }

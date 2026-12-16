@@ -282,8 +282,8 @@
   {
    "drug": "Gliclazide (gliclazide)",
    "class": "Sulfonylurea",
-   "indication": "T2DM management",
-   "dose": "30mg to 120mg (MR) daily with breakfast.",
+   "indication": "Medication review: potential cause of recurrent hypoglycaemia, not treatment for hypoglycaemia.",
+   "dose": "Do not initiate or increase gliclazide to treat hypoglycaemia. Review current dose urgently; reduce or withhold under clinical supervision when implicated. Severe or recurrent sulfonylurea-associated hypoglycaemia requires emergency assessment for prolonged recurrence.",
    "sideEffects": "Weight gain, hypoglycaemia.",
    "contraindications": "T1DM, severe renal/hepatic failure.",
    "interactions": "NSAIDs, Warfarin (increases hypo risk).",
@@ -455,7 +455,10 @@
   "Therapeutic Guidelines: Endocrinology - Hypoglycaemia in adults, 2022",
   "Australian Medicines Handbook (AMH): Endocrine Drugs, 2024",
   "AJGP: Spontaneous hypoglycaemia in adults, 2018",
-  "Austroads Assessing Fitness to Drive: Diabetes Mellitus, 2022"
+  "Austroads Assessing Fitness to Drive: Diabetes Mellitus, 2022",
+  "Diabetes Australia, Diabetes medicines https://www.diabetesaustralia.com.au/managing-diabetes/medicines/ (accessed 2026-12-16).",
+  "Diabetes Australia, Sick day management https://www.diabetesaustralia.com.au/sick-day-management/ (accessed 2026-12-16).",
+  "Diabetes Australia, Hypoglycaemia and hyperglycaemia https://www.diabetesaustralia.com.au/managing-diabetes/hypo-hyperglycaemia/ (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, my blood sugar keeps dropping.",
  "discriminators": [
@@ -722,6 +725,400 @@
   "What do you do when an episode starts, do you have fast-acting glucose available, and is there someone who knows how to help if you become confused or cannot swallow?"
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Measurement",
+    "q": "What was the lowest reading, was it a finger-prick or sensor reading, and what were you feeling at the time?",
+    "why": "Links symptoms to measured glucose and identifies possible sensor artefact."
+   },
+   {
+    "area": "Confirmation",
+    "q": "What did you take during the episode, and did the symptoms resolve as your glucose rose?",
+    "why": "Tests the symptom-relief component of Whipple's triad."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the episodes start, how often do they occur, and are they becoming more frequent or severe?",
+    "why": "Establishes urgency and a changing pattern."
+   },
+   {
+    "area": "Symptoms and awareness",
+    "q": "Do you get shaking, sweating or hunger first, or do you become confused, unsteady or unable to notice a low?",
+    "why": "Identifies neuroglycopenia and impaired awareness."
+   },
+   {
+    "area": "Severity",
+    "q": "Have you needed help, collapsed, had a seizure, or been unable to swallow safely?",
+    "why": "Identifies severe episodes requiring emergency planning."
+   },
+   {
+    "area": "Diabetes medicines",
+    "q": "Do you take insulin, gliclazide or glimepiride? What doses and times, and have there been changes, extra doses or injection mix-ups?",
+    "why": "Identifies medication-related hypoglycaemia."
+   },
+   {
+    "area": "Timing",
+    "q": "Do episodes occur overnight, before breakfast, after a missed meal, or one to three hours after eating?",
+    "why": "Distinguishes fasting from post-meal patterns."
+   },
+   {
+    "area": "Food and activity",
+    "q": "Have your meal size, carbohydrate intake, weight or exercise changed, including exercise earlier in the day?",
+    "why": "Identifies mismatches between treatment, intake and activity."
+   },
+   {
+    "area": "Alcohol",
+    "q": "How much alcohol do you drink, and have episodes followed drinking without eating?",
+    "why": "Alcohol and fasting can impair glucose production."
+   },
+   {
+    "area": "Surgery and meals",
+    "q": "Have you had bariatric or stomach surgery, and do sweet meals trigger palpitations, flushing, cramps or diarrhoea?",
+    "why": "Identifies post-surgical hypoglycaemia and dumping symptoms."
+   },
+   {
+    "area": "Systemic illness",
+    "q": "Have you had fever, vomiting, poor intake, jaundice, kidney or liver disease, or a recent serious illness?",
+    "why": "Looks for critical illness or impaired glucose regulation."
+   },
+   {
+    "area": "Adrenal symptoms",
+    "q": "Have you lost weight, developed persistent fatigue, darker skin or dizziness on standing, or recently stopped steroid medicines?",
+    "why": "Raises suspicion of adrenal insufficiency."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Have you taken quinine, salicylates, pentamidine, medicines obtained overseas or someone else's diabetes medicine?",
+    "why": "Identifies other drug exposures that can cause hypoglycaemia."
+   },
+   {
+    "area": "Impact and support",
+    "q": "Have episodes occurred while driving, working, sleeping or alone? Do you carry glucose, and does someone know how to help you?",
+    "why": "Assesses immediate safety and access to rescue treatment."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is the person confused, unconscious, seizing or unable to swallow safely now?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Severe suspected hypoglycaemia",
+      "why": "Requires immediate emergency treatment; do not give oral food or fluid."
+     }
+    ]
+   },
+   {
+    "q": "Were symptoms accompanied by a low glucose and relieved as glucose rose?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "True hypoglycaemia",
+      "why": "Supports Whipple's triad; confirm spontaneous episodes with laboratory plasma glucose where feasible."
+     },
+     {
+      "answer": "No low glucose documented",
+      "pointsTo": "Possible mimic or sensor artefact",
+      "why": "Symptoms alone do not establish hypoglycaemia."
+     }
+    ]
+   },
+   {
+    "q": "Are insulin or a sulfonylurea being taken?",
+    "answers": [
+     {
+      "answer": "Yes, especially after a dose change or missed meal",
+      "pointsTo": "Medication-associated hypoglycaemia",
+      "why": "Both can cause clinically significant lows; sulfonylurea episodes may recur."
+     }
+    ]
+   },
+   {
+    "q": "Do confirmed episodes occur during fasting without glucose-lowering medicines?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Spontaneous fasting hypoglycaemia",
+      "why": "Consider systemic illness, hormone deficiency or endogenous hyperinsulinism; arrange urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do episodes follow meals after gastric surgery?",
+    "answers": [
+     {
+      "answer": "Yes, particularly one to three hours after a carbohydrate-rich meal",
+      "pointsTo": "Post-bariatric hypoglycaemia",
+      "why": "Rapid nutrient delivery can provoke excessive insulin release."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose during symptoms",
+    "why": "Provides an immediate bedside assessment; do not delay treatment.",
+    "positive": "Below 4.0 mmol/L in a person with diabetes warrants treatment.",
+    "changes": "Treat promptly and recheck; confirm suspected spontaneous hypoglycaemia with laboratory plasma glucose when feasible."
+   },
+   {
+    "test": "Laboratory plasma glucose during symptoms",
+    "why": "Confirms biochemical hypoglycaemia in the context of Whipple's triad.",
+    "positive": "Low plasma glucose during symptoms that resolve when glucose rises.",
+    "changes": "Confirmed spontaneous episodes warrant investigation; do not withhold treatment to obtain a sample."
+   },
+   {
+    "test": "Insulin, C-peptide, proinsulin, beta-hydroxybutyrate and sulfonylurea screen during confirmed hypoglycaemia",
+    "why": "Distinguishes insulin-mediated from other causes.",
+    "positive": "Inappropriately unsuppressed insulin and C-peptide with low ketones suggests endogenous or sulfonylurea-associated insulin effect; a positive drug screen supports sulfonylurea exposure. High insulin with suppressed C-peptide suggests exogenous insulin.",
+    "changes": "Guides urgent endocrine assessment and further testing; interpretation depends on the glucose at sampling and assay limitations."
+   },
+   {
+    "test": "Renal function, electrolytes, liver function and coagulation",
+    "why": "Assess organ dysfunction that can precipitate hypoglycaemia or prolong drug effects.",
+    "positive": "Reduced eGFR or abnormal liver function with impaired synthetic function.",
+    "changes": "Guides medication adjustment and urgency of organ-failure assessment."
+   },
+   {
+    "test": "Morning cortisol and ACTH when clinically appropriate",
+    "why": "Investigates possible adrenal insufficiency.",
+    "positive": "Low cortisol with elevated ACTH suggests primary adrenal insufficiency.",
+    "changes": "Arrange urgent endocrine assessment and confirmatory testing; do not delay treatment in suspected adrenal crisis."
+   },
+   {
+    "test": "Specialist-supervised fast or mixed-meal test",
+    "why": "Reproduces and samples fasting or post-meal episodes when spontaneous critical samples are unavailable.",
+    "positive": "Symptoms with low laboratory plasma glucose and an inappropriate biochemical response during the test.",
+    "changes": "Directs endocrine diagnosis; do not attempt a prolonged fast at home."
+   },
+   {
+    "test": "Pancreatic CT, MRI or endoscopic ultrasound after biochemical confirmation",
+    "why": "Localises a suspected insulinoma.",
+    "positive": "A pancreatic lesion compatible with a neuroendocrine tumour.",
+    "changes": "Supports specialist surgical planning; a negative scan does not exclude insulinoma."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Insulin-associated hypoglycaemia",
+    "features": "Episodes follow excess insulin, missed carbohydrate or increased activity.",
+    "discriminator": "Timing corresponds to injected or infused insulin; pump or injection error may be evident.",
+    "tests": "Capillary glucose during symptoms.",
+    "expected": "Glucose below 4.0 mmol/L in a person with diabetes.",
+    "management": "If alert and able to swallow, give 15 g rapid-acting carbohydrate; recheck in 15 minutes and repeat if still below 4.0 mmol/L. Review insulin regimen and injection or pump technique.",
+    "disposition": "Severe or persistent episode: ED/000. Recurrent episodes: GP or diabetes team review within 1–2 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Sulfonylurea-associated hypoglycaemia",
+    "features": "Recurrent or prolonged lows in a person taking gliclazide or glimepiride, especially with poor intake or kidney impairment.",
+    "discriminator": "Exposure to a sulfonylurea, including an extra dose or medication error.",
+    "tests": "Glucose and renal function; sulfonylurea screen if exposure is uncertain and available.",
+    "expected": "Low glucose; drug screen may detect the implicated sulfonylurea.",
+    "management": "Treat the low promptly with 15 g oral rapid-acting carbohydrate if safe to swallow; withhold further sulfonylurea pending urgent assessment.",
+    "disposition": "ED for recurrent, severe or suspected prolonged sulfonylurea hypoglycaemia because relapse can occur."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol-associated fasting hypoglycaemia",
+    "features": "Low glucose after substantial alcohol intake with little food.",
+    "discriminator": "Temporal relationship to drinking and fasting.",
+    "tests": "Glucose during symptoms and, if unwell, electrolytes and liver function.",
+    "expected": "Low glucose; ketones may be raised with starvation.",
+    "management": "Give glucose promptly and restore nutrition; provide thiamine when indicated without delaying glucose.",
+    "disposition": "ED if confused, unable to eat, recurrently low or otherwise medically unwell; otherwise GP review within 1–2 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-bariatric hypoglycaemia",
+    "features": "Symptoms with confirmed low glucose typically one to three hours after meals following gastric surgery.",
+    "discriminator": "Post-meal episodes after gastric bypass or other gastric surgery, often after rapidly absorbed carbohydrate.",
+    "tests": "Plasma glucose during symptoms; specialist-supervised mixed-meal test if needed.",
+    "expected": "Low plasma glucose during typical post-meal symptoms with relief as glucose rises.",
+    "management": "Treat acute lows; advise small regular meals with lower-glycaemic-index carbohydrate and protein, with dietitian support.",
+    "disposition": "Refer to endocrinology and a bariatric-experienced dietitian; urgent referral for recurrent neuroglycopenia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Renal failure-associated hypoglycaemia",
+    "features": "New or recurrent lows with advanced kidney dysfunction, particularly when insulin clearance is reduced.",
+    "discriminator": "Deteriorating kidney function accompanying falling glucose or reduced insulin requirements.",
+    "tests": "Creatinine and eGFR during assessment.",
+    "expected": "Markedly reduced eGFR.",
+    "management": "Treat the low and urgently review renally affected medicines and nutritional intake.",
+    "disposition": "ED for acute deterioration, severe or recurrent lows; otherwise prompt GP and renal-team review within 1–2 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe liver failure-associated hypoglycaemia",
+    "features": "Hypoglycaemia in a person with jaundice, impaired liver synthetic function or encephalopathy.",
+    "discriminator": "Evidence of significant hepatic dysfunction rather than an isolated abnormal liver enzyme.",
+    "tests": "Liver function tests, INR and glucose.",
+    "expected": "Low glucose with impaired synthetic function, such as elevated INR.",
+    "management": "Treat hypoglycaemia promptly and manage as decompensated liver disease.",
+    "disposition": "ED immediately for suspected acute or decompensated liver failure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Primary adrenal insufficiency",
+    "features": "Weight loss, fatigue, postural hypotension and hyperpigmentation; crisis may cause vomiting or shock.",
+    "discriminator": "Hyperpigmentation and salt craving suggest primary adrenal failure.",
+    "tests": "Cortisol, ACTH and electrolytes; specialist ACTH stimulation test when appropriate.",
+    "expected": "Low cortisol with elevated ACTH; hyponatraemia and hyperkalaemia may occur.",
+    "management": "If adrenal crisis is suspected, give hydrocortisone 100 mg IV immediately and arrange IV fluids and glucose; do not delay for tests.",
+    "disposition": "Suspected crisis: 000/ED. Otherwise urgent endocrinology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Hypoglycaemia with suspected infection and systemic deterioration, such as altered mentation or hypotension.",
+    "discriminator": "Infective symptoms or a likely infection source with acute organ dysfunction.",
+    "tests": "Glucose, blood cultures and lactate, with other tests guided by the suspected source.",
+    "expected": "Low glucose; lactate may be elevated and cultures may identify an organism.",
+    "management": "Treat hypoglycaemia and initiate emergency sepsis care, including antibiotics and fluids according to the clinical situation.",
+    "disposition": "Immediate ED transfer; call 000 for shock, altered consciousness or severe illness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Insulinoma",
+    "features": "Recurrent documented spontaneous hypoglycaemia, often fasting or overnight, sometimes with weight gain.",
+    "discriminator": "Inappropriately unsuppressed endogenous insulin during hypoglycaemia without sulfonylurea exposure.",
+    "tests": "Critical blood sample during hypoglycaemia; specialist-supervised fast and pancreatic imaging if indicated.",
+    "expected": "Low plasma glucose with inappropriately unsuppressed insulin and C-peptide, low ketones and a negative sulfonylurea screen.",
+    "management": "Treat episodes promptly; specialist localisation and consideration of surgical removal.",
+    "disposition": "Urgent endocrinology referral; ED for neuroglycopenia or inability to maintain glucose."
+   },
+   {
+    "tier": "rare",
+    "condition": "Non-islet cell tumour hypoglycaemia",
+    "features": "Recurrent spontaneous hypoglycaemia with a large tumour or unexplained weight loss.",
+    "discriminator": "Hypoglycaemia with suppressed insulin and C-peptide in the setting of a tumour.",
+    "tests": "Critical sample and specialist-directed IGF testing and tumour imaging.",
+    "expected": "Low glucose with suppressed insulin and C-peptide; an elevated IGF-2 to IGF-1 ratio may support the diagnosis.",
+    "management": "Treat hypoglycaemia and arrange specialist treatment of the underlying tumour.",
+    "disposition": "Urgent endocrinology and oncology referral; ED if severe or persistent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoimmune insulin syndrome",
+    "features": "Spontaneous hypoglycaemia with no insulin treatment, sometimes after exposure to a triggering medicine.",
+    "discriminator": "Markedly elevated measured insulin with insulin autoantibodies; assay interference is possible.",
+    "tests": "Insulin, C-peptide and insulin autoantibodies during specialist assessment.",
+    "expected": "Positive insulin autoantibodies with an insulin profile compatible with the syndrome.",
+    "management": "Treat lows and stop an identified triggering medicine in consultation with the treating team.",
+    "disposition": "Urgent endocrinology referral; ED for severe or persistent episodes."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Panic attack",
+    "features": "Abrupt palpitations, trembling, breathlessness and intense fear.",
+    "discriminator": "Typical symptoms occur without documented low glucose.",
+    "tests": "Glucose during a typical episode.",
+    "expected": "Glucose is not low during symptoms.",
+    "management": "Explain findings, assess panic triggers and offer appropriate psychological treatment; do not assume panic if glucose is low.",
+    "disposition": "GP review within 1–2 weeks, sooner if episodes worsen or safety concerns arise."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g rapid-acting carbohydrate",
+    "route": "oral",
+    "frequency": "Repeat after 15 minutes if glucose remains below 4.0 mmol/L",
+    "duration": "Until glucose recovers",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious or unable to swallow safely.",
+    "monitoring": "Recheck glucose after 15 minutes; once recovered, eat a longer-acting carbohydrate snack if the next meal is not due.",
+    "source": "Diabetes Australia: hypoglycaemia information"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg",
+    "route": "intramuscular",
+    "frequency": "Once for severe hypoglycaemia when unable to swallow",
+    "duration": "Emergency dose",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Phaeochromocytoma; do not delay emergency care if status is unknown.",
+    "monitoring": "Call 000, place in recovery position, monitor breathing and glucose; give oral carbohydrate when fully awake and safe to swallow. Response may be reduced after prolonged fasting or alcohol use.",
+    "source": "Australian Medicines Handbook: glucagon"
+   },
+   {
+    "drug": "Glucose",
+    "dose": "150 mL of 10% solution",
+    "route": "intravenous",
+    "frequency": "Once initially by a trained clinician",
+    "duration": "Emergency treatment; further glucose may be required",
+    "adverse": "Extravasation injury, hyperglycaemia",
+    "monitoring": "Recheck glucose and consciousness frequently; monitor IV site.",
+    "source": "Therapeutic Guidelines: hypoglycaemia"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg",
+    "route": "intravenous",
+    "frequency": "Immediately for suspected adrenal crisis",
+    "duration": "Initial emergency dose",
+    "adverse": "Hyperglycaemia",
+    "monitoring": "Monitor glucose, blood pressure and electrolytes; urgent hospital treatment and further dosing are required.",
+    "source": "Therapeutic Guidelines: adrenal crisis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unconsciousness, seizure, inability to swallow, severe confusion or a low that does not respond promptly to treatment.",
+    "Give nothing by mouth if swallowing is unsafe; place the person in the recovery position and give glucagon if available and trained to use it.",
+    "Go to ED for recurrent or severe sulfonylurea-associated lows, suspected adrenal crisis, sepsis or acute liver failure."
+   ],
+   "amber": [
+    "Arrange prompt review for repeated lows, reduced warning symptoms, overnight episodes or a new low without diabetes medication.",
+    "Do not drive with glucose below 5.0 mmol/L; treat the low and follow Austroads advice, including waiting at least 45 minutes after glucose has recovered before driving.",
+    "If a sensor reports a low that does not fit the symptoms, check with a finger-prick meter where possible; treat promptly if symptomatic."
+   ],
+   "green": [
+    "Carry fast-acting glucose and an individualised action plan; teach a support person how to use glucagon if prescribed.",
+    "Record timing, glucose, meals, activity and medicines to help identify a pattern."
+   ]
+  },
+  "pearls": [
+   "In adults without diabetes, establish Whipple's triad where feasible; a sensor reading alone does not diagnose spontaneous hypoglycaemia.",
+   "Post-meal symptoms without a documented low may be idiopathic postprandial syndrome. True post-meal hypoglycaemia without gastric surgery can rarely reflect non-insulinoma pancreatogenous hypoglycaemia, including nesidioblastosis; specialist assessment is needed.",
+   "Early dumping syndrome causes vasomotor or gastrointestinal symptoms soon after gastric surgery and is distinct from later documented hypoglycaemia.",
+   "Consider accidental or deliberate insulin or sulfonylurea exposure without judgement. Critical-sample results and drug screening help distinguish these from endogenous hyperinsulinism.",
+   "Quinine, salicylates and pentamidine can cause hypoglycaemia; review all prescribed, non-prescribed and overseas medicines.",
+   "Vasovagal syncope, anaemia, depression and relative hypoglycaemia as glucose falls towards normal can mimic a low. Assess the pattern and measure glucose during symptoms rather than assuming the cause.",
+   "Do not delay emergency glucose for thiamine or for collection of diagnostic blood samples."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Severe Sepsis",
+   "clue": "Poor feeding, lethargy or temperature instability with low glucose warrants urgent assessment and treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Diabetes medication overdose (Insulin/Sulfonylureas)",
+   "clue": "Insulin requirements can fall in early pregnancy and immediately after delivery; review glucose readings and doses.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Diabetes medication overdose (Insulin/Sulfonylureas), Renal or Hepatic failure (impaired clearance/gluconeogenesis)",
+   "clue": "Renal impairment and reduced food intake can prolong medication-related hypoglycaemia; review medicines and renal function.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport",
+   "ddx": "Missed meals or excessive physical activity in treated diabetics",
+   "clue": "Ask about exercise timing, carbohydrate intake and diabetes medication; hypoglycaemia can occur during or after activity.",
+   "kind": "age-sex"
+  }
  ]
 }

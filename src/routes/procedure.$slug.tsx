@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { PictureEditor } from "@/components/PictureEditor";
 import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
@@ -33,7 +34,7 @@ function Procedure() {
   if (!show || !p) return <ComingSoon part="Part 4 – Procedures" />;
   const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption><PictureEditor url={i.src} page={`/procedure/${p.slug}`} /></figure> : null; };
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+    <main className="mx-auto max-w-5xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />

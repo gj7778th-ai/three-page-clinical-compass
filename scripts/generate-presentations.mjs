@@ -65,6 +65,13 @@ async function writeOne(item, example, root, extra = '') {
   return doc;
 }
 
+// Run the import validator on this one sheet so its schema errors feed the retry instead of surfacing only at load time.
+function importProblems(root, doc, item) {
+  const dir = resolve(root, 'drafts/ai-generated/check-' + item.n); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${item.n}.json`), JSON.stringify(doc));
+  try { return inspectImport(root, dir).errors.map((e) => String(e.error).slice(0, 600)); } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 export async function runBatch({ root = process.cwd(), batch = 10, load = false, only = 0 } = {}) {
   mkdirSync(resolve(root, OUT), { recursive: true });
   const held = existsSync(HELD) ? JSON.parse(readFileSync(HELD, 'utf8')) : {};
@@ -74,13 +81,14 @@ export async function runBatch({ root = process.cwd(), batch = 10, load = false,
   const done = [];
   for (const item of todo) {
     let doc, problems = [];
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       try { doc = await writeOne(item, example, root, attempt ? `\nFix these problems: ${problems.join('; ')}` : ''); }
       catch (e) {
         if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) throw e; // stop the whole run
         problems = [e instanceof GatewayError ? `gateway ${e.code}` : `bad JSON: ${e.message}`]; if (e instanceof GatewayError) break; continue;
       }
       problems = checkSheet(doc, item);
+      if (!problems.length) problems = importProblems(root, doc, item);
       if (!problems.length) break;
     }
     if (problems.length) { held[item.n] = problems; continue; }

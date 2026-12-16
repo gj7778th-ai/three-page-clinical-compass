@@ -328,6 +328,24 @@
    "variant": "Elderly Bushfire Evacuee Found Confused in Caravan Park",
    "clues": "Headache, nausea, flushed skin, confusion, ambient use of petrol generator indoors.",
    "differentiatingFeature": "Carbon monoxide toxicity from portable generator emissions; requires immediate 100% normobaric/hyperbaric oxygen."
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Hypothermia, Inhalational injury, bronchospasm, and smoke-induced acute tracheobronchitis",
+   "clue": "Heat loss and airway deterioration can be rapid; keep warm and assess airway and temperature promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypothermia, Rhabdomyolysis and crush-induced acute kidney injury",
+   "clue": "Confusion may be a presenting sign of hypothermia; assess temperature and kidney function and individualise fluids.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote northern Australia",
+   "ddx": "Melioidosis",
+   "clue": "Fever or sepsis after wet-season soil or surface-water exposure warrants blood cultures, laboratory notification and urgent transfer.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -827,6 +845,475 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Were you pinned under debris, and for how long?",
+    "answers": [
+     {
+      "answer": "Prolonged compression, swollen painful muscle or dark urine",
+      "pointsTo": "Rhabdomyolysis and crush-induced acute kidney injury",
+      "why": "Potassium release and kidney injury can occur after extrication; call 000 and coordinate fluids and release with retrieval clinicians."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain worsening, particularly when the fingers or toes are moved?",
+    "answers": [
+     {
+      "answer": "Severe passive-stretch pain or numbness despite a palpable pulse",
+      "pointsTo": "Early extremity compartment syndrome",
+      "why": "A normal distal pulse does not exclude compartment syndrome; emergency surgical assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Were you exposed to smoke, flames or a generator in an enclosed space?",
+    "answers": [
+     {
+      "answer": "Hoarseness, breathing difficulty, headache or confusion",
+      "pointsTo": "Inhalational injury; carbon monoxide poisoning",
+      "why": "Airway injury and carbon monoxide poisoning may coexist; give oxygen and call 000."
+     }
+    ]
+   },
+   {
+    "q": "Did you inhale or go under floodwater?",
+    "answers": [
+     {
+      "answer": "Submersion followed by persistent cough or breathlessness",
+      "pointsTo": "Floodwater aspiration and near-drowning pneumonitis",
+      "why": "Respiratory deterioration requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "What contaminated the wound, and has it changed since the injury?",
+    "answers": [
+     {
+      "answer": "Freshwater or seawater exposure followed by rapidly spreading redness, bullae or fever",
+      "pointsTo": "Waterborne wound infection",
+      "why": "Aeromonas or Vibrio infection may require urgent surgery and exposure-specific antibiotics."
+     },
+     {
+      "answer": "Soil-contaminated wound with progressive necrosis",
+      "pointsTo": "Invasive environmental fungal infection",
+      "why": "Deep tissue sampling and urgent surgical and infectious diseases assessment may be required."
+     }
+    ]
+   },
+   {
+    "q": "Was there an explosion, and have you developed ear symptoms or abdominal pain?",
+    "answers": [
+     {
+      "answer": "Sudden hearing loss, ear pain or discharge after a blast",
+      "pointsTo": "Tympanic membrane blast perforation with inner ear barotrauma",
+      "why": "Examine the ear without irrigation; vertigo or significant hearing loss warrants urgent ENT assessment."
+     },
+     {
+      "answer": "Increasing abdominal pain, vomiting or shoulder pain after a blast or blunt injury",
+      "pointsTo": "Delayed hollow-viscus blast perforation or traumatic diaphragmatic rupture",
+      "why": "Occult injury can deteriorate after an initially reassuring examination; arrange emergency assessment."
+     },
+     {
+      "answer": "Debris struck or penetrated the body after a blast",
+      "pointsTo": "Secondary blast penetrating wounds",
+      "why": "Small entry wounds can conceal deep injury; major or torso wounds require emergency trauma assessment."
+     }
+    ]
+   },
+   {
+    "q": "Were you exposed to extreme heat, and did confusion develop?",
+    "answers": [
+     {
+      "answer": "Hot exposure with collapse or altered mental state",
+      "pointsTo": "Heatstroke",
+      "why": "Heatstroke is an emergency: call 000 and start rapid active cooling."
+     },
+     {
+      "answer": "Heat exposure with thirst, weakness and sweating but normal mental state",
+      "pointsTo": "Heat exhaustion",
+      "why": "Move to a cool place, cool and rehydrate; reassess for deterioration."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ECG and urgent potassium, creatinine and creatine kinase",
+    "why": "Assess suspected crush-related rhabdomyolysis and cardiac risk.",
+    "positive": "Elevated creatine kinase, potassium or creatinine; hyperkalaemia may produce peaked T waves or QRS widening.",
+    "changes": "Emergency transfer, cardiac monitoring and protocol-guided hyperkalaemia treatment; a normal ECG does not exclude hyperkalaemia."
+   },
+   {
+    "test": "Urine dipstick and microscopy",
+    "why": "Support assessment of suspected rhabdomyolysis.",
+    "positive": "Dipstick positive for blood with few or no red cells suggests myoglobinuria.",
+    "changes": "Supports urgent blood testing and transfer; neither a negative dipstick nor normal urine colour excludes rhabdomyolysis."
+   },
+   {
+    "test": "Blood gas with co-oximetry and lactate",
+    "why": "Assess significant smoke or enclosed-generator exposure.",
+    "positive": "Elevated carboxyhaemoglobin supports carbon monoxide exposure; severe lactic acidosis raises concern for cyanide or other causes of hypoperfusion.",
+    "changes": "Continue oxygen and urgent hospital assessment; discuss suspected cyanide poisoning with a toxicologist."
+   },
+   {
+    "test": "Targeted radiographs",
+    "why": "Assess a suspected fracture or retained radiopaque wound foreign body.",
+    "positive": "Cortical disruption or visible glass, metal or gravel.",
+    "changes": "Immobilise fractures and arrange appropriate removal or surgical referral; wood may not be visible."
+   },
+   {
+    "test": "Fluorescein staining and visual acuity",
+    "why": "Assess eye pain after airborne ash or debris.",
+    "positive": "Focal fluorescein uptake indicates an epithelial defect; reduced acuity or a visible embedded foreign body requires escalation.",
+    "changes": "Treat an uncomplicated abrasion or arrange urgent ophthalmology assessment for penetrating injury, visual loss or retained material."
+   },
+   {
+    "test": "Deep tissue or purulent specimen for microscopy and culture",
+    "why": "Identify organisms in an infected contaminated wound.",
+    "positive": "Growth of an organism consistent with the exposure, such as Aeromonas after freshwater exposure.",
+    "changes": "Tailor antimicrobials to susceptibility; do not delay urgent treatment or surgery for sampling."
+   },
+   {
+    "test": "Blood cultures and site-specific cultures for suspected melioidosis",
+    "why": "Investigate fever or sepsis after exposure to soil or water in endemic northern Australia.",
+    "positive": "Burkholderia pseudomallei isolated from blood or another clinical specimen.",
+    "changes": "Alert the laboratory to the suspicion and arrange urgent hospital and infectious diseases treatment."
+   },
+   {
+    "test": "Leptospira PCR and serology",
+    "why": "Investigate a compatible febrile illness after contaminated freshwater or animal-urine exposure.",
+    "positive": "Positive PCR or diagnostic serology, depending on illness timing.",
+    "changes": "Support directed treatment and public health notification; do not delay treatment in a seriously unwell patient."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Complex contaminated soft tissue lacerations and puncture wounds",
+    "features": "A cut or puncture containing mud, debris or devitalised tissue.",
+    "discriminator": "Depth, puncture mechanism and exposed tendon, joint or embedded material determine complexity.",
+    "tests": "Clinical wound exploration; targeted radiograph if a foreign body or fracture is suspected.",
+    "expected": "Visible retained material or a radiopaque fragment on imaging.",
+    "management": "Control bleeding, irrigate with saline or potable water, remove accessible debris and assess tetanus protection. Avoid primary closure of heavily contaminated punctures; seek exposure-specific antibiotic advice when indicated.",
+    "disposition": "ED or surgical referral for deep, neurovascular, joint or tendon involvement; otherwise GP wound review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Traumatic fractures, joint dislocations, and sprains from debris or falls",
+    "features": "Focal pain, swelling, deformity or inability to use the injured limb after impact or a fall.",
+    "discriminator": "Bony point tenderness or deformity raises fracture or dislocation concern; document distal circulation and sensation.",
+    "tests": "Targeted radiographs when fracture or dislocation is suspected.",
+    "expected": "Cortical break or loss of normal joint alignment.",
+    "management": "Immobilise and reassess neurovascular status; adult paracetamol 1 g orally up to four times daily if appropriate.",
+    "disposition": "ED now for open injury, dislocation, neurovascular compromise or suspected major fracture; otherwise review within 48 hours or after imaging."
+   },
+   {
+    "tier": "common",
+    "condition": "Inhalational injury, bronchospasm, and smoke-induced acute tracheobronchitis",
+    "features": "Cough, wheeze or hoarseness after substantial smoke exposure.",
+    "discriminator": "Voice change, stridor or progressive work of breathing suggests a threatened airway rather than isolated irritation.",
+    "tests": "Clinical assessment and oxygen saturation; blood gas and co-oximetry in significant exposure.",
+    "expected": "Wheeze or hypoxaemia may be present; carboxyhaemoglobin may be elevated if carbon monoxide was inhaled.",
+    "management": "Remove from exposure; give high-flow oxygen and adult salbutamol 5 mg nebulised for bronchospasm while arranging transfer.",
+    "disposition": "Call 000 for voice change, stridor, significant breathlessness or hypoxaemia; mild resolving irritation requires reassessment if symptoms persist or worsen."
+   },
+   {
+    "tier": "common",
+    "condition": "Partial and full-thickness thermal burns",
+    "features": "Painful blistering or pale, leathery or insensate skin after heat exposure.",
+    "discriminator": "Blistering suggests partial-thickness injury; a dry, leathery, insensate area suggests full-thickness injury.",
+    "tests": "Clinical diagnosis – no routine investigations required for a small uncomplicated burn.",
+    "expected": "Blistering or loss of normal skin sensation on examination.",
+    "management": "Cool with running water for 20 minutes, avoid hypothermia, cover loosely with clean non-adherent material and assess tetanus status; adult paracetamol 1 g orally up to four times daily if appropriate.",
+    "disposition": "ED now for major burns, inhalation injury or full-thickness injury; discuss critical-site or other referral-criteria burns with a burns service. Review small burns within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Corneal abrasions and foreign body keratitis from airborne ash and grit",
+    "features": "Unilateral gritty eye pain, tearing and photophobia after airborne debris.",
+    "discriminator": "A focal corneal epithelial defect or visible foreign body explains localised symptoms.",
+    "tests": "Visual acuity, eyelid eversion and fluorescein examination if safe.",
+    "expected": "Focal fluorescein uptake or a visible superficial foreign body.",
+    "management": "Irrigate loose debris; do not remove an embedded object. Select topical antibiotic treatment using local guidance when indicated.",
+    "disposition": "Same-day ophthalmology or ED for reduced vision, penetrating injury, retained embedded material or a corneal infiltrate; otherwise review within 24 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary blast lung injury",
+    "features": "Breathlessness, chest pain or haemoptysis after an explosive pressure wave.",
+    "discriminator": "Hypoxaemia or respiratory distress may occur without obvious external chest injury.",
+    "tests": "Oxygen saturation and hospital chest imaging.",
+    "expected": "Hypoxaemia and pulmonary infiltrates may be present; early imaging can be normal.",
+    "management": "Give oxygen and minimise exertion; monitor breathing during urgent transfer.",
+    "disposition": "Call 000 for respiratory distress, hypoxaemia or haemoptysis; other suspected cases require ED assessment now."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Floodwater aspiration and near-drowning pneumonitis",
+    "features": "Cough, breathlessness or hypoxia following submersion or aspiration.",
+    "discriminator": "A clear aspiration or submersion event precedes respiratory symptoms.",
+    "tests": "Oxygen saturation and hospital chest imaging when respiratory symptoms persist.",
+    "expected": "Hypoxaemia or pulmonary infiltrates may develop; an early radiograph may be normal.",
+    "management": "Support airway and breathing and give oxygen if hypoxaemic; antibiotics are not routine solely for aspiration.",
+    "disposition": "ED assessment now for persistent cough or respiratory symptoms; call 000 for distress, hypoxaemia or altered consciousness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Melioidosis",
+    "features": "Fever, pneumonia, abscess or sepsis after wet-season soil or surface-water exposure in endemic northern Australia.",
+    "discriminator": "Sepsis or focal infection after tropical soil or floodwater exposure, especially with diabetes or kidney disease.",
+    "tests": "Blood cultures and cultures from relevant infection sites; alert the laboratory to suspected melioidosis.",
+    "expected": "Burkholderia pseudomallei grows from a clinical specimen.",
+    "management": "Urgent hospital assessment and intravenous therapy guided by local melioidosis and infectious diseases protocols; obtain cultures without delaying treatment.",
+    "disposition": "ED now for suspected melioidosis; call 000 for sepsis or shock."
+   },
+   {
+    "tier": "rare",
+    "condition": "Leptospirosis",
+    "features": "Acute fever, headache and marked calf or back myalgia after contaminated freshwater or animal-urine exposure.",
+    "discriminator": "Conjunctival suffusion, jaundice or kidney injury after a compatible exposure raises suspicion.",
+    "tests": "Leptospira PCR and serology, full blood examination and kidney and liver tests.",
+    "expected": "Positive PCR or diagnostic serology; severe disease may show raised creatinine, bilirubin and thrombocytopenia.",
+    "management": "Arrange prompt antimicrobial treatment according to severity and local guidance; do not await confirmation in a seriously ill patient.",
+    "disposition": "ED now for jaundice, reduced urine, bleeding or breathlessness; same-day assessment for suspected uncomplicated disease."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Jaw stiffness, painful muscle spasms or difficulty swallowing days to weeks after a contaminated wound.",
+    "discriminator": "Trismus and stimulus-triggered generalised spasms, particularly with incomplete immunisation.",
+    "tests": "Clinical diagnosis – no routine investigation confirms or excludes tetanus.",
+    "expected": "Characteristic trismus, rigidity or spasms on clinical assessment.",
+    "management": "Minimise stimulation, protect the airway and arrange urgent specialist treatment, including tetanus immunoglobulin, wound management and vaccination as advised by hospital clinicians.",
+    "disposition": "Call 000 for immediate hospital and intensive care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Early extremity compartment syndrome following crush or fracture",
+    "features": "Progressive severe limb pain, tense swelling and sensory change after injury.",
+    "discriminator": "Pain with passive stretch and pain out of proportion are concerning; distal pulses can remain present.",
+    "tests": "Urgent clinical surgical assessment; compartment pressure measurement if the diagnosis is uncertain and it will not delay care.",
+    "expected": "Tense compartment with passive-stretch pain; elevated compartment pressure may support the diagnosis.",
+    "management": "Remove constricting dressings, keep the limb at heart level and arrange immediate surgical assessment for possible fasciotomy.",
+    "disposition": "Call 000 or transfer immediately to an ED with surgical capability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rhabdomyolysis and crush-induced acute kidney injury",
+    "features": "Significant muscle compression with swelling, weakness, reduced urine output or dark urine.",
+    "discriminator": "Prolonged entrapment and muscle injury raise concern even when urine remains normal in colour.",
+    "tests": "Urgent ECG, potassium, creatinine, creatine kinase and urine dipstick.",
+    "expected": "Elevated creatine kinase, possible hyperkalaemia or creatinine rise, and dipstick blood with few red cells.",
+    "management": "Call 000; coordinate extrication and intravenous sodium chloride 0.9% with retrieval clinicians, individualising fluids for shock, renal disease and overload risk. Treat hyperkalaemia under emergency protocols.",
+    "disposition": "Immediate ED or retrieval transfer with cardiac monitoring."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clostridial myonecrosis",
+    "features": "Rapidly increasing pain and swelling with systemic toxicity after a contaminated deep wound.",
+    "discriminator": "Pain out of proportion, tissue necrosis and sometimes crepitus or thin discoloured discharge.",
+    "tests": "Urgent surgical assessment and deep tissue culture; imaging only if it does not delay surgery.",
+    "expected": "Necrotic muscle at exploration; tissue gas or clostridial growth may be present but absence does not exclude disease.",
+    "management": "Immediate resuscitation, urgent surgical debridement and intravenous antibiotics according to hospital and infectious diseases guidance.",
+    "disposition": "Call 000 for immediate transfer to a surgical ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion after fire or generator exposure.",
+    "discriminator": "Several people from the same enclosed shelter develop similar symptoms; pulse oximetry can appear normal.",
+    "tests": "Blood gas with co-oximetry for carboxyhaemoglobin.",
+    "expected": "Elevated carboxyhaemoglobin; a later normal level does not exclude prior exposure, especially after oxygen.",
+    "management": "Remove from exposure and give high-flow oxygen; seek toxicology advice about hyperbaric oxygen when indicated.",
+    "disposition": "ED now for suspected poisoning; call 000 for confusion, collapse, chest pain or breathlessness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothermia",
+    "features": "Shivering, clumsiness, slurred speech or confusion after prolonged cold or floodwater exposure.",
+    "discriminator": "Low core temperature can explain apparent intoxication or neurological impairment.",
+    "tests": "Core temperature using a low-reading thermometer when available; blood glucose if confused.",
+    "expected": "Core temperature below 35 °C.",
+    "management": "Handle gently, remove wet clothing, insulate and begin rewarming; prevent further heat loss.",
+    "disposition": "Call 000 for confusion, collapse or suspected moderate to severe hypothermia; assess persistent mild symptoms urgently."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "Adult: 1 g; maximum 4 g in 24 hours",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; seek dose advice in significant liver disease or low body weight",
+    "monitoring": "Total daily dose, including combination products",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "Adult: 5 mg",
+    "route": "nebulised",
+    "frequency": "For acute bronchospasm; further doses according to response and emergency protocol",
+    "duration": "Acute treatment",
+    "adverse": "Tremor, tachycardia, hypokalaemia",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Respiratory response, heart rate and oxygen saturation",
+    "source": "Therapeutic Guidelines: Respiratory"
+   },
+   {
+    "drug": "oxygen",
+    "dose": "High concentration via non-rebreather mask, typically 15 L/min",
+    "route": "inhaled",
+    "frequency": "Continuous during suspected significant smoke or carbon monoxide exposure",
+    "duration": "Until hospital reassessment",
+    "adverse": "Oxygen toxicity with prolonged high concentrations",
+    "contraindications": "Do not withhold in suspected serious carbon monoxide poisoning",
+    "monitoring": "Airway, respiratory effort and clinical state; pulse oximetry does not reliably exclude carbon monoxide poisoning",
+    "source": "Australian and New Zealand Burn Association: Emergency Management of Severe Burns"
+   },
+   {
+    "drug": "diphtheria-tetanus vaccine",
+    "dose": "0.5 mL",
+    "route": "intramuscular",
+    "frequency": "Single dose when indicated by wound type and vaccination history",
+    "duration": "One dose; complete a primary course if required",
+    "adverse": "Injection-site pain, redness, fever; rare anaphylaxis",
+    "contraindications": "Anaphylaxis to a previous dose or vaccine component",
+    "monitoring": "Observe after vaccination; document prior doses and arrange outstanding doses",
+    "source": "Australian Immunisation Handbook: Tetanus"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for uncontrolled bleeding, collapse, confusion, stridor, progressive breathing difficulty or chest pain.",
+    "Call 000 for rapidly worsening limb pain or swelling, new numbness, reduced urine or dark urine after crush injury.",
+    "Seek emergency care for rapidly spreading wound redness, severe pain, bullae, fever or tissue blackening.",
+    "Go to ED for increasing abdominal pain after a blast or blunt injury, or reduced vision after eye injury."
+   ],
+   "amber": [
+    "Arrange wound review within 24–48 hours, sooner for increasing pain, discharge or redness.",
+    "Seek same-day advice for persistent cough after water aspiration, fever after tropical flood exposure, or new hearing loss after a blast.",
+    "Contact the practice if tetanus history is unknown or a planned wound review cannot be reached."
+   ],
+   "green": [
+    "Keep minor wound dressings clean and protected; avoid further floodwater exposure.",
+    "Use clean running water to cool a fresh burn for 20 minutes, while keeping the rest of the person warm.",
+    "Confirm a safe shelter, access to medicines and a working emergency contact before discharge."
+   ]
+  },
+  "pearls": [
+   "Control catastrophic haemorrhage first, then perform cABCDE and repeat observations; disaster triage categories can change.",
+   "Do not delay emergency transfer or surgical assessment for investigations in a deteriorating patient.",
+   "Routine pulse oximetry can be falsely reassuring in carbon monoxide poisoning.",
+   "Tetanus vaccine and immunoglobulin decisions depend on wound type and vaccination history; not every contaminated wound requires both.",
+   "Antibiotic prophylaxis is not automatic for every contaminated wound. Base treatment on wound severity, infection, exposure and current local guidance.",
+   "In crush injury, coordinate fluid and extrication decisions with emergency or retrieval clinicians; avoid fixed high-volume rates in patients at risk of overload."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Hypothermia, Inhalational injury, bronchospasm, and smoke-induced acute tracheobronchitis",
+    "clue": "Heat loss and airway deterioration can be rapid; keep warm and assess airway and temperature promptly."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypothermia, Rhabdomyolysis and crush-induced acute kidney injury",
+    "clue": "Confusion may be a presenting sign of hypothermia; assess temperature and kidney function and individualise fluids."
+   },
+   {
+    "variant": "Rural or remote northern Australia",
+    "ddx": "Melioidosis",
+    "clue": "Fever or sepsis after wet-season soil or surface-water exposure warrants blood cultures, laboratory notification and urgent transfer."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Mechanism and timing",
+    "q": "What happened, when did it happen, and were you struck, thrown, cut, burned or submerged?",
+    "why": "Identifies injury mechanisms and the time available for first aid."
+   },
+   {
+    "area": "Entrapment",
+    "q": "Was any part of your body pinned, what was pressing on it, and for how long?",
+    "why": "Identifies risk of crush syndrome and guides retrieval planning."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Was there heavy bleeding, and is a dressing or tourniquet still in place?",
+    "why": "Detects ongoing haemorrhage and required handover details."
+   },
+   {
+    "area": "Pain and limb function",
+    "q": "Where is the pain, is it worsening, and can you move and feel your fingers or toes?",
+    "why": "Assesses fracture, nerve injury and evolving compartment syndrome."
+   },
+   {
+    "area": "Urine",
+    "q": "Have you passed urine since the injury, how much, and was it dark?",
+    "why": "Assesses possible rhabdomyolysis and kidney injury."
+   },
+   {
+    "area": "Smoke and airway",
+    "q": "Were you in an enclosed smoky area, and have you developed hoarseness, throat tightness, wheeze or difficulty breathing?",
+    "why": "Identifies inhalation injury and threatened airway."
+   },
+   {
+    "area": "Carbon monoxide",
+    "q": "Was a generator, heater or fire operating nearby, and does anyone else have headache, nausea or confusion?",
+    "why": "Identifies shared carbon monoxide exposure."
+   },
+   {
+    "area": "Water and submersion",
+    "q": "Did you go under water or inhale floodwater, and have you coughed or felt short of breath since?",
+    "why": "Assesses aspiration and delayed respiratory deterioration."
+   },
+   {
+    "area": "Wound exposure",
+    "q": "What entered or contaminated the wound: soil, freshwater, seawater, sewage, wood, glass or metal?",
+    "why": "Guides foreign-body assessment and exposure-specific infection management."
+   },
+   {
+    "area": "Wound progression",
+    "q": "Has redness, swelling, pain, discharge, blistering or fever developed since the injury, and how quickly?",
+    "why": "Detects rapidly progressive wound infection."
+   },
+   {
+    "area": "Head, chest and abdomen",
+    "q": "Were you knocked unconscious or hit in the head, chest or abdomen, and have you had vomiting, headache, chest pain or abdominal pain?",
+    "why": "Identifies occult traumatic brain, thoracic and abdominal injury."
+   },
+   {
+    "area": "Blast, eye and ear injury",
+    "q": "Was there an explosion or flying debris, and do you have eye pain, blurred vision, hearing loss, ear discharge or vertigo?",
+    "why": "Identifies blast-related eye and ear injury."
+   },
+   {
+    "area": "Environment and temperature",
+    "q": "How long were you wet, cold or exposed to extreme heat, and did you become shivery, confused or faint?",
+    "why": "Assesses hypothermia and heat illness."
+   },
+   {
+    "area": "Tetanus, medicines and health",
+    "q": "How many tetanus vaccines have you had and when was the last? Do you take anticoagulants or have diabetes, kidney disease, allergies or missing regular medicines?",
+    "why": "Guides prophylaxis, bleeding assessment and safe treatment."
+   },
+   {
+    "area": "Function, safety and support",
+    "q": "Can you walk and manage daily needs, and do you have safe shelter, clean water, transport, medications and someone to help?",
+    "why": "Determines safe disposition and practical follow-up."
+   },
+   {
+    "area": "Distress",
+    "q": "Since the disaster, are you sleeping, feeling safe and able to cope, or having thoughts of harming yourself?",
+    "why": "Identifies immediate psychological and safety needs."
+   }
+  ]
+ }
 }

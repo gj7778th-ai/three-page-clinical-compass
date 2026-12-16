@@ -661,9 +661,380 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anaemia, Pulmonary Thromboembolism (PE)",
+   "clue": "Anaemia can compound altitude hypoxia; pregnancy and postpartum increase VTE risk. Assess symptoms and check full blood count when indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "COPD exacerbation, Interstitial Lung Disease, Ischaemic Heart Disease",
+   "clue": "Review baseline respiratory and cardiac function, exercise tolerance and resting oxygen saturation before travel.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Flying",
+   "ddx": "Pneumothorax from expanding bleb/bulla, Pulmonary Thromboembolism (PE)",
+   "clue": "Do not fly with an untreated pneumothorax. Assess flight-related hypoxia risk and VTE risk before long-haul travel.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rapid ascent or high-altitude trekking",
+   "ddx": "Acute Mountain Sickness, High-Altitude Pulmonary Oedema (HAPE), High-Altitude Cerebral Oedema (HACE)",
+   "clue": "Headache with nausea after ascent suggests AMS; breathlessness at rest, ataxia or confusion requires immediate descent and urgent help.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Itinerary",
+    "q": "Where are you travelling, what is the highest sleeping altitude, and how quickly will you ascend?",
+    "why": "Mountain exposure and ascent rate determine altitude illness risk."
+   },
+   {
+    "area": "Flight",
+    "q": "How long are the flights and stopovers, and when are you departing?",
+    "why": "Long exposure and limited preparation time affect oxygen arrangements."
+   },
+   {
+    "area": "Lung disease",
+    "q": "What lung condition do you have, and has your breathing changed from its usual baseline?",
+    "why": "Diagnosis and stability guide travel assessment."
+   },
+   {
+    "area": "Exacerbations",
+    "q": "Have you had a recent flare, respiratory infection, hospital admission or change in sputum?",
+    "why": "Unstable disease may require treatment and postponement."
+   },
+   {
+    "area": "Function",
+    "q": "How far can you walk on the flat and can you climb a flight of stairs without stopping?",
+    "why": "Reduced exercise tolerance may identify limited respiratory reserve."
+   },
+   {
+    "area": "Prior travel",
+    "q": "Have you previously had breathlessness, low oxygen, headache or confusion during flights or at altitude?",
+    "why": "Previous intolerance helps identify higher-risk travellers."
+   },
+   {
+    "area": "Prior altitude illness",
+    "q": "Have you ever been diagnosed with altitude pulmonary or cerebral oedema, and at what altitude?",
+    "why": "Previous severe altitude illness increases concern about recurrence."
+   },
+   {
+    "area": "Oxygen and ventilation",
+    "q": "Do you use oxygen, CPAP or ventilatory support at rest, with exertion or overnight?",
+    "why": "Equipment and oxygen needs require individual travel planning."
+   },
+   {
+    "area": "Pneumothorax",
+    "q": "Have you ever had a collapsed lung, chest drain, chest surgery or known large bullae?",
+    "why": "An unresolved pneumothorax precludes flying."
+   },
+   {
+    "area": "Comorbidity",
+    "q": "Do you have pulmonary hypertension, heart failure, sleep apnoea, anaemia or a history of blood clots?",
+    "why": "These can reduce reserve or change the investigation plan."
+   },
+   {
+    "area": "Red flags",
+    "q": "Do you currently have breathlessness at rest, chest pain, coughing blood, fainting, confusion or new one-sided chest pain?",
+    "why": "These may indicate an emergency rather than a routine travel assessment."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which inhalers, oxygen and other medicines do you use, including sleeping tablets, and can you demonstrate your inhaler technique?",
+    "why": "Optimisation and avoidance of respiratory depressants may reduce risk."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do you smoke or vape, and will you encounter cold air, smoke, dust or strenuous exercise on the trip?",
+    "why": "Exposures can trigger symptoms or exacerbate lung disease."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Will the airline and destination support your equipment, and does your insurance cover your condition, altitude and evacuation?",
+    "why": "Oxygen logistics and access to emergency care affect the travel plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you had a pneumothorax, and has a chest X-ray confirmed complete resolution?",
+    "answers": [
+     {
+      "answer": "Unresolved or recently resolved",
+      "pointsTo": "Pneumothorax",
+      "why": "An untreated pneumothorax can expand as cabin pressure falls."
+     }
+    ]
+   },
+   {
+    "q": "Have you previously needed oxygen or become markedly breathless during a flight?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Respiratory assessment and possible hypoxic challenge test",
+      "why": "Previous in-flight problems warrant assessment even if resting saturation is reassuring."
+     }
+    ]
+   },
+   {
+    "q": "Did headache and nausea begin after ascent, or is there also breathlessness at rest or unsteadiness?",
+    "answers": [
+     {
+      "answer": "Headache and nausea without neurological or respiratory deterioration",
+      "pointsTo": "Acute mountain sickness",
+      "why": "Recent ascent with headache and compatible symptoms supports the diagnosis."
+     },
+     {
+      "answer": "Breathlessness at rest, ataxia or confusion",
+      "pointsTo": "HAPE or HACE",
+      "why": "These are emergency signs requiring descent and help."
+     }
+    ]
+   },
+   {
+    "q": "Is breathlessness episodic with tingling and a clear anxiety trigger, or is it reproducibly brought on by exertion?",
+    "answers": [
+     {
+      "answer": "Episodic with tingling and anxiety",
+      "pointsTo": "Anxiety or hyperventilation",
+      "why": "This pattern may be contributory, but does not exclude cardiopulmonary disease."
+     },
+     {
+      "answer": "Reproducibly exertional with reduced activity over time",
+      "pointsTo": "Deconditioning or cardiopulmonary disease",
+      "why": "Assess objectively rather than attributing symptoms to fitness alone."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Resting pulse oximetry",
+    "why": "Establish baseline oxygenation when clinically stable.",
+    "positive": "Low SpO2 or a reduction from the patient's usual baseline.",
+    "changes": "Prompt assessment for deterioration and specialist advice about flight oxygen; a normal result alone does not guarantee safety."
+   },
+   {
+    "test": "Spirometry and transfer factor, when available",
+    "why": "Characterise obstruction or diffusion impairment in established lung disease.",
+    "positive": "Obstructive spirometry in COPD or reduced transfer factor in ILD.",
+    "changes": "Helps select patients for respiratory review and hypoxic challenge testing."
+   },
+   {
+    "test": "Supervised exercise oximetry or six-minute walk test",
+    "why": "Assess functional capacity and exertional desaturation.",
+    "positive": "A clinically important fall in SpO2 during walking.",
+    "changes": "Supports respiratory assessment and may inform the need for hypoxic challenge testing; it is not a substitute for that test."
+   },
+   {
+    "test": "Hypoxic challenge test",
+    "why": "Estimate response to cabin-equivalent hypoxia in selected patients with stable respiratory disease.",
+    "positive": "PaO2 below 6.6 kPa or SpO2 below 85% during the test.",
+    "changes": "Generally indicates in-flight oxygen; arrange titration and assess carbon dioxide retention when relevant. The test does not establish safety for mountain travel."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess for anaemia when symptoms, history or examination suggest it.",
+    "positive": "Low haemoglobin.",
+    "changes": "Investigate and treat the cause before travel when feasible."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess suspected pneumothorax or another clinically indicated acute chest problem.",
+    "positive": "A pleural line with absent peripheral lung markings in pneumothorax.",
+    "changes": "Arrange urgent treatment; confirm complete radiographic resolution before considering flight."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "COPD exacerbation",
+    "features": "Increased breathlessness with increased sputum volume or purulence.",
+    "discriminator": "A sustained change from the patient's usual COPD baseline.",
+    "tests": "Clinical assessment, pulse oximetry and blood gas if severe or hypercapnia is suspected.",
+    "expected": "Reduced SpO2 from baseline; blood gas may show raised PaCO2 and acidosis.",
+    "management": "Optimise inhaled bronchodilators; for a clinically significant exacerbation consider prednisolone 50 mg orally daily for 5 days and antibiotics only when indicated.",
+    "disposition": "ED for severe distress, confusion or suspected respiratory failure; otherwise GP review within 1–2 days and defer travel until stable."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma",
+    "features": "Variable wheeze, cough and chest tightness, often triggered by cold air or exertion.",
+    "discriminator": "Variable symptoms and reversible airflow limitation.",
+    "tests": "Spirometry with bronchodilator response when appropriate.",
+    "expected": "Variable expiratory airflow limitation with significant bronchodilator reversibility.",
+    "management": "Continue prescribed inhaled corticosteroid-containing treatment; check technique and provide an individualised action plan.",
+    "disposition": "GP review before travel; ED for severe symptoms, difficulty speaking or poor response to reliever."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute mountain sickness",
+    "features": "Headache with nausea, fatigue or dizziness after ascent.",
+    "discriminator": "Recent altitude gain followed by headache and associated symptoms without ataxia or altered consciousness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible symptoms after ascent.",
+    "management": "Stop ascending, rest and treat headache; descend if symptoms worsen or fail to improve. Acetazolamide can assist acclimatisation when appropriate.",
+    "disposition": "Reassess frequently at altitude; urgent descent and emergency help for ataxia, confusion or breathlessness at rest."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Interstitial lung disease",
+    "features": "Progressive exertional breathlessness with fine inspiratory crackles.",
+    "discriminator": "Diffusion impairment and exertional desaturation may be marked despite acceptable resting SpO2.",
+    "tests": "Lung function including transfer factor and supervised exercise oximetry.",
+    "expected": "Reduced transfer factor, often restriction, and exertional desaturation.",
+    "management": "Continue disease-specific treatment and arrange individual oxygen assessment; do not assume cabin testing predicts mountain tolerance.",
+    "disposition": "Respiratory specialist review before booking or departure, especially with desaturation or advanced disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Habitual snoring, witnessed apnoeas and daytime sleepiness.",
+    "discriminator": "Recurrent sleep-related upper airway obstruction; altitude can worsen nocturnal breathing disturbance.",
+    "tests": "Sleep study when diagnosis or control is uncertain.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas.",
+    "management": "Continue prescribed CPAP; arrange compatible power and airline approval, and avoid sedatives where possible.",
+    "disposition": "GP or sleep specialist review before travel if control, equipment or oxygen needs are uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary hypertension",
+    "features": "Exertional dyspnoea or syncope, with possible raised JVP and peripheral oedema.",
+    "discriminator": "Known pulmonary hypertension or evidence of right ventricular dysfunction.",
+    "tests": "Echocardiography and specialist assessment; right heart catheterisation when indicated.",
+    "expected": "Elevated estimated pulmonary pressures or right ventricular abnormalities; catheterisation confirms haemodynamics.",
+    "management": "Continue prescribed pulmonary hypertension therapy and arrange an individual oxygen and altitude plan; nifedipine is not routine prophylaxis for all patients.",
+    "disposition": "Specialist review before flight or ascent; ED for syncope, chest pain or acute deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-altitude cerebral oedema",
+    "features": "Ataxia or altered mental state after ascent, often following altitude illness.",
+    "discriminator": "New inability to walk steadily or confusion at altitude.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Ataxia or altered consciousness in a compatible altitude setting.",
+    "management": "Immediate descent and oxygen if available; dexamethasone 8 mg initially, then 4 mg every 6 hours as an emergency adjunct.",
+    "disposition": "Emergency evacuation and hospital assessment; do not delay descent for testing."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "High-altitude pulmonary oedema",
+    "features": "Declining exercise capacity followed by breathlessness at rest, cough and marked hypoxaemia after ascent.",
+    "discriminator": "Respiratory deterioration at altitude, often with crackles.",
+    "tests": "Clinical diagnosis; chest X-ray if available without delaying evacuation.",
+    "expected": "Low SpO2 and patchy pulmonary infiltrates on chest X-ray.",
+    "management": "Immediate descent, minimise exertion and give oxygen if available; seek emergency rescue.",
+    "disposition": "Emergency evacuation and hospital assessment; respiratory or altitude specialist follow-up before future ascent."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumothorax",
+    "features": "Sudden unilateral pleuritic chest pain and breathlessness.",
+    "discriminator": "Reduced breath sounds on the affected side; instability may indicate tension pneumothorax.",
+    "tests": "Chest X-ray if stable; clinical assessment for tension pneumothorax.",
+    "expected": "Visceral pleural line with absent peripheral lung markings.",
+    "management": "Urgent emergency treatment; suspected tension pneumothorax requires immediate decompression by trained clinicians without waiting for imaging.",
+    "disposition": "ED immediately. Do not fly with an unresolved pneumothorax; seek specialist advice after radiographic resolution."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New unexplained breathlessness, pleuritic pain or haemoptysis, sometimes with unilateral leg swelling.",
+    "discriminator": "Acute symptoms with thromboembolic risk or signs of deep vein thrombosis.",
+    "tests": "Clinical probability assessment followed by D-dimer or CT pulmonary angiography as appropriate.",
+    "expected": "Positive D-dimer or pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Urgent assessment and anticoagulation when indicated after bleeding risk is assessed.",
+    "disposition": "Same-day ED assessment; call 000 for collapse, severe breathlessness or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Pressure-like chest discomfort, sometimes with sweating, nausea or breathlessness.",
+    "discriminator": "New prolonged or worsening ischaemic symptoms, including atypical presentations.",
+    "tests": "Urgent ECG and serial cardiac troponins.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise or fall.",
+    "management": "Call 000; give aspirin if appropriate and not contraindicated while awaiting emergency care.",
+    "disposition": "Immediate ambulance transfer to ED; do not use outpatient stress testing to exclude an acute event."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor and exertional breathlessness; ask about blood loss.",
+    "discriminator": "Low haemoglobin reduces oxygen delivery even when pulse oximetry is normal.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and low ferritin.",
+    "management": "Investigate the cause and replace iron as appropriate; do not assume iron deficiency without assessment.",
+    "disposition": "GP review within 1–2 weeks or sooner for significant symptoms; urgent assessment for chest pain, syncope or active major bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Acetazolamide",
+    "dose": "125 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "Begin the day before ascent; continue during ascent and for the first 2 days at the highest altitude or longer if ascent continues.",
+    "adverse": "Paraesthesia, altered taste and increased urination.",
+    "contraindications": "Severe renal impairment; previous serious hypersensitivity to acetazolamide.",
+    "monitoring": "Symptoms, hydration and renal function when clinically indicated.",
+    "source": "CDC Yellow Book: High-Altitude Travel and Altitude Illness"
+   },
+   {
+    "drug": "Dexamethasone",
+    "dose": "8 mg initially, then 4 mg",
+    "route": "Oral, intramuscular or intravenous",
+    "frequency": "Initially once, then every 6 hours",
+    "duration": "Emergency treatment pending evacuation and specialist care.",
+    "adverse": "Hyperglycaemia, mood disturbance and gastrointestinal upset.",
+    "contraindications": "Consider risks including systemic fungal infection; do not delay emergency descent.",
+    "monitoring": "Mental state and blood glucose where feasible.",
+    "source": "CDC Yellow Book: High-Altitude Travel and Altitude Illness"
+   },
+   {
+    "drug": "Prednisolone",
+    "dose": "50 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "5 days for a clinically significant COPD exacerbation when indicated.",
+    "adverse": "Hyperglycaemia, insomnia and mood changes.",
+    "contraindications": "Assess individual risks, including uncontrolled infection and previous serious adverse effects.",
+    "monitoring": "Clinical response and blood glucose where relevant.",
+    "source": "Lung Foundation Australia COPD-X Plan"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, collapse, new confusion, significant chest pain or suspected pneumothorax or pulmonary embolism.",
+    "At altitude, new breathlessness at rest, ataxia or confusion requires immediate descent and emergency rescue; give oxygen if available.",
+    "During a flight, alert cabin crew immediately if breathing deteriorates."
+   ],
+   "amber": [
+    "Seek prompt assessment for a new exacerbation, falling oxygen saturation, worsening exercise tolerance or persistent altitude symptoms.",
+    "Do not ascend further with altitude illness; descend if symptoms worsen or do not improve.",
+    "Postpone travel if lung disease is unstable or oxygen arrangements are unresolved."
+   ],
+   "green": [
+    "Arrange review well before departure, carry medicines and an action plan, and confirm airline oxygen and equipment approval.",
+    "Ascend gradually and plan access to descent and emergency care.",
+    "Arrange GP review after travel if respiratory or altitude symptoms occurred."
+   ]
+  },
+  "pearls": [
+   "Existing sheet corrections: do not prescribe steroid or antibiotic rescue packs to every traveller with chronic lung disease; use an individualised action plan.",
+   "Resting SpO2 alone does not reliably establish flight fitness. Hypoxic challenge testing is selective, and its results do not predict acclimatisation at mountain altitude.",
+   "Do not automatically increase everyone’s home oxygen flow in flight; individualise the prescription, especially if hypercapnia is possible.",
+   "An unresolved pneumothorax precludes flying. BTS guidance advises waiting at least 7 days after complete radiographic resolution; individual circumstances may require longer and specialist advice.",
+   "Previous HAPE warrants specialist pre-travel assessment; pulmonary hypertension alone does not mandate nifedipine prophylaxis."
+  ]
+ }
 }

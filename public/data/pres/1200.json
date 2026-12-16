@@ -634,6 +634,48 @@
    "variant": "Child (4 years) arrived on humanitarian visa with parents having handwritten overseas record",
    "distinguishingFeatures": "Parents hold non-English handwritten clinic card showing foreign combination vaccines.",
    "managementAdjustment": "Utilize free DSS Free Translating Service. Reconcile doses against Australian NIP: count valid DTP/Polio doses, administer catch-up MMRV and 15vPCV."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Refugee or humanitarian entrant with absent documentation, Severe combined immunodeficiency",
+   "clue": "Check maternal hepatitis B status, birth and infant doses; rotavirus catch-up has strict upper age limits. Recurrent severe infections prompt urgent immune assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Adolescent requiring catch-up for school or benefits",
+   "clue": "Check school and AIR records for age-specific doses; prevent syncope by vaccinating seated or lying down.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Pregnancy with live-vaccine catch-up needed",
+   "clue": "Defer MMR and varicella during pregnancy; arrange indicated postpartum vaccination.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a hepatitis B-endemic region",
+   "ddx": "Refugee or humanitarian entrant with absent documentation, Migrant with valid foreign documentation, Hepatitis B infection detected during catch-up",
+   "clue": "Offer hepatitis B triple serology and use a professional interpreter when needed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent or adult who lived in a tropical region",
+   "ddx": "Undocumented past varicella infection",
+   "clue": "If history is uncertain, consider varicella IgG to guide catch-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Healthcare worker",
+   "ddx": "Migrant with valid foreign documentation, Hepatitis B infection detected during catch-up",
+   "clue": "Check workplace evidence requirements and hepatitis B immunity; post-vaccination anti-HBs testing is relevant for at-risk workers.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Refugee or humanitarian entrant with absent documentation, Migrant with valid foreign documentation",
+   "clue": "Check age-, risk- and jurisdiction-specific additional vaccine recommendations and offer culturally safe care.",
+   "kind": "age-sex"
   }
  ],
  "homeRemedies": [
@@ -769,6 +811,447 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are any dated vaccination records available?",
+    "answers": [
+     {
+      "answer": "No reliable records",
+      "pointsTo": "Refugee or humanitarian entrant with absent documentation",
+      "why": "Plan catch-up for undocumented antigens without delaying while records are sought."
+     },
+     {
+      "answer": "Written overseas record",
+      "pointsTo": "Migrant with valid foreign documentation",
+      "why": "Assess each recorded dose against age and interval rules."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a serious reaction after a vaccine?",
+    "answers": [
+     {
+      "answer": "Rapid breathing difficulty or collapse",
+      "pointsTo": "Vaccine-associated anaphylaxis",
+      "why": "The implicated vaccine requires specialist assessment before another dose."
+     },
+     {
+      "answer": "Severe illness after yellow fever vaccine",
+      "pointsTo": "Specialist immunisation clinic",
+      "why": "Obtain the event records and assess for viscerotropic disease before considering another dose."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a spleen operation, transplant or immune-suppressing treatment?",
+    "answers": [
+     {
+      "answer": "Spleen removed or not functioning",
+      "pointsTo": "Functional or anatomical asplenia",
+      "why": "Additional protection against encapsulated bacteria is needed."
+     },
+     {
+      "answer": "Stem-cell transplant or severe immunosuppression",
+      "pointsTo": "Severe active graft-versus-host disease after allogeneic stem-cell transplantation",
+      "why": "Revaccination and live-vaccine eligibility require transplant-team advice."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or could you be pregnant?",
+    "answers": [
+     {
+      "answer": "Pregnant or uncertain",
+      "pointsTo": "Pregnancy with live-vaccine catch-up needed",
+      "why": "Defer live vaccines during pregnancy and clarify uncertain status."
+     },
+     {
+      "answer": "Planning pregnancy",
+      "pointsTo": "Pregnancy with live-vaccine catch-up needed",
+      "why": "Check immunity and arrange indicated live vaccines before pregnancy where possible."
+     }
+    ]
+   },
+   {
+    "q": "What matters most about completing catch-up?",
+    "answers": [
+     {
+      "answer": "Childcare, study or healthcare placement documentation",
+      "pointsTo": "Adolescent requiring catch-up for school or benefits",
+      "why": "Requirements vary by setting; reconcile the AIR and relevant occupational requirements."
+     },
+     {
+      "answer": "Concerns about vaccine safety or costs",
+      "pointsTo": "Individual from a vaccine-hesitant background seeking voluntary catch-up immunisation",
+      "why": "Use shared decision-making and check funding without assuming eligibility."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "AIR and dated overseas records",
+    "why": "Determine which doses are valid and which antigens remain due.",
+    "positive": "A dated, identifiable dose given at an acceptable age and interval can generally be counted.",
+    "changes": "Record accepted overseas doses on AIR and continue, rather than restart, the relevant course."
+   },
+   {
+    "test": "Hepatitis B surface antigen, surface antibody and core antibody",
+    "why": "Offer targeted screening based on migration history and other exposure risks.",
+    "positive": "HBsAg positivity indicates current infection; isolated anti-HBs at least 10 mIU/mL is consistent with vaccine-associated immunity in the appropriate context.",
+    "changes": "Assess current infection; vaccinate susceptible patients. An isolated core antibody result needs further interpretation."
+   },
+   {
+    "test": "Varicella IgG",
+    "why": "Consider in adolescents and adults with uncertain disease or vaccination history, particularly after residence in tropical regions.",
+    "positive": "Positive IgG supports immunity.",
+    "changes": "Vaccinate susceptible patients if indicated and not contraindicated; routine testing is not required for every catch-up patient."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Use when pregnancy is possible and status cannot be established before a live vaccine; routine testing of everyone is not required.",
+    "positive": "Positive hCG supports pregnancy.",
+    "changes": "Defer MMR and varicella until postpartum; offer indicated non-live vaccines during pregnancy."
+   },
+   {
+    "test": "Hepatitis C antibody with reflex RNA",
+    "why": "Offer as part of risk-based post-arrival or exposure screening, not as a prerequisite for vaccination.",
+    "positive": "Detectable HCV RNA indicates current infection.",
+    "changes": "Arrange assessment and treatment; routine catch-up can usually proceed."
+   },
+   {
+    "test": "IGRA or tuberculin skin test",
+    "why": "Consider for latent tuberculosis according to exposure and post-arrival guidance, not as a universal vaccine prerequisite.",
+    "positive": "A positive result indicates TB infection but does not distinguish active from latent disease.",
+    "changes": "Assess symptoms and arrange chest imaging; refer suspected active TB urgently. Coordinate testing with live-virus vaccination."
+   },
+   {
+    "test": "Rubella IgG",
+    "why": "Consider in preconception assessment; routine measles, mumps and rubella serology is not needed before standard catch-up.",
+    "positive": "Positive rubella IgG supports immunity.",
+    "changes": "Offer indicated MMR before pregnancy if susceptible; avoid pregnancy for 28 days after vaccination."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Refugee or humanitarian entrant with absent documentation",
+    "features": "Displacement and no accessible dated vaccine records.",
+    "discriminator": "No valid evidence for one or more routine antigens.",
+    "tests": "AIR and available written records",
+    "expected": "Missing or unverified doses for the affected antigens.",
+    "management": "Use the Australian Immunisation Handbook age-specific catch-up calculator; give indicated first doses and arrange a professional interpreter. Check current vaccine funding and visa eligibility.",
+    "disposition": "GP review at the first calculated next-dose date, commonly about 4 weeks; arrange recall."
+   },
+   {
+    "tier": "common",
+    "condition": "Migrant with valid foreign documentation",
+    "features": "Dated overseas vaccine card or clinic record.",
+    "discriminator": "Documented products, ages and intervals can be assessed against Australian requirements.",
+    "tests": "Translate and reconcile records with AIR and the Australian Immunisation Handbook.",
+    "expected": "Valid prior doses plus identifiable missing or invalid doses.",
+    "management": "Count valid doses, record accepted overseas doses on AIR and give only indicated catch-up doses; do not restart a course solely because an interval was prolonged.",
+    "disposition": "GP review at the next antigen-specific due date."
+   },
+   {
+    "tier": "common",
+    "condition": "Adolescent requiring catch-up for school or benefits",
+    "features": "Missing childhood or adolescent doses on the AIR or school record.",
+    "discriminator": "Age and documented history determine HPV, meningococcal and other catch-up requirements.",
+    "tests": "AIR and school vaccination record",
+    "expected": "Specific overdue or undocumented doses.",
+    "management": "Offer age-appropriate missing vaccines; for an eligible immunocompetent adolescent, HPV vaccine 0.5 mL IM is generally a single dose. Vaccinate seated or lying down.",
+    "disposition": "Observe for at least 15 minutes; GP review at the next calculated dose. Check actual childcare, school or benefit requirements rather than promising an immediate status change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Functional or anatomical asplenia",
+    "features": "Splenectomy or a documented disorder causing poor splenic function.",
+    "discriminator": "Increased risk of rapidly progressive infection with encapsulated bacteria.",
+    "tests": "Confirm operative or haematology records; investigate uncertain splenic function with specialist advice.",
+    "expected": "Documented absent or impaired splenic function.",
+    "management": "Arrange risk-based pneumococcal, meningococcal ACWY and B, Hib and influenza vaccination using current Handbook schedules; discuss antibiotic prophylaxis and an emergency fever plan. Asplenia alone does not contraindicate live vaccines.",
+    "disposition": "Prompt GP review and haematology or Spleen Australia advice; fever or systemic illness requires urgent ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immunocompromised individual requiring specialised catch-up",
+    "features": "HIV, chemotherapy, transplant or immunosuppressive medicines.",
+    "discriminator": "Live-vaccine safety depends on the cause and degree of immune impairment.",
+    "tests": "Review treatment and immune status; obtain disease-specific tests such as CD4 count when relevant.",
+    "expected": "Evidence of immune impairment or immunosuppressive therapy.",
+    "management": "Defer live vaccines if severely immunocompromised; give indicated non-live vaccines and individualise timing and doses with the treating specialist.",
+    "disposition": "Discuss promptly with immunisation or treating specialist before live vaccination; arrange GP follow-up once the plan is agreed."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe combined immunodeficiency",
+    "features": "Infant with recurrent severe infections, persistent thrush, chronic diarrhoea or poor growth.",
+    "discriminator": "Profound combined immune dysfunction makes live vaccines hazardous.",
+    "tests": "Newborn screening result where available, full blood count with lymphocytes and urgent immunology assessment.",
+    "expected": "Low lymphocytes or abnormal newborn screening can support suspicion; specialist testing confirms the diagnosis.",
+    "management": "Withhold live vaccines and seek urgent specialist direction; assess for active infection.",
+    "disposition": "Same-day paediatric immunology assessment; ED urgently if unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe active graft-versus-host disease after allogeneic stem-cell transplantation",
+    "features": "Prior allogeneic stem-cell transplant with active graft-versus-host disease or ongoing immune suppression.",
+    "discriminator": "Post-transplant vaccine immunity and revaccination timing differ from routine catch-up.",
+    "tests": "Transplant records and specialist assessment of disease activity and immune recovery.",
+    "expected": "Documented active graft-versus-host disease or ongoing treatment.",
+    "management": "Follow the transplant team's revaccination schedule; defer live vaccines while contraindicated.",
+    "disposition": "Contact the transplant or haematology team before vaccination; GP follow-up after their plan is available."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Vaccine-associated anaphylaxis",
+    "features": "Rapid onset after vaccination with airway, breathing or circulatory compromise, with or without skin changes.",
+    "discriminator": "Wheeze, stridor, persistent hypotension or collapse favours anaphylaxis over a simple vasovagal episode.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations.",
+    "expected": "Acute compatible symptoms and signs after exposure.",
+    "management": "Lay flat or position appropriately for breathing or pregnancy; call 000. Give adrenaline 1 mg/mL IM into the outer mid-thigh: 0.01 mg/kg, maximum 0.5 mg; repeat every 5 minutes if needed.",
+    "disposition": "Emergency ambulance and ED assessment; report the adverse event and refer to a specialist immunisation or allergy clinic before further implicated doses."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active pulmonary tuberculosis",
+    "features": "Persistent cough, haemoptysis, weight loss, fever or night sweats with relevant exposure.",
+    "discriminator": "Symptoms or imaging suggesting pulmonary disease require assessment for infectious TB; IGRA alone cannot distinguish active from latent infection.",
+    "tests": "Chest X-ray and sputum mycobacterial testing as directed by the TB service.",
+    "expected": "Compatible chest imaging or detection of Mycobacterium tuberculosis in sputum.",
+    "management": "Arrange respiratory precautions and immediate TB-service assessment; treatment is directed by the specialist service.",
+    "disposition": "Same-day public TB service or ED assessment if clinically unwell; alert the receiving service before arrival."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pregnancy with live-vaccine catch-up needed",
+    "features": "Current pregnancy or possible early pregnancy in a person needing MMR or varicella vaccine.",
+    "discriminator": "Live MMR and varicella vaccines are contraindicated during pregnancy.",
+    "tests": "Pregnancy history; urine or serum hCG if status is uncertain.",
+    "expected": "Positive hCG supports pregnancy; an early negative test may not exclude very recent conception.",
+    "management": "Defer live vaccines until postpartum. Give indicated non-live vaccines, including dTpa 0.5 mL IM during each pregnancy, preferably at 20–32 weeks. IPV need not routinely be deferred solely because of pregnancy.",
+    "disposition": "Antenatal review as scheduled; arrange postpartum live-vaccine catch-up. If a live vaccine was inadvertently given, contact the maternity team for counselling; this alone is not an indication for pregnancy termination."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hepatitis B infection detected during catch-up",
+    "features": "Often asymptomatic, with relevant birth-country, household or blood-exposure history.",
+    "discriminator": "HBsAg positivity indicates current infection rather than simple susceptibility.",
+    "tests": "HBsAg, anti-HBs and anti-HBc; assess liver function and HBV DNA if HBsAg positive.",
+    "expected": "HBsAg positive, usually with anti-HBc positive; persistence of HBsAg for at least 6 months supports chronic infection.",
+    "management": "Hepatitis B vaccine does not treat established infection. Stage disease, assess household and sexual contacts, and offer susceptible contacts vaccination.",
+    "disposition": "GP review promptly when results return; refer to a hepatitis B-experienced GP or hepatology/infectious diseases service for staging and ongoing care."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Undocumented past varicella infection",
+    "features": "Uncertain chickenpox history despite possible prior infection.",
+    "discriminator": "Evidence of varicella immunity may remove the need for catch-up vaccination.",
+    "tests": "Consider varicella IgG in an adolescent or adult with uncertain history.",
+    "expected": "Positive IgG supports immunity; it does not by itself distinguish past infection from vaccination.",
+    "management": "If immune, no varicella catch-up is needed. If susceptible and eligible, give varicella vaccine 0.5 mL by the product-approved route, with a second dose at least 4 weeks later for those aged 14 years or older.",
+    "disposition": "Review results and vaccine eligibility promptly; if vaccinated, return for the next indicated dose."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg per dose",
+    "route": "IM, outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if anaphylaxis persists",
+    "duration": "Until clinical response and emergency care",
+    "adverse": "Transient tremor, palpitations and anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response; call 000",
+    "source": "Australian Immunisation Handbook: anaphylaxis after vaccination"
+   },
+   {
+    "drug": "Diphtheria-tetanus-acellular pertussis vaccine, reduced antigen",
+    "dose": "0.5 mL",
+    "route": "IM",
+    "frequency": "One dose during each pregnancy, preferably at 20–32 weeks; catch-up course determined by history",
+    "duration": "As indicated by the individual schedule",
+    "adverse": "Injection-site pain, swelling and fever",
+    "contraindications": "Anaphylaxis to a previous dose or relevant component",
+    "monitoring": "Observe for at least 15 minutes and document on AIR",
+    "source": "Australian Immunisation Handbook: pertussis and catch-up vaccination"
+   },
+   {
+    "drug": "Measles-mumps-rubella vaccine",
+    "dose": "0.5 mL",
+    "route": "IM or SC according to product instructions",
+    "frequency": "Two doses at least 4 weeks apart when a two-dose catch-up course is indicated",
+    "duration": "Two-dose course",
+    "adverse": "Fever or rash; transient arthralgia",
+    "contraindications": "Pregnancy, severe immunocompromise or anaphylaxis to a previous dose or relevant component",
+    "monitoring": "Observe for at least 15 minutes; advise avoiding pregnancy for 28 days",
+    "source": "Australian Immunisation Handbook: measles and catch-up vaccination"
+   },
+   {
+    "drug": "Varicella vaccine",
+    "dose": "0.5 mL",
+    "route": "According to product instructions",
+    "frequency": "For susceptible people aged 14 years or older, two doses at least 4 weeks apart",
+    "duration": "Two-dose course",
+    "adverse": "Injection-site pain, fever or mild rash",
+    "contraindications": "Pregnancy, severe immunocompromise or anaphylaxis to a previous dose or relevant component",
+    "monitoring": "Observe for at least 15 minutes; advise avoiding pregnancy for 28 days",
+    "source": "Australian Immunisation Handbook: varicella"
+   },
+   {
+    "drug": "Human papillomavirus vaccine, 9-valent",
+    "dose": "0.5 mL",
+    "route": "IM",
+    "frequency": "One dose for eligible immunocompetent people aged 9–25 years; immunocompromised people require a different schedule",
+    "duration": "As indicated by age and immune status",
+    "adverse": "Injection-site pain, headache and vasovagal syncope",
+    "contraindications": "Anaphylaxis to a previous dose or relevant component; defer further doses during pregnancy",
+    "monitoring": "Vaccinate seated or lying down and observe for at least 15 minutes",
+    "source": "Australian Immunisation Handbook: human papillomavirus"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, throat or tongue swelling, collapse, or suspected anaphylaxis after vaccination.",
+    "With asplenia, fever or rapidly developing systemic illness needs urgent ED assessment.",
+    "Suspected infectious pulmonary tuberculosis requires same-day assessment; alert the receiving service."
+   ],
+   "amber": [
+    "Contact the GP promptly for a worsening or unexpected reaction, or if pregnancy is suspected after a live vaccine.",
+    "Contact the clinic before another dose if a serious adverse event followed a previous vaccine.",
+    "If a scheduled dose is missed, rebook; a prolonged interval usually does not mean restarting the course."
+   ],
+   "green": [
+    "Remain under observation for at least 15 minutes after vaccination.",
+    "Mild local soreness or a short-lived fever can occur; seek advice if symptoms are concerning or persist.",
+    "Keep the written catch-up plan and check that administered and accepted overseas doses appear on AIR."
+   ]
+  },
+  "pearls": [
+   "Use the Australian Immunisation Handbook calculator for each antigen: minimum intervals, age limits and product rules are not interchangeable.",
+   "Accept valid documented doses; lack of documentation usually means the affected dose should be considered missing. A BCG scar does not prove other vaccinations.",
+   "Two injectable live vaccines should be given on the same day or at least 28 days apart. Coordinate TB immune testing with live-virus vaccination.",
+   "Serology is selective: do not routinely delay all catch-up vaccines for blood tests. HBsAg positivity indicates current infection, not automatically chronic infection.",
+   "Check current NIP and state or territory funding for the individual's age, visa and risk group; Medicare status alone does not establish all vaccine entitlements.",
+   "Report vaccine administration to AIR as required and enter accepted overseas doses promptly; register updates and benefit decisions may not be instantaneous.",
+   "MenACWY, HPV and pneumococcal schedules vary with age, previous doses and medical risk; confirm current guidance rather than applying a single schedule to everyone.",
+   "A history of severe yellow fever vaccine-associated illness or a child with possible congenital rubella syndrome warrants specialist assessment; neither can be diagnosed from vaccination history alone.",
+   "For infants receiving meningococcal B vaccine, follow current Handbook advice on prophylactic paracetamol rather than applying a blanket rule against it."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Refugee or humanitarian entrant with absent documentation, Severe combined immunodeficiency",
+    "clue": "Check maternal hepatitis B status, birth and infant doses; rotavirus catch-up has strict upper age limits. Recurrent severe infections prompt urgent immune assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Adolescent requiring catch-up for school or benefits",
+    "clue": "Check school and AIR records for age-specific doses; prevent syncope by vaccinating seated or lying down."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Pregnancy with live-vaccine catch-up needed",
+    "clue": "Defer MMR and varicella during pregnancy; arrange indicated postpartum vaccination."
+   },
+   {
+    "variant": "Migrant or refugee from a hepatitis B-endemic region",
+    "ddx": "Refugee or humanitarian entrant with absent documentation, Migrant with valid foreign documentation, Hepatitis B infection detected during catch-up",
+    "clue": "Offer hepatitis B triple serology and use a professional interpreter when needed."
+   },
+   {
+    "variant": "Adolescent or adult who lived in a tropical region",
+    "ddx": "Undocumented past varicella infection",
+    "clue": "If history is uncertain, consider varicella IgG to guide catch-up."
+   },
+   {
+    "variant": "Healthcare worker",
+    "ddx": "Migrant with valid foreign documentation, Hepatitis B infection detected during catch-up",
+    "clue": "Check workplace evidence requirements and hepatitis B immunity; post-vaccination anti-HBs testing is relevant for at-risk workers."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Refugee or humanitarian entrant with absent documentation, Migrant with valid foreign documentation",
+    "clue": "Check age-, risk- and jurisdiction-specific additional vaccine recommendations and offer culturally safe care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and priorities",
+    "q": "What prompted you to seek catch-up now, and do you need documentation by a particular date?",
+    "why": "Identifies time-sensitive study, work or childcare needs."
+   },
+   {
+    "area": "Records",
+    "q": "Do you have a dated childhood health book, clinic card, overseas certificate or digital record?",
+    "why": "Valid documented doses can be counted."
+   },
+   {
+    "area": "Previous vaccination",
+    "q": "Where and when were your last vaccines given, and were any courses started but not completed?",
+    "why": "Helps find records and calculate remaining doses."
+   },
+   {
+    "area": "Migration and travel",
+    "q": "Where were you born and where have you lived or travelled, including transit or camp settings?",
+    "why": "Guides targeted infection screening and record retrieval."
+   },
+   {
+    "area": "Past infection",
+    "q": "Have you had chickenpox, hepatitis B or another vaccine-preventable infection, and was it confirmed?",
+    "why": "May change antigen-specific testing or vaccination."
+   },
+   {
+    "area": "Adverse events",
+    "q": "After any vaccine, what happened, how soon, what treatment was needed, and which vaccine was involved?",
+    "why": "Distinguishes expected reactions, syncope and possible anaphylaxis."
+   },
+   {
+    "area": "Immune status",
+    "q": "Have you had HIV, cancer, an immune deficiency, an organ or stem-cell transplant, or recurrent severe infections?",
+    "why": "May alter vaccine schedules and live-vaccine safety."
+   },
+   {
+    "area": "Medicines",
+    "q": "Do you take steroid tablets, chemotherapy, biologic injections or other immune-suppressing medicines, and when were they last taken?",
+    "why": "Determines degree and timing of immunosuppression."
+   },
+   {
+    "area": "Spleen",
+    "q": "Has your spleen been removed or has a doctor said it does not work normally?",
+    "why": "Identifies a need for additional vaccines and a fever plan."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Are you pregnant, could you be pregnant, or are you planning pregnancy in the next month?",
+    "why": "Guides live-vaccine timing and antenatal vaccination."
+   },
+   {
+    "area": "Exposure",
+    "q": "Has a household member or sexual partner had hepatitis B, or have you had blood transfusions, injecting exposure or medical procedures overseas?",
+    "why": "Guides hepatitis B and other blood-borne virus screening."
+   },
+   {
+    "area": "Current illness",
+    "q": "Do you currently have a significant fever or illness, or a persistent cough, night sweats, weight loss or coughing up blood?",
+    "why": "Identifies illness requiring assessment, including possible active tuberculosis."
+   },
+   {
+    "area": "Occupation and activities",
+    "q": "Do you work or study in healthcare, childcare or another setting with specific vaccine or exposure requirements?",
+    "why": "Identifies additional vaccines and evidence requirements."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "Would you prefer an interpreter or support person, and are cost, transport, needle distress or appointment times likely to make the schedule difficult?",
+    "why": "Supports informed consent and a feasible recall plan."
+   }
+  ]
+ }
 }

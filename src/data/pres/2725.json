@@ -729,5 +729,399 @@
  "aiDrafted": [
   "*",
   "specialPopulations"
- ]
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Functional constipation, Ectopic pregnancy",
+   "clue": "Ask about pregnancy possibility; pain or bleeding with a positive test needs urgent ectopic assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Ovarian cancer",
+   "clue": "New persistent bloating or early satiety warrants pelvic assessment and timely investigation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Colorectal cancer, Medication-related bloating",
+   "clue": "Investigate new bowel changes or iron deficiency and review recent medicine changes.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there recurrent abdominal pain related to passing stool or a change in stool frequency or form?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Irritable bowel syndrome (IBS)",
+      "why": "The combination supports IBS when the symptom pattern meets diagnostic criteria."
+     }
+    ]
+   },
+   {
+    "q": "Are stools hard or difficult to pass, or do you feel incompletely emptied, even if you pass stool daily?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Functional constipation",
+      "why": "Daily bowel motions do not exclude constipation."
+     }
+    ]
+   },
+   {
+    "q": "Have you had small-bowel surgery, a blind loop, systemic sclerosis or diabetes-related dysmotility?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Small intestinal bacterial overgrowth (SIBO)",
+      "why": "Altered anatomy or motility increases pre-test probability."
+     }
+    ]
+   },
+   {
+    "q": "Have you had progressive distension, vomiting and difficulty passing stool or wind?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bowel obstruction",
+      "why": "This combination requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is bloating new and persistent, with early satiety, pelvic discomfort or urinary urgency?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ovarian cancer",
+      "why": "Persistent symptoms warrant pelvic assessment, particularly after age 50."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, and do you have pelvic pain, vaginal bleeding or dizziness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Ectopic pregnancy can cause life-threatening haemorrhage."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess for anaemia or iron deficiency when symptoms or history warrant investigation.",
+    "positive": "Low haemoglobin or ferritin.",
+    "changes": "Investigate the cause, including gastrointestinal blood loss or coeliac disease; do not attribute deficiency to SIBO without assessment."
+   },
+   {
+    "test": "Tissue transglutaminase IgA and total IgA",
+    "why": "Assess for coeliac disease while the patient is eating gluten.",
+    "positive": "Raised tissue transglutaminase IgA with adequate total IgA.",
+    "changes": "Arrange gastroenterology assessment for diagnostic confirmation before starting a gluten-free diet."
+   },
+   {
+    "test": "Faecal calprotectin",
+    "why": "Assess for intestinal inflammation when inflammatory bowel disease is clinically suspected.",
+    "positive": "Above the laboratory reference range.",
+    "changes": "Consider infection and other causes as well as inflammatory bowel disease; arrange further assessment as indicated."
+   },
+   {
+    "test": "Glucose or lactulose hydrogen and methane breath test",
+    "why": "Consider selectively when anatomy, dysmotility or malabsorption makes overgrowth plausible.",
+    "positive": "Hydrogen rise of at least 20 ppm by 90 minutes, or methane at least 10 ppm at any time.",
+    "changes": "Interpret with symptoms and risk factors: rapid transit can cause false positives, glucose can miss distal overgrowth, and methane indicates methanogen overgrowth rather than necessarily SIBO."
+   },
+   {
+    "test": "Pelvic ultrasound and CA-125",
+    "why": "Investigate persistent unexplained bloating or pelvic symptoms when ovarian pathology is suspected.",
+    "positive": "Suspicious adnexal mass or ascites on ultrasound, or elevated CA-125.",
+    "changes": "Arrange urgent gynaecological assessment for suspicious findings; normal CA-125 does not exclude ovarian cancer."
+   },
+   {
+    "test": "Urine or serum pregnancy test",
+    "why": "Assess pregnancy when anatomically possible and relevant to symptoms.",
+    "positive": "Detectable human chorionic gonadotropin.",
+    "changes": "Pregnancy with pain, bleeding or instability requires urgent assessment for ectopic pregnancy."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Emergency imaging when bowel obstruction is suspected.",
+    "positive": "Dilated bowel with a transition point.",
+    "changes": "Urgent surgical assessment; do not delay ED transfer to arrange outpatient imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome (IBS)",
+    "features": "Recurrent abdominal pain with bloating and altered stool frequency or form.",
+    "discriminator": "Pain is associated with defecation or a change in stool frequency or form.",
+    "tests": "Clinical diagnosis supported by targeted coeliac serology and other tests when indicated.",
+    "expected": "Rome IV symptom pattern; coeliac serology is negative.",
+    "management": "Explain the diagnosis; address the predominant bowel habit and consider dietitian-guided low-FODMAP trial with reintroduction.",
+    "disposition": "GP review in 2–4 weeks; investigate new alarm features."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional abdominal bloating or distension",
+    "features": "Recurrent bloating or visible distension without a predominant pain or bowel-habit syndrome.",
+    "discriminator": "Distension may increase through the day without progressive obstructive symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical symptom pattern without concerning examination findings.",
+    "management": "Identify individual meal or aerophagia triggers without unnecessary food restriction; consider dietitian support.",
+    "disposition": "GP review in 2–4 weeks; reassess if persistent or changing."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional constipation",
+    "features": "Hard stools, straining or incomplete evacuation, sometimes despite daily bowel motions.",
+    "discriminator": "Bristol stool types 1–2 and difficult evacuation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Constipation symptoms on bowel history.",
+    "management": "Review constipating medicines; consider macrogol one sachet orally daily, product-dependent, titrated to stool response.",
+    "disposition": "GP review in 2–4 weeks; consider pelvic floor assessment if evacuation remains difficult."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Small intestinal bacterial overgrowth (SIBO)",
+    "features": "Bloating or diarrhoea with a predisposing small-bowel anatomical or motility disorder; significant disease may cause malabsorption.",
+    "discriminator": "Prior blind-loop surgery or systemic sclerosis increases pre-test probability; bloating alone does not.",
+    "tests": "Selected glucose or lactulose hydrogen breath test; nutritional tests if malabsorption is suspected.",
+    "expected": "Hydrogen rise of at least 20 ppm by 90 minutes; deficiencies may be present in significant disease.",
+    "management": "Address the predisposition and deficiencies. In selected adults, consider rifaximin 550 mg orally three times daily for 14 days after discussing uncertainty, cost and stewardship.",
+    "disposition": "GP review in 2–4 weeks; gastroenterology advice for recurrence, malabsorption or complex anatomy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intestinal methanogen overgrowth (IMO)",
+    "features": "Bloating with constipation and methane detected on breath testing.",
+    "discriminator": "Methane positivity indicates methanogen overgrowth, which can involve the colon.",
+    "tests": "Selected hydrogen and methane breath test.",
+    "expected": "Methane at least 10 ppm at any time.",
+    "management": "Treat constipation first; antibiotic combinations are specialist-directed and supported by limited evidence.",
+    "disposition": "GP review in 2–4 weeks; gastroenterology referral if refractory or recurrent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Bloating with diarrhoea, iron deficiency or nutritional deficiency; diarrhoea may be absent.",
+    "discriminator": "Iron deficiency or a family history can be the principal clue.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten; specialist duodenal biopsy for confirmation.",
+    "expected": "Positive serology and compatible villous injury on biopsy.",
+    "management": "Continue gluten until diagnostic assessment is complete; replace identified deficiencies and arrange dietitian support after confirmation.",
+    "disposition": "Refer to gastroenterology for confirmation; GP follow-up of results and nutrition."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chronic intestinal pseudo-obstruction",
+    "features": "Recurrent obstructive symptoms with distension, pain and vomiting due to impaired intestinal motility.",
+    "discriminator": "Obstructive episodes occur without an identified mechanical blockage.",
+    "tests": "Abdominal imaging and specialist motility assessment.",
+    "expected": "Dilated bowel without a mechanical transition point.",
+    "management": "Manage hydration and nutrition and address the underlying motility disorder with specialist guidance.",
+    "disposition": "Gastroenterology referral; ED for severe pain, persistent vomiting or inability to maintain hydration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bowel obstruction",
+    "features": "Progressive distension, vomiting, colicky or worsening pain and inability to pass stool or wind.",
+    "discriminator": "Obstipation with vomiting and progressive distension.",
+    "tests": "ED assessment and CT abdomen and pelvis.",
+    "expected": "Dilated bowel with a transition point.",
+    "management": "Keep nil by mouth and arrange emergency transfer; ED provides fluids and surgical assessment.",
+    "disposition": "ED immediately; call 000 if unstable or severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Change in bowel habit, rectal bleeding, iron deficiency anaemia or unexplained weight loss.",
+    "discriminator": "Persistent new bowel change or iron deficiency should not be attributed to functional bloating without assessment.",
+    "tests": "FBC and ferritin; diagnostic colonoscopy.",
+    "expected": "Iron deficiency anaemia may be present; colonoscopy may identify a mass confirmed on biopsy.",
+    "management": "Arrange diagnostic investigation and specialist assessment; do not rely on screening tests for symptoms.",
+    "disposition": "Urgent colorectal or gastroenterology referral according to local criteria; ED for major bleeding or obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Pelvic or abdominal pain, vaginal bleeding or dizziness in a person who could be pregnant.",
+    "discriminator": "Pain or bleeding with a positive pregnancy test requires urgent assessment.",
+    "tests": "Pregnancy test, serum human chorionic gonadotropin and urgent transvaginal ultrasound.",
+    "expected": "Positive pregnancy test with an extrauterine pregnancy or a pregnancy of unknown location.",
+    "management": "Arrange emergency transfer; definitive treatment depends on stability and specialist assessment.",
+    "disposition": "ED immediately; call 000 for collapse, severe pain or suspected shock."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Ovarian cancer",
+    "features": "New persistent bloating, early satiety, pelvic discomfort or urinary urgency.",
+    "discriminator": "Frequent or persistent symptoms, particularly after age 50, warrant pelvic assessment.",
+    "tests": "Pelvic ultrasound and CA-125 as clinically indicated.",
+    "expected": "Suspicious adnexal mass or ascites; CA-125 may be elevated but can be normal.",
+    "management": "Arrange pelvic assessment and prompt investigation; avoid reassurance based on a normal CA-125 alone.",
+    "disposition": "Urgent gynaecology or local cancer-pathway referral for suspicious findings; GP review and result tracking."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-related bloating",
+    "features": "Bloating or altered bowel habit beginning after a medicine or supplement is started or changed.",
+    "discriminator": "Temporal association with opioids, iron, metformin or another relevant product.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms correlate with a medicine change and may improve after an agreed adjustment.",
+    "management": "Review indication and alternatives; adjust the suspected medicine only when clinically safe, without abruptly stopping necessary treatment.",
+    "disposition": "GP review in 2–4 weeks after the agreed change."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "macrogol",
+    "dose": "One sachet daily, product-dependent; titrate to response",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise and review in 2–4 weeks",
+    "adverse": "Bloating, cramps, nausea and diarrhoea.",
+    "contraindications": "Known or suspected bowel obstruction, perforation or ileus.",
+    "monitoring": "Stool frequency and form, hydration and tolerance.",
+    "source": "Australian Medicines Handbook; product information"
+   },
+   {
+    "drug": "rifaximin",
+    "dose": "550 mg",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "14 days",
+    "adverse": "Nausea, abdominal pain, headache and antibiotic-associated diarrhoea; rare hypersensitivity or Clostridioides difficile infection.",
+    "contraindications": "Rifamycin hypersensitivity; caution in severe hepatic impairment.",
+    "monitoring": "Review response and diarrhoea in 2–4 weeks; check interactions, including warfarin and ciclosporin. Reassess rather than automatically repeating antibiotics.",
+    "source": "ACG Clinical Guideline: Small Intestinal Bacterial Overgrowth; Australian Medicines Handbook for medicine safety"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, severe weakness or confusion, or heavy gastrointestinal bleeding.",
+    "Go to ED immediately for severe or worsening abdominal pain, a rigid abdomen, or marked distension with persistent vomiting and inability to pass stool or wind.",
+    "Go to ED immediately for possible pregnancy with pelvic pain, bleeding, dizziness or collapse.",
+    "Seek emergency assessment for vomiting blood, black stools or inability to keep fluids down."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for new rectal bleeding, fever, persistent vomiting, worsening distension or substantially reduced intake.",
+    "Arrange GP review within 1–2 weeks for new persistent bloating, early satiety or pelvic symptoms; seek earlier care if worsening.",
+    "Report unexplained weight loss, nocturnal symptoms or a new palpable mass promptly."
+   ],
+   "green": [
+    "Keep a brief symptom and stool diary and maintain adequate food and fluid intake.",
+    "Review the agreed plan and results with the GP in 2–4 weeks.",
+    "Avoid repeated self-directed antibiotics and prolonged restrictive diets."
+   ]
+  },
+  "pearls": [
+   "Bloating alone does not diagnose SIBO; establish stool pattern and alarm features first.",
+   "Breath tests can be falsely positive or negative. Methane positivity indicates methanogen overgrowth, not necessarily small-bowel bacterial overgrowth.",
+   "Keep eating gluten during coeliac testing unless a specialist advises otherwise.",
+   "A normal CA-125 does not exclude ovarian cancer.",
+   "Rifaximin for SIBO is off-label; discuss uncertain benefit and cost, and check current availability and subsidy."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Functional constipation, Ectopic pregnancy",
+    "clue": "Ask about pregnancy possibility; pain or bleeding with a positive test needs urgent ectopic assessment."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Ovarian cancer",
+    "clue": "New persistent bloating or early satiety warrants pelvic assessment and timely investigation."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Colorectal cancer, Medication-related bloating",
+    "clue": "Investigate new bowel changes or iron deficiency and review recent medicine changes."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Concern and expectations",
+    "q": "What led you to think you have SIBO, and have you already had testing or treatment?",
+    "why": "Clarifies the patient's concern, prior results and treatment expectations."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the bloating start, and is it intermittent, daily or progressively worsening?",
+    "why": "Distinguishes a recurrent pattern from a progressive process."
+   },
+   {
+    "area": "Character",
+    "q": "Is it a sensation of fullness, visible abdominal swelling, excess wind or a combination?",
+    "why": "Defines the symptom and whether distension is visible."
+   },
+   {
+    "area": "Pain",
+    "q": "Do you have pain, where is it, and does it change after eating or passing stool?",
+    "why": "Helps assess IBS and identify concerning pain patterns."
+   },
+   {
+    "area": "Bowel habit",
+    "q": "How often do you pass stool, what is its Bristol type, and do you strain or feel incompletely emptied?",
+    "why": "Identifies constipation even when bowel motions occur daily."
+   },
+   {
+    "area": "Diarrhoea",
+    "q": "Have you had loose stools, nocturnal diarrhoea, urgency or greasy stools that are difficult to flush?",
+    "why": "Looks for inflammatory disease or malabsorption."
+   },
+   {
+    "area": "Obstruction",
+    "q": "Have you vomited or become unable to pass stool or wind as the swelling worsens?",
+    "why": "Identifies possible bowel obstruction."
+   },
+   {
+    "area": "Bleeding and constitutional symptoms",
+    "q": "Have you noticed blood or black stools, unexplained weight loss, fever or unusual fatigue?",
+    "why": "Identifies bleeding, inflammation or malignancy."
+   },
+   {
+    "area": "Meals and triggers",
+    "q": "Which foods or drinks trigger symptoms, and are they affected by carbonated drinks, gum or rapid eating?",
+    "why": "Identifies individual fermentation or swallowed-air triggers."
+   },
+   {
+    "area": "Anatomy and motility",
+    "q": "Have you had abdominal or small-bowel surgery, strictures, systemic sclerosis or diabetes with nerve or motility problems?",
+    "why": "Identifies factors that increase SIBO probability."
+   },
+   {
+    "area": "Medicines and products",
+    "q": "What prescribed medicines, antibiotics, laxatives, probiotics, supplements or online treatments do you use, and did symptoms follow a change?",
+    "why": "Identifies medication effects and prior self-treatment."
+   },
+   {
+    "area": "Pelvic and reproductive symptoms",
+    "q": "Could pregnancy be possible? Have you had early satiety, pelvic pain, urinary urgency or abnormal vaginal bleeding?",
+    "why": "Identifies pregnancy-related emergencies and pelvic pathology."
+   },
+   {
+    "area": "Exposure",
+    "q": "Did symptoms begin after gastroenteritis, travel, untreated water exposure or contact with someone with persistent diarrhoea?",
+    "why": "Makes persistent infection, including giardiasis, more plausible."
+   },
+   {
+    "area": "Impact and nutrition",
+    "q": "How are symptoms affecting eating, weight, sleep, work and daily activities? Have you excluded foods?",
+    "why": "Assesses function, nutritional risk and the need for dietitian support."
+   },
+   {
+    "area": "Family and associated disease",
+    "q": "Is there a family history of coeliac disease, inflammatory bowel disease or bowel or ovarian cancer, or have you had iron deficiency?",
+    "why": "Guides targeted investigation and referral."
+   }
+  ]
+ }
 }

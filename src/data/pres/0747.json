@@ -717,9 +717,403 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
    "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child or adolescent with a strong family history",
+   "ddx": "Familial Adenomatous Polyposis (FAP)",
+   "clue": "A known familial variant or polyposis warrants genetics advice about age-appropriate surveillance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or breastfeeding",
+   "ddx": "Benign breast changes (cysts, fibroadenomas), Paget's disease of the breast",
+   "clue": "Assess a new breast or nipple change promptly; do not wait until breastfeeding ends.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Menopause, Lynch Syndrome associated malignancies",
+   "clue": "Investigate postmenopausal bleeding; a Lynch family history raises concern for endometrial cancer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Benign Prostatic Hyperplasia (elevated PSA, LUTS), Iron Deficiency Anaemia",
+   "clue": "Assess new urinary symptoms or iron deficiency diagnostically; individualise screening to health and preferences.",
+   "kind": "age-sex"
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you have new bleeding, a lump, a changing skin lesion or unexplained weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diagnostic assessment",
+      "why": "Symptoms require investigation rather than a routine screening test."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Population screening eligibility",
+      "why": "Screening programs are intended for people without relevant symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Has a close relative had cancer, and at what age?",
+    "answers": [
+     {
+      "answer": "Young diagnosis, multiple affected relatives or a known familial variant",
+      "pointsTo": "Family cancer risk assessment",
+      "why": "An inherited syndrome may change testing and surveillance."
+     }
+    ]
+   },
+   {
+    "q": "Have you ever smoked cigarettes regularly?",
+    "answers": [
+     {
+      "answer": "At least 30 pack-years, currently smoking or quit within the past 10 years",
+      "pointsTo": "National Lung Cancer Screening Program eligibility",
+      "why": "An asymptomatic person aged 50–70 may be eligible for low-dose CT."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a positive screening result or a previous cancer or polyp?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Result follow-up or surveillance",
+      "why": "A routine screening interval may not apply."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to ask about screening, and which cancers are you most concerned about?",
+    "why": "Identifies the patient's priorities and expectations."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Have you noticed rectal bleeding, a persistent change in bowel habit, abdominal pain or unexplained weight loss?",
+    "why": "Symptoms require diagnostic assessment rather than an iFOBT."
+   },
+   {
+    "area": "Breast symptoms",
+    "q": "Have you noticed a new breast or armpit lump, nipple discharge, skin change or a persistent one-sided breast change?",
+    "why": "A breast symptom needs diagnostic assessment, not screening mammography alone."
+   },
+   {
+    "area": "Gynaecological symptoms",
+    "q": "Have you had bleeding after sex, between periods or after menopause, or unusual persistent vaginal discharge?",
+    "why": "Bleeding may require examination and a diagnostic pathway even if screening is up to date."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Have you had coughing up blood, a persistent or changing cough, chest pain or unexplained breathlessness?",
+    "why": "Respiratory symptoms need investigation independently of lung screening eligibility."
+   },
+   {
+    "area": "Skin",
+    "q": "Is there a spot that is new, changing, bleeding or different from your other skin lesions?",
+    "why": "Identifies lesions requiring individual assessment."
+   },
+   {
+    "area": "Family history",
+    "q": "Which blood relatives had cancer, what type was it, and how old were they at diagnosis?",
+    "why": "Cancer type, relationship and age guide inherited-risk assessment."
+   },
+   {
+    "area": "Inherited risk",
+    "q": "Has anyone in your family had many bowel polyps or a confirmed cancer-predisposing genetic variant?",
+    "why": "May identify Lynch syndrome, FAP or another familial cancer syndrome."
+   },
+   {
+    "area": "Previous results",
+    "q": "When and where were your last bowel, cervical, breast or lung screening tests, and were any results abnormal or not followed up?",
+    "why": "Determines what is due and identifies outstanding follow-up."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had cancer, bowel polyps, inflammatory bowel disease, a breast biopsy or treatment for cervical abnormalities?",
+    "why": "Prior diagnoses can replace routine screening with surveillance."
+   },
+   {
+    "area": "Smoking",
+    "q": "How many cigarettes did you smoke per day, for how many years, and when did you stop, if applicable?",
+    "why": "Calculates pack-years and lung screening eligibility."
+   },
+   {
+    "area": "Relevant anatomy",
+    "q": "Do you have a cervix, and have you had a hysterectomy or cervical treatment? Do you have breast tissue or a prostate?",
+    "why": "Screening and diagnostic choices depend on anatomy and treatment history."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you had substantial sun exposure or occupational exposure to asbestos or other carcinogens?",
+    "why": "Informs prevention and individual risk assessment."
+   },
+   {
+    "area": "Preferences and access",
+    "q": "What concerns do you have about false positives, procedures or treatment, and are there language, travel, cost or collection barriers?",
+    "why": "Supports informed choice and a practical follow-up plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Bowel iFOBT",
+    "why": "Two-yearly population screening for eligible asymptomatic people aged 45–74 at appropriate risk.",
+    "positive": "Blood detected in either sample.",
+    "changes": "Arrange colonoscopy assessment; do not repeat iFOBT to dismiss a positive result. People aged 45–49 can request their first kit."
+   },
+   {
+    "test": "Primary HPV cervical screening test",
+    "why": "Five-yearly screening for eligible asymptomatic people with a cervix aged 25–74; offer self-collection or clinician collection.",
+    "positive": "Oncogenic HPV detected, with partial genotyping.",
+    "changes": "HPV 16/18 prompts colposcopy referral; other oncogenic HPV requires cytology and risk-based follow-up. Self-collected HPV-positive samples may require a clinician-collected sample for cytology."
+   },
+   {
+    "test": "Screening mammogram",
+    "why": "Two-yearly BreastScreen screening is targeted to asymptomatic women aged 50–74; available from age 40.",
+    "positive": "An abnormality requiring recall for assessment.",
+    "changes": "BreastScreen arranges further imaging and biopsy if indicated; a breast symptom instead needs diagnostic assessment."
+   },
+   {
+    "test": "Low-dose CT chest",
+    "why": "Two-yearly national screening for eligible asymptomatic people aged 50–70 with at least 30 pack-years who currently smoke or quit within the past 10 years.",
+    "positive": "A pulmonary nodule or other finding requiring assessment under the program pathway.",
+    "changes": "Follow program recommendations for interval imaging or specialist assessment; offer smoking cessation support."
+   },
+   {
+    "test": "PSA",
+    "why": "Optional prostate cancer testing after discussion of benefits and harms, informed by age, family history and health.",
+    "positive": "PSA above the applicable age-specific threshold.",
+    "changes": "Assess reversible causes, repeat as appropriate and consider urology referral; an elevated result is not itself a cancer diagnosis."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess suspected anaemia when fatigue, pallor or bleeding is present.",
+    "positive": "Low haemoglobin and low ferritin support iron deficiency anaemia.",
+    "changes": "Investigate the cause, including gastrointestinal blood loss where appropriate, rather than relying on screening iFOBT."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Benign breast changes (cysts, fibroadenomas)",
+    "features": "A cyst may fluctuate with the menstrual cycle; a fibroadenoma is often a mobile, well-defined lump.",
+    "discriminator": "A persistent new lump still needs assessment regardless of a reassuring screening result.",
+    "tests": "Diagnostic breast imaging and needle biopsy when indicated.",
+    "expected": "Simple fluid-filled cyst on ultrasound or concordant benign fibroadenoma findings.",
+    "management": "Observe a confirmed asymptomatic benign lesion; aspirate a symptomatic cyst when appropriate.",
+    "disposition": "Arrange prompt breast assessment; GP review when results return to confirm imaging, examination and pathology are concordant."
+   },
+   {
+    "tier": "common",
+    "condition": "Haemorrhoids",
+    "features": "Bright red blood on paper or coating stool, sometimes with prolapse or anal discomfort.",
+    "discriminator": "Bleeding attributed to haemorrhoids does not exclude a proximal cause.",
+    "tests": "Anorectal examination; further bowel investigation according to age, symptoms and risk.",
+    "expected": "Visible external haemorrhoid or internal haemorrhoids on proctoscopy.",
+    "management": "Increase dietary fibre and fluids and avoid straining; consider procedural treatment for persistent symptoms.",
+    "disposition": "Review in 2–4 weeks; arrange prompt diagnostic bowel assessment for persistent bleeding or concerning features."
+   },
+   {
+    "tier": "common",
+    "condition": "Ectropion or polyps (causing post-coital bleeding)",
+    "features": "Post-coital or intermenstrual spotting; ectropion appears as red glandular tissue around the cervical os, while a polyp is a focal protruding lesion.",
+    "discriminator": "A suspicious cervix requires referral even if a screening test is reassuring.",
+    "tests": "Speculum examination and appropriate diagnostic cervical testing; histology if a polyp is removed.",
+    "expected": "Visible ectropion or a benign cervical polyp.",
+    "management": "Treat associated infection if found; consider removal of a symptomatic cervical polyp.",
+    "disposition": "Prompt gynaecology referral for a suspicious cervix or persistent unexplained bleeding; review results with the GP."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign Prostatic Hyperplasia (elevated PSA, LUTS)",
+    "features": "Gradual weak stream, hesitancy and nocturia.",
+    "discriminator": "A smoothly enlarged prostate and chronic voiding symptoms support benign enlargement but do not exclude cancer.",
+    "tests": "Urinalysis, examination and PSA after informed discussion when appropriate.",
+    "expected": "Smooth enlargement; PSA may be elevated and urine testing is usually without infection.",
+    "management": "Reduce evening fluids and review contributing medicines; consider symptom-directed treatment if bothersome.",
+    "disposition": "GP review in 2–4 weeks; refer to urology for retention, recurrent infection, renal impairment or concerning PSA."
+   },
+   {
+    "tier": "common",
+    "condition": "Seborrhoeic keratosis (mimicking melanoma)",
+    "features": "Well-demarcated, waxy, stuck-on papule or plaque.",
+    "discriminator": "Characteristic surface and dermoscopic features support a benign diagnosis; an atypical or changing lesion needs biopsy.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical stuck-on appearance, sometimes with milia-like cysts on dermoscopy.",
+    "management": "Reassure; remove if irritated or diagnosis is uncertain.",
+    "disposition": "GP review if changing, bleeding or symptomatic; refer or biopsy promptly if suspicious."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory Bowel Disease (IBD)",
+    "features": "Persistent diarrhoea, abdominal pain and urgency, sometimes with blood or weight loss.",
+    "discriminator": "Established colonic inflammation changes colorectal surveillance requirements.",
+    "tests": "FBC, inflammatory markers, stool tests and colonoscopy with biopsy.",
+    "expected": "Inflammatory changes on endoscopy and histology consistent with IBD.",
+    "management": "Arrange gastroenterology-directed treatment and surveillance tailored to disease extent and duration.",
+    "disposition": "Refer to gastroenterology; urgent assessment for severe bleeding, dehydration or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Atypical ductal hyperplasia (breast)",
+    "features": "Usually asymptomatic and found after biopsy of a mammographic abnormality.",
+    "discriminator": "A tissue diagnosis that indicates increased future breast cancer risk.",
+    "tests": "Image-guided breast biopsy.",
+    "expected": "Atypical ductal proliferation on histology.",
+    "management": "Specialist assessment of imaging–pathology concordance and need for excision; discuss individual risk and surveillance.",
+    "disposition": "Refer to a breast specialist after diagnosis; GP review when the specialist plan is available."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paget's disease of the breast",
+    "features": "Persistent unilateral eczematous change of the nipple or areola, sometimes with discharge or an underlying lump.",
+    "discriminator": "A persistent one-sided nipple lesion is not adequately assessed by treating presumed eczema alone.",
+    "tests": "Nipple biopsy and diagnostic breast imaging.",
+    "expected": "Paget cells on nipple histology; imaging may identify an underlying breast lesion.",
+    "management": "Biopsy and specialist-led treatment of the nipple lesion and any underlying breast cancer.",
+    "disposition": "Prompt breast specialist referral; GP tracks biopsy and imaging results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lynch Syndrome associated malignancies",
+    "features": "Family or personal history of colorectal, endometrial or related cancers, particularly at a young age.",
+    "discriminator": "A known familial mismatch-repair gene variant or suggestive tumour testing substantially changes surveillance.",
+    "tests": "Genetics assessment and germline testing when indicated; tumour mismatch-repair testing when available.",
+    "expected": "A pathogenic mismatch-repair gene variant or relevant mismatch-repair deficiency in a tumour.",
+    "management": "Arrange genetics-led risk assessment and syndrome-specific bowel and other surveillance.",
+    "disposition": "Refer to a family cancer clinic and gastroenterology; promptly investigate any concerning symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Familial Adenomatous Polyposis (FAP)",
+    "features": "Numerous colorectal adenomas or a family history of polyposis, often at a young age.",
+    "discriminator": "A confirmed APC pathogenic variant or characteristic polyposis requires specialist surveillance rather than routine iFOBT.",
+    "tests": "Colonoscopy and genetics assessment with APC testing when indicated.",
+    "expected": "Multiple colorectal adenomas and, where identified, a pathogenic APC variant.",
+    "management": "Specialist-directed endoscopic surveillance and consideration of preventive colorectal surgery.",
+    "disposition": "Refer promptly to gastroenterology and a family cancer clinic; arrange age-appropriate assessment of relatives."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "BRCA1/2 Pathogenic Variants",
+    "features": "Personal or family history of early breast cancer, ovarian cancer, male breast cancer or multiple related cancers.",
+    "discriminator": "A known familial pathogenic variant warrants targeted genetics assessment.",
+    "tests": "Family cancer clinic assessment and germline testing when indicated.",
+    "expected": "A pathogenic BRCA1 or BRCA2 variant.",
+    "management": "Discuss specialist-directed breast surveillance and risk-reducing options according to the variant and patient preferences.",
+    "disposition": "Refer to a family cancer clinic; investigate any current breast symptom promptly."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignant Melanoma",
+    "features": "A new or evolving pigmented lesion with asymmetry, irregular border or colour variation.",
+    "discriminator": "Evolution or an ugly-duckling lesion is concerning even if other screening is current.",
+    "tests": "Dermoscopy and complete excision biopsy where feasible.",
+    "expected": "Histology confirms melanoma and reports Breslow thickness.",
+    "management": "Arrange definitive excision and staging according to histology and specialist advice.",
+    "disposition": "Urgent biopsy or dermatology referral; promptly communicate and act on pathology."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Persistent cancer-focused worry, repeated checking or reassurance seeking that interferes with daily life.",
+    "discriminator": "Worry persists despite appropriate assessment; anxiety must not be used to dismiss new symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Excessive health concern and functional impact on assessment.",
+    "management": "Discuss uncertainty and a clear screening plan; offer psychological therapy when appropriate.",
+    "disposition": "GP review in 2–4 weeks; refer for psychological care if persistent or impairing."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron Deficiency Anaemia",
+    "features": "Fatigue, pallor or exertional breathlessness with iron deficiency.",
+    "discriminator": "Iron deficiency is a finding requiring a cause, not a diagnosis of cancer.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low haemoglobin and low ferritin, often with microcytosis.",
+    "management": "Replace iron and investigate the cause; assess for gastrointestinal blood loss where appropriate.",
+    "disposition": "Prompt GP review of results and diagnostic referral according to risk; ED for severe symptomatic anaemia or haemodynamic instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Menopause",
+    "features": "Hot flushes, night sweats and vaginal dryness around or after the menopausal transition.",
+    "discriminator": "Postmenopausal bleeding is not explained away by menopausal symptoms and needs investigation.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical symptoms occur at the usual age.",
+    "expected": "Characteristic vasomotor and menstrual-transition history.",
+    "management": "Discuss symptom-directed non-drug and hormonal options after individual risk assessment.",
+    "disposition": "GP review in 4–6 weeks if symptoms need treatment; promptly assess any postmenopausal bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Nicotine",
+    "dose": "21 mg/24-hour patch initially for a person smoking 10 or more cigarettes daily; individualise to dependence and previous response.",
+    "route": "Transdermal",
+    "frequency": "One patch daily",
+    "duration": "Individualise and reduce gradually as cessation progresses.",
+    "adverse": "Skin irritation, vivid dreams and sleep disturbance.",
+    "contraindications": "Hypersensitivity to patch components; seek advice for recent acute cardiovascular events.",
+    "monitoring": "Review smoking status, cravings, adverse effects and patch use within 1–2 weeks.",
+    "source": "RACGP, Supporting smoking cessation: A guide for health professionals."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for massive bleeding with collapse, severe breathing difficulty, stridor or new focal neurological deficit.",
+    "Send to ED for suspected bowel obstruction, severe symptomatic anaemia or haemodynamic instability."
+   ],
+   "amber": [
+    "Arrange prompt assessment for a new breast lump, postmenopausal or post-coital bleeding, rectal bleeding, coughing up blood, unexplained weight loss or a changing skin lesion.",
+    "Track every positive screening result to completed diagnostic assessment; do not wait for the next routine screen."
+   ],
+   "green": [
+    "If asymptomatic and eligible, arrange agreed screening and a recall for the correct interval.",
+    "Return earlier if symptoms develop, even after a normal screening result."
+   ]
+  },
+  "pearls": [
+   "Australia has four national screening programs: bowel, cervical, breast and lung.",
+   "Screening is for asymptomatic people; symptoms and surveillance after an abnormal result need their own pathways.",
+   "For lung screening, calculate pack-years and check quit timing; the threshold is 30 pack-years, not 20.",
+   "Do not use a negative screening test to dismiss a concerning symptom.",
+   "Confirm eligibility, previous results and follow-up using the National Cancer Screening Register and the relevant screening service.",
+   "Discuss screening benefits, false positives, overdiagnosis and the person's preferences before testing."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent with a strong family history",
+    "ddx": "Familial Adenomatous Polyposis (FAP)",
+    "clue": "A known familial variant or polyposis warrants genetics advice about age-appropriate surveillance."
+   },
+   {
+    "variant": "Pregnancy or breastfeeding",
+    "ddx": "Benign breast changes (cysts, fibroadenomas), Paget's disease of the breast",
+    "clue": "Assess a new breast or nipple change promptly; do not wait until breastfeeding ends."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Menopause, Lynch Syndrome associated malignancies",
+    "clue": "Investigate postmenopausal bleeding; a Lynch family history raises concern for endometrial cancer."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Benign Prostatic Hyperplasia (elevated PSA, LUTS), Iron Deficiency Anaemia",
+    "clue": "Assess new urinary symptoms or iron deficiency diagnostically; individualise screening to health and preferences."
+   }
+  ]
+ }
 }

@@ -812,10 +812,380 @@
    "variant": "Older frail patient with worsening fatigue",
    "ddx": "Disease-related anaemia, medication toxicity, infection, cardiac/renal disease, malnutrition, depression or deconditioning.",
    "clue": "Assess function, reversible causes and treatment burden alongside disease progression; use shared goals to guide escalation."
+  },
+  {
+   "variant": "Infants, children and adolescents",
+   "ddx": "Autoimmune-associated marrow fibrosis, granulomatous infection-associated reactive marrow fibrosis, primary myelofibrosis",
+   "clue": "Myelofibrosis is exceptionally uncommon; prompt paediatric haematology review should also assess inherited causes. Adult risk models and doses do not apply.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adults",
+   "ddx": "Primary myelofibrosis, MDS with fibrosis or an MDS/MPN overlap disorder, treatment-related cytopenia",
+   "clue": "Review serial counts, medicines, frailty and reversible causes of fatigue alongside specialist marrow findings.",
+   "kind": "age-sex"
   }
  ],
  "n": 2847,
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was myelofibrosis diagnosed after polycythaemia vera or essential thrombocythaemia?",
+    "answers": [
+     {
+      "answer": "Yes, with documented prior disease",
+      "pointsTo": "Post-polycythaemia vera or post-essential thrombocythaemia myelofibrosis",
+      "why": "Prior disease and formal progression criteria determine the subtype."
+     },
+     {
+      "answer": "No known prior myeloproliferative neoplasm",
+      "pointsTo": "Primary myelofibrosis or another cause of marrow fibrosis",
+      "why": "The marrow, molecular and clinical findings must be reviewed together."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently missed or stopped ruxolitinib?",
+    "answers": [
+     {
+      "answer": "Yes, followed by fever, worsening symptoms or breathlessness",
+      "pointsTo": "Ruxolitinib withdrawal or rebound",
+      "why": "Severe rebound can mimic infection and cause respiratory or circulatory compromise."
+     }
+    ]
+   },
+   {
+    "q": "Is left upper abdominal pain sudden and severe, or gradual fullness?",
+    "answers": [
+     {
+      "answer": "Sudden severe pain, shoulder-tip pain or faintness",
+      "pointsTo": "Splenic infarction or rupture",
+      "why": "Acute splenic complications need hospital imaging; instability requires 000."
+     },
+     {
+      "answer": "Gradual fullness and early satiety",
+      "pointsTo": "Symptomatic splenomegaly",
+      "why": "Progressive spleen symptoms warrant haematology reassessment."
+     }
+    ]
+   },
+   {
+    "q": "Has fatigue or bruising worsened after a treatment change?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Treatment-related cytopenia",
+      "why": "JAK inhibitors and hydroxycarbamide can suppress blood counts; progression and other causes may coexist."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Obtain previous PV or ET records, marrow report, molecular and cytogenetic results",
+    "why": "Confirm the diagnosis and distinguish primary from secondary disease.",
+    "positive": "Characteristic megakaryocyte morphology and fibrosis with supporting clonal findings; documented prior PV or ET supports secondary disease when progression criteria are met.",
+    "changes": "Haematology selects the appropriate disease classification and prognostic model."
+   },
+   {
+    "test": "FBC, differential, blood film and reticulocytes",
+    "why": "Assess anaemia, cytopenias, leukoerythroblastosis and possible progression.",
+    "positive": "Anaemia, teardrop cells, nucleated red cells, immature granulocytes or circulating blasts.",
+    "changes": "New blasts or a substantial unexpected count decline require prompt direct discussion with haematology."
+   },
+   {
+    "test": "Ferritin, transferrin saturation, B12, folate, renal function and haemolysis tests when indicated",
+    "why": "Identify treatable contributors to anaemia rather than attributing every decline to myelofibrosis.",
+    "positive": "Deficiency, renal impairment or a haemolysis pattern.",
+    "changes": "Treat the demonstrated cause and investigate bleeding when indicated; avoid empirical iron without evidence of deficiency."
+   },
+   {
+    "test": "Specialist marrow biopsy, mutation testing and cytogenetics",
+    "why": "Resolve uncertain classification or assess suspected progression.",
+    "positive": "Myelofibrosis-pattern morphology and fibrosis, a clonal marker or an increased blast proportion.",
+    "changes": "Guides specialist treatment and transplant assessment; a driver mutation alone does not establish primary myelofibrosis."
+   },
+   {
+    "test": "Urgent hospital imaging for acute severe abdominal pain",
+    "why": "Assess a painful enlarged spleen and abdominal vascular complications.",
+    "positive": "Splenic infarction, rupture or haemorrhage on imaging.",
+    "changes": "Hospital-led management; do not delay transfer for outpatient imaging."
+   },
+   {
+    "test": "HBsAg, anti-HBc and anti-HBs before immunosuppressive treatment",
+    "why": "Identify hepatitis B infection or past exposure and reactivation risk.",
+    "positive": "HBsAg or anti-HBc positivity indicates current or previous infection requiring specialist interpretation.",
+    "changes": "Coordinate vaccination or antiviral prevention and monitoring with the treating team."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Primary myelofibrosis",
+    "features": "Splenomegaly, early satiety, constitutional symptoms and leukoerythroblastosis; no established antecedent PV or ET.",
+    "discriminator": "Characteristic marrow megakaryocyte morphology and clonal assessment distinguish it from reactive fibrosis.",
+    "tests": "Specialist marrow trephine, blood film, JAK2/CALR/MPL testing and cytogenetics.",
+    "expected": "A compatible marrow pattern and fibrosis; teardrop cells or immature circulating cells; a driver mutation may be present but can be absent.",
+    "management": "Observe if minimally symptomatic; haematology may use ruxolitinib for symptomatic splenomegaly or constitutional symptoms, with starting dose based on platelet count and organ function.",
+    "disposition": "Haematology shared care; stable patients commonly have FBC and specialist review every 3–6 months."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-polycythaemia vera myelofibrosis",
+    "features": "Previously documented PV followed by anaemia, increasing spleen size, leukoerythroblastosis or constitutional symptoms.",
+    "discriminator": "Documented antecedent PV and formal progression criteria, not fibrosis alone.",
+    "tests": "Review original PV records, serial FBC and film, and specialist marrow trephine.",
+    "expected": "Established prior PV with significant marrow fibrosis and compatible clinical progression.",
+    "management": "Haematology-directed observation or treatment of symptoms and cytopenias; ruxolitinib may be used for symptomatic disease with dose selected by platelet count and organ function.",
+    "disposition": "Haematology review; expedite for worsening counts, transfusion needs or splenic symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-essential thrombocythaemia myelofibrosis",
+    "features": "Previously documented ET followed by falling haemoglobin, splenomegaly, leukoerythroblastosis or constitutional symptoms.",
+    "discriminator": "Documented antecedent ET and formal progression criteria.",
+    "tests": "Review original ET records, serial FBC and film, and specialist marrow trephine.",
+    "expected": "Established prior ET with significant marrow fibrosis and compatible clinical progression.",
+    "management": "Haematology-directed observation or symptom treatment; ruxolitinib may be used for symptomatic disease with dose selected by platelet count and organ function.",
+    "disposition": "Haematology review; expedite for worsening counts, transfusion needs or splenic symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Prefibrotic primary myelofibrosis",
+    "features": "Persistent thrombocytosis may resemble ET; anaemia, leucocytosis, elevated LDH or splenomegaly can provide clues.",
+    "discriminator": "Characteristic megakaryocyte atypia and marrow cellularity with absent or mild fibrosis.",
+    "tests": "Specialist marrow morphology and fibrosis grading, driver mutation testing and exclusion of BCR::ABL1-positive disease when indicated.",
+    "expected": "Compatible megakaryocyte morphology with absent or mild reticulin fibrosis; a driver mutation may support clonality.",
+    "management": "Specialist risk-based observation or cytoreduction; hydroxycarbamide may be started at 500 mg orally daily and titrated to counts when indicated.",
+    "disposition": "Haematology review for diagnostic classification and monitoring plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic myeloid leukaemia",
+    "features": "Persistent granulocytosis with immature myeloid cells, basophilia and sometimes splenomegaly.",
+    "discriminator": "BCR::ABL1 fusion distinguishes it from BCR::ABL1-negative MPNs.",
+    "tests": "FBC and film; BCR::ABL1 testing on blood or marrow.",
+    "expected": "Granulocytic left shift with basophilia and detectable BCR::ABL1.",
+    "management": "Haematology initiates a BCR::ABL1-directed tyrosine kinase inhibitor after disease-phase and interaction assessment.",
+    "disposition": "Prompt haematology referral; urgent hospital assessment if acutely unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "MDS with fibrosis or an MDS/MPN overlap disorder",
+    "features": "MDS with fibrosis may present with cytopenias and dysplasia; an overlap disorder may have persistent monocytosis or proliferative counts.",
+    "discriminator": "Dysplastic morphology and the specific blood-count pattern direct classification rather than fibrosis alone.",
+    "tests": "Serial FBC and film, specialist marrow morphology, cytogenetics and molecular testing.",
+    "expected": "Dysplasia with marrow fibrosis in MDS; persistent monocytosis and compatible marrow findings in chronic myelomonocytic leukaemia.",
+    "management": "Haematology-directed supportive care and disease-specific therapy, including transfusion when clinically indicated.",
+    "disposition": "Haematology review; expedite for progressive cytopenias or blasts."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Marrow infiltration by metastatic carcinoma or lymphoma",
+    "features": "Cytopenias and a leukoerythroblastic film, with possible known malignancy, lymphadenopathy or focal symptoms.",
+    "discriminator": "Malignant cells within marrow establish infiltration and identify the lineage.",
+    "tests": "Marrow trephine with immunophenotyping; imaging and tissue biopsy directed by findings.",
+    "expected": "Carcinoma cells or a clonal lymphoid infiltrate in marrow; imaging may identify a primary tumour or lymphoma sites.",
+    "management": "Oncology or haematology treatment directed at the identified malignancy; transfusion support if needed.",
+    "disposition": "Urgent specialist referral for a suspected new malignancy; ED for severe symptomatic cytopenia or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hairy cell leukaemia",
+    "features": "Splenomegaly with cytopenias, often monocytopenia, and a possible dry marrow aspirate.",
+    "discriminator": "Characteristic clonal B-cell immunophenotype distinguishes it from myelofibrosis.",
+    "tests": "Blood or marrow flow cytometry and marrow trephine; BRAF testing when indicated.",
+    "expected": "Characteristic hairy-cell B-cell phenotype and often BRAF V600E in classic disease.",
+    "management": "Haematology-directed treatment when indicated, commonly with a purine analogue; infection prevention and monitoring are essential.",
+    "disposition": "Prompt haematology referral; ED for suspected serious infection or severe bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoimmune-associated marrow fibrosis",
+    "features": "Cytopenias and fibrosis with systemic autoimmune features such as inflammatory arthritis, rash or sicca symptoms.",
+    "discriminator": "Autoimmune context and specialist marrow findings without a convincing clonal MPN pattern.",
+    "tests": "Specialist marrow review and targeted autoimmune serology according to clinical features.",
+    "expected": "Marrow fibrosis with an autoimmune-compatible pattern and disease-specific autoantibodies when present.",
+    "management": "Treat the confirmed underlying autoimmune disease with haematology and rheumatology; immunosuppression is specialist-directed after excluding infection.",
+    "disposition": "Haematology and rheumatology referral; urgency guided by cytopenia severity."
+   },
+   {
+    "tier": "rare",
+    "condition": "Granulomatous infection-associated reactive marrow fibrosis",
+    "features": "Fever, weight loss or exposure history with cytopenias; tuberculosis is one possible cause.",
+    "discriminator": "Evidence of a granulomatous infection rather than an isolated clonal MPN phenotype.",
+    "tests": "Specialist marrow review, microbiology and site-directed imaging or tissue testing.",
+    "expected": "Granulomas and identification of the causative organism where testing is positive.",
+    "management": "Treat the confirmed infection with organism-specific therapy under infectious diseases guidance.",
+    "disposition": "Urgent specialist assessment when infection is suspected; ED for sepsis or clinical deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute panmyelosis with myelofibrosis or another acute myeloid neoplasm",
+    "features": "Rapidly progressive cytopenias, infections, bleeding or increasing blasts.",
+    "discriminator": "Acute clinical course and specialist marrow blast and morphology assessment; peripheral blasts may be absent.",
+    "tests": "Urgent FBC and film, followed by specialist marrow examination and cytogenetic/molecular testing.",
+    "expected": "Increased blood or marrow blasts or diagnostic acute myeloid morphology with fibrosis.",
+    "management": "Urgent haematology-directed supportive care and disease-specific treatment; transfusions and infection treatment as clinically indicated.",
+    "disposition": "Same-day haematology discussion; ED for fever, significant bleeding, severe symptoms or rapid deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Treatment-related cytopenia",
+    "features": "Anaemia, thrombocytopenia or neutropenia emerging after initiation or escalation of ruxolitinib or hydroxycarbamide.",
+    "discriminator": "A temporal relationship to treatment and count recovery after a specialist-directed adjustment support toxicity.",
+    "tests": "Serial FBC and differential, blood film and review of treatment dates and interacting medicines.",
+    "expected": "A new or worsening cytopenia temporally related to treatment; the film helps assess for other causes.",
+    "management": "Contact haematology for dose adjustment and monitoring; do not independently stop or abruptly interrupt ruxolitinib.",
+    "disposition": "Prompt haematology discussion; immediate hospital assessment for suspected febrile neutropenia, major bleeding or severe symptomatic anaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ruxolitinib",
+    "dose": "Initial adult dose depends on platelet count: 20 mg twice daily if >200 × 10⁹/L; 15 mg twice daily if 100–200; 5 mg twice daily if 50–<100. Specialist adjustment is required for organ impairment, interactions and cytopenias.",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Specialist-directed",
+    "adverse": "Anaemia, thrombocytopenia, infection and potentially severe rebound after interruption.",
+    "contraindications": "Hypersensitivity; review active serious infection, cytopenias and pregnancy or breastfeeding precautions before treatment.",
+    "monitoring": "FBC every 2–4 weeks during initiation or titration, then as directed; monitor infection, symptoms and skin.",
+    "source": "Current Australian product information; verify dose and interactions with haematology."
+   },
+   {
+    "drug": "hydroxycarbamide",
+    "dose": "Often 500 mg initially, with specialist titration to counts and renal function.",
+    "route": "oral",
+    "frequency": "daily initially",
+    "duration": "Specialist-directed",
+    "adverse": "Myelosuppression, mucositis, leg ulcers and skin malignancy risk.",
+    "contraindications": "Marked marrow suppression; pregnancy requires specialist advice.",
+    "monitoring": "Frequent FBC during titration, renal function and skin and ulcer review.",
+    "source": "Australian Medicines Handbook and current Australian product information."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "Adults weighing at least 50 kg: 500–1000 mg, maximum 4 g in 24 hours; use a lower individualised maximum for frailty, low body weight or liver risk.",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Hepatotoxicity with excessive cumulative dosing.",
+    "contraindications": "Severe hepatic impairment requires specific advice; avoid duplicate paracetamol-containing products.",
+    "monitoring": "Check temperature before dosing if unwell; fever or severe splenic pain still requires urgent assessment.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, severe breathing difficulty, suspected stroke, chest pain, uncontrolled bleeding or sudden severe left upper abdominal or shoulder-tip pain with faintness.",
+    "Suspected febrile neutropenia requires immediate hospital assessment, even if initially stable; use ambulance transport if unwell.",
+    "During immunosuppressive treatment or neutropenia, temperature ≥38°C or the treating centre's threshold requires immediate contact and hospital assessment as directed.",
+    "Severe deterioration after ruxolitinib interruption needs urgent hospital assessment while infection is also investigated."
+   ],
+   "amber": [
+    "Contact haematology promptly for new bruising, worsening fatigue, increasing abdominal fullness, weight loss, drenching sweats or unexpected count decline.",
+    "If vomiting, admission or supply problems prevent ruxolitinib doses, obtain same-day specialist advice rather than simply stopping it.",
+    "Absence of fever does not exclude serious infection during immunosuppression."
+   ],
+   "green": [
+    "Keep the haematology contact, current medicines and blood-test schedule accessible.",
+    "Attend the agreed GP and haematology reviews and arrange medicine refills before supplies run out."
+   ]
+  },
+  "pearls": [
+   "Marrow fibrosis or a JAK2 mutation alone does not establish primary myelofibrosis.",
+   "Do not automatically prescribe aspirin or iron solely because myelofibrosis is present.",
+   "Use DIPSS for primary disease and specialist-selected MYSEC-PM for post-PV or post-ET disease.",
+   "Allogeneic stem cell transplantation is the only established potentially curative treatment; eligibility depends on risk, fitness and preferences."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infants, children and adolescents",
+    "ddx": "Autoimmune-associated marrow fibrosis, granulomatous infection-associated reactive marrow fibrosis, primary myelofibrosis",
+    "clue": "Myelofibrosis is exceptionally uncommon; prompt paediatric haematology review should also assess inherited causes. Adult risk models and doses do not apply."
+   },
+   {
+    "variant": "Older adults",
+    "ddx": "Primary myelofibrosis, MDS with fibrosis or an MDS/MPN overlap disorder, treatment-related cytopenia",
+    "clue": "Review serial counts, medicines, frailty and reversible causes of fatigue alongside specialist marrow findings."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "Who made the diagnosis, when was it made, and what have you been told about the marrow and mutation results?",
+    "why": "Establish confirmation, understanding and records to obtain."
+   },
+   {
+    "area": "Disease background",
+    "q": "Were you previously diagnosed with polycythaemia vera or essential thrombocythaemia, and how have your counts changed?",
+    "why": "Identify possible secondary myelofibrosis."
+   },
+   {
+    "area": "Course and function",
+    "q": "How quickly have fatigue, breathlessness, dizziness or exercise tolerance changed, and what can you no longer do?",
+    "why": "Assess symptomatic anaemia and urgency."
+   },
+   {
+    "area": "Splenic symptoms",
+    "q": "Do you feel full after small meals or have pain under the left ribs, and was any pain sudden or associated with shoulder-tip pain or faintness?",
+    "why": "Distinguish chronic splenic burden from an emergency."
+   },
+   {
+    "area": "Constitutional symptoms",
+    "q": "Have you had measured fevers, drenching night sweats, unintentional weight loss, itching or bone pain, and when did they start?",
+    "why": "Track disease burden while considering infection."
+   },
+   {
+    "area": "Infection",
+    "q": "Any rigors, cough, painful urination, mouth sores, shingles or contact with someone unwell?",
+    "why": "Identify infection during possible immunosuppression."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you noticed new bruises, petechiae, nose or gum bleeding, black stools or prolonged bleeding?",
+    "why": "Identify thrombocytopenia, platelet dysfunction or gastrointestinal bleeding."
+   },
+   {
+    "area": "Thrombosis",
+    "q": "Any new painful swollen leg, sudden breathlessness, chest pain, neurological symptoms or unexplained abdominal pain?",
+    "why": "Identify possible venous, arterial or splanchnic thrombosis."
+   },
+   {
+    "area": "Treatment",
+    "q": "Which medicines and doses do you take, when did they change, and have you missed any ruxolitinib doses?",
+    "why": "Identify toxicity and interruption or rebound risk."
+   },
+   {
+    "area": "Other medicines",
+    "q": "Do you take aspirin, anticoagulants, anti-inflammatories, antibiotics, antifungals or supplements?",
+    "why": "Identify bleeding risks and clinically important interactions."
+   },
+   {
+    "area": "Transfusions and monitoring",
+    "q": "Have you needed transfusions, are they becoming more frequent, and when is your next blood test?",
+    "why": "Assess anaemia burden and shared-care monitoring."
+   },
+   {
+    "area": "Infection exposure",
+    "q": "Have you had hepatitis B, tuberculosis exposure or other relevant infection risks, and are your vaccinations up to date?",
+    "why": "Plan treatment-related infection prevention."
+   },
+   {
+    "area": "Nutrition and impact",
+    "q": "How are early fullness or symptoms affecting your eating, weight, sleep, work and daily activities?",
+    "why": "Identify nutritional and practical support needs."
+   },
+   {
+    "area": "Fertility and preferences",
+    "q": "Could pregnancy be possible, are you planning a family, and what matters most to you when considering treatment or transplantation?",
+    "why": "Guide medicine, fertility and shared decision-making discussions."
+   }
+  ]
+ }
 }

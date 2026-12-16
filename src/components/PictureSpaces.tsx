@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PictureBanner } from "@/components/PictureBanner";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
@@ -72,23 +73,27 @@ export function HeadingPictureSpaces() {
       const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && x.querySelector(":scope > .sec-b"));
       const hs = Array.from(document.querySelectorAll<HTMLElement>("main h2, article h2, .guide-html h2, .prose h2, section h2")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
-      const all = [...secs, ...hs];
+      // Presentation sheets (owner 14 Dec 2026): spaces only in Physical Examination and Investigations, plus one owner plate at the end.
+      const sheet = /^\/p\//.test(path);
+      const all = sheet ? secs.filter((x) => /history|examination|investigation/i.test(title(x))) : [...secs, ...hs];
       const s = all.map(title).join("|"); if (s === sig) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
       nodes = all.map((h) => {
-        const base = slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+        const base = sheet ? (/investigation/i.test(title(h)) ? "investigations" : /examination/i.test(title(h)) ? "examination" : "history") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
         if (h.matches("section.sec")) h.querySelector(":scope > .sec-b")?.append(node);
         else { let next = h.nextElementSibling; while (next && next.tagName !== "H2" && !next.querySelector?.("h2")) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
         return { key: `space:${base}${n > 1 ? `-${n}` : ""}`, node };
       });
+      if (!sheet) { const host = document.querySelector("main"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; host.append(node); nodes.push({ key: "space:bulk", node }); } }
+      if (sheet && owner) { const host = document.querySelector("main"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; host.append(node); nodes.push({ key: "space:owner-plate", node }); } }
       setTargets(nodes);
     };
     const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 300); });
     mo.observe(document.body, { childList: true, subtree: true }); t = setTimeout(scan, 300);
     return () => { mo.disconnect(); clearTimeout(t); nodes.forEach(({ node }) => node.remove()); setTargets([]); };
-  }, [path]);
+  }, [path, owner]);
   return <>{targets.map(({ key, node }) => createPortal(<Space page={path} k={key} owner={owner} />, node, key))}</>;
 }
 
@@ -132,7 +137,7 @@ function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) 
     {owner && <div className="no-print mt-2 flex flex-wrap gap-2">{input(pics.length ? "+ Add another picture" : "⬆ Upload pictures")}</div>}
     {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
     {big?.url && <div role="dialog" aria-label="Enlarged picture" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4" onClick={() => setBig(null)}>
-      <img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
+      <PictureBanner title={big.caption ?? "Teaching picture"} /><img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
       {big.caption && <p className="mt-2 text-sm text-white">{big.caption}</p>}
       <button type="button" className="mt-3 rounded bg-white px-3 py-1 text-sm font-semibold text-black">Close</button>
     </div>}
@@ -151,7 +156,7 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
     qc.invalidateQueries({ queryKey: ["picture-overrides", page] });
   };
   return <div className="min-w-0">
-    <button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
+    <PictureBanner title={row.caption ?? "Teaching picture"} /><button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
     {row.caption && <figcaption className="mt-1 text-sm">{row.caption}</figcaption>}
     {owner && <>
       {(prev || next) && <div className="no-print mt-2 flex gap-2">

@@ -357,7 +357,7 @@
   },
   {
    "group": "Renal Impairment",
-   "advice": "Avoid bisphosphonates if eGFR <35. Denosumab is safe but carries high risk of hypocalcaemia."
+   "advice": "Check agent-specific renal restrictions for bisphosphonates. Denosumab is not renally cleared but can cause severe, potentially fatal hypocalcaemia in advanced CKD or dialysis. Seek specialist input in CKD stages 4–5, assess CKD mineral and bone disorder, correct hypocalcaemia and optimise calcium/vitamin D before treatment, and arrange close post-dose calcium monitoring. Do not interrupt established denosumab without a specialist-directed sequential treatment plan."
   },
   {
    "group": "Breast Cancer (Survivors)",
@@ -453,7 +453,8 @@
   "Healthy Bones Australia / Osteoporosis Australia Clinical Guidelines",
   "Therapeutic Guidelines: Endocrinology - Osteoporosis (2023)",
   "Australian Medicines Handbook (AMH) 2024",
-  "AJGP: Managing osteoporosis in the very elderly (2020)"
+  "AJGP: Managing osteoporosis in the very elderly (2020)",
+  "RACGP/AJGP, Chronic kidney disease mineral and bone disorder: A guide for general practice. https://www1.racgp.org.au/getattachment/14535205-3531-456d-99d3-95f6c6cbf0cf/Chronic-kidney-disease-mineral-and-bone-disorder.aspx ; RACGP AJGP August 2026, Menopause and osteoporosis: https://ajgp.racgp.org.au/issues/august-2026/clinical-menopause-and-osteoporosis-non-pharmacological-and-pharmacological-management (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, I have osteoporosis.",
  "discriminators": [
@@ -681,6 +682,459 @@
   }
  ],
  "aiDrafted": [
-  "specialPopulations"
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Diagnosis and course",
+    "q": "When and how was low bone density diagnosed, and do you have the DXA report or previous results?",
+    "why": "Establishes the basis and trend of the diagnosis."
+   },
+   {
+    "area": "Fractures",
+    "q": "Have you fractured a bone after a fall from standing height or less? Which bone, when, and what caused the injury?",
+    "why": "A prior fragility fracture substantially increases future risk."
+   },
+   {
+    "area": "Back symptoms",
+    "q": "Have you developed sudden or persistent back pain, height loss or a change in posture?",
+    "why": "Identifies possible vertebral fracture."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "With any back pain, have you had leg weakness, numbness around the saddle area, or new bladder or bowel problems?",
+    "why": "Screens for possible spinal cord or cauda equina compression."
+   },
+   {
+    "area": "Falls and function",
+    "q": "Have you fallen in the past year, felt unsteady, or changed your activities because of fear of falling?",
+    "why": "Falls and impaired mobility increase fracture risk."
+   },
+   {
+    "area": "Treatment history",
+    "q": "Which bone medicines have you taken, for how long, and were any doses missed or stopped, particularly denosumab?",
+    "why": "Guides treatment selection and identifies rebound fracture risk."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have you had swallowing difficulty, jaw pain or a non-healing mouth sore, or persistent thigh or groin pain while taking bone medicines?",
+    "why": "Identifies problems relevant to antiresorptive therapy."
+   },
+   {
+    "area": "Glucocorticoids and other medicines",
+    "q": "Have you used oral steroids, aromatase inhibitors, androgen deprivation or antiseizure medicines? What doses and for how long?",
+    "why": "Identifies drug-related bone loss."
+   },
+   {
+    "area": "Reproductive and hormone history",
+    "q": "When did menopause occur, or have you had prolonged absence of periods, low testosterone, hormone suppression or interruption of hormone replacement?",
+    "why": "Prolonged sex-hormone deficiency can reduce bone density."
+   },
+   {
+    "area": "Secondary causes",
+    "q": "Have you had chronic diarrhoea, weight loss, kidney disease, thyroid disease, kidney stones or a parathyroid problem?",
+    "why": "Suggests treatable secondary causes."
+   },
+   {
+    "area": "Malignancy symptoms",
+    "q": "Have you had persistent focal bone pain, unexplained fatigue, recurrent infections or unintentional weight loss?",
+    "why": "Raises suspicion of myeloma or other malignancy."
+   },
+   {
+    "area": "Family and childhood",
+    "q": "Has a parent fractured a hip? Did you or relatives have frequent fractures from childhood, blue sclera or hearing loss?",
+    "why": "Identifies familial fracture risk or a possible inherited bone disorder."
+   },
+   {
+    "area": "Diet and vitamin D",
+    "q": "What calcium-rich foods do you usually eat, and are there reasons for limited sun exposure or vitamin D intake?",
+    "why": "Identifies potentially correctable nutritional risks."
+   },
+   {
+    "area": "Lifestyle",
+    "q": "What weight-bearing or strength activity do you do, and how much alcohol and tobacco do you use?",
+    "why": "Identifies modifiable fracture and falls risks."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "Are there dental, swallowing, cost, travel or appointment barriers that would affect investigations or regular treatment?",
+    "why": "Supports a feasible, safe treatment plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was there a fracture after minimal trauma?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Fragility fracture",
+      "why": "Prior fracture predicts further fracture; assess for osteoporosis and other causes."
+     }
+    ]
+   },
+   {
+    "q": "Was back pain sudden, or has height decreased?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vertebral compression fracture",
+      "why": "Vertebral fractures may be unrecognised or mistaken for mechanical pain."
+     }
+    ]
+   },
+   {
+    "q": "Have systemic glucocorticoids been used for a prolonged period?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Glucocorticoid-induced osteoporosis",
+      "why": "Fracture risk can rise even without a very low T-score."
+     }
+    ]
+   },
+   {
+    "q": "Is there persistent focal bone pain with fatigue or recurrent infections?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Multiple myeloma",
+      "why": "Bone lesions, anaemia and immune dysfunction can occur together."
+     }
+    ]
+   },
+   {
+    "q": "Is there chronic diarrhoea, iron deficiency or unexplained weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Coeliac disease",
+      "why": "Malabsorption may impair bone mineralisation."
+     }
+    ]
+   },
+   {
+    "q": "Have fractures occurred since childhood with blue sclera or hearing loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Osteogenesis imperfecta",
+      "why": "This pattern suggests an inherited collagen disorder."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Hip and lumbar spine DXA",
+    "why": "Measures bone density and assists fracture-risk assessment.",
+    "positive": "T-score ≤ -2.5 at an appropriate site supports osteoporosis in postmenopausal women and men aged 50 or older.",
+    "changes": "Informs treatment and monitoring alongside fracture history and absolute risk."
+   },
+   {
+    "test": "Lateral thoracic and lumbar spine X-rays",
+    "why": "Investigates suspected vertebral fracture with back pain, height loss or kyphosis.",
+    "positive": "Vertebral compression or wedge deformity.",
+    "changes": "Establishes fracture burden and may change urgency and treatment eligibility."
+   },
+   {
+    "test": "Full blood count, creatinine and eGFR",
+    "why": "Looks for anaemia and renal impairment before treatment.",
+    "positive": "Anaemia or reduced eGFR.",
+    "changes": "Directs secondary-cause work-up and affects medicine choice."
+   },
+   {
+    "test": "Calcium, albumin, phosphate, ALP and 25-hydroxyvitamin D",
+    "why": "Assesses mineral abnormalities and possible osteomalacia or high bone turnover.",
+    "positive": "Low vitamin D with mineral abnormalities or raised ALP; elevated corrected calcium suggests another cause.",
+    "changes": "Correct deficiencies and investigate abnormalities before antiresorptive treatment."
+   },
+   {
+    "test": "PTH with corrected calcium",
+    "why": "Investigates hypercalcaemia or suspected secondary hyperparathyroidism.",
+    "positive": "High calcium with elevated or inappropriately normal PTH suggests primary hyperparathyroidism.",
+    "changes": "Prompts endocrine assessment."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigates suspected thyroid-related bone loss or excess thyroid replacement.",
+    "positive": "Suppressed TSH with elevated free T4 supports overt thyrotoxicosis.",
+    "changes": "Prompts treatment of thyroid excess."
+   },
+   {
+    "test": "Tissue transglutaminase IgA and total IgA",
+    "why": "Screens for coeliac disease in unexplained low bone density or suggestive symptoms.",
+    "positive": "Positive tissue transglutaminase IgA with sufficient total IgA.",
+    "changes": "Refer for diagnostic confirmation; retain dietary gluten until testing is complete."
+   },
+   {
+    "test": "Serum protein electrophoresis and serum free light chains",
+    "why": "Investigates suspected myeloma in unexplained fractures, bone pain or anaemia.",
+    "positive": "Monoclonal protein or abnormal free light-chain ratio.",
+    "changes": "Prompts urgent haematology assessment; normal results do not exclude every case."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Postmenopausal osteoporosis",
+    "features": "Often asymptomatic until a low-trauma vertebral, wrist or hip fracture.",
+    "discriminator": "Bone loss after menopause with osteoporotic DXA or a compatible fragility fracture.",
+    "tests": "Hip and spine DXA",
+    "expected": "T-score ≤ -2.5 at an appropriate site; a fragility fracture may occur at a higher T-score.",
+    "management": "Offer dietary calcium, appropriate vitamin D, exercise and falls prevention; consider alendronate 70 mg orally weekly or denosumab 60 mg subcutaneously every 6 months according to risk and suitability.",
+    "disposition": "GP review within 3 months of starting therapy; arrange DXA follow-up and specialist referral for complex or very high-risk disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteopenia",
+    "features": "Usually asymptomatic; fracture risk varies with age, falls and previous fractures.",
+    "discriminator": "Low bone density that does not reach the osteoporosis T-score threshold.",
+    "tests": "DXA",
+    "expected": "T-score between -1.0 and -2.5, exclusive.",
+    "management": "Assess absolute fracture risk; address calcium, vitamin D, exercise and falls. Consider bone-active treatment if overall fracture risk warrants it.",
+    "disposition": "GP review after risk assessment; individualise the interval for repeat DXA."
+   },
+   {
+    "tier": "common",
+    "condition": "Normal age-related bone loss",
+    "features": "Gradual reduction in bone density with ageing without a fragility fracture or secondary-cause features.",
+    "discriminator": "Bone density remains in the normal range despite age-related decline.",
+    "tests": "DXA when indicated",
+    "expected": "T-score ≥ -1.0.",
+    "management": "Maintain adequate dietary calcium, safe physical activity and falls prevention.",
+    "disposition": "GP reassessment as risk factors or clinical circumstances change."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin D deficiency with osteomalacia",
+    "features": "Diffuse bone pain and proximal muscle weakness; severe disease can cause difficulty rising from a chair.",
+    "discriminator": "Defective mineralisation rather than isolated reduction in bone density.",
+    "tests": "25-hydroxyvitamin D, calcium, phosphate and ALP; targeted skeletal imaging",
+    "expected": "Low vitamin D, often raised ALP and low or low-normal calcium or phosphate; imaging may show pseudofractures.",
+    "management": "Replace vitamin D and ensure adequate calcium; investigate malabsorption or other causes and tailor replacement to severity.",
+    "disposition": "GP review within weeks with repeat biochemistry; refer to endocrinology for severe, persistent or unexplained abnormalities."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Glucocorticoid-induced osteoporosis",
+    "features": "Vertebral or other fragility fractures in a person receiving systemic glucocorticoids.",
+    "discriminator": "Current or prolonged glucocorticoid exposure can increase fracture risk at a higher BMD than expected.",
+    "tests": "DXA and vertebral imaging when indicated",
+    "expected": "Low bone density or vertebral compression fracture; DXA may be non-osteoporotic despite fracture.",
+    "management": "Use the lowest effective glucocorticoid dose in consultation with the treating clinician; assess fracture risk and consider alendronate 70 mg orally weekly if appropriate.",
+    "disposition": "GP review within 3 months; refer to endocrinology for fractures, rapid loss or complex treatment decisions."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Thyrotoxicosis",
+    "features": "Weight loss, heat intolerance, tremor and palpitations with accelerated bone turnover.",
+    "discriminator": "Suppressed TSH in the setting of thyroid hormone excess.",
+    "tests": "TSH and free T4",
+    "expected": "Suppressed TSH and elevated free T4 in overt disease.",
+    "management": "Treat the cause of thyroid excess; adjust excessive thyroid hormone replacement if present.",
+    "disposition": "Prompt GP review of abnormal results and endocrinology referral when indicated; ED for severe systemic illness or significant arrhythmia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Osteogenesis imperfecta",
+    "features": "Recurrent fractures from childhood, sometimes with blue sclera, dentinogenesis imperfecta or hearing loss.",
+    "discriminator": "Lifelong or familial fragility rather than bone loss beginning in later life.",
+    "tests": "Clinical assessment and targeted genetic testing",
+    "expected": "Compatible phenotype; a pathogenic variant may be identified in an associated gene.",
+    "management": "Prevent falls and treat fractures; bone-active therapy and genetic counselling are individualised by specialists.",
+    "disposition": "Refer to a metabolic bone specialist and clinical genetics; use paediatric services for children."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic mastocytosis",
+    "features": "Unexplained osteoporosis or vertebral fractures with episodic flushing, urticaria or anaphylaxis.",
+    "discriminator": "Mast-cell mediator symptoms accompanying otherwise unexplained bone fragility.",
+    "tests": "Baseline serum tryptase and specialist bone marrow assessment",
+    "expected": "Tryptase may be elevated; marrow may show abnormal mast-cell aggregates.",
+    "management": "Manage mediator symptoms and fracture risk with specialist input; avoid identified personal triggers.",
+    "disposition": "Refer to haematology or an appropriate mast-cell specialist."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paget disease of bone",
+    "features": "Focal bone pain, deformity or hearing loss; often detected incidentally through raised ALP.",
+    "discriminator": "Focal disordered bone remodelling rather than generalised low bone density.",
+    "tests": "ALP and X-ray of affected sites",
+    "expected": "Elevated ALP with characteristic focal enlargement, cortical thickening or mixed lytic and sclerotic changes.",
+    "management": "Assess extent and indications for bisphosphonate treatment; specialist-directed zoledronic acid may be used.",
+    "disposition": "Refer to endocrinology for active, symptomatic or complicated disease."
+   },
+   {
+    "tier": "rare",
+    "condition": "Renal osteodystrophy",
+    "features": "Bone pain or fractures in advanced chronic kidney disease, often with disordered mineral biochemistry.",
+    "discriminator": "Bone disease associated with chronic kidney disease and altered PTH or phosphate.",
+    "tests": "eGFR, calcium, phosphate, ALP and PTH",
+    "expected": "Reduced eGFR with variable phosphate, calcium and PTH abnormalities.",
+    "management": "Treat the chronic kidney disease mineral and bone disorder; individualise bone-active treatment because denosumab can cause severe hypocalcaemia.",
+    "disposition": "Refer to nephrology for advanced kidney disease or significant mineral abnormalities."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Multiple myeloma",
+    "features": "Persistent focal bone pain, vertebral fractures, fatigue or recurrent infections.",
+    "discriminator": "Bone fragility accompanied by anaemia, renal impairment, hypercalcaemia or a monoclonal protein.",
+    "tests": "Full blood count, calcium, creatinine, serum protein electrophoresis and free light chains",
+    "expected": "Possible anaemia, hypercalcaemia, renal impairment or monoclonal protein; no single result is present in every case.",
+    "management": "Arrange urgent haematology-directed investigation and treatment; manage pain and complications.",
+    "disposition": "Urgent haematology referral; ED for neurological deficit, severe hypercalcaemia, acute kidney injury or inability to mobilise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Primary hyperparathyroidism",
+    "features": "May be asymptomatic or present with fragility fracture, kidney stones or hypercalcaemia.",
+    "discriminator": "PTH is not appropriately suppressed despite elevated calcium.",
+    "tests": "Repeat corrected calcium and PTH",
+    "expected": "Elevated calcium with elevated or inappropriately normal PTH.",
+    "management": "Assess renal and skeletal complications and suitability for parathyroid surgery; avoid dehydration.",
+    "disposition": "Refer to endocrinology; ED for severe symptomatic hypercalcaemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coeliac disease",
+    "features": "Low bone density with iron deficiency, chronic diarrhoea, weight loss or no gastrointestinal symptoms.",
+    "discriminator": "Autoimmune gluten-related malabsorption may be clinically silent.",
+    "tests": "Tissue transglutaminase IgA and total IgA",
+    "expected": "Positive tissue transglutaminase IgA with sufficient total IgA.",
+    "management": "Continue eating gluten until diagnostic testing is complete; after confirmation, institute a gluten-free diet with dietitian support.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review of nutritional deficiencies."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Osteoporotic vertebral compression fracture",
+    "features": "Sudden focal back pain after lifting or minor trauma, or progressive height loss without recalled injury.",
+    "discriminator": "May be mistaken for a simple mechanical strain; focal spinal tenderness or vertebral deformity supports fracture.",
+    "tests": "Lateral thoracic and lumbar spine X-rays",
+    "expected": "Vertebral wedge or compression deformity.",
+    "management": "Provide analgesia, support mobilisation and assess underlying fracture risk; investigate neurological symptoms urgently.",
+    "disposition": "Same-day assessment for severe pain or inability to mobilise; ED immediately for new neurological deficit or bladder or bowel dysfunction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cushing syndrome",
+    "features": "Fragility fractures with proximal muscle weakness, easy bruising, wide purple striae or progressive central weight gain.",
+    "discriminator": "Characteristic cortisol-excess features rather than isolated age-related bone loss.",
+    "tests": "Overnight dexamethasone suppression test or other specialist-selected cortisol testing",
+    "expected": "Failure of cortisol suppression or an abnormal validated screening test.",
+    "management": "Identify and treat the source of cortisol excess; do not abruptly stop prescribed glucocorticoids.",
+    "disposition": "Refer to endocrinology for confirmation and treatment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "alendronate",
+    "dose": "70 mg",
+    "route": "oral",
+    "frequency": "once weekly",
+    "duration": "Individualise; reassess benefits and risks after prolonged treatment.",
+    "adverse": "Oesophageal irritation; rare atypical femoral fracture and osteonecrosis of the jaw.",
+    "contraindications": "Oesophageal emptying disorders, inability to remain upright for 30 minutes, hypocalcaemia or severe renal impairment.",
+    "monitoring": "Take with plain water on an empty stomach and remain upright for at least 30 minutes; assess renal function, calcium, dental health and adherence.",
+    "source": "Australian Medicines Handbook; RACGP osteoporosis guideline"
+   },
+   {
+    "drug": "denosumab",
+    "dose": "60 mg",
+    "route": "subcutaneous",
+    "frequency": "every 6 months",
+    "duration": "Ongoing according to fracture risk; plan alternative antiresorptive treatment before stopping.",
+    "adverse": "Hypocalcaemia; rare osteonecrosis of the jaw and atypical femoral fracture; rebound vertebral fractures after stopping or delayed dosing.",
+    "contraindications": "Hypocalcaemia.",
+    "monitoring": "Correct hypocalcaemia and vitamin D deficiency before treatment; check calcium and arrange reliable six-monthly recall. Advanced kidney disease markedly increases hypocalcaemia risk.",
+    "source": "Australian Medicines Handbook; Australian product information"
+   },
+   {
+    "drug": "zoledronic acid",
+    "dose": "5 mg",
+    "route": "intravenous infusion",
+    "frequency": "once yearly",
+    "duration": "Individualise and reassess after prolonged treatment.",
+    "adverse": "Acute-phase symptoms, renal impairment, hypocalcaemia; rare osteonecrosis of the jaw and atypical femoral fracture.",
+    "contraindications": "Hypocalcaemia, severe renal impairment or pregnancy.",
+    "monitoring": "Check renal function and calcium before each infusion; correct vitamin D deficiency and ensure adequate hydration.",
+    "source": "Australian Medicines Handbook; Australian product information"
+   },
+   {
+    "drug": "teriparatide",
+    "dose": "20 micrograms",
+    "route": "subcutaneous",
+    "frequency": "once daily",
+    "duration": "Specialist-directed and time-limited.",
+    "adverse": "Nausea, dizziness and hypercalcaemia.",
+    "contraindications": "Bone malignancy, prior skeletal radiotherapy and certain metabolic bone disorders including Paget disease.",
+    "monitoring": "Specialist oversight and serum calcium; plan subsequent antiresorptive treatment.",
+    "source": "Australian Medicines Handbook; Australian product information"
+   },
+   {
+    "drug": "colecalciferol",
+    "dose": "1000 international units",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise according to deficiency and ongoing risk.",
+    "adverse": "Hypercalcaemia with excessive dosing.",
+    "contraindications": "Hypercalcaemia.",
+    "monitoring": "Reassess 25-hydroxyvitamin D and calcium when clinically indicated; severe deficiency or osteomalacia may require a different regimen.",
+    "source": "RACGP osteoporosis guideline; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for new leg weakness, saddle numbness, or bladder or bowel dysfunction with back pain.",
+    "Call 000 for a suspected hip fracture or inability to mobilise after injury.",
+    "Attend ED for severe confusion, dehydration or marked weakness with suspected hypercalcaemia."
+   ],
+   "amber": [
+    "Seek prompt assessment for new persistent thigh or groin pain, jaw pain or a non-healing mouth sore during antiresorptive treatment.",
+    "Arrange prompt review for new focal back pain, unexplained height loss or a new low-trauma fracture.",
+    "Contact the treating clinician before a denosumab dose is missed or treatment is stopped."
+   ],
+   "green": [
+    "Keep treatment and DXA review appointments and maintain a falls-prevention plan.",
+    "Discuss adequate dietary calcium, vitamin D and an achievable strength and balance programme with the GP."
+   ]
+  },
+  "pearls": [
+   "A fragility fracture warrants osteoporosis assessment even when the DXA T-score is above -2.5; exclude other causes of bone fragility.",
+   "FRAX and Garvan estimates are decision aids, not interchangeable treatment thresholds. Consider prior fracture, falls, clinical context and current Australian guidance.",
+   "PBS and MBS eligibility depend on the specific medicine or service and current criteria; verify before prescribing or ordering.",
+   "Denosumab should not be stopped without a plan for sequential treatment; advanced kidney disease requires particular caution because of hypocalcaemia.",
+   "DXA T-score thresholds are not used in the same way for children, premenopausal women or younger men; seek specialist interpretation.",
+   "Hypothyroidism and iron deficiency can contribute to weakness or falls and merit assessment when clinically suggested; iron deficiency may also be a clue to coeliac disease.",
+   "Avoid relying on unverified sensitivity, specificity or likelihood-ratio estimates for physical signs or DXA listed on the existing sheet."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Osteogenesis Imperfecta (Adult presentation), Malabsorption (Coeliac disease)",
+   "clue": "Recurrent low-trauma fractures, family history or blue sclerae suggest a genetic cause. Use DXA Z-scores rather than T-scores in children and adolescents.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Glucocorticoid-induced osteoporosis, Thyrotoxicosis, Malabsorption (Coeliac disease)",
+   "clue": "Investigate secondary causes; review glucocorticoid exposure and consider morning testosterone alongside other initial tests.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Normal age-related bone loss, Primary Hyperparathyroidism",
+   "clue": "Oestrogen loss accelerates bone loss. Check corrected calcium and PTH if hyperparathyroidism is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Normal age-related bone loss, Multiple Myeloma, Renal Osteodystrophy",
+   "clue": "Persistent focal bone pain, anaemia or renal impairment raises concern for myeloma; order serum protein electrophoresis and serum free light chains when suspected.",
+   "kind": "age-sex"
+  }
  ]
 }

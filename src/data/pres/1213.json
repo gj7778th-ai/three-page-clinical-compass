@@ -812,6 +812,24 @@
    "variant": "Torture survivor with chronic disabling headaches and nightmares",
    "presentation": "Humanitarian entrant with persistent somatic pain, severe insomnia, and dissociation following prolonged political imprisonment.",
    "management": "Prescribe trauma-informed SSRI; complete GP Mental Health Treatment Plan (MBS 2715); initiate direct referral to STARTTS/Foundation House."
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Acute Obstetric Emergency",
+   "clue": "Heavy bleeding, collapse or severe pain requires immediate maternity or ED transfer; check non-emergency maternity funding separately.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a Strongyloides-endemic area",
+   "ddx": "Chronic Strongyloidiasis",
+   "clue": "Ask about exposure and planned immunosuppression; seek urgent advice before steroids when feasible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Person with relevant Mediterranean, African, South or East Asian ancestry",
+   "ddx": "Thalassaemia Trait or Haemoglobin E",
+   "clue": "Persistent microcytosis warrants ferritin and haemoglobin analysis rather than assuming iron deficiency.",
+   "kind": "age-sex"
   }
  ],
  "openingQuestions": [
@@ -825,6 +843,405 @@
   "Do you know who to contact or where to go if you have an emergency before our next appointment?"
  ],
  "aiDrafted": [
-  "specialPopulations"
- ]
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you have a Medicare card or a recent eligibility letter?",
+    "answers": [
+     {
+      "answer": "Permanent humanitarian visa or permanent protection",
+      "pointsTo": "Permanent Humanitarian Entrant",
+      "why": "Confirm enrolment and current eligibility with Services Australia."
+     },
+     {
+      "answer": "Bridging visa and an interim card",
+      "pointsTo": "Bridging Visa Holder with Medicare Interim Card",
+      "why": "Check the expiry date and renewal requirements."
+     },
+     {
+      "answer": "No Medicare and seeking asylum",
+      "pointsTo": "Medicare-Ineligible Asylum Seeker",
+      "why": "Explore local low-cost care and fee-waiver pathways."
+     }
+    ]
+   },
+   {
+    "q": "Are you visiting, studying or working in Australia?",
+    "answers": [
+     {
+      "answer": "Student with Overseas Student Health Cover",
+      "pointsTo": "International Student with Overseas Student Health Cover",
+      "why": "Check the policy, benefits and gaps."
+     },
+     {
+      "answer": "Visitor from a reciprocal agreement country",
+      "pointsTo": "Visitor under Reciprocal Health Care Agreement",
+      "why": "Eligibility depends on the particular agreement and circumstances."
+     },
+     {
+      "answer": "Temporary worker with visitor health insurance",
+      "pointsTo": "Temporary Skill Shortage Visa Holder",
+      "why": "Check Medicare eligibility and the individual insurance policy."
+     }
+    ]
+   },
+   {
+    "q": "Would you prefer a professional interpreter, and is there a language or gender preference?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cultural or Language Barrier",
+      "why": "Arrange a confidential interpreter before discussing consent and costs."
+     }
+    ]
+   },
+   {
+    "q": "Is there an urgent health or safety concern that needs attention before paperwork?",
+    "answers": [
+     {
+      "answer": "Immediate danger of suicide",
+      "pointsTo": "Acute Suicidal Crisis",
+      "why": "Arrange emergency safety assessment."
+     },
+     {
+      "answer": "Severe bleeding during pregnancy or after birth",
+      "pointsTo": "Acute Obstetric Emergency",
+      "why": "Call 000; funding checks must not delay care."
+     },
+     {
+      "answer": "Persistent cough with blood, fever or weight loss",
+      "pointsTo": "Active Pulmonary Tuberculosis",
+      "why": "Arrange urgent assessment with infection-control precautions."
+     }
+    ]
+   },
+   {
+    "q": "Have you lived in an area where Strongyloides occurs, and are steroids or other immunosuppressants planned?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Chronic Strongyloidiasis",
+      "why": "Assess urgently before immunosuppression because hyperinfection can be fatal."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which healthcare costs or entitlements would you most like help understanding today?",
+    "why": "Sets the patient's priorities."
+   },
+   {
+    "area": "Communication",
+    "q": "What language and interpreter arrangements would make this conversation comfortable and private?",
+    "why": "Supports informed decisions."
+   },
+   {
+    "area": "Visa",
+    "q": "What is your current visa or application status, if you feel comfortable discussing it, and has it recently changed?",
+    "why": "Guides verification without assuming eligibility."
+   },
+   {
+    "area": "Medicare",
+    "q": "Do you have a Medicare card, enrolment receipt or eligibility letter, and when does it expire?",
+    "why": "Identifies current cover and renewal needs."
+   },
+   {
+    "area": "Insurance",
+    "q": "Do you have student, visitor, travel or other health insurance, and can we check its benefits and waiting periods together?",
+    "why": "Identifies likely gaps and claims pathways."
+   },
+   {
+    "area": "Residence and travel",
+    "q": "Where have you lived or travelled, and when did you arrive in Australia?",
+    "why": "Informs reciprocal eligibility and exposure-based health assessment."
+   },
+   {
+    "area": "Care needs",
+    "q": "What healthcare or tests are you trying to arrange, and have you delayed anything because of cost or uncertainty?",
+    "why": "Prioritises access and clinical urgency."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines do you take, how much supply remains, and have you missed any because of cost?",
+    "why": "Prevents interruption of essential treatment."
+   },
+   {
+    "area": "Records",
+    "q": "Do you have vaccination records or previous test results, and may we check the Australian Immunisation Register?",
+    "why": "Guides catch-up and avoids unnecessary duplication."
+   },
+   {
+    "area": "Safety",
+    "q": "Is there any immediate health concern, pregnancy-related bleeding, or concern that you might harm yourself?",
+    "why": "Identifies emergency needs before administrative work."
+   },
+   {
+    "area": "Privacy and trauma",
+    "q": "Are there privacy or safety concerns, including anyone controlling your documents or access to care, that you would like us to discuss alone?",
+    "why": "Supports safe, trauma-informed care."
+   },
+   {
+    "area": "Support",
+    "q": "Is there a caseworker, community service or trusted person you would like involved, and may we contact them?",
+    "why": "Enables coordinated support with consent."
+   },
+   {
+    "area": "Costs and follow-up",
+    "q": "Can you afford the proposed consultation, tests, travel and medicines, and what is the safest way to contact you about results?",
+    "why": "Makes the plan practical and protects confidentiality."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicare eligibility and card validity",
+    "why": "Visa subclass or card colour alone does not establish all current benefits.",
+    "positive": "Services Australia confirms current enrolment and applicable entitlement.",
+    "changes": "Guide billing and PBS access; check any expiry and renewal requirements."
+   },
+   {
+    "test": "Visa documentation or VEVO with consent",
+    "why": "Clarifies current visa status when relevant to access.",
+    "positive": "Current visa subclass and conditions are confirmed.",
+    "changes": "Use alongside, not instead of, Services Australia eligibility advice."
+   },
+   {
+    "test": "Insurance policy and insurer confirmation",
+    "why": "Benefits, exclusions and direct billing vary.",
+    "positive": "Active policy covers the proposed service.",
+    "changes": "Explain expected gaps, waiting periods and claims process."
+   },
+   {
+    "test": "Australian Immunisation Register and written vaccination records",
+    "why": "Identify documented doses and catch-up needs.",
+    "positive": "A required dose is absent or undocumented.",
+    "changes": "Plan catch-up under the Australian Immunisation Handbook and check funding."
+   },
+   {
+    "test": "Targeted post-arrival infection screening",
+    "why": "Offer testing according to origin, exposures, age, history and consent.",
+    "positive": "For example, reactive hepatitis B surface antigen requires further assessment; positive Strongyloides serology suggests infection.",
+    "changes": "Arrange condition-specific assessment, treatment and follow-up; clarify costs before testing."
+   },
+   {
+    "test": "TB infection test and chest X-ray when indicated",
+    "why": "Assess TB exposure or symptoms; IGRA cannot distinguish latent from active disease.",
+    "positive": "Positive IGRA suggests TB infection; an abnormal chest X-ray may suggest active disease.",
+    "changes": "Refer for active disease assessment and sputum testing when indicated; a negative test does not reliably exclude active TB."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Permanent Humanitarian Entrant",
+    "features": "Granted a permanent humanitarian visa, including relevant 200-series visas or permanent protection.",
+    "discriminator": "Permanent visa grant and confirmed Medicare enrolment.",
+    "tests": "Services Australia eligibility check; review visa grant.",
+    "expected": "Current Medicare eligibility confirmed.",
+    "management": "Offer a consent-based post-arrival assessment, targeted screening and vaccine catch-up; check current MBS rules.",
+    "disposition": "GP review in 2–4 weeks for results and access barriers."
+   },
+   {
+    "tier": "common",
+    "condition": "Bridging Visa Holder with Medicare Interim Card",
+    "features": "Holds a bridging visa and an interim Medicare card.",
+    "discriminator": "Current card validity and the basis for ongoing eligibility.",
+    "tests": "Check card expiry and confirm eligibility and renewal requirements with Services Australia.",
+    "expected": "Current interim entitlement confirmed, with a documented expiry date.",
+    "management": "Help gather requested renewal documents; arrange affordable ongoing care and medicines.",
+    "disposition": "Review before expiry, sooner if medication supply is at risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicare-Ineligible Asylum Seeker",
+    "features": "Seeking asylum, without confirmed Medicare eligibility and facing costs.",
+    "discriminator": "Services Australia confirms no current Medicare entitlement.",
+    "tests": "Eligibility check; ask local services about applicable fee waivers.",
+    "expected": "No current Medicare entitlement; local access options identified.",
+    "management": "Link with refugee health, community legal and asylum seeker services; discuss private costs and medication assistance.",
+    "disposition": "GP review within 1–2 weeks, sooner for urgent treatment or supply gaps."
+   },
+   {
+    "tier": "common",
+    "condition": "International Student with Overseas Student Health Cover",
+    "features": "Student visa and an OSHC policy.",
+    "discriminator": "Policy dates, covered services, waiting periods and claim rules.",
+    "tests": "Review policy and confirm benefits with insurer.",
+    "expected": "Active OSHC and service-specific benefits or exclusions identified.",
+    "management": "Explain direct billing or reimbursement and likely out-of-pocket costs; check Medicare separately if a reciprocal agreement may apply.",
+    "disposition": "GP review within 2–4 weeks or earlier according to health needs."
+   },
+   {
+    "tier": "common",
+    "condition": "Visitor under Reciprocal Health Care Agreement",
+    "features": "Visitor potentially covered by an agreement with their country of residence.",
+    "discriminator": "Agreement-specific residence, identity and service requirements, not passport alone.",
+    "tests": "Services Australia reciprocal eligibility and card check.",
+    "expected": "Eligibility and scope of medically necessary care confirmed.",
+    "management": "Explain covered care, exclusions and possible gaps; check PBS eligibility for the individual prescription.",
+    "disposition": "GP follow-up according to clinical need; recheck eligibility if circumstances change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Temporary Protection Visa or Safe Haven Enterprise Visa transitioning to Resolution of Status",
+    "features": "Current or previous subclass 785 or 790, possibly transitioning to subclass 851.",
+    "discriminator": "Current visa grant and confirmed Medicare status during transition.",
+    "tests": "Review current visa documentation and Services Australia entitlement.",
+    "expected": "Current visa and Medicare eligibility confirmed.",
+    "management": "Support continuity of care and offer trauma-informed assessment; avoid assuming card type.",
+    "disposition": "Review in 2–4 weeks if transition or access is unresolved."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Undocumented or Overstayed Visa Migrant",
+    "features": "Visa has expired or status is uncertain; fear of seeking care may be prominent.",
+    "discriminator": "Current status and eligibility remain unconfirmed, without assuming the person is ineligible.",
+    "tests": "With consent, seek appropriate visa and Medicare advice; check local hospital fee policies.",
+    "expected": "Current entitlement and available low-cost pathways clarified.",
+    "management": "Provide confidential, non-judgemental care; explain legal limits to confidentiality and offer independent legal and community support.",
+    "disposition": "Review within 1–2 weeks if care is interrupted; urgent clinical needs take priority."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "New Zealand Citizen on Special Category Visa",
+    "features": "New Zealand citizen living in or visiting Australia, potentially on subclass 444.",
+    "discriminator": "Resident enrolment criteria differ from reciprocal visitor arrangements.",
+    "tests": "Services Australia enrolment and residence evidence check.",
+    "expected": "Applicable resident or reciprocal entitlement confirmed.",
+    "management": "Assist with enrolment and explain the confirmed scope of Medicare and PBS access.",
+    "disposition": "Review within 2–4 weeks if enrolment is pending."
+   },
+   {
+    "tier": "rare",
+    "condition": "Trafficked Person",
+    "features": "Possible coercion, restricted movement, controlled documents or unsafe accompaniment.",
+    "discriminator": "Patient describes exploitation or control when safely interviewed alone.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Disclosure or assessment identifies safety and support needs; disclosure is not required for clinical care.",
+    "management": "Offer a private interpreter and a safety plan; discuss specialist trafficking support and police contact according to consent and legal obligations.",
+    "disposition": "Immediate emergency response for imminent danger; otherwise arrange prompt supported referral and GP review within days."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active Pulmonary Tuberculosis",
+    "features": "Persistent cough, haemoptysis, fever, night sweats or weight loss.",
+    "discriminator": "Microbiological evidence of pulmonary TB supports diagnosis.",
+    "tests": "Chest X-ray and sputum TB nucleic acid testing, smear and culture as directed by the TB service.",
+    "expected": "Compatible chest imaging and/or Mycobacterium tuberculosis detected in sputum; negative initial tests do not exclude disease.",
+    "management": "Apply respiratory infection precautions and urgently contact the local TB service; treatment is specialist-directed.",
+    "disposition": "Same-day TB service assessment; ED if severely unwell, with advance warning where possible."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chronic Strongyloidiasis",
+    "features": "Residence in an endemic area, sometimes with eosinophilia or gastrointestinal symptoms; often asymptomatic.",
+    "discriminator": "Exposure plus positive Strongyloides serology suggests persistent infection; immunosuppression can precipitate hyperinfection.",
+    "tests": "Strongyloides IgG and full blood count; specialist-directed stool testing when indicated.",
+    "expected": "Positive serology, sometimes with eosinophilia; neither a normal eosinophil count nor negative serology completely excludes infection.",
+    "management": "Seek specialist advice before immunosuppression when feasible; ivermectin is used for uncomplicated infection after assessing pregnancy and possible Loa loa exposure.",
+    "disposition": "Urgent infectious diseases advice if immunosuppression is imminent; ED for suspected hyperinfection or severe illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Suicidal Crisis",
+    "features": "Current suicidal intent, plan, recent attempt or inability to remain safe.",
+    "discriminator": "Direct assessment identifies immediate intent, means or recent suicidal behaviour.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Immediate suicide risk identified through direct assessment with an interpreter when needed.",
+    "management": "Stay with the patient, reduce access to means where safe and arrange urgent mental health assessment.",
+    "disposition": "Call 000 or arrange immediate ED assessment for imminent danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Obstetric Emergency",
+    "features": "Pregnancy or recent birth with heavy bleeding, collapse or severe abdominal pain.",
+    "discriminator": "Heavy bleeding or haemodynamic compromise in pregnancy or postpartum.",
+    "tests": "Immediate vital signs and pregnancy assessment; hospital-directed blood tests and imaging must not delay transfer.",
+    "expected": "Bleeding and/or abnormal observations indicating acute compromise.",
+    "management": "Call 000, begin resuscitation within GP capability and arrange obstetric handover.",
+    "disposition": "Immediate ED or maternity emergency transfer regardless of insurance status; fees require separate assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cultural or Language Barrier",
+    "features": "Apparent misunderstanding, non-adherence or impaired recall in an English-discordant consultation.",
+    "discriminator": "Understanding changes when a professional interpreter is used; do not assume language is the only cause.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient can explain the plan in their preferred language using teach-back.",
+    "management": "Arrange a professional interpreter, use plain language and confirm understanding.",
+    "disposition": "Reassess at the next consultation; arrange earlier review if misunderstanding risks treatment interruption."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thalassaemia Trait or Haemoglobin E",
+    "features": "Persistent microcytosis despite correction of iron deficiency, particularly with relevant ancestry or family history.",
+    "discriminator": "Microcytosis with a haemoglobin pattern consistent with a haemoglobinopathy.",
+    "tests": "Full blood count, ferritin and haemoglobin analysis.",
+    "expected": "Low mean cell volume with a haemoglobin analysis pattern supporting thalassaemia trait or haemoglobin E.",
+    "management": "Treat confirmed iron deficiency if present; explain carrier implications and offer appropriate genetic counselling.",
+    "disposition": "GP review of results in 2–4 weeks; refer to haematology if results are unclear or anaemia is significant."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ivermectin",
+    "dose": "200 micrograms/kg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose for uncomplicated strongyloidiasis; specialist advice may alter the regimen",
+    "adverse": "Nausea, dizziness, pruritus or rash.",
+    "contraindications": "Hypersensitivity; seek specialist advice in pregnancy, small children and possible Loa loa coinfection.",
+    "monitoring": "Review clinical response and arrange follow-up serology according to specialist guidance.",
+    "source": "ASID and Refugee Health Network of Australia post-arrival health assessment guidance; confirm current dosing in Therapeutic Guidelines or AMH."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, major bleeding, immediate suicide danger or an obstetric emergency.",
+    "For suspected infectious pulmonary TB with severe illness, arrange ED transfer and warn the receiving service when possible."
+   ],
+   "amber": [
+    "Seek urgent review for persistent cough with blood, fever or weight loss, or if immunosuppression is planned and Strongyloides exposure is possible.",
+    "Contact the practice promptly if essential medicines are running out or an expiring entitlement threatens care."
+   ],
+   "green": [
+    "Keep copies of relevant cards, policy documents and vaccination records if safe to do so.",
+    "Arrange a results and access review, with a professional interpreter if preferred."
+   ]
+  },
+  "pearls": [
+   "Medicare enrolment, bulk billing, PBS access and insurance reimbursement are separate questions; verify each and discuss gaps before non-urgent care.",
+   "Card colour and visa subclass are clues, not definitive proof of present entitlement. Services Australia determines Medicare eligibility.",
+   "Other existing access scenarios need individual verification: temporary skill visa with OVHC, stateless person awaiting determination, diplomatic or consular staff, Norfolk Island resident, medical treatment visa holder and a person in immigration detention.",
+   "Hospital fee waivers, maternity access, infectious disease treatment funding and interpreter funding vary by service and jurisdiction; confirm locally rather than promising universal free care.",
+   "TIS National can arrange professional interpreters. Check the practice's eligibility for funded interpreting and use the patient's preferred language and interpreter characteristics where available.",
+   "Explain confidentiality and its legal exceptions; do not promise that information can never be disclosed.",
+   "Offer trauma-informed care without requiring a detailed trauma narrative. Persistent pain or sleep disturbance may coexist with trauma, but do not attribute symptoms to PTSD without assessment.",
+   "Avoid labelling unexplained symptoms as hypochondriasis; assess relevant exposures and investigate appropriately.",
+   "A positive IGRA does not distinguish latent from active TB, and neither negative initial sputum tests nor a normal chest X-ray reliably exclude active disease.",
+   "Check current Australian Immunisation Handbook and local funding rules for catch-up vaccines; do not assume every vaccine or administration fee is universally free."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Acute Obstetric Emergency",
+    "clue": "Heavy bleeding, collapse or severe pain requires immediate maternity or ED transfer; check non-emergency maternity funding separately."
+   },
+   {
+    "variant": "Migrant or refugee from a Strongyloides-endemic area",
+    "ddx": "Chronic Strongyloidiasis",
+    "clue": "Ask about exposure and planned immunosuppression; seek urgent advice before steroids when feasible."
+   },
+   {
+    "variant": "Person with relevant Mediterranean, African, South or East Asian ancestry",
+    "ddx": "Thalassaemia Trait or Haemoglobin E",
+    "clue": "Persistent microcytosis warrants ferritin and haemoglobin analysis rather than assuming iron deficiency."
+   }
+  ]
+ }
 }
