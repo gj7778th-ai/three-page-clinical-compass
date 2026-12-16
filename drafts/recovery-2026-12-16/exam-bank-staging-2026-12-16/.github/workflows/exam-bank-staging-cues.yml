@@ -1,0 +1,31 @@
+name: Stage Atlas clinical cue questions (005-008)
+on:
+  push:
+    branches:
+      - exam-bank-staging-2026-12-16
+    paths:
+      - .github/workflows/exam-bank-staging-cues.yml
+permissions:
+  contents: write
+concurrency:
+  group: exam-bank-staging-cues
+  cancel-in-progress: false
+jobs:
+  derive:
+    if: github.ref == 'refs/heads/exam-bank-staging-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive and validate draft cue MCQs
+        run: python3 exam-bank-staging/tools/derive-atlas-cue-mcqs.py
+      - name: Commit staging data only
+        run: |
+          git add exam-bank-staging/banks exam-bank-staging/2026-12-16/batch-001.json exam-bank-staging/atlas-cue-005-008-report.json
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage distinct Atlas clinical cue questions in batches 005-008"
+            git push origin HEAD:refs/heads/exam-bank-staging-2026-12-16
+          fi

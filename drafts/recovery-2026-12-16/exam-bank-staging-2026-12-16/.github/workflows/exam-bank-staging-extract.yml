@@ -1,0 +1,31 @@
+name: Stage Atlas question extraction (004-008)
+on:
+  push:
+    branches:
+      - exam-bank-staging-2026-12-16
+    paths:
+      - .github/workflows/exam-bank-staging-extract.yml
+permissions:
+  contents: write
+concurrency:
+  group: exam-bank-staging-extract
+  cancel-in-progress: false
+jobs:
+  extract:
+    if: github.ref == 'refs/heads/exam-bank-staging-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and verify Atlas source items
+        run: python3 exam-bank-staging/tools/extract-atlas-mcqs.py
+      - name: Commit staging data only
+        run: |
+          git add exam-bank-staging/banks exam-bank-staging/2026-12-16/batch-001.json exam-bank-staging/atlas-extraction-004-008-report.json
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage eligible Atlas-authored MCQs in batches 004-008"
+            git push origin HEAD:refs/heads/exam-bank-staging-2026-12-16
+          fi
